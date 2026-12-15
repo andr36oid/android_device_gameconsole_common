@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emulators_cheats">Олон тоглоомын чит консолд бэлэн байгаа тул интернэт хэрэггүй. RetroArch-д тоглож байхдаа Select + X дарж цэсийг нээгээд «Quick Menu &gt; Cheats &gt; Load Cheat File (Replace)»-ийг сонгоно уу. Систем, дараа нь тоглоомоо сонгоод хэрэгтэй читээ асаана. «Apply Changes»-ийг сонгож хэрэгжүүлнэ.</string>
+</resources>

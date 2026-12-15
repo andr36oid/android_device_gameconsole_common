@@ -841,6 +841,17 @@ func (c *Config) WriteOS(p *Progress) error {
 			r.info.Sectors*Sector>>20)
 	}
 	step2Datacard := c.datacardFromStep2(r.st, r.info.Sectors, sdParts)
+	if step2Datacard != "" {
+		name, err := cardPartitionName(step2Datacard)
+		if err != nil {
+			return err
+		}
+		for i := range plan {
+			if plan[i].Name == "userdata" {
+				plan[i].Name = name
+			}
+		}
+	}
 	boot, _ := Find(sdParts, "BOOT")
 	bootName := filepath.Base(c.SDSys) + "p" + strconv.Itoa(boot.Num)
 	if m, err := c.mounts(c.SDSys, bootName); err != nil {
@@ -893,7 +904,18 @@ func (c *Config) WriteOS(p *Progress) error {
 		for _, name := range []string{"BOOT", "system", "vendor"} {
 			src, _ := Find(sdParts, name)
 			dst, _ := Find(plan, name)
-			s, err := copySpan(p, name, sd, span{src.First, src.Last + 1}, e, span{dst.First, dst.Last + 1})
+			var s string
+			copyPart := func() error {
+				var ce error
+				s, ce = copySpan(p, name, sd, span{src.First, src.Last + 1}, e, span{dst.First, dst.Last + 1})
+				return ce
+			}
+			var err error
+			if name == "BOOT" && c.BootLock != "" {
+				err = withBootLock(c.BootLock, 30*time.Second, copyPart)
+			} else {
+				err = copyPart()
+			}
 			if err != nil {
 				return err
 			}
@@ -905,6 +927,19 @@ func (c *Config) WriteOS(p *Progress) error {
 			// sets itself up on the eMMC's userdata placeholder
 			dst, _ := Find(plan, "BOOT")
 			if err := c.writeDatacardFile(p, dst, step2Datacard); err != nil {
+				return err
+			}
+		}
+		if r.st.Datacard == nil || r.st.Datacard.Kind == "emmc" {
+			parts, err := ReadGPT(e)
+			if err != nil {
+				return err
+			}
+			policy, err := policyFor(parts)
+			if err != nil {
+				return err
+			}
+			if err := c.writeInternalChoice(policy.Boot, internalChoice(r.info.CID, policy.Userdata)); err != nil {
 				return err
 			}
 		}
@@ -990,7 +1025,7 @@ func (c *Config) update(p *Progress, cmd string, system bool) error {
 		if err != nil {
 			return fmt.Errorf("SD card: %w", err)
 		}
-		for _, name := range []string{"BOOT", "system", "vendor"} {
+		for _, name := range []string{"system", "vendor", "BOOT"} {
 			src, ok := Find(sdParts, name)
 			dst, ok2 := Find(r.st.Plan, name)
 			if !ok || !ok2 {
@@ -1023,15 +1058,15 @@ func (c *Config) update(p *Progress, cmd string, system bool) error {
 			return fmt.Errorf("the eMMC's partition table changed since step 2 (%v)", err)
 		}
 	}
-	ub, err := ubootToWrite(sd, e, sha)
+	parts, err := loaderToWrite(sd, e, sha)
 	e.Close()
 	if err != nil {
 		return err
 	}
-	if !system && !ub {
+	if !system && !parts.any() {
 		r.st.LoaderSHA = sha
 		r.st.finished(cmd)
-		p.Logf("U-Boot on the eMMC is already the SD card's")
+		p.Logf("The loader on the eMMC is already the SD card's")
 		return c.Save(r.st)
 	}
 	if err := r.mark(cmd); err != nil {
@@ -1040,33 +1075,116 @@ func (c *Config) update(p *Progress, cmd string, system bool) error {
 	if r.st.Copied == nil {
 		r.st.Copied, r.st.CopiedLn = map[string]string{}, map[string]int64{}
 	}
-	err = r.unlocked(func(e *Disk) error {
+	// Keep the eMMC's own note independently of the wizard's records. Write
+	// it and the durable GPT marker before any partition copy can replace BOOT.
+	keep := ""
+	intent := ""
+	if system {
+		boot, ok := Find(r.st.Plan, "BOOT")
+		if !ok {
+			return errors.New("missing eMMC BOOT")
+		}
+		intent, err = c.readInternalChoice(boot)
+		if err != nil {
+			return err
+		}
+		keep, err = c.readDatacardFile()
+		if err != nil {
+			return err
+		}
+		if keep == "" {
+			if d := r.st.Datacard; d != nil && d.UUID != "" && (d.Stage == "blank" || d.Stage == "done") {
+				keep = d.UUID
+			} else {
+				keep = c.datacardFromStep2(r.st, r.info.Sectors, sdParts)
+			}
+		}
+	}
+	err = r.unlocked(func(e *Disk) (result error) {
+		if system {
+			policy, err := ReadDataPolicy(e)
+			if err != nil && !errors.Is(err, errSingleTable) {
+				return err
+			}
+			if policy.UUID != "" {
+				keep = policy.UUID
+			}
+			if keep == "" {
+				// The first assignment can stop before a protected GPT header or
+				// live note exists. Its durable BOOT intent survives lost wizard
+				// records and must be read before any BOOT replacement.
+				state, err := c.readBootCardState(policy.Boot)
+				if err != nil {
+					return err
+				}
+				if state.pending() {
+					req := state.request
+					if state.attempt != nil {
+						req = state.attempt
+					}
+					if req == nil {
+						req = state.control
+					}
+					if _, err := cardPartitionName(req["datacard"]); err != nil || req["emmc_cid"] != r.info.CID {
+						return errors.New("the unfinished data card choice could not be read; use the eMMC installation page from the system SD card")
+					}
+					keep = req["datacard"]
+				}
+			}
+			if keep == "" {
+				if intent != "" {
+					defer func() { result = errors.Join(result, c.writeInternalChoice(policy.Boot, intent)) }()
+				}
+				if err := repairDataTables(e); err != nil {
+					return err
+				}
+			}
+			if keep != "" {
+				if err := c.armDataChoice(policy.Boot, r.info.CID, keep); err != nil {
+					return err
+				}
+				if err := ProtectDataCard(e, keep); err != nil {
+					return err
+				}
+				if err := c.writeDatacardFile(p, policy.Boot, keep); err != nil {
+					return err
+				}
+				if err := c.clearCardAttempts(policy.Boot); err != nil {
+					return err
+				}
+				// Also retry after a failed/partial BOOT copy. Even when the FAT
+				// cannot be repaired, the GPT marker forbids internal userdata.
+				defer func() {
+					err := c.writeDatacardFile(p, policy.Boot, keep)
+					if err == nil {
+						err = c.clearCardAttempts(policy.Boot)
+					}
+					if err != nil {
+						result = errors.Join(result, fmt.Errorf("restore data card note: %w", err))
+					}
+				}()
+			}
+		}
 		for _, cp := range copies {
-			h, err := copySpan(p, cp.name, sd, cp.from, e, cp.to)
+			var h string
+			copyPart := func() error { var ce error; h, ce = copySpan(p, cp.name, sd, cp.from, e, cp.to); return ce }
+			var err error
+			if cp.name == "BOOT" && c.BootLock != "" {
+				err = withBootLock(c.BootLock, 30*time.Second, copyPart)
+			} else {
+				err = copyPart()
+			}
 			if err != nil {
 				return err
 			}
 			r.st.Copied[cp.name], r.st.CopiedLn[cp.name] = h, cp.from.n()
 		}
-		// the SD card's BOOT has no datacard.txt: the eMMC keeps using its data
-		// card, finished or (a small eMMC, the original card) named from step 2
-		keep := ""
-		if d := r.st.Datacard; system && d != nil && d.UUID != "" && (d.Stage == "blank" || d.Stage == "done") {
-			keep = d.UUID
-		} else if system {
-			keep = c.datacardFromStep2(r.st, r.info.Sectors, sdParts)
-		}
-		if keep != "" {
-			boot, _ := Find(r.st.Plan, "BOOT")
-			if err := c.writeDatacardFile(p, boot, keep); err != nil {
-				return err
-			}
-		}
-		if !ub {
-			p.Logf("U-Boot on the eMMC is already the SD card's")
+
+		if !parts.any() {
+			p.Logf("The loader on the eMMC is already the SD card's")
 			return nil
 		}
-		return writeUboot(p, sd, e, sha)
+		return writeLoaderParts(p, sd, e, sha, parts)
 	})
 	if err != nil {
 		return r.stop(err)
@@ -1076,34 +1194,42 @@ func (c *Config) update(p *Progress, cmd string, system bool) error {
 	if system {
 		p.Logf("andr36oid on the eMMC updated from the SD card")
 	} else {
-		p.Logf("U-Boot on the eMMC updated")
+		p.Logf("The loader on the eMMC updated")
 	}
 	return c.Save(r.st)
 }
 
-// ubootToWrite says if the eMMC's U-Boot differs from the SD card's (loader
-// area hash sha), after checking that only U-Boot does: the idbloader and
-// trust are never updated, and every U-Boot copy is where it should be.
-func ubootToWrite(sd, e *Disk, sha string) (bool, error) {
+// loaderParts names the parts of the loader area that differ between the SD
+// card and the eMMC.
+type loaderParts struct{ idb, uboot, trust bool }
+
+func (l loaderParts) any() bool { return l.idb || l.uboot || l.trust }
+
+var spanTrust = span{TrustStart, LoaderEnd}
+
+// loaderToWrite says which parts of the eMMC's loader differ from the SD
+// card's (loader area hash sha). What starts the console from the SD card
+// starts it from the eMMC, so every part is updated: an update may bring a new
+// trust or idbloader, not only a new U-Boot.
+func loaderToWrite(sd, e *Disk, sha string) (loaderParts, error) {
+	var parts loaderParts
 	esha, err := e.HashRange(spanLoader.off(), spanLoader.n(), nil)
 	if err != nil || esha == sha {
-		return false, err
+		return parts, err
 	}
 	for _, s := range []struct {
-		what string
-		s    span
-	}{{"idbloader", spanIdb}, {"idbloader header", spanHeader}, {"trust", span{TrustStart, LoaderEnd}}} {
+		differs *bool
+		s       span
+	}{{&parts.idb, span{LoaderStart, UbootStart}}, {&parts.uboot, span{UbootStart, TrustStart}}, {&parts.trust, spanTrust}} {
 		a, err := sd.HashRange(s.s.off(), s.s.n(), nil)
 		if err != nil {
-			return false, err
+			return parts, err
 		}
 		b, err := e.HashRange(s.s.off(), s.s.n(), nil)
 		if err != nil {
-			return false, err
+			return parts, err
 		}
-		if a != b {
-			return false, fmt.Errorf("the %s differs from the SD card's: only U-Boot can be updated here", s.what)
-		}
+		*s.differs = a != b
 	}
 	// The eMMC's copies are not checked here: an update cut off mid-copy
 	// leaves one torn, and running the update again is what mends it.
@@ -1111,16 +1237,16 @@ func ubootToWrite(sd, e *Disk, sha string) (bool, error) {
 	for i := int64(0); i < ubootCopies; i++ {
 		b, err := sd.ReadBytes((UbootStart+i*copySectors)*Sector, Sector)
 		if err != nil {
-			return false, err
+			return parts, err
 		}
 		if !bytes.HasPrefix(b, []byte("LOADER  ")) {
-			return false, fmt.Errorf("the SD card's U-Boot copy %d isn't where it should be (sector %d)", i+1, UbootStart+i*copySectors)
+			return parts, fmt.Errorf("the SD card's U-Boot copy %d isn't where it should be (sector %d)", i+1, UbootStart+i*copySectors)
 		}
 	}
-	return true, nil
+	return parts, nil
 }
 
-// ubootOrder is the order writeUboot writes the eMMC's U-Boot copies in: the
+// ubootOrder is the order writeLoaderParts writes the eMMC's U-Boot copies in: the
 // damaged ones first (nothing to lose), then the whole ones last to first, so
 // a cut-off write always leaves a whole copy, old or new, while there was one.
 func ubootOrder(e *Disk) ([]int64, error) {
@@ -1140,17 +1266,37 @@ func ubootOrder(e *Disk) ([]int64, error) {
 	return append(bad, good...), nil
 }
 
-// writeUboot writes U-Boot's copies in ubootOrder, one at a time and each
-// checked, then checks the whole loader.
-func writeUboot(p *Progress, sd, e *Disk, sha string) error {
-	copySectors := int64(TrustStart-UbootStart) / ubootCopies
-	order, err := ubootOrder(e)
-	if err != nil {
-		return err
+// writeLoaderParts brings the differing parts of the eMMC's loader to the SD
+// card's, each checked, then checks the whole loader. The order keeps a
+// cut-off update startable where the layout allows it: the trust's second
+// half before its first (the trust holds two copies there), U-Boot's copies in
+// ubootOrder, the idbloader last. With a torn idbloader the console starts
+// from the SD card, and running the update again mends it.
+func writeLoaderParts(p *Progress, sd, e *Disk, sha string, parts loaderParts) error {
+	if parts.trust {
+		mid := TrustStart + int64(LoaderEnd-TrustStart)/2
+		for i, s := range []span{{mid, LoaderEnd}, {TrustStart, mid}} {
+			if _, err := copySpan(p, fmt.Sprintf("trust copy %d", 2-i), sd, s, e, s); err != nil {
+				return err
+			}
+		}
 	}
-	for _, i := range order {
-		s := span{UbootStart + i*copySectors, UbootStart + (i+1)*copySectors}
-		if _, err := copySpan(p, fmt.Sprintf("U-Boot copy %d", i+1), sd, s, e, s); err != nil {
+	if parts.uboot {
+		copySectors := int64(TrustStart-UbootStart) / ubootCopies
+		order, err := ubootOrder(e)
+		if err != nil {
+			return err
+		}
+		for _, i := range order {
+			s := span{UbootStart + i*copySectors, UbootStart + (i+1)*copySectors}
+			if _, err := copySpan(p, fmt.Sprintf("U-Boot copy %d", i+1), sd, s, e, s); err != nil {
+				return err
+			}
+		}
+	}
+	if parts.idb {
+		s := span{LoaderStart, UbootStart}
+		if _, err := copySpan(p, "idbloader", sd, s, e, s); err != nil {
 			return err
 		}
 	}

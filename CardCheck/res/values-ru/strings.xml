@@ -19,8 +19,8 @@
     <string name="speed_category">Скорость</string>
     <string name="speed_title">Проверить скорость</string>
     <string name="speed_summary">Записывает и читает файл на 256 МБ. Занимает около минуты.</string>
-    <string name="speed_running_write">Запись…</string>
-    <string name="speed_running_read">Чтение…</string>
+    <string name="speed_running_write">Запись</string>
+    <string name="speed_running_read">Чтение</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Запись %1$s, чтение %2$s</string>
     <string name="speed_good">Подходит для любых систем.</string>
@@ -33,13 +33,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Заполняет свободное место (%1$s) тестовыми данными, читает их обратно и удаляет. Поддельная карта, у которой заявленный объём больше реального, эту проверку не пройдёт. Занимает около %2$s.</string>
     <string name="full_summary_unknown_time">Заполняет свободное место (%1$s) тестовыми данными, читает их обратно и удаляет. Поддельная карта, у которой заявленный объём больше реального, эту проверку не пройдёт. На большой карте занимает несколько часов; для точной оценки сначала проверьте скорость.</string>
-    <string name="full_probe">Поиск признаков подделки…</string>
+    <string name="full_probe">Поиск признаков подделки</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Запись тестовых данных: %1$s из %2$s, осталось около %3$s</string>
     <string name="full_reading">Чтение обратно: %1$s из %2$s, осталось около %3$s</string>
     <string name="full_writing_start">Запись тестовых данных: %1$s из %2$s</string>
     <string name="full_reading_start">Чтение обратно: %1$s из %2$s</string>
-    <string name="full_stopping">Остановка и удаление тестовых данных…</string>
+    <string name="full_stopping">Остановка и удаление тестовых данных</string>
     <string name="full_pass">Пройдено. Все %1$s тестовых данных прочитались ровно так, как были записаны. Карта настоящая.</string>
     <string name="full_bad_data">Не пройдено. %1$s тестовых данных прочитались с ошибками, начиная примерно с %2$s. Карта поддельная или повреждена и на самом деле вмещает только около %3$s. Скопируйте с неё игры и возьмите другую карту.</string>
     <string name="full_wraps">Не пройдено. Карта поддельная: примерно после %1$s запись идёт по кругу с её начала, так что на самом деле она вмещает только столько. Не заполняйте её больше этого, а лучше возьмите другую карту.</string>
@@ -105,7 +105,7 @@
     <string name="advice_untested">Проверьте скорость, чтобы узнать, как быстро будут загружаться игры.</string>
     <string name="advice_good">Проблем не найдено.</string>
     <string name="speed_summary_small">Записывает и читает файл 256 МБ, затем малые блоки по 4 КБ. Занимает около минуты и требует 1 ГБ свободного места.</string>
-    <string name="speed_running_small">Проверка малых блоков…</string>
+    <string name="speed_running_small">Проверка малых блоков</string>
     <string name="speed_small">Малые блоки: %1$s чтений и %2$s записей в секунду</string>
     <string name="marks_title">Что означают обозначения на карте</string>
     <string name="marks_text">Class 10, U1 и V10: запись не менее 10 МБ/с. U3 и V30: не менее 30 МБ/с. A1: не менее 1500 малых чтений и 500 малых записей в секунду, что помогает играм с множеством файлов. A2 обещает больше, но эта консоль использует карты A2 как A1.</string>

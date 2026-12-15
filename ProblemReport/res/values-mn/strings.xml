@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_title">Алдааны тайлан</string>
+    <string name="report_summary">Алдаа мэдээлэхдээ илгээх бүртгэлийг SD картанд хадгална</string>
+    <string name="intro">Асуудал гарав уу? Тайлан хадгалаад алдааг мэдээлэхдээ хавсаргана уу. Тайланд одоогийн ба өмнөх асаалтын системийн бүртгэл, гацалтын тайлан, энэ консолын мэдээлэл багтана. Нэг минут орчим үргэлжилнэ.\n\nТохируулах үе зэрэгт энд ирж чадахгүй байна уу? Дурын дэлгэцэд A, B, X, Y-г зэрэг 10 секунд дарна уу.</string>
+    <string name="note_title">Ямар алдаа гарав?</string>
+    <string name="note_hint">Заавал биш. Юу хийж байхад, юу болов?</string>
+    <string name="note_dialog">Алдааг тайлбарлана уу. Тайланд орно.</string>
+    <string name="save_title">Тайлан хадгалах</string>
+    <string name="save_summary">EASYROMS дээрх andr36oid-reports хавтаст хадгална</string>
+    <string name="save_running">%1$s хадгалж байна (алхам %2$d / %3$d)</string>
+    <string name="save_done">Хадгалсан: %1$s</string>
+    <string name="save_done_toast">Тайланг %1$s-д хадгаллаа</string>
+    <string name="save_failed">Хадгалж чадсангүй. %1$s</string>
+    <string name="error_no_storage">Хадгалах EASYROMS хуваалт ч, дотоод Download хавтас ч алга.</string>
+    <string name="error_cant_write">Файл бичиж чадсангүй. Карт дүүрсэн үү?</string>
+    <string name="error_stopped">Тайлан үүсгэж дуусахаас өмнө зогслоо.</string>
+    <string name="error_start">Тайлан үүсгэж эхэлсэнгүй.</string>
+    <string name="step_system">системийн мэдээлэл</string>
+    <string name="step_logcat">Android-ын бүртгэл</string>
+    <string name="step_kernel">цөмийн бүртгэл</string>
+    <string name="step_crashes">гацалтын тайлан</string>
+    <string name="step_power">батерей, унталтын мэдээлэл</string>
+    <string name="step_devices">төхөөрөмж, холболт</string>
+    <string name="step_apps">аппын жагсаалт</string>
+    <string name="step_saving">файл</string>
+    <string name="last_start_title">Өмнөх асаалтын бүртгэл</string>
+    <string name="last_start_crash">Өмнөх асаалт системийн алдаагаар дууссан. Бүртгэлийг хадгалсан бөгөөд тайланд орно.</string>
+    <string name="last_start_kept">Хадгалсан, тайланд орно.</string>
+    <string name="last_start_none">Байхгүй. Зөвхөн дахин асаах үед хадгална. Консол унтарсан эсвэл цэнэг дууссан үед хадгалахгүй.</string>
+    <string name="privacy">Тайланд аппын жагсаалт орно. Wi-Fi сүлжээ, Bluetooth төхөөрөмжийн нэр байж болно. Таны тоглоом, файлыг оруулахгүй. Нийтэд тавихаас өмнө шалгаарай.</string>
+    <string name="channel_name">Алдааны тайлангууд</string>
+    <string name="crash_title">Алдааны дараа консол дахин аслаа</string>
+    <string name="crash_text">Бүртгэл байхад алдааны тайлангаа хадгалаад, юу болсныг тайлбарлан илгээнэ үү.</string>
+    <string name="crash_action">Тайлан хадгалах</string>
+    <string name="qr_title">QR кодоор харуулах</string>
+    <string name="qr_summary">Утасны камерт хамгийн чухал мэдээлэл: бүтээлт, консол, сүүлийн алдаа</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">Сүүлийн алдаанууд</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">Алдааны бүртгэл, tombstone файл, логийн хэсгүүд</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">Сүүлийн 7 хоногт бүртгэгдсэн алдаа байхгүй.</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">Энэ алдааны бүртгэл одоо боломжгүй.</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">QR кодыг харуулах</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">Асах хугацаа</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">Эхний асах хугацааг хэмжиж байна.</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s %2$.1f секундэд асав.</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s %2$.1f секундэд асав. Сүүлийн дундаж: %3$.1f секунд.</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">Асах хугацаа удаан байна. %1$s %2$.1f секунд зарцуулав. Сүүлийн дундаж: %3$.1f секунд.</string>
+</resources>

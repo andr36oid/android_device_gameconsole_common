@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">初期値</string>
+    <string name="cx_play">今日のプレイ時間</string>
+    <string name="cx_breaks">休憩のお知らせ</string>
+    <string name="cx_parental">ペアレンタルコントロール</string>
+    <string name="cx_pin">PIN が必要</string>
+    <plurals name="cx_minutes"><item quantity="other">%d 分</item></plurals>
+</resources>

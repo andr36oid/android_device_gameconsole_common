@@ -22,10 +22,10 @@ static bool teardown_stat(pid_t pid, struct teardown_process *process) {
     const char *end = strrchr(data, ')');
     if (!begin || !end || end <= begin) return false;
     int threads;
-    if (sscanf(end + 1, " %c %d"                  /* state and PPid (3–4) */
-               " %*s %*s %*s %*s %*s"             /* 5–9 */
-               " %*s %*s %*s %*s %*s"             /* 10–14 */
-               " %*s %*s %*s %*s %*s"             /* 15–19 */
+    if (sscanf(end + 1, " %c %d"                  /* state and PPid (3-4) */
+               " %*s %*s %*s %*s %*s"             /* 5-9 */
+               " %*s %*s %*s %*s %*s"             /* 10-14 */
+               " %*s %*s %*s %*s %*s"             /* 15-19 */
                " %d %*s %llu", &process->state,    /* threads and start (20, 22) */
                &process->parent, &threads, &process->start) != 4) return false;
     if (process->state == 'X' || (process->state == 'Z' && threads <= 1)) return false;

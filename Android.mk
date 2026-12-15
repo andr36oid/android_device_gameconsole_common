@@ -37,11 +37,6 @@ EXECUTABLES.remove-Telecom.OVERRIDES := Telecom
 include $(BUILD_PHONY_PACKAGE)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE                         := remove-Bluetooth
-EXECUTABLES.remove-Bluetooth.OVERRIDES := Bluetooth
-include $(BUILD_PHONY_PACKAGE)
-
-include $(CLEAR_VARS)
 LOCAL_MODULE                         := remove-Traceur
 EXECUTABLES.remove-Traceur.OVERRIDES := Traceur
 include $(BUILD_PHONY_PACKAGE)
@@ -250,5 +245,6 @@ include $(BUILD_PHONY_PACKAGE)
 # if some modules are built directly from this directory (not subdirectories),
 # their rules should be written here.
 
-include $(call all-makefiles-under,$(LOCAL_PATH))
+include $(call all-makefiles-under,$(LOCAL_PATH)) \
+    $(LOCAL_PATH)/PortMaster/native/panvk/Android.mk
 

@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nLigado</string>
     <string name="av_chip_off">%1$s\nDesligado</string>
     <string name="av_sound_title">Teste de som</string>
-    <string name="av_sound_body">Uma melodia curta está a ser reproduzida em loop. Ouves a música?</string>
-    <string name="av_sound_playing">A música está a ser reproduzida…</string>
-    <string name="av_sound_opt_speaker">Sim – pelo altifalante</string>
-    <string name="av_sound_opt_hp">Sim – pelos auscultadores (liga-os)</string>
+    <string name="av_sound_opt_speaker">Sim - pelo altifalante</string>
+    <string name="av_sound_opt_hp">Sim - pelos auscultadores (liga-os)</string>
     <string name="av_sound_opt_none">Nenhum som</string>
     <string name="av_sound_skip">Ignorar este teste</string>
     <string name="av_sound_replay_hint">Y reproduz a melodia novamente</string>
-    <string name="av_sound_speaker_ok">Ótimo – o som está a funcionar.</string>
+    <string name="av_sound_speaker_ok">Ótimo - o som está a funcionar.</string>
     <string name="av_sound_hp_prompt">Liga os auscultadores. Escolhe \"Estou a ouvir\" quando a música sair por eles.</string>
     <string name="av_sound_hp_hear">Estou a ouvir</string>
     <string name="av_sound_hp_still">Ainda sem som</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Sim, estou a ouvir</string>
     <string name="av_sound_hear_no">Ainda nada</string>
     <string name="av_sound_left_default">O som foi deixado no padrão. Podes alterá-lo mais tarde em Definições › Sistema › Ajustes do kernel.</string>
+    <string name="av_sound_body">Uma melodia curta permite testar o altifalante e a saída de auscultadores. O som só começa quando iniciar o teste.</string>
+    <string name="av_sound_playing">A tocar. Consegue ouvir?</string>
+    <string name="av_sound_ready">Pode começar quando quiser.</string>
+    <string name="av_sound_play">Tocar a melodia de teste</string>
+    <string name="av_sound_play_again">Tocar de novo</string>
 </resources>

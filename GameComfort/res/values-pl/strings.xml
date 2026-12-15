@@ -105,7 +105,7 @@
     <string name="ra_repair_apply">Zastosuj wybrane naprawy</string>
     <string name="ra_repair_restore">Przywróć kopię zapasową</string>
     <string name="ra_repair_restore_about">Przywraca pliki zapisane przed naprawą. Przywracanie jest odrzucane, jeśli później edytowano te pliki. Najpierw wyjdź z RetroArch.</string>
-    <string name="ra_repair_wait">Oczekiwanie na usługę konfiguracji… Nie uruchamiaj RetroArch.</string>
+    <string name="ra_repair_wait">Oczekiwanie na usługę konfiguracji. Nie uruchamiaj RetroArch.</string>
     <string name="ra_repair_ready">Podgląd gotowy. Anulowanie nie zmieni ustawień.</string>
     <string name="ra_repair_applied">Zastosowano wybrane naprawy. Kopia zapasowa jest dostępna przez Przywróć kopię zapasową.</string>
     <string name="ra_repair_restored">Przywrócono kopię zapasową.</string>
@@ -114,4 +114,11 @@
     <string name="ra_repair_backup">Kopia zapasowa już istnieje. Przywróć ją przed wykonaniem kolejnej naprawy.</string>
     <string name="ra_repair_error">Nie udało się ukończyć żądania. Sprawdź, czy RetroArch ma konfigurację globalną, używa domyślnego katalogu nadpisań i jest zamknięty. Przywracanie wymaga również istniejącej kopii zapasowej oraz niezmienionych naprawionych plików. Kopia utworzona przed nieudaną próbą zapisu zostaje zachowana do odzyskiwania.</string>
     <string name="ra_repair_timeout">Usługa konfiguracji jeszcze nie odpowiedziała. Żądanie może nadal czekać w kolejce; nie uruchamiaj RetroArch i sprawdź ponownie później.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Zostało około %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Pełne za około %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi wyłączone w grach</string>
+    <string name="wifi_off_in_games_summary">Oszczędza baterię. Wi-Fi wraca w launcherze i zostaje włączone, gdy działa Remote Control, Cast lub hotspot.</string>
 </resources>

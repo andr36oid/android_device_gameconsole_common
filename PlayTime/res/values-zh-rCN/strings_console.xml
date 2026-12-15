@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_play">今日游戏时长</string>
+    <string name="cx_breaks">休息提醒</string>
+    <string name="cx_parental">家长控制</string>
+    <string name="cx_pin">需要 PIN 码</string>
+    <plurals name="cx_minutes"><item quantity="other">%d 分钟</item></plurals>
+</resources>

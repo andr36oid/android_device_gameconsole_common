@@ -1,0 +1,12 @@
+chdman - MAME Compressed Hunks of Data (CHD) manager, version 0.238
+
+Source: https://github.com/charlesthobe/chdman commit 64e7213 (a standalone build of
+MAME's chdman, https://github.com/mamedev/mame), built for Android arm64 with the
+change in android-link.patch (link Android's liblog instead of pthread and util).
+
+MAME's chdman and its support code are BSD-3-Clause; some included files are
+GPL-2.0-or-later, LGPL-2.1-or-later, MIT or CC0, so the program as a whole is
+distributed under the GNU General Public License, version 2 or later.
+Bundled libraries: zlib (zlib license), LZMA SDK (public domain), libFLAC
+(BSD-3-Clause, Xiph), expat (MIT), utf8proc (MIT), nanosvg (zlib license).
+Full license texts: https://github.com/mamedev/mame/blob/master/COPYING

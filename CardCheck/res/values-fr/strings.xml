@@ -22,8 +22,8 @@
     <string name="speed_category">Vitesse</string>
     <string name="speed_title">Tester la vitesse</string>
     <string name="speed_summary">Écrit et lit un fichier de 256 Mo. Dure environ une minute.</string>
-    <string name="speed_running_write">Écriture…</string>
-    <string name="speed_running_read">Lecture…</string>
+    <string name="speed_running_write">Écriture</string>
+    <string name="speed_running_read">Lecture</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Écriture %1$s, lecture %2$s</string>
     <string name="speed_good">Convient à tous les systèmes.</string>
@@ -37,13 +37,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Remplit l\'espace libre (%1$s) avec des données de test, les relit toutes puis les supprime. Une fausse carte qui annonce plus d\'espace qu\'elle n\'en a échoue à ce test. Dure environ %2$s.</string>
     <string name="full_summary_unknown_time">Remplit l\'espace libre (%1$s) avec des données de test, les relit toutes puis les supprime. Une fausse carte qui annonce plus d\'espace qu\'elle n\'en a échoue à ce test. Dure des heures sur une grande carte ; testez d\'abord la vitesse pour une meilleure estimation.</string>
-    <string name="full_probe">Recherche de signes de fausse carte…</string>
+    <string name="full_probe">Recherche de signes de fausse carte</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Écriture des données de test : %1$s sur %2$s, reste environ %3$s</string>
     <string name="full_reading">Relecture : %1$s sur %2$s, reste environ %3$s</string>
     <string name="full_writing_start">Écriture des données de test : %1$s sur %2$s</string>
     <string name="full_reading_start">Relecture : %1$s sur %2$s</string>
-    <string name="full_stopping">Arrêt et suppression des données de test…</string>
+    <string name="full_stopping">Arrêt et suppression des données de test</string>
 
     <string name="full_pass">Réussi. Toutes les données de test (%1$s) ont été relues telles qu\'écrites. Cette carte est authentique.</string>
     <string name="full_bad_data">Échec. %1$s de données de test ont été relues avec des erreurs, à partir d\'environ %2$s. La carte est fausse ou endommagée et ne contient réellement qu\'environ %3$s. Copiez vos jeux ailleurs et utilisez une autre carte.</string>
@@ -101,7 +101,7 @@
     <string name="advice_untested">Testez la vitesse pour savoir à quelle vitesse les jeux chargeront.</string>
     <string name="advice_good">Aucun problème détecté.</string>
     <string name="speed_summary_small">Écrit et lit un fichier de 256 Mo, puis de petits blocs de 4 Ko. Prend environ une minute et nécessite 1 Go d\'espace libre.</string>
-    <string name="speed_running_small">Test des petits blocs…</string>
+    <string name="speed_running_small">Test des petits blocs</string>
     <string name="speed_small">Petits blocs : %1$s lectures et %2$s écritures par seconde</string>
     <string name="marks_title">Que signifient les marques sur une carte ?</string>
     <string name="marks_text">Classe 10, U1 et V10 : au moins 10 Mo/s en écriture. U3 et V30 : au moins 30 Mo/s. A1 : au moins 1500 petites lectures et 500 petites écritures par seconde, utile aux jeux composés de nombreux fichiers. A2 promet plus, mais cette console utilise les cartes A2 comme des A1.</string>

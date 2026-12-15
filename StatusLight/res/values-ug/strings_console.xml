@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_light">ھالەت چىرىغى</string>
+    <string name="cx_hardware">قاتتىق دېتال</string>
+    <string name="cx_follow">توكدانغا ئەگەش</string>
+    <string name="cx_keep">ئويغاق چاغدىكىدەك</string>
+    <string name="cx_custom">خاس</string>
+    <string name="cx_battery">توكدان رەڭگى</string>
+    <string name="cx_charge_full">قاچىلاش / تولۇق</string>
+</resources>

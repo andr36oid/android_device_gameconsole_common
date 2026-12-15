@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- No GNSS chip, no network location provider, no cell radio. -->
+    <unavailable-feature name="android.hardware.location" />
+    <unavailable-feature name="android.hardware.location.gps" />
+    <unavailable-feature name="android.hardware.location.network" />
+</permissions>

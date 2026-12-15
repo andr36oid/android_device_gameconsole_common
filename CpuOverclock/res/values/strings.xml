@@ -90,7 +90,7 @@ Based on R36 Tuner Next by zenmode-adri.</string>
     <string name="tile_label">CPU overclock</string>
     <string name="tile_off">Off</string>
     <string name="gpu_tile_label">GPU overclock</string>
-    <string name="ram_tile_label">Memory overclock</string>
+    <string name="ram_tile_label">RAM clock</string>
     <string name="tile_added_gpu">GPU Overclocking Quick Tile added to the notification shade</string>
     <string name="tile_added_ram">Memory Overclocking Quick Tile added to the notification shade</string>
 
@@ -119,7 +119,7 @@ Based on R36 Tuner Next by zenmode-adri.</string>
     <!-- TODO translate -->
     <string name="game_affinity_title">Pin game to dedicated cores</string>
     <!-- TODO translate -->
-    <string name="game_affinity_summary">Experimental: keep RetroArch or PPSSPP on cores 2–3 and background work and selected device interrupts on 0–1, then restore. All four cores are identical; any gain comes from less contention and is uncertain.</string>
+    <string name="game_affinity_summary">Experimental: keep RetroArch or PPSSPP on cores 2-3 and background work and selected device interrupts on 0-1, then restore. All four cores are identical; any gain comes from less contention and is uncertain.</string>
 
     <!-- Performance dashboard (home) -->
     <string name="perf_subtitle">How your console runs games</string>

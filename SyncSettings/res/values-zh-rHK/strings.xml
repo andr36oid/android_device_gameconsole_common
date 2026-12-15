@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_title">同步</string>
+    <string name="sync_summary">與遊戲系統共享遊戲庫及 RetroArch 設定</string>
+    <string name="sync_master">與遊戲系統同步遊戲庫</string>
+    <string name="sync_master_summary">在啟動器與 EmulationStation 之間同步收藏、遊玩記錄和遊戲封面。</string>
+    <string name="sync_what">同步內容</string>
+    <string name="sync_favorite">收藏</string>
+    <string name="sync_playcount">遊玩次數</string>
+    <string name="sync_lastplayed">上次遊玩</string>
+    <string name="sync_desc">簡介</string>
+    <string name="sync_art">遊戲封面</string>
+    <string name="sync_when">同步時間</string>
+    <string name="sync_on_session">每次離開遊戲系統後</string>
+    <string name="sync_at_boot">啟動時</string>
+    <string name="sync_retroarch_category">RetroArch</string>
+    <string name="sync_retroarch">共享 RetroArch 設定</string>
+    <string name="sync_retroarch_summary">共享核心選項和影片設定。由於兩個系統的控制器配置不同，按鍵對應不會共享。</string>
+    <string name="sync_footer">請先關閉 EmulationStation，才可同步。同步期間，啟動器可能會短暫重新啟動。</string>
+</resources>

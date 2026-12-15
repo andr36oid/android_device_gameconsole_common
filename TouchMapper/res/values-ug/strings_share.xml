@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_category">SD كارتا</string>
+    <string name="share_export">ئورۇنلاشتۇرۇشنى SD كارتىغا ساقلا</string>
+    <string name="share_export_summary">بارلىق ئورۇنلاشتۇرۇشنى EASYROMS دىكى touchmap قىسقۇچىغا كۆچۈرىدۇ. يېڭى سىستېما تەسۋىرى ئورناتسىڭىزمۇ قالىدۇ، باشقىلار بىلەن ئورتاقلىشالايسىز.</string>
+    <string name="share_import">ئورۇنلاشتۇرۇشنى SD كارتىدىن يۈكلە</string>
+    <string name="share_import_summary">EASYROMS دىكى touchmap قىسقۇچىدىن ئورۇنلاشتۇرۇشلارنى قوشىدۇ. ئورۇنلاشتۇرۇشى بار ئەپ ئۆزىنىڭكىنى ساقلايدۇ.</string>
+    <string name="share_working">كۆچۈرۈۋاتىدۇ</string>
+    <string name="share_exported">ساقلانغان ئورۇنلاشتۇرۇش: %1$d\nقىسقۇچ: EASYROMS/touchmap</string>
+    <string name="share_imported">يېڭى ئورۇنلاشتۇرۇش: %1$d\nئۆزىنىڭكىنى ساقلىغان ئەپ: %2$d\nئىشلەتكىلى بولمىغان ھۆججەت: %3$d</string>
+    <string name="share_error_nocard">EASYROMS يوق. SD كارتىنى تەكشۈرۈپ، قايتا سىناڭ.</string>
+    <string name="share_error_none">تېخى ساقلايدىغان ئورۇنلاشتۇرۇش يوق.</string>
+    <string name="share_error_empty">ئورۇنلاشتۇرۇش تېپىلمىدى. .json ھۆججەتلىرىنى EASYROMS دىكى touchmap قىسقۇچىغا قويۇپ، قايتا سىناڭ.</string>
+    <string name="share_error_failed">ئىشلىمىدى. قايتا سىناڭ.</string>
+</resources>

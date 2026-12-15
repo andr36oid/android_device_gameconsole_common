@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_play">بۈگۈنكى ئويۇن ۋاقتى</string>
+    <string name="cx_breaks">دەم ئېلىش ئەسكەرتمىسى</string>
+    <string name="cx_parental">ئاتا-ئانا كونتروللۇقى</string>
+    <string name="cx_pin">PIN كېرەك</string>
+    <plurals name="cx_minutes">
+        <item quantity="one">%d مىنۇت</item>
+        <item quantity="other">%d مىنۇت</item>
+    </plurals>
+</resources>

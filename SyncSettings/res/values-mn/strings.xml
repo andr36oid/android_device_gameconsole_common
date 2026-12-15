@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_title">Синк</string>
+    <string name="sync_summary">Тоглоомын системтэй сан, RetroArch тохиргоогоо хуваалцах</string>
+    <string name="sync_master">Тоглоомын системтэй сангаа синк хийх</string>
+    <string name="sync_master_summary">Дуртай тоглоом, тоглосон түүх, нүүр зургийг нүүр дэлгэц ба EmulationStation хооронд тааруулна.</string>
+    <string name="sync_what">Синк хийх зүйлс</string>
+    <string name="sync_favorite">Дуртай</string>
+    <string name="sync_playcount">Тоглосон тоо</string>
+    <string name="sync_lastplayed">Сүүлд тоглосон</string>
+    <string name="sync_desc">Тайлбар</string>
+    <string name="sync_art">Хайрцгийн нүүр</string>
+    <string name="sync_when">Хэзээ</string>
+    <string name="sync_on_session">Тоглоомын системээс гарах бүрд</string>
+    <string name="sync_at_boot">Асаахад</string>
+    <string name="sync_retroarch_category">RetroArch</string>
+    <string name="sync_retroarch">RetroArch тохиргоог хуваалцах</string>
+    <string name="sync_retroarch_summary">Цөмийн сонголт, дүрсний тохиргоог хуваалцана. Хоёр систем удирдлагаа өөрөөр оноодог тул товчийн тохиргоог хуваалцахгүй.</string>
+    <string name="sync_footer">Синк хийхэд EmulationStation хаалттай байх ёстой. Нүүр дэлгэц түр дахин асаж магадгүй.</string>
+</resources>

@@ -107,7 +107,7 @@
     <string name="ra_repair_apply">Appliquer les réparations sélectionnées</string>
     <string name="ra_repair_restore">Restaurer la sauvegarde</string>
     <string name="ra_repair_restore_about">Restaure les fichiers enregistrés avant la réparation. La restauration est refusée si ces fichiers ont été modifiés ensuite. Quitte d’abord RetroArch.</string>
-    <string name="ra_repair_wait">En attente du service de configuration… Garde RetroArch fermé.</string>
+    <string name="ra_repair_wait">En attente du service de configuration. Garde RetroArch fermé.</string>
     <string name="ra_repair_ready">Aperçu prêt. Annuler laisse tes réglages inchangés.</string>
     <string name="ra_repair_applied">Réparations sélectionnées appliquées. La sauvegarde est disponible avec Restaurer la sauvegarde.</string>
     <string name="ra_repair_restored">Sauvegarde restaurée.</string>
@@ -116,4 +116,11 @@
     <string name="ra_repair_backup">Une sauvegarde existe déjà. Restaure-la avant d’effectuer une autre réparation.</string>
     <string name="ra_repair_error">Impossible de terminer la demande. Vérifie que RetroArch possède une configuration globale, utilise le répertoire de remplacement par défaut et est fermé. La restauration nécessite également une sauvegarde existante et des fichiers réparés inchangés. Toute sauvegarde créée avant une écriture échouée est conservée pour récupération.</string>
     <string name="ra_repair_timeout">Le service de configuration n’a pas encore répondu. La demande est peut-être toujours en attente ; garde RetroArch fermé et vérifie à nouveau plus tard.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Environ %1$s restantes</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Pleine dans environ %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi désactivé dans les jeux</string>
+    <string name="wifi_off_in_games_summary">Économise la batterie. Le Wi-Fi revient dans le lanceur et reste activé pendant l\'utilisation de Remote Control, Cast ou du point d\'accès.</string>
 </resources>

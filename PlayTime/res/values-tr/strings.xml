@@ -53,7 +53,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">PIN kodu girilmeden <xliff:g id="time">%1$s</xliff:g> sonra konsolu kapat</string>
     <string name="parental_shutdown_never">Süre doldu sayfası açık kalsın</string>
-    <string name="parental_refill_custom">Özel…</string>
+    <string name="parental_refill_custom">Özel</string>
     <string name="parental_refill_custom_title">Dinlenme süresi</string>
     <string name="parental_allowed">İzin verilen uygulamalar</string>
     <string name="parental_allowed_none">Yok. Burada seçilen uygulamalar oyun süresini harcamaz ve süre dolduğunda da açık kalır, örneğin öğrenme uygulamaları.</string>

@@ -65,7 +65,7 @@ final class BackgroundApps {
     }
 
     /** Blocking binder calls, keep off the main thread. Returns the number of apps closed. */
-    private static int close(Context context, String game) {
+    static int close(Context context, String game) {
         final IActivityTaskManager atm = ActivityTaskManager.getService();
         final int userId = ActivityManager.getCurrentUser();
         final List<TaskInfo> tasks = new ArrayList<>();
@@ -123,6 +123,40 @@ final class BackgroundApps {
             }
         }
         return closed.size();
+    }
+
+    /**
+     * Settings apps that have nothing to do once they are left, by the name of their process.
+     * Remote Control has a service while it is on.
+     */
+    private static final ArraySet<String> HELPERS = new ArraySet<>(new String[] {
+            "org.andr36oid.batterydetails", "org.andr36oid.bioscheck",
+            "org.andr36oid.buttonmapper", "org.andr36oid.cpuoverclock",
+            "org.andr36oid.kerneltweaks", "org.andr36oid.look", "org.andr36oid.remotecontrol",
+            "org.andr36oid.savebackup",
+            "org.andr36oid.subsystemsetup"});
+
+    /** The launcher has been idle for a while: the settings apps Android keeps for later go. */
+    static int closeHelpers(Context context) {
+        final ActivityManager am = context.getSystemService(ActivityManager.class);
+        final ArraySet<String> busy = new ArraySet<>();
+        for (ActivityManager.RunningServiceInfo service
+                : am.getRunningServices(Integer.MAX_VALUE)) {
+            busy.add(service.process);
+        }
+        int closed = 0;
+        for (ActivityManager.RunningAppProcessInfo app : am.getRunningAppProcesses()) {
+            // A sync started by hand ends with the page of Save backup, not with leaving it
+            final int from = "org.andr36oid.savebackup".equals(app.processName)
+                    ? ActivityManager.PROCESS_STATE_CACHED_RECENT
+                    : ActivityManager.PROCESS_STATE_LAST_ACTIVITY;
+            if (HELPERS.contains(app.processName) && !busy.contains(app.processName)
+                    && app.processState >= from) {
+                am.killBackgroundProcesses(app.processName);
+                closed++;
+            }
+        }
+        return closed;
     }
 
     private static ComponentName component(TaskInfo task) {

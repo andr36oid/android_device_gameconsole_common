@@ -15,8 +15,8 @@ import java.util.Map;
 
 public class SyncSettingsFragment extends PreferenceFragment {
 
-    private static final String MASTER = "persist.andr36oid.subsystem_autosync";
-    private static final String PREFIX = "persist.andr36oid.sync.";
+    static final String MASTER = "persist.andr36oid.subsystem_autosync";
+    static final String PREFIX = "persist.andr36oid.sync.";
     private final Map<String, SwitchPreference> mRows = new LinkedHashMap<>();
 
     @Override
@@ -60,10 +60,14 @@ public class SyncSettingsFragment extends PreferenceFragment {
         }
     }
 
-    private boolean enabled(String prop) {
+    static boolean enabled(String prop) {
         final String value = SystemProperties.get(prop, "");
         return (PREFIX + "retroarch").equals(prop) ? "1".equals(value) : !"0".equals(value);
     }
+
+    static void choose(String prop,boolean on) {SystemProperties.set(prop,on?"1":"0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.syncsettings.launcher"), null);
+}
 
     private PreferenceCategory category(PreferenceScreen screen, int title) {
         final PreferenceCategory group = new PreferenceCategory(getActivity());
@@ -80,7 +84,7 @@ public class SyncSettingsFragment extends PreferenceFragment {
         row.setTitle(title);
         row.setChecked(enabled(prop));
         row.setOnPreferenceChangeListener((p, value) -> {
-            SystemProperties.set(prop, (Boolean) value ? "1" : "0");
+            choose(prop,(Boolean)value);
             return true;
         });
         group.addPreference(row);

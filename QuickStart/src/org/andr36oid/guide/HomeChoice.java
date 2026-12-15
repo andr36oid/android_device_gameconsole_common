@@ -10,7 +10,6 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Process;
-import android.os.SystemProperties;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
@@ -20,13 +19,12 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * The two home screens a build can ship, Daijishou and our launcher, and the user's choice.
+ * The home screen. The image ships one, Yasaburō; Android's Settings > Apps > Default apps >
+ * Home app is there for people who install another one.
  *
- * <p>The setup wizard's "Choose your home screen" page writes the choice down
- * ({@link #SETTING_HOME}, {@link #SETTING_REMOVE_OTHER}). It is applied here when the first
- * start is over: by {@link FirstStart#finish} after the tutorial, or by {@link #applyOnce}
- * when there was no first-start launcher. Settings > Apps &amp; notifications > Home screen
- * ({@link HomeScreenActivity}) changes it later.
+ * <p>The home role goes to {@link #chosen} when the first start is over: by
+ * {@link FirstStart#finish} after the tutorial, or by {@link #applyOnce} when there was no
+ * first-start launcher.
  *
  * <p>Two rules keep the console from ever showing Android's "which home app?" question or
  * having no home app:
@@ -34,33 +32,23 @@ import java.util.function.Consumer;
  * <li>A home activity is only switched on after the preferred home entry already lists it
  * ({@link #enableHome}). Android drops the "always use" entry when a new home app shows up
  * that it doesn't list, and would ask until the role controller catches up.
- * <li>The other home screen is only removed when the chosen one holds the home role and its
- * home activity is on ({@link #removeOther}). The chosen one is never removed.
+ * <li>The home role only goes to an installed app with a home activity, and Yasaburō is the
+ * fallback: a home that went away is never chosen.
  * </ul>
- *
- * <p>"Remove" is Android's uninstall for this user of a system app (the same as
- * {@code pm uninstall --user 0}): the app's data goes and it disappears from the app list, the
- * APK stays on /system, and {@link #restore} (the same as {@code pm install-existing}) brings
- * it back, empty.
  */
 final class HomeChoice {
 
     private static final String TAG = "HomeChoice";
 
-    static final String DAIJISHOU = "com.magneticchen.daijishou";
-    static final ComponentName DAIJISHOU_HOME = new ComponentName(DAIJISHOU,
-            "com.magneticchen.daijishou.activities.BootstrapActivity");
+    static final String YASABURO = "org.andr36oid.yasaburo";
+    static final ComponentName YASABURO_HOME = new ComponentName(
+            YASABURO, "org.andr36oid.yasaburo.HomeActivity");
 
     /**
-     * Our launcher's home activity (package/class), set by the build that ships it
-     * (apps/Andr36oidLauncher in this repo), empty otherwise. The one place that knows its id.
+     * The home app's package, written by the setup wizard of older images (Daijishou or
+     * Simple UI). Only used while that app is still installed.
      */
-    private static final String PROP_LAUNCHER_HOME = "ro.andr36oid.launcher_home";
-
-    /** Written by the setup wizard: the chosen home app's package. */
     static final String SETTING_HOME = "andr36oid_home";
-    /** Written by the setup wizard: 1 = remove the other home screen after the first start. */
-    static final String SETTING_REMOVE_OTHER = "andr36oid_home_remove_other";
 
     private static final String PREFS = "guide";
     private static final String PREF_APPLIED = "home_choice_applied";
@@ -69,63 +57,6 @@ final class HomeChoice {
     private static final String SETUP_WIZARD_PACKAGE = "org.lineageos.setupwizard";
 
     private HomeChoice() {
-    }
-
-    /** Our launcher's home activity, or null if this build doesn't ship it. */
-    static ComponentName launcherHome() {
-        return ComponentName.unflattenFromString(SystemProperties.get(PROP_LAUNCHER_HOME, ""));
-    }
-
-    /** Whether this build ships two home screens to choose from. */
-    static boolean hasChoice() {
-        return launcherHome() != null;
-    }
-
-    /**
-     * Whether the home screen is (or, during the setup, will be) our launcher rather than
-     * Daijishou, for the guide's texts.
-     */
-    static boolean isSimpleUi(Context context) {
-        return hasChoice() && !DAIJISHOU.equals(chosen(context));
-    }
-
-    /**
-     * Whether Daijishou is there to open from the app list: installed, and not about to be
-     * removed because the user asked for that in the setup wizard.
-     */
-    static boolean keepsDaijishou(Context context) {
-        return isInstalled(context, DAIJISHOU) && Settings.Global.getInt(
-                context.getContentResolver(), SETTING_REMOVE_OTHER, 0) == 0;
-    }
-
-    /** Daijishou's and, if shipped, our launcher's home activity. */
-    static List<ComponentName> ourHomes() {
-        final List<ComponentName> homes = new ArrayList<>();
-        homes.add(DAIJISHOU_HOME);
-        final ComponentName launcher = launcherHome();
-        if (launcher != null) {
-            homes.add(launcher);
-        }
-        return homes;
-    }
-
-    static ComponentName homeOf(String packageName) {
-        for (ComponentName home : ourHomes()) {
-            if (home.getPackageName().equals(packageName)) {
-                return home;
-            }
-        }
-        return null;
-    }
-
-    /** The other one of our two home screens, null if there is only one. */
-    static String otherOf(String packageName) {
-        for (ComponentName home : ourHomes()) {
-            if (!home.getPackageName().equals(packageName)) {
-                return home.getPackageName();
-            }
-        }
-        return null;
     }
 
     /** Installed for this user. A removed one is still on /system, but not installed. */
@@ -139,15 +70,25 @@ final class HomeChoice {
         }
     }
 
-    /** On the system partition, installed for this user or removed. */
-    static boolean isShipped(Context context, String packageName) {
-        try {
-            context.getPackageManager().getApplicationInfo(packageName,
-                    PackageManager.MATCH_UNINSTALLED_PACKAGES);
-            return true;
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
+    /**
+     * The home activity of a package, also a switched-off one, or null if it has none.
+     * Yasaburō's is its HOME alias, never its app-list entry.
+     */
+    static ComponentName homeOf(Context context, String packageName) {
+        if (YASABURO.equals(packageName)) {
+            return YASABURO_HOME;
         }
+        final List<ResolveInfo> infos = context.getPackageManager().queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                        .setPackage(packageName),
+                PackageManager.MATCH_DISABLED_COMPONENTS
+                        | PackageManager.MATCH_DIRECT_BOOT_AWARE
+                        | PackageManager.MATCH_DIRECT_BOOT_UNAWARE);
+        if (infos.isEmpty()) {
+            return null;
+        }
+        return new ComponentName(infos.get(0).activityInfo.packageName,
+                infos.get(0).activityInfo.name);
     }
 
     /** The package holding the home role now, or null. */
@@ -163,45 +104,41 @@ final class HomeChoice {
     }
 
     /**
-     * The home app to use when the first start is over: the one chosen in the wizard if it's
-     * still there; without a choice (the page wasn't shown, or the console was set up before
-     * this build) the home app the user has now, else Daijishou, else our launcher.
+     * The home app to use when the first start is over: one an older setup wizard stored, if
+     * it's still installed with a home activity; else the home app the user has now (one
+     * picked in Android's default-app settings, also a third-party one), if it's a real one;
+     * else Yasaburō.
      */
     static String chosen(Context context) {
-        final String choice = Settings.Global.getString(context.getContentResolver(),
+        final String stored = Settings.Global.getString(context.getContentResolver(),
                 SETTING_HOME);
-        if (!TextUtils.isEmpty(choice) && homeOf(choice) != null
-                && isInstalled(context, choice)) {
-            return choice;
+        if (!TextUtils.isEmpty(stored) && isInstalled(context, stored)
+                && homeOf(context, stored) != null) {
+            return stored;
         }
         final String now = currentHome(context);
         if (now != null && !FirstStart.LAUNCHER_PACKAGE.equals(now)
                 && !SETUP_WIZARD_PACKAGE.equals(now) && !SETTINGS_PACKAGE.equals(now)
-                && isInstalled(context, now)) {
+                && !"android".equals(now) && isInstalled(context, now)
+                && homeOf(context, now) != null) {
             return now;
         }
-        for (ComponentName home : ourHomes()) {
-            if (isInstalled(context, home.getPackageName())) {
-                return home.getPackageName();
-            }
-        }
-        return DAIJISHOU;
+        return YASABURO;
     }
 
     /**
-     * Switches on the home activities of our home screens that are installed, the chosen one
-     * first. Before an extra one comes on, the preferred home entry is written with it in the
-     * list, so Android doesn't ask which home app to use (see the class comment).
+     * Switches on the chosen home app's home activity, then Yasaburō's if it's another one.
+     * Before Yasaburō's comes on next to it, the preferred home entry is written with it in
+     * the list, so Android doesn't ask which home app to use (see the class comment).
      */
     static void showHomes(Context context, String chosen) {
-        final ComponentName chosenHome = homeOf(chosen);
+        final ComponentName chosenHome = isInstalled(context, chosen)
+                ? homeOf(context, chosen) : null;
         if (chosenHome != null) {
             enableHome(context, chosenHome, null);
         }
-        for (ComponentName home : ourHomes()) {
-            if (!home.equals(chosenHome) && isInstalled(context, home.getPackageName())) {
-                enableHome(context, home, chosenHome);
-            }
+        if (!YASABURO_HOME.equals(chosenHome) && isInstalled(context, YASABURO)) {
+            enableHome(context, YASABURO_HOME, chosenHome);
         }
     }
 
@@ -213,14 +150,20 @@ final class HomeChoice {
     static void enableHome(Context context, ComponentName home, ComponentName preferred) {
         final PackageManager pm = context.getPackageManager();
         try {
-            if (pm.getComponentEnabledSetting(home)
-                    != PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
+            final int state = pm.getComponentEnabledSetting(home);
+            // Yasaburō's alias is switched on for good, so it also comes on with an APK
+            // whose manifest has it off
+            if (state != PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    && !(home.equals(YASABURO_HOME)
+                            && state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)) {
                 return;
             }
-            if (preferred != null) {
-                preferAhead(context, preferred, home);
+            if (preferred != null && !preferAhead(context, preferred, home)) {
+                return;
             }
-            pm.setComponentEnabledSetting(home, PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
+            pm.setComponentEnabledSetting(home, home.equals(YASABURO_HOME)
+                            ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                            : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
                     PackageManager.DONT_KILL_APP);
         } catch (RuntimeException e) {
             Log.w(TAG, "Couldn't switch on " + home.flattenToShortString(), e);
@@ -229,10 +172,10 @@ final class HomeChoice {
 
     /**
      * Writes the "always use" home entry for {@code preferred}, listing today's home
-     * activities plus {@code extra}, which is about to come (switched on or brought back).
+     * activities plus {@code extra}, which is about to come (switched on).
      * What the role controller writes itself (PreferredActivity.configure), one step early.
      */
-    static void preferAhead(Context context, ComponentName preferred, ComponentName extra) {
+    static boolean preferAhead(Context context, ComponentName preferred, ComponentName extra) {
         final PackageManager pm = context.getPackageManager();
         final Intent intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
         final List<ResolveInfo> infos = pm.queryIntentActivities(intent,
@@ -254,27 +197,20 @@ final class HomeChoice {
         try {
             pm.replacePreferredActivity(filter, IntentFilter.MATCH_CATEGORY_EMPTY,
                     set.toArray(new ComponentName[0]), preferred);
+            return true;
         } catch (RuntimeException e) {
             Log.w(TAG, "Couldn't set the preferred home app", e);
+            return false;
         }
     }
 
     /** Gives the home role to a package; {@code then} gets whether that worked. */
     static void makeHome(Context context, String packageName, Consumer<Boolean> then) {
-        final Context app = context.getApplicationContext();
         try {
             Log.i(TAG, "Giving the home role to " + packageName);
             context.getSystemService(RoleManager.class).addRoleHolderAsUser(
                     RoleManager.ROLE_HOME, packageName, 0, Process.myUserHandle(),
-                    context.getMainExecutor(), ok -> {
-                        if (ok && homeOf(packageName) != null) {
-                            // gameconsole-emu's repair gives the role to this setting at the
-                            // next boot: keep it on what the user picked last, not the wizard
-                            Settings.Global.putString(app.getContentResolver(), SETTING_HOME,
-                                    packageName);
-                        }
-                        then.accept(ok);
-                    });
+                    context.getMainExecutor(), then);
         } catch (RuntimeException e) {
             Log.w(TAG, "Couldn't give the home role to " + packageName, e);
             then.accept(false);
@@ -282,96 +218,9 @@ final class HomeChoice {
     }
 
     /**
-     * Removes {@code packageName} for this user, only if it isn't the home app and the home
-     * app is the other one of ours, installed with its home activity on. Returns whether it
-     * was removed.
-     */
-    static boolean remove(Context context, String packageName) {
-        final String home = currentHome(context);
-        final ComponentName homeActivity = home != null ? homeOf(home) : null;
-        if (homeOf(packageName) == null || packageName.equals(home) || homeActivity == null
-                || !isInstalled(context, home)
-                || context.getPackageManager().getComponentEnabledSetting(homeActivity)
-                        == PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
-            Log.w(TAG, "Not removing " + packageName + ", the home app is " + home);
-            return false;
-        }
-        if (!isInstalled(context, packageName)) {
-            return true;
-        }
-        try {
-            // pm uninstall --user 0: DELETE_SYSTEM_APP for this user only
-            context.getPackageManager().setSystemAppState(packageName,
-                    PackageManager.SYSTEM_APP_STATE_UNINSTALLED);
-            Log.i(TAG, "Removed " + packageName + " (it stays on /system)");
-            return true;
-        } catch (RuntimeException e) {
-            Log.w(TAG, "Couldn't remove " + packageName, e);
-            return false;
-        }
-    }
-
-    /**
-     * Brings a removed home screen back (pm install-existing). The home app stays what it is:
-     * the preferred home entry lists the returning app before it arrives, and the home role
-     * is given to the home app again afterwards, which rewrites the entry for good.
-     */
-    static boolean restore(Context context, String packageName) {
-        final ComponentName back = homeOf(packageName);
-        if (back == null || !isShipped(context, packageName)) {
-            return false;
-        }
-        if (isInstalled(context, packageName)) {
-            return true;
-        }
-        final String home = currentHome(context);
-        final ComponentName homeActivity = home != null ? homeOf(home) : null;
-        if (homeActivity != null) {
-            preferAhead(context, homeActivity, back);
-        }
-        try {
-            context.getPackageManager().setSystemAppState(packageName,
-                    PackageManager.SYSTEM_APP_STATE_INSTALLED);
-        } catch (RuntimeException e) {
-            Log.w(TAG, "Couldn't bring back " + packageName, e);
-            return false;
-        }
-        if (!isInstalled(context, packageName)) {
-            Log.w(TAG, "Bringing back " + packageName + " didn't work");
-            return false;
-        }
-        Log.i(TAG, "Brought back " + packageName);
-        if (home != null) {
-            makeHome(context, home, ok -> { });
-        }
-        return true;
-    }
-
-    /**
-     * After the home role went to {@code chosen}: removes the other home screen if the user
-     * asked for it in the wizard, once.
-     */
-    static void removeOtherIfAsked(Context context, String chosen) {
-        if (Settings.Global.getInt(context.getContentResolver(), SETTING_REMOVE_OTHER, 0)
-                == 0) {
-            return;
-        }
-        final String other = otherOf(chosen);
-        if (other == null || !chosen.equals(currentHome(context))) {
-            Log.w(TAG, "Not removing the other home screen: " + chosen + " isn't home");
-            return;
-        }
-        if (remove(context, other)) {
-            // Once: from now on only Settings > Home screen removes or brings back
-            Settings.Global.putInt(context.getContentResolver(), SETTING_REMOVE_OTHER, 0);
-        }
-    }
-
-    /**
      * Without a first-start launcher (it couldn't be installed, or the console was set up
-     * before this build): applies the choice once. On an older console this only gives the
-     * role to the home app it has now again, which lists our launcher in the "always use"
-     * entry after an update brought it.
+     * before this build): gives the home role to {@link #chosen} once. On an older console
+     * this only gives the role to the home app it has now again.
      */
     static void applyOnce(Context context) {
         final SharedPreferences prefs = context.getSharedPreferences(PREFS,
@@ -381,10 +230,13 @@ final class HomeChoice {
         }
         final Context app = context.getApplicationContext();
         final String home = chosen(app);
+        if (!isInstalled(app, home)) {
+            Log.w(TAG, "No home app to give the home role to: " + home + " isn't installed");
+            return;
+        }
         showHomes(app, home);
         makeHome(app, home, ok -> {
             if (ok) {
-                removeOtherIfAsked(app, home);
                 prefs.edit().putBoolean(PREF_APPLIED, true).apply();
             }
         });

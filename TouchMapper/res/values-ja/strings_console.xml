@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">初期値</string>
+    <string name="cx_touch">タッチ操作</string>
+    <string name="cx_profile">アプリのプロファイル</string>
+    <string name="cx_choose_app">アプリを選ぶ</string>
+    <plurals name="cx_profiles"><item quantity="other">プロファイル %d 件</item></plurals>
+    <string name="cx_none">なし</string>
+</resources>

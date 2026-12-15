@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="preparing_title">Preparando seus jogos…</string>
-    <string name="preparing_body">O Daijishou, o seu ecrã inicial, abre automaticamente quando os sistemas de jogo estiverem prontos. No primeiro arranque, isto demora alguns minutos.\n\nVá buscar um café – em cartões mais lentos, isto pode demorar 10 minutos.</string>
+    <string name="preparing_title">Preparando seus jogos</string>
 
-    <string name="preparing_starting">A preparar tudo…</string>
-    <string name="preparing_apps">A instalar as aplicações que escolheste…</string>
-    <string name="preparing_controls">A configurar os controlos…</string>
-    <string name="preparing_cores">A preparar os emuladores…</string>
-    <string name="preparing_cores_count">A preparar os emuladores (<xliff:g id="current">%1$d</xliff:g> de <xliff:g id="total">%2$d</xliff:g>)…</string>
-    <string name="preparing_storage">À espera da unidade dos jogos…</string>
-    <string name="preparing_folders">A criar as pastas dos jogos…</string>
-    <string name="preparing_games">A copiar os jogos incluídos…</string>
-    <string name="preparing_appsettings">A aplicar as definições das aplicações…</string>
-    <string name="preparing_library">A criar a tua biblioteca de jogos…</string>
-    <string name="preparing_cheats">A preparar os códigos de batota…</string>
-    <string name="preparing_installing">A instalar <xliff:g id="value">%1$s</xliff:g>…</string>
+    <string name="preparing_starting">A preparar tudo</string>
+    <string name="preparing_apps">A instalar as aplicações que escolheste</string>
+    <string name="preparing_controls">A configurar os controlos</string>
+    <string name="preparing_cores">A preparar os emuladores</string>
+    <string name="preparing_cores_count">A preparar os emuladores (<xliff:g id="current">%1$d</xliff:g> de <xliff:g id="total">%2$d</xliff:g>)</string>
+    <string name="preparing_storage">À espera da unidade dos jogos</string>
+    <string name="preparing_folders">A criar as pastas dos jogos</string>
+    <string name="preparing_games">A copiar os jogos incluídos</string>
+    <string name="preparing_appsettings">A aplicar as definições das aplicações</string>
+    <string name="preparing_library">A criar a tua biblioteca de jogos</string>
+    <string name="preparing_cheats">A preparar os códigos de batota</string>
+    <string name="preparing_installing">A instalar <xliff:g id="value">%1$s</xliff:g></string>
 
     <!-- The steps of the first setup, ticked off as they are done -->
     <string name="step_apps">Aplicações</string>
@@ -25,5 +24,6 @@
     <string name="step_cheats">Códigos de batota</string>
     <!-- The time left, e.g. "About 3:05 left" -->
     <string name="preparing_eta">Faltam cerca de <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="preparing_eta_unknown">A calcular o tempo restante…</string>
+    <string name="preparing_eta_unknown">A calcular o tempo restante</string>
+    <string name="preparing_body">O Yasaburō, o seu ecrã principal, abre assim que os sistemas de jogos estiverem prontos. No primeiro arranque, demora alguns minutos.\n\nFaça uma pausa para um café - com cartões mais lentos, pode demorar 10 minutos.</string>
 </resources>

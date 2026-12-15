@@ -107,7 +107,7 @@
     <string name="ra_repair_apply">Aplicar las reparaciones seleccionadas</string>
     <string name="ra_repair_restore">Restaurar copia de seguridad</string>
     <string name="ra_repair_restore_about">Restaura los archivos guardados antes de la reparación. Se rechaza la restauración si esos archivos se editaron después. Sal primero de RetroArch.</string>
-    <string name="ra_repair_wait">Esperando al servicio de configuración… Mantén RetroArch cerrado.</string>
+    <string name="ra_repair_wait">Esperando al servicio de configuración. Mantén RetroArch cerrado.</string>
     <string name="ra_repair_ready">Vista previa lista. Cancelar no cambia tus ajustes.</string>
     <string name="ra_repair_applied">Reparaciones seleccionadas aplicadas. La copia de seguridad está disponible mediante Restaurar copia de seguridad.</string>
     <string name="ra_repair_restored">Copia de seguridad restaurada.</string>
@@ -116,4 +116,11 @@
     <string name="ra_repair_backup">Ya existe una copia de seguridad. Restáurala antes de realizar otra reparación.</string>
     <string name="ra_repair_error">No se ha podido completar la solicitud. Comprueba que RetroArch tenga una configuración global, use el directorio de anulaciones predeterminado y esté cerrado. La restauración también requiere una copia de seguridad existente y archivos reparados sin cambios. Cualquier copia creada antes de una escritura fallida se conserva para recuperar los datos.</string>
     <string name="ra_repair_timeout">El servicio de configuración aún no ha respondido. Puede que la solicitud siga en cola; mantén RetroArch cerrado y vuelve a comprobarlo más tarde.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Quedan unas %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Llena en unos %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi apagado en juegos</string>
+    <string name="wifi_off_in_games_summary">Ahorra batería. El Wi-Fi vuelve en el lanzador y se mantiene encendido mientras se usan Remote Control, Cast o el punto de acceso.</string>
 </resources>

@@ -22,7 +22,7 @@
     {
       "name": "Ports - andr36oid Subsystem",
       "uniqueId": "ports.andr36oid.subsystem",
-      "description": "Runs the port in the dArkOSen subsystem (hands the display off from Android).",
+      "description": "Runs the port in the game system (hands the display off from Android).",
       "acceptedFilenameRegex": "^(.*)\\.(?:sh|SH)$",
       "amStartArguments": "-n org.andr36oid.subsystemsetup/.LaunchPortActivity\n -a android.intent.action.VIEW\n -c android.intent.category.DEFAULT\n -e ROM {file.path}\n --activity-clear-task  --activity-clear-top  --activity-no-history",
       "killPackageProcesses": false,

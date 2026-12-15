@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="button_mapping_title">كۇنۇپكا بەلگىلەش (سىناق)</string>
+    <string name="button_mapping_summary">ئۈسكۈنە كۇنۇپكىلىرىنىڭ رولىنى ئۆزگەرتىڭ</string>
+    <string name="button_dpad_up">D-pad ئۈستى</string>
+    <string name="button_dpad_down">D-pad ئاستى</string>
+    <string name="button_dpad_left">D-pad سول</string>
+    <string name="button_dpad_right">D-pad ئوڭ</string>
+    <string name="button_a">A كۇنۇپكىسى</string>
+    <string name="button_b">B كۇنۇپكىسى</string>
+    <string name="button_x">X كۇنۇپكىسى</string>
+    <string name="button_y">Y كۇنۇپكىسى</string>
+    <string name="button_l1">L1 كۇنۇپكىسى</string>
+    <string name="button_r1">R1 كۇنۇپكىسى</string>
+    <string name="button_l2">L2 كۇنۇپكىسى</string>
+    <string name="button_r2">R2 كۇنۇپكىسى</string>
+    <string name="button_l3">سول تاياقچىنى بېسىش (L3)</string>
+    <string name="button_r3">ئوڭ تاياقچىنى بېسىش (R3)</string>
+    <string name="button_select">Select كۇنۇپكىسى</string>
+    <string name="button_start">Start كۇنۇپكىسى</string>
+    <string name="button_function">FN كۇنۇپكىسى</string>
+    <string name="button_volume_down">ئاۋازنى پەسەيتىش كۇنۇپكىسى</string>
+    <string name="button_volume_up">ئاۋازنى ئۆستۈرۈش كۇنۇپكىسى</string>
+    <string name="button_power">توك كۇنۇپكىسى</string>
+    <string name="button_extra"><xliff:g id="number">%1$d</xliff:g>-قوشۇمچە كۇنۇپكا</string>
+    <string name="section_extra_buttons">قوشۇمچە كۇنۇپكىلار</string>
+    <string name="section_game">ئويۇن كۇنۇپكىلىرى</string>
+    <string name="section_menu">تىزىملىك كونتروللىرى</string>
+    <string name="section_system">سىستېما</string>
+    <string name="section_media">مۇزىكا ۋە سىن</string>
+    <string name="section_off">تاقا</string>
+    <string name="action_button_a">A كۇنۇپكىسى</string>
+    <string name="action_button_b">B كۇنۇپكىسى</string>
+    <string name="action_button_x">X كۇنۇپكىسى</string>
+    <string name="action_button_y">Y كۇنۇپكىسى</string>
+    <string name="action_button_l1">L1 كۇنۇپكىسى</string>
+    <string name="action_button_r1">R1 كۇنۇپكىسى</string>
+    <string name="action_button_l2">L2 كۇنۇپكىسى</string>
+    <string name="action_button_r2">R2 كۇنۇپكىسى</string>
+    <string name="action_button_l3">سول تاياقچىنى بېسىش (L3)</string>
+    <string name="action_button_r3">ئوڭ تاياقچىنى بېسىش (R3)</string>
+    <string name="action_button_select">Select كۇنۇپكىسى</string>
+    <string name="action_button_start">Start كۇنۇپكىسى</string>
+    <string name="action_up">ئۈستى</string>
+    <string name="action_down">ئاستى</string>
+    <string name="action_left">سول</string>
+    <string name="action_right">ئوڭ</string>
+    <string name="action_ok">جەزملە</string>
+    <string name="action_back">قايت</string>
+    <string name="action_home">باش ئېكران</string>
+    <string name="action_menu">ئەپ تىزىملىكى</string>
+    <string name="action_fn">Fn (قىسقا باس: باش ئېكران، بېسىپ تۇر: تېزلەتمىلەر)</string>
+    <string name="action_screenshot">ئېكران سۈرىتى ئال</string>
+    <string name="action_power">Power (ئۇيقۇ ۋە توك تىزىملىكى)</string>
+    <string name="action_volume_up">ئاۋازنى ئۆستۈر</string>
+    <string name="action_volume_down">ئاۋازنى پەسەيت</string>
+    <string name="action_mute">ئاۋازسىز قىل</string>
+    <string name="action_brightness_up">ئېكراننى يورۇت</string>
+    <string name="action_brightness_down">ئېكراننى قاراڭغۇلات</string>
+    <string name="action_play_pause">قوي / ۋاقىتلىق توختات</string>
+    <string name="action_next">كېيىنكى ناخشا</string>
+    <string name="action_previous">ئالدىنقى ناخشا</string>
+    <string name="action_button_number"><xliff:g id="number">%1$d</xliff:g>-ئويۇن كۇنۇپكىسى</string>
+    <string name="action_nothing">ھېچ ئىش (كۇنۇپكا تاقاق)</string>
+    <string name="action_original">ئەسلى: <xliff:g id="action">%1$s</xliff:g></string>
+    <string name="choose_title"><xliff:g id="button">%1$s</xliff:g> نىڭ رولى نېمە بولسۇن؟</string>
+    <string name="status_default">رولى: <xliff:g id="action">%1$s</xliff:g></string>
+    <string name="status_changed">رولى: <xliff:g id="action">%1$s</xliff:g> (ئەسلى <xliff:g id="default_action">%2$s</xliff:g>)</string>
+    <string name="status_locked">رولى: <xliff:g id="action">%1$s</xliff:g>. بۇنى ئۆزگەرتكىلى بولمايدۇ.</string>
+    <string name="screen_hint">D-pad بىلەن كۇنۇپكا تاللاڭ ياكى شۇ كۇنۇپكىنى بېسىڭ.\n\nئۆزگەرتىش ئۈچۈن <xliff:g id="button">%1$s</xliff:g> نى بېسىڭ.</string>
+    <string name="screen_hint_no_ok">كۇنۇپكىنى تاللاش ئۈچۈن بېسىڭ.\n\nئۆزگەرتىش ئۈچۈن يەنە بېسىڭ.</string>
+    <string name="rescue_tip">كۇنۇپكىلار ئارىلىشىپ كەتتىمۇ؟ ئەسلىگە قايتۇرۇش ئۈچۈن ئىككى ئاۋاز كۇنۇپكىسىنى 5 سېكۇنت بېسىپ تۇرۇڭ.</string>
+    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> ئەمدى Fn. قىسقا باسسىڭىز باش ئېكران ئېچىلىدۇ، بېسىپ تۇرۇپ باشقا كۇنۇپكا باسسىڭىز تېزلەتمە ئىشلەيدۇ.</string>
+    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> ئەمدى Fn. پەقەت بىر كۇنۇپكا Fn بولىدۇ، شۇڭا <xliff:g id="old_button">%2$s</xliff:g> ئەسلىدىكىدەك ئىشلەيدۇ.</string>
+    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> ئەمدى Fn كۇنۇپكا جۈپىنىڭ ئورنىدا ئىشلەيدۇ.</string>
+    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> ئەمدى Fn ئەمەس.</string>
+    <string name="power_locked_title">توك كۇنۇپكىسىنىڭ رولى ئۆزگەرمەيدۇ</string>
+    <string name="power_locked_message">ئۈسكۈنىنى پەقەت مۇشۇ كۇنۇپكا ئويغىتالايدۇ، شۇڭا ھەمىشە توك كۇنۇپكىسى بولۇپ قالىدۇ.</string>
+    <string name="function_up">ئۈستى</string>
+    <string name="function_down">ئاستى</string>
+    <string name="function_left">سول</string>
+    <string name="function_right">ئوڭ</string>
+    <string name="function_select">جەزملە</string>
+    <string name="function_back">قايت</string>
+    <string name="function_home">باش ئېكران</string>
+    <string name="function_power">Power</string>
+    <string name="blocked_title">بۇنداقتا كونترول قىلالماي قالىسىز</string>
+    <string name="blocked_message">بۇ روللارغا كۇنۇپكا قالمايدۇ: <xliff:g id="functions">%1$s</xliff:g>.\n\nئاۋۋال بۇ رولنى باشقا كۇنۇپكىغا بېرىڭ.</string>
+    <string name="swap_title"><xliff:g id="other_button">%1$s</xliff:g> بىلەن ئالماشتۇرامدۇق؟</string>
+    <string name="swap_message">ھازىر بۇ رولنى <xliff:g id="other_button">%1$s</xliff:g> ئوينايدۇ. ئىككى كۇنۇپكىنى ئالماشتۇرامدۇق ياكى پەقەت <xliff:g id="button">%2$s</xliff:g> نى ئۆزگەرتەمدۇق؟</string>
+    <string name="swap_needed_message">ھازىر بۇ رولنى <xliff:g id="other_button">%1$s</xliff:g> ئوينايدۇ. پەقەت <xliff:g id="button">%2$s</xliff:g> نى ئۆزگەرتسەك، <xliff:g id="functions">%3$s</xliff:g> غا كۇنۇپكا قالمايدۇ.\n\nئىككى كۇنۇپكىنىڭ رولىنى ئالماشتۇرامدۇق؟</string>
+    <string name="swap_confirm">ئالماشتۇر</string>
+    <string name="swap_only_this">پەقەت بۇ</string>
+    <string name="problem_title">بەزى كۇنۇپكىلار يوق</string>
+    <string name="problem_message">بۇ روللارغا كۇنۇپكا بەلگىلەنمىگەن: <xliff:g id="functions">%1$s</xliff:g>.\n\nتۈزىتىش ئۈچۈن ئادەتتىكى كۇنۇپكىلارغا قايتامدۇق؟</string>
+    <string name="problem_fix">ئادەتتىكىنى ئىشلەت</string>
+    <string name="problem_later">ھازىر ئەمەس</string>
+    <string name="profile_standard">ئادەتتىكى</string>
+    <string name="profile_default_name">%d-سەپلىمە</string>
+    <string name="profile_button">سەپلىمە: <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="profiles_title">كۇنۇپكا سەپلىمىلىرى</string>
+    <string name="profile_new">يېڭى سەپلىمە</string>
+    <string name="profiles_close">ياپ</string>
+    <string name="profile_rename">نامىنى ئۆزگەرت</string>
+    <string name="profile_rename_title">سەپلىمە نامىنى ئۆزگەرت</string>
+    <string name="profile_rename_save">ساقلا</string>
+    <string name="profile_delete">ئۆچۈر</string>
+    <string name="profile_delete_title">\u201c<xliff:g id="profile">%1$s</xliff:g>\u201d نى ئۆچۈرەمدۇق؟</string>
+    <string name="profile_delete_message">سەپلىمىدىكى ئۆزگەرتىشلەر ئۆچۈرۈلۈپ، ئادەتتىكى كۇنۇپكىلار قايتا ئىشلىتىلىدۇ.</string>
+    <string name="profile_delete_message_inactive">بۇ سەپلىمىدىكى ئۆزگەرتىشلەر ئۆچۈرۈلىدۇ. ھازىرقى كۇنۇپكىلىرىڭىز ساقلىنىدۇ.</string>
+    <string name="profile_delete_choose">سەپلىمە ئۆچۈر</string>
+    <string name="profile_delete_choose_title">قايسى سەپلىمىنى ئۆچۈرىمىز؟</string>
+    <string name="profile_created">يېڭى سەپلىمە \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d قۇرۇلدى. كۇنۇپكا ئۆزگەرتىشلىرى شۇ يەرگە ساقلىنىدۇ.</string>
+    <string name="profile_forked">ئادەتتىكى كۇنۇپكىلار ئۆز پېتى قالىدۇ. ئۆزگەرتىش يېڭى \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d سەپلىمىسىگە ساقلاندى.</string>
+    <string name="profile_blocked_message">\u201c<xliff:g id="profile">%1$s</xliff:g>\u201d ئىشلىتىلسە، <xliff:g id="functions">%2$s</xliff:g> غا كۇنۇپكا قالمايدۇ.</string>
+    <string name="tile_label">كۇنۇپكا سەپلىمىسى</string>
+    <string name="confirm_title">يېڭى كۇنۇپكىلارنى ساقلامدۇق؟</string>
+    <plurals name="confirm_message">
+        <item quantity="one"><xliff:g id="button">%1$s</xliff:g> بىلەن «ساقلا»نى بېسىڭ. بولمىسا <xliff:g id="seconds">%2$d</xliff:g> سېكۇنتتا ھەممىسى ئەسلىگە كېلىدۇ.</item>
+        <item quantity="other"><xliff:g id="button">%1$s</xliff:g> بىلەن «ساقلا»نى بېسىڭ. بولمىسا <xliff:g id="seconds">%2$d</xliff:g> سېكۇنتتا ھەممىسى ئەسلىگە كېلىدۇ.</item>
+    </plurals>
+    <plurals name="confirm_message_generic">
+        <item quantity="one">«ساقلا»نى بېسىڭ. بولمىسا <xliff:g id="seconds">%d</xliff:g> سېكۇنتتا ھەممىسى ئەسلىگە كېلىدۇ.</item>
+        <item quantity="other">«ساقلا»نى بېسىڭ. بولمىسا <xliff:g id="seconds">%d</xliff:g> سېكۇنتتا ھەممىسى ئەسلىگە كېلىدۇ.</item>
+    </plurals>
+    <string name="confirm_keep">ساقلا</string>
+    <string name="confirm_undo">ياندۇر</string>
+    <string name="profile_import">سەپلىمىلەرنى ئەكىر</string>
+    <string name="profile_export">ناملىق سەپلىمىلەرنى چىقار</string>
+    <string name="profile_imported">سەپلىمىلەر ئەكىرىلدى. ئىشلىتىش ئۈچۈن بىرىنى تاللاڭ. Fn ۋە جىددىي ئەسلىگە قايتۇرۇش تەڭشىكى ئۈسكۈنىدە قالىدۇ.</string>
+    <string name="profile_exported">ناملىق سەپلىمىلەر چىقىرىلدى. Fn ۋە جىددىي ئەسلىگە قايتۇرۇش تەڭشىكى ئۈسكۈنىگە تەۋە، چىقىرىلمىدى.</string>
+    <string name="profile_document_failed">سەپلىمىلەرنى ساقلىغىلى ياكى يۈكلىگىلى بولمىدى. ھۆججەت، قوللايدىغان كۇنۇپكا، بىخەتەر تىزىملىك كونتروللىرى ۋە 20 سەپلىمىلىك چەكنى تەكشۈرۈڭ.</string>
+</resources>

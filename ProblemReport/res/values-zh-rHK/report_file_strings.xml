@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="save_summary_file">以 .zip 檔案儲存在 SD 記憶卡的 BOOT 磁碟（電腦可讀取的磁碟）內的 andr36oid-reports 資料夾</string>
+    <string name="confirm_title">要儲存問題報告？</string>
+    <string name="confirm_message">請在電腦開啟 SD 記憶卡的 BOOT 磁碟，並在 andr36oid-reports 資料夾傳送 .zip 檔案。\n\n報告包括：Android 和核心記錄（包括上次開機的記錄）、當機報告、掌機型號及其 DTB、按鍵和搖桿、電池、温度、SD 記憶卡、音效和螢幕、您的應用程式清單，以及各 ROM 資料夾的遊戲數量。\n\n報告不包括：Wi-Fi 名稱和密碼、帳戶、聯絡人、您的遊戲和檔案名稱，以及序號。</string>
+    <string name="confirm_save">儲存</string>
+    <string name="privacy_file">報告不包括 Wi-Fi 名稱和密碼、帳戶、聯絡人、遊戲和檔案名稱及序號。報告會列出您的應用程式，記錄也可能列出藍牙裝置名稱。請先查看再公開發佈。</string>
+    <string name="pc_title">按鍵或螢幕無法使用？</string>
+    <string name="pc_text">在電腦上，於 SD 記憶卡的 BOOT 磁碟建立 make-report.txt 檔案。可在檔案內寫下遇到的問題。插回記憶卡並開機，然後等候 5 分鐘。報告會儲存到 BOOT，原本的檔案會被刪除。</string>
+    <string name="error_no_room">BOOT、EASYROMS 和內部儲存空間均沒有足夠空間。</string>
+    <string name="save_busy">開機時正在建立報告（make-report.txt）。請等候儲存完成。</string>
+</resources>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="overclock_title">ئىقتىدار</string>
+    <string name="overclock_summary">توك تېجەش ياكى تولۇق سۈرئەت، CPU سۈرئەت چېكى ۋە چاستوتا ئۆستۈرۈش</string>
+    <string name="profile_category">ئىقتىدار سەپلىمىسى</string>
+    <string name="profile_title">سەپلىمە</string>
+    <string-array name="profile_names">
+        <item>توك تېجەش</item>
+        <item>تەڭپۇڭ</item>
+        <item>ئىقتىدار</item>
+    </string-array>
+    <string name="profile_about_saver">ئۇزاقراق ئويناڭ. CPU <xliff:g id="cpu">%1$s</xliff:g> دىن ئاشمايدۇ، گىرافىك <xliff:g id="gpu">%2$d</xliff:g> MHz تا تۇرىدۇ. 8 ۋە 16 بىتلىق ئويۇنلارغا يېتەرلىك.</string>
+    <string name="profile_about_balanced">ئادەتتىكى سۈرئەت. ئويۇنغا كېرەك بولغاندا بىر تەرەپ قىلغۇچ تېزلىشىدۇ، باشقا ۋاقىتتا ئاستىلايدۇ.</string>
+    <string name="profile_about_performance">ئەڭ سىلىق تەقلىدلەش. CPU <xliff:g id="cpu">%1$s</xliff:g> دىن تۆۋەنلىمەيدۇ، گىرافىك <xliff:g id="gpu">%2$d</xliff:g> MHz تا، ئەسلەك دائىم تولۇق سۈرئەتتە. PS1، N64 ۋە PSP ئويۇنلىرىغا ماس. توكدان تېزرەك تۈگەيدۇ.</string>
+    <string name="profile_about_footer">\n\nقايتا قوزغىتىلسىمۇ سەپلىمە ساقلىنىدۇ. تېز تەڭشەك كاتەكچىسى كېيىنكىسىگە ئالماشتۇرىدۇ.</string>
+    <string name="profile_about_footer_fn">\n\nقايتا قوزغىتىلسىمۇ سەپلىمە ساقلىنىدۇ. FN + R1 ۋە تېز تەڭشەك كاتەكچىسى كېيىنكىسىگە ئالماشتۇرىدۇ.</string>
+    <string name="profile_failed">ئىقتىدار سەپلىمىسىنى ئۆزگەرتكىلى بولمىدى</string>
+    <string name="profile_switched">ئىقتىدار سەپلىمىسى: <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="profile_tile_label">ئىقتىدار</string>
+    <string name="profile_switched_capped">ئىقتىدار سەپلىمىسى: <xliff:g id="profile">%1$s</xliff:g>، CPU <xliff:g id="speed">%2$s</xliff:g> غىچە</string>
+    <string name="profile_tile_capped"><xliff:g id="profile">%1$s</xliff:g>، <xliff:g id="speed">%2$s</xliff:g></string>
+    <string name="close_apps_on_game_title">ئويۇن ئاچقاندا ئارقا ئەپلەرنى ياپ</string>
+    <string name="close_apps_on_game_summary">توك تىزىملىكىدىكى «ئارقا ئەپلەرنى ياپ»قا ئوخشاش، ئويۇنغا ئەسلەك بوشىتىدۇ</string>
+    <string name="cpu_cap_title">CPU نىڭ ئەڭ يۇقىرى سۈرئىتى</string>
+    <string name="cpu_cap_stock">زاۋۇت تەڭشىكى (<xliff:g id="speed">%1$s</xliff:g>)</string>
+    <string name="cpu_cap_note">تۆۋەن سۈرئەت توكنى تېجەيدۇ ۋە ئۈسكۈنىنى سالقىن تۇتىدۇ، ئەمما ئويۇن ئاستىلايدۇ. ئويۇن ئاستا بولسا، يۇقىرىراق سۈرئەت تاللاڭ. قايتا قوزغىتىلسىمۇ ساقلىنىدۇ.</string>
+    <string name="cpu_cap_active">ھەر قانداق سەپلىمىدە <xliff:g id="speed">%1$s</xliff:g> غىچە.</string>
+    <string name="cpu_cap_profile_lower"><xliff:g id="speed">%1$s</xliff:g>. سەپلىمە ھازىر CPU نى <xliff:g id="profile_speed">%2$s</xliff:g> ياكى ئۇنىڭدىن تۆۋەندە تۇتىدۇ.</string>
+    <string name="cpu_cap_on_hold"><xliff:g id="speed">%1$s</xliff:g>. چاستوتا ئۆستۈرۈش ئوچۇق چاغدا كۈچكە ئىگە ئەمەس.</string>
+    <string name="cpu_cap_none">سەپلىمىدىكىدىن باشقا چەك يوق.</string>
+    <string name="speed_mhz">⁦<xliff:g id="mhz">%1$d</xliff:g> MHz⁩</string>
+    <string name="overclock_category">CPU چاستوتىسىنى ئۆستۈرۈش (سىناق)</string>
+    <string name="overclock_switch">چاستوتىنى ئۆستۈر</string>
+    <string name="overclock_switch_on"><xliff:g id="speed">%1$s</xliff:g> غىچە ئىشلەۋاتىدۇ</string>
+    <string name="overclock_switch_off">تاقاق، CPU <xliff:g id="speed">%1$s</xliff:g> غىچە ئىشلەيدۇ</string>
+    <string name="overclock_speed">سۈرئەت</string>
+    <string name="speed_ghz">⁦<xliff:g id="ghz">%1$.2f</xliff:g> GHz⁩</string>
+    <string name="overclock_about">ئېغىر ئويۇنلار تېزرەك تەقلىدلىنىدۇ، بەدىلىگە ئۈسكۈنە قىزىيدۇ ۋە توك تېز تۈگەيدۇ. بەزى ئۈسكۈنىلەر يۇقىرى سۈرئەتتە قېتىپ قالىدۇ ياكى كاشىلا كۆرۈلىدۇ. شۇنداق بولسا تۆۋەنرەك سۈرئەت تاللاڭ.\n\nئۈسكۈنە ھەمىشە بۇ تەڭشەك تاقاق ھالدا قوزغىلىدۇ. بۇ ئوچۇق چاغدا CPU سۈرئەت چېكى قوللىنىلمايدۇ. ئۈسكۈنە بەك قىزىسا ئۆزى ئاستىلايدۇ.</string>
+    <string name="overclock_unsupported">بۇ ئۈسكۈنىنىڭ چاستوتىسىنى ئۆستۈرگىلى بولمايدۇ.</string>
+    <string name="overclock_failed">CPU سۈرئىتىنى ئۆزگەرتكىلى بولمىدى</string>
+    <string name="undervolt_category">CPU توك بېسىمىنى تۆۋەنلىتىش (سىناق)</string>
+    <string name="undervolt_title">توك بېسىمىنى تۆۋەنلەت</string>
+    <string name="undervolt_off">تاقاق</string>
+    <string name="undervolt_step">⁦\u2212<xliff:g id="mv">%1$d</xliff:g> mV⁩</string>
+    <string name="undervolt_about">CPU ئوخشاش سۈرئەتتە تۆۋەنرەك بېسىمدا ئىشلەيدۇ. بولۇپمۇ يۇقىرى سۈرئەتتە توك ئازراق كېتىدۇ، ئۈسكۈنە سالقىنراق تۇرىدۇ. 816 MHz ياكى تۆۋەندە پايدىسى ئاز.\n\nھەر ئۆزەك ئوخشىمايدۇ. ئويۇن توختاپ قالسا ياكى ئۈسكۈنە قېتىپ قالسا ياكى قايتا قوزغالسا، «تاقاق»قا قايتىڭ. ساقلاۋاتقاندا كاشىلا كۆرۈلسە، كارتىدىكى ھۆججەت بۇزۇلۇشى مۇمكىن. شۇڭا بىر قېتىمدا بىر باسقۇچ تۆۋەنلىتىپ، يەنە تۆۋەنلىتىشتىن بۇرۇن بىر مەزگىل ئويناڭ.\n\nئۈسكۈنە ھەمىشە بۇ تەڭشەك تاقاق ھالدا قوزغىلىدۇ.</string>
+    <string name="gpu_ram_category">GPU ۋە ئەسلەك چاستوتىسىنى ئۆستۈرۈش (سىناق)</string>
+    <string name="gpu_oc_title">GPU چاستوتىسىنى ئۆستۈر</string>
+    <string name="gpu_oc_on">ئوچۇق: <xliff:g id="stock">%2$s</xliff:g> دىن <xliff:g id="fast">%1$s</xliff:g> غىچە ئۆستۈرۈلدى</string>
+    <string name="gpu_oc_off">تاقاق: <xliff:g id="stock">%2$s</xliff:g> غىچە، ئۆستۈرگەندە <xliff:g id="fast">%1$s</xliff:g></string>
+    <string name="ram_oc_title">ئەسلەك سۈرئىتى</string>
+    <string name="ram_oc_off">زاۋۇت تەڭشىكى (<xliff:g id="speed">%1$s</xliff:g>)</string>
+    <string name="ram_oc_experimental"><xliff:g id="speed">%1$s</xliff:g> (سىناق)</string>
+    <string name="ram_oc_warning_title">سىناق ئەسلەك سۈرئىتى</string>
+    <string name="ram_oc_warning">بۇ سۈرئەتتە GPU بىلەن ئەسلەكنىڭ توك يولى ئەڭ يۇقىرى بېسىمدا ئىشلەيدۇ. بەزى ئەسلەك ئۆزەكلىرى كۆتۈرەلەيدۇ، باشقىلىرى ئويۇننى توختىتىدۇ، ئۈسكۈنىنى قاتۇرىدۇ ياكى سۈرەتنى بۇزىدۇ.&#10;&#10;ئەسلەككە زىيان يەتمەيدۇ، لېكىن ساقلاۋاتقاندا كاشىلا كۆرۈلسە كارتىدىكى ھۆججەتلەر بۇزۇلۇشى مۇمكىن. چاتاق بولسا تۆۋەنرەك سۈرئەتكە قايتىڭ. قايتا قوزغىتىلسا تاقىلىدۇ.</string>
+    <string name="ram_oc_warning_ok">ئىشلەت</string>
+    <string name="gpu_ram_about">ئېغىر ئويۇنلارغا تېزرەك گىرافىك ۋە ئەسلەك. GPU چاستوتىسى 520 MHz دىن 600 MHz غا ئۆسىدۇ. تېز ئەسلەكنىڭ پايدىسى PPSSPP غا ئوخشاش تەقلىدلىگۈچلەردە ئەڭ كۆپ. ھەر ئىككىسى GPU ۋە ئەسلەكنىڭ ئورتاق توك يولىدىكى بېسىمنى ئۆستۈرىدۇ، شۇڭا ئۈسكۈنە سەل قىزىيدۇ ۋە توك سەل تېز تۈگەيدۇ.&#10;&#10;ھەر ئۆزەك ئوخشىمايدۇ. ئويۇن توختاپ قالسا ياكى ئۈسكۈنە قېتىپ قالسا، بۇ ئىككىسىنى تاقاڭ. ئۈسكۈنە ھەمىشە ئۇلار تاقاق ھالدا قوزغىلىدۇ.&#10;&#10;zenmode-adri نىڭ R36 Tuner Next ئەپى ئاساس قىلىنغان.</string>
+    <string name="gpu_ram_unsupported">بۇ ئۈسكۈنە سىستېمىسىدا بۇ سۈرئەت يوق</string>
+    <string name="gpu_ram_failed">GPU ياكى ئەسلەك سۈرئىتىنى ئۆزگەرتكىلى بولمىدى</string>
+    <string name="undervolt_failed">CPU توك بېسىمىنى ئۆزگەرتكىلى بولمىدى</string>
+    <string name="tile_label">CPU چاستوتىسىنى ئۆستۈر</string>
+    <string name="tile_off">تاقاق</string>
+    <string name="gpu_tile_label">GPU چاستوتىسىنى ئۆستۈر</string>
+    <string name="ram_tile_label">ئەسلەك چاستوتىسىنى ئۆستۈر</string>
+    <string name="tile_added_gpu">GPU چاستوتىسىنى ئۆستۈرۈش كاتەكچىسى ئۇقتۇرۇش تاختىسىغا قوشۇلدى</string>
+    <string name="tile_added_ram">ئەسلەك چاستوتىسىنى ئۆستۈرۈش كاتەكچىسى ئۇقتۇرۇش تاختىسىغا قوشۇلدى</string>
+    <string name="app_profiles_title">ئەپكە خاس سەپلىمىلەر</string>
+    <string name="app_profiles_off">تاقاق</string>
+    <plurals name="app_profiles_on">
+        <item quantity="one">ئوچۇق، <xliff:g id="count">%d</xliff:g> ئەپنىڭ خاس سەپلىمىسى بار</item>
+        <item quantity="other">ئوچۇق، <xliff:g id="count">%d</xliff:g> ئەپنىڭ خاس سەپلىمىسى بار</item>
+    </plurals>
+    <string name="app_profiles_switch">ئەپكە قاراپ سەپلىمە ئالماشتۇر</string>
+    <string name="app_profiles_switch_summary">خاس سەپلىمىسى بار ئەپ ئېچىلغاندا شۇنى ئىشلىتىدۇ. ئەپتىن چىققاندا «ئىقتىدار»دا تاللىغان سەپلىمە قايتىدۇ.</string>
+    <string name="app_profiles_apps">ئەپلەر</string>
+    <string name="app_profile_default">كۆڭۈلدىكى (<xliff:g id="profile">%1$s</xliff:g>)</string>
+    <string name="app_profiles_about">«كۆڭۈلدىكى»نى تاللىسىڭىز، ئەپ «ئىقتىدار» بۆلىكىدە تاللانغان سەپلىمىگە ئەگىشىدۇ. بەزى تەقلىدلىگۈچتە «ئىقتىدار»، بەزى ئەپتە «تەڭپۇڭ» ياكى «توك تېجەش» ئالدىن تاللانغان. خالىغان بىرىنى بۇ يەردە ئۆزگەرتىڭ.\n\nتېز تەڭشەك كاتەكچىسى ۋە FN + R1 خاس سەپلىمىلىك ئەپتىمۇ ئىشلەيدۇ. تاللىغىنىڭىز ئەپتىن چىققۇچە كۈچكە ئىگە.\n\nبۇ ئوچۇق چاغدا كىچىك ياردەمچى قايسى ئەپنىڭ ئوچۇقلىقىنى كۆزىتىدۇ. بۇ تاقاق بولسا ياكى خاس سەپلىمىلىك ئەپ بولمىسا، ياردەمچى ئىشلىمەيدۇ.</string>
+    <string name="app_profile_until_left"><xliff:g id="app">%1$s</xliff:g> دىن چىققۇچە</string>
+    <string name="app_profile_tile"><xliff:g id="profile">%1$s</xliff:g>، <xliff:g id="app">%2$s</xliff:g></string>
+    <string name="game_turbo_title">ئويۇن تېزلەتمىسى (ئوينىغاندا تولۇق چاستوتا)</string>
+    <string name="game_turbo_summary">ئويۇن ئالدىدا تۇرغاندا CPU (1296 MHz)، GPU (520 MHz) ۋە ئەسلەكنى زاۋۇت چاستوتىسىدا تۇتىدۇ. ئوينىغاندا كۆپرەك توك كېتىدۇ. ئويۇندىن كېيىن ئىلگىرىكى چەك ۋە ئادەتتىكى چاستوتا باشقۇرغۇچ قايتىدۇ. ئەپكە تاللانغان خاس سەپلىمە ئالدىن قوللىنىلىدۇ. چاستوتىنى زاۋۇت قىممىتىدىن ئاشۇرمايدۇ.</string>
+    <string name="game_affinity_title">ئويۇنغا ئايرىم يادرو بەلگىلە</string>
+    <string name="game_affinity_summary">سىناق: RetroArch ياكى PPSSPP نى 2-3-يادرودا، ئارقا ئىشلار ۋە تاللانغان ئۈسكۈنە ئۈزۈلۈشلىرىنى 0-1-يادرودا ئىجرا قىلىپ، كېيىن ئەسلىگە كەلتۈرىدۇ. تۆت يادرونىڭ ھەممىسى ئوخشاش. خىزمەتلەر ئازراق توقۇنۇشسا پايدا بولۇشى مۇمكىن.</string>
+    <string name="perf_subtitle">ئۈسكۈنىنىڭ ئويۇن ئىجرا قىلىش ئۇسۇلى</string>
+    <string name="perf_hint">PS1، N64 ۋە PSP «ئىقتىدار»دا ئەڭ ياخشى ئىشلەيدۇ.</string>
+    <string name="perf_mode_saver_tag">توك ئۇزاققا يېتىدۇ. 8 ۋە 16 بىتلىق ئويۇنلارغا ماس.</string>
+    <string name="perf_mode_balanced_tag">ئويۇن ئېھتىياجلىق بولغاندىلا تېزلىشىدۇ.</string>
+    <string name="perf_mode_performance_tag">ئەڭ سىلىق، كونا ئويۇنلاردا يۇقىرى رامكا نىسبىتىگە ماس. PS1، N64 ۋە PSP ئۈچۈن. سەل قىزىيدۇ.</string>
+    <string name="perf_card_on">\u2713 ئوچۇق</string>
+    <string name="perf_row_ingame_title">ئويۇن ئىچىدىكى تاللانمىلار</string>
+    <string name="perf_row_ingame_value">ئويۇن ھالىتى</string>
+    <string name="perf_row_perapp_title">ئەپكە خاس ئىقتىدار</string>
+    <string name="perf_row_advanced_title">ئالىي</string>
+    <string name="perf_row_advanced_value">چاستوتا ئۆستۈرۈش، چەكلەر</string>
+    <string name="perf_ingame_title">ئويۇن ئىچىدىكى تاللانمىلار</string>
+    <string name="perf_ingame_brightness_title">ئويۇندىكى ئېكران يورۇقلۇقى</string>
+    <string name="perf_ingame_brightness_summary">ئويۇنلار ئۆزلۈكىدىن مۇشۇ يورۇقلۇققا ئالماشتۇرىدۇ</string>
+    <string name="perf_ingame_lowbatt_title">توك ئازلىق ئاگاھى</string>
+    <string name="perf_ingame_lowbatt_summary">توك ئاز قالغاندا ئويۇن ئىچىدە ئۇقتۇرىدۇ</string>
+    <string name="perf_ingame_continue_title">ئاخىرقى ئويۇنغا قايت</string>
+    <string name="perf_ingame_continue_summary">ئاخىرقى ئوينىغان ئويۇنغا تېزلەتمە</string>
+    <string name="perf_advanced_note">تەجرىبىلىك ئىشلەتكۈچىلەر ئۈچۈن. كۆڭۈلدىكى تەڭشەكلەر ھەر ئۈسكۈنىگە بىخەتەر.</string>
+    <string name="perf_cat_limits">سۈرئەت چېكى</string>
+    <string name="perf_status">ھازىرقى CPU %1$s غىچە · %2$d°C</string>
+    <string name="perf_status_no_temp">ھازىرقى CPU %1$s غىچە</string>
+</resources>

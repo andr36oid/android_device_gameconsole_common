@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Perguntar sempre ao ligar</string>
+    <string name="cth_android_kept">O Android continuou rodando.</string>
+    <string name="cth_trigger_adb">pelo adb</string>
+    <string name="cth_background_stopped">Parar</string>
+    <string name="cth_system_exit">o sistema encerrou</string>
+    <string name="ct_openwrt_web">Abrir a interface web</string>
+    <string name="ct_no_browser">Nenhum navegador instalado.</string>
+    <string name="ct_boot_menu_failed">O menu não abriu na última inicialização. A escolha salva foi usada.</string>
+    <string name="ct_boot_menu_setup">Conclua a configuração do Android primeiro.</string>
+    <string name="ct_boot_menu_android_once">Inicie o Android uma vez após a atualização.</string>
+    <string name="ct_boot_menu_parental">O Android precisa iniciar para verificar o controle dos pais.</string>
+    <string name="ct_boot_menu_storage">O armazenamento precisou ser verificado no último início.</string>
+</resources>

@@ -7,10 +7,10 @@
     <string name="finder_title">Encontrar um botão desconhecido</string>
     <string name="finder_intro">Alguns consoles têm um botão que nenhum firmware usa. Isso procura o pino do chip em que ele está ligado.\n\nPrimeiro coloque o console na mesa e não encoste em nada por alguns segundos. Depois segure o botão desconhecido até o resultado aparecer.</string>
     <string name="finder_start">Iniciar</string>
-    <string name="finder_idle">Não encoste em nada…</string>
+    <string name="finder_idle">Não encoste em nada</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Segure o botão desconhecido agora e continue segurando. Começando em %1$d…</string>
-    <string name="finder_held">Continue segurando o botão desconhecido…</string>
+    <string name="finder_get_ready">Segure o botão desconhecido agora e continue segurando. Começando em %1$d</string>
+    <string name="finder_held">Continue segurando o botão desconhecido</string>
     <string name="finder_again">Procurar de novo</string>
     <string name="finder_missing">Este sistema ainda não consegue ler os pinos do chip: ele precisa de um kernel mais novo.</string>
     <string name="finder_no_answer">A busca não terminou. Tente de novo.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Um botão em uma entrada ADC ainda não pode ser usado. Envie um relatório de problema para a gente para que possamos adicioná-lo.</string>
 
     <string name="finder_use">Usar como botão</string>
-    <string name="finder_saving">Salvando…</string>
+    <string name="finder_saving">Salvando</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Reinicie para usar; ele aparece como Botão extra %1$d em Mapeamento de botões.</string>
     <string name="finder_added_paused">Salvo, mas os Ajustes do kernel estão desativados. Ative-os de novo em Configurações > Sistema > Ajustes do kernel e reinicie; aí ele aparece como Botão extra %1$d em Mapeamento de botões.</string>

@@ -96,18 +96,6 @@ Only the three quirks included above are recognized at this point:
             <Limit name="concurrent-instances" max="6" />
             <Limit name="performance-point-1920x1088" value="30" />
         </MediaCodec>
-        <MediaCodec name="OMX.rk.video_decoder.hevc" type="video/hevc">
-            <Quirk name="requires-allocate-on-input-ports" />
-            <Quirk name="requires-allocate-on-output-ports" />
-            <Limit name="size" max="1280x720" min="400x400"/>
-            <Limit name="alignment" value="2x2"/>
-            <Limit name="block-size" value="16x16"/>
-            <Limit name="blocks-per-second" max="244800" min="1"/>
-            <Limit name="bitrate" range="1-10000000"/>
-            <Feature name="adaptive-playback"/>
-            <Limit name="concurrent-instances" max="6" />
-            <Limit name="performance-point-1280x720" value="30" />
-        </MediaCodec>
         <MediaCodec name="OMX.rk.video_decoder.m2v" type="video/mpeg2">
             <Quirk name="requires-allocate-on-input-ports" />
             <Quirk name="requires-allocate-on-output-ports" />
@@ -156,40 +144,19 @@ Only the three quirks included above are recognized at this point:
             <Limit name="concurrent-instances" max="6" />
             <Limit name="performance-point-1920x1088" value="30" />
         </MediaCodec>
-        <MediaCodec name="OMX.rk.video_decoder.flv1" type="video/flv">
+        <MediaCodec name="OMX.rk.video_decoder.hevc" type="video/hevc">
             <Quirk name="requires-allocate-on-input-ports" />
             <Quirk name="requires-allocate-on-output-ports" />
-            <Limit name="size" max="1920x1088" min="176x144"/>
-            <Limit name="alignment" value="8x8"/>
-            <Limit name="block-size" value="16x16"/>
-            <Limit name="blocks-per-second" max="244800" min="1"/>
-            <Limit name="bitrate" range="1-10000000"/>
-            <Feature name="adaptive-playback"/>
-            <Limit name="concurrent-instances" max="3" />
-            <Limit name="performance-point-1920x1088" value="30" />
-        </MediaCodec>
-        <MediaCodec name="OMX.rk.video_decoder.mjpeg" type="video/mjpeg">
-            <Quirk name="requires-allocate-on-input-ports" />
-            <Quirk name="requires-allocate-on-output-ports" />
-            <Limit name="size" max="1920x1088" min="176x144"/>
-            <Limit name="alignment" value="8x8"/>
-            <Limit name="block-size" value="16x16"/>
-            <Limit name="blocks-per-second" max="244800" min="1"/>
-            <Limit name="bitrate" range="1-10000000"/>
-            <Feature name="adaptive-playback"/>
-            <Limit name="concurrent-instances" max="3" />
-            <Limit name="performance-point-1920x1088" value="30" />
-        </MediaCodec>
-        <MediaCodec name="OMX.rk.video_decoder.vp9" type="video/x-vnd.on2.vp9">
-            <Limit name="size" max="1920x1088" min="96x96"/>
+            <Limit name="size" max="1920x1088" min="400x400"/>
             <Limit name="alignment" value="2x2"/>
             <Limit name="block-size" value="16x16"/>
-            <Limit name="blocks-per-second" max="972000" min="1"/>
-            <Limit name="bitrate" range="1-300000000"/>
+            <Limit name="blocks-per-second" max="244800" min="1"/>
+            <Limit name="bitrate" range="1-10000000"/>
             <Feature name="adaptive-playback"/>
-            <Limit name="concurrent-instances" max="3" />
-            <Limit name="performance-point-1920x1088" value="30" />
-        </MediaCodec>        
+            <Limit name="concurrent-instances" max="6" />
+            <Limit name="performance-point-1280x720" value="30" />
+        </MediaCodec>
+        <!-- Rockchip MPP rejects VP9 on RK3326. Use Android's software decoder. -->
     </Decoders>
 
     <Encoders>

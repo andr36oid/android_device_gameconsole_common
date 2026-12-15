@@ -3,7 +3,7 @@
 // Runs as the system user for the Bluetooth calls and the persist.andr36oid.ra_player1
 // property.
 android_app {
-    name: "Andr36oidControllers",
+    name: "andr36oidControllers",
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
     static_libs: ["andr36oid-setup-theme", "andr36oid-hint-bar"],

@@ -52,7 +52,7 @@
     <string name="fn_standin_start_vol_down_recommended">Start を押したまま Vol−（おすすめ）</string>
     <string name="fn_standin_start_vol_up">Start を押したまま Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 を同時に</string>
-    <string name="fn_standin_own_combo">自分で組み合わせるボタン…</string>
+    <string name="fn_standin_own_combo">自分で組み合わせるボタン</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
     <string name="fn_combo_press_now">1 つ目のボタンを押したまま、2 つ目のボタンを押してください。1 つ目のボタンはゲーム中も含めて普段どおり動きます。2 つ目を押したときだけ Fn が開きます。B だけを押すとキャンセルします。</string>
     <string name="fn_combo_refused_single">これは 1 つのボタンでした。そのボタンを押したまま 2 つ目を押すか、1 つのボタンだけを使う場合は「別のボタンを Fn として使う」を選んでください。B だけを押すとキャンセルします。</string>
@@ -65,11 +65,11 @@
     <string name="fn_standin_other">別のボタンを Fn として使う</string>
     <!-- %1$s is a button, e.g. "L3" -->
     <string name="fn_standin_button">%1$s は Fn として動作</string>
-    <string name="fn_standin_press">今すぐボタンを押してください…</string>
+    <string name="fn_standin_press">今すぐボタンを押してください</string>
     <string name="fn_standin_press_now">Fn として使いたいボタンを押してください。追加ボタンでも構いません。B でキャンセルします。</string>
     <string name="fn_standin_refused">%1$s は Fn にできません。メニューの操作や音量に必要なボタンです。ほかのボタンを押すか、B でキャンセルしてください。</string>
     <string name="fn_standin_confirm_title">%1$s を Fn として使いますか？</string>
     <string name="fn_standin_confirm">%1$s は Fn ボタンの役割を担います。単独で押すとホーム画面が開き、押したままほかのボタンを押すとショートカットになります。ゲーム中も含めて、本来の役割は使えなくなります。設定 &gt; 操作 &gt; Fn ショートカットで変更できます。</string>
     <string name="fn_standin_confirm_ok">Fn として使う</string>
-    <string name="fn_standin_fn_after_all">FN ボタン（この本体にも実はあります）</string>
+    <string name="fn_standin_fn_after_all">Fn ボタン（この本体にも実はあります）</string>
 </resources>

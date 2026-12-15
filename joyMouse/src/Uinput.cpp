@@ -9,6 +9,7 @@
 #include <cerrno>
 #include <cstdio>
 #include <cstring>
+#include <string>
 
 #include "Log.h"
 #include "TouchSurface.h"
@@ -141,7 +142,7 @@ UinputDevice::Setup VirtualMouse::setup() const {
 UinputDevice::Setup VirtualPad::setup() const {
     Setup s;
     s.name = info_.name;
-    s.phys = std::string(kOwnPhysPrefix) + "passthrough";
+    s.phys = std::string(kOwnPhysPrefix) + what_;
     s.id = info_.id;
     for (size_t code = 0; code < KEY_CNT; ++code) {
         if (info_.keys.test(code)) s.keys.push_back(static_cast<uint16_t>(code));
@@ -154,6 +155,34 @@ UinputDevice::Setup VirtualPad::setup() const {
     }
     s.msc = extras_.msc;
     s.props = extras_.props;
+    return s;
+}
+
+UinputDevice::Setup RemotePad::setup() const {
+    Setup s;
+    s.name = "andr36oid Remote Control pad " + std::to_string(player_);
+    s.phys = std::string(kOwnPhysPrefix) + "remote" + std::to_string(player_);
+    s.id.bustype = BUS_USB;
+    s.id.vendor = 0x045e;
+    s.id.product = 0x028e;
+    s.id.version = 0x0110;
+    s.keys = {BTN_A, BTN_B, BTN_X, BTN_Y, BTN_TL, BTN_TR, BTN_SELECT, BTN_START, BTN_MODE,
+              BTN_THUMBL, BTN_THUMBR};
+    auto axis = [](int32_t min, int32_t max, int32_t fuzz, int32_t flat) {
+        input_absinfo a{};
+        a.minimum = min;
+        a.maximum = max;
+        a.fuzz = fuzz;
+        a.flat = flat;
+        return a;
+    };
+    for (uint16_t code : {ABS_X, ABS_Y, ABS_RX, ABS_RY}) {
+        s.abs.emplace_back(code, axis(-32768, 32767, 16, 128));
+    }
+    s.abs.emplace_back(ABS_Z, axis(0, 255, 0, 0));
+    s.abs.emplace_back(ABS_RZ, axis(0, 255, 0, 0));
+    s.abs.emplace_back(ABS_HAT0X, axis(-1, 1, 0, 0));
+    s.abs.emplace_back(ABS_HAT0Y, axis(-1, 1, 0, 0));
     return s;
 }
 

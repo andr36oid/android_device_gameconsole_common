@@ -48,7 +48,7 @@
     <string name="fn_standin_start_vol_down_recommended">Hold Start + Vol− (recommended)</string>
     <string name="fn_standin_start_vol_up">Hold Start + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 together</string>
-    <string name="fn_standin_own_combo">Your own button combo…</string>
+    <string name="fn_standin_own_combo">Your own button combo</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
     <string name="fn_combo_press_now">Hold one button and press a second one. The first one keeps working as usual, in games too; only the second press opens Fn. B on its own cancels.</string>
     <string name="fn_combo_refused_single">That was one button. Hold it and press a second one, or pick \"Use another button as Fn\" for a single button. B on its own cancels.</string>
@@ -61,7 +61,7 @@
     <string name="fn_standin_other">Use another button as Fn</string>
     <!-- %1$s is a button, e.g. "L3" -->
     <string name="fn_standin_button">%1$s works as Fn</string>
-    <string name="fn_standin_press">Press the button now…</string>
+    <string name="fn_standin_press">Press the button now</string>
     <string name="fn_standin_press_now">Press the button that should work as Fn. It can also be an extra button. B cancels.</string>
     <string name="fn_standin_refused">%1$s can\'t be Fn: it\'s needed to move around the menus or for the volume. Press another button, or B to cancel.</string>
     <string name="fn_standin_confirm_title">Use %1$s as Fn?</string>

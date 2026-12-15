@@ -15,7 +15,7 @@
     <string name="ethernet_status">状态</string>
     <string name="ethernet_status_connected">已连接</string>
     <string name="ethernet_status_no_internet">已连接，但无法访问互联网</string>
-    <string name="ethernet_status_connecting">正在连接…</string>
+    <string name="ethernet_status_connecting">正在连接</string>
     <string name="ethernet_status_unplugged">网线未连接</string>
     <string name="ethernet_status_phone_waiting">正在等待手机</string>
     <string name="ethernet_status_modem_waiting">正在等待移动网络</string>

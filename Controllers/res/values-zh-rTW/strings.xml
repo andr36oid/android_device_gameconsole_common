@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="controllers_title">操作設定</string>
+    <string name="controllers_summary">按鍵配置、搖桿、滑鼠、控制器</string>
+    <!-- The Controls page -->
+    <string name="console_title">本機</string>
+    <string name="more_title">其他控制器</string>
+    <string name="external_title">外接控制器</string>
+    <string name="external_none">未連線</string>
+    <!-- Connected pads -->
+    <string name="connected_title">已連線的控制器</string>
+    <string name="connected_none">目前只有內建按鍵。可將控制器插入 OTG 連接埠（視需要使用轉接頭），或透過藍牙配對。</string>
+    <string name="bus_builtin">內建</string>
+    <string name="bus_usb">USB</string>
+    <string name="bus_bluetooth">藍牙</string>
+    <string name="bus_other">外接</string>
+    <string name="battery_percent">電量 %1$d %%</string>
+    <string name="battery_level">電量 %1$s</string>
+    <string name="battery_charging">正在充電</string>
+    <string name="battery_none">無法讀取電量</string>
+    <string name="player_builtin_1">RetroArch 玩家 1</string>
+    <string name="player_builtin_2">RetroArch 玩家 2</string>
+    <string name="player_external_2">RetroArch 玩家 2 以上</string>
+    <string name="player_external_1">先按鍵即為 RetroArch 玩家 1</string>
+    <!-- joined with " · " -->
+    <string name="summary_separator">" · "</string>
+    <!-- RetroArch -->
+    <string name="player1_title">RetroArch 玩家 1</string>
+    <string-array name="player1_entries">
+        <item>內建按鍵</item>
+        <item>外接控制器</item>
+    </string-array>
+    <string name="player1_later">變更會在下次開啟 RetroArch 時生效。如果已開啟，請先離開（按兩次 Select + Start）。</string>
+    <!-- Bluetooth -->
+    <string name="bluetooth_title">藍牙</string>
+    <string name="pair_title">配對藍牙控制器</string>
+    <string name="pair_summary">搜尋配對模式中的控制器</string>
+    <string name="bluetooth_off">開啟藍牙</string>
+    <string name="bluetooth_off_summary">藍牙已關閉</string>
+    <string name="bluetooth_turning_on">正在開啟藍牙</string>
+    <string name="bluetooth_missing">無藍牙</string>
+    <string name="bluetooth_missing_summary">這台掌機沒有藍牙。可將 USB 藍牙接收器插入 OTG 連接埠，以使用無線控制器，也可直接接上 USB 控制器。</string>
+    <string name="paired_connected">已配對，已連線</string>
+    <string name="paired_not_connected">已配對但未連線。請開啟控制器或按 A。</string>
+    <string name="paired_dialog_connect">連線</string>
+    <string name="paired_dialog_forget">取消配對</string>
+    <string name="paired_forget_title">要取消與 %1$s 的配對嗎？</string>
+    <string name="paired_forget_message">下次使用時需要重新配對。</string>
+    <!-- Pairing page -->
+    <string name="pair_how_title">讓控制器進入配對模式</string>
+    <string name="pair_how">Xbox：按住頂端的小配對鍵，直到 Xbox 鍵快速閃爍。\nPlayStation 4 或 5：同時按住 Share（Create）和 PS，直到燈號閃爍。\nSwitch Pro：按住頂端 USB 連接埠旁的小按鍵。\n8BitDo：以切換開關或 Start 加另一個鍵選擇模式，再按住 Pair 3 秒。</string>
+    <string name="pair_found_title">找到的控制器</string>
+    <string name="pair_searching">正在搜尋</string>
+    <string name="pair_search_again">重新搜尋</string>
+    <string name="pair_search_again_summary">沒有找到其他裝置。按 A 再搜尋一次。</string>
+    <string name="pair_show_all">顯示所有藍牙裝置</string>
+    <string name="pair_show_all_summary">也顯示未表明自己是控制器的裝置</string>
+    <string name="pair_device_summary">按 A 配對</string>
+    <string name="pair_pairing">正在配對。 若出現確認提示，請選擇「配對」。</string>
+    <string name="pair_connecting">已配對。正在連線</string>
+    <string name="pair_connected">已連線，可以使用了。</string>
+    <string name="pair_failed">配對失敗。請讓控制器重新進入配對模式，再按 A。</string>
+    <string name="pair_no_name">未命名裝置（%1$s）</string>
+    <!-- Rumble -->
+    <string name="rumble_title">震動</string>
+    <string name="rumble_strength_title">震動強度</string>
+    <string-array name="rumble_strength_entries">
+        <item>關閉</item>
+        <item>輕微</item>
+        <item>適中</item>
+        <item>強</item>
+        <item>最強</item>
+    </string-array>
+    <string name="rumble_test_title">試一下</string>
+    <string name="rumble_test_summary">以此強度讓掌機短暫震動</string>
+    <string name="rumble_help">適用於支援震動的遊戲。部分模擬器也要在各自的設定中開啟震動，例如 PlayStation 遊戲的 DualShock 控制器，或 N64 的 Rumble Pak。如果馬達震動太強或有異音，可以在這裡調低。</string>
+</resources>

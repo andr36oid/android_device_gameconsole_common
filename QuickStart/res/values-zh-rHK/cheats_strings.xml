@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emulators_cheats">掌機已內置許多遊戲的作弊碼，無需連線。在 RetroArch 遊戲中，按 Select + X 開啟選單，再選擇「快捷選單」&gt;「作弊碼」&gt;「載入作弊碼檔案（取代）」。先選系統，再選遊戲。開啟想用的作弊碼，然後選擇「套用變更」。</string>
+</resources>

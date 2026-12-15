@@ -7,3 +7,6 @@ service andr36oid-apkinstall /system/bin/sh /system/etc/andr36oid-apkinstall.sh
     group root system media_rw
     disabled
     oneshot
+    priority 19
+    ioprio idle 7
+

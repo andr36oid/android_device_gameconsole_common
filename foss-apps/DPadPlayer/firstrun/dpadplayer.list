@@ -2,6 +2,6 @@
 # "accent" setting, Settings > Accent color). Its settings are the default
 # shared_prefs, written while it has never run. See ../../README.md, "First-start
 # settings".
-package com.example.dpadplayer
-unless data shared_prefs/com.example.dpadplayer_preferences.xml
-data prefs.xml shared_prefs/com.example.dpadplayer_preferences.xml
+package org.andr36oid.dpadplayer
+unless data shared_prefs/org.andr36oid.dpadplayer_preferences.xml
+data prefs.xml shared_prefs/org.andr36oid.dpadplayer_preferences.xml

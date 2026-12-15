@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_steps">Kroki: %1$d / %2$d</string>
+    <string name="cx_power_usb">Przycisk zasilania + USB</string>
+    <string name="cx_power">Przycisk zasilania</string>
+</resources>

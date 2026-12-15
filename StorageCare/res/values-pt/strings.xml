@@ -21,10 +21,10 @@
     <string name="scan_title">Procurar ficheiros para remover</string>
     <string name="scan_summary">Nada é removido até selecionar e confirmar. Demora até um minuto num cartão cheio.</string>
     <string name="scan_again_summary">Procurar novamente</string>
-    <string name="scan_running">A procurar…</string>
-    <string name="scan_running_files">%1$s ficheiros verificados…</string>
-    <string name="scan_running_dups">A comparar ROMs do mesmo tamanho…</string>
-    <string name="delete_running">A remover %1$s de %2$s…</string>
+    <string name="scan_running">A procurar</string>
+    <string name="scan_running_files">%1$s ficheiros verificados</string>
+    <string name="scan_running_dups">A comparar ROMs do mesmo tamanho</string>
+    <string name="delete_running">A remover %1$s de %2$s</string>
     <string name="busy">Ocupado com outra coisa, tente novamente daqui a pouco</string>
     <string name="failed">Não funcionou (%1$s)</string>
     <string name="cat_found">Pode ser removido</string>
@@ -58,7 +58,6 @@
     <string name="pick_none">Desmarcar tudo</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Igual a %1$s</string>
-    <string name="cat_folders">Maiores pastas no EASYROMS</string>
     <string name="folder_summary">%1$s, %2$d ficheiros</string>
     <string name="confirm_title">Remover de vez?</string>
     <string name="confirm_files">%1$d ficheiros e pastas (%2$s) serão removidos. Isto não pode ser anulado.</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">Reduzir jogos de PSP</string>
+    <string name="shrink_summary">Comprime as imagens de disco (de ISO para CSO). As gravações mantêm-se.</string>
+    <string name="shrink_none">Não há imagens de disco de PSP no EASYROMS que possam ficar mais pequenas</string>
+    <string name="shrink_confirm">Demora alguns minutos e precisa de espaço livre para a cópia mais pequena. O original só é apagado depois de a cópia ser descomprimida e ser igual, byte a byte. Mantenha a consola no carregador e não jogue entretanto.</string>
+    <string name="shrink_start">Reduzir</string>
+    <string name="shrink_packing">A comprimir, %1$s %%</string>
+    <string name="shrink_checking">A comparar com o original, %1$s %%</string>
+    <string name="shrink_done">%1$s antes, %2$s agora</string>
+    <string name="shrink_failed_pack">Espaço livre insuficiente, ou o cartão tem um problema. O jogo ficou como estava.</string>
+    <string name="shrink_failed_check">A cópia não era igual ao original. O jogo ficou como estava.</string>
+    <string name="shrink_failed_small">Este jogo quase não fica mais pequeno. Ficou como estava.</string>
+    <string name="group_broken">Jogos danificados</string>
+    <string name="about_broken">Estes ficheiros estão cortados, vazios ou em falta de uma parte, normalmente depois de uma cópia ou transferência interrompida. Copie-os outra vez para o cartão ou remova-os.</string>
+    <string name="cat_folders">Espaço por sistema no EASYROMS</string>
 </resources>

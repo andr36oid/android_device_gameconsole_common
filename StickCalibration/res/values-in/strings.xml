@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> dari 4 arah</string>
     <string name="cal_directions_done">Semua arah tercapai</string>
-    <string name="cal_measuring">Mengukur titik tengah, jangan sentuh stik…</string>
+    <string name="cal_measuring">Mengukur titik tengah, jangan sentuh stik</string>
     <string name="cal_saved">Tersimpan. Game dan aplikasi kini memakai kalibrasi baru.</string>
     <string name="cal_not_applied">Tersimpan, tetapi driver tidak menerimanya. Mulai ulang konsol dan periksa lagi.</string>
     <string name="cal_left_short">Stik kiri belum mencapai tepi di semua arah. Terus putar, lalu lepaskan dan tekan A.</string>

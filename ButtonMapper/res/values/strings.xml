@@ -133,7 +133,7 @@
     <string name="profile_delete_title">Delete \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d?</string>
     <string name="profile_delete_message">Its button changes are removed and the Standard buttons are used again.</string>
     <string name="profile_delete_message_inactive">Its button changes are removed. The buttons you use now stay as they are.</string>
-    <string name="profile_delete_choose">Delete a profile…</string>
+    <string name="profile_delete_choose">Delete a profile</string>
     <string name="profile_delete_choose_title">Delete which profile?</string>
     <string name="profile_created">New profile \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d. Button changes are saved in it.</string>
     <string name="profile_forked">The Standard buttons stay as they are, your change is saved in the new profile \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d.</string>
@@ -156,8 +156,8 @@
     <string name="confirm_undo">Undo</string>
 
     <!-- TODO translate -->
-    <string name="profile_import">Import profiles…</string>
-    <string name="profile_export">Export named profiles…</string>
+    <string name="profile_import">Import profiles</string>
+    <string name="profile_export">Export named profiles</string>
     <string name="profile_imported">Profiles imported. Select one to use it. Fn and rescue settings stay on this console.</string>
     <string name="profile_exported">Named profiles exported. Fn and rescue settings are console settings and are not included.</string>
     <string name="profile_document_failed">Could not save or load profiles. Check the file, supported buttons, safe menu controls and the 20-profile limit.</string>

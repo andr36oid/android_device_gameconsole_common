@@ -1,0 +1,5 @@
+/vendor/lib/modules/mt76.ko
+/vendor/lib/modules/mt7615-common.ko
+/vendor/lib/modules/mt76-usb.ko
+/vendor/lib/modules/mt7663-usb-sdio-common.ko
+/vendor/lib/modules/mt7663u.ko

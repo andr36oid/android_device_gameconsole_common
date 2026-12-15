@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="details_title">توكدان تەپسىلاتى</string>
+    <string name="details_summary">توك بېسىمى، ئېقىمى، قاچىلاش ۋاقتى ۋە 24 سائەتلىك گىرافىك</string>
+    <string name="percent">⁦<xliff:g id="percent">%1$d</xliff:g>%%⁩</string>
+    <string name="status_charging">توك قاچىلاۋاتىدۇ</string>
+    <string name="status_full">تولۇق</string>
+    <string name="status_discharging">توكداندا ئىشلەۋاتىدۇ</string>
+    <string name="status_not_charging">چېتىلغان، توك قاچىلانمايۋاتىدۇ</string>
+    <string name="time_to_full">تولۇشقا تەخمىنەن <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="time_left">بۇ سۈرئەتتە تەخمىنەن <xliff:g id="time">%1$s</xliff:g> قالدى</string>
+    <string name="status_and_time"><xliff:g id="status">%1$s</xliff:g> · ‏<xliff:g id="time">%2$s</xliff:g></string>
+    <string name="graph_title">ئاخىرقى 24 سائەت</string>
+    <string name="graph_empty">ئۈسكۈنىنى ئىشلەتكىنىڭىزدە گىرافىك تولىدۇ. ئويغاق چاغدا ھەر 15 مىنۇتتا بىر نۇقتا قوشۇلىدۇ.</string>
+    <string name="graph_ago">24 h بۇرۇن</string>
+    <string name="graph_now">ھازىر</string>
+    <string name="now_title">ھازىرقى ھالەت</string>
+    <string name="voltage">توك بېسىمى</string>
+    <string name="current">توك ئېقىمى</string>
+    <string name="power">توك قۇۋۋىتى</string>
+    <string name="temperature">بىر تەرەپ قىلغۇچ تېمپېراتۇرىسى</string>
+    <string name="charger">توكلىغۇچ</string>
+    <string name="capacity_title">توكدان سىغىمى</string>
+    <string name="capacity_setting">سىغىم</string>
+    <string name="capacity_hint">قىممىتى توكدانغا بېسىلغان. خاتا قىممەتتە پىرسەنت توغرا چىقمايدۇ.</string>
+    <string name="capacity_reset"><xliff:g id="mah">%1$d</xliff:g> mAh غا قايتۇر</string>
+    <string name="capacity">توك ئۆلچىگۈچ ئىشلىتىۋاتقىنى</string>
+    <string name="measure_title">سىغىمنى ئۆلچە</string>
+    <string name="measure_summary">توكداننىڭ ھەقىقىي سىغىمىنى ئۆلچەيدۇ. بىر قېتىم تولۇق قاچىلاپ، ئۈسكۈنە ئۆچكۈچە ئويناڭ.</string>
+    <string name="measure_how">بۇ توكداننىڭ ھەقىقىي سىغىمىنى ئۆلچەيدۇ، شۇنىڭ بىلەن پىرسەنت تېخىمۇ توغرا چىقىدۇ.\n\n1. ئۈسكۈنە «تولۇق» دېگۈچە توك قاچىلاڭ.\n2. توكنى ئۈزۈپ، ئۈسكۈنە ئۆزى ئۆچكۈچە ئادەتتىكىدەك ئىشلىتىڭ. ئۇيقۇ ۋە قايتا قوزغىتىش بولىدۇ، ئەمما ئارىلىقتا توك قاچىلىماڭ.\n3. توكقا چېتىپ، قايتا قوزغىتىڭ. نەتىجە بۇ يەردە كۆرۈنىدۇ.\n\nئۇقتۇرۇشتا ئىلگىرىلەش كۆرسىتىلىدۇ.</string>
+    <string name="measure_start">باشلا</string>
+    <string name="measure_charge">كۈتۈۋاتىدۇ: توك تولغاندا توكلىغۇچنى چىقىرىڭ</string>
+    <string name="measure_unplug">تولدى. باشلاش ئۈچۈن توكلىغۇچنى چىقىرىڭ</string>
+    <string name="measure_running">ھازىرغىچە <xliff:g id="mah">%1$d</xliff:g> mAh سەرپ بولدى. ئۈسكۈنە ئۆچكۈچە ئىشلىتىڭ.</string>
+    <string name="measure_channel">توكدان ئۆلچەش</string>
+    <string name="measure_stop_question">ئۆلچەشنى توختىتامدۇق؟ ھازىرغىچە ئۆلچەنگەن قىممەت يوقىلىدۇ.</string>
+    <string name="measure_stop">توختات</string>
+    <string name="measure_keep_going">داۋاملاشتۇر</string>
+    <string name="measure_done_title">توكدان ئۆلچەندى</string>
+    <string name="measure_done_text">توكدان سىغىمى تەخمىنەن <xliff:g id="mah">%1$d</xliff:g> mAh. ئىشلىتىش ئۈچۈن بېسىڭ.</string>
+    <string name="measure_use_question">تولۇق توكتىن ئۈسكۈنە ئۆچكۈچە توكدان <xliff:g id="measured">%1$d</xliff:g> mAh بەردى. سىغىمغا <xliff:g id="mah">%2$d</xliff:g> mAh نى ئىشلىتەمدۇق؟</string>
+    <string name="measure_use">ئىشلەت</string>
+    <string name="measure_discard">تاشلىۋەت</string>
+    <string name="measure_failed_title">توكدان ئۆلچەش توختىدى</string>
+    <string name="measure_fail_plugged">توختىدى: توكدان بوشىماي تۇرۇپ توكلىغۇچ چېتىلدى. قايتا سىناش ئۈچۈن بېسىڭ.</string>
+    <string name="measure_fail_charged">توختىدى: توكدان بوشىماي تۇرۇپ توك قاچىلاندى. قايتا سىناش ئۈچۈن بېسىڭ.</string>
+    <string name="measure_fail_short">توختىدى: ئۆلچەنگەن قىممەت ھەددىدىن زىيادە تۆۋەن. قايتا سىناش ئۈچۈن بېسىڭ.</string>
+    <string name="limit_title">توكدان ئاسراش</string>
+    <string name="value_voltage">⁦<xliff:g id="volts">%1$.2f</xliff:g> V⁩</string>
+    <string name="value_current_in"><xliff:g id="ma">%1$d</xliff:g> mA كىرىۋاتىدۇ</string>
+    <string name="value_current_out"><xliff:g id="ma">%1$d</xliff:g> mA چىقىۋاتىدۇ</string>
+    <string name="value_power">⁦<xliff:g id="watts">%1$.2f</xliff:g> W⁩</string>
+    <string name="value_temperature">⁦<xliff:g id="celsius">%1$.1f</xliff:g> °C⁩</string>
+    <string name="value_capacity"><xliff:g id="mah">%1$d</xliff:g> mAh</string>
+    <string name="value_capacity_default"><xliff:g id="mah">%1$d</xliff:g> mAh (كۆڭۈلدىكى)</string>
+    <string name="charger_none">چېتىلمىغان</string>
+    <string name="charger_usb">USB</string>
+    <string name="charger_ac">تام توكلىغۇچى</string>
+    <string name="unknown">نامەلۇم</string>
+    <string name="about">پىرسەنت توك ئۆلچىگۈچنىڭ مۆلچەرى. توك بېسىمى بىۋاسىتە ئۆلچىنىدۇ: تەخمىنەن 4.2 V تولۇق، 3.7 V ئوتتۇرا، 3.4 V غا يېقىنلاشقاندا ئۈسكۈنە ئۆچىدۇ. ئويۇن ئوينىغاندا بېسىم تۆۋەنلەيدۇ، ئارام ئالغاندا ئەسلىگە كېلىدۇ.\n\nپىرسەنت بىلەن توك بېسىمى ماس كەلمىسە، ئۈسكۈنە «تولۇق» دېگۈچە توك قاچىلاڭ. بۇ ئۆلچىگۈچنىڭ قىممىتىنى توغرىلايدۇ.\n\nۋاقىت نۆۋەتتىكى توك ئېقىمىغا قاراپ تەخمىنەن ھېسابلىنىدۇ.</string>
+    <string name="duration_min">⁦<xliff:g id="minutes">%1$d</xliff:g> min⁩</string>
+    <string name="duration_h_min">⁦<xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min⁩</string>
+</resources>

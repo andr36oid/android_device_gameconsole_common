@@ -1,0 +1,14 @@
+// The text face of the whole system: Atkinson Hyperlegible Next (Braille Institute,
+// SIL Open Font License 1.1, see OFL.txt). It reads better than Roboto on the small
+// screens of these consoles. frameworks/base data/fonts/fonts.xml makes it the default
+// sans-serif family (every app gets it) and names it "andr36oid-text" for the framework overlay.
+
+prebuilt_font {
+    name: "AtkinsonHyperlegibleNext-VF.ttf",
+    src: "AtkinsonHyperlegibleNext-VF.ttf",
+}
+
+prebuilt_font {
+    name: "AtkinsonHyperlegibleNext-Italic-VF.ttf",
+    src: "AtkinsonHyperlegibleNext-Italic-VF.ttf",
+}

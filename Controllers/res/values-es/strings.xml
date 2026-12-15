@@ -21,7 +21,7 @@
     <string name="battery_none">Sin datos de batería</string>
     <string name="player_builtin_1">Jugador 1 en RetroArch</string>
     <string name="player_builtin_2">Jugador 2 en RetroArch</string>
-    <string name="player_external_2">Jugador 2, 3… en RetroArch</string>
+    <string name="player_external_2">Jugador 2, 3 en RetroArch</string>
     <string name="player_external_1">Jugador 1 en RetroArch si se pulsa primero</string>
     <!-- joined with " · " -->
     <string name="summary_separator">" · "</string>
@@ -38,7 +38,7 @@
     <string name="pair_summary">Busca un mando en modo de vinculación</string>
     <string name="bluetooth_off">Activar Bluetooth</string>
     <string name="bluetooth_off_summary">El Bluetooth está desactivado</string>
-    <string name="bluetooth_turning_on">Activando Bluetooth…</string>
+    <string name="bluetooth_turning_on">Activando Bluetooth</string>
     <string name="bluetooth_missing">Sin Bluetooth</string>
     <string name="bluetooth_missing_summary">Esta consola no tiene Bluetooth. Conecta un adaptador Bluetooth USB al puerto OTG para usar mandos inalámbricos, o usa un mando USB.</string>
     <string name="paired_connected">Vinculado, conectado</string>
@@ -51,14 +51,14 @@
     <string name="pair_how_title">Pon el mando en modo de vinculación</string>
     <string name="pair_how">Xbox: mantén el pequeño botón de vinculación de arriba hasta que el botón Xbox parpadee rápido.\nPlayStation 4 o 5: mantén Share (Create) y PS hasta que la luz parpadee.\nSwitch Pro: mantén el pequeño botón de arriba, junto al puerto USB.\n8BitDo: elige el modo con su interruptor o con Start + un botón y luego mantén Pair 3 segundos.</string>
     <string name="pair_found_title">Mandos encontrados</string>
-    <string name="pair_searching">Buscando…</string>
+    <string name="pair_searching">Buscando</string>
     <string name="pair_search_again">Volver a buscar</string>
     <string name="pair_search_again_summary">No se ha encontrado nada más. Pulsa A para volver a buscar.</string>
     <string name="pair_show_all">Mostrar todos los dispositivos Bluetooth</string>
     <string name="pair_show_all_summary">También los que no se identifican como mandos</string>
     <string name="pair_device_summary">Pulsa A para vincular</string>
-    <string name="pair_pairing">Vinculando… Si aparece una pregunta, elige Vincular.</string>
-    <string name="pair_connecting">Vinculado. Conectando…</string>
+    <string name="pair_pairing">Vinculando. Si aparece una pregunta, elige Vincular.</string>
+    <string name="pair_connecting">Vinculado. Conectando</string>
     <string name="pair_connected">Conectado. Ya puedes usarlo.</string>
     <string name="pair_failed">No se ha podido vincular. Vuelve a poner el mando en modo de vinculación y pulsa A.</string>
     <string name="pair_no_name">Dispositivo sin nombre (%1$s)</string>

@@ -1,0 +1,15 @@
+ <resources>
+ <plurals name="cx_app_count_short"><item quantity="other">%dアプリ</item></plurals>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">標準</string>
+    <string name="cx_cpu">CPUクロック</string>
+    <string name="cx_gpu">GPUクロック</string>
+    <string name="cx_ram">メモリクロック</string>
+    <string name="cx_uv">低電圧化</string>
+    <string name="cx_apps">アプリ別プロファイル</string>
+    <string name="cx_boost">オーバークロック有効</string>
+    <string name="cx_speed">オーバークロック時のクロック</string>
+    <string name="cx_app_count">カスタムプロファイル %1$d 件</string>
+    <plurals name="cx_app_count"><item quantity="other">カスタムプロファイル %d 件</item></plurals>
+</resources>

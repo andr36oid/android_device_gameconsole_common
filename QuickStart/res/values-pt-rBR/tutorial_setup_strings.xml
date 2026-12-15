@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_home_body_setup">Aperte só o FN para ir à tela inicial de qualquer lugar, até de um jogo. A tela inicial é o Daijishou, onde ficam seus jogos e apps.\n\nIsso funciona depois que a configuração terminar, então ainda não há nada para testar aqui.</string>
-    <string name="tutorial_home_body_setup_simple">Aperte só o FN para ir à tela inicial de qualquer lugar, até de um jogo. A tela inicial é o Simple UI: seus apps favoritos em “Fixados”, todos os apps em “Apps”.\n\nIsso funciona depois que a configuração terminar, então ainda não há nada para testar aqui.</string>
     <string name="tutorial_shade_body_setup">Segure FN e aperte Y para abrir suas notificações e as Configurações rápidas, com blocos para coisas como Wi-Fi e Bluetooth. FN + Y de novo fecha.\n\nIsso funciona depois que a configuração terminar, então ainda não há nada para testar aqui.</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">Aperte só FN para ir à tela inicial de qualquer lugar, até de um jogo. Yasaburō é sua tela inicial, o ponto d\'encontro dos seus jogos e apps.\n\nO atalho só funciona depois da configuração. Deixe para testar quando terminar.</string>
 </resources>

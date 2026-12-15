@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">كونا ئۇسلۇب</string>
+    <string name="cx_orbit">Orbit</string>
+    <string name="cx_signal">Signal</string>
+    <string name="cx_cartridge">Cartridge</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">قوزغىلىش ھەرىكىتى</string>
+    <string name="cx_progress">قوزغىلىش ئىلگىرىلىشى</string>
+    <string name="cx_details">قوزغىلىش تەپسىلاتى</string>
+    <string name="cx_log">قوزغىلىش خاتىرىسى</string>
+    <string name="cx_theme">ئۇسلۇب</string>
+    <string name="cx_sounds">كۆرۈنمە يۈز ئاۋازى</string>
+    <string name="cx_enabled">قوزغىتىلغان</string>
+    <string name="cx_style">ئاۋاز ئۇسلۇبى</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">قوزغىلىش خاتىرىسى تەڭشىكى قوللىنىلمىدى</string>
+    <string name="cx_update_current">ئەڭ يېڭى</string>
+    <string name="cx_update_ready">يېڭىلانما تەييار</string>
+    <string name="cx_update_unchecked">تەكشۈرۈلمىگەن</string>
+    <string name="cx_update_open">ئاچ</string>
+</resources>

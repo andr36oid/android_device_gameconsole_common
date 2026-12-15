@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Activado</string>
+    <string name="cx_off">Desactivado</string>
+    <string name="cx_default">Predeterminado</string>
+    <string name="cx_library">Biblioteca de juegos</string>
+    <string name="cx_library_settings">Biblioteca y ajustes</string>
+    <string name="cx_settings">Ajustes de RetroArch</string>
+    <string name="cx_nothing">Sin selección</string>
+</resources>

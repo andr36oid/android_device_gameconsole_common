@@ -5,8 +5,8 @@
     <string name="usb_mode_summary">OTG portunu aksesuarlar için veya bilgisayara bağlanmak için kullanın</string>
 
     <string name="usb_mode_switch">Bilgisayara bağlan</string>
-    <string name="usb_mode_switch_on">OTG portu bilgisayar için bir cihaz gibi davranır</string>
-    <string name="usb_mode_switch_off">OTG portu oyun kolu, sürücü ve ağ adaptörü gibi aksesuarlara güç verir</string>
+    <string name="usb_mode_switch_on">Açık: OTG portuna takılan bilgisayar konsolu görür. Oyun kolu ve sürücüler orada çalışmaz</string>
+    <string name="usb_mode_switch_off">Kapalı: OTG portu oyun kolu, sürücü ve ağ adaptörleri içindir. Bilgisayar bağlamak için aç</string>
 
     <string name="usb_mode_about">Konsola OTG portu üzerinden bir bilgisayardan erişmek için bunu açın: dosya aktarımı (MTP) veya fotoğraf aktarımı (PTP), Geliştirici seçenekleri\'nde USB hata ayıklaması açıldıktan sonra da adb.\n\nBu açıkken OTG portuna takılan aksesuarlar çalışmaz. Konsol her zaman bu kapalı olarak açılır, yeniden başlatmak portu aksesuarlara geri döndürür.\n\nBazı konsollarda port bunun için bağlanmamıştır. İyi bir veri kablosuyla bilgisayar hiçbir şey görmüyorsa konsol bunu yapamıyordur.\n\nKonsolunuzda R36XX gibi dahili Wi-Fi varsa bunu asla açmayın. Bu konsollar Wi-Fi için aynı USB portunu kullanır.\n\nKonsol diğer portundan şarj olurken bunu asla kullanmayın. Önce şarj cihazını çıkarın. Bu açıkken bir şarj cihazı takılırsa port hemen aksesuarlara geri döner.</string>
 
@@ -32,7 +32,7 @@
     <string name="usb_mode_failed">USB portu değiştirilemedi</string>
 
     <!-- Quick Settings tile -->
-    <string name="tile_label">USB modu (beta)</string>
+    <string name="tile_label">USB modu</string>
     <string name="tile_host">Aksesuarlar</string>
     <string name="tile_device">Bilgisayar</string>
     <!-- USB drive -->
@@ -64,7 +64,7 @@
     <string name="usb_drive_sharing">Bilgisayarla paylaşılıyor: %1$s</string>
     <string name="usb_drive_eject">Önce bilgisayardan çıkarın, ardından burada durdurun.</string>
     <string name="usb_drive_stop">Durdur ve Android\'e geri ver</string>
-    <string name="usb_drive_working">Depolama bilgisayara veriliyor veya Android\'e geri döndürülüyor…</string>
+    <string name="usb_drive_working">Depolama bilgisayara veriliyor veya Android\'e geri döndürülüyor</string>
     <string name="usb_drive_failed">Bu depolama paylaşılamadı. Meşgul olabilir veya kaldırılmış olabilir.</string>
     <string name="usb_drive_empty">Paylaşılacak depolama yok.</string>
     <string name="usb_drive_android_card">Bu kart Android bölümleri içeriyor.</string>
@@ -75,7 +75,7 @@
     <string name="usb_drive_image_hint">EASYROMS/isos içinden bir .iso veya .img dosyası paylaşın. EASYROMS, Android’de kullanılabilir kalır.</string>
     <string name="usb_drive_image_empty">.iso veya .img dosyalarını EASYROMS’un en üst düzeyindeki isos klasörüne koyun.</string>
     <string name="usb_drive_image_unavailable">Disk görüntüsü paylaşmak için EASYROMS, Android’de bağlı olmalıdır.</string>
-    <string name="usb_drive_image_names">En fazla 91 karakterlik basit dosya adları kullanın (A–Z, a–z, 0–9, boşluk, nokta, kısa çizgi ve alt çizgi). Bir harf veya rakamla başlayın ve art arda iki nokta kullanmayın.</string>
+    <string name="usb_drive_image_names">En fazla 91 karakterlik basit dosya adları kullanın (A-Z, a-z, 0-9, boşluk, nokta, kısa çizgi ve alt çizgi). Bir harf veya rakamla başlayın ve art arda iki nokta kullanmayın.</string>
     <string name="usb_drive_image_cd">CD/DVD olarak</string>
     <string name="usb_drive_image_usb">USB bellek olarak</string>
     <string name="usb_drive_image_cd_ro">CD/DVD her zaman salt okunurdur.</string>
@@ -100,7 +100,7 @@
     <string name="usb_macro_duplicate">Çoğalt</string>
     <string name="usb_macro_delete">Sil (en az bir profil kalsın)</string>
     <string name="usb_macro_name">Profil adı</string>
-    <string name="usb_macro_bad_name">Kontrol karakteri olmadan 1–60 karakter gir.</string>
+    <string name="usb_macro_bad_name">Kontrol karakteri olmadan 1-60 karakter gir.</string>
     <string name="usb_macro_streaming">Yayın</string>
     <string name="usb_macro_editing">Düzenleme</string>
     <string name="usb_macro_media">Oynat/duraklat|Sonraki parça|Önceki parça|Sesi artır|Sesi azalt|Sessiz</string>
@@ -112,7 +112,7 @@
     <string name="usb_link_guide">Kablolu ağ üzerinden Game Boy oyunlarında takas ve savaş.\n\n1. İlk konsolda bu ön ayarı ve Başlat’ı seç. USB aygıtı ve ağ sunucusu 192.168.36.1 olur. İkinciyi Aksesuarlar/USB ana bilgisayar modunda bırak; 192.168.36.2 adresini alır. Veri kablosu ve gerekirse ikinci tarafta OTG adaptörü kullan.\n\n2. İkisinde de aynı çekirdek sürümleri ve uyumlu oyunlarla RetroArch’ı aç. Kayıtları yedekle ve ayrı kayıtlar kullan. GB/GBC için yerleşik Gambatte kendi ağ bağlantısını sağlar: Hızlı Menü → Çekirdek Seçenekleri → GB Link, bağlantı ayarlarını göster. .1 için Network Server, .2 için Network Client seç; sunucu IP’si 192.168.36.1 ve bağlantı noktası aynı olsun. İçeriği yeniden başlat; normal RetroArch netplay kapalı kalsın.\n\n3. GBA için yerleşik gpSP paket netplay kullanır. Link Cable Connectivity altında uygun kablo veya kablosuz adaptör modunu seç; içeriği kapatıp yeniden yükle. .1 üzerinde netplay sunucusunu başlat; .2 üzerinde 192.168.36.1, 55435 bağlantı noktasına bağlan. Genel duyuru ve aktarıcı gerekmez.\n\nSameBoy ve TGB Dual dahil değildir; yerel çift oyun modları normal netplay ile ayrı kayıtları otomatik bağlamaz. Yerleşik mGBA bu yolu sunmaz. Uyumluluk oyuna bağlıdır. Çekirdeği ve içeriği RetroArch’ta seç; kayıtlar ve yapılandırma değiştirilmez.</string>
     <string name="usb_link_open">RetroArch’ı aç</string>
     <string name="usb_stream_title">Kablo üzerinden Moonlight</string>
-    <string name="usb_stream_guide">PC oyunlarını Wi-Fi yerine USB üzerinden aktar. Moonlight dahildir.\n\n1. PC’de Sunshine’ı kur (sunshine-stream.org), oyunları ekle ve yerel ağ güvenlik duvarında yayın bağlantı noktalarına izin ver.\n\n2. Burada ağ bağlantısını başlat, PC’yi USB ana bilgisayar olarak bağla. Konsol 192.168.36.1, PC DHCP ile 192.168.36.2 olur; ağ geçidi veya İnternet paylaşımı yoktur. NCM, eski Windows için Gelişmiş bölümünde RNDIS kullan.\n\n3. Moonlight’ı aç, 192.168.36.2 adresini elle ekle ve Sunshine’da PIN ile eşleştir. PC farklı adres kullanıyorsa onu gir. Moonlight konsol düğmelerini PC’ye gönderir; USB kumanda işlevi gerekmez.\n\n640×480, 60 fps, H.264 ve 5–10 Mbps ile başla. Varsa donanım kod çözmeyi aç; gecikmede bit hızını veya kare hızını düşür. İlk denemede Wi-Fi’yi kapat. Yayın sırasında ekran açık kalsın. USB bildiriminden geri dön veya bağlantıyı durdurmak için Select+Start’ı basılı tut.</string>
+    <string name="usb_stream_guide">PC oyunlarını Wi-Fi yerine USB üzerinden aktar. Moonlight dahildir.\n\n1. PC’de Sunshine’ı kur (sunshine-stream.org), oyunları ekle ve yerel ağ güvenlik duvarında yayın bağlantı noktalarına izin ver.\n\n2. Burada ağ bağlantısını başlat, PC’yi USB ana bilgisayar olarak bağla. Konsol 192.168.36.1, PC DHCP ile 192.168.36.2 olur; ağ geçidi veya İnternet paylaşımı yoktur. NCM, eski Windows için Gelişmiş bölümünde RNDIS kullan.\n\n3. Moonlight’ı aç, 192.168.36.2 adresini elle ekle ve Sunshine’da PIN ile eşleştir. PC farklı adres kullanıyorsa onu gir. Moonlight konsol düğmelerini PC’ye gönderir; USB kumanda işlevi gerekmez.\n\n640×480, 60 fps, H.264 ve 5-10 Mbps ile başla. Varsa donanım kod çözmeyi aç; gecikmede bit hızını veya kare hızını düşür. İlk denemede Wi-Fi’yi kapat. Yayın sırasında ekran açık kalsın. USB bildiriminden geri dön veya bağlantıyı durdurmak için Select+Start’ı basılı tut.</string>
     <string name="usb_stream_open">Moonlight’ı aç</string>
     <string name="usb_link_missing">Uygulama kullanılamıyor. Uygulama yükleyicisinden etkinleştir; Moonlight F-Droid’de de bulunur (moonlight-stream.org).</string>
     <string name="usb_sound_title">Ses paneli mikrofonu</string>
@@ -146,7 +146,7 @@
     <string name="controller_exit">Durdurmak için Select + Start düğmelerini 2 saniye basılı tut. Power da durdurur. Fn veya Select + L1, Guide\'dır.</string>
     <string name="controller_connected">Bağlandı</string>
     <string name="controller_disconnected">Bağlı değil - USB veri kablosu tak.</string>
-    <string name="controller_preparing">Kumanda hazırlanıyor…</string>
+    <string name="controller_preparing">Kumanda hazırlanıyor</string>
     <string name="controller_stopped">Kumanda durduruldu. Kontroller Android\'e geri döndü.</string>
     <string name="controller_failed">Kumanda modu başarısız oldu. USB moduna dönüp tekrar dene.</string>
     <string name="controller_stop">Kumanda modunu durdur</string>
@@ -189,7 +189,7 @@
     <string name="usb_device_policy_unavailable">USB işlev doğrulaması kullanılamıyor. Ayarlar\'ı yeniden başlattıktan sonra tekrar dene.</string>
     <string name="usb_device_boot_hint">PC\'yi yeniden başlat ve buradaki klavyede önyükleme menüsü tuşuna (genellikle F12, F11, Esc veya F8) bas.</string>
     <string name="usb_device_failed">USB cihazı oturumu başarısız oldu. Durdur, kabloyu ve depolamayı kontrol et, sonra tekrar dene.</string>
-    <string name="usb_device_preparing">USB cihazı hazırlanıyor…</string>
+    <string name="usb_device_preparing">USB cihazı hazırlanıyor</string>
     <string name="usb_device_stop">Durdur</string>
     <string name="usb_device_exit">Durdurmak için Select + Start düğmelerini 2 saniye basılı tut. Ekran açıkken Power da durdurur.</string>
     <string name="usb_device_dark">Ekranı kapat</string>
@@ -198,7 +198,7 @@
     <string name="usb_device_route_keyboard">Klavye ekranı · Select + L1: gamepad aktarımı</string>
     <string name="usb_device_route_gamepad">Gamepad aktarımı · Select + L1: klavye ekranı</string>
     <string name="usb_device_battery">Pil: %1$d%%</string>
-    <string name="usb_device_low_battery">Pil: %1$d%% — düşük. Bu oturum sırasında konsol pille çalışır.</string>
+    <string name="usb_device_low_battery">Pil: %1$d%% - düşük. Bu oturum sırasında konsol pille çalışır.</string>
     <string name="usb_device_cd">CD: %1$s</string>
     <string name="usb_device_disk">Sürücü: %1$s</string>
     <string name="usb_device_controller_type">Kumanda türü</string>
@@ -305,7 +305,7 @@
     <string name="usb_virtual_recovery">Yarım kalan işlem güvenli şekilde temizlenemedi. Yazılabilir EASYROMS kartını yeniden takıp yenile. Paylaşımı durdur ve görüntüyü kullanan uygulamaları kapat.</string>
     <string name="usb_charging_title">Şarj cihazını çıkarın</string>
     <string name="usb_charging_body">Konsol aynı anda hem şarj olamaz hem de USB cihazı olarak çalışamaz. Takılı şarj cihazı USB bağlantı noktasını aksesuar moduna döndürür, bu yüzden bu işlev başlayamaz.\n\nDevam etmek için şarj cihazını çıkarın. Oturum boyunca konsol pil gücüyle çalışır.</string>
-    <string name="usb_charging_wait">Şarj cihazının çıkarılması bekleniyor…</string>
+    <string name="usb_charging_wait">Şarj cihazının çıkarılması bekleniyor</string>
     <string-array name="usb_mode_functions_entries" translatable="false">
         <item>Dosya aktarımı</item>
         <item>Fotoğraf aktarımı (PTP)</item>
@@ -320,14 +320,14 @@
     <string name="usb_drive_image_warning">Paylaşımı durdurana kadar bu dosyayı Android içinde düzenlemeyin, değiştirmeyin veya silmeyin.</string>
     <string name="keyboard_legend_keys">Yön tuşları: seç · A: tuşu basılı tut · B: Geri sil · X: Boşluk · Y / Start: Enter\nSes: parlaklık</string>
     <string name="usb_device_title_setting">USB Cihaz Emülatörü (Alfa / Deneysel)</string>
-    <string name="usb_stage_validate">Yapılandırma kontrol ediliyor…</string>
-    <string name="usb_stage_save">Mevcut durum kaydediliyor…</string>
-    <string name="usb_stage_gate">Android sisteminin kendi USB işlevi duraklatılıyor…</string>
-    <string name="usb_stage_unbind">USB bağlantı noktası serbest bırakılıyor…</string>
-    <string name="usb_stage_configure">USB cihazı yapılandırılıyor…</string>
-    <string name="usb_stage_controller">Kontrolcü başlatılıyor…</string>
-    <string name="usb_stage_role">Bağlantı noktası cihaz moduna geçiriliyor…</string>
-    <string name="usb_stage_bind">Bilgisayara bağlanılıyor…</string>
+    <string name="usb_stage_validate">Yapılandırma kontrol ediliyor</string>
+    <string name="usb_stage_save">Mevcut durum kaydediliyor</string>
+    <string name="usb_stage_gate">Android sisteminin kendi USB işlevi duraklatılıyor</string>
+    <string name="usb_stage_unbind">USB bağlantı noktası serbest bırakılıyor</string>
+    <string name="usb_stage_configure">USB cihazı yapılandırılıyor</string>
+    <string name="usb_stage_controller">Kontrolcü başlatılıyor</string>
+    <string name="usb_stage_role">Bağlantı noktası cihaz moduna geçiriliyor</string>
+    <string name="usb_stage_bind">Bilgisayara bağlanılıyor</string>
     <string name="usb_drive_iso_hint">Önyükleme veya kurulum için bir ISO seçin. Burada yalnızca optik disk kalıpları görünür; normal USB sürücüleri Sürücü kullanım seçeneğindedir.</string>
     <string name="usb_hint_next">İleri</string>
     <string name="usb_hint_start">Başlat</string>
@@ -336,7 +336,7 @@
     <string name="usb_hint_wake">Uyandır / durdur</string>
     <string name="usb_hint_keys_screen_off">Select + R1</string>
     <string name="usb_hint_keys_wake">Start + Select</string>
-    <string name="usb_device_dark_hint">Ekran kapatılıyor… İptal etmek için Start + Select düğmelerine basın.</string>
+    <string name="usb_device_dark_hint">Ekran kapatılıyor. İptal etmek için Start + Select düğmelerine basın.</string>
     <string name="usb_device_dac">USB ses DAC</string>
     <string name="usb_device_connect_only">Yalnızca bağlan</string>
     <string name="usb_device_connect_only_summary">Uygulama açmadan kablolu ağı başlatır.</string>
@@ -367,8 +367,8 @@
     <string name="usb_role_custom_summary">USB işlevlerini ve kontrolcüyü kendiniz seçin.</string>
     <string name="usb_wizard_functions">USB işlevleri</string>
     <string name="usb_wizard_controller_summary">Konsolunuzun nasıl bir oyun kontrolcüsü olarak görüneceğini seçin.</string>
-    <string name="usb_wizard_conflict">%1$s, %2$s ile birleştirilemez — birini seçin.</string>
-    <string name="usb_wizard_requires">%1$s için %2$s gerekli — önce etkinleştirin.</string>
+    <string name="usb_wizard_conflict">%1$s, %2$s ile birleştirilemez - birini seçin.</string>
+    <string name="usb_wizard_requires">%1$s için %2$s gerekli - önce etkinleştirin.</string>
     <string name="usb_wizard_review">Gözden geçir ve başlat</string>
     <string name="usb_wizard_review_summary">Konsolunuz şöyle görünecek: %1$s</string>
     <string name="usb_wizard_filesystem">Dosya sistemi</string>
@@ -377,14 +377,14 @@
     <string name="usb_wizard_writable">Okuma ve yazma</string>
     <string name="usb_wizard_unknown_filesystem">Bilinmeyen dosya sistemi</string>
     <string name="usb_emulator_wifi_info">Bu USB bağlantı noktasındaki Wi-Fi (%1$s), emülasyon sırasında kesilir. Sonrasında gerekirse adaptörü yeniden takın veya konsolu yeniden başlatın.</string>
-    <string name="usb_emulator_checking">Kullanılabilir seçenekler kontrol ediliyor…</string>
+    <string name="usb_emulator_checking">Kullanılabilir seçenekler kontrol ediliyor</string>
     <string name="usb_emulator_controller_hint">PC bir oyun kumandası görecek. Kullanmak için bir oyun veya kontrolcü ayarlarını açın.</string>
     <string name="usb_emulator_input_hint">Konsol, PC için klavye ve fare olarak çalışır.</string>
     <string name="usb_emulator_keyboard_hint">Konsol, PC için klavye olarak çalışır.</string>
     <string name="usb_emulator_mouse_hint">Konsol, PC için fare olarak çalışır.</string>
     <string name="usb_emulator_drive_hint">PC üzerinde USB sürücüsü olarak görünür. Dosya yöneticinizde açın.</string>
     <string name="usb_emulator_cd_hint">PC salt okunur bir CD/DVD sürücüsü görecek.</string>
-    <string name="usb_emulator_preparing_storage">Seçilen sürücü hazırlanıyor… Kullanan uygulamaların kapanması zaman alabilir.</string>
+    <string name="usb_emulator_preparing_storage">Seçilen sürücü hazırlanıyor. Kullanan uygulamaların kapanması zaman alabilir.</string>
     <string name="usb_emulator_session_hint">Select + R1 ekranı kapatır. Uyandırmak için Start + Select düğmelerine basın; durdurmak için 2 saniye basılı tutun. Power da ekranı uyandırır.</string>
     <string name="usb_emulator_cable_prompt">USB-C kablosunu şimdi bilgisayara takın.</string>
     <string name="usb_emulator_cable_hint">Bilgisayar algılamazsa USB-C fişini ters çevirin. Sorun sürerse konsolu yeniden başlatıp tekrar deneyin.</string>
@@ -392,11 +392,11 @@
     <string name="usb_image_change_label">Birim etiketini değiştir</string>
     <string name="usb_image_create_only">Bilgisayara bağlanmadan dosya oluşturun.</string>
     <string name="usb_image_create_use">Oluştur ve kullan</string>
-    <string name="usb_image_finding">Yeni disk kalıbı aranıyor…</string>
+    <string name="usb_image_finding">Yeni disk kalıbı aranıyor</string>
     <string name="usb_image_size_clamped">Boyut kullanılabilir alana göre ayarlandı: %1$s GB.</string>
     <string name="usb_emulator_start_app">USB ağ bağlantısını başlatıp uygulamayı açın.</string>
-    <string name="usb_emulator_preparing_easyroms">EASYROMS hazırlanıyor… Kullanan uygulamaların kapanması zaman alabilir.</string>
-    <string name="usb_emulator_stopping">USB Cihaz Emülatörü durduruluyor…</string>
+    <string name="usb_emulator_preparing_easyroms">EASYROMS hazırlanıyor. Kullanan uygulamaların kapanması zaman alabilir.</string>
+    <string name="usb_emulator_stopping">USB Cihaz Emülatörü durduruluyor</string>
     <string name="usb_emulator_stop_wait">Depolamanın kapanıp Android sistemine dönmesi bekleniyor.</string>
     <string name="usb_drive_image_unsupported">Bu disk kalıpları konsolun doğrudan paylaşamayacağı bir biçimde. Önce bunları düz bir .img dosyasına dönüştür: <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_audioin_title">Ses girişi</string>

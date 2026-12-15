@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="overclock_title">Гүйцэтгэл</string>
+    <string name="overclock_summary">Цэнэг хэмнэх, бүрэн хурдаар ажиллуулах, CPU хурд хязгаарлах ба нэмэх</string>
+    <string name="profile_category">Гүйцэтгэлийн профайл</string>
+    <string name="profile_title">Профайл</string>
+    <string-array name="profile_names">
+        <item>Цэнэг хэмнэх</item>
+        <item>Тэнцвэртэй</item>
+        <item>Өндөр гүйцэтгэл</item>
+    </string-array>
+    <string name="profile_about_saver">Илүү удаан тоглоно. CPU <xliff:g id="cpu">%1$s</xliff:g> хүртэл, дүрсний процессор <xliff:g id="gpu">%2$d</xliff:g> MHz хүртэл ажиллана. 8, 16 битийн тоглоомд хангалттай.</string>
+    <string name="profile_about_balanced">Хэвийн хурд. Тоглоом шаардахад процессор хурдалж, шаардлагагүй үед удааширна.</string>
+    <string name="profile_about_performance">Эмулятор хамгийн жигд ажиллана. CPU <xliff:g id="cpu">%1$s</xliff:g>-аас буухгүй, дүрсний процессор <xliff:g id="gpu">%2$d</xliff:g> MHz, санах ой байнга дээд хурдаар ажиллана. PS1, N64, PSP тоглоомд тохирно. Цэнэг илүү хурдан дуусна.</string>
+    <string name="profile_about_footer">\n\nКонсолыг дахин асаахад профайл хадгалагдана. Шуурхай тохиргооны товч дараагийн профайлд шилжүүлнэ.</string>
+    <string name="profile_about_footer_fn">\n\nКонсолыг дахин асаахад профайл хадгалагдана. FN + R1 болон шуурхай тохиргооны товч дараагийн профайлд шилжүүлнэ.</string>
+    <string name="profile_failed">Гүйцэтгэлийн профайлыг сольж чадсангүй</string>
+    <string name="profile_switched">Гүйцэтгэлийн профайл: <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="profile_tile_label">Гүйцэтгэл</string>
+    <string name="profile_switched_capped">Гүйцэтгэлийн профайл: <xliff:g id="profile">%1$s</xliff:g>, CPU <xliff:g id="speed">%2$s</xliff:g> хүртэл</string>
+    <string name="profile_tile_capped">"<xliff:g id="profile">%1$s</xliff:g>, <xliff:g id="speed">%2$s</xliff:g>"</string>
+    <string name="close_apps_on_game_title">Тоглоом нээхэд дэвсгэр аппуудыг хаах</string>
+    <string name="close_apps_on_game_summary">Тэжээлийн цэсийн «Дэвсгэр аппуудыг хаах»-тай адил тоглоомд санах ой чөлөөлнө</string>
+    <string name="cpu_cap_title">CPU-н дээд хурд</string>
+    <string name="cpu_cap_stock">Үйлдвэрийнх (<xliff:g id="speed">%1$s</xliff:g>)</string>
+    <string name="cpu_cap_note">Хурд бага бол цэнэг удаан барьж, консол бага хална, гэхдээ тоглоом удааширна. Тоглоом удааширвал хурдаа нэмээрэй. Дахин асаасны дараа хадгалагдана.</string>
+    <string name="cpu_cap_active">Профайлаас үл хамааран <xliff:g id="speed">%1$s</xliff:g> хүртэл.</string>
+    <string name="cpu_cap_profile_lower"><xliff:g id="speed">%1$s</xliff:g>. Одоогийн профайл CPU-г <xliff:g id="profile_speed">%2$s</xliff:g>-аас хэтрүүлэхгүй.</string>
+    <string name="cpu_cap_on_hold"><xliff:g id="speed">%1$s</xliff:g>. Давтамж нэмсэн үед түр үйлчлэхгүй.</string>
+    <string name="cpu_cap_none">Профайлаас өөр хязгааргүй.</string>
+    <string name="speed_mhz">"<xliff:g id="mhz">%1$d</xliff:g> MHz"</string>
+    <string name="overclock_category">CPU давтамж нэмэх (туршилтын)</string>
+    <string name="overclock_switch">Давтамж нэмэх</string>
+    <string name="overclock_switch_on"><xliff:g id="speed">%1$s</xliff:g> хүртэл ажиллаж байна</string>
+    <string name="overclock_switch_off">Унтраалттай, CPU <xliff:g id="speed">%1$s</xliff:g> хүртэл ажиллана</string>
+    <string name="overclock_speed">Хурд</string>
+    <string name="speed_ghz">"<xliff:g id="ghz">%1$.2f</xliff:g> GHz"</string>
+    <string name="overclock_about">Хүнд тоглоом илүү хурдан ажиллана. Консол илүү халж, цэнэг хурдан дуусна. Зарим консол өндөр хурданд гацах, унтрах магадлалтай. Тэгвэл бага хурд сонгоно уу.\n\nКонсолыг асаах бүрд нэмсэн давтамж унтарна. Асаалттай үед CPU-н дээд хязгаар түр үйлчлэхгүй. Консол хэт халбал өөрөө удааширна.</string>
+    <string name="overclock_unsupported">Энэ консолын давтамжийг нэмэх боломжгүй.</string>
+    <string name="overclock_failed">CPU-н хурдыг өөрчилж чадсангүй</string>
+    <string name="undervolt_category">CPU хүчдэл бууруулах (туршилтын)</string>
+    <string name="undervolt_title">Хүчдэл бууруулах</string>
+    <string name="undervolt_off">Унтраалттай</string>
+    <string name="undervolt_step">"\u2212<xliff:g id="mv">%1$d</xliff:g> mV"</string>
+    <string name="undervolt_about">CPU ижил хурданд арай бага хүчдэлээр ажиллаж, цэнэг арай бага хэрэглэж, бага хална. Гол нь өндөр хурданд мэдэгдэнэ. 816 MHz болон түүнээс доош бараг ялгаагүй.\n\nЧип бүр өөр. Тоглоом хаагдах, консол гацах эсвэл дахин асвал унтраана уу. Хадгалах үед гацвал картын файл гэмтэж болдог тул нэг нэг алхмаар бууруулж, дахин бууруулахын өмнө хэсэг тоглоорой.\n\nКонсолыг асаах бүрд энэ тохиргоо унтарна.</string>
+    <string name="gpu_ram_category">GPU ба санах ойн давтамж нэмэх (туршилтын)</string>
+    <string name="gpu_oc_title">GPU давтамж нэмэх</string>
+    <string name="gpu_oc_on">Асаалттай: <xliff:g id="stock">%2$s</xliff:g>-ын оронд <xliff:g id="fast">%1$s</xliff:g> хүртэл</string>
+    <string name="gpu_oc_off">Унтраалттай: <xliff:g id="stock">%2$s</xliff:g> хүртэл, давтамж нэмбэл <xliff:g id="fast">%1$s</xliff:g> хүртэл</string>
+    <string name="ram_oc_title">Санах ойн хурд</string>
+    <string name="ram_oc_off">Үйлдвэрийнх (<xliff:g id="speed">%1$s</xliff:g>)</string>
+    <string name="ram_oc_experimental"><xliff:g id="speed">%1$s</xliff:g> (туршилтын)</string>
+    <string name="ram_oc_warning_title">Санах ойн туршилтын хурд</string>
+    <string name="ram_oc_warning">Энэ хурдад GPU, санах ойн тэжээлийн шугам хамгийн өндөр хүчдэлээр ажиллана. Зарим чип даах ч заримд нь тоглоом хаагдаж, консол гацаж, дүрс эвдэрч болно.
+
+Санах ой гэмтэхгүй ч хадгалах үед гацвал картын файл гэмтэж болно. Асуудал гарвал хурдыг бууруулна уу. Дахин асаахад унтарна.</string>
+    <string name="ram_oc_warning_ok">Ашиглах</string>
+    <string name="gpu_ram_about">Хүнд тоглоомд дүрс, санах ой хурдан ажиллана. Давтамж нэмэхэд GPU 520 MHz-ийн оронд 600 MHz-ээр ажиллана. Санах ойн хурд нэмэгдэх нь PPSSPP зэрэг эмуляторт хамгийн их тустай. Хоёулаа GPU, санах ойн дундын тэжээлийн хүчдэлийг нэмэх тул консол арай их халж, цэнэг хурдан дуусна.
+
+Чип бүр өөр. Тоглоом хаагдах эсвэл консол гацвал унтраана уу. Дахин асаах бүрд унтарна.
+
+zenmode-adri-ийн R36 Tuner Next дээр суурилсан.</string>
+    <string name="gpu_ram_unsupported">Энэ консолын системд ийм хурд байхгүй</string>
+    <string name="gpu_ram_failed">GPU эсвэл санах ойн хурдыг өөрчилж чадсангүй</string>
+    <string name="undervolt_failed">CPU-н хүчдэлийг өөрчилж чадсангүй</string>
+    <string name="tile_label">CPU давтамж нэмэх</string>
+    <string name="tile_off">Унтраалттай</string>
+    <string name="gpu_tile_label">GPU давтамж нэмэх</string>
+    <string name="ram_tile_label">Санах ойн давтамж нэмэх</string>
+    <string name="tile_added_gpu">GPU давтамжийн шуурхай товчийг мэдэгдлийн самбарт нэмлээ</string>
+    <string name="tile_added_ram">Санах ойн давтамжийн шуурхай товчийг мэдэгдлийн самбарт нэмлээ</string>
+    <string name="app_profiles_title">Апп бүрийн профайл</string>
+    <string name="app_profiles_off">Унтраалттай</string>
+    <plurals name="app_profiles_on">
+        <item quantity="one">Асаалттай, <xliff:g id="count">%d</xliff:g> апп өөрийн профайлтай</item>
+        <item quantity="other">Асаалттай, <xliff:g id="count">%d</xliff:g> апп өөрийн профайлтай</item>
+    </plurals>
+    <string name="app_profiles_switch">Аппаар профайл солих</string>
+    <string name="app_profiles_switch_summary">Апп нээлттэй үед өөрийн профайлаа ашиглана. Гарахад «Гүйцэтгэл» хэсэгт сонгосон профайл сэргэнэ.</string>
+    <string name="app_profiles_apps">Аппууд</string>
+    <string name="app_profile_default">Өгөгдмөл (<xliff:g id="profile">%1$s</xliff:g>)</string>
+    <string name="app_profiles_about">Өгөгдмөл бол апп «Гүйцэтгэл» хэсэгт сонгосон профайлыг дагана. Зарим эмулятор «Өндөр гүйцэтгэл»-ээр, зарим апп «Тэнцвэртэй» эсвэл «Цэнэг хэмнэх» профайлаар эхэлнэ. Энд өөрчилж болно.\n\nӨөрийн профайлтай апп дотор ч шуурхай тохиргооны товч, FN + R1 ажиллана. Сонголт аппыг хаах хүртэл үйлчилнэ.\n\nАсаалттай үед ажиллаж буй аппыг жижиг үйлчилгээ ажиглана. Унтраасан эсвэл өөрийн профайлтай апп байхгүй үед уг үйлчилгээ ажиллахгүй.</string>
+    <string name="app_profile_until_left"><xliff:g id="app">%1$s</xliff:g>-аас гарах хүртэл</string>
+    <string name="app_profile_tile">"<xliff:g id="profile">%1$s</xliff:g>, <xliff:g id="app">%2$s</xliff:g>"</string>
+    <string name="game_turbo_title">Тоглоомын турбо (тоглоход дээд давтамж)</string>
+    <string name="game_turbo_summary">Тоглоом дэлгэцэд байх үед CPU (1296 MHz), GPU (520 MHz), санах ойг үйлдвэрийн давтамжид барина. Тоглох үед илүү цэнэг зарцуулна. Дараа нь өмнөх хязгаар, давтамжийн удирдлага сэргэнэ. Аппад тусгайлан сонгосон профайл давуу үйлчилнэ. Үйлдвэрийн давтамжаас дээш нэмэхгүй.</string>
+    <string name="game_affinity_title">Тоглоомд тусгай цөм оноох</string>
+    <string name="game_affinity_summary">Туршилтын: RetroArch эсвэл PPSSPP 2-3 дугаар цөмд, дэвсгэр ажил болон сонгосон төхөөрөмжийн тасалдал 0-1 дүгээр цөмд ажиллаад буцаж сэргэнэ. Дөрвөн цөм ижил. Ачаалал давхцах нь багасвал хурд нэмэгдэж магадгүй.</string>
+    <string name="perf_subtitle">Тоглоом консол дээр хэрхэн ажиллах вэ</string>
+    <string name="perf_hint">PS1, N64, PSP «Өндөр гүйцэтгэл»-ээр хамгийн сайн тоглогдоно.</string>
+    <string name="perf_mode_saver_tag">Цэнэг удаан барина. 8, 16 битийн тоглоомд сайн.</string>
+    <string name="perf_mode_balanced_tag">Тоглоом шаардахад л хурдална.</string>
+    <string name="perf_mode_performance_tag">Хамгийн жигд, ретро тоглоомыг өндөр кадрын хурдаар тоглоход сайн. PS1, N64, PSP-д. Арай илүү хална.</string>
+    <string name="perf_card_on">\u2713 Асаалттай</string>
+    <string name="perf_row_ingame_title">Тоглох үеийн сонголт</string>
+    <string name="perf_row_ingame_value">Тоглоомын горим</string>
+    <string name="perf_row_perapp_title">Апп бүрийн гүйцэтгэл</string>
+    <string name="perf_row_advanced_title">Нэмэлт</string>
+    <string name="perf_row_advanced_value">Давтамж нэмэх, хязгаарлах</string>
+    <string name="perf_ingame_title">Тоглох үеийн сонголт</string>
+    <string name="perf_ingame_brightness_title">Тоглох үеийн гэрэлтүүлэг</string>
+    <string name="perf_ingame_brightness_summary">Тоглоом нээхэд энэ түвшинд өөрөө шилжинэ</string>
+    <string name="perf_ingame_lowbatt_title">Цэнэг багассаны дохио</string>
+    <string name="perf_ingame_lowbatt_summary">Цэнэг багасахад тоглоом дотор мэдэгдэнэ</string>
+    <string name="perf_ingame_continue_title">Сүүлд тоглосноо үргэлжлүүлэх</string>
+    <string name="perf_ingame_continue_summary">Сүүлд тоглосон тоглоомын товчлол</string>
+    <string name="perf_advanced_note">Туршлагатай хэрэглэгчдэд. Өгөгдмөл утга бүх консолд тохирно.</string>
+    <string name="perf_cat_limits">Хурдны хязгаар</string>
+    <string name="perf_status">Одоо: CPU %1$s хүртэл · %2$d°C</string>
+    <string name="perf_status_no_temp">Одоо: CPU %1$s хүртэл</string>
+</resources>

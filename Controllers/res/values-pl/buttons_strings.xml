@@ -2,7 +2,7 @@
 <resources>
     <!-- Settings > Controls > Buttons on this console: press every button once -->
     <string name="check_title">Przyciski tej konsoli</string>
-    <string name="check_intro">Naciśnij każdy przycisk raz. FN otwiera ekran główny, a potem ta strona wraca sama.</string>
+    <string name="check_intro">Naciśnij każdy przycisk raz. Fn otwiera ekran główny, a potem ta strona wraca sama.</string>
     <string name="check_how_to_finish">Aby zakończyć, przytrzymaj Start przez 2 sekundy albo wybierz Gotowe. Aby wyjść bez zapisywania, przytrzymaj B.</string>
     <string name="check_done">Gotowe</string>
     <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
@@ -11,7 +11,7 @@
     <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
     <string name="check_extras">Znalezione dodatkowe przyciski: %1$s</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="check_standin_note">%1$s działa teraz jako FN, więc też otwiera ekran główny.</string>
+    <string name="check_standin_note">%1$s działa teraz jako Fn, więc też otwiera ekran główny.</string>
     <string name="check_missing_title">Zapisać to?</string>
     <!-- %1$s is a list like "Fn, L3/R3" -->
     <string name="check_missing">Ta konsola nie ma: %1$s.\n\nJeśli jednak ma któryś z nich, wybierz Wstecz i naciśnij go.</string>
@@ -19,7 +19,7 @@
     <string name="check_missing_back">Wstecz</string>
     <string name="check_leave_unsaved">Wyjdź bez zapisywania</string>
     <string name="check_reset">Przywróć domyślne</string>
-    <string name="check_reset_confirm">Zapomnieć, jakie przyciski ma ta konsola i co zastępuje FN? Wszystko wróci do tego, co andr36oid wie o tym modelu, a FN znów będzie przyciskiem FN.</string>
+    <string name="check_reset_confirm">Zapomnieć, jakie przyciski ma ta konsola i co zastępuje Fn? Wszystko wróci do tego, co andr36oid wie o tym modelu, a Fn znów będzie przyciskiem Fn.</string>
     <string name="check_saved_toast">Zapisano: %1$s</string>
 
     <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
@@ -57,30 +57,30 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">Skróty FN</string>
-    <string name="fn_standin_title">Co działa jako FN?</string>
-    <string name="fn_standin_fn">Przycisk FN</string>
+    <string name="fn_standin_row">Skróty Fn</string>
+    <string name="fn_standin_title">Co działa jako Fn?</string>
+    <string name="fn_standin_fn">Przycisk Fn</string>
     <string name="fn_standin_start_vol_down_recommended">Przytrzymaj Start + Vol− (zalecane)</string>
     <string name="fn_standin_start_vol_up">Przytrzymaj Start + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 razem</string>
-    <string name="fn_standin_own_combo">Własna kombinacja przycisków…</string>
+    <string name="fn_standin_own_combo">Własna kombinacja przycisków</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">Przytrzymaj jeden przycisk i naciśnij drugi. Pierwszy działa jak zwykle, także w grach; tylko drugie naciśnięcie otwiera FN. Samo B anuluje.</string>
-    <string name="fn_combo_refused_single">To był jeden przycisk. Przytrzymaj go i naciśnij drugi albo wybierz „Użyj innego przycisku jako FN” dla jednego przycisku. Samo B anuluje.</string>
+    <string name="fn_combo_press_now">Przytrzymaj jeden przycisk i naciśnij drugi. Pierwszy działa jak zwykle, także w grach; tylko drugie naciśnięcie otwiera Fn. Samo B anuluje.</string>
+    <string name="fn_combo_refused_single">To był jeden przycisk. Przytrzymaj go i naciśnij drugi albo wybierz „Użyj innego przycisku jako Fn” dla jednego przycisku. Samo B anuluje.</string>
     <string name="fn_combo_refused_power">Power nie może być częścią kombinacji. Spróbuj dwóch innych przycisków albo naciśnij samo B, aby anulować.</string>
-    <string name="fn_combo_refused_fn">Przycisk FN już jest FN. Spróbuj dwóch innych przycisków albo naciśnij samo B, aby anulować.</string>
+    <string name="fn_combo_refused_fn">Przycisk Fn już jest Fn. Spróbuj dwóch innych przycisków albo naciśnij samo B, aby anulować.</string>
     <string name="fn_combo_refused_reset">Przytrzymanie %1$s + %2$s resetuje przypisanie przycisków. Spróbuj dwóch innych przycisków albo naciśnij samo B, aby anulować.</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s przełącza tryb myszy. Spróbuj dwóch innych przycisków albo naciśnij samo B, aby anulować.</string>
-    <string name="fn_combo_confirm_title">Użyć %1$s + %2$s jako FN?</string>
-    <string name="fn_combo_confirm">Przytrzymaj %1$s i naciśnij %2$s (lub odwrotnie), aby otworzyć skróty FN. Przytrzymany przycisk działa jak zwykle, także w grach; drugi otwiera FN tylko wtedy, gdy pierwszy jest przytrzymany. Możesz to zmienić w Ustawienia &gt; Sterowanie &gt; Skróty FN.</string>
-    <string name="fn_standin_other">Użyj innego przycisku jako FN</string>
+    <string name="fn_combo_confirm_title">Użyć %1$s + %2$s jako Fn?</string>
+    <string name="fn_combo_confirm">Przytrzymaj %1$s i naciśnij %2$s (lub odwrotnie), aby otworzyć skróty Fn. Przytrzymany przycisk działa jak zwykle, także w grach; drugi otwiera Fn tylko wtedy, gdy pierwszy jest przytrzymany. Możesz to zmienić w Ustawienia &gt; Sterowanie &gt; Skróty Fn.</string>
+    <string name="fn_standin_other">Użyj innego przycisku jako Fn</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s działa jako FN</string>
-    <string name="fn_standin_press">Naciśnij przycisk teraz…</string>
-    <string name="fn_standin_press_now">Naciśnij przycisk, który ma działać jako FN. Może to być też dodatkowy przycisk. B anuluje.</string>
-    <string name="fn_standin_refused">%1$s nie może być FN: jest potrzebny do poruszania się po menu albo do głośności. Naciśnij inny przycisk albo B, żeby anulować.</string>
-    <string name="fn_standin_confirm_title">Użyć %1$s jako FN?</string>
-    <string name="fn_standin_confirm">%1$s wykonuje wtedy zadanie przycisku FN: naciśnięty sam otwiera ekran główny, przytrzymany z innym przyciskiem daje skrót. Traci swoją funkcję wszędzie, także w grach. Możesz to zmienić w Ustawienia &gt; Sterowanie &gt; Skróty FN.</string>
-    <string name="fn_standin_confirm_ok">Użyj jako FN</string>
-    <string name="fn_standin_fn_after_all">Przycisk FN (ta konsola jednak ma jeden)</string>
+    <string name="fn_standin_button">%1$s działa jako Fn</string>
+    <string name="fn_standin_press">Naciśnij przycisk teraz</string>
+    <string name="fn_standin_press_now">Naciśnij przycisk, który ma działać jako Fn. Może to być też dodatkowy przycisk. B anuluje.</string>
+    <string name="fn_standin_refused">%1$s nie może być Fn: jest potrzebny do poruszania się po menu albo do głośności. Naciśnij inny przycisk albo B, żeby anulować.</string>
+    <string name="fn_standin_confirm_title">Użyć %1$s jako Fn?</string>
+    <string name="fn_standin_confirm">%1$s wykonuje wtedy zadanie przycisku Fn: naciśnięty sam otwiera ekran główny, przytrzymany z innym przyciskiem daje skrót. Traci swoją funkcję wszędzie, także w grach. Możesz to zmienić w Ustawienia &gt; Sterowanie &gt; Skróty Fn.</string>
+    <string name="fn_standin_confirm_ok">Użyj jako Fn</string>
+    <string name="fn_standin_fn_after_all">Przycisk Fn (ta konsola jednak ma jeden)</string>
 </resources>

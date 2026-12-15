@@ -59,8 +59,8 @@
     <string name="kt_restart_later">Plus tard</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · modifié, normalement <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - modifié, normalement <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Pas disponible sur cette console</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Impossible d\'appliquer, toujours à <xliff:g id="value">%1$s</xliff:g></string>
@@ -81,7 +81,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Paramètre système : <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Option de démarrage : <xliff:g id="option">%1$s</xliff:g> (prend effet après un redémarrage)</string>
-    <string name="kt_working">Application…</string>
+    <string name="kt_working">Application</string>
 
     <!-- Values -->
     <string name="kt_on">Activé</string>
@@ -405,7 +405,25 @@
     <string name="kt_no_radios">Désactiver les radios au démarrage</string>
     <string name="kt_no_radios_what">Activé empêche le chargement des pilotes Wi-Fi et Bluetooth après un redémarrage, adaptateurs USB compris. Désactivé par défaut.</string>
     <string name="kt_no_radios_why">Pour ne pas utiliser les radios ou libérer un port USB partagé. Le Wi-Fi et le Bluetooth sont indisponibles lorsque cette option est activée. Un redémarrage est nécessaire.</string>
+    <string name="kt_ui_vulkan">Dessiner l\'interface avec Vulkan</string>
+    <string name="kt_ui_vulkan_what">Les menus, la barre d\'état et les écrans des applis sont dessinés avec Vulkan au lieu d\'OpenGL. Les jeux et les émulateurs ne changent pas, ils choisissent eux-mêmes.</string>
+    <string name="kt_ui_vulkan_why">Le défilement et les animations peuvent paraître plus fluides. Cela utilise plus de mémoire : sur une console qui en a peu, les applis en arrière-plan peuvent être fermées plus tôt. Désactive-le si l\'interface scintille ou si les applis se ferment plus souvent.</string>
+    <string name="kt_ui_vulkan_confirm">L\'interface du système redémarre maintenant : l\'écran devient noir un instant puis revient. Les applis ouvertes gardent l\'ancien mode jusqu\'à leur prochain lancement, et après un redémarrage de la console tout utilise le nouveau.\n\nDessiner avec Vulkan utilise plus de mémoire.</string>
     <string name="kt_app_compile">Accélérer les applis pendant la charge</string>
     <string name="kt_app_compile_what">Pendant que la console reste inactive sur le chargeur, elle prépare les applis que vous utilisez pour qu’elles s’ouvrent plus vite. Cela prend quelques minutes, environ une fois par jour.</string>
     <string name="kt_app_compile_why">Les applis s’ouvrent jusqu’à un tiers plus vite. Désactivez cette option si la console travaille ou chauffe sur le chargeur.</string>
+    <string name="kt_gpu_poll">Vérifier la vitesse graphique</string>
+    <string name="kt_gpu_poll_what">À quelle fréquence la puce graphique vérifie sa charge et choisit une vitesse plus ou moins élevée.</string>
+    <string name="kt_gpu_poll_why">Une durée plus courte permet à la puce graphique d\'atteindre plus vite sa pleine vitesse quand une scène calme devient chargée, donc moins d\'images lentes à ce moment-là. Cela prend un tout petit peu de temps processeur. Aucun effet quand un profil de performance maintient la puce graphique à pleine vitesse.</string>
+    <string name="kt_boot_ram_oc">Mémoire plus rapide au démarrage</string>
+    <string name="kt_boot_ram_oc_summary">Fait tourner la mémoire à 928 MHz jusqu\'au démarrage d\'Android, environ 3 secondes plus tôt. Prend effet au prochain démarrage.</string>
+    <string name="kt_boot_ram_oc_failed">Désactivé car le démarrage n\'est pas arrivé au bout avec ce réglage. Vous pouvez réessayer ici.</string>
+    <string name="kt_boot_ram_oc_warning">Cette vitesse de mémoire ne convient pas à toutes les consoles : elle peut planter au démarrage et endommager les données. Si le démarrage n\'arrive pas au bout, la console désactive ce réglage toute seule.</string>
+    <string name="kt_spk_amp">Amplificateur du haut-parleur</string>
+    <string name="kt_spk_amp_auto">Selon les fichiers de la console</string>
+    <string name="kt_spk_amp_builtin">Intégré</string>
+    <string name="kt_spk_amp_external">Externe</string>
+    <string name="kt_spk_amp_what">Quel amplificateur fait fonctionner le haut-parleur : celui de la puce audio ou un autre sur la carte.</string>
+    <string name="kt_spk_amp_why">Les cartes clones qui se ressemblent ne sont pas toutes pareilles ici. Si le casque fonctionne mais que le haut-parleur reste muet, et qu\'aucun des deux réglages de casque ci-dessus n\'aide, essayez l\'autre amplificateur. Prend effet au prochain son.</string>
+    <string name="kt_axis_flipped">Inversé</string>
 </resources>

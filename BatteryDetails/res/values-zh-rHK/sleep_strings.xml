@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep sleep setting -->
+    <string name="sleep_title">睡眠</string>
+    <string name="deep_sleep">深度睡眠</string>
+    <string name="deep_sleep_on">開啟：關閉螢幕後最省電。如果掌機有時無法喚醒，請關閉此功能。</string>
+    <string name="deep_sleep_off">關閉：螢幕關閉後，掌機只會進入淺層睡眠，電量會消耗得較快。</string>
+</resources>

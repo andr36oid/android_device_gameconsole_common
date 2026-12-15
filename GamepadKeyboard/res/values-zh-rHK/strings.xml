@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ime_name">控制器鍵盤</string>
+    <!-- Hint line above the keys. Buttons on keys (B, X, Y, START, SELECT, L3) are shown on the keys themselves. -->
+    <string name="hint_grid">按住 A：變音字母 · L1/R1 移動游標 · L2 隱藏 · R2 放大文字 · R3 搖桿輸入</string>
+    <string name="hint_sticks">左搖桿：選組 · 右搖桿：選字母，放開即輸入 · B 刪除 · X 空格 · Y 切換大小寫 · START 確認 · R3 鍵盤</string>
+    <string name="stick_left">選組</string>
+    <string name="stick_right">放開即輸入</string>
+    <string name="key_space">空格</string>
+    <string name="key_go">前往</string>
+    <string name="key_search">搜尋</string>
+    <string name="key_send">傳送</string>
+    <string name="key_next">下一項</string>
+    <string name="key_done">完成</string>
+    <string name="key_previous">上一項</string>
+    <string name="no_other_keyboard">未安裝其他鍵盤。</string>
+    <string name="switched_to_tv">已改用 Android TV 鍵盤。要切換回來，請到「設定」&gt;「系統」&gt;「語言及輸入」&gt; 鍵盤清單 &gt;「控制器鍵盤」。</string>
+    <string name="which_self">目前鍵盤：控制器鍵盤</string>
+    <string name="which_self_summary">選擇後改用 Android TV 鍵盤（舊版本採用的鍵盤）</string>
+    <string name="which_other">目前鍵盤：其他鍵盤</string>
+    <string name="which_other_summary">選擇後改回控制器鍵盤</string>
+    <string name="pref_layout">字母排列</string>
+    <string-array name="layout_entries">
+        <item>自動（依照系統語言）</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+        <item>AZERTY</item>
+    </string-array>
+    <string name="pref_sticks">預設使用搖桿輸入</string>
+    <string name="pref_sticks_summary">開啟鍵盤時顯示兩個搖桿圓盤。隨時可按 R3 切換。</string>
+    <string name="pref_auto_big">鍵盤遮住輸入欄時顯示文字</string>
+    <string name="pref_auto_big_summary">鍵盤遮住輸入欄時，會在鍵盤上方放大顯示該行文字。亦可按 R2 手動顯示。</string>
+    <string name="pref_hints">顯示按鍵提示</string>
+    <string name="pref_hints_summary">顯示鍵盤上方的提示及按鍵名稱</string>
+    <string name="buttons_title">按鍵</string>
+    <string name="buttons_help">方向鍵或左搖桿：移動\nA：輸入（按住可輸入變音字母，如 é、ü、ß）\nB：刪除（輸入欄空白時關閉）\nX：空格\nY：切換大小寫（按兩次鎖定大寫）\nL1 / R1：移動文字游標\nL2：關閉鍵盤\nR2：顯示或隱藏放大的文字\nStart：確認或完成\nSelect：字母或符號\nL3：切換至 Android TV 鍵盤\nR3：切換鍵盤和搖桿輸入\n\n搖桿輸入：用左搖桿選擇一組四個字母，再用右搖桿選字母，放開即可輸入。</string>
+</resources>

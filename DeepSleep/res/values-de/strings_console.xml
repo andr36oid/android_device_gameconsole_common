@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_steps">%1$d / %2$d Stufen</string>
+    <string name="cx_power_usb">Power + USB</string>
+    <string name="cx_power">Power-Taste</string>
+</resources>

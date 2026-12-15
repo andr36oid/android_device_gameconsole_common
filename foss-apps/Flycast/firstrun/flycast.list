@@ -4,10 +4,13 @@
 # (core/input/gamepad_device.cpp make_mapping_filename). Flycast writes its
 # shared_prefs (home_directory) on its first start, so they mean "has run".
 # emu.cfg: two speed settings (auto frame skip, per-strip sorting); Flycast
-# reads it from the same home folder (core/cfg/cfg.cpp).
+# reads it from the same home folder (core/cfg/cfg.cpp). 
+# emu-vulkan.cfg is the same plus Vulkan (pvr.rend = 4), used on images with a
+# Vulkan driver: Dead or Alive 2's title scene, R36XX, 34 against 21 frames a second.
 # See ../../README.md, "First-start settings".
 package com.flycast.emulator
 unless data shared_prefs/com.flycast.emulator_preferences.xml
+extvk emu-vulkan.cfg emu.cfg
 ext emu.cfg emu.cfg
 ext dreamcast.cfg mappings/Android_GO-Super Gamepad.cfg
 ext arcade.cfg mappings/Android_GO-Super Gamepad_arcade.cfg

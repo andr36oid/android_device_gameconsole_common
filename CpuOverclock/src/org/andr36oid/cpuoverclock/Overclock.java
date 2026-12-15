@@ -88,6 +88,7 @@ final class Overclock {
     /** Remembers the speed and switches to it right away if the overclock is on. */
     boolean setChosenSpeed(int khz) {
         prefs().edit().putInt(PREF_SPEED, khz).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         return !isOn() || setOn(true);
     }
 

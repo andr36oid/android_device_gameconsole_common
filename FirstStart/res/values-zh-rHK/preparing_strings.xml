@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="preparing_title">正在準備遊戲</string>
+    <string name="preparing_starting">正在準備</string>
+    <string name="preparing_apps">正在安裝您選擇的應用程式</string>
+    <string name="preparing_controls">正在設定控制方式</string>
+    <string name="preparing_cores">正在準備模擬器</string>
+    <string name="preparing_cores_count">正在準備模擬器（<xliff:g id="current">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>）</string>
+    <string name="preparing_storage">正在等待遊戲磁碟就緒</string>
+    <string name="preparing_folders">正在建立遊戲資料夾</string>
+    <string name="preparing_games">正在複製隨附遊戲</string>
+    <string name="preparing_appsettings">正在套用應用程式設定</string>
+    <string name="preparing_library">正在建立遊戲庫</string>
+    <string name="preparing_cheats">正在準備遊戲作弊碼</string>
+    <string name="preparing_installing">正在安裝 <xliff:g id="value">%1$s</xliff:g></string>
+    <!-- The steps of the first setup, ticked off as they are done -->
+    <string name="step_apps">應用程式</string>
+    <string name="step_emulators">控制和模擬器</string>
+    <string name="step_folders">遊戲資料夾</string>
+    <string name="step_appsettings">應用程式設定</string>
+    <string name="step_library">遊戲庫</string>
+    <string name="step_cheats">作弊碼</string>
+    <!-- The time left, e.g. "About 3:05 left" -->
+    <string name="preparing_eta">尚餘約 <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="preparing_eta_unknown">正在估算剩餘時間</string>
+    <string name="preparing_body">遊戲系統設定好後，主畫面 Yasaburō 便會自動開啟。首次開機需時數分鐘。\n\n先喝杯咖啡吧 - 如果記憶卡較慢，可能要等 10 分鐘。</string>
+</resources>

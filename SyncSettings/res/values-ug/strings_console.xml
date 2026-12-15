@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_library">ئويۇن ئامبىرى</string>
+    <string name="cx_library_settings">ئامبار ۋە تەڭشەكلەر</string>
+    <string name="cx_settings">RetroArch تەڭشەكلىرى</string>
+    <string name="cx_nothing">ھېچنېمە تاللانمىغان</string>
+</resources>

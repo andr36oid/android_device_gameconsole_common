@@ -27,15 +27,15 @@
     <string name="where_usb">pen drive USB</string>
 
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Iniciando…</string>
-    <string name="step_scan">Procurando arquivos de save…</string>
+    <string name="step_start">Iniciando</string>
+    <string name="step_scan">Procurando arquivos de save</string>
     <!-- %1$d: file number, %2$d: all files -->
-    <string name="step_backup">Fazendo backup do arquivo %1$d de %2$d…</string>
-    <string name="step_backup_plain">Fazendo backup…</string>
-    <string name="step_copy">Copiando o backup para os outros locais…</string>
-    <string name="step_list">Lendo os backups…</string>
-    <string name="step_plan">Comparando com os saves do console…</string>
-    <string name="step_restore">Restaurando…</string>
+    <string name="step_backup">Fazendo backup do arquivo %1$d de %2$d</string>
+    <string name="step_backup_plain">Fazendo backup</string>
+    <string name="step_copy">Copiando o backup para os outros locais</string>
+    <string name="step_list">Lendo os backups</string>
+    <string name="step_plan">Comparando com os saves do console</string>
+    <string name="step_restore">Restaurando</string>
 
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">Backup feito: %1$s</string>
@@ -153,4 +153,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Configurações</string>
+    <string name="settings_backup">Fazer backup das configurações</string>
+    <string name="settings_backup_sub">Launcher, bichinhos, botões, aparência, RetroArch e PPSSPP, em um único arquivo no EASYROMS. Sem senhas, relógios nem configurações de tela.</string>
+    <string name="settings_restore">Restaurar configurações</string>
+    <string name="settings_restore_sub">Do arquivo no EASYROMS, ou também de outro console</string>
+    <string name="settings_restore_ask">As configurações deste console serão substituídas pelas do EASYROMS e depois ele reinicia. Os jogos salvos continuam como estão.</string>
+    <string name="settings_saved">Backup das configurações feito no EASYROMS</string>
+    <string name="settings_none">Não há backup das configurações no EASYROMS</string>
+    <string name="settings_failed">Não deu certo. O EASYROMS está conectado e com algum espaço livre?</string>
 </resources>

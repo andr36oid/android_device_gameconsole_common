@@ -1,0 +1,7 @@
+<resources>
+    <string name="native_leave_title">Leave %1$s</string>
+    <string name="native_leave_android" translatable="false">Android</string>
+    <string name="native_leave_power_off">Power off</string>
+    <string name="native_leave_countdown">Starts Android in %1$d</string>
+    <string name="native_leave_controls">Up/Down choose    (A) confirm</string>
+</resources>

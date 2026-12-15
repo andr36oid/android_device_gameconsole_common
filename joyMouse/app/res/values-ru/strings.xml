@@ -6,7 +6,7 @@
     <string name="active_title">Режим мыши</string>
     <string name="active_summary">Использовать аналоговые стики как мышь</string>
     <string name="classic_title">Классический режим мыши</string>
-    <string name="classic_summary">Как в прежних версиях: стик указателя двигает указатель, а его нажатие — левый клик; игры при этом получают все кнопки и второй стик</string>
+    <string name="classic_summary">Как в прежних версиях: стик указателя двигает указатель, а его нажатие - левый клик; игры при этом получают все кнопки и второй стик</string>
 
     <string name="category_switching">Переключение</string>
     <string name="toggle_enabled_title">Переключать сочетанием кнопок</string>

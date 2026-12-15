@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">標準</string>
+    <string name="cx_steps">有効 %1$d / %2$d</string>
+    <string name="cx_power_usb">電源 + USB</string>
+    <string name="cx_power">電源ボタン</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">ネットワークフォルダ</string>
+    <string name="app_summary">PC や NAS の共有フォルダをこのゲーム機で使う</string>
+    <string name="intro">共有フォルダは、どのアプリからも内部ストレージの「Network」として表示されます。Wi-Fi 経由では容量の大きいゲームの読み込みに時間がかかります。PC の電源が切れているとフォルダは空になります。</string>
+    <string name="connect">接続</string>
+    <string name="disconnect">切断</string>
+    <string name="state_on">接続済み</string>
+    <string name="state_off">未接続</string>
+    <string name="state_working">接続中</string>
+    <string name="server">PC または NAS</string>
+    <string name="server_hint">名前またはアドレス（例 192.168.1.20）</string>
+    <string name="share">共有フォルダ</string>
+    <string name="share_hint">ネットワーク上の名前（例 Games）</string>
+    <string name="user">ユーザー名</string>
+    <string name="user_hint">誰でも開けるフォルダの場合は空欄のままにします</string>
+    <string name="password">パスワード</string>
+    <string name="password_set">設定済み</string>
+    <string name="at_start">起動時に毎回接続</string>
+    <string name="error_config">先に PC と共有フォルダを指定してください。カンマや引用符は使えません。</string>
+    <string name="error_server">PC から応答がありません。電源が入っていて、同じネットワークに接続され、共有が有効になっていますか？</string>
+    <string name="error_login">ユーザー名またはパスワードが違います</string>
+    <string name="error_share">その名前の共有フォルダはありません</string>
+    <string name="error_kernel">このシステムではネットワークフォルダを開けません</string>
+    <string name="drive_category">このゲーム機をPCと共有</string>
+    <string name="drive">このゲーム機をネットワークドライブにする</string>
+    <string name="drive_about">同じネットワーク上の PC、Mac、スマートフォンからゲームカードと内部ストレージを開けます。有効にするとメモリを少し使います。</string>
+    <string name="drive_login">アドレスとパスワード</string>
+    <string name="drive_address">\\\\%1$s (Windows) または smb://%1$s</string>
+    <string name="drive_no_network">現在ネットワークに接続されていません</string>
+    <string name="drive_user">ユーザー名は andr36oid、パスワードは %1$s です。押すと新しいパスワードを発行します。</string>
+    <string name="drive_new_title">新しいパスワードを発行しますか？</string>
+    <string name="drive_new_message">古いパスワードを保存したPC、Mac、スマートフォンは、新しいパスワードでログインし直す必要があります。</string>
+    <string name="drive_new_yes">新しいパスワード</string>
+</resources>

@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="kt_title">Цөмийн тохиргоо</string>
+    <string name="kt_summary">Техник хангамжийн асуудлыг олох системийн доод түвшний тохиргоо</string>
+    <string name="kt_intro">Голдуу хуулбар консолын техник хангамжийн асуудлыг илрүүлэх доод түвшний тохиргоо. Өөрчлөлт шууд хэрэгжиж, дахин асаахад хадгалагдана. Тохиргоог асаасны дараа хоёр удаа дараалан бүрэн асахгүй бол өөрөө унтарна.</string>
+    <string name="kt_use">Нэмэлт тохиргоо ашиглах</string>
+    <string name="kt_use_none">Өөрчлөөгүй, бүгд өгөгдмөл</string>
+    <plurals name="kt_use_count">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> өөрчилсөн</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> өөрчилсөн</item>
+    </plurals>
+    <string name="kt_use_off">Унтраалттай, бүгд өгөгдмөлөөр ажиллана. Дахин асаахад хэрэглэхээр сонголтыг хадгална.</string>
+    <string name="kt_paused_crash">Консол хоёр удаа дараалан бүрэн асаагүй тул унтраалаа. Аль нэг тохиргооноос болсон байж магадгүй. Дахин турших бол асаана уу.</string>
+    <string name="kt_show_docs">Тайлбар харуулах</string>
+    <string name="kt_show_docs_summary">Тохиргоо бүрийн үүрэг, ямар үед өөрчлөхийг жагсаалтад харуулна</string>
+    <string name="kt_reset">Бүгдийг сэргээх</string>
+    <string name="kt_reset_summary">Энэ консолын өгөгдмөл тохиргоонд буцаана</string>
+    <string name="kt_reset_confirm">Цөмийн бүх тохиргоог өгөгдмөлд сэргээх үү?</string>
+    <string name="kt_profile_export">Профайл экспортлох</string>
+    <string name="kt_profile_export_summary">Компьютероос хуваалцахын тулд сонголтоо BOOT, EASYROMS эсвэл дотоод Download-д хадгална</string>
+    <string name="kt_profile_import">Профайл импортлох</string>
+    <string name="kt_profile_import_summary">BOOT, EASYROMS эсвэл дотоод Download дахь andr36oid-ktprofiles хавтаснаас файл сонгох, эсвэл системд дагалдсан санал болгосон профайлыг ашиглах</string>
+    <string name="kt_profile_readme">andr36oid цөмийн тохиргооны профайл: хадгалсан сонголт, консолын таних мэдээлэл л агуулагдана. Хувийн өгөгдөл ороогүй. «Тохиргоо > Систем > Цөмийн тохиргоо» хэсгээс импортолно.</string>
+    <string name="kt_profile_saved">Профайлыг <xliff:g id="path">%1$s</xliff:g>-д хадгаллаа</string>
+    <string name="kt_profile_error">Профайл унших, хадгалах боломжгүй. Карт эсвэл дотоод сан бэлэн эсэхийг шалгаад түр хүлээн дахин оролдоно уу.</string>
+    <string name="kt_profile_none">Профайл олдсонгүй. .txt профайлаа BOOT, EASYROMS эсвэл дотоод Download дахь andr36oid-ktprofiles хавтаст хийнэ үү.</string>
+    <string name="kt_profile_skipped">Унших боломжгүй, хүчингүй, хэт том эсвэл 100 файлын хязгаараас хэтэрсэн <xliff:g id="count">%1$d</xliff:g> файлыг алгаслаа.</string>
+    <string name="kt_profile_recommended">Энэ консолд санал болгосон: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="kt_profile_mismatch">Профайл өөр консол, системийн хувилбарт зориулагдсан эсвэл таних мэдээлэл дутуу. Хэрэгжүүлэхийн өмнө ялгааг шалгана уу (энэ консол → профайл):</string>
+    <string name="kt_profile_model">Консолын загвар</string>
+    <string name="kt_profile_compatible">Төхөөрөмжийн модны нийцэл</string>
+    <string name="kt_profile_boot">BOOT профайл</string>
+    <string name="kt_profile_version">andr36oid хувилбар</string>
+    <string name="kt_profile_panel">Дэлгэцийн самбар</string>
+    <string name="kt_profile_change">"<xliff:g id="title">%1$s</xliff:g>: <xliff:g id="current">%2$s</xliff:g> → <xliff:g id="new">%3$s</xliff:g>"</string>
+    <string name="kt_profile_no_changes">Хадгалсан сонголт өөрчлөгдөхгүй.</string>
+    <string name="kt_profile_unknown">Танихгүй түлхүүрийг алгассан: <xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="kt_profile_invalid">Зөвшөөрсөн сонголтод байхгүй утгыг алгассан: <xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="kt_profile_unavailable">Энэ консолд байхгүй тохиргоог алгассан: <xliff:g id="titles">%1$s</xliff:g></string>
+    <string name="kt_profile_paused">Нэмэлт тохиргоо унтраалттай байна. Сонголтыг хадгална. Туршихдаа «Нэмэлт тохиргоо ашиглах»-ыг асаана уу.</string>
+    <string name="kt_profile_keep">Профайлд байхгүй сонголт хэвээрээ үлдэнэ. Эрсдэлтэй тохиргоо тусад нь өөрчилсөнтэй ижил эрсдэлтэй.</string>
+    <string name="kt_profile_apply">Профайл хэрэгжүүлэх</string>
+    <string name="kt_legend">Цэгүүдийн утга</string>
+    <string name="kt_level_safe">Аюулгүй: аль ч консолд туршиж болно</string>
+    <string name="kt_level_last_resort">Эцсийн арга: бусад арга тус болоогүй үед туршина</string>
+    <string name="kt_level_risky">Эрсдэлтэй: зарим зүйл ажиллахаа больж болно. Эрсдэлийг та хариуцна</string>
+    <string name="kt_restart_title">Одоо дахин асаах уу?</string>
+    <string name="kt_restart_message">Зарим өөрчлөлт дахин асаасны дараа хэрэгжинэ.</string>
+    <string name="kt_restart">Дахин асаах</string>
+    <string name="kt_restart_later">Дараа</string>
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - өөрчилсөн, өгөгдмөл нь <xliff:g id="default">%2$s</xliff:g></string>
+    <string name="kt_unavailable">Энэ консолд боломжгүй</string>
+    <string name="kt_failed">Тохируулж чадсангүй, <xliff:g id="value">%1$s</xliff:g> хэвээр</string>
+    <string name="kt_once">Дахин асаах хүртэл л үйлчилнэ</string>
+    <string name="kt_paused_value">Түр зогссон: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_after_restart">Дахин асаахад <xliff:g id="next">%1$s</xliff:g>, одоо <xliff:g id="now">%2$s</xliff:g></string>
+    <string name="kt_default_mark"><xliff:g id="value">%1$s</xliff:g> (өгөгдмөл)</string>
+    <string name="kt_explain">Тайлбар</string>
+    <string name="kt_done">Дууслаа</string>
+    <string name="kt_doc_what">Юу хийдэг вэ</string>
+    <string name="kt_doc_why">Хэзээ өөрчлөх вэ</string>
+    <string name="kt_doc_default">Энэ консолын өгөгдмөл: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_doc_file">Цөмийн файл: <xliff:g id="path">%1$s</xliff:g></string>
+    <string name="kt_doc_property">Системийн тохиргоо: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="kt_doc_boot_option">Асаалтын сонголт: <xliff:g id="option">%1$s</xliff:g> (дахин асаасны дараа хэрэгжинэ)</string>
+    <string name="kt_working">Хэрэгжүүлж байна</string>
+    <string name="kt_on">Асаалттай</string>
+    <string name="kt_off">Унтраалттай</string>
+    <string name="kt_unit_ms">"<xliff:g id="n">%1$s</xliff:g> ms"</string>
+    <string name="kt_unit_s"><xliff:g id="n">%1$s</xliff:g> секунд</string>
+    <string name="kt_unit_kb">"<xliff:g id="n">%1$s</xliff:g> KB"</string>
+    <string name="kt_unit_mb">"<xliff:g id="n">%1$s</xliff:g> MB"</string>
+    <string name="kt_unit_c">"<xliff:g id="n">%1$s</xliff:g> °C"</string>
+    <string name="kt_unit_percent">"<xliff:g id="n">%1$s</xliff:g>%%"</string>
+    <string name="kt_unit_cores"><xliff:g id="n">%1$s</xliff:g> цөм</string>
+    <string name="kt_one_core">1 цөм</string>
+    <string name="kt_cat_sleep">Унтах</string>
+    <string name="kt_cat_cpu">Процессор ба халалт</string>
+    <string name="kt_cat_memory">Санах ой</string>
+    <string name="kt_cat_storage">SD карт</string>
+    <string name="kt_cat_input">Удирдлага ба ая</string>
+    <string name="kt_cat_power">Батерей ба цэнэглэлт</string>
+    <string name="kt_cat_debug">Гацалт ба бүртгэл</string>
+    <string name="kt_cat_boot">Асаах үед (дахин асаана)</string>
+    <string name="kt_link_deep_sleep">Гүн нойрны үе шат</string>
+    <string name="kt_link_deep_sleep_summary">Унтахад чип ямар хэсгийг унтраах, сул цөмийн тэжээлийг хэрхэн бууруулах</string>
+    <string name="kt_link_performance">Хурд ба хүчдэл бууруулах</string>
+    <string name="kt_link_performance_summary">CPU, дүрс, санах ойн хурд «Гүйцэтгэл» хэсэгт бий</string>
+    <string name="kt_sleep_type">Унтах төрөл</string>
+    <string name="kt_sleep_type_deep">Гүн нойр</string>
+    <string name="kt_sleep_type_s2idle">Хөнгөн нойр</string>
+    <string name="kt_sleep_type_what">Гүн нойронд дотоод программ чипийг бүхэлд нь удирдаж бараг бүгдийг унтраана. Хөнгөн нойронд аппыг царцааж, цөмийг сул байлгана. Дотоод программ оролцохгүй, цөм унтрахгүй.</string>
+    <string name="kt_sleep_type_why">Консол унтахдаа гацах, дахин асах бол хөнгөн нойрыг туршина уу. Гацдаг алхмыг алгасах ч цэнэг хурдан дуусна. Тиймээс засвар гэхээсээ шалгалт юм.</string>
+    <string name="kt_sleep_test">Унталтын туршилтын горим</string>
+    <string name="kt_sleep_test_none">Унтраалттай, хэвийн унтана</string>
+    <string name="kt_sleep_test_freezer">Аппыг царцаагаад зогсох</string>
+    <string name="kt_sleep_test_devices">Драйверыг түр зогсоогоод зогсох</string>
+    <string name="kt_sleep_test_platform">Дотоод программаас өмнө зогсох</string>
+    <string name="kt_sleep_test_processors">Цөмүүдийг унтраагаад зогсох</string>
+    <string name="kt_sleep_test_core">Унтахын яг өмнө зогсох</string>
+    <string name="kt_sleep_test_what">Унтах алхмаар явж, сонгосон алхамд зогсоно. 5 секунд хүлээгээд сэрнэ. Энэ тохиргоо асаалттай үед консол жинхэнээсээ унтахгүй.</string>
+    <string name="kt_sleep_test_why">Унталт хаана алдагдаж буйг олно. \"Цөмүүдийг унтраагаад зогсох\" дээр гацвал асуудал дотоод программаас өмнө байна. \"Унтахын яг өмнө зогсох\" хүртэл ажиллавал дотоод программ эсвэл техник хангамжийн асуудал. Дахин асаахад тохиргоо унтрах тул энэ горимд гацахгүй.</string>
+    <string name="kt_dc_det">Цэнэглэгч таних</string>
+    <string name="kt_dc_det_auto">Энэ консолын өгөгдмөл</string>
+    <string name="kt_dc_det_pin">Зөвхөн таних хөл</string>
+    <string name="kt_dc_det_power">Хөл ба тэжээлийн чип</string>
+    <string name="kt_dc_det_what">Консол цэнэглэгч залгасныг хэрхэн танихыг тохируулна. Ихэнх консолд таних хөл бий. Зарим хуулбарт хөл байнга \"залгасан\" гэж заадаг тул тэжээлийн чип тэжээл ирж буйг бас мэдрэх ёстой.</string>
+    <string name="kt_dc_det_why">Консол цэнэглэгч танихгүй эсвэл юу ч залгаагүй байхад \"цэнэглэж байна\" гэж харуулбал нөгөө сонголтыг туршина уу. Өгөгдмөл нь консол бүрд өөр.</string>
+    <string name="kt_input_nearest_step">Цэнэглэгчийн оролт: ойрын шатлал</string>
+    <string name="kt_input_nearest_step_what">Тэжээлийн чип оролтын хэдхэн гүйдлийн хязгаар авна (450, 850, 1500 mA ба түүнээс дээш). Консол хэвийн үед хүссэнээсээ доод шатлалыг сонгоно. Жишээ нь 800 mA-г 450 mA болгоно. Асаавал хамгийн ойрын шатлалыг сонгож 800 mA-г 850 mA болгоно. Дараа цэнэглэгч залгахад хэрэгжинэ.</string>
+    <string name="kt_input_nearest_step_why">Чадал сайтай цэнэглэгчээр хэт удаан цэнэглэх эсвэл огт авахгүй байвал туршина уу. Унтраалттай бол өмнөх шигээ цэнэглэнэ.</string>
+    <string name="kt_sleep_console">Унтах үеийн цөмийн бүртгэл</string>
+    <string name="kt_sleep_console_y">Унтахад түр зогсоно</string>
+    <string name="kt_sleep_console_n">Үргэлжлүүлнэ</string>
+    <string name="kt_sleep_console_what">Драйвер унтахад цөм хэвийн үед бүртгэл бичихээ зогсооно. Асаавал эцсийн алхам хүртэл бичнэ.</string>
+    <string name="kt_sleep_console_why">Консол унтахдаа гацвал алдааны тайланд зөвхөн гацахаас өмнөх бүртгэл орно. Бүртгэлийг үргэлжлүүлбэл сүүлийн алхмууд илүү харагдана. Унтах явц үл ялиг удааширна.</string>
+    <string name="kt_sleep_log_times">Унтах алхмын хугацааг бичих</string>
+    <string name="kt_sleep_log_times_what">Драйвер бүр унтаж, сэрэхэд хэдий хугацаа орсныг бүртгэлд нэг мөрөөр бичнэ.</string>
+    <string name="kt_sleep_log_times_why">Гацахаас өмнөх сүүлийн драйвер, эсвэл сэрэлтийг удаашруулж буй драйверийг харуулна. Бүртгэл хурдан дүүрэх тул дууссаны дараа унтраана уу.</string>
+    <string name="kt_sleep_log_debug">Унталтын дибаг зурвас</string>
+    <string name="kt_sleep_log_debug_what">Унталтын талаарх цөмийн нэмэлт мэдээллийг бүртгэнэ. Ямар эх үүсвэр сэрээхэд бэлэн, яагаад унтахаа больсон гэх мэт.</string>
+    <string name="kt_sleep_log_debug_why">Консол огт унтахгүй эсвэл шууд буцаад сэрвэл ашиглана.</string>
+    <string name="kt_cores">Ашиглаж буй цөм</string>
+    <string name="kt_cores_what">Процессорын цөмийг унтраана. Эхний цөм үргэлж асаалттай.</string>
+    <string name="kt_cores_why">Зарим хуулбарын нэг цөм үе үе гацдаг. Цөөн цөмөөр тогтвортой ажиллавал шалтгаан нь тэр. Унтахад унтраах цөм цөөрөх тул унталтын гацалтыг шалгахад бас тустай. Тоглоом удааширна.</string>
+    <string name="kt_heat_limit">Халалтын хязгаар</string>
+    <string name="kt_heat_limit_what">Хөрөхийн тулд процессор хурдаа бууруулж эхлэх чипийн температур.</string>
+    <string name="kt_heat_limit_why">Эдгээр консолд хөргөлтгүй, чип ил байдаг тул хүнд тоглоом хурдан хязгаарт хүрч гацалдана. Дулаан сарниулагч эсвэл дулаан дамжуулах дэвсгэр хамгийн их тустай. Хязгаар нэмбэл консол халж, удаашрал багасна. Бууруулбал гэр бага хална. 90 °C-ээс дээш удаан ажиллах нь чипэд сайн биш.</string>
+    <string name="kt_boost_buttons">Товч дарахад давтамж нэмэх</string>
+    <string name="kt_boost_buttons_what">Товч бүрийн дараа процессорыг дээд давтамжаар түр ажиллуулаад бууруулна.</string>
+    <string name="kt_boost_buttons_why">Процессор сул үеийн давтамжаас аажмаар өсөх шаардлагагүй тул цэс, жагсаалт арай хурдан хариу өгнө. Харьцуулах эсвэл цэнэг хэмнэх бол унтраана уу.</string>
+    <string name="kt_boost_length">Давтамж нэмэх хугацаа</string>
+    <string name="kt_boost_length_what">Товч дарснаас хойш процессор дээд давтамжид байх хугацаа.</string>
+    <string name="kt_boost_length_why">Урт жагсаалт гүйлгэхэд урт хугацаа илүү жигд, богино хугацаа бага цэнэг зарцуулна.</string>
+    <string name="kt_boost_ms_250">0.25 секунд</string>
+    <string name="kt_boost_ms_500">0.5 секунд</string>
+    <string name="kt_boost_ms_1000">1 секунд</string>
+    <string name="kt_boost_ms_2000">2 секунд</string>
+    <string name="kt_boost_launch">Апп эхлэхэд давтамж нэмэх</string>
+    <string name="kt_boost_launch_what">Апп, тоглоом эхлэхэд процессорыг 5 секунд хүртэл дээд давтамжаар ажиллуулна.</string>
+    <string name="kt_boost_launch_why">Апп арай хурдан нээгдэнэ. Ялгааг мэдэхийн тулд унтрааж харьцуулна уу.</string>
+    <string name="kt_ui_vulkan">Интерфэйсийг Vulkan-аар зурах</string>
+    <string name="kt_ui_vulkan_what">Цэс, төлөвийн мөр, аппын дэлгэцийг OpenGL-ийн оронд Vulkan-аар зурна. Тоглоом, эмулятор өөрийн аргаа сонгодог тул өөрчлөгдөхгүй.</string>
+    <string name="kt_ui_vulkan_why">Гүйлгэлт, хөдөлгөөн илүү жигд санагдаж болно. Илүү санах ой хэрэглэдэг тул санах ой багатай консолд дэвсгэр апп эрт хаагдаж магадгүй. Интерфэйс анивчих эсвэл апп ойр ойрхон хаагдвал унтраана уу.</string>
+    <string name="kt_ui_vulkan_confirm">Системийн интерфэйс одоо дахин эхэлнэ. Дэлгэц түр харанхуйлаад буцаж гарна. Нээлттэй апп дахин нээгдэх хүртлээ хуучин аргаа хэрэглэнэ. Консолыг дахин асаасны дараа бүгд шинэ аргаар зурна.\n\nVulkan-аар зурахад илүү санах ой хэрэглэнэ.</string>
+    <string name="kt_app_compile">Цэнэглэх үед апп хурдлуулах</string>
+    <string name="kt_app_compile_what">Консол цэнэглэгчтэй бөгөөд сул зогсож байхад ашигладаг аппыг хурдан нээгдэхээр бэлдэнэ. Өдөрт ойролцоогоор нэг удаа, хэдэн минут үргэлжилнэ.</string>
+    <string name="kt_app_compile_why">Апп гуравны нэг хүртэл хурдан нээгдэнэ. Цэнэглэх үед консол ачаалалтай болох эсвэл халбал унтраана уу.</string>
+    <string name="kt_boot_boost">Асаах үед дээд давтамж</string>
+    <string name="kt_boot_boost_what">Android бүрэн асах хүртэл процессорыг дээд давтамжаар ажиллуулна.</string>
+    <string name="kt_boot_boost_why">Консол хурдан асна. Асаах үед хэт халах эсвэл дахин асвал унтраана уу.</string>
+    <string name="kt_perf_metrics_off">Гүйцэтгэлийн хэмжилтийг идэвхгүй болгох</string>
+    <string name="kt_perf_metrics_off_what">Дэлгэц дээрх гүйцэтгэл, тэжээлийн цэсийн графикийг унтрааж, тэдгээрийн хэмжилтийг (кадрын хурд, CPU, хэм, цэнэг, санах ой, SD карт) дэвсгэрт уншихыг зогсооно.</string>
+    <string name="kt_perf_metrics_off_why">Хүнд тоглоомд хэдэн кадр нэмэхийн тулд хэмжилтэд зарцуулдаг багахан процессорын хугацааг хэмнэнэ. Унтраавал тоглоомын гүйцэтгэлийн тоо гарахгүй.</string>
+    <string name="kt_swappiness">Шахсан санах ойн ашиглалт</string>
+    <string name="kt_swappiness_what">RAM чөлөөлөхийн тулд Android сул аппыг шахсан санах ой (zram) руу хэр түргэн шилжүүлэхийг тохируулна.</string>
+    <string name="kt_swappiness_why">Ихэсгэвэл дэвсгэрт олон апп нээлттэй үлдэх ч процессорын хугацаа зарцуулна. Багасгавал тоглоом илүү шуурхай ажиллах ч апп эрт хаагдана. 1 GB консолд өгөгдмөл нь тохиромжтой.</string>
+    <string name="kt_zram_size">Шахсан санах ойн хэмжээ</string>
+    <string name="kt_zram_size_what">Шахсан санах ой (zram) RAM-ын хэдийг ашиглахыг тогтооно. Унтрааж бас болно.</string>
+    <string name="kt_zram_size_why">Ихэсгэвэл хэмжээгээ гуравны нэг орчим болгож шахсан олон апп дэвсгэрт үлдэнэ. Багасгах, унтраахад RAM тоглоомд үлдэх ч апп эрт хаагдана. Өөрчлөхөд шахсан санах ойг хоослох хэдэн секунд шаардана.</string>
+    <string name="kt_zram_off">Унтраалттай</string>
+    <string name="kt_zram_25" formatted="false">RAM-ын 25%</string>
+    <string name="kt_zram_50" formatted="false">RAM-ын 50%</string>
+    <string name="kt_zram_75" formatted="false">RAM-ын 75%</string>
+    <string name="kt_zram_100" formatted="false">RAM-ын 100%</string>
+    <string name="kt_zram_algorithm">Санах ой шахах арга</string>
+    <string name="kt_zram_algorithm_what">Шахсан санах ой өгөгдлөө хэрхэн шахахыг тогтооно.</string>
+    <string name="kt_zram_algorithm_why">LZ4 хамгийн хурдан бөгөөд ердийн сонголт. LZO арай сайн шахна. Deflate хамгийн олон апп багтаах ч апп солих бүрд процессорын хугацаа авна.</string>
+    <string name="kt_zram_lz4">LZ4 (хамгийн хурдан)</string>
+    <string name="kt_zram_lzo">LZO (бага хэмжээ)</string>
+    <string name="kt_zram_deflate">Deflate (хамгийн бага)</string>
+    <string name="kt_cache_pressure">Файлын завсрын сан цэвэрлэх</string>
+    <string name="kt_cache_pressure_what">Цөм саяхан үзсэн файл, хавтасны мэдээллийг хэр хурдан мартахыг тохируулна.</string>
+    <string name="kt_cache_pressure_why">Бага утга ROM-ын том хавтсыг дахин үзэхэд хурдан. Их утга тоглоомд санах ойг эрт чөлөөлнө.</string>
+    <string name="kt_page_cluster">Шахсан санах ойгоос урьдчилж унших</string>
+    <string name="kt_page_cluster_what">Цөм шахсан санах ойгоос нэг дор 1, 2 эсвэл 8 хуудас буцааж уншина.</string>
+    <string name="kt_page_cluster_why">Шахсан санах ойд ердийн сонголт нь 1 хуудас. Апп солиход жижиг гацалт багасна. Олон хуудас зөвхөн бодит swap файлтай үед тусална. Эдгээр консолд тийм файл байхгүй.</string>
+    <string name="kt_pages_1">1 хуудас</string>
+    <string name="kt_pages_2">2 хуудас</string>
+    <string name="kt_pages_8">8 хуудас</string>
+    <string name="kt_sd1_scheduler">Системийн карт: хүсэлтийн дараалал</string>
+    <string name="kt_sd2_scheduler">Хоёр дахь карт: хүсэлтийн дараалал</string>
+    <string name="kt_scheduler_deadline">Эрэмбэлэх (mq-deadline)</string>
+    <string name="kt_scheduler_none">Ирсэн дарааллаар (none)</string>
+    <string name="kt_scheduler_what">Цөм унших, бичих хүсэлтийг карт руу илгээхээс өмнө эрэмбэлж бүлэглэх эсвэл ирсэн дарааллаар шууд илгээхийг тохируулна.</string>
+    <string name="kt_scheduler_why">Эрэмбэлбэл том файл хуулах үед систем жигд ажиллана. \"Ирсэн дарааллаар\" нь бага ачаалалтай тул сайн картанд хурдан байж болно. Хямд, хуурамч картанд эрэмбэлэх нь найдвартай.</string>
+    <string name="kt_sd1_readahead">Системийн карт: урьдчилж унших</string>
+    <string name="kt_sd2_readahead">Хоёр дахь карт: урьдчилж унших</string>
+    <string name="kt_readahead_what">Апп файлыг эхнээс нь дуустал уншихад цөм нэг дор хэдийг нэмж уншихыг тохируулна.</string>
+    <string name="kt_readahead_why">Урьдчилж их уншвал том ROM, ISO ялангуяа удаан картаас хурдан ачаална. Хэт их бол санах ой дэмий эзэлж, файлын өөр өөр хэсэгт ханддаг тоглоомыг удаашруулна. Карт соливол дараагийн асаалтаар тохиргоог дахин хэрэгжүүлнэ.</string>
+    <string name="kt_stick_invert">Стикийн тэнхлэг урвуулах</string>
+    <string name="kt_stick_normal">Хэвийн</string>
+    <string name="kt_stick_flipped">Урвуулсан: <xliff:g id="axes">%1$s</xliff:g></string>
+    <string name="kt_axis_x">Зүүн стик: зүүн/баруун</string>
+    <string name="kt_axis_y">Зүүн стик: дээш/доош</string>
+    <string name="kt_axis_rx">Баруун стик: зүүн/баруун</string>
+    <string name="kt_axis_ry">Баруун стик: дээш/доош</string>
+    <string name="kt_stick_invert_what">Энэ консолын дэлгэцийн файлын тохиргоон дээр нэмээд стикийн чиглэлийг урвуулна.</string>
+    <string name="kt_stick_invert_why">Зарим хуулбарт стик урвуу холбогддог тул баруун тийш түлхэхэд зүүн, дээш түлхэхэд доош хөдөлнө. Урвуу чиглэлээ сонгоод удирдлага шалгах хэсгээс зөв болсон эсэхийг үзнэ үү.</string>
+    <string name="kt_stick_swap">Стик солих</string>
+    <string name="kt_stick_swap_off">Хэвийн</string>
+    <string name="kt_stick_swap_on">Сольсон</string>
+    <string name="kt_stick_swap_what">Зүүн стикийг баруун, барууныг зүүн болгоно. Дарах үйлдэл (L3/R3) ч солигдоно.</string>
+    <string name="kt_stick_off">Стик унтраах</string>
+    <string name="kt_stick_off_none">Хоёул асаалттай</string>
+    <string name="kt_stick_off_left">Зүүн стик унтарсан</string>
+    <string name="kt_stick_off_right">Баруун стик унтарсан</string>
+    <string name="kt_stick_off_both">Хоёул унтраалттай</string>
+    <string name="kt_stick_off_what">Унтраасан стик байнга төвдөө байгаа гэж уншигдах тул юу ч хөдөлгөхгүй.</string>
+    <string name="kt_stick_off_why">Ганц стиктэй консолд байхгүй стикээс хуурамч хөдөлгөөн гарахад хэрэглэнэ. Дээр сольсон ч зүүн, баруун нь консол дээрх байрлалаараа байна.</string>
+    <string name="kt_stick_swap_why">Стик урвуу байрласан хуулбарт эсвэл нөгөө стикээр удирдахыг хүсвэл ашиглана. Дээр өөрчилсөн чиглэл тухайн стикдээ үлдэнэ.</string>
+    <string name="kt_stick_sens">Стикийн мэдрэмж</string>
+    <string name="kt_stick_sens_full">Бүрэн</string>
+    <string name="kt_stick_sens_value">Зүүн <xliff:g id="left">%1$s</xliff:g>, баруун <xliff:g id="right">%2$s</xliff:g></string>
+    <string name="kt_stick_sens_left">Зүүн стик: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_stick_sens_right">Баруун стик: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_stick_sens_left_title">Зүүн стик</string>
+    <string name="kt_stick_sens_right_title">Баруун стик</string>
+    <string name="kt_stick_sens_what">Стикийг тултал түлхэхэд мэдээлэх хэмжээг тал тус бүрд бууруулна. 100% хэвийн. Бага утгад тултал түлхсэн ч бага хөдөлнө.</string>
+    <string name="kt_stick_sens_why">Стик нь тэгш бус эсвэл хэт мэдрэмтгий хуулбарт хэрэглэнэ. Хоёул ижил мэдрэмжтэй болгох, эсвэл тайван онилохын тулд нэг талыг бууруулна. Үр дүнг удирдлага шалгах хэсгээс үзнэ үү.</string>
+    <string name="kt_poll_interval">Товч шалгах давтамж</string>
+    <string name="kt_poll_interval_what">Стикийг уншиж, товчийг дахин шалгах давтамж.</string>
+    <string name="kt_poll_interval_why">Богино зайтай шалгахад стикийн саатал багасах ч арай их цэнэг зарцуулна. Товч дарахад шууд мэдрэгдэнэ. Стик нь чичирдэг хуулбар консолд урт зайтай шалгах нь тустай.</string>
+    <string name="kt_max_volume">Дууны дээд түвшин</string>
+    <string name="kt_max_volume_what">Дууны хамгийн чанга шатыг бууруулна. Гулсуурын дээд үзүүр шинэ хязгаар болно.</string>
+    <string name="kt_max_volume_why">Зарим хуулбарын өсгөгч чанга яригчийг хэт ачаалж, чанга дуу тачигнах, шуугихад хүргэнэ. Дээд түвшин багасвал дуу цэвэр байна. Дууны түвшин дараа солигдоход хэрэгжинэ.</string>
+    <string name="kt_max_volume_full">Дээд түвшин</string>
+    <string name="kt_max_volume_90" formatted="false">Дээд түвшний 90%</string>
+    <string name="kt_max_volume_80" formatted="false">Дээд түвшний 80%</string>
+    <string name="kt_max_volume_70" formatted="false">Дээд түвшний 70%</string>
+    <string name="kt_max_volume_60" formatted="false">Дээд түвшний 60%</string>
+    <string name="kt_max_volume_50" formatted="false">Дээд түвшний 50%</string>
+    <string name="kt_max_volume_40" formatted="false">Дээд түвшний 40%</string>
+    <string name="kt_max_volume_30" formatted="false">Дээд түвшний 30%</string>
+    <string name="kt_max_volume_20" formatted="false">Дээд түвшний 20%</string>
+    <string name="kt_max_volume_10" formatted="false">Дээд түвшний 10%</string>
+    <string name="kt_hp_det_flip">Чихэвч таних</string>
+    <string name="kt_hp_det_normal">Хэвийн</string>
+    <string name="kt_hp_det_flipped">Урвуулсан</string>
+    <string name="kt_hp_det_flip_what">Чихэвчийн оролтын унтраалгыг урвуу утгаар уншина.</string>
+    <string name="kt_hp_det_flip_why">Зарим хуулбарын оролт урвуу холбогддог. Юу ч залгаагүй байхад чанга яригч дуугүй эсвэл чихэвч рүү дуу шилжихгүй. Ийм бол урвуулна уу. Шууд дахин шалгана.</string>
+    <string name="kt_spk_hp_force">Чанга яригч + чихэвч байнга асаалттай</string>
+    <string name="kt_spk_hp_force_what">Чанга яригч, чихэвчээр зэрэг тоглуулна.</string>
+    <string name="kt_spk_hp_force_why">Чихэвч таних нь ажилладаггүй, дээрх «Хэвийн», «Урвуулсан» сонголтын аль нь ч чанга яригч, чихэвчийг хоёуланг ажиллуулдаггүй хуулбарт хэрэглэнэ. Үйлдвэрийн программ шиг хоёуланд нь зэрэг дохио өгнө. Чихэвч залгахад оролтын унтраалга чанга яригчийг дуугүй болгоно.</string>
+    <string name="kt_log_level">Цөмийн бүртгэлийн түвшин</string>
+    <string name="kt_log_level_3">Зөвхөн алдаа</string>
+    <string name="kt_log_level_4">Анхааруулга (хэвийн)</string>
+    <string name="kt_log_level_7">Мэдээлэл</string>
+    <string name="kt_log_level_8">Бүгд</string>
+    <string name="kt_log_level_what">Гацалт, дахин асаалтын дараа үлдэх бүртгэлд цөм хэр их мэдээлэл бичихийг тохируулна.</string>
+    <string name="kt_log_level_why">Дэлгэрэнгүй бол гацалтын шалтгаан алдааны тайланд орох магадлал өндөр. \"Бүгд\" нь их мэдээлэл бичиж, консолыг бага зэрэг удаашруулж болно.</string>
+    <string name="kt_panic_restart">Цөм гацсаны дараа дахин асаах</string>
+    <string name="kt_panic_never">Хэзээ ч үгүй, гацсан хэвээр</string>
+    <string name="kt_panic_restart_what">Цөм гацсаны дараа консол өөрөө дахин асах хүртэлх хугацаа.</string>
+    <string name="kt_panic_restart_why">Хурдан дахин асвал тоглоомдоо амархан буцна. Гацалтын бүртгэл алдааны тайланд үлдэнэ. \"Хэзээ ч үгүй\" нь консолыг гацсан хэвээр үлдээж, цөм алдаа өгсөн эсэхийг харуулна. Унтраахын тулд Power-ыг удаан дарна.</string>
+    <string name="kt_oops_panic">Драйверын алдааг цөмийн гацалт гэж үзэх</string>
+    <string name="kt_oops_panic_what">Драйвер ноцтой алдаа (oops) өгөхөд цөм ихэвчлэн түүнгүйгээр үргэлжлүүлнэ. Энэ тохиргоо консолыг дахин асаана.</string>
+    <string name="kt_oops_panic_why">Ноцтой алдааны дараа дуу алга болох, товч үхэх, дэлгэц дараа нь гацах зэрэг шинж гардаг. Шууд дахин асаавал алдааны тайланд цэвэр гацалтын бүртгэл орно.</string>
+    <string name="kt_stall_report">Цөм хариулахгүй бол мэдээлэх хугацаа</string>
+    <string name="kt_stall_report_what">Цөм хэр удаан хариу өгөхгүй байхад хийж байсан ажилтай нь хамт анхааруулга бүртгэхийг тогтооно.</string>
+    <string name="kt_stall_report_why">Зарим хуулбар унтахдаа нэг цөм хариулахаа больж гацдаг. Богино хугацаа сонговол Power-ыг дарж унтраахаас өмнө анхааруулга бүртгэгдэнэ.</string>
+    <string name="kt_power_chip_log">Тэжээлийн чипийн бүртгэл</string>
+    <string name="kt_power_chip_log_what">Тэжээлийн чипийн (RK817) цэнэглэгч, цэнэг хэмжигч, дууны хэсэг үйлдлээ бүртгэнэ.</string>
+    <string name="kt_power_chip_log_why">Цэнэгийн хувь савлах, цэнэглэлт тасалдах, дуу тачигнах үед хэрэглэнэ. Бүртгэл их үүсгэх тул алдааны тайлан хийх зуур л асаана уу.</string>
+    <string name="kt_crash_oops">Драйверын алдааг бас хадгалах</string>
+    <string name="kt_crash_oops_what">Бүх цөм гацахад төдийгүй драйвер ноцтой алдаа (oops) өгөхөд цөм үргэлжлүүлсэн ч гацалтын бүртгэл хадгална.</string>
+    <string name="kt_crash_oops_why">Ноцтой алдаа дараа нь дуу гарахгүй, товч ажиллахгүй, дэлгэц гацахын эхлэл байж болно. Асаавал дараагийн асаалтын алдааны тайланд орно. Унтраавал зөвхөн цөмийн гацалт хадгалагдаж, хоргүй алдаа дараагийн асаалтад гацалтын мэдэгдэл гаргахгүй.</string>
+    <string name="kt_crash_restart_log">Дахин асаах бүрд бүртгэл хадгалах</string>
+    <string name="kt_crash_restart_log_what">Консол хэвийн дахин асахад цөм бүртгэлийнхээ төгсгөлийг гацалтын бүртгэлд бас хадгална. Бүртгэлийн түвшнээс доогуур бүх зурвас ч орно.</string>
+    <string name="kt_crash_restart_log_why">Дахин асаах хүртэл тоглоом гацалдах зэрэг гацалтгүй асуудалд хэрэглэнэ. Өмнөх асаалтын цөмийн бүртгэл ердийн үед ч хадгалагдана, гэхдээ зөвхөн сонгосон түвшний мөрүүд орно. Нэг асаалтын явц дахь гацалт өөрийн бүртгэлээ үргэлж хадгална. Хэвийн дахин асаалт хуучин гацалтын бүртгэлийг орлуулах тул эхлээд алдааны тайлангаа хадгалаарай. Унтраахад RAM дахь бүртгэл арилна.</string>
+    <string name="kt_serial_console">Цуваа консол</string>
+    <string name="kt_serial_console_what">Цөмийн бүртгэлийг дибагийн цуваа портоор гаргаж, тэнд тушаал бичих боломж олгоно (R36S дээр UART2, EE хуулбарт UART5).</string>
+    <string name="kt_serial_console_why">Хавтанд USB цуваа адаптер гагнасан үед л хэрэгтэй. Өгөгдмөлөөр унтраалттай. Зарим хуулбарт холбогдоогүй цуваа хөл консолыг сэрээдэг. Асаалттай үед бүртгэлийн мөр бүр багахан хугацаа зарцуулна.</string>
+    <string name="kt_boot_log_level">Асаалтын цөмийн бүртгэлийн түвшин</string>
+    <string name="kt_boot_log_level_what">Android асахаас өмнө, бүр эхний мөчөөс цөм хэр их бүртгэхийг тогтооно. Дээрх \"Цөмийн бүртгэлийн түвшин\" дараа нь үйлчилнэ.</string>
+    <string name="kt_boot_log_level_why">Асаахдаа гацдаг эсвэл дахин асдаг консолд хэрэглэнэ. Цуваа консол асаалттай үед цуваа портоор мөн энэ мэдээлэл гарна.</string>
+    <string name="kt_cma_size">Дүрс, видеоны санах ой</string>
+    <string name="kt_cma_default">Цөмийн өгөгдмөл (<xliff:g id="size">%1$s</xliff:g>)</string>
+    <string name="kt_cma_size_what">Асаахад дэлгэц, дүрс, видео тайлахад (CMA) хэдэн санах ой нөөцлөхийг тогтооно. Үлдсэнийг аппад өгнө.</string>
+    <string name="kt_cma_size_why">Бага утга тоглоом, аппад илүү зай үлдээнэ. 1 GB, 512 MB консолд тустай. Хэт бага бол видео эсвэл зарим эмулятор асахгүй. Тэгвэл өгөгдмөлд буцаана уу.</string>
+    <string name="kt_cpu_idle">Сул цөмийн тэжээл бууруулах</string>
+    <string name="kt_cpu_idle_what">Сул цөмийг тэжээл илүү хэмнэх төлөвт оруулна. Унтраавал хамгийн хөнгөн төлөвт байлгана.</string>
+    <string name="kt_cpu_idle_why">Консол санамсаргүй эсвэл унтахдаа гацвал үүнийг унтрааж сул төлөвийн нөлөөг шалгана. Илүү цэнэг зарцуулна.</string>
+    <string name="kt_timer_tick">Цаг хэмжигчийн дохио</string>
+    <string name="kt_timer_tick_idle">Сул үед зогсоно (хэвийн)</string>
+    <string name="kt_timer_tick_always">Байнга ажиллана</string>
+    <string name="kt_timer_tick_what">Сул цөмд цөмийн цаг хэмжигч дохио өгсөөр байх эсвэл ажил гартал түр зогсохыг тохируулна.</string>
+    <string name="kt_timer_tick_why">Түр зогсоовол цэнэг хэмнэнэ. Байнга ажиллуулбал зарим эмуляторын гацалдал багасаж, гацалт шалгахдаа цаг хэмжигчийг шалтгаанаас хасаж болно. Илүү цэнэг зарцуулна.</string>
+    <string name="kt_boot_timing">Асаалтын хугацааг бүртгэх</string>
+    <string name="kt_boot_timing_what">Цөмийн хэсэг бүр хэдий хугацаанд эхэлснийг бүртгэнэ.</string>
+    <string name="kt_boot_timing_why">Асаалт удаашрах, гацах газрыг олоход хэрэгтэй. Олон мөр нэмдэг тул алдааны тайлан үүсгэсний дараа унтраана уу.</string>
+    <string name="kt_usb_autosuspend">USB тэжээл хэмнэх</string>
+    <string name="kt_usb_autosuspend_what">Ашиглаагүй USB төхөөрөмжийн (удирдлага, Wi-Fi адаптер, гар) тэжээлийг бууруулна.</string>
+    <string name="kt_usb_autosuspend_why">Зарим хямд USB удирдлага, Wi-Fi адаптер завсарласны дараа салж, удааширдаг. Унтраалттай бол сэрүүн үлдэх ч илүү цэнэг зарцуулна.</string>
+    <string name="kt_radios">Wi-Fi ба Bluetooth драйвер</string>
+    <string name="kt_radios_what">Унтраавал суурилуулсан чип, USB адаптерын бүх Wi-Fi, Bluetooth драйверыг ачаалахгүй. Wi-Fi болон Bluetooth ажиллахгүй.</string>
+    <string name="kt_radios_why">Суурилуулсан Wi-Fi-тай консолд хэрэглэнэ. Ихэнхэд нь чип USB портод холбогдсон тул драйвер ажиллах үед удирдлага, адаптер, гар зэрэг USB OTG төхөөрөмж ажиллахгүй. Унтраавал OTG порт чөлөөлөгдөнө.</string>
+    <string name="kt_storage">Хадгалах сангийн давхарга</string>
+    <string name="kt_storage_sdcardfs">sdcardfs</string>
+    <string name="kt_storage_fuse">FUSE</string>
+    <string name="kt_storage_what">Апп дотоод сан, SD картанд хэрхэн хандахыг тогтооно. sdcardfs файл унших, бичих хүсэлтийг цөмд шууд дамжуулна. Android-ын ердийн FUSE эхлээд Media Storage аппаар дамжуулдаг тул энэ чип дээр CPU-н хугацаа, цэнэг зарцуулна.</string>
+    <string name="kt_storage_why">Апп файлтайгаа ажиллахад асуудал гараагүй бол sdcardfs-ийг хэвээр үлдээнэ үү. Аль ч горимд тоглоом, хадгалалт, татсан файл байрандаа үлдэнэ. Аппын өөрийн хавтсыг (Android/data) хоёр горим өөрөөр тэмдэглэдэг тул сольсны дараа апп тохиргоо, татсан файлаа уншиж чадахгүй байж магадгүй. Android ихэвчлэн өөрөө засна. Апп эвдрэх эсвэл тохиргоогоо мартвал буцааж солино уу.</string>
+    <string name="kt_fuse">FUSE драйвер</string>
+    <string name="kt_fuse_what">Унтраавал цөмийн FUSE драйвер эхлэхгүй бөгөөд 100 KB орчим санах ой хэмнэнэ. sdcardfs ашиглахад Android-д хадгалах санд хандах FUSE хэрэггүй.</string>
+    <string name="kt_fuse_why">Санах ой туйлын бага үед л тустай. Android appfuse-д FUSE ашигласаар байна. Жишээ нь USB-ээр залгасан утас, камерын файл (MTP) Files аппад нээх, виртуал файл өгдөг апп. Унтраалттай үед тэд ажиллахгүй. Файл нээгдэхгүй бол буцааж асаана уу.</string>
+    <string name="kt_builtin_emmc">Суурилуулсан eMMC сан (туршилтын)</string>
+    <string name="kt_builtin_emmc_what">Асаавал зарим консолд бий eMMC чип дараагийн асаалтаас ажиллана. Ингэснээр алдааны тайлан багтаамж, хуваалт, нэрийг харуулна. Цөм зөвхөн уншиж, бичихийг зөвшөөрөхгүй тул үйлдвэрийн систем хэвээр үлдэнэ. Хадгалах сан эсвэл Files аппад харагдахгүй.</string>
+    <string name="kt_builtin_emmc_why">Ирээдүйд andr36oid суулгахын тулд дотоод санг анх шалгана. eMMC-ийн хөл чөлөөтэй, чиптэй консолд л хэрэглэнэ. Туршилтын тохиргоо: асаахад консол хоёр удаа асахгүй бол нэмэлт тохиргоо өөрөө унтарна.</string>
+    <string name="kt_fuse_needed">Хадгалах сан FUSE горимтой үед асаалттай байна. Сан үүн дээр ажилладаг.</string>
+    <string name="kt_crash_log">Гацалтын бүртгэл</string>
+    <string name="kt_crash_log_what">Цөм, Android-ын бүртгэл болон гацалтын мэдээллийг дахин асаахад хадгалагдах RAM хэсэгт үлдээнэ. Дараа нь алдааны тайланд оруулна.</string>
+    <string name="kt_crash_log_why">Асаалттай байлгаарай. Гацалтын бүртгэл өөрөө асуудал үүсгэж буй эсэхийг шалгахдаа л унтраана. Тэгвэл алдааны тайланд өмнөх асаалтын бүртгэл орохгүй, цөм гацахад мэдэгдэл гарахгүй. Төхөөрөмжийн мод 960 KB нөөцөлсөн хэвээр, ашиглагдахгүй үлдэнэ.</string>
+    <string name="kt_emmc_speed">eMMC хурд (туршилтын)</string>
+    <string name="kt_emmc_speed_what">«Суурилуулсан eMMC сан» асаалттай бол дараагийн асаалтаас eMMC-тэй харилцах хурдыг тогтооно. Өндөр хурд бол үйлдвэрийн системийн ашигладаг горим. DDR52 такт бүрд хоёр удаа өгөгдөл дамжуулж, бараг хоёр дахин хурдан. Дэмждэг чипэд HS200 давтамжийг гурав хүртэл дахин нэмнэ. Бусад нь DDR52 хэвээр.</string>
+    <string name="kt_emmc_speed_why">Нөөц хуулбарыг хурдлуулж, ирээдүйд eMMC дээрх системийг хурдан болгоно. Diium D-28S дээр өндөр хурд 40 MB/s орчим, DDR52 75 MB/s, HS200 107 MB/s орчим уншина. eMMC харагдахгүй эсвэл уншихад алдаа гарвал хурдыг бууруулна уу. Зөвхөн унших тул таараагүй хурд eMMC-г гэмтээхгүй.</string>
+    <string name="kt_emmc_speed_hs">Өндөр хурд</string>
+    <string name="kt_emmc_speed_ddr52">DDR52</string>
+    <string name="kt_emmc_speed_hs200">HS200</string>
+    <string name="kt_emmc_power">eMMC тэжээлийн хөл (туршилтын)</string>
+    <string name="kt_emmc_power_what">«Суурилуулсан eMMC сан» асаалттай үед дараагийн асаалтаас eMMC-ийн тэжээл, сэргээх хөлийг ашиглана. Зарим консол eMMC-ийн тэжээлийг эдгээрийн нэгээр залгадаг тул ашиглахгүй бол чип унтраалттай үлдэнэ.</string>
+    <string name="kt_emmc_power_why">eMMC-тэй консолд «Суурилуулсан eMMC сан» хариу өгөөгүй гэж гарвал туршина уу. Ихэвчлэн RAM, eMMC нэг чипэнд багтсан (eMCP), ганц RAM чиптэй консолд хамаарна. Diium D-28S-д унтраалттай нь зөв. Туршилтын тохиргоо: асаахад хоёр удаа асахгүй бол нэмэлт тохиргоо өөрөө унтарна.</string>
+    <string name="kt_crash_split">Гацалтын бүртгэлийн зай хуваах</string>
+    <string name="kt_crash_split_what">Дахин асаахад үлдэх 960 KB-ыг гацалтын бүртгэл, цөмийн бүртгэл, Android-ын бүртгэлд хэрхэн хуваах. Тэнцвэртэй: 192 KB, 512 KB, 256 KB. Цөмд илүү зай: 320 KB, 512 KB, 128 KB. Android-д илүү зай: 192 KB, 256 KB, 512 KB.</string>
+    <string name="kt_crash_split_why">Тэнцвэртэй нь ихэнх асуудалд таарна. «Цөмд илүү зай» нь удаан явцын дараах гацалтыг судлахад бүтэн цөмийн бүртгэлийг гацалтын бүртгэлд багтаана. «Android-д илүү зай» нь цөм гацалгүй апп, тоглоом хаагдах эсвэл хөлдөхөд Android-ын бүртгэлийг хоёр дахин их хадгална. Тохиргоо солих дахин асаалтаар өмнөх бүртгэл алга болно.</string>
+    <string name="kt_crash_split_balanced">Тэнцвэртэй</string>
+    <string name="kt_crash_split_kernel">Цөмд илүү зай</string>
+    <string name="kt_crash_split_android">Android-д илүү зай</string>
+    <string name="kt_profile_select_about">Импортлох өөрчлөлтийг сонгоно уу. Сонгоогүй тохиргооны хадгалсан утга хэвээрээ. «Зөвхөн аюулгүй өөрчлөлт» нь аюулгүй гэж үнэлснийг л сонгоно. Загварын анхааруулга үйлчилсэн хэвээр.</string>
+    <string name="kt_profile_safe_only">Зөвхөн аюулгүй өөрчлөлт</string>
+    <string name="kt_profile_none_selected">Өөрчлөлт сонгоогүй. Юу ч бичихгүй.</string>
+    <string name="kt_profile_select_ready">Зөвхөн тэмдэглэсэн тохиргоог импортолно.</string>
+    <string name="kt_profile_dependency">Энэ сонголт FUSE драйверыг унтраасан мөртлөө FUSE сан ашиглана. Нийцтэй сан, драйвер сонгох эсвэл эдгээр өөрчлөлтийн тэмдгийг арилгана уу.</string>
+    <string name="kt_wifi_wake_wait">Wi-Fi сэрэхийг хүлээх хязгаар</string>
+    <string name="kt_wifi_wake_wait_what">Унтраалттай бол RK915 сэрснээ батлахыг өмнөх шиг хүлээнэ. 500 ms нь сэрэх үеийн энэ хүлээлтийг л хязгаарлана. Бүтэн сэрэлтийг хязгаарлахгүй.</string>
+    <string name="kt_wifi_wake_wait_why">Суурилуулсан RK915 Wi-Fi-тай сэрэхэд удаан байвал туршина уу. Хариу удаан бол сэргээх ажиллагаа эрт эхэлж, Wi-Fi тасарч болно. Өгөгдмөлөөр унтраалттай.</string>
+    <string name="kt_no_radios">Асаахад радио холболтыг идэвхгүй болгох</string>
+    <string name="kt_no_radios_what">Асаалттай бол дахин асаахад Wi-Fi, Bluetooth, USB адаптерын драйвер ачаалахгүй. Өгөгдмөлөөр унтраалттай.</string>
+    <string name="kt_no_radios_why">Радио холболт хэрэггүй эсвэл дундын USB порт чөлөөлөх бол ашиглана. Асаалттай үед Wi-Fi, Bluetooth ажиллахгүй. Өөрчилсний дараа дахин асаана.</string>
+    <string name="kt_gpu_poll">Графикийн хурд шалгах</string>
+    <string name="kt_gpu_poll_what">Графикийн чип ачааллаа хэр олон удаа шалгаж, илүү хурдан эсвэл удаан хурдыг сонгохыг тохируулна.</string>
+    <string name="kt_gpu_poll_why">Хугацаа богино байвал тайван дүр зураг ачаалалтай болох үед графикийн чип дээд хурдад хурдан хүрнэ. Тэр мөчид удаан кадар цөөн байна. Процессорын маш бага хугацаа зарцуулна. Гүйцэтгэлийн профайл графикийн чипийг дээд хурдад барьж байхад өөрчлөлт гарахгүй.</string>
+    <string name="kt_boot_ram_oc">Асаах үед санах ойг хурдасгах</string>
+    <string name="kt_boot_ram_oc_summary">Android асаатлаа санах ойг 928 MHz-ээр ажиллуулж, асаалтыг ойролцоогоор 3 секундээр хурдан болгоно. Дараагийн асаалтаас хэрэгжинэ.</string>
+    <string name="kt_boot_ram_oc_failed">Ингээд асаалт дуусаагүй тул унтраалаа. Энд дахин туршиж болно.</string>
+    <string name="kt_boot_ram_oc_warning">Бүх консол ийм хурдан санах ойг даахгүй: асаах үед гацаж, өгөгдөл гэмтэж болно. Асаалт дуусахгүй бол консол өөрөө унтраана.</string>
+    <string name="kt_spk_amp">Чанга яригчийн өсгөгч</string>
+    <string name="kt_spk_amp_auto">Консолын файлын дагуу</string>
+    <string name="kt_spk_amp_builtin">Суурилуулсан</string>
+    <string name="kt_spk_amp_external">Гадаад</string>
+    <string name="kt_spk_amp_what">Чанга яригчийг аль өсгөгч ажиллуулахыг сонгоно: дууны чип доторх уу, эсвэл самбар дээрх тусдаа өсгөгч үү.</string>
+    <string name="kt_spk_amp_why">Ижил харагддаг хуулбар самбарууд энд ялгаатай байж болно. Чихэвч ажилладаг ч чанга яригч дуугүй, дээрх чихэвчний хоёр тохиргооны аль нь ч тус болохгүй бол нөгөө өсгөгчийг туршина уу. Дараагийн дуунаас хэрэгжинэ.</string>
+    <string name="kt_axis_flipped">Урвуу</string>
+</resources>

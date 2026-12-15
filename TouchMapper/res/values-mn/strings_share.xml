@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_category">SD карт</string>
+    <string name="share_export">Байрлалыг SD картанд хадгалах</string>
+    <string name="share_export_summary">Бүх байрлалыг EASYROMS дээрх touchmap хавтаст хуулна. Системийг шинээр суулгахад тэнд үлдэх бөгөөд бусадтай хуваалцаж болно.</string>
+    <string name="share_import">Байрлалыг SD картаас ачаалах</string>
+    <string name="share_import_summary">EASYROMS дээрх touchmap хавтаснаас байрлал нэмнэ. Өөрийн байрлалтай апп түүнийгээ хадгална.</string>
+    <string name="share_working">Хуулж байна</string>
+    <string name="share_exported">Хадгалсан байрлал: %1$d\nХавтас: EASYROMS/touchmap</string>
+    <string name="share_imported">Шинэ байрлал: %1$d\nӨөрийн байрлалаа үлдээсэн апп: %2$d\nАшиглах боломжгүй файл: %3$d</string>
+    <string name="share_error_nocard">EASYROMS алга. SD картаа шалгаад дахин оролдоно уу.</string>
+    <string name="share_error_none">Хадгалах байрлал алга.</string>
+    <string name="share_error_empty">Байрлал олдсонгүй. .json файлуудаа EASYROMS дээрх touchmap хавтаст хийгээд дахин оролдоно уу.</string>
+    <string name="share_error_failed">Амжилтгүй. Дахин оролдоно уу.</string>
+</resources>

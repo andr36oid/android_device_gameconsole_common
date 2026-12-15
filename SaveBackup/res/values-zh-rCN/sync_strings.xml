@@ -11,11 +11,11 @@
     <string name="sync_switch_off">关闭</string>
     <string name="sync_switch_on">已开启。连接 Wi-Fi 充电时以及此页面打开时同步。</string>
     <string name="sync_status_off">通过 Wi-Fi 让您添加的每台设备上的游戏存档和即时存档保持一致，不使用云端。ROM 永远不会被复制。此功能使用 Syncthing 应用。</string>
-    <string name="sync_status_starting">正在启动 Syncthing…</string>
+    <string name="sync_status_starting">正在启动 Syncthing</string>
     <string name="sync_status_no_devices">还没有设备。请在下方添加。</string>
-    <string name="sync_status_scanning">正在查找有变化的存档…</string>
+    <string name="sync_status_scanning">正在查找有变化的存档</string>
     <plurals name="sync_status_syncing">
-        <item quantity="other">正在同步，还剩 %1$d 个文件…</item>
+        <item quantity="other">正在同步，还剩 %1$d 个文件</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="other">有 %1$d 个文件无法同步。请打开 Syncthing 查看详情。</item>
@@ -23,10 +23,10 @@
     <string name="sync_status_folder_error">某个存档文件夹无法同步。EASYROMS 装载了吗？请打开 Syncthing 查看详情。</string>
     <string name="sync_status_waiting">这里已是最新。正在等待您的设备上线。</string>
     <string name="sync_status_done">已是最新</string>
-    <string name="sync_step_prepare">正在设置 Syncthing…</string>
-    <string name="sync_step_start">正在启动 Syncthing。首次启动最多需要两分钟…</string>
-    <string name="sync_step_folders">正在添加存档文件夹…</string>
-    <string name="sync_step_stop">正在停止…</string>
+    <string name="sync_step_prepare">正在设置 Syncthing</string>
+    <string name="sync_step_start">正在启动 Syncthing。首次启动最多需要两分钟</string>
+    <string name="sync_step_folders">正在添加存档文件夹</string>
+    <string name="sync_step_stop">正在停止</string>
     <string name="sync_my_id_title">这台掌机的 ID</string>
     <string name="sync_my_id_none">Syncthing 运行后显示</string>
     <string name="sync_my_id_message">在电脑或手机上打开 Syncthing，选择“添加远程设备”（Add Remote Device），然后输入此 ID 或扫描二维码。之后电脑会出现在下方的“添加设备”下。</string>

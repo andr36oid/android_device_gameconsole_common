@@ -17,11 +17,14 @@
     <string name="credits_djparentx">Kernel Linux 5.10 do dArkOSen</string>
     <string name="credits_lineageos">A ROM Android livre e de código aberto</string>
     <string name="credits_android">da Google</string>
-    <string name="credits_sprout">O ecrã principal Simple UI, por Indiegesindel</string>
     <string name="credits_bfi">Inserção de fotograma preto, por PakoVM</string>
     <string name="credits_r36tuner">Overclock da GPU e da memória, por zenmode-adri</string>
     <string name="credits_dpadplayer">A app Music, por jbriones95</string>
     <string name="credits_yabasanshiro">O emulador de Saturn, por pirry e devMiyax</string>
+    <string name="credits_azahar">O emulador de 3DS, pela equipa Azahar, sucessor do Citra</string>
+    <string name="credits_pocketnative">Corre jogos da 3DS de forma nativa, recompilados para a consola, por whovian64</string>
+    <string name="credits_deadstation">O emulador de PSP baseado no PPSSPP, por tyrannotorus</string>
+    <string name="credits_deadcast">O emulador de Dreamcast baseado no Flycast, por tyrannotorus</string>
     <string name="credits_gammaos">Ideias e inspiração, de TheGammaSqueeze</string>
     <string name="credits_fpsmeter">Como a sobreposição de desempenho mede os FPS dos jogos, de rdevz-ph</string>
 

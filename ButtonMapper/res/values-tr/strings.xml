@@ -121,7 +121,7 @@
     <string name="profile_delete_title">“<xliff:g id="profile">%1$s</xliff:g>” silinsin mi?</string>
     <string name="profile_delete_message">Profildeki tuş değişiklikleri kaldırılır ve yeniden Standart tuşlar kullanılır.</string>
     <string name="profile_delete_message_inactive">Profildeki tuş değişiklikleri kaldırılır. Şu an kullandığınız tuşlar olduğu gibi kalır.</string>
-    <string name="profile_delete_choose">Profil sil…</string>
+    <string name="profile_delete_choose">Profil sil</string>
     <string name="profile_delete_choose_title">Hangi profil silinsin?</string>
     <string name="profile_created">Yeni profil “<xliff:g id="profile">%1$s</xliff:g>”. Tuş değişiklikleri bu profile kaydedilir.</string>
     <string name="profile_forked">Standart tuşlar olduğu gibi kalır, değişikliğiniz yeni “<xliff:g id="profile">%1$s</xliff:g>” profiline kaydedildi.</string>
@@ -145,14 +145,14 @@
 
     <string name="section_extra_buttons">Ekstra tuşlar</string>
     <string name="button_extra">Ekstra tuş <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_fn">FN (kısa bas: ana ekran, basılı tut: kısayollar)</string>
+    <string name="action_fn">Fn (kısa bas: ana ekran, basılı tut: kısayollar)</string>
     <string name="action_button_number">Oyun tuşu <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> artık FN: kısa basınca ana ekran açılır, basılı tutup başka bir tuşa basınca kısayol çalışır.</string>
-    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> artık FN. Yalnızca bir tuş FN olabilir, bu yüzden <xliff:g id="old_button">%2$s</xliff:g> yeniden eski işine döndü.</string>
-    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> artık FN, FN tuş kombinasyonu yerine.</string>
-    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> artık FN değil.</string>
-    <string name="profile_import">Profilleri içe aktar…</string>
-    <string name="profile_export">Adlandırılmış profilleri dışa aktar…</string>
+    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> artık Fn: kısa basınca ana ekran açılır, basılı tutup başka bir tuşa basınca kısayol çalışır.</string>
+    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> artık Fn. Yalnızca bir tuş Fn olabilir, bu yüzden <xliff:g id="old_button">%2$s</xliff:g> yeniden eski işine döndü.</string>
+    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> artık Fn, Fn tuş kombinasyonu yerine.</string>
+    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> artık Fn değil.</string>
+    <string name="profile_import">Profilleri içe aktar</string>
+    <string name="profile_export">Adlandırılmış profilleri dışa aktar</string>
     <string name="profile_imported">Profiller içe aktarıldı. Kullanmak için birini seçin. Fn ve kurtarma ayarları bu konsolda kalır.</string>
     <string name="profile_exported">Adlandırılmış profiller dışa aktarıldı. Fn ve kurtarma ayarları konsol ayarlarıdır ve dahil edilmez.</string>
     <string name="profile_document_failed">Profiller kaydedilemedi veya yüklenemedi. Dosyayı, desteklenen düğmeleri, güvenli menü kontrollerini ve 20 profil sınırını kontrol edin.</string>

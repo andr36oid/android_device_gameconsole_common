@@ -59,8 +59,8 @@
     <string name="kt_restart_later">Más tarde</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · cambiado, normalmente <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - cambiado, normalmente <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">No disponible en esta consola</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">No se pudo aplicar, sigue en <xliff:g id="value">%1$s</xliff:g></string>
@@ -81,7 +81,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Ajuste del sistema: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Opción de arranque: <xliff:g id="option">%1$s</xliff:g> (se aplica tras reiniciar)</string>
-    <string name="kt_working">Aplicando…</string>
+    <string name="kt_working">Aplicando</string>
 
     <!-- Values -->
     <string name="kt_on">Activado</string>
@@ -405,7 +405,25 @@
     <string name="kt_no_radios">Desactivar radios al arrancar</string>
     <string name="kt_no_radios_what">Activado impide cargar controladores Wi-Fi y Bluetooth tras reiniciar, incluidos los adaptadores USB. Desactivado por defecto.</string>
     <string name="kt_no_radios_why">Úsalo para no usar las radios o liberar un puerto USB compartido. Wi-Fi y Bluetooth no estarán disponibles mientras esté activado. Requiere reiniciar.</string>
+    <string name="kt_ui_vulkan">Dibujar la interfaz con Vulkan</string>
+    <string name="kt_ui_vulkan_what">Los menús, la barra de estado y las pantallas de las apps se dibujan con Vulkan en lugar de OpenGL. Los juegos y emuladores no cambian, ellos eligen por su cuenta.</string>
+    <string name="kt_ui_vulkan_why">El desplazamiento y las animaciones pueden sentirse más fluidos. Usa más memoria, así que en una consola con poca memoria las apps en segundo plano pueden cerrarse antes. Desactívalo si la interfaz parpadea o las apps se cierran más a menudo.</string>
+    <string name="kt_ui_vulkan_confirm">La interfaz del sistema se reinicia ahora: la pantalla se queda en negro un momento y vuelve. Las apps abiertas siguen dibujando como antes hasta que se inicien de nuevo, y tras reiniciar la consola todo usa el nuevo modo.\n\nDibujar con Vulkan usa más memoria.</string>
     <string name="kt_app_compile">Acelerar las apps mientras carga</string>
     <string name="kt_app_compile_what">Mientras la consola está inactiva conectada al cargador, prepara las apps que usas para que se abran más rápido. Tarda unos minutos, aproximadamente una vez al día.</string>
     <string name="kt_app_compile_why">Las apps se abren hasta un tercio más rápido. Desactívalo si la consola se ocupa o se calienta mientras carga.</string>
+    <string name="kt_gpu_poll">Comprobar velocidad gráfica</string>
+    <string name="kt_gpu_poll_what">Cada cuánto el chip gráfico comprueba su carga y elige una velocidad más alta o más baja.</string>
+    <string name="kt_gpu_poll_why">Un tiempo más corto hace que el chip gráfico alcance antes su velocidad máxima cuando una escena tranquila se vuelve intensa, así que hay menos imágenes lentas en ese momento. Cuesta un poquito de tiempo de procesador. No cambia nada mientras un perfil de rendimiento mantenga el chip gráfico a máxima velocidad.</string>
+    <string name="kt_boot_ram_oc">Memoria más rápida al arrancar</string>
+    <string name="kt_boot_ram_oc_summary">Usa la memoria a 928 MHz hasta que Android termina de arrancar, unos 3 segundos antes. Se aplica a partir del próximo arranque.</string>
+    <string name="kt_boot_ram_oc_failed">Desactivado porque el arranque no terminó con esto. Puedes volver a probarlo aquí.</string>
+    <string name="kt_boot_ram_oc_warning">No todas las consolas aguantan esta velocidad de memoria: pueden bloquearse al arrancar y dañarse los datos. Si el arranque no termina, la consola lo desactiva sola.</string>
+    <string name="kt_spk_amp">Amplificador del altavoz</string>
+    <string name="kt_spk_amp_auto">Según los archivos de la consola</string>
+    <string name="kt_spk_amp_builtin">Integrado</string>
+    <string name="kt_spk_amp_external">Externo</string>
+    <string name="kt_spk_amp_what">Qué amplificador hace sonar el altavoz: el del chip de sonido o uno aparte en la placa.</string>
+    <string name="kt_spk_amp_why">Aquí son diferentes las placas clónicas que parecen iguales. Si los auriculares funcionan pero el altavoz no suena, y ninguna de las dos opciones de auriculares de arriba ayuda, prueba el otro amplificador. Se aplica al próximo sonido que empiece.</string>
+    <string name="kt_axis_flipped">Invertido</string>
 </resources>

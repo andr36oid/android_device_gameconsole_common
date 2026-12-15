@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">Repetidas: sim</string>
+ <string name="cx_dups_off_short">Repetidas: não</string>
+    <string name="cx_on">Ativado</string>
+    <string name="cx_off">Desativado</string>
+    <string name="cx_default">Padrão</string>
+    <string name="cx_cleanup">Liberar espaço</string>
+    <string name="cx_rules">Regras da busca</string>
+    <string name="cx_scanning">Procurando</string>
+    <string name="cx_scan_failed">Falha na busca</string>
+    <string name="cx_not_scanned">Busca ainda não feita</string>
+    <string name="cx_dups_on">Inclui duplicatas</string>
+    <string name="cx_dups_off">Ignora duplicatas</string>
+    <plurals name="cx_states"><item quantity="one">%d save state por jogo</item><item quantity="other">%d save states por jogo</item></plurals>
+    <plurals name="cx_backups"><item quantity="one">%d backup por local</item><item quantity="other">%d backups por local</item></plurals>
+    <string name="cx_nothing">Nada para remover</string>
+    <string name="cx_keep_states">Manter save states</string>
+</resources>

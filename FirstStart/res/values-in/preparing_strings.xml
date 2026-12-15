@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="preparing_title">Menyiapkan game Anda…</string>
-    <string name="preparing_body">Daijishou, layar utama Anda, terbuka sendiri setelah sistem game Anda siap. Saat pertama kali dinyalakan, ini perlu beberapa menit.\n\nAmbil kopi dulu – di kartu yang lebih lambat, ini bisa makan waktu 10 menit.</string>
+    <string name="preparing_title">Menyiapkan game Anda</string>
 
-    <string name="preparing_starting">Menyiapkan semuanya…</string>
-    <string name="preparing_apps">Menginstal aplikasi pilihanmu…</string>
-    <string name="preparing_controls">Menyiapkan kontrol…</string>
-    <string name="preparing_cores">Menyiapkan emulator…</string>
-    <string name="preparing_cores_count">Menyiapkan emulator (<xliff:g id="current">%1$d</xliff:g> dari <xliff:g id="total">%2$d</xliff:g>)…</string>
-    <string name="preparing_storage">Menunggu penyimpanan game…</string>
-    <string name="preparing_folders">Membuat folder game…</string>
-    <string name="preparing_games">Menyalin game bawaan…</string>
-    <string name="preparing_appsettings">Menerapkan pengaturan aplikasi…</string>
-    <string name="preparing_library">Membuat koleksi game…</string>
-    <string name="preparing_cheats">Menyiapkan kode cheat…</string>
-    <string name="preparing_installing">Menginstal <xliff:g id="value">%1$s</xliff:g>…</string>
+    <string name="preparing_starting">Menyiapkan semuanya</string>
+    <string name="preparing_apps">Menginstal aplikasi pilihanmu</string>
+    <string name="preparing_controls">Menyiapkan kontrol</string>
+    <string name="preparing_cores">Menyiapkan emulator</string>
+    <string name="preparing_cores_count">Menyiapkan emulator (<xliff:g id="current">%1$d</xliff:g> dari <xliff:g id="total">%2$d</xliff:g>)</string>
+    <string name="preparing_storage">Menunggu penyimpanan game</string>
+    <string name="preparing_folders">Membuat folder game</string>
+    <string name="preparing_games">Menyalin game bawaan</string>
+    <string name="preparing_appsettings">Menerapkan pengaturan aplikasi</string>
+    <string name="preparing_library">Membuat koleksi game</string>
+    <string name="preparing_cheats">Menyiapkan kode cheat</string>
+    <string name="preparing_installing">Menginstal <xliff:g id="value">%1$s</xliff:g></string>
 
     <!-- The steps of the first setup, ticked off as they are done -->
     <string name="step_apps">Aplikasi</string>
@@ -25,5 +24,6 @@
     <string name="step_cheats">Kode cheat</string>
     <!-- The time left, e.g. "About 3:05 left" -->
     <string name="preparing_eta">Sisa sekitar <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="preparing_eta_unknown">Menghitung sisa waktu…</string>
+    <string name="preparing_eta_unknown">Menghitung sisa waktu</string>
+    <string name="preparing_body">Yasaburō, layar utama Anda, terbuka sendiri begitu sistem game siap. Saat konsol pertama dinyalakan, penyiapan perlu beberapa menit.\n\nSempatkan minum kopi - proses ini bisa makan waktu 10 menit di kartu yang lebih lambat.</string>
 </resources>

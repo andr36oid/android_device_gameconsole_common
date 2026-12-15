@@ -12,7 +12,7 @@
     <string name="not_now">Not now</string>
     <string name="installing_title">Installing apps</string>
     <!-- %1$d = this APK's number, %2$d = how many, %3$s = its file name -->
-    <string name="installing">Installing %3$s (%1$d of %2$d)…</string>
+    <string name="installing">Installing %3$s (%1$d of %2$d)</string>
     <string name="done_title">Done</string>
     <plurals name="installed">
         <item quantity="one">%d app installed.</item>

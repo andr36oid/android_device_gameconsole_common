@@ -19,7 +19,7 @@ mastersystem        SegaMasterSystem.json                   genesis_plus_gx,gear
 gamegear            SegaGameGear.json                       genesis_plus_gx,gearsystem,picodrive
 segacd              SegaCD.json                             genesis_plus_gx,picodrive,clownmdemu
 sega32x             Sega32X.json                            picodrive
-psx                 SonyPlayStation.json                    pcsx_rearmed
+psx                 SonyPlayStation.json                    pcsx_rearmed,swanstation
 saturn              SegaSaturn.json                         yabasanshiro
 psp                 SonyPSP.json                            app:org.ppsspp.ppsspp
 pcengine,turbografx            TurboGrafx16.json                       mednafen_pce_fast
@@ -100,3 +100,10 @@ zx81                               ZX81.json                               81
 sg-1000                            SegaSG1000.json                         gearsystem,bluemsx
 pico                               SegaPico.json                           picodrive
 gx4000                             AmstradGX4000.json                      cap32
+
+# Dreamcast family (reports/vulkan-cores): the Flycast app first, like PPSSPP for PSP;
+# the flycast core as a RetroArch alternative (Vulkan or GLES, from RetroArch's driver).
+dreamcast                          SegaDreamcast.json                      app:com.flycast.emulator,flycast
+naomi                              SegaNAOMI.json                          app:com.flycast.emulator,flycast
+atomiswave                         Atomiswave.json                         app:com.flycast.emulator,flycast
+3ds                 Nintendo3DS.json                        azahar

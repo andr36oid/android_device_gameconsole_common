@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">かんたんクリーンアップ</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">古いアップデートを削除</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">アプリのキャッシュを削除</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">残ったファイルを削除</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">シェーダーキャッシュを削除</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">最新のダウンロード済みアップデートと、進行中のアップデートは残ります。</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">1 日以上前の、途中で止まったバックアップとディスク圧縮の一時ファイルを削除しますか?</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">次にゲームを遊ぶとき、シェーダーキャッシュは作り直されます。</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">クリーンアップが完了しました。</string>
+</resources>

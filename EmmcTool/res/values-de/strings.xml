@@ -6,7 +6,7 @@
     <string name="state_no_emmc">Diese Konsole hat keinen eingebauten eMMC-Speicher, den andr36oid einschalten kann.</string>
     <string name="state_open_tweaks">Kernel Tweaks öffnen</string>
     <string name="state_off">Der eingebaute eMMC-Speicher ist ausgeschaltet. Schalte Kernel Tweaks > Integrierter eMMC-Speicher ein und starte die Konsole dann neu.</string>
-    <string name="state_reading">eMMC wird gelesen…</string>
+    <string name="state_reading">eMMC wird gelesen</string>
     <string name="state_failed">Die Details des eMMC konnten nicht gelesen werden.</string>
     <string name="state_missing">Eingeschaltet, aber kein eMMC hat geantwortet. Diese Konsole hat vielleicht keinen, oder der Kernel hat ihn ausgeschaltet gelassen, weil etwas anderes seine Pins nutzt. Ein Problembericht enthält die Details.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, Firmware %2$s</string>
     <string name="unknown">Unbekannt</string>
     <string name="wear_title">Verschleiß</string>
-    <string name="wear_used">%1$d–%2$d%% der Nennlebensdauer verbraucht</string>
+    <string name="wear_used">%1$d-%2$d%% der Nennlebensdauer verbraucht</string>
     <string name="wear_worn_out">Verschlissen: Nennlebensdauer überschritten</string>
     <string name="wear_unknown">Der Chip meldet das nicht</string>
     <string name="wear_spare_low">Reserveblöcke werden knapp</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Lesegeschwindigkeit</string>
     <string name="speed_title">Lesegeschwindigkeit testen</string>
     <string name="speed_summary">Dauert etwa 16 Sekunden und liest nur</string>
-    <string name="speed_running">Test läuft…</string>
+    <string name="speed_running">Test läuft</string>
     <string name="speed_result">Große Dateien: %1$s/s\nKleine Dateien: %2$d Lesevorgänge/s (%3$s/s)</string>
     <string name="speed_failed">Der Geschwindigkeitstest konnte den eMMC nicht lesen.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">%1$s sichern?</string>
     <string name="confirm_text">Die Sicherung von %1$s landet im Ordner \"eMMC backup\" auf %2$s. Die Konsole bleibt wach, bis sie fertig ist.</string>
-    <string name="confirm_split">Dieser Speicher nutzt FAT32, das nur Dateien bis 4 GB erlaubt. Deshalb wird das Image in nummerierte Teile geteilt (.001, .002…). Füge sie auf einem Computer wieder zusammen, bevor du das Image verwendest.</string>
+    <string name="confirm_split">Dieser Speicher nutzt FAT32, das nur Dateien bis 4 GB erlaubt. Deshalb wird das Image in nummerierte Teile geteilt (.001, .002). Füge sie auf einem Computer wieder zusammen, bevor du das Image verwendest.</string>
     <string name="confirm_ok">Sichern</string>
     <string name="no_space_title">Nicht genug Platz</string>
     <string name="no_space_text">%1$s braucht dafür %2$s freien Platz, verfügbar sind %3$s.</string>
 
-    <string name="progress_title">Wird gesichert…</string>
+    <string name="progress_title">Wird gesichert</string>
     <string name="progress_starting">Startet. Tippen zum Stoppen.</string>
     <string name="progress_summary">%1$s von %2$s, noch %3$s. Tippen zum Stoppen.</string>
     <string name="stop_title">Sicherung abbrechen?</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">Abbrechen</string>
     <string name="inst_continue">Weiter</string>
     <string name="inst_start">Starten</string>
-    <string name="inst_working">Läuft…</string>
+    <string name="inst_working">Läuft</string>
     <string name="inst_details">Details</string>
     <string name="inst_elapsed">Läuft seit %1$s</string>
     <string name="inst_left">noch %1$s</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">Fehlgeschlagen</string>
     <string name="inst_st_restart">Wartet auf einen Neustart</string>
 
-    <string name="inst_checking">Konsole wird geprüft…</string>
+    <string name="inst_checking">Konsole wird geprüft</string>
     <string name="inst_checks">Bevor etwas geschrieben wird</string>
     <string name="inst_inspect_failed">Das Installationsprogramm konnte die Konsole nicht prüfen.</string>
     <string name="inst_check_again">Erneut prüfen</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">Bisher fertig</string>
     <string name="inst_log">Protokoll</string>
     <string name="inst_problems">Was es verhindert</string>
-    <string name="inst_starting">Wird gestartet…</string>
+    <string name="inst_starting">Wird gestartet</string>
     <string name="inst_start_summary">Schritt 0 liest nur den eMMC. Auf den eMMC wird noch nichts geschrieben.</string>
     <string name="inst_sectors">%1$s, Sektoren %2$d-%3$d</string>
     <string name="inst_op_run">%1$s von %2$s, %3$s/s</string>
@@ -310,4 +310,9 @@ Alles auf dem eMMC wird durch dieses Image ersetzt.</string>
     <string name="inst_goback_stock">Schalte die Konsole aus. Ohne SD-Karte startet sie das Originalsystem. Mit dieser Karte in Steckplatz 1 startet sie andr36oid mit deinen Apps und Daten.</string>
     <string name="inst_chk_size_datacard">Groß genug für eine Datenkarteninstallation (Daten bleiben auf der SD-Karte)</string>
     <string name="inst_dc_where_small">Dieser eMMC ist zu klein für die Android-Daten, daher bleiben die Daten auf einer SD-Karte. Das System kommt auf den eMMC und die Konsole verwendet die Karte für ihre Daten. Die Datenkarte muss in der Konsole bleiben: Ohne sie startet Android nicht.\n\nDu entscheidest jetzt. Die Datenkarte wird zuletzt erstellt, nachdem der eMMC-Test erfolgreich gestartet wurde.</string>
+    <string name="inst_dc_relink_title">Datenkarte wieder nutzen</string>
+    <string name="inst_dc_relink_body">Die Datenkarte dieser Konsole ist eingelegt, aber Android ist mit den Daten auf dem eMMC gestartet. Es wurde nichts gelöscht. Du kannst wieder die Datenkarte nutzen oder bei den Daten auf dem eMMC bleiben. Spätere Änderungen auf dem eMMC sind nicht verfügbar, solange du die Karte nutzt. Beide Kopien bleiben erhalten.</string>
+    <string name="inst_dc_keep_emmc">Daten auf dem eMMC weiter nutzen</string>
+    <string name="inst_dc_relink_go">Datenkarte wieder nutzen</string>
+    <string name="inst_dc_relink_restart">Starte neu, um deine Datenkarte zu nutzen. Die Konsole startet noch einmal neu, um die Kartenauswahl zu sichern. Spätere Änderungen auf dem eMMC sind nicht verfügbar, solange du die Karte nutzt. Beide Kopien bleiben erhalten.</string>
 </resources>

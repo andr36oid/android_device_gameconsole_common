@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_dups_on_short">重複檔案檢查已開啟</string>
+    <string name="cx_dups_off_short">重複檔案檢查已關閉</string>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_cleanup">騰出空間</string>
+    <string name="cx_rules">搜尋規則</string>
+    <string name="cx_scanning">正在掃描</string>
+    <string name="cx_scan_failed">掃描失敗</string>
+    <string name="cx_not_scanned">尚未掃描</string>
+    <string name="cx_dups_on">包括重複檔案</string>
+    <string name="cx_dups_off">略過重複檔案</string>
+    <plurals name="cx_states"><item quantity="other">每款遊戲 %d 個即時存檔</item></plurals>
+    <plurals name="cx_backups"><item quantity="other">每個位置 %d 份備份</item></plurals>
+    <string name="cx_nothing">沒有可清除的項目</string>
+    <string name="cx_keep_states">保留即時存檔</string>
+</resources>

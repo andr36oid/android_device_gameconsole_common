@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="play_time_title">Тоглосон хугацаа</string>
+    <string name="play_time_summary">Хэр удаан, аль тоглоомыг их тоглосон ба завсарлах сануулга</string>
+    <string name="today">Өнөөдөр: <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="this_week">Сүүлийн 7 хоног: <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="most_played">Сүүлийн 7 хоногт хамгийн их тоглосон</string>
+    <string name="nothing_played">Хоосон байна. Нэг тоглоом тоглоод үзээрэй!</string>
+    <string name="app_time">"<xliff:g id="time">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%"</string>
+    <string name="breaks">Завсарлага</string>
+    <string name="break_reminder">Завсарлахыг сануулах</string>
+    <string name="duration_min">"<xliff:g id="minutes">%1$d</xliff:g> min"</string>
+    <string name="duration_h">"<xliff:g id="hours">%1$d</xliff:g> h"</string>
+    <string name="duration_h_min">"<xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min"</string>
+    <string name="channel_name">Завсарлах сануулга</string>
+    <string name="break_title">Та <xliff:g id="time">%1$s</xliff:g> тоглож байна</string>
+    <string name="break_text">Түр завсарлах уу? Нүдээ амрааж, биеэ сунгаарай. Тоглоом тань хүлээж байг.</string>
+    <string name="break_text_battery">Түр завсарлах уу? Нүдээ амрааж, биеэ сунгаарай. Цэнэг <xliff:g id="percent">%1$d</xliff:g>%% байна.</string>
+    <string name="parental_title">Эцэг эхийн хяналт</string>
+    <string name="parental_off_summary">Унтраалттай. PIN-ээр тоглох хугацааг хязгаарлана.</string>
+    <string name="parental_on_summary">Асаалттай · <xliff:g id="time">%1$s</xliff:g> үлдсэн</string>
+    <string name="parental_switch_summary">Тоглох хугацааг хязгаарлана. Зөвхөн PIN-ээр үргэлжлүүлнэ</string>
+    <string name="parental_limit">Зөвшөөрсөн тоглох хугацаа</string>
+    <string name="parental_refill">Хугацаа сэргэх нөхцөл</string>
+    <plurals name="parental_refill_hours">
+        <item quantity="one"><xliff:g id="hours">%1$d</xliff:g> цаг амрахад</item>
+        <item quantity="other"><xliff:g id="hours">%1$d</xliff:g> цаг амрахад</item>
+    </plurals>
+    <string name="parental_refill_pin">Зөвхөн PIN оруулахад</string>
+    <string name="parental_shutdown">Хугацаа дуусахад</string>
+    <string name="parental_shutdown_after">PIN оруулахгүй бол <xliff:g id="time">%1$s</xliff:g>-ын дараа унтраах</string>
+    <string name="parental_shutdown_never">Хугацаа дууссан хуудсыг нээлттэй үлдээх</string>
+    <string name="parental_refill_custom">Өөрөө тохируулах</string>
+    <string name="parental_refill_custom_title">Амрах цаг</string>
+    <string name="parental_allowed">Зөвшөөрсөн аппууд</string>
+    <string name="parental_allowed_none">Байхгүй. Энд суралцах апп зэрэг аппыг сонговол тоглох хугацаанаас хасахгүй бөгөөд хугацаа дууссан ч нээнэ.</string>
+    <string name="parental_blocked_apps">Хориглосон аппууд</string>
+    <string name="parental_blocked_none">Байхгүй. Энд сонгосон аппыг эцэг эхийн хяналт асаалттай үед нээхгүй.</string>
+    <string name="parental_blocked"><xliff:g id="app">%1$s</xliff:g> аппыг эцэг эхийн хяналтаар хориглосон</string>
+    <string name="parental_still_open">Эдгээрийг ашиглаж болно:</string>
+    <string name="parental_left_title">Үлдсэн хугацаа</string>
+    <string name="parental_left_summary"><xliff:g id="allowed">%2$s</xliff:g>-аас <xliff:g id="left">%1$s</xliff:g> үлдлээ. Хугацаа нэмэх бол сонгоно уу.</string>
+    <string name="parental_change_pin">PIN солих</string>
+    <string name="parental_about">Зөвшөөрсөн аппыг ашиглах үеэс бусад дэлгэц асаалттай хугацааг тоолно. Консолд цагийн батерей байхгүй тул өдрийн цагаар тооцохгүй. Дэлгэц унтарсан эсвэл консол унтсан байдалтай хангалттай амарсны дараа хугацаа сэргэнэ. Унтраалттай хугацааг мэдэхгүй учраас унтраасныг амралтад тооцохгүй. Шөнө асаах товчоор унтуулна уу.\n\nДуусахаас 10, 2 минутын өмнө анхааруулна. Дараа нь PIN оруулах хүртэл дэлгэцийг тусгай хуудас халхална. PIN оруулахгүй бол дээрх тохиргоогоор консол унтарна. Дахин асаасан ч хугацаа дууссан хэвээр байна.\n\nPIN мартсан уу? Картыг шинээр тохируулж байж арилгана.</string>
+    <string name="parental_left">Тоглох хугацаа: <xliff:g id="time">%1$s</xliff:g> үлдсэн</string>
+    <string name="parental_warning_channel">Тоглох хугацааны сануулга</string>
+    <string name="parental_warning">Тоглох хугацаа <xliff:g id="time">%1$s</xliff:g>-ын дараа дуусна. Тоглоомоо хадгалаарай!</string>
+    <string name="parental_up_title">Тоглох хугацаа дууслаа</string>
+    <plurals name="parental_up_text_rest">
+        <item quantity="one">Завсарлах цаг боллоо! Консол <xliff:g id="hours">%1$d</xliff:g> цаг унтсаны дараа хугацаа сэргэнэ. Эцэг эх PIN-ээр хугацаа нэмж болно.</item>
+        <item quantity="other">Завсарлах цаг боллоо! Консол <xliff:g id="hours">%1$d</xliff:g> цаг унтсаны дараа хугацаа сэргэнэ. Эцэг эх PIN-ээр хугацаа нэмж болно.</item>
+    </plurals>
+    <string name="parental_up_text_pin">Завсарлах цаг боллоо! Эцэг эх PIN-ээр хугацаа нэмж болно.</string>
+    <string name="parental_shutdown_in">Консол <xliff:g id="time">%1$s</xliff:g>-ын дараа унтарна.</string>
+    <string name="parental_more_time">Тоглох хугацаа нэмэх</string>
+    <string name="parental_add"><xliff:g id="time">%1$s</xliff:g> нэмэх</string>
+    <string name="parental_start_over">Дахин эхлэх (<xliff:g id="time">%1$s</xliff:g>)</string>
+    <string name="pin_hint">A: дарах · B: устгах · Start: ОК</string>
+    <string name="pin_check_title">PIN оруулна уу</string>
+    <string name="pin_check_text">Эцэг эхийн хяналтыг PIN-ээр хамгаалсан.</string>
+    <string name="pin_new_title">PIN сонгох</string>
+    <string name="pin_new_text">4 оронтой. Тохиргоог өөрчилж, тоглох хугацааг нэмдэг тул зөвхөн эцэг эх мэдэх ёстой.</string>
+    <string name="pin_again_title">Дахин оруулна уу</string>
+    <string name="pin_mismatch">Хоёр утга таарсангүй. Дахин сонгоно уу.</string>
+    <string name="pin_wrong">PIN буруу</string>
+    <string name="pin_wait">Хэт олон оролдлого. <xliff:g id="seconds">%1$d</xliff:g> s хүлээнэ үү.</string>
+    <string-array name="break_entries">
+        <item>Хэзээ ч үгүй</item>
+        <item>30 минутын дараа</item>
+        <item>45 минутын дараа</item>
+        <item>1 цагийн дараа</item>
+        <item>1 цаг 30 минутын дараа</item>
+        <item>2 цагийн дараа</item>
+    </string-array>
+    <string name="about">Апп дэлгэцэд нээлттэй байх хугацааг тоглосон хугацаанд тооцно. Нүүр дэлгэц, «Тохиргоо» хэсэг болон дэлгэц унтарсан үеийг тооцохгүй.\n\nЗавсарлах сануулга дэлгэц асаалттай хугацааг тоолно. 2 минут буюу түүнээс удаан завсарлавал эхнээс нь тоолно.</string>
+</resources>

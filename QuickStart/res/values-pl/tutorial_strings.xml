@@ -53,8 +53,6 @@
 
     <!-- FN = home -->
     <string name="tutorial_home_title">FN to ekran główny</string>
-    <string name="tutorial_home_body">Naciśnij sam FN, aby z dowolnego miejsca, nawet z gry, przejść na ekran główny. Ekran główny to Daijishou, gdzie są twoje gry i aplikacje.\n\nSpróbuj teraz: naciśnij FN. Samouczek sam wróci po kilku sekundach.</string>
-    <string name="tutorial_home_body_simple">Naciśnij sam FN, aby z dowolnego miejsca, nawet z gry, przejść na ekran główny. Ekran główny to Simple UI: ulubione aplikacje w „Przypięte”, wszystkie w „Aplikacje”.\n\nSpróbuj teraz: naciśnij FN. Samouczek sam wróci po kilku sekundach.</string>
     <string name="tutorial_home_task">Naciśnij FN</string>
     <string name="tutorial_home_back">Witaj z powrotem. To wszystko.</string>
 
@@ -86,8 +84,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">Gdzie trafiają gry</string>
-    <string name="tutorial_games_body">Włóż kartę SD do komputera. Oprócz małego dysku BOOT pokaże ona duży dysk o nazwie EASYROMS: to miejsce na twoje gry.\n\nKażdy system dostaje własny folder o nazwie np. nes, snes, gba, megadrive lub psx.\n\nPotem otwórz Daijishou (naciśnij FN), dodaj platformę i wybierz jej folder na EASYROMS. Daijishou pokaże listę gier i uruchomi je w RetroArch lub PPSSPP.</string>
-    <string name="tutorial_games_body_no_fn">Włóż kartę SD do komputera. Oprócz małego dysku BOOT pokaże ona duży dysk o nazwie EASYROMS: to miejsce na twoje gry.\n\nKażdy system dostaje własny folder o nazwie np. nes, snes, gba, megadrive lub psx.\n\nPotem otwórz Daijishou, dodaj platformę i wybierz jej folder na EASYROMS. Daijishou pokaże listę gier i uruchomi je w RetroArch lub PPSSPP.</string>
     <string name="tutorial_games_space">EASYROMS na tej karcie: <xliff:g id="free">%1$s</xliff:g> wolne z <xliff:g id="total">%2$s</xliff:g>.</string>
 
     <!-- Finish -->
@@ -98,4 +94,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">Samouczek</string>
     <string name="tutorial_change_fn">Zmień FN</string>
+    <string name="tutorial_home_body">Naciśnij samo FN, żeby wrócić na ekran główny z dowolnego miejsca, nawet z gry. Ekran główny to Yasaburō, tam znajdziesz swoje gry i aplikacje.\n\nWypróbuj: naciśnij FN. Samouczek sam wróci po kilku sekundach.</string>
+    <string name="tutorial_games_body_ready">Włóż kartę SD do komputera. Oprócz małego dysku BOOT zobaczysz duży dysk EASYROMS, przeznaczony na twoje gry.\n\nSkopiuj każdą grę do folderu jej systemu, np. nes, snes, gba, megadrive lub psx.\n\nYasaburō (naciśnij FN) rozpoznaje te systemy i ich foldery. Za każdym razem, gdy do niego wracasz, sam szuka nowych gier i pokazuje systemy, dla których je znalazł.</string>
+    <string name="tutorial_games_body_ready_no_fn">Włóż kartę SD do komputera. Oprócz małego dysku BOOT zobaczysz duży dysk EASYROMS, przeznaczony na twoje gry.\n\nSkopiuj każdą grę do folderu jej systemu, np. nes, snes, gba, megadrive lub psx.\n\nYasaburō, twój ekran główny, rozpoznaje te systemy i ich foldery. Za każdym razem, gdy do niego wracasz, sam szuka nowych gier i pokazuje systemy, dla których je znalazł.</string>
 </resources>

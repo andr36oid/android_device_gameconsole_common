@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_subsystem">尚未安裝遊戲系統。請先將遊戲系統映像檔放入 subsystem/darkosen/。</string>
+    <string name="app_label">andr36oid 子系統</string>
+    <string name="portmaster">PortMaster</string>
+</resources>

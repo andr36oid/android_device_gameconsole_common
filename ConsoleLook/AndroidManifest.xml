@@ -37,5 +37,7 @@
                 android:name="com.android.settings.bg.hint"
                 android:resource="@color/look_icon_background" />
         </activity>
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.look.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

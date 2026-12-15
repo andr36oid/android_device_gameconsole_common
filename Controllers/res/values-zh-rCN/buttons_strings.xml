@@ -2,7 +2,7 @@
 <resources>
     <!-- Settings > Controls > Buttons on this console: press every button once -->
     <string name="check_title">本机按键</string>
-    <string name="check_intro">每个按键各按一次。FN 会打开主屏幕，然后这个页面会自动返回。</string>
+    <string name="check_intro">每个按键各按一次。Fn 会打开主屏幕，然后这个页面会自动返回。</string>
     <string name="check_how_to_finish">要结束，请长按 Start 2 秒，或选择“完成”。要不保存直接离开，请长按 B。</string>
     <string name="check_done">完成</string>
     <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
@@ -11,7 +11,7 @@
     <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
     <string name="check_extras">找到的额外按键：%1$s</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="check_standin_note">%1$s 现在可以当 FN 用，所以它也会打开主屏幕。</string>
+    <string name="check_standin_note">%1$s 现在可以当 Fn 用，所以它也会打开主屏幕。</string>
     <string name="check_missing_title">保存这个设置？</string>
     <!-- %1$s is a list like "Fn, L3/R3" -->
     <string name="check_missing">此掌机没有以下按键：%1$s。\n\n如果掌机上有其中某个按键，请选择“返回”，然后按下该键。</string>
@@ -19,7 +19,7 @@
     <string name="check_missing_back">返回</string>
     <string name="check_leave_unsaved">不保存直接离开</string>
     <string name="check_reset">恢复默认</string>
-    <string name="check_reset_confirm">要清除已识别的按键和 FN 替代键设置吗？这会恢复 andr36oid 为此型号预设的按键设置，并重新使用 FN 键。</string>
+    <string name="check_reset_confirm">要清除已识别的按键和 Fn 替代键设置吗？这会恢复 andr36oid 为此型号预设的按键设置，并重新使用 Fn 键。</string>
     <string name="check_saved_toast">已保存：%1$s</string>
 
     <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
@@ -57,30 +57,30 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">FN 快捷键</string>
-    <string name="fn_standin_title">哪个按键作为 FN？</string>
-    <string name="fn_standin_fn">FN 键</string>
+    <string name="fn_standin_row">Fn 快捷键</string>
+    <string name="fn_standin_title">哪个按键作为 Fn？</string>
+    <string name="fn_standin_fn">Fn 键</string>
     <string name="fn_standin_start_vol_down_recommended">按住 Start + Vol−（推荐）</string>
     <string name="fn_standin_start_vol_up">按住 Start + Vol+</string>
     <string name="fn_standin_l2_r2">同时按 L2 + R2</string>
-    <string name="fn_standin_own_combo">自定义按键组合…</string>
+    <string name="fn_standin_own_combo">自定义按键组合</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">按住一个按键，再按第二个。第一个按键照常工作，游戏中也一样；只有第二次按下会打开 FN。单独按 B 取消。</string>
-    <string name="fn_combo_refused_single">这只是一个按键。按住它再按第二个，或选择“使用其他按键作为 FN”来用单个按键。单独按 B 取消。</string>
+    <string name="fn_combo_press_now">按住一个按键，再按第二个。第一个按键照常工作，游戏中也一样；只有第二次按下会打开 Fn。单独按 B 取消。</string>
+    <string name="fn_combo_refused_single">这只是一个按键。按住它再按第二个，或选择“使用其他按键作为 Fn”来用单个按键。单独按 B 取消。</string>
     <string name="fn_combo_refused_power">Power 键不能用于组合。请换两个按键，或单独按 B 取消。</string>
-    <string name="fn_combo_refused_fn">FN 键本身就是 FN。请换两个按键，或单独按 B 取消。</string>
+    <string name="fn_combo_refused_fn">Fn 键本身就是 Fn。请换两个按键，或单独按 B 取消。</string>
     <string name="fn_combo_refused_reset">同时按住 %1$s + %2$s 会重置按键映射。请换两个按键，或单独按 B 取消。</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s 用于切换鼠标模式。请换两个按键，或单独按 B 取消。</string>
-    <string name="fn_combo_confirm_title">使用 %1$s + %2$s 作为 FN？</string>
-    <string name="fn_combo_confirm">按住 %1$s 再按 %2$s（反过来也行）即可打开 FN 快捷键。按住的按键照常工作，游戏中也一样；第二个按键只在第一个按住时打开 FN。可在 设置 &gt; 控制 &gt; FN 快捷键 中更改。</string>
-    <string name="fn_standin_other">使用其他按键作为 FN</string>
+    <string name="fn_combo_confirm_title">使用 %1$s + %2$s 作为 Fn？</string>
+    <string name="fn_combo_confirm">按住 %1$s 再按 %2$s（反过来也行）即可打开 Fn 快捷键。按住的按键照常工作，游戏中也一样；第二个按键只在第一个按住时打开 Fn。可在 设置 &gt; 控制 &gt; Fn 快捷键 中更改。</string>
+    <string name="fn_standin_other">使用其他按键作为 Fn</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s 作为 FN</string>
-    <string name="fn_standin_press">现在按下按键…</string>
-    <string name="fn_standin_press_now">请按下要作为 FN 的按键，也可以是额外按键。按 B 取消。</string>
-    <string name="fn_standin_refused">%1$s 不能作为 FN：它用于菜单导航或音量控制。请按其他按键，或按 B 取消。</string>
-    <string name="fn_standin_confirm_title">将 %1$s 用作 FN？</string>
-    <string name="fn_standin_confirm">之后 %1$s 将承担 FN 键的功能：单独按下打开主屏幕，按住它再按其他键即可使用快捷键。它在所有地方都会失去原有功能，包括游戏中。可在 设置 &gt; 控制 &gt; FN 快捷键 中更改。</string>
-    <string name="fn_standin_confirm_ok">用作 FN</string>
-    <string name="fn_standin_fn_after_all">FN 键（这台主机其实也有）</string>
+    <string name="fn_standin_button">%1$s 作为 Fn</string>
+    <string name="fn_standin_press">现在按下按键</string>
+    <string name="fn_standin_press_now">请按下要作为 Fn 的按键，也可以是额外按键。按 B 取消。</string>
+    <string name="fn_standin_refused">%1$s 不能作为 Fn：它用于菜单导航或音量控制。请按其他按键，或按 B 取消。</string>
+    <string name="fn_standin_confirm_title">将 %1$s 用作 Fn？</string>
+    <string name="fn_standin_confirm">之后 %1$s 将承担 Fn 键的功能：单独按下打开主屏幕，按住它再按其他键即可使用快捷键。它在所有地方都会失去原有功能，包括游戏中。可在 设置 &gt; 控制 &gt; Fn 快捷键 中更改。</string>
+    <string name="fn_standin_confirm_ok">用作 Fn</string>
+    <string name="fn_standin_fn_after_all">Fn 键（这台主机其实也有）</string>
 </resources>

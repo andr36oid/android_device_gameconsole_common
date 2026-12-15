@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nオン</string>
     <string name="av_chip_off">%1$s\nオフ</string>
     <string name="av_sound_title">サウンドチェック</string>
-    <string name="av_sound_body">短い曲を繰り返し再生しています。音楽が聞こえますか？</string>
-    <string name="av_sound_playing">音楽を再生中…</string>
-    <string name="av_sound_opt_speaker">はい – スピーカーから</string>
-    <string name="av_sound_opt_hp">はい – ヘッドホンから（接続してください）</string>
+    <string name="av_sound_opt_speaker">はい - スピーカーから</string>
+    <string name="av_sound_opt_hp">はい - ヘッドホンから（接続してください）</string>
     <string name="av_sound_opt_none">まったく聞こえない</string>
     <string name="av_sound_skip">このチェックをスキップ</string>
     <string name="av_sound_replay_hint">Yで曲をもう一度再生</string>
-    <string name="av_sound_speaker_ok">すばらしい – 音が出ています。</string>
+    <string name="av_sound_speaker_ok">すばらしい - 音が出ています。</string>
     <string name="av_sound_hp_prompt">ヘッドホンを接続してください。音楽がヘッドホンから聞こえたら、\"聞こえます\"を選択してください。</string>
     <string name="av_sound_hp_hear">聞こえます</string>
     <string name="av_sound_hp_still">まだ聞こえない</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">はい、聞こえます</string>
     <string name="av_sound_hear_no">まだ何も聞こえない</string>
     <string name="av_sound_left_default">音声はデフォルトのままにしました。後で設定 › システム › カーネル調整から変更できます。</string>
+    <string name="av_sound_body">短い曲を流して、スピーカーとヘッドホン端子を確認します。再生するまで音は鳴りません。</string>
+    <string name="av_sound_playing">曲を再生中。 聞こえますか？</string>
+    <string name="av_sound_ready">準備ができました。</string>
+    <string name="av_sound_play">テスト音を再生</string>
+    <string name="av_sound_play_again">もう一度再生</string>
 </resources>

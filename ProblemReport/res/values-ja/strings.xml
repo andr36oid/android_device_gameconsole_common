@@ -22,7 +22,7 @@
     <string name="save_done">保存しました: %1$s</string>
     <string name="save_done_toast">レポートを %1$s に保存しました</string>
     <string name="save_failed">保存されませんでした。%1$s</string>
-    <string name="save_running">%1$s を保存中（ステップ %2$d / %3$d）…</string>
+    <string name="save_running">%1$s を保存中（ステップ %2$d / %3$d）</string>
     <string name="save_summary">EASYROMS の andr36oid-reports フォルダに保存されます</string>
     <string name="save_title">レポートを保存</string>
     <string name="step_apps">アプリ一覧</string>
@@ -33,4 +33,30 @@
     <string name="step_power">電池とスリープの情報</string>
     <string name="step_saving">ファイル</string>
     <string name="step_system">システム情報</string>
+    <string name="qr_title">QR コードで表示</string>
+    <string name="qr_summary">スマホのカメラで読み取れる重要な情報です。ビルド、本体、最後のクラッシュを含みます。</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">最近のクラッシュ</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">クラッシュの記録、トゥームストーン、ログの抜粋</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">最近 7 日間にクラッシュは記録されていません。</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">このクラッシュの記録はもう利用できません。</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">QR コードを表示</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">起動時間</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">最初の起動時間を計測中です。</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s の起動に %2$.1f 秒かかりました。</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s の起動に %2$.1f 秒かかりました。直近の中央値は %3$.1f 秒です。</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">起動が遅くなっています。%1$s は %2$.1f 秒かかりました。直近の中央値は %3$.1f 秒です。</string>
 </resources>

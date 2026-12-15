@@ -5,7 +5,7 @@
     <string name="install">インストール</string>
     <string name="not_now">今はしない</string>
     <string name="installing_title">アプリをインストール中</string>
-    <string name="installing">%3$s をインストール中（%1$d / %2$d）…</string>
+    <string name="installing">%3$s をインストール中（%1$d / %2$d）</string>
     <string name="done_title">完了</string>
     <plurals name="installed"><item quantity="other">%d 個のアプリをインストールしました。</item></plurals>
     <string name="failed">インストールできなかったもの:</string>

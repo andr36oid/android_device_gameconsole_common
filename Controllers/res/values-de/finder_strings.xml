@@ -7,10 +7,10 @@
     <string name="finder_title">Unbekannte Taste finden</string>
     <string name="finder_intro">Manche Konsolen haben eine Taste, die keine Firmware benutzt. Das hier sucht den Chip-Pin, an dem sie hängt.\n\nLeg die Konsole zuerst hin und fass ein paar Sekunden nichts an. Halte dann die unbekannte Taste, bis das Ergebnis erscheint.</string>
     <string name="finder_start">Start</string>
-    <string name="finder_idle">Fass nichts an…</string>
+    <string name="finder_idle">Fass nichts an</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Halte jetzt die unbekannte Taste und halte sie weiter. Start in %1$d…</string>
-    <string name="finder_held">Halte die unbekannte Taste weiter gedrückt…</string>
+    <string name="finder_get_ready">Halte jetzt die unbekannte Taste und halte sie weiter. Start in %1$d</string>
+    <string name="finder_held">Halte die unbekannte Taste weiter gedrückt</string>
     <string name="finder_again">Erneut suchen</string>
     <string name="finder_missing">Das System kann die Chip-Pins noch nicht lesen: Dafür braucht es einen neueren Kernel.</string>
     <string name="finder_no_answer">Die Suche ist nicht fertig geworden. Versuch es nochmal.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Eine Taste an einem ADC-Eingang lässt sich noch nicht nutzen. Schick uns bitte einen Problembericht, dann bauen wir sie ein.</string>
 
     <string name="finder_use">Als Taste nutzen</string>
-    <string name="finder_saving">Speichere…</string>
+    <string name="finder_saving">Speichere</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Starte neu, damit sie benutzt wird; sie erscheint als Extra-Taste %1$d in der Tastenbelegung.</string>
     <string name="finder_added_paused">Gespeichert, aber die Kernel-Tweaks sind aus. Schalte sie unter Einstellungen > System > Kernel-Tweaks wieder ein und starte neu; dann erscheint sie als Extra-Taste %1$d in der Tastenbelegung.</string>

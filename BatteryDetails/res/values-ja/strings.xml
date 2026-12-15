@@ -38,7 +38,6 @@
     <string name="measure_summary">バッテリーが実際にどれだけ蓄えられるかを調べます。満充電してから、本体の電源が切れるまで遊んでください</string>
     <string name="measure_how">バッテリーが実際に蓄えられる量を調べ、残量の表示をより正確にします。\n\n1. 本体が満充電と表示するまで充電します。\n2. 充電器を外し、本体が自然に電源を切るまでいつもどおり使います。スリープや再起動は問題ありませんが、途中で充電しないでください。\n3. 充電して、もう一度電源を入れます。結果がここに表示されます。\n\n通知で進み具合が分かります。</string>
     <string name="measure_start">開始</string>
-    <string name="measure_limit_on">充電上限がオンのため、バッテリーは満充電になりません。先に充電上限をオフにしてください。</string>
     <string name="measure_charge">待機中: 満充電まで充電してから、充電器を外してください</string>
     <string name="measure_unplug">満充電です。充電器を外すと開始します</string>
     <string name="measure_running">ここまでに <xliff:g id="mah">%1$d</xliff:g> mAh 使用しました。本体の電源が切れるまで続けてください。</string>
@@ -74,10 +73,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> 分</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> 時間 <xliff:g id="minutes">%2$d</xliff:g> 分</string>
     <string name="limit_title">バッテリーのいたわり</string>
-    <string name="limit_setting">充電上限</string>
-    <string name="limit_off">オフ、100%まで充電</string>
-    <string name="limit_choice"><xliff:g id="percent">%1$d</xliff:g>%%で停止</string>
-    <string name="limit_summary_off">オフ。充電器につないだまま使う場合は、上限を設定するとバッテリーの寿命を延ばせます。</string>
-    <string name="limit_summary"><xliff:g id="limit">%1$d</xliff:g>%%で充電を止め、<xliff:g id="resume">%2$d</xliff:g>%%で再開します。その間は充電器からの電力で動作します。長旅の前はオフにして満充電にしてください。</string>
-    <string name="status_limit_hold">電源に接続中、充電上限で維持</string>
 </resources>

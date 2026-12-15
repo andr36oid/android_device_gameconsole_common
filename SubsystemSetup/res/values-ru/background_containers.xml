@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Запускать с консолью</string>
+    <string name="bg_memory">Лимит памяти</string>
+    <string name="bg_shell">Открыть командную строку</string>
+    <string name="bg_remove">Удалить этот контейнер</string>
+    <string name="bg_stop">Остановить сейчас</string>
+    <string name="bg_hold_remove">Удерживайте, чтобы удалить контейнер.</string>
+    <string name="bg_remove_confirm">Удалить %1$s и его настройки? Исходный файл и игры сохранятся.</string>
+    <string name="bg_shell_command">Выполните эту команду на компьютере с adb:</string>
+    <string name="bg_copy">Копировать команду</string>
+    <string name="bg_needs_stop">Нужно остановить</string>
+    <string name="bg_on">Вкл.</string>
+    <string name="bg_off">Выкл.</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s работает в фоне</string>
+    <string name="bg_home_running_many">%1$s работают в фоне</string>
+    <string name="bg_cpu">Лимит времени CPU</string>
+    <string name="bg_cpu_value">%1$d%% одного ядра</string>
+</resources>

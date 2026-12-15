@@ -184,10 +184,11 @@ public class PerformanceDashboardActivity extends Activity {
         final ContentResolver cr = getContentResolver();
         Settings.Global.putInt(cr, GameTurbo.ENABLED,
                 mode == PerformanceProfiles.BATTERY_SAVER ? 0 : 1);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         // Core pinning stays off in every mode: with the emulator thread held on one core a
         // heavy PSP scene ran at 83 % speed against 87 % when the scheduler placed it.
         Settings.Global.putInt(cr, GameTurbo.AFFINITY, 0);
-
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         final PerformanceProfiles profiles = new PerformanceProfiles(this);
         final boolean ok = profiles.set(mode);
         Toast.makeText(this, ok ? profiles.describeForToast(mode)

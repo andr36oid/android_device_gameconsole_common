@@ -23,7 +23,7 @@
         <item>Через 1 час 30 минут</item>
         <item>Через 2 часа</item>
     </string-array>
-    <string name="about">Игровое время — это время, пока приложение открыто на экране. Главный экран, настройки и время с выключенным экраном не считаются.\n\nНапоминание о перерыве считает, сколько времени включён экран. Пауза от 2 минут начинает отсчёт заново.</string>
+    <string name="about">Игровое время - это время, пока приложение открыто на экране. Главный экран, настройки и время с выключенным экраном не считаются.\n\nНапоминание о перерыве считает, сколько времени включён экран. Пауза от 2 минут начинает отсчёт заново.</string>
 
     <!-- Durations -->
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> мин</string>
@@ -33,7 +33,7 @@
     <!-- Break reminder notification -->
     <string name="channel_name">Напоминания о перерыве</string>
     <string name="break_title">Вы играете уже <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="break_text">Не пора ли сделать перерыв? Дайте глазам отдохнуть и немного разомнитесь — игра подождёт.</string>
+    <string name="break_text">Не пора ли сделать перерыв? Дайте глазам отдохнуть и немного разомнитесь - игра подождёт.</string>
     <string name="break_text_battery">Не пора ли сделать перерыв? Дайте глазам отдохнуть и немного разомнитесь. Заряд батареи: <xliff:g id="percent">%1$d</xliff:g>%%.</string>
 
     <!-- Parental controls (Settings > Play time > Parental controls) -->
@@ -55,7 +55,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Выключить консоль через <xliff:g id="time">%1$s</xliff:g> без PIN-кода</string>
     <string name="parental_shutdown_never">Оставить на экране страницу «Время вышло»</string>
-    <string name="parental_refill_custom">Своё…</string>
+    <string name="parental_refill_custom">Своё</string>
     <string name="parental_refill_custom_title">Часы отдыха</string>
     <string name="parental_allowed">Разрешённые приложения</string>
     <string name="parental_allowed_none">Нет. Выбранные здесь приложения не тратят игровое время и открываются даже после его окончания, например обучающие.</string>

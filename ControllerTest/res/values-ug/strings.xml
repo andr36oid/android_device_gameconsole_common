@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="test_title">كونتروللىغۇچ سىنىقى</string>
+    <string name="test_summary">ھەر كۇنۇپكا ۋە تاياقچىنى سىناپ، توكداننى كۆرۈڭ</string>
+    <string name="test_hint">چىقىش ئۈچۈن START + SELECT نى بېسىپ تۇرۇڭ · FN باش ئېكرانغا قايتۇرىدۇ · <xliff:g id="done">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> كۇنۇپكا سىنالدى</string>
+    <string name="test_all_tested">بارلىق كۇنۇپكىلار ئىشلەيدۇ</string>
+    <string name="test_leaving">چېكىنىۋاتىدۇ</string>
+    <string name="test_no_key">خالىغان كۇنۇپكىنى بېسىڭ</string>
+    <string name="test_no_stick">ئانالوگ تاياقچە تېپىلمىدى</string>
+    <string name="test_battery_unknown">توكدان: ئۇچۇر يوق</string>
+</resources>

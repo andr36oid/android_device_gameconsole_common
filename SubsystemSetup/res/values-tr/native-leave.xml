@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">%1$s oturumundan çık</string>
+    <string name="native_leave_power_off">Kapat</string>
+    <string name="native_leave_countdown">Android %1$d sn içinde açılır</string>
+    <string name="native_leave_controls">Yukarı/Aşağı: seç    (A) onayla</string>
+</resources>

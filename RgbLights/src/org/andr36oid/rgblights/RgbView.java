@@ -181,7 +181,7 @@ class RgbView extends View {
 
     /** DPAD up/down: move between the two focus zones (strip / sleep row). */
     void moveZone(int dir) {
-        final int z = Math.max(ZONE_STRIP, Math.min(ZONE_SLEEP, mZone + dir));
+        final int z = Math.max(ZONE_STRIP, Math.min(RgbLights.hasSleepControl() ? ZONE_SLEEP : ZONE_STRIP, mZone + dir));
         if (z != mZone) {
             mZone = z;
             invalidate();
@@ -300,8 +300,10 @@ class RgbView extends View {
         drawStrip(canvas, w, h, mZone == ZONE_STRIP);
 
         /* ---- divider + "Lights off" sleep row (focus zone 1) ---- */
-        drawDivider(canvas, w, h * 0.80f);
-        drawSleepRow(canvas, w, h, h * 0.90f, mZone == ZONE_SLEEP);
+        if (RgbLights.hasSleepControl()) {
+            drawDivider(canvas, w, h * 0.80f);
+            drawSleepRow(canvas, w, h, h * 0.90f, mZone == ZONE_SLEEP);
+        }
     }
 
     /**

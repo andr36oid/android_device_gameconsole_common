@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_title">ئۇيقۇ</string>
+    <string name="deep_sleep">چوڭقۇر ئۇيقۇ</string>
+    <string name="deep_sleep_on">ئوچۇق: ئېكران ئۆچكەندە ئەڭ ئاز توك سەرپ قىلىدۇ. ئۈسكۈنە بەزىدە ئويغانمىسا، بۇنى تاقاڭ.</string>
+    <string name="deep_sleep_off">تاقاق: ئېكران ئۆچكەندە ئۈسكۈنە يېنىك ئۇيقۇغا كىرىدۇ. توك تېزرەك تۈگەيدۇ.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">起動時に毎回選ぶ</string>
+    <string name="cth_android_kept">Android は動作を続けました。</string>
+    <string name="cth_trigger_adb">adb から</string>
+    <string name="cth_background_stopped">停止操作</string>
+    <string name="cth_system_exit">システムの終了</string>
+    <string name="ct_openwrt_web">Web インターフェースを開く</string>
+    <string name="ct_no_browser">ブラウザがインストールされていません。</string>
+    <string name="ct_boot_menu_failed">前回は起動メニューを表示できず、保存済みの設定で起動しました。</string>
+    <string name="ct_boot_menu_setup">先に Android のセットアップを完了してください。</string>
+    <string name="ct_boot_menu_android_once">更新後に Android を一度起動してください。</string>
+    <string name="ct_boot_menu_parental">ペアレンタルコントロールの確認には Android の起動が必要です。</string>
+    <string name="ct_boot_menu_storage">前回の起動時にストレージの確認が必要でした。</string>
+</resources>

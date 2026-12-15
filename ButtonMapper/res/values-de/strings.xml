@@ -121,7 +121,7 @@
     <string name="profile_delete_title">„<xliff:g id="profile">%1$s</xliff:g>“ löschen?</string>
     <string name="profile_delete_message">Die Tastenänderungen darin werden entfernt und die Standardbelegung wird wieder genutzt.</string>
     <string name="profile_delete_message_inactive">Die Tastenänderungen darin werden entfernt. Die Tasten, die du gerade nutzt, bleiben, wie sie sind.</string>
-    <string name="profile_delete_choose">Profil löschen…</string>
+    <string name="profile_delete_choose">Profil löschen</string>
     <string name="profile_delete_choose_title">Welches Profil löschen?</string>
     <string name="profile_created">Neues Profil „<xliff:g id="profile">%1$s</xliff:g>“. Tastenänderungen werden darin gespeichert.</string>
     <string name="profile_forked">Die Standardbelegung bleibt, wie sie ist. Deine Änderung wird im neuen Profil „<xliff:g id="profile">%1$s</xliff:g>“ gespeichert.</string>
@@ -145,15 +145,15 @@
 
     <string name="section_extra_buttons">Zusatztasten</string>
     <string name="button_extra">Zusatztaste <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_fn">FN (kurz drücken für Startbildschirm, halten für Kurzbefehle)</string>
+    <string name="action_fn">Fn (kurz drücken für Startbildschirm, halten für Kurzbefehle)</string>
     <string name="action_button_number">Spieltaste <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="fn_set">„<xliff:g id="button">%1$s</xliff:g>“ ist jetzt FN: kurz drücken für den Startbildschirm, halten und eine andere Taste drücken für einen Kurzbefehl.</string>
-    <string name="fn_replaced_button">„<xliff:g id="button">%1$s</xliff:g>“ ist jetzt FN. Es kann nur eine Taste FN sein, daher funktioniert „<xliff:g id="old_button">%2$s</xliff:g>“ wieder wie vorher.</string>
-    <string name="fn_replaced_volume">„<xliff:g id="button">%1$s</xliff:g>“ ist jetzt FN und ersetzt die FN-Tastenkombination.</string>
-    <string name="fn_cleared">„<xliff:g id="button">%1$s</xliff:g>“ ist nicht mehr FN.</string>
-    <string name="profile_import">Profile importieren…</string>
-    <string name="profile_export">Benannte Profile exportieren…</string>
-    <string name="profile_imported">Profile importiert. Wähle eines aus, um es zu verwenden. FN- und Rettungseinstellungen bleiben auf dieser Konsole.</string>
-    <string name="profile_exported">Benannte Profile exportiert. FN- und Rettungseinstellungen sind Konsoleneinstellungen und nicht enthalten.</string>
+    <string name="fn_set">„<xliff:g id="button">%1$s</xliff:g>“ ist jetzt Fn: kurz drücken für den Startbildschirm, halten und eine andere Taste drücken für einen Kurzbefehl.</string>
+    <string name="fn_replaced_button">„<xliff:g id="button">%1$s</xliff:g>“ ist jetzt Fn. Es kann nur eine Taste Fn sein, daher funktioniert „<xliff:g id="old_button">%2$s</xliff:g>“ wieder wie vorher.</string>
+    <string name="fn_replaced_volume">„<xliff:g id="button">%1$s</xliff:g>“ ist jetzt Fn und ersetzt die Fn-Tastenkombination.</string>
+    <string name="fn_cleared">„<xliff:g id="button">%1$s</xliff:g>“ ist nicht mehr Fn.</string>
+    <string name="profile_import">Profile importieren</string>
+    <string name="profile_export">Benannte Profile exportieren</string>
+    <string name="profile_imported">Profile importiert. Wähle eines aus, um es zu verwenden. Fn- und Rettungseinstellungen bleiben auf dieser Konsole.</string>
+    <string name="profile_exported">Benannte Profile exportiert. Fn- und Rettungseinstellungen sind Konsoleneinstellungen und nicht enthalten.</string>
     <string name="profile_document_failed">Profile konnten nicht gespeichert oder geladen werden. Prüfe die Datei, unterstützte Tasten, sichere Menüsteuerung und das Limit von 20 Profilen.</string>
 </resources>

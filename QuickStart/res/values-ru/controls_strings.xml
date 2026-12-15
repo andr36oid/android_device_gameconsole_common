@@ -34,11 +34,11 @@
     <string name="controls_quit_ask">Выйти (сначала спросит, если игра не сохранена)</string>
     <string name="controls_quit">Выйти из игры</string>
     <string name="controls_ppsspp_passthrough">Игра тоже получает Select и вторую кнопку.</string>
-    <string name="controls_flycast_note">В Flycast нет кнопки перезапуска. В аркадных играх Select — ещё и кнопка монеты.</string>
+    <string name="controls_flycast_note">В Flycast нет кнопки перезапуска. В аркадных играх Select - ещё и кнопка монеты.</string>
     <string name="controls_menu_n64">Меню: сохранить, загрузить, перезапуск, выход</string>
     <string name="controls_menu_easyrpg">Меню, в нём есть Exit Game</string>
     <string name="controls_emulators_changed">Эти кнопки настраиваются при первом запуске каждого приложения. Настройки кнопок, которые вы изменили в приложении, сохраняются.</string>
-    <string name="controls_mouse_intro">Режим мыши выводит на экран указатель — для приложений, рассчитанных на сенсорный экран.</string>
+    <string name="controls_mouse_intro">Режим мыши выводит на экран указатель - для приложений, рассчитанных на сенсорный экран.</string>
     <string name="controls_mouse_precision">Удерживать: медленный указатель для мелких целей</string>
     <string name="controls_mouse_scroll">Удерживать: стик указателя прокручивает</string>
 </resources>

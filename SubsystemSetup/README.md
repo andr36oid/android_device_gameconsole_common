@@ -53,7 +53,8 @@ change without another console restart.
 
 ### Optional Daijishou Linux cores
 
-In the subsystem Configuration page, enable **Allow Daijishou dArkOSen cores**, then
+Only for a Daijishou installed by hand (the image no longer ships it; the rows show only
+while it is installed). In the subsystem Configuration page, enable **Allow Daijishou dArkOSen cores**, then
 select **RetroArch (dArkOSen)** in the platform's Daijishou player settings. Android
 RetroArch stays the default. The switch is
 `persist.andr36oid.subsystem.daijishou_cores` (unset/0 = off, 1 = on).

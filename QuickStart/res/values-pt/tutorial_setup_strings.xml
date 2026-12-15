@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_home_body_setup">Prima só o FN para ir à ecrã inicial de qualquer lugar, até de um jogo. O ecrã inicial é o Daijishou, onde ficam seus jogos e apps.\n\nIsso funciona depois que a configuração terminar, então ainda não há nada para testar aqui.</string>
-    <string name="tutorial_home_body_setup_simple">Prima só o FN para ir à ecrã inicial de qualquer lugar, até de um jogo. O ecrã inicial é o Simple UI: seus apps favoritos em “Fixados”, todos os apps em “Apps”.\n\nIsso funciona depois que a configuração terminar, então ainda não há nada para testar aqui.</string>
     <string name="tutorial_shade_body_setup">Mantenha premido FN e prima Y para abrir suas notificações e as Definições rápidas, com blocos para coisas como Wi-Fi e Bluetooth. FN + Y de novo fecha.\n\nIsso funciona depois que a configuração terminar, então ainda não há nada para testar aqui.</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">Prima só FN para voltar ao ecrã principal de qualquer lugar, mesmo durante um jogo. É no Yasaburō, o ecrã principal, que estão os seus jogos e apps.\n\nO atalho fica disponível após a configuração, por isso ainda não o pode experimentar aqui.</string>
 </resources>

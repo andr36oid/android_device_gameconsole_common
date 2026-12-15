@@ -1,0 +1,20 @@
+cc_binary {
+    name: "andr36oid-nsrun",
+    srcs: ["nsrun-v2.c"],
+    static_executable: true,
+    cflags: ["-Wall", "-Wextra", "-Werror", "-Wno-misleading-indentation"],
+    compile_multilib: "64",
+}
+sh_binary {
+    name: "andr36oid-container.sh",
+    src: "andr36oid-container.sh",
+    sub_dir: "",
+}
+sh_binary {
+    name: "andr36oid-container-net.sh",
+    src: "andr36oid-container-net.sh",
+}
+sh_binary {
+    name: "andr36oid-container-init.sh",
+    src: "andr36oid-container-init.sh",
+}

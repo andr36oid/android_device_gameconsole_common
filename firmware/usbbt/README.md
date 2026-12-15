@@ -22,5 +22,11 @@ from 3679539d32d1: later versions use the v2 (RTBTCore) patch format that the
 as links are stored as copies (8723d -> rtl8821c_config, 8822cu and 8852au ->
 rtl8761bu_config).
 
-CSR, Broadcom (without patchram), Intel and Marvell dongles work without
-files here. Broadcom `.hcd` patches aren't redistributable.
+CSR, Broadcom (without patchram) and some Marvell dongles can run from ROM.
+Intel controllers requiring a download need the supplied intel/ibt-* files;
+they do not generally work without firmware. Broadcom `.hcd` patches aren't redistributable.
+
+C11 adds pinned legacy Intel and further QCA/Realtek firmware, and updates
+the RTL8821C source blobs copied under their requested .bin names. See
+../USB-SUPPORT.md and ../usb-support-manifest.json for exact origins and
+licences. No kernel-next-only driver or firmware format is implied.

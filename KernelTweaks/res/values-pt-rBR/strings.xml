@@ -59,8 +59,8 @@
     <string name="kt_restart_later">Depois</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · alterado, normalmente <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - alterado, normalmente <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Não disponível neste console</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Não foi possível aplicar, continua em <xliff:g id="value">%1$s</xliff:g></string>
@@ -81,7 +81,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Configuração do sistema: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Opção de inicialização: <xliff:g id="option">%1$s</xliff:g> (vale depois de reiniciar)</string>
-    <string name="kt_working">Aplicando…</string>
+    <string name="kt_working">Aplicando</string>
 
     <!-- Values -->
     <string name="kt_on">Ativado</string>
@@ -405,7 +405,25 @@
     <string name="kt_no_radios">Desativar rádios na inicialização</string>
     <string name="kt_no_radios_what">Ativado impede o carregamento dos drivers Wi-Fi e Bluetooth após reiniciar, incluindo adaptadores USB. Desativado por padrão.</string>
     <string name="kt_no_radios_why">Para não usar os rádios ou liberar uma porta USB compartilhada. Wi-Fi e Bluetooth ficam indisponíveis enquanto estiver ativado. A alteração exige reiniciar.</string>
+    <string name="kt_ui_vulkan">Desenhar a interface com Vulkan</string>
+    <string name="kt_ui_vulkan_what">Os menus, a barra de status e as telas dos apps são desenhados com Vulkan em vez de OpenGL. Jogos e emuladores não mudam, eles escolhem por conta própria.</string>
+    <string name="kt_ui_vulkan_why">A rolagem e as animações podem ficar mais suaves. Usa mais memória, então em um console com pouca memória os apps em segundo plano podem ser fechados mais cedo. Desative se a interface piscar ou os apps fecharem com mais frequência.</string>
+    <string name="kt_ui_vulkan_confirm">A interface do sistema reinicia agora: a tela fica preta por um momento e volta. Os apps abertos continuam desenhando como antes até serem abertos de novo, e depois de reiniciar o console tudo usa o novo modo.\n\nDesenhar com Vulkan usa mais memória.</string>
     <string name="kt_app_compile">Acelerar apps durante o carregamento</string>
     <string name="kt_app_compile_what">Enquanto o console fica parado no carregador, prepara os apps que você usa para abrirem mais rápido. Isso leva alguns minutos, aproximadamente uma vez por dia.</string>
     <string name="kt_app_compile_why">Os apps abrem até um terço mais rápido. Desative se o console ficar ocupado ou quente no carregador.</string>
+    <string name="kt_gpu_poll">Verificação da velocidade gráfica</string>
+    <string name="kt_gpu_poll_what">Com que frequência o chip gráfico verifica a carga e escolhe uma velocidade maior ou menor.</string>
+    <string name="kt_gpu_poll_why">Um tempo menor faz o chip gráfico chegar mais rápido à velocidade máxima quando uma cena calma fica agitada, então há menos quadros lentos nesse momento. Custa um pouquinho de tempo do processador. Não muda nada enquanto um perfil de desempenho mantiver o chip gráfico na velocidade máxima.</string>
+    <string name="kt_boot_ram_oc">Memória mais rápida ao iniciar</string>
+    <string name="kt_boot_ram_oc_summary">Roda a memória a 928 MHz até o Android iniciar, cerca de 3 segundos mais cedo. Vale a partir da próxima inicialização.</string>
+    <string name="kt_boot_ram_oc_failed">Desativado porque uma inicialização com isso não terminou. Você pode tentar de novo aqui.</string>
+    <string name="kt_boot_ram_oc_warning">Nem todo console aguenta esta velocidade de memória: pode travar ao iniciar e os dados podem ser danificados. Se a inicialização não terminar, o console desativa isso sozinho.</string>
+    <string name="kt_spk_amp">Amplificador do alto-falante</string>
+    <string name="kt_spk_amp_auto">Conforme os arquivos do console</string>
+    <string name="kt_spk_amp_builtin">Integrado</string>
+    <string name="kt_spk_amp_external">Externo</string>
+    <string name="kt_spk_amp_what">Qual amplificador aciona o alto-falante: o que fica dentro do chip de som ou um separado na placa.</string>
+    <string name="kt_spk_amp_why">Placas clone parecidas podem ser diferentes aqui. Se o fone funciona, mas o alto-falante continua mudo, e nenhuma das duas configurações de fone acima ajuda, tente o outro amplificador. Vale a partir do próximo som.</string>
+    <string name="kt_axis_flipped">Invertido</string>
 </resources>

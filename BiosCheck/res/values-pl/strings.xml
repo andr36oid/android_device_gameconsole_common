@@ -6,7 +6,7 @@
     <!-- The main page -->
     <string name="intro">Niektóre systemy potrzebują pliku z oryginalnej konsoli (BIOS-u), zanim uruchomią gry. Umieść te pliki w folderze bios na EASYROMS.</string>
     <string name="intro_internal">Niektóre systemy potrzebują pliku z oryginalnej konsoli (BIOS-u), zanim uruchomią gry. Umieść te pliki w folderze bios w pamięci wewnętrznej.</string>
-    <string name="checking">Sprawdzanie…</string>
+    <string name="checking">Sprawdzanie</string>
     <string name="check_failed">Nie udało się przeprowadzić sprawdzenia. Uruchom konsolę ponownie i spróbuj jeszcze raz.</string>
     <string name="no_easyroms_title">EASYROMS jest teraz niedostępny</string>
     <string name="no_easyroms_summary">Włóż z powrotem kartę SD z partycją EASYROMS, a potem ponownie otwórz tę stronę.</string>

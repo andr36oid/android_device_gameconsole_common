@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controls_topic_console">掌機</string>
+    <string name="controls_topic_system">系統</string>
+    <string name="controls_topic_retroarch">遊戲中（RetroArch）</string>
+    <string name="controls_topic_emulators">其他模擬器</string>
+    <string name="controls_topic_mouse">滑鼠模式</string>
+    <string name="controls_console_top">圖中畫在掌機周圍的是側邊和背面的按鍵：肩鍵在背面，電源鍵在左側，音量鍵在右側。</string>
+    <string name="controls_console_labels">按鍵名稱以掌機上的標示為準。部分相容機型的按鍵位置不同。</string>
+    <string name="controls_start">確定，功能同 A</string>
+    <string name="controls_dpad">在選單和清單中移動</string>
+    <string name="controls_console_swap">部分 Soy Sauce 相容機型（253x 批次）的 FN 和 SELECT 功能對調了。如果按 FN 時作用和 SELECT 相同，SD 卡就需要 253x 檔案。請參閱 BOOT 磁碟的 Experimental/README.txt。</string>
+    <string name="controls_continue">繼續上次玩的遊戲</string>
+    <string name="controls_fn_hold">單獨按住：顯示 Fn 快捷鍵</string>
+    <string name="controls_heading_power">電源和音量</string>
+    <string name="controls_power_off">掌機當機時，按住約 10 秒可強制關機</string>
+    <string name="controls_remap_reset">同時按住 5 秒：還原所有按鍵</string>
+    <string name="controls_screen_record">開始／停止螢幕錄影，影片儲存在 Movies</string>
+    <string name="controls_ra_intro">按住 Select，再按另一個鍵。RetroArch 初始設定時會配置這些快捷鍵。你自行修改過的快捷鍵會保留。</string>
+    <string name="controls_quit_twice">離開遊戲（按兩次 Start）</string>
+    <string name="controls_save_state">即時存檔</string>
+    <string name="controls_load_state">載入即時存檔</string>
+    <string name="controls_slot">上一個／下一個即時存檔欄位</string>
+    <string name="controls_menu">模擬器選單</string>
+    <string name="controls_pause">暫停／繼續</string>
+    <string name="controls_reset_twice">重新開始遊戲（按兩次 B）</string>
+    <string name="controls_reset">重新開始遊戲</string>
+    <string name="controls_screenshot">螢幕截圖</string>
+    <string name="controls_ff_toggle">開啟／關閉快轉</string>
+    <string name="controls_ff_hold">按住時快轉</string>
+    <string name="controls_ra_fn">按 FN 回主畫面並暫停遊戲。請先存檔，記憶體不足時，Android 可能會關閉暫停中的遊戲。</string>
+    <string name="controls_emulators_intro">支援這項功能的應用程式和 RetroArch 用法相同：按住 Select，再按另一個鍵。</string>
+    <string name="controls_quit_ask">離開（尚未存檔時會先詢問）</string>
+    <string name="controls_quit">離開遊戲</string>
+    <string name="controls_ppsspp_passthrough">遊戲也會收到 Select 和另一個按鍵的輸入。</string>
+    <string name="controls_flycast_note">Flycast 沒有重新啟動遊戲的按鍵。玩大型電玩時，Select 也是投幣鍵。</string>
+    <string name="controls_menu_n64">選單：存檔、讀檔、重新開始、離開</string>
+    <string name="controls_menu_easyrpg">開啟選單，其中有「Exit Game」</string>
+    <string name="controls_emulators_changed">第一次開啟各應用程式時會配置這些按鍵。你自行修改過的按鍵設定會保留。</string>
+    <string name="controls_mouse_intro">滑鼠模式會在螢幕上顯示指標，可用來操作為觸控螢幕設計的應用程式。</string>
+    <string name="controls_mouse_precision">按住：減慢指標移動速度，方便點選小目標</string>
+    <string name="controls_mouse_scroll">按住：用指標搖桿捲動畫面</string>
+</resources>

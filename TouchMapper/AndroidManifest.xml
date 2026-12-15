@@ -61,5 +61,7 @@
                 <action android:name="org.andr36oid.touchmapper.action.EDIT" />
             </intent-filter>
         </receiver>
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.touchmapper.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

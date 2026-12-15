@@ -97,11 +97,57 @@ public class PlayTimeFragment extends PreferenceFragment
             }
             mMostPlayed.addPreference(app);
         }
+        placeAtTop();
+    }
+
+    /**
+     * The page opens at the top (the week chart), with the most played app selected. The rows arrive a moment after
+     * the page, and until then the only selectable row was the breaks one further down, so the page used to open
+     * scrolled past the chart and the list (2026-12-15). Only the first time: coming back from a game started from
+     * this list keeps the place.
+     */
+    private boolean mPlaced;
+
+    private void placeAtTop() {
+        if (mPlaced || getView() == null) return;
+        mPlaced = true;
+        final android.widget.ListView list = getView().findViewById(android.R.id.list);
+        if (list == null) return;
+        // Asked to put the first app row low on the page, the list pulls everything up so nothing is left empty above
+        // the chart: the page shows from its top with that row selected where it naturally is. Waits for the layout
+        // that has the rows (a few at most).
+        list.getViewTreeObserver().addOnGlobalLayoutListener(
+                new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            private int mTries;
+
+            @Override
+            public void onGlobalLayout() {
+                final android.widget.ListAdapter adapter = list.getAdapter();
+                if (adapter != null && list.getHeight() > 0) {
+                    for (int i = 0; i < adapter.getCount(); i++) {
+                        final Object item = adapter.getItem(i);
+                        if (item instanceof Preference && ((Preference) item).isSelectable()
+                                && ((Preference) item).getKey() != null
+                                && ((Preference) item).getKey().startsWith("app_")) {
+                            list.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                            final int low = list.getHeight() - list.getPaddingBottom()
+                                    - Math.round(96 * getResources().getDisplayMetrics().density);
+                            list.setSelectionFromTop(i, Math.max(0, low));
+                            list.requestFocus();
+                            return;
+                        }
+                    }
+                }
+                if (++mTries >= 5) list.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+            }
+        });
+        list.requestLayout();
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         Breaks.schedule(getActivity(), Integer.parseInt((String) newValue));
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(()->android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"),null));
         return true;
     }
 }

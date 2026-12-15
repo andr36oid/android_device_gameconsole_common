@@ -18,6 +18,7 @@ public class GameModeFragment extends PreferenceFragment
 
     private SwitchPreference mNow;
     private SwitchPreference mAutomatic;
+    private SwitchPreference mWifiOff;
     private Preference mContinueNow;
 
     @Override
@@ -32,6 +33,8 @@ public class GameModeFragment extends PreferenceFragment
         mNow.setOnPreferenceChangeListener(this);
         mAutomatic = (SwitchPreference) findPreference(GameMode.KEY_AUTOMATIC);
         mAutomatic.setOnPreferenceChangeListener(this);
+        mWifiOff = (SwitchPreference) findPreference("wifi_off_in_games");
+        mWifiOff.setOnPreferenceChangeListener(this);
         mContinueNow = findPreference(KEY_CONTINUE_NOW);
         mContinueNow.setOnPreferenceClickListener(p -> {
             startActivity(new Intent(getActivity(), ContinueActivity.class));
@@ -58,6 +61,7 @@ public class GameModeFragment extends PreferenceFragment
         super.onResume();
         // The tile or automatic mode may have switched it in the meantime.
         mNow.setChecked(GameMode.isActive(getActivity()));
+        mWifiOff.setChecked(GameWifiSwitch.settingOn(getActivity()));
         showContinue(Continue.cached(getActivity()));
         // Look again, the game may have changed since
         final Context app = getActivity().getApplicationContext();
@@ -103,6 +107,10 @@ public class GameModeFragment extends PreferenceFragment
             GameMode.setActive(context, on, false);
             return true;
         }
+        if (preference == mWifiOff) {
+            android.provider.Settings.Global.putInt(context.getContentResolver(), GameWifiSwitch.SETTING, on ? 1 : 0);
+            return true;
+        }
         // Saved now rather than after returning, the service reads it right away.
         mAutomatic.setChecked(on);
         if (!on && GameMode.isOnByAutomatic(context)) {
@@ -112,6 +120,7 @@ public class GameModeFragment extends PreferenceFragment
         Comfort.update(context);
         // The tile says "Automatic" while game mode is off
         GameMode.updateTile(context);
+        context.getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"),null);
         return false;
     }
 }

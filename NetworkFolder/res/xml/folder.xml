@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:key="connect" android:title="@string/connect" android:persistent="false" />
+    <EditTextPreference android:key="server" android:title="@string/server" android:dialogMessage="@string/server_hint" android:singleLine="true" android:inputType="textUri" />
+    <EditTextPreference android:key="share" android:title="@string/share" android:dialogMessage="@string/share_hint" android:singleLine="true" android:inputType="textNoSuggestions" />
+    <EditTextPreference android:key="user" android:title="@string/user" android:dialogMessage="@string/user_hint" android:singleLine="true" android:inputType="textNoSuggestions" />
+    <EditTextPreference android:key="pass" android:title="@string/password" android:singleLine="true" android:inputType="textPassword" />
+    <SwitchPreference android:key="at_start" android:title="@string/at_start" android:persistent="false" />
+    <Preference android:selectable="false" android:summary="@string/intro" />
+    <PreferenceCategory android:title="@string/drive_category">
+        <SwitchPreference android:key="drive" android:title="@string/drive" android:summary="@string/drive_about" android:persistent="false" />
+        <Preference android:key="drive_login" android:persistent="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

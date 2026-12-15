@@ -23,6 +23,7 @@ public class FinishedReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        context.getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cardcheck.launcher"),null);
         final Map<String, String> s = Checker.status();
         if (!Checker.FULL.equals(s.get("action"))) return;
         final NotificationManager nm = context.getSystemService(NotificationManager.class);

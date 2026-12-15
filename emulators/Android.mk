@@ -21,7 +21,7 @@ LOCAL_CHECK_ELF_FILES := false
 LOCAL_INIT_RC := seed/gameconsole-emu.rc
 LOCAL_REQUIRED_MODULES := gameconsole-preinstall-yml-RetroArch gameconsole-preinstall-yml-PPSSPP gameconsole-rom-folders \
     gameconsole-daijishou-seed gameconsole-daijishou-schema \
-    gameconsole-daijishou-widget-schema gameconsole-platform-watch
+    gameconsole-daijishou-widget-schema gameconsole-platform-watch curl
 include $(BUILD_PREBUILT)
 
 # ROM folders the service makes on a fresh EASYROMS partition
@@ -84,6 +84,15 @@ LOCAL_MODULE_STEM := PPSSPP.yml
 LOCAL_SRC_FILES := preinstall/PPSSPP.yml
 include $(BUILD_PREBUILT)
 
+include $(CLEAR_VARS)
+LOCAL_MODULE := gameconsole-preinstall-yml-PPSSPP2
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_PATH := $(PRODUCT_OUT)/autoapk
+LOCAL_MODULE_STEM := PPSSPP2.yml
+LOCAL_SRC_FILES := preinstall/PPSSPP2.yml
+include $(BUILD_PREBUILT)
+
 # Emulator APKs. Shipped as plain files (not as system apps) on purpose: the
 # APK stays byte-identical to F-Droid's, so its signature survives and F-Droid
 # can update it, and nothing gets extracted or dexpreopted into /system.
@@ -140,6 +149,20 @@ LOCAL_MODULE_STEM := PPSSPP.apk
 LOCAL_SRC_FILES := preinstall/PPSSPP.apk
 LOCAL_NOTICE_FILE := $(LOCAL_PATH)/preinstall/NOTICE-PPSSPP.txt
 LOCAL_REQUIRED_MODULES := gameconsole-emu gameconsole-ppsspp-ini gameconsole-ppsspp-controls \
+    gameconsole-ppsspp-compat
+include $(BUILD_PREBUILT)
+
+# PPSSPP 2.0 (experimental), a second app beside 1.19.3 with its own data; the
+# gameconsole-emu service seeds it from the same files
+include $(CLEAR_VARS)
+LOCAL_MODULE := PPSSPP2-preinstall
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_PATH := $(PRODUCT_OUT)/autoapk
+LOCAL_MODULE_STEM := PPSSPP2.apk
+LOCAL_SRC_FILES := preinstall/PPSSPP2.apk
+LOCAL_NOTICE_FILE := $(LOCAL_PATH)/preinstall/NOTICE-PPSSPP2.txt
+LOCAL_REQUIRED_MODULES := gameconsole-preinstall-yml-PPSSPP2 gameconsole-emu gameconsole-ppsspp-ini gameconsole-ppsspp-controls \
     gameconsole-ppsspp-compat
 include $(BUILD_PREBUILT)
 
@@ -236,3 +259,6 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := gameconsole-retroarch-rgui-fonts
 LOCAL_REQUIRED_MODULES := $(foreach f,$(GAMECONSOLE_RGUI_FONTS),gameconsole-rgui-font-$(basename $(f)))
 include $(BUILD_PHONY_PACKAGE)
+
+# Dolphin Sys data for the hidden GameCube core
+include $(LOCAL_PATH)/dolphin/Android.mk

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Тоглоход тухтай болгох</string>
+    <plurals name="close_apps_done">
+        <item quantity="one">Дэвсгэрт ажилласан <xliff:g id="count" example="1">%d</xliff:g> аппыг хаалаа</item>
+        <item quantity="other">Дэвсгэрт ажилласан <xliff:g id="count" example="3">%d</xliff:g> аппыг хаалаа</item>
+    </plurals>
+    <string name="warning_title">Цэнэг багассаны дохио</string>
+    <string name="warning_summary">Тоглоом дээгүүр анхааруулж, амжиж хадгалахад тусална</string>
+    <string name="warning_when">Энэ хувьд анхааруулах</string>
+    <string name="warning_last">Сүүлийн дохио 3 % дээр</string>
+    <string name="warning_last_summary">Дохио асаалттай үед үргэлж гарна. Удалгүй консол өөрөө унтрах тул дэлгэцэд арай удаан харагдана.</string>
+    <string name="warning_about">Тоглоом дэлгэц дүүргэсэн үед Android-ын цэнэг багассаны мэдэгдлийг анзаарахгүй өнгөрч болно. Энэ тохиргоо батерейгаар ажиллахад цэнэгийн түвшин бүрд дэлгэцийн дээд хэсэгт товч зурвас нэг удаа харуулна. Товчууд тоглоомдоо ажиллана.\n\nЦэнэг дуусахад консол өөрөө унтарч, хадгалаагүй зүйл алга болно.</string>
+    <string name="banner_charge_text">Батерей <xliff:g id="percent">%1$d</xliff:g> %% - удахгүй цэнэглэгчээ залгана уу</string>
+    <string name="banner_text">Батерей <xliff:g id="percent">%1$d</xliff:g> %% - одоо тоглоомоо хадгалаарай</string>
+    <string name="banner_last_text">Батерей <xliff:g id="percent">%1$d</xliff:g> %% - тоглоомоо одоо хадгалаарай. Консол удахгүй өөрөө унтарна.</string>
+    <string name="game_mode_title">Тоглоомын горим</string>
+    <string name="game_mode_summary">Тоглох үед «Бүү саад бол» горим идэвхжиж, мэдэгдэл дэлгэцэд үсэрч гарахгүй</string>
+    <string name="game_mode_now">Тоглоомын горим</string>
+    <string name="game_mode_now_summary">«Бүү саад бол» горимыг асааж (зөвхөн чухал мэдэгдэл), тоглоом дээгүүр мэдэгдэл гаргахаас сэргийлнэ</string>
+    <string name="game_mode_automatic">Автоматаар асаах</string>
+    <string name="game_mode_automatic_summary">Тоглоом, эмулятор нээгдэхэд асаж, гарахад унтарна</string>
+    <string name="game_mode_profile">Тоглох үеийн гүйцэтгэлийн профайл</string>
+    <string name="game_mode_steady_memory_summary">Тоглоомын дундуур хурд өөрчлөгдөхөөс сэргийлж санах ойг дээд хурдаар ажиллуулна. Арай илүү цэнэг зарцуулна.</string>
+    <string name="game_mode_about">Тоглоомын горим дуусахад «Бүү саад бол» болон гарч ирдэг мэдэгдэл өмнөх тохиргоондоо буцна. Энэ хооронд «Бүү саад бол»-ыг өөрөө өөрчилсөн бол таны тохиргоо үлдэнэ.\n\nӨөрийгөө тоглоом гэж бүртгэсэн апп болон RetroArch, PPSSPP зэрэг түгээмэл эмуляторт үйлчилнэ.\n\nТоглохдоо өөр профайл сонгоогүй бол өмнөх гүйцэтгэлийн профайл бас сэргэнэ.\n\n«Бүү саад бол» горимоор юуг нэвтрүүлэхийг «Тохиргоо &gt; Ая &gt; Бүү саад бол» хэсэгт тохируулна.</string>
+    <string name="tile_on">Асаалттай</string>
+    <string name="tile_off">Унтраалттай</string>
+    <string name="tile_automatic">Автомат</string>
+    <string name="continue_title">Үргэлжлүүлэх</string>
+    <string name="continue_tile_none">Тоглоом алга</string>
+    <string name="continue_category">Үргэлжлүүлж тоглох</string>
+    <string name="continue_now">Үргэлжлүүлэх: <xliff:g id="game">%1$s</xliff:g></string>
+    <string name="continue_now_none">Хараахан тоглоогүй</string>
+    <string name="continue_now_retroarch">"RetroArch, <xliff:g id="core">%1$s</xliff:g>"</string>
+    <string name="continue_now_ppsspp">PPSSPP</string>
+    <string name="continue_now_app">Android тоглоом</string>
+    <string name="continue_on_boot">Дахин асаахад буцааж нээх</string>
+    <string name="continue_on_boot_summary">Консол унтрахад, тэр дундаа цэнэг дуусахад тоглоом нээлттэй байсан бол нүүр дэлгэц гарснаас 10 секунд орчмын дараа буцааж нээнэ</string>
+    <string name="continue_about">Сүүлд тоглосноо нэг даралтаар үргэлжлүүлнэ. Шуурхай тохиргооны «Үргэлжлүүлэх» товч, FN + A эсвэл тэжээлийн цэсийг ашиглана.\n\nТоглоом нээлттэй хэвээр бол орхисон газраас үргэлжилнэ. Хаалттай бол RetroArch ба PPSSPP өнөөх тоглоомыг дахин эхлүүлнэ. RetroArch өмнөх цөмийг ашиглана, бусад тоглоом дахин нээгдэнэ.\n\nТоглоомын өөрийн сүүлийн хадгалалтаас үргэлжилнэ. RetroArch өөрчлөлт гарвал 10 секунд тутам хадгална. Эмуляторын төлөв автоматаар ачаалахгүй, хадгалахгүй. Хамгийн сүүлийн төлөв нь тоглоомын хадгалалтаас шинэ бол мэдэгдэнэ.</string>
+    <string name="continue_nothing">Үргэлжлүүлэх тоглоом алга</string>
+    <string name="continue_game_missing"><xliff:g id="game">%1$s</xliff:g> тоглоомын файл олдсонгүй. SD карт хийсэн үү?</string>
+    <string name="continue_core_missing"><xliff:g id="game">%1$s</xliff:g> тоглоомын RetroArch цөмийг устгасан байна</string>
+    <string name="continue_failed"><xliff:g id="game">%1$s</xliff:g>-г эхлүүлж чадсангүй</string>
+    <string name="continue_starting"><xliff:g id="game">%1$s</xliff:g>-г үргэлжлүүлж байна</string>
+    <string name="continue_state_hint"><xliff:g id="game">%1$s</xliff:g>-г үргэлжлүүлж байна. Эмуляторын сүүлд хадгалсан төлөв (<xliff:g id="slot">%2$s</xliff:g>) тоглоомын өөрийн хадгалалтаас шинэ байна. Ашиглахын тулд RetroArch цэсээс (Select + X) ачаална уу.</string>
+    <string name="continue_slot">үүр <xliff:g id="slot">%1$d</xliff:g></string>
+    <string name="continue_slot_auto">автоматаар хадгалсан</string>
+    <string name="app_brightness_title">Аппын гэрэлтүүлэг</string>
+    <string name="app_brightness_summary">Апп бүрд гараар сонгосон гэрэлтүүлгийг санана</string>
+    <string name="app_brightness_enabled">Аппын гэрэлтүүлгийг ашиглах</string>
+    <string name="app_brightness_about">Доороос апп сонгоно уу. Гэрэлтүүлэг зөвхөн гар горимд үйлчилнэ. Гулсуурыг өөрөө хөдөлгөөгүй бол аппаас гарахад өмнөх гэрэлтүүлэг сэргэнэ. Гулсуурыг хөдөлгөвөл тохируулсан аппуудаас гартал дүрэм түр зогсоно.\n\nЦонхныхоо гэрэлтүүлгийг өөрөө удирддаг аппыг алгасана. Даалгавар солигдоход шалгана. Дараа нь зөвхөн цонхонд гарсан өөрчлөлтийг дараагийн даалгавар солигдоход илрүүлж болно. Цонхны гэрэлтүүлгийг шалгах боломжгүй бол дүрмийг алгасана. Дэд системийн эхлэх дэлгэцэд болон зочин систем ажиллаж байх үед дүрэм үйлчлэхгүй.</string>
+    <string name="ra_repair_summary">Засвар сонгож, өөрчлөлтийг урьдчилж үзээд нөөцлөх</string>
+    <string name="ra_repair_about">Хэрэгжүүлэх засвараа доороос сонгоно уу. Эхэндээ бүгд сонгогдоно. Хэвээр үлдээх зүйлээ унтраана уу. Хадгалалт, товчийн тохиргоо, сангийн бичлэг үлдэнэ. Тоглоом тус бүрийн тусгай тохиргоо хэвээр тул зарим үйлдэл идэвхтэй үлдэж болно. FPS нэмэгдэх эсэх нь тодорхойгүй. Үргэлжлүүлэхээс өмнө RetroArch-оос гарна уу.</string>
+    <string name="ra_repair_shader">Ерөнхий шэйдэрийг унтраах</string>
+    <string name="ra_repair_shader_about">Дүрсний ачааллыг бууруулахын тулд шугам зэрэг дэлгэцийн эффектийг үндсэн тохиргооноос хасна. Тусгай тохиргоогоор асаасан тоглоомд эффект үлдэнэ.</string>
+    <string name="ra_repair_preemptive">Ерөнхий Preemptive Frames-г унтраах</string>
+    <string name="ra_repair_preemptive_about">Процессорын ачааллыг бууруулахын тулд үндсэн тохиргооны нэмэлт кадр боловсруулалтыг зогсооно. Оролтын саатал багасгах сонголт унтрах тул товчийн хариу удаан санагдаж магадгүй.</string>
+    <string name="ra_repair_gambatte">Gambatte цөмийн тусгай тохиргоог засах</string>
+    <string name="ra_repair_gambatte_about">Game Boy / Game Boy Color цөмийн одоо байгаа тусгай тохиргоонд шэйдэр, Preemptive Frames-г унтраана. Дүрс, процессорын ачаалал буурна. Дэлгэцийн эффект болон оролтын саатал багасгах сонголт үйлчлэхгүй. Тусгай тохиргоо байхгүй бол шинээр үүсгэхгүй.</string>
+    <string name="ra_repair_nestopia">Nestopia цөмийн тусгай тохиргоог засах</string>
+    <string name="ra_repair_nestopia_about">Nestopia NES цөмийн одоо байгаа тусгай тохиргоонд шэйдэр, Preemptive Frames-г унтраана. Дүрс, процессорын ачаалал буурна. Дэлгэцийн эффект болон оролтын саатал багасгах сонголт үйлчлэхгүй. Тусгай тохиргоо байхгүй бол шинээр үүсгэхгүй.</string>
+    <string name="ra_repair_fceumm">FCEUmm цөмийн тусгай тохиргоог засах</string>
+    <string name="ra_repair_fceumm_about">FCEUmm NES цөмийн одоо байгаа тусгай тохиргоонд шэйдэр, Preemptive Frames-г унтраана. Дүрс, процессорын ачаалал буурна. Дэлгэцийн эффект болон оролтын саатал багасгах сонголт үйлчлэхгүй. Тусгай тохиргоо байхгүй бол шинээр үүсгэхгүй.</string>
+    <string name="ra_repair_preview_selected">Сонгосон засварыг урьдчилж харах</string>
+    <string name="ra_repair_preview">Өөрчлөлтийг урьдчилж харах</string>
+    <string name="ra_repair_preview_body">Тохиргооны %1$d файл өөрчлөгдөнө.\n\nСонгосон засвар:\n%2$s\n\nЗөвхөн эдгээр засвар хэрэгжинэ. Цөмийн тусгай тохиргоо ерөнхий тохиргооноос давуу үйлчилж болно. Хэрэгжүүлэхээс өмнө өөрчлөгдөх файлын нөөц хуулбарыг хадгална. Тоглоом тус бүрийн тохиргоо үлдэнэ. Өөртөө тохируулсан тусгай хавтсыг дэмжихгүй.</string>
+    <string name="ra_repair_apply">Сонгосон засварыг хэрэгжүүлэх</string>
+    <string name="ra_repair_restore">Нөөцөөс сэргээх</string>
+    <string name="ra_repair_restore_about">Засварын өмнө хадгалсан файлыг сэргээнэ. Тэдгээрийг засварын дараа өөрчилсөн бол сэргээх боломжгүй. Эхлээд RetroArch-оос гарна уу.</string>
+    <string name="ra_repair_wait">Тохиргооны үйлчилгээг хүлээж байна. RetroArch-ыг бүү нээгээрэй.</string>
+    <string name="ra_repair_ready">Урьдчилж харахад бэлэн. Цуцалбал тохиргоо хэвээр үлдэнэ.</string>
+    <string name="ra_repair_applied">Сонгосон засвар хэрэгжлээ. «Нөөцөөс сэргээх» хэсэгт нөөц хуулбар байна.</string>
+    <string name="ra_repair_restored">Нөөцөөс сэргээв.</string>
+    <string name="ra_repair_unchanged">Сонгосон засварт өөрчлөлт хэрэггүй. Өмнөх нөөц байвал үлдсэн.</string>
+    <string name="ra_repair_busy">RetroArch ажиллаж байна. Хэвийн аргаар гараад дахин оролдоно уу.</string>
+    <string name="ra_repair_backup">Нөөц аль хэдийн байна. Дахин засахын өмнө сэргээнэ үү.</string>
+    <string name="ra_repair_error">Үйлдлийг дуусгаж чадсангүй. RetroArch ерөнхий тохиргоотой, тусгай тохиргооны өгөгдмөл хавтсаа ашиглаж буй, хаалттай эсэхийг шалгана уу. Сэргээхийн тулд өмнөх нөөц хэрэгтэй бөгөөд зассан файл өөрчлөгдөөгүй байх ёстой. Бичиж чадаагүй тохиолдолд өмнө үүсгэсэн нөөц сэргээхэд бэлэн үлдэнэ.</string>
+    <string name="ra_repair_timeout">Тохиргооны үйлчилгээ хариу өгөөгүй байна. Үйлдэл дараалалд байж магадгүй. RetroArch-ыг нээлгүй, дараа дахин шалгана уу.</string>
+    <string-array name="warning_entries">
+        <item>Унтраалттай</item>
+        <item>30 %, 20 %, 15 %, 5 %</item>
+        <item>15 %, 5 %</item>
+        <item>Зөвхөн 5 %</item>
+    </string-array>
+    <string name="warning_preview">Туршилтын дохио харуулах</string>
+    <string-array name="game_mode_profile_entries">
+        <item>Хэвээр үлдээх</item>
+        <item>Өндөр гүйцэтгэл</item>
+        <item>Тэнцвэртэй</item>
+        <item>Цэнэг хэмнэх</item>
+    </string-array>
+    <string name="game_mode_steady_memory">Санах ойн хурдыг тогтмол байлгах</string>
+    <string-array name="app_brightness_entries">
+        <item>Одоогийн гэрэлтүүлгийг ашиглах</item>
+        <item>10 %</item>
+        <item>25 %</item>
+        <item>50 %</item>
+        <item>75 %</item>
+        <item>100 %</item>
+    </string-array>
+    <string name="ra_repair_title">RetroArch-ын гүйцэтгэлийн тохиргоо</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Ойролцоогоор %1$s үлдсэн</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Ойролцоогоор %1$s-д дүүрэх</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Тоглоомын үед Wi-Fi унтарна</string>
+    <string name="wifi_off_in_games_summary">Батарей хэмнэнэ. Лаунчер руу буцахад Wi-Fi дахин асна. Remote Control, Cast эсвэл хотспот ашиглаж байх үед асаалттай хэвээр байна.</string>
+</resources>

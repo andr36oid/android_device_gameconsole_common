@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_touch">سېزىمچان كونترول</string>
+    <string name="cx_profile">ئەپ سەپلىمىسى</string>
+    <string name="cx_choose_app">ئەپ تاللا</string>
+    <plurals name="cx_profiles">
+        <item quantity="one">%d سەپلىمە</item>
+        <item quantity="other">%d سەپلىمە</item>
+    </plurals>
+    <string name="cx_none">يوق</string>
+</resources>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Settings > Controls > Buttons on this console: press every button once -->
     <string name="check_title">Кнопки этой консоли</string>
-    <string name="check_intro">Нажмите каждую кнопку один раз. FN откроет главный экран, и потом эта страница вернётся сама.</string>
+    <string name="check_intro">Нажмите каждую кнопку один раз. Fn откроет главный экран, и потом эта страница вернётся сама.</string>
     <string name="check_how_to_finish">Чтобы закончить, держите Start 2 секунды или выберите Готово. Чтобы выйти без сохранения, держите B.</string>
     <string name="check_done">Готово</string>
     <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
@@ -11,7 +11,7 @@
     <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
     <string name="check_extras">Дополнительные кнопки найдены: %1$s</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="check_standin_note">%1$s сейчас работает как FN, поэтому тоже открывает главный экран.</string>
+    <string name="check_standin_note">%1$s сейчас работает как Fn, поэтому тоже открывает главный экран.</string>
     <string name="check_missing_title">Сохранить это?</string>
     <!-- %1$s is a list like "Fn, L3/R3" -->
     <string name="check_missing">На этой консоли нет: %1$s.\n\nЕсли какая-то из них есть, выберите Назад и нажмите её.</string>
@@ -19,7 +19,7 @@
     <string name="check_missing_back">Назад</string>
     <string name="check_leave_unsaved">Выйти без сохранения</string>
     <string name="check_reset">Сбросить на стандартные</string>
-    <string name="check_reset_confirm">Забыть, какие кнопки есть на этой консоли и что заменяет FN? Всё вернётся к тому, что andr36oid знает про эту модель, и FN снова станет кнопкой FN.</string>
+    <string name="check_reset_confirm">Забыть, какие кнопки есть на этой консоли и что заменяет Fn? Всё вернётся к тому, что andr36oid знает про эту модель, и Fn снова станет кнопкой Fn.</string>
     <string name="check_saved_toast">Сохранено: %1$s</string>
 
     <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
@@ -57,30 +57,30 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">Сочетания с FN</string>
-    <string name="fn_standin_title">Что работает как FN?</string>
-    <string name="fn_standin_fn">Кнопка FN</string>
+    <string name="fn_standin_row">Сочетания с Fn</string>
+    <string name="fn_standin_title">Что работает как Fn?</string>
+    <string name="fn_standin_fn">Кнопка Fn</string>
     <string name="fn_standin_start_vol_down_recommended">Удерживать Start + Vol− (рекомендуется)</string>
     <string name="fn_standin_start_vol_up">Удерживать Start + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 вместе</string>
-    <string name="fn_standin_own_combo">Своя комбинация кнопок…</string>
+    <string name="fn_standin_own_combo">Своя комбинация кнопок</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">Удерживайте одну кнопку и нажмите вторую. Первая работает как обычно, и в играх тоже; FN открывает только второе нажатие. Одна B — отмена.</string>
-    <string name="fn_combo_refused_single">Это была одна кнопка. Удерживайте её и нажмите вторую или выберите «Использовать другую кнопку как FN» для одной кнопки. Одна B — отмена.</string>
+    <string name="fn_combo_press_now">Удерживайте одну кнопку и нажмите вторую. Первая работает как обычно, и в играх тоже; Fn открывает только второе нажатие. Одна B - отмена.</string>
+    <string name="fn_combo_refused_single">Это была одна кнопка. Удерживайте её и нажмите вторую или выберите «Использовать другую кнопку как Fn» для одной кнопки. Одна B - отмена.</string>
     <string name="fn_combo_refused_power">Power не может входить в комбинацию. Попробуйте две другие кнопки или одну B для отмены.</string>
-    <string name="fn_combo_refused_fn">Кнопка FN уже работает как FN. Попробуйте две другие кнопки или одну B для отмены.</string>
+    <string name="fn_combo_refused_fn">Кнопка Fn уже работает как Fn. Попробуйте две другие кнопки или одну B для отмены.</string>
     <string name="fn_combo_refused_reset">Удержание %1$s + %2$s сбрасывает назначение кнопок. Попробуйте две другие кнопки или одну B для отмены.</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s переключает режим мыши. Попробуйте две другие кнопки или одну B для отмены.</string>
-    <string name="fn_combo_confirm_title">Использовать %1$s + %2$s для FN?</string>
-    <string name="fn_combo_confirm">Удерживайте %1$s и нажмите %2$s (или наоборот), чтобы открыть сочетания с FN. Удерживаемая кнопка работает как обычно, и в играх тоже; вторая открывает FN, только пока удерживается первая. Изменить это можно в Настройки &gt; Управление &gt; Сочетания с FN.</string>
-    <string name="fn_standin_other">Использовать другую кнопку как FN</string>
+    <string name="fn_combo_confirm_title">Использовать %1$s + %2$s для Fn?</string>
+    <string name="fn_combo_confirm">Удерживайте %1$s и нажмите %2$s (или наоборот), чтобы открыть сочетания с Fn. Удерживаемая кнопка работает как обычно, и в играх тоже; вторая открывает Fn, только пока удерживается первая. Изменить это можно в Настройки &gt; Управление &gt; Сочетания с Fn.</string>
+    <string name="fn_standin_other">Использовать другую кнопку как Fn</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s работает как FN</string>
-    <string name="fn_standin_press">Нажмите кнопку сейчас…</string>
-    <string name="fn_standin_press_now">Нажмите кнопку, которая должна работать как FN. Это может быть и доп. кнопка. B отменяет.</string>
-    <string name="fn_standin_refused">%1$s не может быть FN: она нужна для навигации по меню или для громкости. Нажмите другую кнопку или B, чтобы отменить.</string>
-    <string name="fn_standin_confirm_title">Использовать %1$s как FN?</string>
-    <string name="fn_standin_confirm">%1$s будет выполнять задачу кнопки FN: нажатая сама по себе открывает главный экран, удержанная вместе с другой кнопкой даёт сочетание. Она теряет свою обычную функцию везде, в том числе в играх. Это можно изменить в Настройки &gt; Управление &gt; Сочетания с FN.</string>
-    <string name="fn_standin_confirm_ok">Использовать как FN</string>
-    <string name="fn_standin_fn_after_all">Кнопка FN (в этой консоли она всё-таки есть)</string>
+    <string name="fn_standin_button">%1$s работает как Fn</string>
+    <string name="fn_standin_press">Нажмите кнопку сейчас</string>
+    <string name="fn_standin_press_now">Нажмите кнопку, которая должна работать как Fn. Это может быть и доп. кнопка. B отменяет.</string>
+    <string name="fn_standin_refused">%1$s не может быть Fn: она нужна для навигации по меню или для громкости. Нажмите другую кнопку или B, чтобы отменить.</string>
+    <string name="fn_standin_confirm_title">Использовать %1$s как Fn?</string>
+    <string name="fn_standin_confirm">%1$s будет выполнять задачу кнопки Fn: нажатая сама по себе открывает главный экран, удержанная вместе с другой кнопкой даёт сочетание. Она теряет свою обычную функцию везде, в том числе в играх. Это можно изменить в Настройки &gt; Управление &gt; Сочетания с Fn.</string>
+    <string name="fn_standin_confirm_ok">Использовать как Fn</string>
+    <string name="fn_standin_fn_after_all">Кнопка Fn (в этой консоли она всё-таки есть)</string>
 </resources>

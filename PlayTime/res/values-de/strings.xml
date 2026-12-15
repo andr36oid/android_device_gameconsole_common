@@ -53,7 +53,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Konsole nach <xliff:g id="time">%1$s</xliff:g> ohne PIN ausschalten</string>
     <string name="parental_shutdown_never">Seite „Spielzeit ist um“ anzeigen lassen</string>
-    <string name="parental_refill_custom">Eigene Dauer…</string>
+    <string name="parental_refill_custom">Eigene Dauer</string>
     <string name="parental_refill_custom_title">Stunden Pause</string>
     <string name="parental_allowed">Erlaubte Apps</string>
     <string name="parental_allowed_none">Keine. Hier gewählte Apps verbrauchen keine Spielzeit und gehen auch noch, wenn die Zeit um ist, zum Beispiel Lern-Apps.</string>

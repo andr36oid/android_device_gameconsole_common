@@ -7,10 +7,10 @@
     <string name="finder_title">Find an unknown button</string>
     <string name="finder_intro">Some consoles have a button that no firmware uses. This looks for the chip pin it is wired to.\n\nFirst put the console down and don\'t touch anything for a few seconds. Then hold the unknown button until the result shows.</string>
     <string name="finder_start">Start</string>
-    <string name="finder_idle">Don\'t touch anything…</string>
+    <string name="finder_idle">Don\'t touch anything</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Hold the unknown button now and keep holding it. Starting in %1$d…</string>
-    <string name="finder_held">Keep holding the unknown button…</string>
+    <string name="finder_get_ready">Hold the unknown button now and keep holding it. Starting in %1$d</string>
+    <string name="finder_held">Keep holding the unknown button</string>
     <string name="finder_again">Scan again</string>
     <string name="finder_missing">This system can\'t read the chip pins yet: it needs a newer kernel.</string>
     <string name="finder_no_answer">The scan didn\'t finish. Try again.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">A button on an ADC input can\'t be used yet. Please send us a problem report so we can add it.</string>
 
     <string name="finder_use">Use it as a button</string>
-    <string name="finder_saving">Saving…</string>
+    <string name="finder_saving">Saving</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Restart to use it; it shows up as Extra button %1$d in Button mapping.</string>
     <string name="finder_added_paused">Saved, but Kernel Tweaks are switched off. Switch them back on in Settings > System > Kernel Tweaks and restart; it then shows up as Extra button %1$d in Button mapping.</string>

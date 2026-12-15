@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Сетевая папка</string>
+    <string name="app_summary">Общая папка с ПК или сетевого хранилища на этой консоли</string>
+    <string name="intro">Общая папка видна всем приложениям во внутренней памяти под именем «Network». Большие игры медленно загружаются по Wi-Fi. Когда ПК выключен, папка пуста.</string>
+    <string name="connect">Подключить</string>
+    <string name="disconnect">Отключить</string>
+    <string name="state_on">Подключено</string>
+    <string name="state_off">Нет подключения</string>
+    <string name="state_working">Подключение</string>
+    <string name="server">ПК или сетевое хранилище</string>
+    <string name="server_hint">Имя или адрес, например 192.168.1.20</string>
+    <string name="share">Общая папка</string>
+    <string name="share_hint">Имя в сети, например Games</string>
+    <string name="user">Пользователь</string>
+    <string name="user_hint">Оставьте поле пустым, если папку может открыть любой пользователь</string>
+    <string name="password">Пароль</string>
+    <string name="password_set">Задан</string>
+    <string name="at_start">Подключаться при каждом запуске</string>
+    <string name="error_config">Сначала укажите ПК и общую папку. Нельзя использовать запятые и кавычки.</string>
+    <string name="error_server">ПК не отвечает. Он включён и подключён к той же сети? Общий доступ разрешён?</string>
+    <string name="error_login">Неверное имя пользователя или пароль</string>
+    <string name="error_share">Общей папки с таким именем нет</string>
+    <string name="error_kernel">Эта система не может открывать сетевые папки</string>
+    <string name="drive_category">Открыть доступ к консоли с ПК</string>
+    <string name="drive">Эта консоль как сетевой диск</string>
+    <string name="drive_about">С ПК, Mac или телефона в той же сети можно открыть карту с играми и внутреннюю память. Пока функция включена, она занимает немного оперативной памяти.</string>
+    <string name="drive_login">Адрес и пароль</string>
+    <string name="drive_address">\\\\%1$s (Windows) или smb://%1$s</string>
+    <string name="drive_no_network">Сейчас нет подключения к сети</string>
+    <string name="drive_user">Пользователь andr36oid, пароль %1$s. Нажмите, чтобы получить новый пароль.</string>
+    <string name="drive_new_title">Создать новый пароль?</string>
+    <string name="drive_new_message">ПК, Mac или телефону, где сохранён старый пароль, придётся войти заново с новым.</string>
+    <string name="drive_new_yes">Новый пароль</string>
+</resources>

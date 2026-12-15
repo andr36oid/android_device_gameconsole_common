@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_light">Төлөвийн гэрэл</string>
+    <string name="cx_hardware">Төхөөрөмжийнх</string>
+    <string name="cx_follow">Цэнэг дагах</string>
+    <string name="cx_keep">Сэрүүн үетэй адил</string>
+    <string name="cx_custom">Өөрийн тохиргоо</string>
+    <string name="cx_battery">Батерейн өнгө</string>
+    <string name="cx_charge_full">Цэнэглэж буй / дүүрсэн</string>
+</resources>

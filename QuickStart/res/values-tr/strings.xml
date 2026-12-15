@@ -56,7 +56,6 @@
     <string name="games_folders">Her sisteme nes, snes, gb, gba, megadrive veya psx gibi adlarla kendi klasörünü verin. ArkOS veya dArkOS için hazırlanmış kartlar bu adları zaten kullanır, bu yüzden oyunları olduğu gibi çalışır.</string>
     <string name="games_folders_ready">Konsol bu klasörleri EASYROMS\'ta kendisi oluşturur; hangi sistemin nereye gittiğini listeleyen bir README de ekler.</string>
     <string name="games_wifi_transfer">Yakında bilgisayar veya kart okuyucu yok mu? Oyunları doğrudan EASYROMS\'a göndermek için konsolda Wi-Fi transfer\'i açın ve QR kodunu telefonunuzla tarayın ya da gösterdiği adresi aynı ağdaki herhangi bir tarayıcıya yazın.</string>
-    <string name="games_library">Ana ekran olan Daijishou, bu klasörleri bir oyun kütüphanesine dönüştürür: bir platform ekleyin ve EASYROMS\'taki klasörünü seçin.</string>
 
     <!-- Emulators -->
     <string name="emulators_title">Emülatörler</string>
@@ -144,7 +143,7 @@
     <string name="heatsink_needs">İhtiyacınız olan tek şey, termal pedle birlikte gelen yaklaşık $2 değerinde bir soğutucu, bir tornavida ve yerinde tutmak için biraz sıcak silikon.</string>
     <string name="battery_title">Pil bakımı</string>
     <string name="battery_percent_q">Pil yüzdesi yanlış görünüyor</string>
-    <string name="battery_percent_a">Pil ölçer şarjı tahmin eder ve zamanla öğrenir. Pil tamamen bittikten veya konsol uzun süre kullanılmadan kaldıktan sonra, konsol açıkken %100\'e kadar şarj edin ve yarım saat daha şarjda bırakın. Böylece ölçer doğru seviyeyi yeniden bulur. Ayarlar &gt; Pil &gt; Pil ayrıntıları\'nda bir şarj sınırı ayarladıysanız, bunun için kapatın.</string>
+    <string name="battery_percent_a">Pil ölçer şarjı tahmin eder ve zamanla öğrenir. Pil tamamen bittikten veya konsol uzun süre kullanılmadan kaldıktan sonra, konsol açıkken %100\'e kadar şarj edin ve yarım saat daha şarjda bırakın. Böylece ölçer doğru seviyeyi yeniden bulur.</string>
     <string name="battery_details">Ayarlar &gt; Pil &gt; Pil ayrıntıları pil voltajını gösterir: yaklaşık 4,2 V dolu, 3,5 V\'un altı neredeyse boş demektir.</string>
     <string name="battery_sleep_q">Uyku mu, kapatmak mı?</string>
     <string name="battery_sleep_a">Uyku (güç düğmesine kısaca basın) molalar için uygundur ama yine de biraz pil harcar. Bir günden uzun süreler için konsolu güç menüsünden kapatın.</string>
@@ -178,9 +177,6 @@
     <string name="speed_stats">Güç menüsü üstte konsolun durumunu gösterir: CPU, TEMP, BAT, RAM ve SD. SD, kartın yüzde kaç meşgul olduğunu ve okuma ile yazma hızını gösterir: çoğunlukla okuduğunda yeşil yukarı ok, çoğunlukla yazdığında kırmızı aşağı ok.</string>
     <string name="speed_overlay_stor">Performans katmanında SD kart etkinliği açıkken STOR, SD kartın yüzde kaç meşgul olduğunu gösterir. Kartın ne kadar dolu olduğunu göstermez.</string>
     <string name="community_free">andr36oid özgür bir yazılımdır. Bunun için para ödediyseniz paranızı satıcıdan geri isteyin.</string>
-    <string name="games_library_ready">Ana ekran olan Daijishou, bu sistemlerin her biri için EASYROMS klasörüne ayarlanmış bir platform içerir. İlk açılışta oyun aramayı sorar: OK düğmesine basın. Sonradan oyun eklerseniz sonraki açılışta yine sorar. Konsol açıkken eklenen oyunlar, Daijishou kitaplık ayarlarındaki Tümünü eşitle işleminden sonra görünür. Diğer sistemler veya .noroms ile hazırlanmış kartlar için Daijishou içinde platform ekleyip klasörünü seçin.</string>
-    <string name="games_library_simple">Ana ekranınız oyunları değil uygulamaları gösteren Simple UI. Oyun kitaplığı için Uygulamalar bölümünden Daijishou uygulamasını açın: bu klasörleri zaten bilir ve açılışta oyun aramayı sorar. Oyunu doğrudan RetroArch içindeki İçerik Yükle veya PPSSPP oyun listesinden de başlatabilirsiniz.</string>
-    <string name="games_library_simple_no_daijishou">Ana ekranınız oyunları değil uygulamaları gösteren Simple UI. RetroArch içindeki İçerik Yükle veya PPSSPP oyun listesinden oyun başlatın ve EASYROMS üzerindeki klasöründen seçin. Daijishou oyun kitaplığını geri getirmek için Ayarlar &gt; Uygulamalar ve bildirimler &gt; Ana ekran yoluna gidin.</string>
     <string name="pads_title">İkinci bir kontrolcüyle oynamak</string>
     <string name="pads_connect">USB kontrolcüyü OTG bağlantı noktasına, gerekirse adaptörle bağlayın. Bluetooth için Ayarlar &gt; Kontroller &gt; Harici kontrolcüler &gt; Bluetooth kontrolcü eşle yolunu açın, kontrolcüyü eşleştirme moduna alın ve listede üzerinde A düğmesine basın. Bu sayfa Xbox, PlayStation, Switch ve 8BitDo kontrolcülerinin eşleştirme modunu açıklar.</string>
     <string name="pads_players">RetroArch içinde konsolun kendi düğmeleri 1. oyuncu olarak kalır. Ek kontrolcüler, üzerlerinde ilk kez düğmeye basılma sırasına göre 2., 3. ve sonraki oyuncular olur.</string>
@@ -211,4 +207,5 @@
     <string name="clone_black_q">Ekran siyah kalıyor veya düğmeler çalışmıyor</string>
     <string name="clone_black_a">Konsolunuza uyabilecek sonraki klasörü deneyin. Yalnızca açılış logosu siyah kalıyor ama Android açılıyorsa dosyaları koruyun. Geri dönmek için Backup veya Panels/Panel4 dosyalarını BOOT köküne kopyalayın.</string>
     <string name="clone_emmc">R36 Ultra, R36 Max ve R39 Max gibi bazı klonlar önce kendi dahili belleklerinden başlar ve SD karta hiç bakmayabilir.</string>
+    <string name="games_library_ready">Ana ekranınız Yasaburō, bu klasörlerden bir oyun kütüphanesi oluşturur. Bu sistemlerin her birinin EASYROMS üzerindeki klasörünü bilir ve ana ekrana her dönüşünüzde yeni oyunları kendiliğinden arar. Klasörüne bir oyun eklenince sistem ana ekranda görünür.</string>
 </resources>

@@ -56,7 +56,6 @@
     <string name="games_folders">Gib jedem System einen eigenen Ordner, benannt wie nes, snes, gb, gba, megadrive oder psx. Karten, die für ArkOS oder dArkOS eingerichtet sind, nutzen diese Namen schon, ihre Spiele funktionieren also direkt.</string>
     <string name="games_folders_ready">Die Konsole legt diese Ordner auf EASYROMS selbst an, mit einer README, die auflistet, welches System wohin gehört.</string>
     <string name="games_wifi_transfer">Kein Computer oder Kartenleser zur Hand? Öffne „Wi-Fi transfer“ auf der Konsole und scanne den QR-Code mit deinem Smartphone oder gib die angezeigte Adresse in einen Browser im selben Netzwerk ein, um Spiele direkt auf EASYROMS zu schicken.</string>
-    <string name="games_library">Daijishou, der Startbildschirm, macht aus diesen Ordnern eine Spielebibliothek: Füge eine Plattform hinzu und wähle ihren Ordner auf EASYROMS.</string>
 
     <!-- Emulators -->
     <string name="emulators_title">Emulatoren</string>
@@ -144,7 +143,7 @@
     <string name="heatsink_needs">Du brauchst nur einen Kühlkörper für etwa $2, der mit einem Wärmeleitpad kommt, einen Schraubendreher und ein wenig Heißkleber, um ihn zu befestigen.</string>
     <string name="battery_title">Akkupflege</string>
     <string name="battery_percent_q">Die Akkuanzeige in Prozent stimmt nicht</string>
-    <string name="battery_percent_a">Die Ladestandsanzeige schätzt die Ladung und lernt dabei dazu. Wenn der Akku leer war oder die Konsole lange ungenutzt lag, lade sie eingeschaltet auf 100 % und lass sie noch eine halbe Stunde am Ladegerät. So findet die Anzeige wieder den richtigen Stand. Hast du unter Einstellungen &gt; Akku &gt; Akkudetails ein Ladelimit gesetzt, schalte es dafür aus.</string>
+    <string name="battery_percent_a">Die Ladestandsanzeige schätzt die Ladung und lernt dabei dazu. Wenn der Akku leer war oder die Konsole lange ungenutzt lag, lade sie eingeschaltet auf 100 % und lass sie noch eine halbe Stunde am Ladegerät. So findet die Anzeige wieder den richtigen Stand.</string>
     <string name="battery_details">Einstellungen &gt; Akku &gt; Akkudetails zeigt die Akkuspannung: Etwa 4,2 V ist voll, unter 3,5 V ist fast leer.</string>
     <string name="battery_sleep_q">Ruhezustand oder ausschalten?</string>
     <string name="battery_sleep_a">Der Ruhezustand (Power-Taste kurz drücken) ist gut für Pausen, verbraucht aber noch etwas Akku. Für mehr als einen Tag schalte die Konsole über das Ein-/Aus-Menü aus.</string>
@@ -178,9 +177,6 @@
     <string name="speed_stats">Das Ein-/Aus-Menü zeigt oben, wie es der Konsole geht: CPU, TEMP, BAT, RAM und SD. SD ist die Auslastung der Karte in %, mit Lese- und Schreibgeschwindigkeit: ein grüner Pfeil nach oben, wenn sie meist liest, ein roter Pfeil nach unten, wenn sie meist schreibt.</string>
     <string name="speed_overlay_stor">Wenn im Leistungs-Overlay die SD-Karten-Aktivität angehakt ist, zeigt STOR, wie stark die SD-Karte in % ausgelastet ist. Nicht, wie voll sie ist.</string>
     <string name="community_free">andr36oid ist freie Software. Wenn du dafür bezahlt hast, bitte den Verkäufer um dein Geld zurück.</string>
-    <string name="games_library_ready">Daijishou, dein Startbildschirm, hat für jedes dieser Systeme schon eine Plattform mit dem passenden Ordner auf EASYROMS. Beim ersten Öffnen fragt es, ob es nach Spielen suchen soll: Drück OK. Fügst du später Spiele hinzu, fragt es beim nächsten Start wieder. Spiele, die du bei eingeschalteter Konsole hinzufügst, erscheinen nach „Alles synchronisieren“ in Daijishous Bibliothekseinstellungen. Für andere Systeme oder eine mit .noroms eingerichtete Karte fügst du in Daijishou eine Plattform hinzu und wählst ihren Ordner.</string>
-    <string name="games_library_simple">Dein Startbildschirm ist Simple UI. Er zeigt Apps statt Spiele. Für eine Spielebibliothek öffnest du Daijishou unter Apps: Es kennt diese Ordner schon und fragt beim Öffnen, ob es nach Spielen suchen soll. Oder starte ein Spiel direkt über „Inhalt laden“ in RetroArch oder aus der Spieleliste von PPSSPP.</string>
-    <string name="games_library_simple_no_daijishou">Dein Startbildschirm ist Simple UI. Er zeigt Apps statt Spiele. Starte ein Spiel in RetroArch über „Inhalt laden“ oder über die Spieleliste von PPSSPP und wähle es in seinem Ordner auf EASYROMS. Um Daijishous Spielebibliothek zurückzubekommen, geh zu Einstellungen &gt; Apps &amp; Benachrichtigungen &gt; Startbildschirm.</string>
     <string name="pads_title">Mit einem zweiten Controller spielen</string>
     <string name="pads_connect">Steck einen USB-Controller in den OTG-Anschluss, bei Bedarf mit Adapter. Für Bluetooth geh zu Einstellungen &gt; Steuerung &gt; Externe Controller &gt; Bluetooth-Controller koppeln, versetze den Controller in den Kopplungsmodus und drück in der Liste darauf A. Die Seite erklärt den Kopplungsmodus für Xbox-, PlayStation-, Switch- und 8BitDo-Controller.</string>
     <string name="pads_players">In RetroArch bleiben die Tasten der Konsole Spieler 1. Zusätzliche Controller werden Spieler 2, 3 und so weiter, in der Reihenfolge, in der du erstmals eine Taste auf ihnen drückst.</string>
@@ -211,4 +207,5 @@
     <string name="clone_black_q">Der Bildschirm bleibt schwarz oder die Tasten funktionieren nicht</string>
     <string name="clone_black_a">Probier den nächsten Ordner, der zu deiner Konsole passen könnte. Bleibt nur das Startlogo schwarz, aber Android startet, behalte die Dateien. Um zurückzuwechseln, kopiere die Dateien aus deinem Backup-Ordner oder aus Panels/Panel4 ins Hauptverzeichnis von BOOT.</string>
     <string name="clone_emmc">Einige Klone wie R36 Ultra, R36 Max und R39 Max starten zuerst aus ihrem eingebauten Speicher und greifen möglicherweise gar nicht auf die SD-Karte zu.</string>
+    <string name="games_library_ready">Der Startbildschirm Yasaburō macht aus diesen Ordnern eine Spielebibliothek. Er kennt für jedes dieser Systeme den Ordner auf EASYROMS und sucht bei jeder Rückkehr selbst nach neuen Spielen. Ein System erscheint, sobald ein Spiel in seinem Ordner liegt.</string>
 </resources>

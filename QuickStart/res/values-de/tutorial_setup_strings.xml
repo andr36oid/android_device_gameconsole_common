@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_home_body_setup">Drück FN allein, um von überall zum Startbildschirm zu kommen, sogar aus einem Spiel. Der Startbildschirm ist Daijishou, dort sind deine Spiele und Apps.\n\nDas geht, sobald die Einrichtung fertig ist. Hier gibt es also noch nichts auszuprobieren.</string>
-    <string name="tutorial_home_body_setup_simple">Drück FN allein, um von überall zum Startbildschirm zu kommen, sogar aus einem Spiel. Der Startbildschirm ist Simple UI: deine Lieblings-Apps unter „Angeheftet“, alle Apps unter „Apps“.\n\nDas geht, sobald die Einrichtung fertig ist. Hier gibt es also noch nichts auszuprobieren.</string>
     <string name="tutorial_shade_body_setup">Halte FN und drück Y, um deine Benachrichtigungen und die Schnelleinstellungen zu öffnen, mit Kacheln für Dinge wie WLAN und Bluetooth. FN + Y schließt sie wieder.\n\nDas geht, sobald die Einrichtung fertig ist. Hier gibt es also noch nichts auszuprobieren.</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">Drück nur FN, um von überall zum Startbildschirm zu kommen, auch aus einem Spiel. Der Startbildschirm heißt Yasaburō. Dort sind deine Spiele und Apps.\n\nDas geht erst nach der Einrichtung. Hier gibt\'s also noch nichts zum Ausprobieren.</string>
 </resources>

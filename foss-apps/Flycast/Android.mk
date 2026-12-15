@@ -31,7 +31,7 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_PATH := $(PRODUCT_OUT)/autoapk/.andr36oid/firstrun
 LOCAL_MODULE_STEM := flycast.list
 LOCAL_SRC_FILES := firstrun/flycast.list
-LOCAL_REQUIRED_MODULES := foss-Flycast-firstrun-emucfg foss-Flycast-firstrun-dreamcast foss-Flycast-firstrun-arcade
+LOCAL_REQUIRED_MODULES := foss-Flycast-firstrun-emucfg foss-Flycast-firstrun-emucfg-vulkan foss-Flycast-firstrun-dreamcast foss-Flycast-firstrun-arcade
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
@@ -59,4 +59,13 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_PATH := $(PRODUCT_OUT)/autoapk/.andr36oid/firstrun/flycast
 LOCAL_MODULE_STEM := emu.cfg
 LOCAL_SRC_FILES := firstrun/flycast/emu.cfg
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := foss-Flycast-firstrun-emucfg-vulkan
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_PATH := $(PRODUCT_OUT)/autoapk/.andr36oid/firstrun/flycast
+LOCAL_MODULE_STEM := emu-vulkan.cfg
+LOCAL_SRC_FILES := firstrun/flycast/emu-vulkan.cfg
 include $(BUILD_PREBUILT)

@@ -1,0 +1,19 @@
+<resources>
+    <string name="bg_boot">Start with the console</string>
+    <string name="bg_memory">Memory limit</string>
+    <string name="bg_shell">Open a shell</string>
+    <string name="bg_remove">Remove this container</string>
+    <string name="bg_stop">Stop now</string>
+    <string name="bg_hold_remove">Hold to remove this container.</string>
+    <string name="bg_remove_confirm">Remove %1$s and its settings? The original file and games are kept.</string>
+    <string name="bg_shell_command">Run this command from a computer with adb:</string>
+    <string name="bg_copy">Copy command</string>
+    <string name="bg_needs_stop">Needs a stop</string>
+    <string name="bg_on">On</string>
+    <string name="bg_off">Off</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s is running in the background</string>
+    <string name="bg_home_running_many">%1$s are running in the background</string>
+    <string name="bg_cpu">CPU time limit</string>
+    <string name="bg_cpu_value">%1$d%% of one core</string>
+</resources>

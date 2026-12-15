@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">離開 %1$s</string>
+    <string name="native_leave_power_off">關機</string>
+    <string name="native_leave_countdown">%1$d 秒後啟動 Android</string>
+    <string name="native_leave_controls">上／下選擇    (A) 確定</string>
+</resources>

@@ -103,6 +103,7 @@ public class InstallActivity extends Activity {
     private Runnable mAdvBack;
     /** BootReceiver found a data card the flasher made start again: ask about the eMMC. */
     static final String EXTRA_DATACARD_RETURN = "datacard_return";
+    static final String EXTRA_DATACARD_RELINK = "datacard_relink";
     private boolean mAskReturn;
     /** Started from the eMMC's data card (made to start by itself): a restore ends differently. */
     private boolean mOnDatacard;
@@ -341,6 +342,13 @@ public class InstallActivity extends Activity {
     private void route() {
         mCmd = null;
         if (Installer.fromEmmc()) {
+            final String oldCard = getIntent().getStringExtra(EXTRA_DATACARD_RELINK);
+            if (Installer.datacard().isEmpty() && oldCard != null && !oldCard.isEmpty()) {
+                // Reusing the just-completed check also avoids starting a second
+                // helper while the receiver's check is finishing. Use rechecks it.
+                showDataCardRelink(oldCard);
+                return;
+            }
             showEmmcSystem();
             return;
         }
@@ -924,7 +932,7 @@ public class InstallActivity extends Activity {
 
     /** A button at the end of the list on the right; up from the buttons reaches it. */
     private Button sideEntry(CharSequence text, Runnable back) {
-        final Button b = new Button(this, null, 0, R.style.Andr36oidSetupButton_Secondary);
+        final Button b = new Button(this, null, 0, R.style.andr36oidSetupButton_Secondary);
         b.setText(text);
         b.setOnClickListener(v -> showAdvWarning(back));
         final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -1072,9 +1080,29 @@ public class InstallActivity extends Activity {
         } else if (!Installer.datacard().isEmpty()) {
             showGoBack();
         } else {
-            page(null, -1, getString(R.string.inst_title), getString(R.string.inst_on_emmc));
-            button(mNext, getString(R.string.inst_close), this::finish);
+            run("datacard-detect", true, () -> {
+                final JSONObject r = Installer.result();
+                final JSONObject found = r == null ? null : r.optJSONObject("result");
+                if (found != null && found.optBoolean("offer")) {
+                    showDataCardRelink(found.optString("uuid"));
+                } else {
+                    page(null, -1, getString(R.string.inst_title), getString(R.string.inst_on_emmc));
+                    button(mNext, getString(R.string.inst_close), this::finish);
+                }
+            });
         }
+    }
+
+    private void showDataCardRelink(String uuid) {
+        page(null, -1, getString(R.string.inst_dc_relink_title), getString(R.string.inst_dc_relink_body));
+        button(mBack, getString(R.string.inst_dc_keep_emmc),
+                () -> run("datacard-keep-emmc", true, this::finish, uuid));
+        button(mNext, getString(R.string.inst_dc_relink_go), () ->
+                run("datacard-relink", false, () -> {
+                    page(null, -1, getString(R.string.inst_dc_relink_title),
+                            getString(R.string.inst_dc_relink_restart));
+                    button(mNext, getString(R.string.inst_restart_now), this::reboot);
+                }, uuid));
     }
 
     /**

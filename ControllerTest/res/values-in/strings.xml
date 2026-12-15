@@ -5,7 +5,7 @@
     <!-- Bottom line. %1$d buttons pressed so far out of %2$d -->
     <string name="test_hint">Tahan START + SELECT untuk keluar · FN ke Beranda · <xliff:g id="done">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> tombol dites</string>
     <string name="test_all_tested">Semua tombol berfungsi</string>
-    <string name="test_leaving">Keluar…</string>
+    <string name="test_leaving">Keluar</string>
     <string name="test_no_key">Tekan tombol apa saja</string>
     <string name="test_no_stick">Stik analog tidak ditemukan</string>
     <string name="test_battery_unknown">Baterai: tidak ada data</string>

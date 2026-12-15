@@ -7,10 +7,10 @@
     <string name="finder_title">Trouver un bouton inconnu</string>
     <string name="finder_intro">Certaines consoles ont un bouton qu\'aucun firmware n\'utilise. Cela cherche la broche de la puce à laquelle il est relié.\n\nPose d\'abord la console et ne touche à rien pendant quelques secondes. Ensuite, maintiens le bouton inconnu jusqu\'à l\'affichage du résultat.</string>
     <string name="finder_start">Lancer</string>
-    <string name="finder_idle">Ne touche à rien…</string>
+    <string name="finder_idle">Ne touche à rien</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Maintiens le bouton inconnu maintenant et continue de le tenir. Début dans %1$d…</string>
-    <string name="finder_held">Continue de maintenir le bouton inconnu…</string>
+    <string name="finder_get_ready">Maintiens le bouton inconnu maintenant et continue de le tenir. Début dans %1$d</string>
+    <string name="finder_held">Continue de maintenir le bouton inconnu</string>
     <string name="finder_again">Rechercher à nouveau</string>
     <string name="finder_missing">Ce système ne peut pas encore lire les broches de la puce : il lui faut un noyau plus récent.</string>
     <string name="finder_no_answer">La recherche ne s\'est pas terminée. Réessaie.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Un bouton sur une entrée ADC ne peut pas encore être utilisé. Envoie-nous un rapport de problème pour qu\'on puisse l\'ajouter.</string>
 
     <string name="finder_use">L\'utiliser comme bouton</string>
-    <string name="finder_saving">Enregistrement…</string>
+    <string name="finder_saving">Enregistrement</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Redémarre pour l\'utiliser ; il apparaît comme Bouton supplémentaire %1$d dans Mappage des boutons.</string>
     <string name="finder_added_paused">Enregistré, mais les Réglages du noyau sont désactivés. Réactive-les dans Réglages > Système > Réglages du noyau puis redémarre ; il apparaîtra alors comme Bouton supplémentaire %1$d dans Mappage des boutons.</string>

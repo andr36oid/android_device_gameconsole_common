@@ -15,10 +15,11 @@ import (
 	"andr36oid/gcsetup/internal/sys"
 )
 
-// Daijishou, the home screen. On the first start its library gets one platform per ROM
-// folder system we can play, with the folder on EASYROMS as its sync folder and our
-// RetroArch core (or PPSSPP) as its player, so the user never has to add platforms or
-// pick folders. See emulators/README.md, "Daijishou platforms".
+// Daijishou, the home screen of older images. On the first start its library gets one
+// platform per ROM folder system we can play, with the folder on EASYROMS as its sync
+// folder and our RetroArch core (or PPSSPP) as its player, so the user never has to add
+// platforms or pick folders. See emulators/README.md, "Daijishou platforms". The image no
+// longer ships Daijishou: every job here first asks djBundled and does nothing without it.
 const (
 	djPkg   = "com.magneticchen.daijishou"
 	safTree = "content://com.android.externalstorage.documents/tree"
@@ -45,6 +46,33 @@ func (s *Setup) djPrefs() string {
 }
 func (s *Setup) djSeed() string { return s.Base + "/daijishou/daijishou-seed.txt" }
 func (s *Setup) djArt() string  { return s.Base + "/daijishou/art" }
+
+// djSystemAPKs are where the image put Daijishou when it still shipped it.
+var djSystemAPKs = []string{
+	"/system/app/Daijishou/Daijishou.apk",
+	"/system/priv-app/Daijishou/Daijishou.apk",
+	"/product/app/Daijishou/Daijishou.apk",
+}
+
+// djBundled: Daijishou came with the image (its APK is on the read-only system) and is
+// installed (its data folder is there). Only then may the jobs below read or write its
+// data, grants or preferences. A Daijishou someone installed by hand is a version we did
+// not pick, and the seeds only fit the database of the version we shipped, so it is left
+// alone. Files only, no pm: DaijishouGrants runs before system_server.
+func (s *Setup) djBundled() bool {
+	if s.DJBundled != nil {
+		return s.DJBundled()
+	}
+	if !sys.IsDir(s.djData()) {
+		return false
+	}
+	for _, apk := range djSystemAPKs {
+		if sys.IsFile(apk) {
+			return true
+		}
+	}
+	return false
+}
 
 // djDone: set once we added the platforms, or decided never to. djSeeded: the card UUID
 // if we made the library (DJNewGames only runs then).
@@ -204,7 +232,7 @@ var (
 // before it does. EASYROMS isn't mounted yet then: its UUID is the exFAT boot sector's
 // serial, as vold formats it.
 func (s *Setup) DaijishouGrants() {
-	if !sys.IsFile(s.djSeed()) {
+	if !s.djBundled() || !sys.IsFile(s.djSeed()) {
 		return
 	}
 	if sys.Exists(s.djDone()) && s.djSettled() {
@@ -472,6 +500,13 @@ const djTheme = "yellow"
 // it, starting a game asks first whether the player app may be stopped.
 const djNoKillWarning = "disable_player_kill_package_processes_warning"
 
+// djPureDark is Daijishou's "Pure dark theme" (black instead of dark grey), which matches
+// the system's black pages.
+const djPureDark = "use_pure_dark_theme"
+
+// dj24Hour is Daijishou's own clock format in its bottom bar.
+const dj24Hour = "use_24_hour_clock"
+
 // djPrefsText is Daijishou's settings file for its first start: it asks once to sync the
 // whole library, which finds the games in the folders.
 const djPrefsText = `<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
@@ -479,6 +514,8 @@ const djPrefsText = `<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
     <boolean name="sync_entirely_on_start" value="true" />
     <string name="theme_id">` + djTheme + `</string>
     <boolean name="` + djNoKillWarning + `" value="true" />
+    <boolean name="` + djPureDark + `" value="true" />
+    <boolean name="` + dj24Hour + `" value="true" />
     <string name="sync_entirely_on_start_hint">` + djHint + `</string>
     <string name="sync_entirely_on_start_cancel_hint">Canceled. Sync entirely in the library settings looks for games later.</string>
 </map>
@@ -523,6 +560,17 @@ func djAskSync(p, hint string) bool {
 	// player warnings off, unless the user set them already
 	if !strings.Contains(text, `name="`+djNoKillWarning+`"`) {
 		if t, ok := djPref(text, "boolean", djNoKillWarning, `<boolean name="`+djNoKillWarning+`" value="true" />`); ok {
+			text = t
+		}
+	}
+	// pure dark, unless the user chose either way already
+	if !strings.Contains(text, `name="`+djPureDark+`"`) {
+		if t, ok := djPref(text, "boolean", djPureDark, `<boolean name="`+djPureDark+`" value="true" />`); ok {
+			text = t
+		}
+	}
+	if !strings.Contains(text, `name="`+dj24Hour+`"`) {
+		if t, ok := djPref(text, "boolean", dj24Hour, `<boolean name="`+dj24Hour+`" value="true" />`); ok {
 			text = t
 		}
 	}
@@ -629,7 +677,7 @@ func moveInto(src, dst string, owner fsx.Owner) error {
 func (s *Setup) djWidgetsAtEnd() {
 	// once: a shortcut the user removes later stays removed
 	done := s.state("daijishou-widgets.done")
-	if sys.Exists(done) || !sys.Exists(s.djSeeded()) || s.djRunning() {
+	if !s.djBundled() || sys.Exists(done) || !sys.Exists(s.djSeeded()) || s.djRunning() {
 		return
 	}
 	defer fsx.Touch(done)
@@ -719,7 +767,7 @@ func (s *Setup) goHome() {
 // schema was taken from.
 func (s *Setup) SeedDaijishou() {
 	schema := s.Base + "/daijishou/schema.sql"
-	if !sys.IsFile(s.djSeed()) || !sys.IsFile(schema) {
+	if !s.djBundled() || !sys.IsFile(s.djSeed()) || !sys.IsFile(schema) {
 		return
 	}
 	if sys.Exists(s.djDone()) && s.djSettled() {
@@ -1029,7 +1077,7 @@ func djHintText(added []string, total int) string {
 // keeps its settings in memory while it runs, so it's
 // restarted around the change. persist.andr36oid.daijishou_autosync=0 turns this off.
 func (s *Setup) DJNewGames() {
-	if !sys.IsFile(s.djSeeded()) || s.easyroms == "" {
+	if !s.djBundled() || !sys.IsFile(s.djSeeded()) || s.easyroms == "" {
 		return
 	}
 	if s.Props.Get("persist.andr36oid.daijishou_autosync") == "0" {

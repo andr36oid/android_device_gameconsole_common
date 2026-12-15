@@ -54,7 +54,7 @@ Release/update additions (broker owns global storage/operation/BOOT locks):
   release-manifest IMAGE UUID BUILD OUTPUT
                               pin minimal release JSON from a completed file
   partition-plan IMAGE UUID DISK PART SYS BUILD MANIFEST
-                              pin release + same-card DARKOS geometry; fits=0
+                              pin release + same-card LINUX geometry; fits=0
                               is a file fallback, never a target write
   partition-target DISK PART SYS
                               fresh GUID/family/first/capacity identity
@@ -77,7 +77,7 @@ Release/update additions (broker owns global storage/operation/BOOT locks):
   release-partial-info REQUEST JOB PARTIAL
                               identify a fully written transaction partial by SHA
 
-The production helper accepts only the explicit boot-card DARKOS block node
+The production helper accepts only the explicit boot-card LINUX block node
 after GPT/sysfs identity and geometry checks. A36_PARTITION_FIXTURE permits sparse
 regular fixtures only in host-test binaries; it is never in the shipped build.
 Guarded partitions are ineligible even with an unchanged EROFS UUID or old cache.

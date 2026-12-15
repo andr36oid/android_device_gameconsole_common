@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_title">مەسىلە دوكلاتى</string>
+    <string name="report_summary">كاشىلا دوكلاتى بىلەن يوللاش ئۈچۈن خاتىرىلەرنى SD كارتىغا ساقلا</string>
+    <string name="intro">مەسىلە كۆرۈلدىمۇ؟ دوكلاتنى ساقلاپ، مەسىلىنى بىزگە ئېيتقاندا قوشۇپ يوللاڭ. ئۇنىڭدا ھازىرقى ۋە ئالدىنقى قوزغىلىشتىكى سىستېما خاتىرىسى، كاشىلا دوكلاتى ۋە بۇ ئۈسكۈنە ھەققىدە ئۇچۇر بار. تەخمىنەن بىر مىنۇت كېتىدۇ.\n\nبۇ يەرگە كىرەلمىدىڭىزمۇ، مەسىلەن دەسلەپكى تەڭشەشتە؟ خالىغان ئېكراندا A، B، X ۋە Y نى بىللە 10 سېكۇنت بېسىپ تۇرۇڭ.</string>
+    <string name="note_title">قانداق مەسىلە بولدى؟</string>
+    <string name="note_hint">ئىختىيارىي. نېمە قىلىۋاتاتتىڭىز، نېمە بولدى؟</string>
+    <string name="note_dialog">مەسىلىنى يېزىڭ. بۇ دوكلاتقا قوشۇلىدۇ.</string>
+    <string name="save_title">دوكلاتنى ساقلا</string>
+    <string name="save_summary">EASYROMS دىكى andr36oid-reports قىسقۇچىغا ساقلىنىدۇ</string>
+    <string name="save_running">%1$s ساقلىنىۋاتىدۇ (%3$d باسقۇچنىڭ %2$d-سى)</string>
+    <string name="save_done">ساقلاندى: %1$s</string>
+    <string name="save_done_toast">دوكلات %1$s غا ساقلاندى</string>
+    <string name="save_failed">ساقلانمىدى. %1$s</string>
+    <string name="error_no_storage">ساقلاشقا EASYROMS رايونىمۇ، ئىچكى Download قىسقۇچىمۇ يوق.</string>
+    <string name="error_cant_write">ھۆججەت يېزىلمىدى. كارتا توشۇپ قالدىمۇ؟</string>
+    <string name="error_stopped">دوكلات پۈتمەي تۇرۇپ توختىدى.</string>
+    <string name="error_start">دوكلاتنى باشلىغىلى بولمىدى.</string>
+    <string name="step_system">سىستېما ئۇچۇرى</string>
+    <string name="step_logcat">Android خاتىرىسى</string>
+    <string name="step_kernel">يادرو خاتىرىسى</string>
+    <string name="step_crashes">كاشىلا دوكلاتلىرى</string>
+    <string name="step_power">توكدان ۋە ئۇيقۇ ئۇچۇرى</string>
+    <string name="step_devices">ئۈسكۈنىلەر ۋە ئۇلىنىشلار</string>
+    <string name="step_apps">ئەپلەر تىزىملىكى</string>
+    <string name="step_saving">ھۆججەت</string>
+    <string name="last_start_title">ئالدىنقى قوزغىلىش خاتىرىلىرى</string>
+    <string name="last_start_crash">ئالدىنقى قېتىم سىستېما كاشىلىسى بىلەن توختىدى. خاتىرىسى ساقلانغان ۋە دوكلاتقا قوشۇلىدۇ.</string>
+    <string name="last_start_kept">ساقلانغان، دوكلاتقا قوشۇلىدۇ.</string>
+    <string name="last_start_none">يوق. پەقەت قايتا قوزغاتقاندا ساقلىنىدۇ. ئۈسكۈنە ئۆچۈرۈلسە ياكى توك تۈگىسە ساقلانمايدۇ.</string>
+    <string name="privacy">دوكلاتتا ئەپلەر تىزىملىكى ۋە Wi-Fi تورلىرى بىلەن Bluetooth ئۈسكۈنىلىرىنىڭ نامى بولۇشى مۇمكىن. ئويۇن ۋە ھۆججەتلىرىڭىز كىرمەيدۇ. ئاشكارا يوللاشتىن بۇرۇن قاراپ چىقىڭ.</string>
+    <string name="channel_name">مەسىلە دوكلاتلىرى</string>
+    <string name="crash_title">خاتالىقتىن كېيىن ئۈسكۈنە قايتا قوزغالدى</string>
+    <string name="crash_text">خاتىرىلەر تېخى بار چاغدا مەسىلە دوكلاتىنى ساقلاپ، نېمە بولغانلىقىنى يېزىپ قوشۇپ يوللاڭ.</string>
+    <string name="crash_action">دوكلاتنى ساقلا</string>
+    <string name="qr_title">QR كود بىلەن كۆرسىتىش</string>
+    <string name="qr_summary">تېلېفون كامېراسى ئۈچۈن ئەڭ مۇھىم ئۇچۇرلار: قۇرۇلما، كونسول ۋە ئاخىرقى بۇزۇلۇش</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">ئاخىرقى بۇزۇلۇشلار</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">بۇزۇلۇش خاتىرىسى، tombstone ھۆججىتى ۋە ژۇرنال پارچىلىرى</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">ئاخىرقى 7 كۈن ئىچىدە ھېچقانداق بۇزۇلۇش خاتىرىلەنمىدى.</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">بۇ بۇزۇلۇش خاتىرىسى ھازىر ئىشلەتكىلى بولمايدۇ.</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">QR كودىنى كۆرسىتىش</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">قوزغىلىش ۋاقتى</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">تۇنجى قوزغىلىش ۋاقتى ئۆلچىنىۋاتىدۇ.</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s %2$.1f سېكۇنتتا قوزغالدى.</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s %2$.1f سېكۇنتتا قوزغالدى. ئاخىرقى ئوتتۇرىچە قىممەت: %3$.1f سېكۇنت.</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">قوزغىلىش ئاستا. %1$s %2$.1f سېكۇنت ئالدى. ئاخىرقى ئوتتۇرىچە قىممەت: %3$.1f سېكۇنت.</string>
+</resources>

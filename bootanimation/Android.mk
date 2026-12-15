@@ -42,6 +42,7 @@ $(ANDR36OID_BOOTANIMATION): PRIVATE_PATH := $(LOCAL_PATH)
 $(ANDR36OID_BOOTANIMATION): PRIVATE_OVERLAY := $(ANDR36OID_OVERLAY)
 $(ANDR36OID_BOOTANIMATION): $(LOCAL_PATH)/gen-bootanimation.sh \
 		$(LOCAL_PATH)/bootanimation.tar \
+		$(LOCAL_PATH)/boot-sound.wav \
 		$(LOCAL_PATH)/desc.txt \
 		$(ANDR36OID_OVERLAY) \
 		$(SOONG_ZIP)
@@ -52,4 +53,5 @@ $(ANDR36OID_BOOTANIMATION): $(LOCAL_PATH)/gen-bootanimation.sh \
 		$(PRIVATE_OVERLAY) \
 		prebuilts/tools-lineage/$(HOST_OS)-x86/bin/mogrify \
 		$(SOONG_ZIP) \
-		$(TARGET_SCREEN_HEIGHT) $(TARGET_SCREEN_WIDTH)
+		$(TARGET_SCREEN_HEIGHT) $(TARGET_SCREEN_WIDTH) \
+		$(PRIVATE_PATH)/boot-sound.wav

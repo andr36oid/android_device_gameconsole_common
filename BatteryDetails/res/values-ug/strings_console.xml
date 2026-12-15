@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_current">توك قاچىلاش ئېقىمى</string>
+    <string name="cx_deep">چوڭقۇر ئۇيقۇ</string>
+    <string name="cx_capacity">سىغىم سىنىقى</string>
+    <string name="cx_health">توكدان ساغلاملىقى</string>
+    <string name="cx_not_measured">ئۆلچەنمىگەن</string>
+    <string name="cx_measuring">ئۆلچەۋاتىدۇ</string>
+    <string name="cx_waiting">ئاۋۋال توك قاچىلاڭ</string>
+    <string name="cx_failed">ئۈزۈلدى</string>
+    <string name="cx_health_worn">%1$d %% - ئىشلىتىلىپ ئەسكىرىگەن، تېزدىن ئالماشتۇرۇڭ</string>
+</resources>

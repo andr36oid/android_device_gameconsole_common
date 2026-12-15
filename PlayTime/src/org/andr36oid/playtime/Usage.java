@@ -37,6 +37,7 @@ final class Usage {
     private final PackageManager mPm;
     private long mWeekStart;
     private long mNow;
+    private boolean todayBoundaryKnown;
 
     private Usage(Context context) {
         mPm = context.getPackageManager();
@@ -51,10 +52,21 @@ final class Usage {
     }
 
     /** Reads the last seven days. Takes a moment, don't call it on the main thread. */
-    static Usage load(Context context) {
+    static Usage load(Context context) { return load(context, System.currentTimeMillis()); }
+
+    static Usage load(Context context, long now) {
         final Usage usage = new Usage(context);
-        usage.compute(context.getSystemService(UsageStatsManager.class));
+        usage.compute(context.getSystemService(UsageStatsManager.class), false, now);
         return usage;
+    }
+
+    /** Today only; retain the existing full-history result when the boundary is ambiguous. */
+    static long todayMs(Context context) { return todayMs(context, System.currentTimeMillis()); }
+
+    static long todayMs(Context context, long now) {
+        Usage recent = new Usage(context);
+        recent.compute(context.getSystemService(UsageStatsManager.class), true, now);
+        return recent.todayBoundaryKnown ? recent.todayMs() : load(context, now).todayMs();
     }
 
     /** The apps with any play time, most played first. */
@@ -68,8 +80,8 @@ final class Usage {
         return dayMs[DAYS - 1];
     }
 
-    private void compute(UsageStatsManager usm) {
-        mNow = System.currentTimeMillis();
+    private void compute(UsageStatsManager usm, boolean todayOnly, long now) {
+        mNow = now;
         final Calendar day = Calendar.getInstance();
         day.setTimeInMillis(mNow);
         day.set(Calendar.HOUR_OF_DAY, 0);
@@ -84,7 +96,7 @@ final class Usage {
         mWeekStart = dayStart[0];
 
         // Start a day early to catch an app that was already open when the week began.
-        final UsageEvents events = usm.queryEvents(mWeekStart - 24 * 3600 * 1000L, mNow);
+        final UsageEvents events = usm.queryEvents(todayOnly ? dayStart[DAYS - 2] : mWeekStart - 24 * 3600 * 1000L, mNow);
         if (events == null) {
             return;
         }
@@ -93,8 +105,15 @@ final class Usage {
         String resumedClass = null;
         boolean screenOn = true;
         long since = 0;
+        boolean activityKnown = false, screenKnown = false;
         while (events.getNextEvent(event)) {
             final long time = event.getTimeStamp();
+            if (todayOnly && time < dayStart[DAYS - 1]) {
+                int type = event.getEventType();
+                if (type == UsageEvents.Event.ACTIVITY_RESUMED) activityKnown = true;
+                if (type == UsageEvents.Event.SCREEN_INTERACTIVE || type == UsageEvents.Event.SCREEN_NON_INTERACTIVE) screenKnown = true;
+                if (type == UsageEvents.Event.DEVICE_STARTUP || type == UsageEvents.Event.DEVICE_SHUTDOWN) activityKnown = screenKnown = true;
+            }
             switch (event.getEventType()) {
                 case UsageEvents.Event.ACTIVITY_RESUMED:
                     count(resumedPackage, screenOn, since, time);
@@ -136,6 +155,7 @@ final class Usage {
             }
         }
         count(resumedPackage, screenOn, since, mNow);
+        todayBoundaryKnown = activityKnown && screenKnown;
     }
 
     /** Adds [from, to) to the app, split over the days it covers. */

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sleep_title">Унтах</string>
+    <string name="deep_sleep">Гүн нойр</string>
+    <string name="deep_sleep_on">Асаалттай: дэлгэц унтарсан үед хамгийн бага цэнэг зарцуулна. Консол заримдаа нойрноос сэрэхгүй байвал унтраана уу.</string>
+    <string name="deep_sleep_off">Унтраалттай: дэлгэц унтрахад консол хөнгөн унтана. Цэнэг арай хурдан дуусна.</string>
+</resources>

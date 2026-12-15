@@ -1,0 +1,13 @@
+ <resources>
+ <string name="cx_last_saved_short">Kaydedildi %1$s</string>
+ <string name="cx_failed_short">Başarısız</string>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_report">Sorun raporu</string>
+    <string name="cx_collecting">Bilgi toplanıyor</string>
+    <string name="cx_saved">Rapor kaydedildi</string>
+    <string name="cx_failed">Son rapor başarısız</string>
+    <string name="cx_none">Henüz rapor yok</string>
+    <string name="cx_last_saved">Son kayıt: %1$s</string>
+</resources>

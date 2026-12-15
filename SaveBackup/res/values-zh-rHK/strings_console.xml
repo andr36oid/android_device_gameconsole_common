@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_both_short">內部 + 記憶卡</string>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_working">正在備份</string>
+    <string name="cx_never">尚未有備份</string>
+    <string name="cx_backup">存檔備份</string>
+    <string name="cx_target">備份位置</string>
+    <string name="cx_both">內部儲存空間及記憶卡</string>
+    <string name="cx_card">遊戲記憶卡</string>
+    <string name="cx_usb">USB 儲存裝置</string>
+    <string name="cx_internal">內部儲存空間</string>
+    <string name="cx_last_today">上次：今日 %1$s</string>
+    <string name="cx_last_date">上次：%1$s %2$s</string>
+</resources>

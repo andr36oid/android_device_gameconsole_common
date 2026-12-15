@@ -1,0 +1,14 @@
+// Settings > Storage > Network folder: a folder shared by a PC or NAS as "Network" in the
+// internal storage. Nothing runs and no kernel module is loaded until it is connected.
+android_app {
+    name: "NetworkFolder",
+    static_libs: ["andr36oid-hint-bar"],
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    certificate: "platform",
+    platform_apis: true,
+    required: ["andr36oid-netfolder", "andr36oid-smbd"],
+    optimize: {
+        enabled: false,
+    },
+}

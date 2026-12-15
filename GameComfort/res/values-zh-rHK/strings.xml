@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">遊戲輔助</string>
+    <!-- Low battery warning, Settings > Battery -->
+    <string name="warning_title">低電量警告</string>
+    <string name="warning_summary">在遊戲畫面提示電量不足，讓您及時存檔</string>
+    <string name="warning_when">提醒電量</string>
+    <string-array name="warning_entries">
+        <item>關閉</item>
+        <item>30%、20%、15% 和 5%</item>
+        <item>15% 和 5%</item>
+        <item>只在 5%</item>
+    </string-array>
+    <string name="warning_preview">顯示測試提示</string>
+    <string name="warning_about">全螢幕遊戲期間，Android 的低電量通知容易被忽略。掌機由電池供電時，每到一個指定電量，螢幕頂部便會短暫顯示提示，不影響遊戲的按鍵操作。\n\n電池耗盡時掌機會自動關機，未存檔的進度將會遺失。</string>
+    <!-- The banner on top of the game -->
+    <string name="banner_charge_text">電量 <xliff:g id="percent">%1$d</xliff:g>%% - 請盡快接駁充電器</string>
+    <string name="banner_text">電量 <xliff:g id="percent">%1$d</xliff:g>%% - 請立即存檔</string>
+    <!-- Game mode, Settings home page and Quick Settings tile -->
+    <string name="game_mode_title">遊戲模式</string>
+    <string name="game_mode_summary">遊戲期間開啟「請勿騷擾」並阻止彈出通知</string>
+    <string name="game_mode_now">遊戲模式</string>
+    <string name="game_mode_now_summary">開啟「請勿騷擾」（只允許優先通知），並阻止通知在遊戲畫面上彈出</string>
+    <string name="game_mode_automatic">自動開啟</string>
+    <string name="game_mode_automatic_summary">開啟遊戲或模擬器時啟用，離開時關閉</string>
+    <string name="game_mode_profile">遊戲時的效能模式</string>
+    <string-array name="game_mode_profile_entries">
+        <item>維持不變</item>
+        <item>效能</item>
+        <item>平衡</item>
+        <item>省電</item>
+    </string-array>
+    <string name="game_mode_about">遊戲模式結束後，「請勿騷擾」和彈出通知會恢復原有狀態。如果您在期間自行變更「請勿騷擾」，變更會保留。\n\n自行標示為遊戲的應用程式，以及 RetroArch、PPSSPP 等常用模擬器，都視作遊戲。\n\n原有的效能模式也會恢復，在遊戲期間自行更改的模式則會保留。\n\n要調整可接收哪些通知，請到「設定」&gt;「音效」&gt;「請勿騷擾」。</string>
+    <string name="tile_on">開啟</string>
+    <string name="tile_off">關閉</string>
+    <string name="tile_automatic">自動</string>
+    <plurals name="close_apps_done">
+        <item quantity="other">已關閉 <xliff:g id="count" example="3">%d</xliff:g> 個背景應用程式</item>
+    </plurals>
+    <string name="warning_last_summary">開啟低電量警告後，此提示必定會顯示，而且顯示較久，因為掌機即將自動關機。</string>
+    <string name="banner_last_text">電量 <xliff:g id="percent">%1$d</xliff:g>%% - 請立即存檔。掌機即將自動關機。</string>
+    <string name="game_mode_steady_memory_summary">遊戲期間讓記憶體維持全速，避免頻率在中途變動，耗電量會稍高。</string>
+    <string name="continue_title">繼續</string>
+    <string name="continue_tile_none">尚未玩過遊戲</string>
+    <string name="continue_category">繼續遊戲</string>
+    <string name="continue_now">繼續：<xliff:g id="game">%1$s</xliff:g></string>
+    <string name="continue_now_none">尚未玩過遊戲</string>
+    <string name="continue_now_retroarch">RetroArch，<xliff:g id="core">%1$s</xliff:g></string>
+    <string name="continue_now_ppsspp">PPSSPP</string>
+    <string name="continue_now_app">Android 遊戲</string>
+    <string name="continue_on_boot">重新啟動後再次開啟</string>
+    <string name="continue_on_boot_summary">如果關機或電池耗盡時仍有遊戲在運行，遊戲會在主畫面出現約 10 秒後重新開啟</string>
+    <string name="continue_about">可透過「快速設定」的「繼續」圖塊、FN + A 或電源選單，一按便返回上次玩的遊戲。\n\n遊戲仍在運行時，會返回離開時的畫面。否則，RetroArch 和 PPSSPP 會重新啟動同一遊戲，RetroArch 也會採用同一核心。其他遊戲則會重新開啟。\n\n您會從遊戲最近的存檔繼續。存檔有變更時，RetroArch 每 10 秒寫入一次。即時存檔不會自動載入或寫入。如果最新的即時存檔比遊戲存檔新，畫面會提示您。</string>
+    <string name="continue_nothing">沒有可繼續的遊戲</string>
+    <string name="continue_game_missing">找不到 <xliff:g id="game">%1$s</xliff:g> 的遊戲檔案。插入 SD 記憶卡了嗎？</string>
+    <string name="continue_core_missing">已移除 <xliff:g id="game">%1$s</xliff:g> 所需的 RetroArch 核心</string>
+    <string name="continue_failed">無法啟動 <xliff:g id="game">%1$s</xliff:g></string>
+    <string name="continue_starting">正在繼續 <xliff:g id="game">%1$s</xliff:g></string>
+    <string name="continue_state_hint">正在繼續 <xliff:g id="game">%1$s</xliff:g>。最新的即時存檔（<xliff:g id="slot">%2$s</xliff:g>）比遊戲存檔新。要使用它，請在 RetroArch 選單（Select + X）載入。</string>
+    <string name="continue_slot">存檔位置 <xliff:g id="slot">%1$d</xliff:g></string>
+    <string name="continue_slot_auto">自動存檔</string>
+    <string name="app_brightness_title">應用程式亮度</string>
+    <string name="app_brightness_summary">記住各應用程式的手動亮度</string>
+    <string name="app_brightness_enabled">使用應用程式亮度</string>
+    <string name="app_brightness_about">請在下方選取應用程式。亮度設定只在手動模式套用。離開應用程式時會恢復原本的亮度，除非您曾手動調整滑桿。調整滑桿後，規則會暫停，直至離開已設定的應用程式。\n\n自行控制視窗亮度的應用程式會略過。系統會在切換工作時檢查，如之後只有視窗亮度改變，可能要到下次切換工作才會偵測到。無法檢查視窗亮度時會略過規則。遊戲子系統啟動畫面及客體系統控制工作階段期間，規則會暫停。</string>
+    <string name="ra_repair_summary">選擇修復項目、預覽變更並保留備份</string>
+    <string name="ra_repair_about">在下方選擇要套用的修復項目。預設全選，請取消勾選想保留原設定的項目。存檔、按鍵對應及遊戲庫項目均會保留。個別遊戲的覆寫設定亦會保留，可能仍會啟用有關功能。FPS 未必會提升。請先離開 RetroArch。</string>
+    <string name="ra_repair_shader">關閉全域着色器</string>
+    <string name="ra_repair_shader_about">從主要設定移除掃描線等螢幕效果，以減少圖像處理。遊戲將不再顯示此類效果，除非覆寫設定有啟用。</string>
+    <string name="ra_repair_preemptive">關閉全域 Preemptive Frames</string>
+    <string name="ra_repair_preemptive_about">關閉主要設定的額外畫面處理，以減輕處理器負荷。由於減少輸入延遲的功能已關閉，操作反應可能稍慢。</string>
+    <string name="ra_repair_gambatte">修復 Gambatte 核心的覆寫設定</string>
+    <string name="ra_repair_gambatte_about">關閉現有 Game Boy / Game Boy Color 核心設定的着色器和 Preemptive Frames。可減輕圖像和處理器負荷，但會失去螢幕效果以及減少輸入延遲的功能。若沒有覆寫設定，亦不會建立。</string>
+    <string name="ra_repair_nestopia">修復 Nestopia 核心的覆寫設定</string>
+    <string name="ra_repair_nestopia_about">關閉現有 Nestopia NES 核心設定的着色器和 Preemptive Frames。可減輕圖像和處理器負荷，但會失去螢幕效果以及減少輸入延遲的功能。若沒有覆寫設定，亦不會建立。</string>
+    <string name="ra_repair_fceumm">修復 FCEUmm 核心的覆寫設定</string>
+    <string name="ra_repair_fceumm_about">關閉現有 FCEUmm NES 核心設定的着色器和 Preemptive Frames。可減輕圖像和處理器負荷，但會失去螢幕效果以及減少輸入延遲的功能。若沒有覆寫設定，亦不會建立。</string>
+    <string name="ra_repair_preview_selected">預覽已選修復項目</string>
+    <string name="ra_repair_preview">預覽變更</string>
+    <string name="ra_repair_preview_body">將變更 %1$d 個設定檔。\n\n已選修復項目：\n%2$s\n\n只會套用這些項目。核心的覆寫設定可能優先於全域設定。套用前會備份受影響的檔案，個別遊戲的覆寫設定會保留。不支援自訂覆寫設定的目錄。</string>
+    <string name="ra_repair_apply">套用已選修復項目</string>
+    <string name="ra_repair_restore">還原備份</string>
+    <string name="ra_repair_restore_about">還原修復前儲存的檔案。如果修復後曾編輯這些檔案，便無法還原。請先離開 RetroArch。</string>
+    <string name="ra_repair_wait">正在等待設定程序。 請保持 RetroArch 關閉。</string>
+    <string name="ra_repair_ready">預覽已就緒。取消便會保留原有設定。</string>
+    <string name="ra_repair_applied">已套用所選修復項目。可用「還原備份」復原。</string>
+    <string name="ra_repair_restored">已還原備份。</string>
+    <string name="ra_repair_unchanged">所選修復項目無需變更。現有備份已保留。</string>
+    <string name="ra_repair_busy">RetroArch 正在運行。請正常離開程式後再試。</string>
+    <string name="ra_repair_backup">已有備份。請先還原備份，再進行其他修復。</string>
+    <string name="ra_repair_error">無法完成要求。請確認 RetroArch 有全域設定、採用預設覆寫目錄，並且已關閉。還原時需要現有備份，且修復過的檔案未被修改。寫入失敗前建立的備份可供還原。</string>
+    <string name="ra_repair_timeout">設定程序仍未回應。要求可能仍在等候處理。請保持 RetroArch 關閉，稍後再查看。</string>
+    <string name="warning_last">最後一次警告：3%</string>
+    <string name="game_mode_steady_memory">固定記憶體頻率</string>
+    <string-array name="app_brightness_entries">
+        <item>使用目前亮度</item><item>10%</item><item>25%</item><item>50%</item><item>75%</item><item>100%</item>
+    </string-array>
+    <!-- TODO translate -->
+    <string name="ra_repair_title">RetroArch 效能設定</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">約剩 %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">約 %1$s 後充滿</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">遊戲時關閉 Wi-Fi</string>
+    <string name="wifi_off_in_games_summary">慳電。返回啟動器時 Wi-Fi 會重新開啟；使用 Remote Control、Cast 或熱點期間會維持開啟。</string>
+</resources>

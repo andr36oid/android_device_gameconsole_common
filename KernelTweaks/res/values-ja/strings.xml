@@ -40,7 +40,7 @@
     <string name="kt_cat_power">バッテリーと充電</string>
     <string name="kt_cat_sleep">スリープ</string>
     <string name="kt_cat_storage">SDカード</string>
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · 変更済み、通常は <xliff:g id="default">%2$s</xliff:g></string>
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - 変更済み、通常は <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_cma_default">カーネルの標準 (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size">グラフィックとビデオのメモリ</string>
     <string name="kt_cma_size_what">起動時に、画面、グラフィック、ビデオのデコードのために確保されるメモリ量です（CMA）。残りはアプリが使えます。</string>
@@ -306,7 +306,7 @@
     </plurals>
     <string name="kt_use_none">何も変更していません。すべて標準の状態です</string>
     <string name="kt_use_off">オフ。すべて標準値で動作します。設定はそのまま保存され、再びオンにしたときに使われます。</string>
-    <string name="kt_working">適用中…</string>
+    <string name="kt_working">適用中</string>
     <string name="kt_done">完了</string>
     <string name="kt_unit_percent"><xliff:g id="n">%1$s</xliff:g>%%</string>
     <string name="kt_stick_sens">スティックの感度</string>
@@ -331,7 +331,25 @@
     <string name="kt_no_radios">起動時に無線を無効化</string>
     <string name="kt_no_radios_what">オンにすると、再起動後にUSBアダプターを含むWi-FiとBluetoothのドライバーが読み込まれません。初期値はオフです。</string>
     <string name="kt_no_radios_why">無線を使わない場合や共有USBポートを空ける場合に使います。有効な間はWi-FiとBluetoothを利用できません。変更には再起動が必要です。</string>
+    <string name="kt_ui_vulkan">インターフェースをVulkanで描画</string>
+    <string name="kt_ui_vulkan_what">メニュー、ステータスバー、アプリの画面をOpenGLではなくVulkanで描画します。ゲームとエミュレーターは変わりません。それぞれが自分で選びます。</string>
+    <string name="kt_ui_vulkan_why">スクロールやアニメーションがなめらかに感じられることがあります。メモリを多く使うため、メモリの少ない本体ではバックグラウンドのアプリが早く閉じられることがあります。画面がちらつく、またはアプリが閉じやすくなった場合はオフにしてください。</string>
+    <string name="kt_ui_vulkan_confirm">システムのインターフェースを今から再起動します。画面が一瞬黒くなり、元に戻ります。開いているアプリは起動し直すまで以前の方法で描画し、本体を再起動するとすべてが新しい方法になります。\n\nVulkanでの描画はメモリを多く使います。</string>
     <string name="kt_app_compile">充電中にアプリを高速化</string>
     <string name="kt_app_compile_what">コンソールを充電器につないで使っていない間に、使用するアプリを準備して起動を速くします。数分かかり、1日に1回ほど実行されます。</string>
     <string name="kt_app_compile_why">アプリが最大で3分の1速く開きます。充電中にコンソールが忙しくなったり熱くなったりする場合はオフにしてください。</string>
+    <string name="kt_gpu_poll">グラフィック速度の確認</string>
+    <string name="kt_gpu_poll_what">グラフィックチップが負荷を確認し、速度を上げ下げする頻度です。</string>
+    <string name="kt_gpu_poll_why">短くすると、静かな場面が忙しくなったときにグラフィックチップが早く最大速度に達するため、その瞬間の遅いフレームが減ります。プロセッサー時間をほんの少し使います。パフォーマンスプロファイルがグラフィックチップを最大速度に固定している間は何も変わりません。</string>
+    <string name="kt_boot_ram_oc">起動中のメモリを高速化</string>
+    <string name="kt_boot_ram_oc_summary">Androidが起動するまでメモリを928 MHzで動かし、起動が約3秒早くなります。次回の起動から有効です。</string>
+    <string name="kt_boot_ram_oc_failed">起動が完了しなかったためオフにしました。ここでもう一度試せます。</string>
+    <string name="kt_boot_ram_oc_warning">すべてのコンソールがこの速度のメモリに対応するわけではありません。起動中にクラッシュしたり、データが壊れたりすることがあります。起動が完了しない場合、コンソールが自動でオフにします。</string>
+    <string name="kt_spk_amp">スピーカーアンプ</string>
+    <string name="kt_spk_amp_auto">コンソールのファイルに従う</string>
+    <string name="kt_spk_amp_builtin">内蔵</string>
+    <string name="kt_spk_amp_external">外付け</string>
+    <string name="kt_spk_amp_what">スピーカーを鳴らすアンプです。音声チップ内蔵のものか、基板上の別のアンプかを選びます。</string>
+    <string name="kt_spk_amp_why">見た目が同じクローン基板でも、ここが異なることがあります。ヘッドホンは使えるのにスピーカーが無音で、上のヘッドホン設定をどちらにしても直らない場合は、もう一方のアンプを試してください。次の音から有効です。</string>
+    <string name="kt_axis_flipped">反転</string>
 </resources>

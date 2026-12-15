@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">觸控對應</string>
+    <string name="settings_summary">用按鍵玩觸控遊戲，可按應用程式設定</string>
+    <!-- Settings > Touch controls -->
+    <string name="settings_intro">有些遊戲只能用觸控螢幕操作，您可為這類遊戲設定專用配置，讓按鍵或搖桿觸碰畫面指定位置。遊戲在前景運行時會自動套用配置，其他應用程式仍使用原有按鍵。</string>
+    <string name="settings_apps">已設定觸控對應的應用程式</string>
+    <string name="settings_add">加入應用程式</string>
+    <string name="settings_add_summary">選擇遊戲後，遊戲會啟動，畫面上會開啟編輯器</string>
+    <string name="settings_add_none">所有應用程式都已有觸控對應</string>
+    <string name="settings_how">使用方法</string>
+    <string name="settings_shortcut_title">遊戲期間編輯：FN + L1</string>
+    <string name="settings_shortcut_summary">在遊戲中按住 FN 再按 L1，畫面上會開啟編輯器。單按 FN 仍會返回主畫面。</string>
+    <string name="settings_help_summary">編輯器中各按鍵的功能</string>
+    <!-- Summary of an app in the list; %1$s is e.g. "5 controls" -->
+    <string name="profile_on">開啟 · <xliff:g id="count">%1$s</xliff:g></string>
+    <string name="profile_off">關閉 · <xliff:g id="count">%1$s</xliff:g></string>
+    <string name="profile_empty">尚未有控制項</string>
+    <string name="profile_unreadable">無法讀取，請重新編輯</string>
+    <plurals name="control_count">
+        <item quantity="other"><xliff:g id="n">%d</xliff:g> 個控制項</item>
+    </plurals>
+    <!-- One app's page -->
+    <string name="profile_enabled">使用觸控對應</string>
+    <string name="profile_enabled_summary">此應用程式在前景運行時生效</string>
+    <string name="profile_hints">在螢幕顯示按鍵</string>
+    <string name="profile_hints_summary">在各按鍵對應的觸控位置顯示半透明標籤</string>
+    <string name="profile_edit">編輯配置</string>
+    <string name="profile_edit_summary">啟動 <xliff:g id="app">%1$s</xliff:g> 後，在其畫面上開啟編輯器</string>
+    <string name="profile_edit_starting">正在啟動應用程式，稍後會開啟編輯器。</string>
+    <string name="profile_cant_start">無法從這裏啟動此應用程式。請先開啟程式，再按 FN + L1。</string>
+    <string name="profile_controls">控制項</string>
+    <string name="profile_delete">刪除觸控對應</string>
+    <string name="profile_delete_message">會移除此應用程式的配置，程式將改用原有按鍵。</string>
+    <string name="profile_delete_confirm">刪除</string>
+    <!-- FN + L1 where there is nothing to edit -->
+    <string name="edit_needs_app">先開啟遊戲，再按 FN + L1 設定觸控對應。</string>
+    <!-- Editor -->
+    <string name="editor_title">觸控對應：<xliff:g id="app">%1$s</xliff:g></string>
+    <string name="editor_layer_normal">一般按鍵</string>
+    <string name="editor_layer_shift">按住 <xliff:g id="button">%1$s</xliff:g> 時</string>
+    <string name="editor_profile_off">已關閉</string>
+    <string name="editor_saved">已儲存 <xliff:g id="app">%1$s</xliff:g> 的觸控對應</string>
+    <string name="editor_save_failed">無法儲存，請再試一次。</string>
+    <string name="editor_deleted">已刪除</string>
+    <string name="editor_cancelled">已取消</string>
+    <string name="editor_no_shift">尚未設定 Shift 鍵。請按 Select，再選「Shift 鍵」。</string>
+    <string name="editor_is_shift"><xliff:g id="button">%1$s</xliff:g> 已用作 Shift 鍵，請按另一個鍵。</string>
+    <string name="editor_replaced">已移除 <xliff:g id="input">%1$s</xliff:g> 原有的控制項。</string>
+    <string name="editor_replaced_dpad">方向鍵搖桿已移除。各方向鍵現已分開操作。</string>
+    <string name="editor_replaced_dpad_buttons">已移除個別方向鍵的控制項，方向鍵現可用作搖桿。</string>
+    <string name="editor_unsaved_title">要儲存變更？</string>
+    <string name="editor_unsaved_message">配置已變更，尚未儲存。</string>
+    <string name="editor_save">儲存</string>
+    <string name="editor_discard">不儲存</string>
+    <string name="editor_keep_editing">繼續編輯</string>
+    <!-- Bottom strip of the editor: what each button does right now -->
+    <string name="hint_add">在此加入</string>
+    <string name="hint_change">更改</string>
+    <string name="hint_delete">刪除</string>
+    <string name="hint_size">大小</string>
+    <string name="hint_next">下一個</string>
+    <string name="hint_layer">Shift 層</string>
+    <string name="hint_options">選項</string>
+    <string name="hint_save">儲存</string>
+    <string name="hint_close">關閉</string>
+    <string name="hint_move">移動</string>
+    <string name="hint_place">放置</string>
+    <string name="hint_cancel">取消</string>
+    <string name="hint_hold_cancel">按住取消</string>
+    <!-- Waiting for a button or stick; %1$s is a control type in lower case, e.g. "tap" -->
+    <string name="capture_button">請按下要用於「<xliff:g id="type">%1$s</xliff:g>」控制項的按鍵</string>
+    <string name="capture_button_cancel">可按任何按鍵（包括 B），或將搖桿推向一個方向。按住 B 取消。</string>
+    <string name="capture_stick">請推動要用於「<xliff:g id="type">%1$s</xliff:g>」控制項的搖桿</string>
+    <string name="capture_stick_detail">推動左搖桿或右搖桿，或按方向鍵</string>
+    <!-- Menus -->
+    <string name="editor_add_title">在此加入控制項</string>
+    <string name="editor_control_title">此控制項</string>
+    <string name="editor_menu_move">移動</string>
+    <string name="editor_menu_button">按鍵：<xliff:g id="button">%1$s</xliff:g></string>
+    <string name="editor_menu_stick">搖桿：<xliff:g id="stick">%1$s</xliff:g></string>
+    <string name="editor_menu_type">類型：<xliff:g id="type">%1$s</xliff:g></string>
+    <string name="editor_menu_direction">方向：<xliff:g id="direction">%1$s</xliff:g></string>
+    <string name="editor_menu_speed">速度：<xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="editor_menu_delete">刪除</string>
+    <string name="editor_type_title">控制項類型</string>
+    <string name="editor_direction_title">滑動方向</string>
+    <string name="editor_speed_title">轉動視角的速度</string>
+    <string name="percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="type_tap">點按</string>
+    <string name="type_hold">按住</string>
+    <string name="type_joystick">搖桿</string>
+    <string name="type_camera">轉動視角</string>
+    <string name="type_swipe">滑動</string>
+    <string name="type_tap_long">點按：按下按鍵時模擬短按</string>
+    <string name="type_hold_long">按住：按住按鍵時持續觸碰螢幕</string>
+    <string name="type_joystick_long">搖桿：用搖桿或方向鍵模擬手指在此位置周圍拖曳</string>
+    <string name="type_camera_long">轉動視角：用搖桿在此區域內滑動，以轉動視角或瞄準</string>
+    <string name="type_swipe_long">滑動：按下按鍵時，從這裏快速滑動</string>
+    <string name="direction_up">上</string>
+    <string name="direction_down">下</string>
+    <string name="direction_left">左</string>
+    <string name="direction_right">右</string>
+    <string name="direction_up_left">左上</string>
+    <string name="direction_up_right">右上</string>
+    <string name="direction_down_left">左下</string>
+    <string name="direction_down_right">右下</string>
+    <string name="direction_degrees"><xliff:g id="degrees">%1$d</xliff:g>°</string>
+    <string name="options_title">選項</string>
+    <string name="options_enabled_on">此應用程式的觸控對應：開啟</string>
+    <string name="options_enabled_off">此應用程式的觸控對應：關閉</string>
+    <string name="options_hints_on">遊戲期間顯示按鍵：開啟</string>
+    <string name="options_hints_off">遊戲期間顯示按鍵：關閉</string>
+    <string name="options_shift">Shift 鍵：<xliff:g id="button">%1$s</xliff:g></string>
+    <string name="options_deadzone">搖桿死區：<xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="options_help">幫助</string>
+    <string name="options_clear">移除所有控制項</string>
+    <string name="options_clear_message">這會移除此應用程式的所有控制項。按 Start 後才會儲存。</string>
+    <string name="options_clear_confirm">移除</string>
+    <string name="shift_title">Shift 鍵</string>
+    <string name="shift_none">無</string>
+    <plurals name="shift_removed">
+        <item quantity="other">已移除使用此按鍵的 <xliff:g id="n">%d</xliff:g> 個控制項</item>
+    </plurals>
+    <string name="deadzone_title">搖桿死區</string>
+    <string name="help_title">編輯器幫助</string>
+    <string name="help_text">用左搖桿或方向鍵移動十字游標。\n\n在空白處按 A 可加入控制項。選擇類型後，按對應的按鍵或推動對應的搖桿。在控制項上按 A 可移動、變更按鍵或刪除。\n\n類型：\n• 點按：短按一下\n• 按住：按住按鍵時持續觸碰螢幕\n• 搖桿：用搖桿或方向鍵模擬手指在此位置周圍拖曳，適用於螢幕搖桿\n• 轉動視角：用搖桿在指定區域滑動，以轉動視角或瞄準\n• 滑動：向一個方向快速滑動\n\n用 L1 和 R1 或右搖桿縮小或放大所選控制項。用 L2 和 R2 跳到另一個控制項。按 X 刪除。\n\n按 Select 再選「Shift 鍵」。按住指定的鍵便可用第二組控制項。按 Y 可在兩組之間切換。\n\nStart 儲存並關閉。B 關閉。FN 直接離開，不會儲存。\n\n沒有對應控制項的按鍵照常運作。FN 和所有 FN 快捷鍵均可使用。</string>
+    <string name="editor_replaced_stick"><xliff:g id="stick">%1$s</xliff:g> 原有的控制項已移除，各方向現可獨立使用。</string>
+    <string name="editor_replaced_stick_directions"><xliff:g id="stick">%1$s</xliff:g> 各方向的控制項已移除，現已改用單一控制項。</string>
+    <string name="touch_overlay_off">觸控對應已停用 - 控制器已恢復</string>
+    <string name="editor_game_keeps_covering">遊戲不斷接管螢幕，編輯器已關閉。未儲存的變更已遺失。</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_apps_title">要安裝的應用程式</string>
+    <string name="setup_apps_body">這些應用程式隨 andr36oid 提供，可直接從記憶卡安裝，不用上網。不需要的項目請取消勾選。</string>
+    <string name="setup_apps_all">全選／全部取消選取</string>
+    <string name="setup_apps_next">安裝</string>
+    <string name="setup_apps_space">這些應用程式暫時佔用 SD 卡上 2 GB 的空間。安裝完成後，下次開機時 Android 就能使用這些空間。未選取的安裝檔也會從卡上移除，請先選好要安裝的項目。</string>
+    <string name="setup_apps_by">作者：%1$s</string>
+</resources>

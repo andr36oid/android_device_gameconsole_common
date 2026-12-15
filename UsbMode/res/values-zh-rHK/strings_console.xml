@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_mode">USB 模式</string>
+    <string name="cx_device">電腦</string>
+    <string name="cx_host">配件</string>
+    <string name="cx_drive">虛擬磁碟</string>
+    <string name="cx_pad">USB 控制器</string>
+    <string name="cx_input">鍵盤和滑鼠</string>
+    <string name="cx_sharing">正在共享</string>
+    <string name="cx_not_sharing">未共享</string>
+</resources>

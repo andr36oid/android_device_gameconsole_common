@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_touch">Dokunmatik kontroller</string>
+    <string name="cx_profile">Uygulama profili</string>
+    <string name="cx_choose_app">Uygulama seçin</string>
+    <plurals name="cx_profiles"><item quantity="one">%d profil</item><item quantity="other">%d profil</item></plurals>
+    <string name="cx_none">Yok</string>
+</resources>

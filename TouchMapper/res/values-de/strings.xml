@@ -143,4 +143,5 @@
     <string name="editor_replaced_stick">Die bisherige gemeinsame Belegung von „<xliff:g id="stick">%1$s</xliff:g>“ wurde entfernt. Die Richtungen sind jetzt einzeln belegt.</string>
     <string name="editor_replaced_stick_directions">Die einzelnen Richtungsbelegungen von „<xliff:g id="stick">%1$s</xliff:g>“ wurden entfernt. Der Stick ist jetzt ein gemeinsames Steuerelement.</string>
     <string name="touch_overlay_off">Touch-Overlay deaktiviert - Gamepad wiederhergestellt</string>
+    <string name="editor_game_keeps_covering">Das Spiel übernimmt immer wieder den Bildschirm. Der Editor wurde geschlossen. Ungespeicherte Änderungen sind weg.</string>
 </resources>

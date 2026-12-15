@@ -36,7 +36,6 @@
     <string name="measure_summary">Mencari tahu seberapa besar kapasitas baterai sebenarnya: isi penuh sekali, lalu main sampai konsol mati</string>
     <string name="measure_how">Ini untuk mencari tahu seberapa besar isi daya baterai yang sebenarnya, supaya persentasenya lebih akurat.\n\n1. Isi daya sampai konsol bilang penuh.\n2. Cabut charger dan pakai konsol seperti biasa sampai mati sendiri. Tidur dan restart tidak masalah, tapi jangan isi daya di tengah jalan.\n3. Isi daya lagi lalu nyalakan. Hasilnya muncul di sini.\n\nNotifikasi menunjukkan sudah sampai mana prosesnya.</string>
     <string name="measure_start">Mulai</string>
-    <string name="measure_limit_on">Batas pengisian aktif, jadi baterai tidak pernah penuh. Matikan batas pengisian dulu.</string>
     <string name="measure_charge">Menunggu: isi penuh dulu, lalu cabut charger</string>
     <string name="measure_unplug">Sudah penuh. Cabut charger untuk mulai</string>
     <string name="measure_running"><xliff:g id="mah">%1$d</xliff:g> mAh terpakai sejauh ini. Terus main sampai konsol mati.</string>
@@ -72,10 +71,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> mnt</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> j <xliff:g id="minutes">%2$d</xliff:g> mnt</string>
     <string name="limit_title">Perawatan baterai</string>
-    <string name="limit_setting">Batas pengisian</string>
-    <string name="limit_off">Nonaktif, isi hingga 100%</string>
-    <string name="limit_choice">Berhenti di <xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="limit_summary_off">Nonaktif. Jika konsol sering dibiarkan terhubung ke pengisi daya, batas pengisian membantu baterai bertahan lebih lama.</string>
-    <string name="limit_summary">Berhenti mengisi di <xliff:g id="limit">%1$d</xliff:g>%% dan mulai lagi di <xliff:g id="resume">%2$d</xliff:g>%%. Di antaranya, konsol mendapat daya dari pengisi daya. Nonaktifkan sebelum perjalanan jauh agar baterai terisi penuh.</string>
-    <string name="status_limit_hold">Terhubung, ditahan pada batas pengisian</string>
 </resources>

@@ -38,7 +38,7 @@
     <string name="pair_summary">Eşleme modundaki bir kontrolcüyü ara</string>
     <string name="bluetooth_off">Bluetooth\'u aç</string>
     <string name="bluetooth_off_summary">Bluetooth kapalı</string>
-    <string name="bluetooth_turning_on">Bluetooth açılıyor…</string>
+    <string name="bluetooth_turning_on">Bluetooth açılıyor</string>
     <string name="bluetooth_missing">Bluetooth yok</string>
     <string name="bluetooth_missing_summary">Bu konsolda Bluetooth yok. Kablosuz kontrolcüler için OTG portuna bir USB Bluetooth adaptörü takın ya da USB oyun kolu kullanın.</string>
     <string name="paired_connected">Eşlendi, bağlı</string>
@@ -51,14 +51,14 @@
     <string name="pair_how_title">Kontrolcüyü eşleme moduna alın</string>
     <string name="pair_how">Xbox: Xbox tuşu hızlı yanıp sönene kadar üstteki küçük eşleme tuşunu basılı tutun.\nPlayStation 4 veya 5: ışık yanıp sönene kadar Share (Create) ve PS tuşlarını basılı tutun.\nSwitch Pro: üstte, USB portunun yanındaki küçük tuşu basılı tutun.\n8BitDo: modu anahtarıyla veya Start + bir tuşla seçin, sonra Pair tuşunu 3 saniye basılı tutun.</string>
     <string name="pair_found_title">Bulunan kontrolcüler</string>
-    <string name="pair_searching">Aranıyor…</string>
+    <string name="pair_searching">Aranıyor</string>
     <string name="pair_search_again">Yeniden ara</string>
     <string name="pair_search_again_summary">Başka bir şey bulunamadı. Yeniden aramak için A\'ya basın.</string>
     <string name="pair_show_all">Tüm Bluetooth cihazlarını göster</string>
     <string name="pair_show_all_summary">Kontrolcü olduğunu bildirmeyen cihazlar da</string>
     <string name="pair_device_summary">Eşlemek için A\'ya basın</string>
-    <string name="pair_pairing">Eşleniyor… Bir soru çıkarsa Eşle\'yi seçin.</string>
-    <string name="pair_connecting">Eşlendi. Bağlanıyor…</string>
+    <string name="pair_pairing">Eşleniyor. Bir soru çıkarsa Eşle\'yi seçin.</string>
+    <string name="pair_connecting">Eşlendi. Bağlanıyor</string>
     <string name="pair_connected">Bağlandı. Kullanıma hazır.</string>
     <string name="pair_failed">Eşleme başarısız oldu. Kontrolcüyü yeniden eşleme moduna alın ve A\'ya basın.</string>
     <string name="pair_no_name">Adsız cihaz (%1$s)</string>

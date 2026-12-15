@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Activado</string>
+    <string name="cx_off">Desactivado</string>
+    <string name="cx_default">Predeterminado</string>
+    <string name="cx_steps">%1$d / %2$d pasos</string>
+    <string name="cx_power_usb">Encendido + USB</string>
+    <string name="cx_power">Botón de encendido</string>
+</resources>

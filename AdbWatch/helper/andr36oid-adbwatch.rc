@@ -1,0 +1,33 @@
+# adbwatch: logs who stopped adb (which also ends Wi-Fi debugging) and brings it back while debugging is on.
+# The log is /data/misc/andr36oid-adbwatch.log. Only after boot: the boot's own adb restarts are not news.
+service andr36oid-adbwatch /system/bin/sh /system/etc/andr36oid-adbwatch.sh
+    user root
+    group root system shell log
+    disabled
+    oneshot
+
+on property:init.svc.adbd=stopped && property:sys.boot_completed=1
+    start andr36oid-adbwatch
+
+# restartlog: Android's core restarting without a reboot; save the logs before they are overwritten.
+service andr36oid-restartlog /system/bin/sh /system/etc/andr36oid-restartlog.sh
+    user root
+    group root system log
+    disabled
+    oneshot
+
+on property:init.svc.zygote=restarting && property:sys.boot_completed=1
+    setprop sys.andr36oid.cardremount_pending 1
+    start andr36oid-restartlog
+
+# cardremount: after a core restart (zygote running again while boot_completed stayed 1), cards left unmountable by
+# their old mounts are mounted again.
+service andr36oid-cardremount /system/bin/sh /system/etc/andr36oid-cardremount.sh
+    user root
+    group root system media_rw sdcard_rw
+    disabled
+    oneshot
+
+on property:init.svc.zygote=running && property:sys.andr36oid.cardremount_pending=1
+    setprop sys.andr36oid.cardremount_pending 0
+    start andr36oid-cardremount

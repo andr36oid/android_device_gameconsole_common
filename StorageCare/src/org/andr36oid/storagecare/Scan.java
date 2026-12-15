@@ -28,9 +28,12 @@ final class Scan {
     static final String SHOTS = "shots";
     static final String APKS = "apks";
     static final String DUPS = "dups";
+    /** Games whose file is not whole (see Broken). */
+    static final String BROKEN = "broken";
 
     /** In the order the page shows them. */
-    static final String[] GROUPS = {STATES, BACKUPS, RACACHE, THUMBS, SHOTS, APKS, DUPS};
+    static final String[] GROUPS = {STATES, BACKUPS, RACACHE, THUMBS, SHOTS, APKS, DUPS,
+        BROKEN};
 
     static final class Item {
         final String group;

@@ -1,0 +1,13 @@
+ <resources>
+ <plurals name="cx_saved_short"><item quantity="one">%d tweak</item><item quantity="other">%d tweaks</item></plurals>
+    <string name="cx_on">Activé</string>
+    <string name="cx_off">Désactivé</string>
+    <string name="cx_default">Par défaut</string>
+    <string name="cx_tweaks">Réglages du noyau</string>
+    <string name="cx_profiles">Profils du noyau</string>
+    <string name="cx_saved">%1$d réglages enregistrés</string>
+    <plurals name="cx_saved"><item quantity="one">%d réglage enregistré</item><item quantity="other">%d réglages enregistrés</item></plurals>
+    <string name="cx_swap_value">%1$s / 200</string>
+    <string name="cx_sdcardfs">Accès rapide (sdcardfs)</string>
+    <string name="cx_fuse">Compatibilité (FUSE)</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Netzwerkordner</string>
+    <string name="app_summary">Ein freigegebener Ordner von deinem PC oder NAS auf dieser Konsole</string>
+    <string name="intro">Der freigegebene Ordner ist für alle Apps im internen Speicher unter „Network“ zu finden. Große Spiele laden über WLAN langsam. Ist der PC aus, bleibt der Ordner leer.</string>
+    <string name="connect">Verbinden</string>
+    <string name="disconnect">Verbindung trennen</string>
+    <string name="state_on">Verbunden</string>
+    <string name="state_off">Nicht verbunden</string>
+    <string name="state_working">Verbindung wird hergestellt</string>
+    <string name="server">PC oder NAS</string>
+    <string name="server_hint">Name oder Adresse, zum Beispiel 192.168.1.20</string>
+    <string name="share">Freigegebener Ordner</string>
+    <string name="share_hint">Name im Netzwerk, zum Beispiel Games</string>
+    <string name="user">Benutzername</string>
+    <string name="user_hint">Leer lassen, wenn jeder den Ordner öffnen darf</string>
+    <string name="password">Passwort</string>
+    <string name="password_set">Festgelegt</string>
+    <string name="at_start">Bei jedem Start verbinden</string>
+    <string name="error_config">Gib zuerst den PC und den freigegebenen Ordner an. Kommas und Anführungszeichen sind darin nicht erlaubt.</string>
+    <string name="error_server">Der PC antwortet nicht. Ist er eingeschaltet, im selben Netzwerk und die Freigabe aktiviert?</string>
+    <string name="error_login">Benutzername oder Passwort falsch</string>
+    <string name="error_share">Es gibt keinen freigegebenen Ordner mit diesem Namen</string>
+    <string name="error_kernel">Dieses System kann keine Netzwerkordner öffnen</string>
+    <string name="drive_category">Diese Konsole für einen PC freigeben</string>
+    <string name="drive">Diese Konsole als Netzlaufwerk</string>
+    <string name="drive_about">Über einen PC, Mac oder ein Smartphone im selben Netzwerk kannst du die Spielekarte und den internen Speicher öffnen. Das braucht etwas Arbeitsspeicher, solange die Funktion aktiv ist.</string>
+    <string name="drive_login">Adresse und Passwort</string>
+    <string name="drive_address">\\\\%1$s (Windows) oder smb://%1$s</string>
+    <string name="drive_no_network">Derzeit kein Netzwerk</string>
+    <string name="drive_user">Benutzername andr36oid, Passwort %1$s. Drücke hier für ein neues Passwort.</string>
+    <string name="drive_new_title">Neues Passwort erstellen?</string>
+    <string name="drive_new_message">Ein PC, Mac oder Handy, das das alte Passwort gespeichert hat, muss sich mit dem neuen noch einmal anmelden.</string>
+    <string name="drive_new_yes">Neues Passwort</string>
+</resources>

@@ -1,5 +1,5 @@
-package: com.example.dpadplayer
-version_code: 15
+package: org.andr36oid.dpadplayer
+version_code: 16
 author: github:jbriones95
 description:
   en: "Music player for the songs on your card"

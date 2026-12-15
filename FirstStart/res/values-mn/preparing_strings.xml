@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="preparing_title">Тоглоомыг бэлдэж байна</string>
+    <string name="preparing_body">Тоглоомын системүүдийг тохируулмагц Yasaburō нүүр дэлгэц өөрөө нээгдэнэ. Анх асаахад хэдэн минут үргэлжилнэ.\n\nТүр амсхийгээрэй - удаан картанд 10 минут орж магадгүй.</string>
+    <string name="preparing_starting">Бэлдэж байна</string>
+    <string name="preparing_apps">Сонгосон аппуудыг суулгаж байна</string>
+    <string name="preparing_controls">Удирдлагыг тохируулж байна</string>
+    <string name="preparing_cores">Эмуляторуудыг бэлдэж байна</string>
+    <string name="preparing_cores_count">Эмуляторуудыг бэлдэж байна (<xliff:g id="current">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>)</string>
+    <string name="preparing_storage">Тоглоомын дискийг хүлээж байна</string>
+    <string name="preparing_folders">Тоглоомын хавтас үүсгэж байна</string>
+    <string name="preparing_games">Дагалдсан тоглоомыг хуулж байна</string>
+    <string name="preparing_appsettings">Аппын тохиргоог хэрэгжүүлж байна</string>
+    <string name="preparing_library">Тоглоомын сан үүсгэж байна</string>
+    <string name="preparing_cheats">Тоглоомын чит бэлдэж байна</string>
+    <string name="preparing_installing"><xliff:g id="value">%1$s</xliff:g>-г суулгаж байна</string>
+    <string name="step_apps">Аппууд</string>
+    <string name="step_emulators">Удирдлага ба эмулятор</string>
+    <string name="step_folders">Тоглоомын хавтас</string>
+    <string name="step_appsettings">Аппын тохиргоо</string>
+    <string name="step_library">Тоглоомын сан</string>
+    <string name="step_cheats">Чит</string>
+    <string name="preparing_eta">Ойролцоогоор <xliff:g id="time">%1$s</xliff:g> үлдлээ</string>
+    <string name="preparing_eta_unknown">Үлдсэн хугацааг тооцоолж байна</string>
+</resources>

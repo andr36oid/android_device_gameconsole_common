@@ -62,6 +62,10 @@ patch -p1 < ../../../device/gameconsole/common/patches/system/hardware/interface
 cd ../../memory/libion || exit 1
 echo "Patching system/memory/libion"
 patch -p1 < ../../../device/gameconsole/common/patches/system/memory/libion/libion.patch
+cd ../../netd || exit 1
+echo "Patching system/netd"
+patch -p1 < ../../device/gameconsole/common/patches/system/netd/smaller-stats-maps.patch
+cd ../memory/libion || exit 1
 
 cd ../../../build/make || exit 1
 echo "Patching build/make"

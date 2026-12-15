@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">ھەر قوزغالغاندا سورا</string>
+    <string name="cth_android_kept">Android داۋاملىق ئىشلەۋاتىدۇ.</string>
+    <string name="cth_trigger_adb">adb ئارقىلىق</string>
+    <string name="cth_background_stopped">توختات</string>
+    <string name="cth_system_exit">سىستېما ئاخىرلاشتى</string>
+    <string name="ct_openwrt_web">تور كۆرۈنمە يۈزىنى ئاچ</string>
+    <string name="ct_no_browser">توركۆرگۈچ ئورنىتىلمىغان.</string>
+    <string name="ct_boot_menu_failed">ئالدىنقى قوزغىلىشتا تىزىملىك كۆرۈنمىدى. ساقلانغان تاللاش قوللىنىلدى.</string>
+    <string name="ct_boot_menu_setup">ئاۋۋال Android تەڭشىكىنى تاماملاڭ.</string>
+    <string name="ct_boot_menu_android_once">يېڭىلانغاندىن كېيىن Android نى بىر قېتىم قوزغىتىڭ.</string>
+    <string name="ct_boot_menu_parental">ئاتا-ئانا كونتروللۇقىنى تەكشۈرۈش ئۈچۈن Android قوزغىلىشى كېرەك.</string>
+    <string name="ct_boot_menu_storage">ئالدىنقى قوزغىلىشتا ساقلىغۇچ تەكشۈرۈشكە ئېھتىياجلىق ئىدى.</string>
+</resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_home_body_setup">Tekan FN saja untuk ke layar utama dari mana pun, bahkan dari dalam game. Layar utamanya adalah Daijishou, tempat game dan aplikasi Anda.\n\nIni berfungsi setelah penyiapan selesai, jadi belum ada yang bisa dicoba di sini.</string>
-    <string name="tutorial_home_body_setup_simple">Tekan FN saja untuk ke layar utama dari mana pun, bahkan dari dalam game. Layar utamanya adalah Simple UI: aplikasi favorit Anda di “Disematkan”, semua aplikasi di “Aplikasi”.\n\nIni berfungsi setelah penyiapan selesai, jadi belum ada yang bisa dicoba di sini.</string>
     <string name="tutorial_shade_body_setup">Tahan FN dan tekan Y untuk membuka notifikasi dan Setelan Cepat, dengan kartu untuk hal seperti Wi-Fi dan Bluetooth. FN + Y sekali lagi untuk menutupnya.\n\nIni berfungsi setelah penyiapan selesai, jadi belum ada yang bisa dicoba di sini.</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">Cukup tekan FN untuk membuka ‘Beranda\' dari mana saja, bahkan saat bermain. Beranda adalah layar utama Yasaburō, tempat game dan aplikasi Anda.\n\nTombol ini baru berfungsi setelah penyiapan selesai, jadi Anda bisa mencobanya nanti.</string>
 </resources>

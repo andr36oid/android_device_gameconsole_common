@@ -53,7 +53,8 @@ protected:
 // key layout) that carries every input mouse mode leaves alone.
 class VirtualPad : public UinputDevice {
 public:
-    VirtualPad(PadInfo info, PadExtras extras) : info_(std::move(info)), extras_(std::move(extras)) {}
+    VirtualPad(PadInfo info, PadExtras extras, const char* what = "passthrough")
+        : info_(std::move(info)), extras_(std::move(extras)), what_(what) {}
 
 protected:
     Setup setup() const override;
@@ -61,6 +62,23 @@ protected:
 private:
     PadInfo info_;
     PadExtras extras_;
+    const char* what_;
+};
+
+// A controller on a computer, played on the console through Remote Control as
+// player 2 and up. It has the USB IDs of a wired Xbox 360 pad, so Android uses its
+// Xbox 360 key layout (the right stick on RX and RY, the analog triggers on Z and
+// RZ, the D-pad as a hat) and the emulators their Xbox 360 profiles; its name
+// says what it is.
+class RemotePad : public UinputDevice {
+public:
+    explicit RemotePad(int player) : player_(player) {}
+
+protected:
+    Setup setup() const override;
+
+private:
+    int player_;
 };
 
 // The touchscreen of touch mode. Its name matches

@@ -1,0 +1,16 @@
+ <resources>
+ <string name="cx_both_short">Внутренняя + карта</string>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_working">Создаётся копия</string>
+    <string name="cx_never">Копий пока нет</string>
+    <string name="cx_backup">Копии сохранений</string>
+    <string name="cx_target">Где хранить копии</string>
+    <string name="cx_both">Память и карта</string>
+    <string name="cx_card">Карта с играми</string>
+    <string name="cx_usb">USB-накопитель</string>
+    <string name="cx_internal">Внутренняя память</string>
+    <string name="cx_last_today">Копия сегодня в %1$s</string>
+    <string name="cx_last_date">Копия %1$s, %2$s</string>
+</resources>

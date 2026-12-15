@@ -13,11 +13,14 @@
     <string name="credits_djparentx">Kernel Linux 5.10 dari dArkOSen</string>
     <string name="credits_lineageos">ROM Android gratis dan open source</string>
     <string name="credits_android">oleh Google</string>
-    <string name="credits_sprout">Layar utama Simple UI, oleh Indiegesindel</string>
     <string name="credits_bfi">Penyisipan frame hitam, oleh PakoVM</string>
     <string name="credits_r36tuner">Overclock GPU dan memori, oleh zenmode-adri</string>
     <string name="credits_dpadplayer">Aplikasi Music, oleh jbriones95</string>
     <string name="credits_yabasanshiro">Emulator Saturn, oleh pirry dan devMiyax</string>
+    <string name="credits_azahar">Emulator 3DS, oleh tim Azahar, penerus Citra</string>
+    <string name="credits_pocketnative">Menjalankan game 3DS secara native, dikompilasi ulang untuk konsol, oleh whovian64</string>
+    <string name="credits_deadstation">Emulator PSP berbasis PPSSPP, oleh tyrannotorus</string>
+    <string name="credits_deadcast">Emulator Dreamcast berbasis Flycast, oleh tyrannotorus</string>
     <string name="credits_gammaos">Ide dan inspirasi, oleh TheGammaSqueeze</string>
     <string name="credits_fpsmeter">Cara overlay performa mengukur FPS game, oleh rdevz-ph</string>
 

@@ -34,11 +34,23 @@ func raSyncAllowed(key string, core bool) bool {
 	if strings.HasPrefix(key, "input_") {
 		return false
 	}
+	// The same option can name different shipped assets in each container.
+	// Share preferences only; each root keeps its own shader/file locations.
+	if key == "video_shader" || strings.HasSuffix(key, "_dir") ||
+		strings.HasSuffix(key, "_directory") || strings.HasSuffix(key, "_path") {
+		return false
+	}
 	if core {
 		return true
 	}
 	return key == "video_smooth" || strings.HasPrefix(key, "video_shader") ||
 		key == "menu_driver" || key == "aspect_ratio_index"
+}
+
+func raSyncPortableValue(value string) bool {
+	// Core options can also contain paths under otherwise harmless key names.
+	// Neither those nor old journaled paths may be copied into another root.
+	return !strings.ContainsAny(value, "/\\\x00\r\n")
 }
 
 func raSyncRead(path string, core bool) (*raSyncFile, error) {
@@ -69,7 +81,7 @@ func raSyncRead(path string, core bool) (*raSyncFile, error) {
 			continue
 		}
 		key, rest, ok := cfgKeyOf(line)
-		if ok && raSyncAllowed(key, core) {
+		if ok && raSyncAllowed(key, core) && raSyncPortableValue(rest) {
 			f.values[key] = strings.TrimSpace(rest)
 		}
 	}
@@ -182,7 +194,24 @@ func (s *Setup) raSyncDir() string {
 	if err != nil || resolved != dir {
 		return ""
 	}
+	if s.SubsystemControl != "" && !s.raSyncContainerAllowed(dir) {
+		return ""
+	}
 	return dir
+}
+
+func (s *Setup) raSyncContainerAllowed(dir string) bool {
+	prefix := s.BrokerState + "/images/"
+	if !strings.HasPrefix(dir, prefix) {
+		return false
+	}
+	parts := strings.Split(strings.TrimPrefix(dir, prefix), "/")
+	if len(parts) != 8 || parts[2] != "native1" {
+		return false
+	}
+	fields := s.containerDescriptor(parts[0])
+	return fields != nil &&
+		fields["generation"] == parts[1] && fields["kind"] == "fullscreen" && fields["retroarch_sync"] == "1"
 }
 
 // SyncRetroArch shares no drivers, device paths or controller mappings. The
@@ -249,6 +278,9 @@ func (s *Setup) raSyncConfigs(dir, name string) error {
 	}
 	for _, f := range []*raSyncFile{a, b} {
 		if s.raSyncRunning() {
+			return nil
+		}
+		if s.SubsystemControl != "" && !s.raSyncContainerAllowed(dir) {
 			return nil
 		}
 		changed := !bytes.Equal(f.data, f.render(values))

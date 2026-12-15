@@ -3,6 +3,8 @@
     package="org.andr36oid.report"
     android:sharedUserId="android.uid.system">
 
+    <uses-permission android:name="android.permission.PEEK_DROPBOX_DATA" />
+
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_problem_report"
@@ -41,5 +43,7 @@
         <receiver
             android:name=".CrashNoticeReceiver"
             android:exported="false" />
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.report.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

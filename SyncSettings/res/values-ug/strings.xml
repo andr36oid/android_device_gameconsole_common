@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_title">قەدەمداشلاش</string>
+    <string name="sync_summary">ئويۇن سىستېمىسى بىلەن ئامبار ۋە RetroArch تەڭشىكىنى ئورتاقلىشىش</string>
+    <string name="sync_master">ئامبارنى ئويۇن سىستېمىسى بىلەن قەدەمداشلا</string>
+    <string name="sync_master_summary">قوزغاتقۇچ ۋە EmulationStation دىكى ياقتۇرغان ئويۇن، ئويۇن تارىخى ۋە مۇقاۋا رەسىمىنى ئوخشاش تۇتىدۇ.</string>
+    <string name="sync_what">قەدەمداشلايدىغانلار</string>
+    <string name="sync_favorite">ياقتۇرغانلار</string>
+    <string name="sync_playcount">ئويناش سانى</string>
+    <string name="sync_lastplayed">ئاخىرقى ئوينىغىنى</string>
+    <string name="sync_desc">چۈشەندۈرۈشلەر</string>
+    <string name="sync_art">مۇقاۋا رەسىمى</string>
+    <string name="sync_when">ۋاقتى</string>
+    <string name="sync_on_session">ھەر ئويۇن سىستېمىسىدىن چىققاندا</string>
+    <string name="sync_at_boot">قوزغالغاندا</string>
+    <string name="sync_retroarch_category">RetroArch</string>
+    <string name="sync_retroarch">RetroArch تەڭشىكىنى ئورتاقلاش</string>
+    <string name="sync_retroarch_summary">يادرو تاللانمىلىرى ۋە سىن تەڭشىكى ئورتاقلىشىدۇ. كونتروللىغۇچ تەقسىماتى ئايرىم (ئىككى سىستېمىدا تەقسىمات باشقا).</string>
+    <string name="sync_footer">قەدەمداشلاش ئۈچۈن EmulationStation يېپىق بولۇشى كېرەك. قوزغاتقۇچ قىسقا قايتا قوزغىلىشى مۇمكىن.</string>
+</resources>

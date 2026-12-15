@@ -188,11 +188,11 @@ func TailOffset(diskSecs int64) int64 { return (diskSecs - 1 - gptTableSecs) * S
 
 // ReadGPT reads and checks a disk's primary GPT (header and entry CRCs).
 func ReadGPT(d *Disk) ([]Part, error) {
-	head, err := d.ReadBytes(0, gptFirstUsable*Sector)
+	table, _, err := selectDataTable(d)
 	if err != nil {
 		return nil, err
 	}
-	return parseGPT(head, d.Sectors())
+	return table.parts, nil
 }
 
 func parseGPT(head []byte, diskSecs int64) ([]Part, error) {
@@ -255,7 +255,7 @@ func parseGPT(head []byte, diskSecs int64) ([]Part, error) {
 // Find returns the partition named name.
 func Find(parts []Part, name string) (Part, bool) {
 	for _, p := range parts {
-		if p.Name == name {
+		if p.Name == name || (name == "userdata" && isCardPartition(p.Name)) {
 			return p, true
 		}
 	}

@@ -1,0 +1,3 @@
+# Rewind on hold L2: light systems verified to keep full speed with rewind on, per console.
+# The table starts empty pending console measurements; add one line per verified system.
+# fingerprint/board/panel	system  (tab-separated; the system name is the game file's extension, e.g. nes, snes, gb, gba)

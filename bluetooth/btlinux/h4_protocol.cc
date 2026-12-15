@@ -33,6 +33,7 @@ namespace bluetooth {
 namespace hci {
 
 size_t H4Protocol::Send(uint8_t type, const uint8_t* data, size_t length) {
+    if (disconnected_.load()) return 0;
     /* For HCI communication over USB dongle, multiple write results in
      * response timeout as driver expect type + data at once to process
      * the command, so using "writev"(for atomicity) here.
@@ -83,7 +84,7 @@ void H4Protocol::OnPacketReady() {
   hci_packet_type_ = HCI_PACKET_TYPE_UNKNOWN;
 }
 
-void H4Protocol::OnDataReady(int fd) {
+bool H4Protocol::OnDataReady(int fd) {
     if (hci_packet_type_ == HCI_PACKET_TYPE_UNKNOWN) {
         /**
          * read full buffer. ACL max length is 2 bytes, and SCO max length is 2
@@ -102,17 +103,21 @@ void H4Protocol::OnDataReady(int fd) {
         hidl_vec<uint8_t> tpkt;
         tpkt.resize(max_plen);
         ssize_t bytes_read = TEMP_FAILURE_RETRY(read(fd, tpkt.data(), max_plen));
-        if (bytes_read < 0 && errno == EAGAIN) return;
+        if (bytes_read < 0 && errno == EAGAIN) return true;
         if (bytes_read <= 0) {
-            // The USB dongle was unplugged. Exit so init restarts this HAL and
-            // the stack sees it die, instead of spinning on a dead socket.
-            ALOGE("%s: Bluetooth controller is gone (%s), exiting", __func__,
+            // Keep the Binder service alive while the framework disables the
+            // stack. hci_close() unlinks its death recipient before releasing
+            // the lazy HAL. Remove this dead fd from the watcher, without
+            // joining the watcher from inside its own locked callback.
+            ALOGI("%s: controller removed (%s), awaiting stack shutdown", __func__,
                   bytes_read < 0 ? strerror(errno) : "end of file");
-            _exit(EXIT_FAILURE);
+            disconnected_.store(true);
+            return false;
         }
         hci_packet_type_ = static_cast<HciPacketType>(tpkt.data()[0]);
         hci_packetizer_.CbHciPacket(tpkt.data()+1, bytes_read-1);
     }
+    return true;
 }
 
 }  // namespace hci

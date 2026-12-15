@@ -178,6 +178,12 @@ func (s *Setup) InstallAPKs() {
 			continue
 		}
 		cur := s.installedVC(pkg)
+		// Interrupted replacements still need their backup, even when pm
+		// already installed the new version before setup stopped.
+		if sys.Exists(s.replacementPending(pkg)) {
+			todo = append(todo, install{apk, pkg, vc, pkg == magiskPkg && atoi(cur) > atoi(vc)})
+			continue
+		}
 		// Magisk is pinned to the baked version. If the installed app has drifted
 		// (self-update, F-Droid, sideload) -- to a higher OR lower versionCode -- revert
 		// it by reinstalling the baked APK, downgrading when the drift was upward. Root
@@ -360,12 +366,22 @@ func (s *Setup) installOne(t install) {
 	}
 	args = append(args, t.apk)
 	out, err := s.R.Run("pm", args...)
-	if err == nil {
+	if err != nil {
+		s.Log("installing %s failed: %s", baseOf(t.apk), out)
+	}
+	if err == nil || (otherKey(out) && !strings.HasPrefix(t.marker, "apk.") && s.replaceOtherKey(t, args)) {
+		if sys.Exists(s.replacementPending(t.marker)) && !s.finishReplacement(t.marker) {
+			s.appsLeft = true
+			return
+		}
 		_ = fsx.Touch(s.state("installed." + t.marker))
 		_ = os.Remove(s.state("failed." + t.marker))
 		return
 	}
-	s.Log("installing %s failed: %s", baseOf(t.apk), out)
+	if sys.Exists(s.replacementPending(t.marker)) {
+		s.appsLeft = true
+		return
+	}
 	// Only the package's own failures ("Failure [INSTALL_...]") are kept. When Android's
 	// package service is gone (system_server restarting) or the console is shutting down
 	// (setup's "Shut down now"), the next start tries again.

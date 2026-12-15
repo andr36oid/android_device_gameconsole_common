@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- LineageSystemServer starts a service only when its feature is declared
+         (vendor/lineage/config/lineage_sdk_common.mk declares both). -->
+    <!-- System profiles: per-situation ringer/Wi-Fi/lock presets; no use here. -->
+    <unavailable-feature name="org.lineageos.profiles" />
+    <!-- Trust interface: SELinux/root/security-patch warnings for phones. -->
+    <unavailable-feature name="org.lineageos.trust" />
+</permissions>

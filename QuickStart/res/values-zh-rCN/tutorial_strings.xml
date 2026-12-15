@@ -57,8 +57,6 @@
 
     <!-- FN = home -->
     <string name="tutorial_home_title">FN 是主屏幕键</string>
-    <string name="tutorial_home_body">在任何地方（即使在游戏中）单独按 FN 都能回到主屏幕。主屏幕是 Daijishou，您的游戏和应用都在那里。\n\n现在试一下：按 FN。几秒后本教程会自动回来。</string>
-    <string name="tutorial_home_body_simple">在任何地方（即使在游戏中）单独按 FN 都能回到主屏幕。主屏幕是 Simple UI：常用应用在“已固定”中，所有应用在“应用”中。\n\n现在试一下：按 FN。几秒后本教程会自动回来。</string>
     <string name="tutorial_home_task">按 FN</string>
     <string name="tutorial_home_back">欢迎回来。就是这么简单。</string>
 
@@ -91,8 +89,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">游戏放在哪里</string>
-    <string name="tutorial_games_body">将 SD 卡插入电脑。除了一个小的 BOOT 磁盘，还会显示一个名为 EASYROMS 的大磁盘：那是放游戏的地方。\n\n为每个系统建一个单独的文件夹，命名为 nes、snes、gba、megadrive 或 psx 等。\n\n然后打开 Daijishou（按 FN），添加一个平台，并在 EASYROMS 上选择对应的文件夹。Daijishou 会列出游戏，并用 RetroArch 或 PPSSPP 启动它们。</string>
-    <string name="tutorial_games_body_no_fn">将 SD 卡插入电脑。除了一个小的 BOOT 磁盘，还会显示一个名为 EASYROMS 的大磁盘：那是放游戏的地方。\n\n为每个系统建一个单独的文件夹，命名为 nes、snes、gba、megadrive 或 psx 等。\n\n然后打开 Daijishou，添加一个平台，并在 EASYROMS 上选择对应的文件夹。Daijishou 会列出游戏，并用 RetroArch 或 PPSSPP 启动它们。</string>
     <!-- Under the games text, when the EASYROMS partition was found -->
     <string name="tutorial_games_space">此卡上的 EASYROMS：共 <xliff:g id="total">%2$s</xliff:g>，可用 <xliff:g id="free">%1$s</xliff:g>。</string>
 
@@ -104,4 +100,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">教程</string>
     <string name="tutorial_change_fn">更改 FN</string>
+    <string name="tutorial_home_body">单独按 FN，即可从任何界面返回主屏幕，玩游戏时也可以。主屏幕 Yasaburō 集中了您的游戏和应用。\n\n现在按 FN 试试。几秒后会自动回到教程。</string>
+    <string name="tutorial_games_body_ready">把 SD 卡插入电脑。除了小一点的 BOOT 盘，您还会看到一个较大的 EASYROMS 盘，用来存放游戏。\n\n把游戏按系统放进对应的文件夹，例如 nes、snes、gba、megadrive 或 psx。\n\n按 FN 打开 Yasaburō。它能识别这些系统及其文件夹，每次返回时都会自动查找新游戏，并显示有游戏的系统。</string>
+    <string name="tutorial_games_body_ready_no_fn">把 SD 卡插入电脑。除了小一点的 BOOT 盘，您还会看到一个较大的 EASYROMS 盘，用来存放游戏。\n\n把游戏按系统放进对应的文件夹，例如 nes、snes、gba、megadrive 或 psx。\n\n主屏幕 Yasaburō 能识别这些系统及其文件夹，每次返回时都会自动查找新游戏，并显示有游戏的系统。</string>
 </resources>

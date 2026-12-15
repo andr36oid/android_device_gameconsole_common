@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nWłączone</string>
     <string name="av_chip_off">%1$s\nWyłączone</string>
     <string name="av_sound_title">Test dźwięku</string>
-    <string name="av_sound_body">Krótka melodia jest odtwarzana w pętli. Czy słyszysz muzykę?</string>
-    <string name="av_sound_playing">Muzyka jest odtwarzana…</string>
-    <string name="av_sound_opt_speaker">Tak – z głośnika</string>
-    <string name="av_sound_opt_hp">Tak – ze słuchawek (podłącz je)</string>
+    <string name="av_sound_opt_speaker">Tak - z głośnika</string>
+    <string name="av_sound_opt_hp">Tak - ze słuchawek (podłącz je)</string>
     <string name="av_sound_opt_none">Brak dźwięku</string>
     <string name="av_sound_skip">Pomiń ten test</string>
     <string name="av_sound_replay_hint">Y odtwarza melodię ponownie</string>
-    <string name="av_sound_speaker_ok">Świetnie – dźwięk działa.</string>
+    <string name="av_sound_speaker_ok">Świetnie - dźwięk działa.</string>
     <string name="av_sound_hp_prompt">Podłącz słuchawki. Wybierz \"Słyszę ją\", gdy muzyka zacznie być w nich słyszalna.</string>
     <string name="av_sound_hp_hear">Słyszę ją</string>
     <string name="av_sound_hp_still">Nadal brak dźwięku</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Tak, słyszę ją</string>
     <string name="av_sound_hear_no">Nadal nic</string>
     <string name="av_sound_left_default">Pozostawiono domyślne ustawienia dźwięku. Możesz je później zmienić w Ustawienia › System › Dostosowania jądra.</string>
+    <string name="av_sound_body">Krótka melodia pozwoli sprawdzić głośnik i gniazdo słuchawek. Usłyszysz ją dopiero, gdy włączysz odtwarzanie.</string>
+    <string name="av_sound_playing">Melodia gra. Słyszysz ją?</string>
+    <string name="av_sound_ready">Możesz zaczynać.</string>
+    <string name="av_sound_play">Odtwórz melodię</string>
+    <string name="av_sound_play_again">Odtwórz ponownie</string>
 </resources>

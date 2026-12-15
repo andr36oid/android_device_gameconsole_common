@@ -1,4 +1,4 @@
-/* Release-file -> explicit DARKOS transport. Storage/operation/BOOT locks and
+/* Release-file -> explicit LINUX transport. Storage/operation/BOOT locks and
  * selection/lifecycle journals belong to the broker; these commands never
  * discover or write an arbitrary disk, and never remove the verified fallback
  * until the broker has durably selected the verified partition.
@@ -29,7 +29,7 @@ static struct release up_release(const char *image,const char *uuid) {
 static void up_same(struct release *expected,struct release *actual) {
     require(!strcmp(expected->name,actual->name) && expected->size==actual->size &&
             !strcmp(expected->generation,actual->generation) && !strcmp(expected->hash,actual->hash) &&
-            !strcmp(expected->minimum,actual->minimum),"update source differs from pinned manifest");
+            !strcmp(expected->minimum,actual->minimum) && !strcasecmp(expected->distribution,actual->distribution),"update source differs from pinned manifest");
 }
 static void up_hash(int fd,uint64_t length,const char *expected,const char *progress) {
     struct sha256_state hash;sha_init(&hash);unsigned char data[262144];uint64_t done=0;
@@ -43,7 +43,7 @@ static void up_json_string(const char *text) {
 }
 static void up_make_manifest(struct release *r,const char *manifest) {
     up_json_string(r->name);up_json_string(r->minimum);
-    char *json=NULL;require(asprintf(&json,"{\"format\":1,\"darkosen\":\"%s\",\"revision\":%" PRIu64 ",\"minimum_andr36oid\":\"%s\",\"image\":{\"name\":\"%s\",\"size\":%" PRIu64 ",\"sha256\":\"%s\"}}\n",r->darkosen,r->revision,r->minimum,r->name,r->size,r->hash)>0 && json,"update manifest serialization");
+    char *json=NULL;require(asprintf(&json,"{\"format\":1,\"distribution\":\"%s\",\"darkosen\":\"%s\",\"revision\":%" PRIu64 ",\"minimum_andr36oid\":\"%s\",\"image\":{\"name\":\"%s\",\"size\":%" PRIu64 ",\"sha256\":\"%s\"}}\n",r->distribution,r->darkosen,r->revision,r->minimum,r->name,r->size,r->hash)>0 && json,"update manifest serialization");
     char *dir=strdup(manifest);require(dir!=NULL,"update manifest directory");char *slash=strrchr(dir,'/');require(slash!=NULL,"update manifest path");*slash=0;
     ppublish(dir,manifest,json);(void)rload_kind(manifest,"",1);free(dir);free(json);
 }
@@ -57,29 +57,29 @@ static void up_plan(const char *image,const char *uuid,const char *disk,const ch
 }
 static void up_hold(const char *manifest,const char *disk,const char *part,const char *sys,const char *cache) {
     struct release r;char hash[65];char *json=up_manifest(manifest,&r,hash);
-    struct partition_root p=pdiscover(disk,part,sys);require(r.size<=p.capacity,"update image exceeds DARKOS capacity");
+    struct partition_root p=pdiscover(disk,part,sys);require(r.size<=p.capacity,"update image exceeds LINUX capacity");
     char file[PATH_MAX];up_path(file,cache,p.family,".updating");char *guard=up_guard(&p,&r,hash);
     ppublish(cache,file,guard);printf("source_id=%s\ngeneration=%s\n",p.family,r.generation);
     free(json);free(guard);up_close(&p);
 }
 static int up_output(const char *part,struct partition_root *p,const char *disk,const char *sys) {
-    int out=open(part,O_RDWR|O_NOFOLLOW|O_CLOEXEC);if(out<0)die("DARKOS write open");
-    struct stat old,now;if(fstat(p->partfd,&old) || fstat(out,&now))die("DARKOS write stat");
+    int out=open(part,O_RDWR|O_NOFOLLOW|O_CLOEXEC);if(out<0)die("LINUX write open");
+    struct stat old,now;if(fstat(p->partfd,&old) || fstat(out,&now))die("LINUX write stat");
     require(old.st_dev==now.st_dev && old.st_ino==now.st_ino && old.st_rdev==now.st_rdev &&
             (S_ISBLK(now.st_mode)
 #ifdef A36_PARTITION_FIXTURE
              || S_ISREG(now.st_mode)
 #endif
-             ),"DARKOS write identity changed");
+             ),"LINUX write identity changed");
     struct partition_root fresh=pdiscover(disk,part,sys);
     require(!strcmp(fresh.diskid,p->diskid) && !strcmp(fresh.partid,p->partid) &&
-            fresh.first==p->first && fresh.capacity==p->capacity,"DARKOS card changed before write");
+            fresh.first==p->first && fresh.capacity==p->capacity,"LINUX card changed before write");
     up_close(&fresh);return out;
 }
 static void up_copy(const char *manifest,const char *image,const char *uuid,const char *disk,
                     const char *part,const char *sys,const char *cache,const char *progress) {
     struct release r,source=up_release(image,uuid);char hash[65];char *json=up_manifest(manifest,&r,hash);up_same(&r,&source);
-    struct partition_root p=pdiscover(disk,part,sys);require(r.size<=p.capacity,"update image exceeds DARKOS capacity");
+    struct partition_root p=pdiscover(disk,part,sys);require(r.size<=p.capacity,"update image exceeds LINUX capacity");
     up_held(cache,&p,&r,hash);
     struct stat st;int in=regular(image,&st);require((uint64_t)st.st_size==r.size,"update source size changed");
     /* Finish a full source SHA before the first target byte can change. */
@@ -88,15 +88,15 @@ static void up_copy(const char *manifest,const char *image,const char *uuid,cons
     unsigned char data[262144];uint64_t done=0;
     while(done<r.size){size_t n=r.size-done>sizeof(data)?sizeof(data):(size_t)(r.size-done);
         readat(in,data,n,done);sha_update(&digest,data,n);size_t off=0;
-        while(off<n){ssize_t wrote=pwrite(out,data+off,n-off,(off_t)(done+off));if(wrote<0 && errno==EINTR)continue;if(wrote<=0)die("DARKOS write");off+=(size_t)wrote;}
+        while(off<n){ssize_t wrote=pwrite(out,data+off,n-off,(off_t)(done+off));if(wrote<0 && errno==EINTR)continue;if(wrote<=0)die("LINUX write");off+=(size_t)wrote;}
         done+=n;rprogress(progress,done);
     }
     char actual[65];sha_finish(&digest,actual);require(!strcmp(actual,r.hash),"update source changed during copy");
-    if(fsync(out))die("DARKOS flush");
+    if(fsync(out))die("LINUX flush");
 #ifdef A36_PARTITION_FIXTURE
-    if(S_ISBLK(st.st_mode) && ioctl(out,BLKFLSBUF))die("DARKOS invalidate read cache");
+    if(S_ISBLK(st.st_mode) && ioctl(out,BLKFLSBUF))die("LINUX invalidate read cache");
 #else
-    if(ioctl(out,BLKFLSBUF))die("DARKOS invalidate read cache");
+    if(ioctl(out,BLKFLSBUF))die("LINUX invalidate read cache");
 #endif
     /* Re-read the flushed target, not the copy buffer or source file. */
     up_hash(p.partfd,r.size,r.hash,progress);psuper(&p,r.size);
@@ -130,6 +130,19 @@ static void up_activate(const char *manifest,const char *disk,const char *part,c
 static void up_target(const char *disk,const char *part,const char *sys) {
     struct partition_root p=pdiscover(disk,part,sys);
     printf("source_id=%s\ndisk_uuid=%s\npart_uuid=%s\nfirst=%" PRIu64 "\ncapacity=%" PRIu64 "\n",p.family,p.diskid,p.partid,p.first,p.capacity);up_close(&p);
+}
+static void up_empty(const char *disk,const char *part,const char *sys) {
+    struct partition_root p=pdiscover(disk,part,sys);
+    unsigned char bytes[262144];uint64_t offset=0;int empty=1;
+    /* An absent manifest alone never authorizes overwriting unknown contents.
+     * Inspect the complete reserved partition, not just a filesystem header. */
+    while(offset<p.capacity && empty){
+        size_t n=p.capacity-offset>sizeof(bytes)?sizeof(bytes):(size_t)(p.capacity-offset);
+        readat(p.partfd,bytes,n,offset);
+        for(size_t i=0;i<n;i++)if(bytes[i]){empty=0;break;}
+        offset+=n;
+    }
+    printf("empty=%d\n",empty);up_close(&p);
 }
 static void up_recheck(const char *manifest,const char *disk,const char *part,const char *sys,
                         const char *cache,const char *build,const char *progress) {
@@ -196,6 +209,7 @@ static int partition_update_command(int argc,char **argv) {
     else if(!strcmp(cmd,"partition-publish") && argc==8)up_publish(argv[2],argv[3],argv[4],argv[5],argv[6],argv[7]);
     else if(!strcmp(cmd,"partition-activate") && argc==7)up_activate(argv[2],argv[3],argv[4],argv[5],argv[6]);
     else if(!strcmp(cmd,"partition-target") && argc==5)up_target(argv[2],argv[3],argv[4]);
+    else if(!strcmp(cmd,"partition-empty") && argc==5)up_empty(argv[2],argv[3],argv[4]);
     else if(!strcmp(cmd,"partition-recheck") && argc==9)up_recheck(argv[2],argv[3],argv[4],argv[5],argv[6],argv[7],argv[8]);
     else if(!strcmp(cmd,"release-remove-image") && argc==6)up_remove_image(argv[2],argv[3],argv[4],argv[5]);
     else if(!strcmp(cmd,"release-backup-info") && argc==8)up_backup_info(argv[2],argv[3],argv[4],argv[5],argv[6],argv[7]);

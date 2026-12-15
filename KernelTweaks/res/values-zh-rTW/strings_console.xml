@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cx_saved_short"><item quantity="other">%d 項調整</item></plurals>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_tweaks">核心調整</string>
+    <string name="cx_profiles">核心設定檔</string>
+    <string name="cx_saved">已儲存 %1$d 項調整</string>
+    <plurals name="cx_saved">
+        <item quantity="other">已儲存 %d 項調整</item>
+    </plurals>
+    <string name="cx_swap_value">%1$s / 200</string>
+    <string name="cx_sdcardfs">快速存取（sdcardfs）</string>
+    <string name="cx_fuse">相容模式（FUSE）</string>
+</resources>

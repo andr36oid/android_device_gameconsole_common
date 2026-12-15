@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_play">今天的遊玩時間</string>
+    <string name="cx_breaks">休息提醒</string>
+    <string name="cx_parental">家長監護</string>
+    <string name="cx_pin">需要 PIN 碼</string>
+    <plurals name="cx_minutes">
+        <item quantity="other">%d 分鐘</item>
+    </plurals>
+</resources>

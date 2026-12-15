@@ -36,7 +36,6 @@
     <string name="measure_summary">Découvre ce que la batterie contient vraiment : une charge complète, puis jouez jusqu\'à ce que la console s\'éteigne</string>
     <string name="measure_how">Cela permet de savoir quelle charge la batterie contient vraiment, pour que le pourcentage soit plus précis.\n\n1. Chargez jusqu\'à ce que la console affiche « Chargée ».\n2. Débranchez et utilisez la console normalement jusqu\'à ce qu\'elle s\'éteigne toute seule. La mise en veille et les redémarrages ne posent pas de problème, mais ne la rechargez pas entre-temps.\n3. Rechargez-la puis rallumez-la. Le résultat s\'affiche ici.\n\nUne notification indique où en est la mesure.</string>
     <string name="measure_start">Démarrer</string>
-    <string name="measure_limit_on">La limite de charge est activée, donc la batterie ne se remplit jamais. Désactivez d\'abord la limite de charge.</string>
     <string name="measure_charge">En attente : chargez jusqu\'à pleine charge, puis débranchez</string>
     <string name="measure_unplug">Pleine. Débranchez le chargeur pour commencer</string>
     <string name="measure_running"><xliff:g id="mah">%1$d</xliff:g> mAh consommés jusqu\'ici. Continuez jusqu\'à ce que la console s\'éteigne.</string>
@@ -72,10 +71,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Préserver la batterie</string>
-    <string name="limit_setting">Limite de charge</string>
-    <string name="limit_off">Désactivée, charger à 100%</string>
-    <string name="limit_choice">Arrêter à <xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="limit_summary_off">Désactivée. Si la console reste branchée au chargeur, une limite prolonge la durée de vie de la batterie.</string>
-    <string name="limit_summary">Arrête la charge à <xliff:g id="limit">%1$d</xliff:g>%% et la reprend à <xliff:g id="resume">%2$d</xliff:g>%%. Entre les deux, la console fonctionne sur le chargeur. Désactivez cette limite avant un long voyage pour charger complètement la batterie.</string>
-    <string name="status_limit_hold">Branchée, maintenue à la limite de charge</string>
 </resources>

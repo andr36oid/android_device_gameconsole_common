@@ -141,4 +141,5 @@
     <string name="editor_replaced_stick"><xliff:g id="stick">%1$s</xliff:g> 原先作为一个控件使用。该控件已移除，现在各个方向分别生效。</string>
     <string name="editor_replaced_stick_directions"><xliff:g id="stick">%1$s</xliff:g> 各个方向的独立控件已移除，现在作为一个控件使用。</string>
     <string name="touch_overlay_off">触控覆盖层已禁用 - 手柄已恢复</string>
+    <string name="editor_game_keeps_covering">游戏反复遮住编辑器，编辑器已关闭。未保存的更改已丢失。</string>
 </resources>

@@ -37,6 +37,22 @@ final class Helper {
     }
 
     static final String HEALTH_REQUEST = "action=health\n";
+    static final String DISCS_REQUEST = "action=discs\n";
+
+    static String shrinkRequest(String name) {
+        return "action=shrink\nname=" + name + "\n";
+    }
+
+    /** {size, name} of each PSP disc image the last discs request found. */
+    static java.util.List<String[]> discs() {
+        final java.util.List<String[]> out = new java.util.ArrayList<>();
+        final String text = Engine.read(new File(DIR, "discs"));
+        for (String line : text == null ? new String[0] : text.split("\n")) {
+            final String[] disc = line.split("\t", 2);
+            if (disc.length == 2 && disc[0].matches("[0-9]+")) out.add(disc);
+        }
+        return out;
+    }
 
     /** Writes the list for a delete request: "GROUP<tab>PATH[<tab>KEEP]" per line. */
     static boolean writeDeleteList(Collection<Scan.Item> items) {

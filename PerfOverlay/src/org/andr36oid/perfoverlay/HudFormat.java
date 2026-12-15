@@ -93,6 +93,10 @@ final class HudFormat {
         return Hud.showsMoreThanFps(mPrefs);
     }
 
+    boolean showsFrameTimes() {
+        return shows(Hud.KEY_SHOW_FRAME_TIMES);
+    }
+
     CharSequence format(Stats s) {
         final boolean speeds = shows(Hud.KEY_SHOW_SPEEDS);
         final String fps = s.fps < 0 ? "--" : String.valueOf(s.fps);
@@ -168,6 +172,7 @@ final class HudFormat {
             // Only the frame rate: "60 FPS", as small as it gets
             append(out, fps, fpsColor);
             append(out, " " + mContext.getString(R.string.hud_fps), mLabelColor);
+            appendFrameTimes(out, s.frameTimes);
             return out;
         }
         final String layout = Hud.get(mPrefs, Hud.KEY_LAYOUT);
@@ -181,7 +186,26 @@ final class HudFormat {
             }
             items.get(i).appendTo(out, column ? labelWidth : 0);
         }
+        appendFrameTimes(out, s.frameTimes);
         return out;
+    }
+
+    private void appendFrameTimes(SpannableStringBuilder out, int[] intervals) {
+        if (!showsFrameTimes() || intervals == null || intervals.length == 0) return;
+        if (out.length() != 0) out.append('\n');
+        int peak = 0;
+        for (int value : intervals) peak = Math.max(peak, value);
+        final String scene = mPrefs.getString(Hud.KEY_FRAME_SCENE, "off");
+        final int label;
+        switch (scene) {
+            case "gameplay": label = R.string.frame_scene_gameplay; break;
+            case "menu": label = R.string.frame_scene_menu; break;
+            case "cutscene": label = R.string.frame_scene_cutscene; break;
+            default: label = 0; break;
+        }
+        if (label != 0) append(out, mContext.getString(label) + "  ", mLabelColor);
+        append(out, FrameTimes.bars(intervals), mValueColor);
+        append(out, "  " + mContext.getString(R.string.frame_time_peak, peak), mLabelColor);
     }
 
     private boolean shows(String key) {

@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Andr36oidSetupDialogBase" parent="SudAlertDialogTheme" />
+    <style name="andr36oidSetupDialogBase" parent="SudAlertDialogTheme" />
 </resources>

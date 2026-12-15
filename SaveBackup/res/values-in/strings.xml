@@ -25,15 +25,15 @@
     <string name="where_usb">drive USB</string>
 
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Memulai…</string>
-    <string name="step_scan">Mencari file save…</string>
+    <string name="step_start">Memulai</string>
+    <string name="step_scan">Mencari file save</string>
     <!-- %1$d: file number, %2$d: all files -->
-    <string name="step_backup">Mencadangkan file %1$d dari %2$d…</string>
-    <string name="step_backup_plain">Mencadangkan…</string>
-    <string name="step_copy">Menyalin cadangan ke lokasi lainnya…</string>
-    <string name="step_list">Membaca cadangan…</string>
-    <string name="step_plan">Membandingkan dengan save di konsol…</string>
-    <string name="step_restore">Memulihkan…</string>
+    <string name="step_backup">Mencadangkan file %1$d dari %2$d</string>
+    <string name="step_backup_plain">Mencadangkan</string>
+    <string name="step_copy">Menyalin cadangan ke lokasi lainnya</string>
+    <string name="step_list">Membaca cadangan</string>
+    <string name="step_plan">Membandingkan dengan save di konsol</string>
+    <string name="step_restore">Memulihkan</string>
 
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">%1$s dicadangkan</string>
@@ -142,4 +142,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Pengaturan</string>
+    <string name="settings_backup">Cadangkan pengaturan</string>
+    <string name="settings_backup_sub">Peluncur, hewan peliharaan, tombol, tampilan, RetroArch dan PPSSPP, dalam satu berkas di EASYROMS. Tanpa kata sandi, jam, dan pengaturan layar.</string>
+    <string name="settings_restore">Pulihkan pengaturan</string>
+    <string name="settings_restore_sub">Dari berkas di EASYROMS, atau dari berkas konsol lain</string>
+    <string name="settings_restore_ask">Pengaturan di konsol ini akan diganti dengan pengaturan dari EASYROMS, lalu konsol dimulai ulang. Simpanan game tetap seperti semula.</string>
+    <string name="settings_saved">Pengaturan dicadangkan ke EASYROMS</string>
+    <string name="settings_none">Tidak ada cadangan pengaturan di EASYROMS</string>
+    <string name="settings_failed">Gagal. Pastikan EASYROMS terpasang dan masih ada ruang kosong.</string>
 </resources>

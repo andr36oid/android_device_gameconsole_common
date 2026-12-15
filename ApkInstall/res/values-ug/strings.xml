@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK ئورناتقۇچ</string>
+    <plurals name="ask_title">
+        <item quantity="one">EASYROMS تىن %d ئەپ ئورنىتامدۇق؟</item>
+        <item quantity="other">EASYROMS تىن %d ئەپ ئورنىتامدۇق؟</item>
+    </plurals>
+    <string name="install">ئورنات</string>
+    <string name="not_now">ھازىر ئەمەس</string>
+    <string name="installing_title">ئەپلەر ئورنىتىلىۋاتىدۇ</string>
+    <string name="installing">%3$s ئورنىتىلىۋاتىدۇ (%2$d ئەپنىڭ %1$d-سى)</string>
+    <string name="done_title">تامام</string>
+    <plurals name="installed">
+        <item quantity="one">%d ئەپ ئورنىتىلدى.</item>
+        <item quantity="other">%d ئەپ ئورنىتىلدى.</item>
+    </plurals>
+    <string name="failed">ئورنىتىلمىدى:</string>
+</resources>

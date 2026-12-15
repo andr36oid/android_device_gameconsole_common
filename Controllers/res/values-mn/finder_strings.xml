@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="finder_entry">Танигдаагүй товч олох</string>
+    <string name="finder_title">Танигдаагүй товч олох</string>
+    <string name="finder_intro">Зарим консолд дотоод программ ашигладаггүй товч байдаг. Энэ шалгалт товч чипийн аль хөлд холбогдсоныг олно.\n\nЭхлээд консолоо тавиад хэдэн секунд юу ч бүү дараарай. Дараа нь үр дүн гартал танигдаагүй товчийг дарна уу.</string>
+    <string name="finder_start">Эхлүүлэх</string>
+    <string name="finder_idle">Юу ч бүү дараарай</string>
+    <string name="finder_get_ready">Танигдаагүй товчийг одоо удаан дарна уу. %1$d-ын дараа эхэлнэ</string>
+    <string name="finder_held">Танигдаагүй товчоо үргэлжлүүлэн дараарай</string>
+    <string name="finder_again">Дахин хайх</string>
+    <string name="finder_missing">Энэ систем чипийн хөлийг уншихын тулд шинэ цөм хэрэгтэй.</string>
+    <string name="finder_no_answer">Хайлт дууссангүй. Дахин оролдоно уу.</string>
+    <string name="finder_found">Товч %1$s дээр байна.</string>
+    <string name="finder_known_one">Товч %1$s дээр байна. Энэ нь %2$s бөгөөд аль хэдийн ажиллаж байна.</string>
+    <string name="finder_already">Товч %1$s дээр байна. Нэмэлт товчоор бүртгэсэн. Ажиллахгүй байвал консолоо дахин асаана уу.</string>
+    <string name="finder_other_use">Товч %1$s дээр байна. Чип энэ хөлийг өөр зүйлд ашигладаг тул товч болгож болохгүй.</string>
+    <string name="finder_several">Хэд хэдэн хөлийн төлөв өөрчлөгдлөө. Дахин хайгаад зөвхөн танигдаагүй товчийг дарна уу.</string>
+    <string name="finder_item_known">%1$s, энэ нь %2$s</string>
+    <string name="finder_item_other_use">%1$s, өөр зориулалттай</string>
+    <string name="finder_nothing">Өөрчлөлт алга. Зарим товч тэжээлийн чипэд холбогддог, эсвэл үндсэн чипэд огт холбогддоггүй. Тэдгээрийг энэ аргаар олохгүй.</string>
+    <string name="finder_adc_only">Хөлийн төлөв өөрчлөгдөөгүй ч ADC оролтын утга өөрчлөгдлөө.</string>
+    <string name="finder_adc">Утга нь өөрчлөгдсөн ADC оролт:</string>
+    <string name="finder_adc_item">Суваг %1$s: %2$d-оос %3$d</string>
+    <string name="finder_adc_item_used">Суваг %1$s: %2$d-оос %3$d (%4$s ашиглаж байна)</string>
+    <string name="finder_adc_report">ADC оролтод холбогдсон товчийг хараахан ашиглах боломжгүй. Нэмэхэд туслахын тулд алдааны тайлан илгээнэ үү.</string>
+    <string name="finder_use">Товч болгон ашиглах</string>
+    <string name="finder_saving">Хадгалж байна</string>
+    <string name="finder_added">Ашиглахын тулд дахин асаана уу. «Товч оноох» хэсэгт «Нэмэлт товч %1$d» гэж гарна.</string>
+    <string name="finder_added_paused">Хадгаллаа. Цөмийн тохиргоо унтраалттай байна. «Тохиргоо > Систем > Цөмийн тохиргоо» хэсгээс асаагаад дахин асаана уу. «Товч оноох» хэсэгт «Нэмэлт товч %1$d» гэж гарна.</string>
+    <string name="finder_save_failed">Дараагийн асаалтад зориулж хадгалж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="finder_full">Нэмэлт товч аль хэдийн 8 байна. Үүнээс олон нэмэх боломжгүй.</string>
+</resources>

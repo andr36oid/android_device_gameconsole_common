@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netplay_title">بىللە ئوينا</string>
+    <string name="netplay_intro">يېقىندا يوللىغۇچ بولمىسىمۇ، ئىككى ئۈسكۈنە Wi-Fi ئارقىلىق بىر ئويۇننى بىللە ئوينىيالايدۇ: بىرى Wi-Fi قىزىق نۇقتىسى ئېچىپ، يەنە بىرى ئۇلىنىدۇ. ئىككىلىسىگە Wi-Fi (ئىچكى ياكى USB Wi-Fi ماسلاشتۇرغۇچ) ۋە ئوخشاش ئويۇن كېرەك.</string>
+    <string name="netplay_hotspot_q">1. بىرىنچى ئۈسكۈنىدە قىزىق نۇقتا ئېچىڭ</string>
+    <string name="netplay_hotspot_a">Wi-Fi ماسلاشتۇرغۇچنى چېتىڭ. «تەڭشەكلەر &gt; Wi-Fi &amp; Bluetooth &gt; قىزىق نۇقتا &amp; تور ھەمبەھرى &gt; Wi-Fi قىزىق نۇقتىسى»غا كىرىپ ئېچىڭ. شۇ بەتتە قىزىق نۇقتىنىڭ نامى ۋە ئىمى بار. ئىككىنچى ئۈسكۈنىدە «تەڭشەكلەر &gt; Wi-Fi &amp; Bluetooth &gt; Wi-Fi»دىن شۇ قىزىق نۇقتىغا ئۇلاڭ. «ئىنتېرنېت يوق» دېيىشى نورمال.</string>
+    <string name="netplay_hotspot_fail">قىزىق نۇقتا ئېچىلمىدىمۇ؟ ھەممە ماسلاشتۇرغۇچ بۇنى قوللىمايدۇ. ئىككى ئۈسكۈنىنىڭ ماسلاشتۇرغۇچلىرىنى ئالماشتۇرۇڭ ياكى ئىككىسىنى ئوخشاش ئۆي Wi-Fi تورىغا ياكى تېلېفون قىزىق نۇقتىسىغا ئۇلاڭ.</string>
+    <string name="netplay_game_q">2. ئىككى ئۈسكۈنىدە ئوخشاش ئويۇننى قوزغىتىڭ</string>
+    <string name="netplay_game_a">ئىككى ئۈسكۈنىدە ئوخشاش تەقلىدلىگۈچ ۋە ئويۇن ھۆججىتى (ئوخشاش نەشر ۋە رايون) ئىشلىتىڭ. بولمىسا ئۇلانمايدۇ ياكى ئويۇنلار ماس قەدەمدە ماڭمايدۇ.</string>
+    <string name="netplay_host_q">3. بىرىنچى ئۈسكۈنە: ساھىبخانلىقنى باشلاڭ</string>
+    <string name="netplay_menu">RetroArch تىزىملىكىنى ئېچىڭ</string>
+    <string name="netplay_host_a">Main Menu غا يەتكۈچە B نى بېسىڭ، Netplay نى ئېچىپ Start Netplay Host نى تاللاڭ. ئاندىن تىزىملىكنى يېپىپ كۈتۈڭ.</string>
+    <string name="netplay_join_q">4. ئىككىنچى ئۈسكۈنە: ئويۇنغا قوشۇلۇڭ</string>
+    <string name="netplay_join_a">تىزىملىكنى ئوخشاش ئۇسۇلدا ئېچىڭ، Netplay دىن Refresh Netplay LAN List نى تاللاڭ. تىزىملىكتىن بىرىنچى ئۈسكۈنىنى تاللاڭ. ئويۇن ئىككى ئۈسكۈنىدە قايتا باشلىنىدۇ، ئىككىنچىسى 2-ئويۇنچى بولىدۇ.</string>
+    <string name="netplay_join_ip">تىزىملىكتە يوقمۇ؟ ئىككىنچى ئۈسكۈنىدە «تەڭشەكلەر &gt; Wi-Fi &amp; Bluetooth &gt; Wi-Fi»دىن قىزىق نۇقتىنى تاللاڭ. «ئالىي &gt; تور ئۆتكىلى»دىن بىرىنچى ئۈسكۈنىنىڭ ئادرېسىنى تېپىڭ. Netplay دا Connect to Netplay Host نى تاللاپ، شۇ ئادرېسنى كىرگۈزۈڭ.</string>
+    <string name="netplay_games_q">قايسى ئويۇنلار ياخشى ئىشلەيدۇ؟</string>
+    <string name="netplay_games_a">NES، Master System، Mega Drive ۋە PC Engine ئويۇنلىرى ياخشى ئىشلەيدۇ. SNES ئىشلەيدۇ، لېكىن كۇنۇپكا ئىنكاسى سەل كېچىكىدۇ. Game Boy ۋە GBA ئويۇنلىرىدا بىر ئۈسكۈنىدە ئىككى ئويۇنچىلىق ھالەت يوق، شۇڭا بىللە ئوينالغىلى بولمايدۇ. PlayStation ئويۇنلىرىنى بۇ ئۈسكۈنىدە توردا ئويناشقا ئىقتىدار يەتمەيدۇ.</string>
+    <string name="netplay_tips">ئۈسكۈنىلەرنى يېقىن تۇتۇڭ. قىزىق نۇقتا قوشۇمچە توك سەرپ قىلىدۇ، ئويناپ بولغاندا تاقاڭ. تور ئويۇنىدىكى نامىڭىز ئۈسكۈنە نامىدىن ئېلىنىدۇ. RetroArch تا Settings &gt; User &gt; Username دىن ئۆزگەرتىڭ.</string>
+</resources>

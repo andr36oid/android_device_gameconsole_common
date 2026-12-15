@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_lights">Lampu stik</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Консолтой хамт эхлүүлэх</string>
+    <string name="bg_memory">Санах ойн хязгаар</string>
+    <string name="bg_shell">Тушаалын бүрхүүл нээх</string>
+    <string name="bg_remove">Энэ контейнерыг хасах</string>
+    <string name="bg_stop">Одоо зогсоох</string>
+    <string name="bg_hold_remove">Контейнерыг хасахын тулд удаан дарна уу.</string>
+    <string name="bg_remove_confirm">%1$s болон тохиргоог нь хасах уу? Эх файл, тоглоом үлдэнэ.</string>
+    <string name="bg_shell_command">Компьютероос adb ашиглан энэ тушаалыг ажиллуулна уу:</string>
+    <string name="bg_copy">Тушаал хуулах</string>
+    <string name="bg_needs_stop">Зогсоох шаардлагатай</string>
+    <string name="bg_on">Асаалттай</string>
+    <string name="bg_off">Унтраалттай</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s дэвсгэрт ажиллаж байна</string>
+    <string name="bg_home_running_many">%1$s дэвсгэрт ажиллаж байна</string>
+    <string name="bg_cpu">CPU хугацааны хязгаар</string>
+    <string name="bg_cpu_value">Нэг цөмийн %1$d%%</string>
+</resources>

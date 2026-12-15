@@ -21,10 +21,10 @@
     <string name="scan_title">查找可删除的文件</string>
     <string name="scan_summary">在您选中并确认之前，不会删除任何内容。卡满时最多需要一分钟。</string>
     <string name="scan_again_summary">重新查找</string>
-    <string name="scan_running">正在查找…</string>
-    <string name="scan_running_files">已查看 %1$s 个文件…</string>
-    <string name="scan_running_dups">正在比较大小相同的 ROM…</string>
-    <string name="delete_running">正在删除第 %1$s 个，共 %2$s 个…</string>
+    <string name="scan_running">正在查找</string>
+    <string name="scan_running_files">已查看 %1$s 个文件</string>
+    <string name="scan_running_dups">正在比较大小相同的 ROM</string>
+    <string name="delete_running">正在删除第 %1$s 个，共 %2$s 个</string>
     <string name="busy">正在执行其他操作，请稍后重试</string>
     <string name="failed">操作失败（%1$s）</string>
     <string name="cat_found">可以删除</string>
@@ -52,13 +52,12 @@
     <string name="about_thumbs">RetroArch 为游戏列表下载的封面图和标题图片。重新获取需要 Wi-Fi。</string>
     <string name="about_shots">RetroArch、PPSSPP 和 Android 的截图。相机拍摄的照片和其他图片不会列出。</string>
     <string name="about_apks">Download 文件夹中和 EASYROMS 根目录下的应用安装包。已安装的应用不受影响。</string>
-    <string name="about_dups">与另一个文件夹中的 ROM 逐字节相同的 ROM。“与…相同”下显示的那份会保留。</string>
+    <string name="about_dups">与另一个文件夹中的 ROM 逐字节相同的 ROM。“与相同”下显示的那份会保留。</string>
     <string name="group_more">还有 %1$d 个较小的文件未显示。“全选”或“全不选”也会对它们生效。</string>
     <string name="pick_all">全选</string>
     <string name="pick_none">全不选</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">与 %1$s 相同</string>
-    <string name="cat_folders">EASYROMS 上最大的文件夹</string>
     <string name="folder_summary">%1$s，%2$d 个文件</string>
     <string name="confirm_title">要永久删除吗？</string>
     <string name="confirm_files">将删除 %1$d 个文件和文件夹（%2$s）。此操作无法撤消。</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">压缩 PSP 游戏</string>
+    <string name="shrink_summary">压缩光盘映像（ISO 转 CSO）。存档保留。</string>
+    <string name="shrink_none">EASYROMS 上没有可以变小的 PSP 光盘映像</string>
+    <string name="shrink_confirm">需要几分钟，并且需要足够的可用空间存放较小的副本。只有在副本解包并与原件逐字节一致后，才会删除原件。请将主机接上充电器，压缩期间不要游戏。</string>
+    <string name="shrink_start">压缩</string>
+    <string name="shrink_packing">压缩中，%1$s %%</string>
+    <string name="shrink_checking">与原件比对中，%1$s %%</string>
+    <string name="shrink_done">压缩前 %1$s，现在 %2$s</string>
+    <string name="shrink_failed_pack">可用空间不足，或存储卡有问题。游戏保持原样。</string>
+    <string name="shrink_failed_check">副本与原件不一致。游戏保持原样。</string>
+    <string name="shrink_failed_small">这个游戏几乎没有变小。游戏保持原样。</string>
+    <string name="group_broken">损坏的游戏</string>
+    <string name="about_broken">这些文件被截断、为空或缺少部分内容，通常是复制或下载中途中断造成的。请重新复制到存储卡，或将其删除。</string>
+    <string name="cat_folders">EASYROMS 中按系统查看空间</string>
 </resources>

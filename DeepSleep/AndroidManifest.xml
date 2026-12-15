@@ -28,5 +28,7 @@
                 android:name="com.android.settings.icon"
                 android:resource="@drawable/ic_deep_sleep" />
         </activity>
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.deepsleep.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

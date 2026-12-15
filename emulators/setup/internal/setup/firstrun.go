@@ -22,6 +22,9 @@ import (
 //	datafill <src> <path>       the same, with @SCREEN@ in src made the screen's size in
 //	                            landscape, like 640x480 (Moonlight's native resolution)
 //	ext <src> <path>            the same into the app's folder on the internal storage
+//	extvk <src> <path>          the same, only on images with a Vulkan driver; put it
+//	                            before the ext line for the same path, which then finds
+//	                            the file there and leaves it
 //	extzip <zip> <path>         unpack into that folder, once, existing top-level entries kept
 //	notifications on|off        the app's notification default, once
 //	appop <op> <mode>           appops set, once
@@ -298,7 +301,10 @@ lines:
 			_ = fsx.Touch(stamp)
 			wroteExt = true
 			s.Log("unpacked %s into %s's %s (internal storage)", src, pkg, dest)
-		case "ext":
+		case "ext", "extvk":
+			if kind == "extvk" && !s.hasVulkan() {
+				continue
+			}
 			if !s.androidData() {
 				left()
 				break lines

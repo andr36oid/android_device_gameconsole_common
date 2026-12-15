@@ -147,4 +147,5 @@
     <string name="editor_replaced_stick">Usunięto wspólne przypisanie „<xliff:g id="stick">%1$s</xliff:g>”. Każdy kierunek działa teraz osobno.</string>
     <string name="editor_replaced_stick_directions">Usunięto osobne przypisania kierunków „<xliff:g id="stick">%1$s</xliff:g>”. Teraz drążek działa jako jeden element sterujący.</string>
     <string name="touch_overlay_off">Nakładka dotykowa wyłączona - gamepad przywrócony</string>
+    <string name="editor_game_keeps_covering">Gra ciągle przejmuje ekran, więc edytor się zamknął. Niezapisane zmiany przepadły.</string>
 </resources>

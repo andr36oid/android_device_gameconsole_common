@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deep_sleep_title">Гүн нойр</string>
+    <string name="deep_sleep_summary">Унтах үеийн цэнэг хэмнэлтийн алхам, нойрны алдаа олоход хэрэгтэй</string>
+    <string name="deep_sleep_intro">Эдгээр алхам консолыг хэр гүн унтахыг шийднэ. Заримыг унтраахад унтахдаа гацах нь арилж болох ч илүү цэнэг зарцуулна. Дараагийн унталтаас хэрэгжиж, дахин асаахад хадгалагдана. Консол сэрэхгүй бол асаах товчийг 7 секунд дарна уу.</string>
+    <string name="deep_sleep_reset">Өгөгдмөлд буцаах</string>
+    <string name="deep_sleep_state">Одоо: %1$s. Энэ консолын өгөгдмөл: %2$s</string>
+    <string name="deep_sleep_unsupported">Энэ систем унтах үе шатыг өөрчлөх боломжгүй.</string>
+    <string name="deep_sleep_steps">Унтах үе шат</string>
+    <string name="deep_sleep_wake">Сэрэх</string>
+    <string name="step_armoff">Цөм унтраах</string>
+    <string name="step_armoff_summary">Процессорын цөмийг унтраана (ARMOFF)</string>
+    <string name="step_logoff">Логик хэлхээ унтраах</string>
+    <string name="step_logoff_summary">Логик хэлхээний тэжээлийн хэсгийг бас унтраана (ARMOFF_LOGOFF)</string>
+    <string name="step_ddrpd">Санах ойн тэжээл бууруулах</string>
+    <string name="step_ddrpd_summary">RAM-ыг тэжээл багатай горимд оруулна (ARMOFF_DDRPD)</string>
+    <string name="step_plls">Тактын үүсгүүр унтраах</string>
+    <string name="step_plls_summary">PLL-үүдийг унтраана (PMU_HW_PLLS_PD)</string>
+    <string name="step_32k">32 kHz такт</string>
+    <string name="step_32k_summary">Тэжээлийн хянагчийг удаан 32 kHz тактаар ажиллуулна (PMU_PMUALIVE_32K)</string>
+    <string name="step_osc">24 MHz талстыг унтраах</string>
+    <string name="step_osc_summary">Үндсэн талстыг зогсооно (PMU_DIS_OSC)</string>
+    <string name="step_clk_gt">Тактын дохио хаах</string>
+    <string name="step_clk_gt_summary">Чипийн сул хэсгийн тактын дохиог зогсооно (CLK_GT)</string>
+    <string name="step_pmic_lp">Тэжээлийн чипийн хэмнэлтийн горим</string>
+    <string name="step_pmic_lp_summary">Тэжээлийн чипийг хэмнэлтийн горимд оруулж, хүчдэлийг бууруулна (PMIC_LP)</string>
+    <string name="wake_usb">USB залгахад сэрээх</string>
+    <string name="wake_usb_summary">Кабель эсвэл USB төхөөрөмж залгахад консол сэрж болно (USB_WKUP_EN)</string>
+    <string name="deep_sleep_idle">Ажиллах үед</string>
+    <string name="idle_core">Сул цөмийг унтраах</string>
+    <string name="idle_core_summary">Сул цөмийг бүрэн унтраана. Унтраалттай бол зөвхөн тактын дохио зогсож, арай их цэнэг зарцуулна. Шууд хэрэгжинэ (cpu-sleep)</string>
+    <string name="idle_cluster">Сул бүлгийг унтраах</string>
+    <string name="idle_cluster_summary">Дөрвөн цөм бүгд сул үед бүлгийг бүхэлд нь унтраана. Унтраалттай бол арай их цэнэг зарцуулна. Шууд хэрэгжинэ (cluster-sleep)</string>
+</resources>

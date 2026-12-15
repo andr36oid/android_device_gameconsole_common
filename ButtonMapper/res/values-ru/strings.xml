@@ -52,7 +52,7 @@
     <string name="action_back">Назад</string>
     <string name="action_home">Главный экран</string>
     <string name="action_menu">Меню приложения</string>
-    <string name="action_fn">FN (нажатие — главный экран, удержание — сочетания)</string>
+    <string name="action_fn">Fn (нажатие - главный экран, удержание - сочетания)</string>
     <string name="action_screenshot">Сделать скриншот</string>
     <string name="action_power">Питание (сон и меню питания)</string>
     <string name="action_volume_up">Громкость +</string>
@@ -78,10 +78,10 @@
     <string name="screen_hint_no_ok">Нажмите кнопку, чтобы выбрать её.\n\nНажмите ещё раз, чтобы изменить.</string>
     <string name="rescue_tip">Кнопки перепутались? Зажмите обе кнопки громкости на 5 секунд, и всё вернётся как было.</string>
     <!-- A button picked to act as the Fn button, on consoles without one or by choice -->
-    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> теперь работает как FN: нажмите — главный экран, удерживайте и нажмите другую кнопку — сочетание.</string>
-    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> теперь работает как FN. Кнопка FN может быть только одна, поэтому <xliff:g id="old_button">%2$s</xliff:g> снова работает как раньше.</string>
-    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> теперь работает как FN вместо комбинации кнопок FN.</string>
-    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> больше не работает как FN.</string>
+    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> теперь работает как Fn: нажмите - главный экран, удерживайте и нажмите другую кнопку - сочетание.</string>
+    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> теперь работает как Fn. Кнопка Fn может быть только одна, поэтому <xliff:g id="old_button">%2$s</xliff:g> снова работает как раньше.</string>
+    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> теперь работает как Fn вместо комбинации кнопок Fn.</string>
+    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> больше не работает как Fn.</string>
     <string name="power_locked_title">Кнопка питания не меняется</string>
     <string name="power_locked_message">Только она может разбудить консоль, поэтому она всегда остаётся кнопкой питания.</string>
     <!-- Things the console always needs a button for -->
@@ -118,7 +118,7 @@
     <string name="profile_delete_title">Удалить «<xliff:g id="profile">%1$s</xliff:g>»?</string>
     <string name="profile_delete_message">Его настройки кнопок будут удалены, и снова будут действовать стандартные кнопки.</string>
     <string name="profile_delete_message_inactive">Его настройки кнопок будут удалены. Кнопки, которыми вы пользуетесь сейчас, останутся как есть.</string>
-    <string name="profile_delete_choose">Удалить профиль…</string>
+    <string name="profile_delete_choose">Удалить профиль</string>
     <string name="profile_delete_choose_title">Какой профиль удалить?</string>
     <string name="profile_created">Создан профиль «<xliff:g id="profile">%1$s</xliff:g>». Изменения кнопок сохраняются в нём.</string>
     <string name="profile_forked">Стандартные кнопки остались как были, ваше изменение сохранено в новом профиле «<xliff:g id="profile">%1$s</xliff:g>».</string>
@@ -141,8 +141,8 @@
     </plurals>
     <string name="confirm_keep">Оставить</string>
     <string name="confirm_undo">Отменить</string>
-    <string name="profile_import">Импортировать профили…</string>
-    <string name="profile_export">Экспортировать именованные профили…</string>
+    <string name="profile_import">Импортировать профили</string>
+    <string name="profile_export">Экспортировать именованные профили</string>
     <string name="profile_imported">Профили импортированы. Выберите профиль, чтобы использовать его. Настройки Fn и аварийного восстановления остаются на этой консоли.</string>
     <string name="profile_exported">Именованные профили экспортированы. Настройки Fn и аварийного восстановления относятся к консоли и не включены.</string>
     <string name="profile_document_failed">Не удалось сохранить или загрузить профили. Проверьте файл, поддерживаемые кнопки, безопасное управление меню и ограничение в 20 профилей.</string>

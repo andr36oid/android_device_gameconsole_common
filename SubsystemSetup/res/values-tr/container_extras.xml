@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Her açılışta sor</string>
+    <string name="cth_android_kept">Android çalışmaya devam etti.</string>
+    <string name="cth_trigger_adb">adb üzerinden</string>
+    <string name="cth_background_stopped">Durdur</string>
+    <string name="cth_system_exit">Sistem oturumu bitti</string>
+    <string name="ct_openwrt_web">Web arayüzünü aç</string>
+    <string name="ct_no_browser">Tarayıcı yüklü değil.</string>
+    <string name="ct_boot_menu_failed">Son açılışta menü gösterilemedi. Kayıtlı seçim kullanıldı.</string>
+    <string name="ct_boot_menu_setup">Önce Android kurulumunu tamamlayın.</string>
+    <string name="ct_boot_menu_android_once">Güncellemeden sonra konsolu bir kez Android ile başlatın.</string>
+    <string name="ct_boot_menu_parental">Ebeveyn denetimini kontrol etmek için Android açılmalı.</string>
+    <string name="ct_boot_menu_storage">Son açılışta depolamanın denetlenmesi gerekti.</string>
+</resources>

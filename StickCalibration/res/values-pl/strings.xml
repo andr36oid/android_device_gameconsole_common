@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> z 4 kierunków</string>
     <string name="cal_directions_done">Osiągnięto wszystkie kierunki</string>
-    <string name="cal_measuring">Pomiar środka, nie dotykaj gałek…</string>
+    <string name="cal_measuring">Pomiar środka, nie dotykaj gałek</string>
     <string name="cal_saved">Zapisano. Gry i aplikacje używają teraz nowej kalibracji.</string>
     <string name="cal_not_applied">Zapisano, ale sterownik jej nie przyjął. Uruchom konsolę ponownie i sprawdź jeszcze raz.</string>
     <string name="cal_left_short">Lewa gałka nie sięgnęła krawędzi we wszystkich kierunkach. Zataczaj dalej koła, potem puść i naciśnij A.</string>

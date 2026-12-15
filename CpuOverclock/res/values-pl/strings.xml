@@ -70,7 +70,7 @@
     <string name="tile_label">Podkręcanie CPU</string>
     <string name="tile_off">Wył.</string>
     <string name="gpu_tile_label">Podkręcanie GPU</string>
-    <string name="ram_tile_label">Podkręcanie pamięci</string>
+    <string name="ram_tile_label">Zegar RAM</string>
     <string name="tile_added_gpu">Kafelek Podkręcanie GPU dodany do panelu powiadomień</string>
     <string name="tile_added_ram">Kafelek Podkręcanie pamięci dodany do panelu powiadomień</string>
     <string name="profile_about_performance">Najpłynniejsza emulacja. CPU nigdy nie schodzi poniżej <xliff:g id="cpu">%1$s</xliff:g>, grafika pracuje stale z częstotliwością <xliff:g id="gpu">%2$d</xliff:g> MHz, a pamięć z pełną szybkością. Do gier PS1, N64 i PSP. Bateria rozładowuje się szybciej.</string>
@@ -94,7 +94,7 @@
     <string name="game_turbo_title">Game Turbo (maksymalne taktowanie podczas gry)</string>
     <string name="game_turbo_summary">Gdy gra jest na pierwszym planie, utrzymuje standardowe taktowanie CPU (1296 MHz), GPU (520 MHz) i pamięci. Podczas gry zużywa więcej baterii. Później przywraca wcześniejsze limity i zwykłe zarządcy częstotliwości. Jawne profile dla aplikacji mają pierwszeństwo. Nie włącza podkręcania.</string>
     <string name="game_affinity_title">Przypnij grę do dedykowanych rdzeni</string>
-    <string name="game_affinity_summary">Eksperymentalne: utrzymuje RetroArch lub PPSSPP na rdzeniach 2–3, a pracę w tle i wybrane przerwania urządzenia na 0–1, po czym przywraca ustawienia. Wszystkie cztery rdzenie są identyczne; ewentualna poprawa wynika z mniejszej rywalizacji i jest niepewna.</string>
+    <string name="game_affinity_summary">Eksperymentalne: utrzymuje RetroArch lub PPSSPP na rdzeniach 2-3, a pracę w tle i wybrane przerwania urządzenia na 0-1, po czym przywraca ustawienia. Wszystkie cztery rdzenie są identyczne; ewentualna poprawa wynika z mniejszej rywalizacji i jest niepewna.</string>
     <string name="perf_subtitle">Jak konsola działa podczas gier</string>
     <string name="perf_hint">PS1, N64 i PSP działają najlepiej w trybie Wydajność.</string>
     <string name="perf_mode_saver_tag">Dłuższa praca na baterii. Świetny do gier 8- i 16-bitowych.</string>

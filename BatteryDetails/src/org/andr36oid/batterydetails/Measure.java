@@ -100,12 +100,14 @@ final class Measure {
 
     static void start(Context context) {
         prefs(context).edit().clear().putInt(STATE, WAITING).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         context.getSystemService(NotificationManager.class).cancel(NOTIFICATION_RESULT);
         MeasureService.start(context);
     }
 
     static void stop(Context context) {
         prefs(context).edit().clear().apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         context.stopService(new Intent(context, MeasureService.class));
     }
 
@@ -121,6 +123,7 @@ final class Measure {
                 if (level >= 100 || status == BatteryManager.BATTERY_STATUS_FULL) {
                     if (!p.getBoolean(FULL_SEEN, false)) {
                         p.edit().putBoolean(FULL_SEEN, true).apply();
+                        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
                     }
                 }
                 if (!plugged && p.getBoolean(FULL_SEEN, false)) {
@@ -131,6 +134,7 @@ final class Measure {
                     p.edit().putInt(STATE, RUNNING).putInt(BOOT, bootCount(context))
                             .putLong(BASE, drained).putLong(EARLIER, 0).putLong(LAST, 0)
                             .putInt(LAST_PERCENT, level).putInt(LAST_MV, mv).apply();
+                    android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
                 }
                 return true;
             case RUNNING:
@@ -183,6 +187,7 @@ final class Measure {
             p.edit().putLong(EARLIER, p.getLong(EARLIER, 0) + p.getLong(LAST, 0))
                     .putLong(LAST, 0).putLong(BASE, 0).putInt(BOOT, bootCount(context))
                     .apply();
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         }
     }
 
@@ -193,12 +198,14 @@ final class Measure {
             return;
         }
         prefs(context).edit().clear().putInt(STATE, DONE).putInt(RESULT, mah).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         notifyResult(context, context.getString(R.string.measure_done_title),
                 context.getString(R.string.measure_done_text, mah));
     }
 
     private static void fail(Context context, int why) {
         prefs(context).edit().clear().putInt(STATE, FAILED).putInt(FAIL, why).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         notifyResult(context, context.getString(R.string.measure_failed_title),
                 failureText(context, why));
     }
@@ -212,6 +219,7 @@ final class Measure {
     /** The result is used or thrown away. */
     static void clear(Context context) {
         prefs(context).edit().clear().apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         context.getSystemService(NotificationManager.class).cancel(NOTIFICATION_RESULT);
     }
 

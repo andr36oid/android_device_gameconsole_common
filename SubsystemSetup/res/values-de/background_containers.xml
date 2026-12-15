@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Beim Einschalten starten</string>
+    <string name="bg_memory">Speicherlimit</string>
+    <string name="bg_shell">Shell öffnen</string>
+    <string name="bg_remove">Diesen Container entfernen</string>
+    <string name="bg_stop">Jetzt beenden</string>
+    <string name="bg_hold_remove">Gedrückt halten, um den Container zu entfernen.</string>
+    <string name="bg_remove_confirm">%1$s mit seinen Einstellungen entfernen? Originaldatei und Spiele bleiben erhalten.</string>
+    <string name="bg_shell_command">Führ diesen Befehl am Computer mit adb aus:</string>
+    <string name="bg_copy">Befehl kopieren</string>
+    <string name="bg_needs_stop">Muss beendet werden</string>
+    <string name="bg_on">An</string>
+    <string name="bg_off">Aus</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">Im Hintergrund läuft %1$s</string>
+    <string name="bg_home_running_many">Im Hintergrund laufen %1$s</string>
+    <string name="bg_cpu">CPU-Zeitlimit</string>
+    <string name="bg_cpu_value">%1$d%% eines Kerns</string>
+</resources>

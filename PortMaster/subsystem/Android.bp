@@ -1,7 +1,7 @@
 cc_binary {
     header_libs: ["libandr36oid_gamepad_headers"],
     name: "andr36oid-keyheld",
-    srcs: ["andr36oid-keyheld.c"],
+    srcs: ["andr36oid-keyheld.c", "andr36oid-early-boot-policy.c"],
     cflags: [
         "-std=c11",
         "-Wall",
@@ -13,10 +13,19 @@ cc_binary {
 cc_binary {
     header_libs: ["libandr36oid_gamepad_headers"],
     name: "andr36oid-guest",
-    static_libs: ["liblz4"],
+    generated_headers: ["andr36oid-leave-strings"],
+    static_libs: ["liblz4", "libft2.nodep"],
     srcs: ["andr36oid-guest.c"],
     // Self-contained guest supervisor and host-side loop recovery helper.
     static_executable: true,
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+cc_binary {
+    name: "andr36oid-wifi-start",
+    vendor: true,
+    srcs: ["andr36oid-wifi-start.c"],
+    shared_libs: ["libdl"],
     cflags: ["-Wall", "-Wextra", "-Werror"],
 }
 
@@ -27,4 +36,24 @@ cc_binary {
     srcs: ["andr36oid-fn-watch.c"],
     static_executable: true,
     cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+python_binary_host {
+    name: "andr36oid-leave-strings-generator",
+    main: "leave-strings.py",
+    srcs: ["leave-strings.py"],
+}
+
+genrule {
+    name: "andr36oid-leave-strings",
+    tools: ["andr36oid-leave-strings-generator"],
+    srcs: [":andr36oid-leave-resource-inputs"],
+    out: ["andr36oid-leave-strings.h"],
+    cmd: "$(location andr36oid-leave-strings-generator) --out $(out) $(in)",
+}
+
+
+cc_binary {
+    name: "andr36oid-mustard-volume",
+    srcs: ["andr36oid-mustard-volume.c"],
+    cflags: ["-std=c11", "-Wall", "-Wextra", "-Werror"],
 }

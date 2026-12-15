@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">Experimental</string>
+    <string name="kt_experimental_summary">Para pruebas. Viene desactivado. Cuéntanos qué tal va.</string>
+    <string name="kt_exact_fps">Contador exacto de FPS</string>
+    <string name="kt_exact_fps_summary">El monitor de rendimiento cuenta cada fotograma que muestra el juego, sin hacer estimaciones.</string>
+    <string name="kt_mem_compaction">Comprimir memoria de apps en segundo plano</string>
+    <string name="kt_mem_compaction_summary">Libera memoria para el juego abierto. Requiere el kernel 5.10.</string>
+    <string name="kt_mem_freezer">Congelar apps en segundo plano</string>
+    <string name="kt_mem_freezer_summary">Las apps en segundo plano dejan de usar la CPU hasta que vuelvas a ellas. Requiere el kernel 5.10.</string>
+    <string name="kt_tether_phone_mac">Arreglo del USB compartido en algunos móviles</string>
+    <string name="kt_tether_phone_mac_what">Usa la dirección de red que el móvil elige para la consola, en vez de una aleatoria.</string>
+    <string name="kt_tether_phone_mac_why">Para móviles en los que el USB compartido conecta pero no carga ninguna página. Déjalo desactivado si funciona. Después de cambiarlo, desconecta el móvil y vuelve a conectarlo.</string>
+    <string name="kt_wireless_display">Pantalla inalámbrica</string>
+    <string name="kt_wireless_display_summary">Transmite la pantalla de la consola por Wi-Fi Direct. Usa más memoria y se aplica después de reiniciar.</string>
+    <string name="kt_wireless_display_unsupported">Este adaptador Wi-Fi no indica que sea compatible con Wi-Fi Direct.</string>
+</resources>

@@ -7,7 +7,7 @@
     <string name="intro">Некоторым системам для запуска игр нужен файл с оригинальной консоли (BIOS). Положите эти файлы в папку bios на EASYROMS.</string>
     <!-- The same, for a card set up without EASYROMS (.noroms) -->
     <string name="intro_internal">Некоторым системам для запуска игр нужен файл с оригинальной консоли (BIOS). Положите эти файлы в папку bios во внутренней памяти.</string>
-    <string name="checking">Проверка…</string>
+    <string name="checking">Проверка</string>
     <string name="check_failed">Не удалось выполнить проверку. Перезапустите консоль и попробуйте ещё раз.</string>
     <string name="no_easyroms_title">EASYROMS сейчас недоступен</string>
     <string name="no_easyroms_summary">Вставьте обратно SD-карту с разделом EASYROMS и снова откройте эту страницу.</string>

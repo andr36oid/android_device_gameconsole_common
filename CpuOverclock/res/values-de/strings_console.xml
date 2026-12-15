@@ -1,0 +1,15 @@
+ <resources>
+ <plurals name="cx_app_count_short"><item quantity="one">%d App</item><item quantity="other">%d Apps</item></plurals>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_cpu">CPU-Takt</string>
+    <string name="cx_gpu">GPU-Takt</string>
+    <string name="cx_ram">Speichertakt</string>
+    <string name="cx_uv">Undervolting</string>
+    <string name="cx_apps">Profile pro App</string>
+    <string name="cx_boost">Übertaktung an</string>
+    <string name="cx_speed">Takt</string>
+    <string name="cx_app_count">%1$d eigene Profile</string>
+    <plurals name="cx_app_count"><item quantity="one">%d eigenes Profil</item><item quantity="other">%d eigene Profile</item></plurals>
+</resources>

@@ -549,7 +549,7 @@ public class UsbDriveActivity extends Activity {
         mChoices.addView(line, lp);
     }
     private Button row(String key, String title, String summary, boolean enabled, Runnable action) {
-        Button button = new Button(this, null, 0, R.style.Andr36oidSetupButton_Secondary);
+        Button button = new Button(this, null, 0, R.style.andr36oidSetupButton_Secondary);
         button.setId(View.generateViewId());
         button.setBackground(getDrawable(R.drawable.usb_choice_background));
         button.setForeground(getDrawable(R.drawable.andr36oid_setup_focus));

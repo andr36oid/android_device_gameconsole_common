@@ -18,9 +18,13 @@ import java.util.Arrays;
 final class Hud {
 
     static final String KEY_ENABLED = "enabled";
+    /** Testers: one line per update into a file per game (2026-12-13). */
+    static final String KEY_FPS_LOG = "fps_log";
 
     // What it shows, one checkbox each
     static final String KEY_SHOW_FPS = "show_fps";
+    static final String KEY_SHOW_FRAME_TIMES = "show_frame_times";
+    static final String KEY_FRAME_SCENE = "frame_scene";
     static final String KEY_SHOW_CPU = "show_cpu";
     static final String KEY_SHOW_GPU = "show_gpu";
     static final String KEY_SHOW_SPEEDS = "show_speeds";
@@ -54,7 +58,7 @@ final class Hud {
     };
     private static final String[] LOOK_KEYS = {
             KEY_LAYOUT, KEY_POSITION, KEY_SIZE, KEY_LABEL_COLOR, KEY_VALUE_COLOR,
-            KEY_WARNING_COLORS, KEY_BACKGROUND, KEY_INTERVAL,
+        KEY_WARNING_COLORS, KEY_BACKGROUND, KEY_INTERVAL, KEY_SHOW_FRAME_TIMES, KEY_FRAME_SCENE,
     };
 
     private Hud() {
@@ -151,6 +155,7 @@ final class Hud {
     static void setEnabled(Context context, boolean on) {
         if (on && isBlocked()) return;
         prefs(context).edit().putBoolean(KEY_ENABLED, on).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.perfoverlay.launcher"), null);
         apply(context, on);
     }
 

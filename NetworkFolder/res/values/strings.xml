@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Network folder</string>
+    <string name="app_summary">A shared folder of a PC or NAS on this console</string>
+    <string name="intro">The shared folder shows up as "Network" in the internal storage, for all apps. Large games load slowly over Wi-Fi. When the PC is off, the folder is empty.</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="state_on">Connected</string>
+    <string name="state_off">Not connected</string>
+    <string name="state_working">Connecting</string>
+    <string name="server">PC or NAS</string>
+    <string name="server_hint">Its name or address, for example 192.168.1.20</string>
+    <string name="share">Shared folder</string>
+    <string name="share_hint">Its name on the network, for example Games</string>
+    <string name="user">User</string>
+    <string name="user_hint">Empty for a folder anyone may open</string>
+    <string name="password">Password</string>
+    <string name="password_set">Set</string>
+    <string name="at_start">Connect at every start</string>
+    <string name="error_config">Enter the PC and the shared folder first. A comma or quote in them does not work.</string>
+    <string name="error_server">The PC does not answer. Is it on, on the same network, and is sharing turned on?</string>
+    <string name="error_login">The user or password is wrong</string>
+    <string name="error_share">There is no shared folder of that name</string>
+    <string name="error_kernel">This system cannot open network folders</string>
+    <string name="drive_category">Share this console with a PC</string>
+    <string name="drive">This console as a network drive</string>
+    <string name="drive_about">A PC, Mac or phone on the same network opens the games card and the internal storage. Uses some memory while on.</string>
+    <string name="drive_login">Address and password</string>
+    <string name="drive_address">\\\\%1$s (Windows) or smb://%1$s</string>
+    <string name="drive_no_network">No network right now</string>
+    <string name="drive_user">User andr36oid, password %1$s. Press to make a new password.</string>
+    <string name="drive_new_title">Make a new password?</string>
+    <string name="drive_new_message">A PC, Mac or phone that saved the old password has to log in again with the new one.</string>
+    <string name="drive_new_yes">New password</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_games_title">Одоо тоглоомоо нэмэх үү?</string>
+    <string name="add_games_body">Тоглоомоо энэ SD картын EASYROMS дискэнд хийнэ. Одоо нэмбэл Yasaburō анх нээгдэхдээ тоглоомоо олно:\n\n1. «Одоо унтраах»-ыг сонгоно.\n2. SD картаа компьютерт хийнэ. EASYROMS дээр тоглоом бүрийг системийнх нь хавтаст (nes, snes, gba, psx гэх мэт) хуулна.\n3. BIOS файл байвал (PlayStation, Sega CD, зарим бусад системд хэрэгтэй) EASYROMS дээрх bios хавтаст хуулна.\n4. Android аппын .apk файл байвал EASYROMS дээр apk нэртэй хавтаст хуулна. Консол асахдаа суулгахыг санал болгоно.\n5. Картаа буцааж хийгээд консолоо асаана. Yasaburō нээгдэж тоглоомуудыг харуулна.\n\nЭсвэл одоо үргэлжлүүлээд тоглоомоо дараа нь нэмж болно.</string>
+    <string name="add_games_shut_down">Одоо унтраах</string>
+    <string name="add_games_later">Одоо биш</string>
+</resources>

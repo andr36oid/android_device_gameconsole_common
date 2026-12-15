@@ -1,0 +1,21 @@
+# The game systems this build runs, in the order the SD flasher offers them.
+# mkimg.sh writes them into andr36oid-build-v2.txt on BOOT as one line,
+#   game_systems=dArkOSRE:primary,dArkOS4Clone:primary,dArkOS,...
+# and the published image gets that file as <image>.build.txt, so the flasher
+# knows them before it downloads the image.
+#
+# One system per line: its name as the console spells it, then flags.
+#   primary   offered as a main choice; the others are offered as more systems
+#   chosen    the console starts it only once it is chosen there, never on its
+#             own (the opt-in lists in broker/andr36oid-containers.sh and the
+#             other broker scripts, ReleaseSource.explicitDefaultOnly)
+#   WxH       it runs only on a screen of that size (may be given more than once)
+# mkimg.sh checks every name against the console's own list of systems.
+dArkOSRE primary
+dArkOS4Clone primary
+dArkOS
+dArkOSen
+ArkOS4Clone chosen
+ArkOS chosen
+MustardOS chosen 640x480
+Debian

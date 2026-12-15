@@ -2,7 +2,7 @@
 <resources>
     <!-- Settings > Controls > Buttons on this console: press every button once -->
     <string name="check_title">Botões deste console</string>
-    <string name="check_intro">Aperte cada botão uma vez. O FN abre a tela inicial, e depois esta página volta sozinha.</string>
+    <string name="check_intro">Aperte cada botão uma vez. O Fn abre a tela inicial, e depois esta página volta sozinha.</string>
     <string name="check_how_to_finish">Para terminar, segure Start por 2 segundos ou escolha Concluir. Para sair sem salvar, segure B.</string>
     <string name="check_done">Concluir</string>
     <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
@@ -11,7 +11,7 @@
     <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
     <string name="check_extras">Botões extras encontrados: %1$s</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="check_standin_note">%1$s funciona como FN agora, então também abre a tela inicial.</string>
+    <string name="check_standin_note">%1$s funciona como Fn agora, então também abre a tela inicial.</string>
     <string name="check_missing_title">Salvar isso?</string>
     <!-- %1$s is a list like "Fn, L3/R3" -->
     <string name="check_missing">Este console não tem: %1$s.\n\nSe ele tiver algum deles, escolha Voltar e aperte o botão.</string>
@@ -19,7 +19,7 @@
     <string name="check_missing_back">Voltar</string>
     <string name="check_leave_unsaved">Sair sem salvar</string>
     <string name="check_reset">Restaurar padrão</string>
-    <string name="check_reset_confirm">Esquecer quais botões este console tem e o que faz o papel do FN? Volta ao que o andr36oid sabe sobre este modelo, e o FN volta a ser o botão FN.</string>
+    <string name="check_reset_confirm">Esquecer quais botões este console tem e o que faz o papel do Fn? Volta ao que o andr36oid sabe sobre este modelo, e o Fn volta a ser o botão Fn.</string>
     <string name="check_saved_toast">Salvo: %1$s</string>
 
     <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
@@ -57,30 +57,30 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">Atalhos com FN</string>
-    <string name="fn_standin_title">O que funciona como FN?</string>
-    <string name="fn_standin_fn">O botão FN</string>
+    <string name="fn_standin_row">Atalhos com Fn</string>
+    <string name="fn_standin_title">O que funciona como Fn?</string>
+    <string name="fn_standin_fn">O botão Fn</string>
     <string name="fn_standin_start_vol_down_recommended">Segurar Start + Vol− (recomendado)</string>
     <string name="fn_standin_start_vol_up">Segurar Start + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 juntos</string>
-    <string name="fn_standin_own_combo">Sua própria combinação…</string>
+    <string name="fn_standin_own_combo">Sua própria combinação</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">Segure um botão e aperte outro. O primeiro continua funcionando normalmente, nos jogos também; só o segundo aperto abre o FN. B sozinho cancela.</string>
-    <string name="fn_combo_refused_single">Isso foi só um botão. Segure ele e aperte outro, ou escolha \"Usar outro botão como FN\" para um botão só. B sozinho cancela.</string>
+    <string name="fn_combo_press_now">Segure um botão e aperte outro. O primeiro continua funcionando normalmente, nos jogos também; só o segundo aperto abre o Fn. B sozinho cancela.</string>
+    <string name="fn_combo_refused_single">Isso foi só um botão. Segure ele e aperte outro, ou escolha \"Usar outro botão como Fn\" para um botão só. B sozinho cancela.</string>
     <string name="fn_combo_refused_power">O Power não pode fazer parte da combinação. Tente outros dois botões, ou B sozinho para cancelar.</string>
-    <string name="fn_combo_refused_fn">O botão FN já é o FN. Tente outros dois botões, ou B sozinho para cancelar.</string>
+    <string name="fn_combo_refused_fn">O botão Fn já é o Fn. Tente outros dois botões, ou B sozinho para cancelar.</string>
     <string name="fn_combo_refused_reset">Segurar %1$s + %2$s redefine o mapeamento dos botões. Tente outros dois botões, ou B sozinho para cancelar.</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s liga e desliga o modo mouse. Tente outros dois botões, ou B sozinho para cancelar.</string>
-    <string name="fn_combo_confirm_title">Usar %1$s + %2$s como FN?</string>
-    <string name="fn_combo_confirm">Segure %1$s e aperte %2$s (ou o contrário) para abrir os atalhos com FN. O botão que você segura funciona normalmente, nos jogos também; o segundo só abre o FN enquanto o primeiro está segurado. Você pode mudar isso em Configurações &gt; Controles &gt; Atalhos com FN.</string>
-    <string name="fn_standin_other">Usar outro botão como FN</string>
+    <string name="fn_combo_confirm_title">Usar %1$s + %2$s como Fn?</string>
+    <string name="fn_combo_confirm">Segure %1$s e aperte %2$s (ou o contrário) para abrir os atalhos com Fn. O botão que você segura funciona normalmente, nos jogos também; o segundo só abre o Fn enquanto o primeiro está segurado. Você pode mudar isso em Configurações &gt; Controles &gt; Atalhos com Fn.</string>
+    <string name="fn_standin_other">Usar outro botão como Fn</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s funciona como FN</string>
-    <string name="fn_standin_press">Aperte o botão agora…</string>
-    <string name="fn_standin_press_now">Aperte o botão que deve funcionar como FN. Pode ser também um botão extra. B cancela.</string>
-    <string name="fn_standin_refused">%1$s não pode ser FN: ele serve para navegar pelos menus ou para o volume. Aperte outro botão, ou B para cancelar.</string>
-    <string name="fn_standin_confirm_title">Usar %1$s como FN?</string>
-    <string name="fn_standin_confirm">%1$s passa a fazer o trabalho do botão FN: apertado sozinho abre a tela inicial, segurado com outro botão abre um atalho. Ele perde a função própria em todo lugar, inclusive nos jogos. Você pode mudar isso em Configurações &gt; Controles &gt; Atalhos com FN.</string>
-    <string name="fn_standin_confirm_ok">Usar como FN</string>
-    <string name="fn_standin_fn_after_all">O botão FN (este console tem um, afinal)</string>
+    <string name="fn_standin_button">%1$s funciona como Fn</string>
+    <string name="fn_standin_press">Aperte o botão agora</string>
+    <string name="fn_standin_press_now">Aperte o botão que deve funcionar como Fn. Pode ser também um botão extra. B cancela.</string>
+    <string name="fn_standin_refused">%1$s não pode ser Fn: ele serve para navegar pelos menus ou para o volume. Aperte outro botão, ou B para cancelar.</string>
+    <string name="fn_standin_confirm_title">Usar %1$s como Fn?</string>
+    <string name="fn_standin_confirm">%1$s passa a fazer o trabalho do botão Fn: apertado sozinho abre a tela inicial, segurado com outro botão abre um atalho. Ele perde a função própria em todo lugar, inclusive nos jogos. Você pode mudar isso em Configurações &gt; Controles &gt; Atalhos com Fn.</string>
+    <string name="fn_standin_confirm_ok">Usar como Fn</string>
+    <string name="fn_standin_fn_after_all">O botão Fn (este console tem um, afinal)</string>
 </resources>

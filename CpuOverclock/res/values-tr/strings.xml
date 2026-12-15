@@ -81,7 +81,7 @@
     <string name="tile_label">CPU hız aşırtma</string>
     <string name="tile_off">Kapalı</string>
     <string name="gpu_tile_label">GPU hız aşırtma</string>
-    <string name="ram_tile_label">Bellek hız aşırtma</string>
+    <string name="ram_tile_label">RAM hızı</string>
     <string name="tile_added_gpu">GPU hız aşırtma hızlı ayarı bildirim paneline eklendi</string>
     <string name="tile_added_ram">Bellek hız aşırtma hızlı ayarı bildirim paneline eklendi</string>
     <string name="profile_about_performance">En akıcı emülasyon. CPU hiçbir zaman <xliff:g id="cpu">%1$s</xliff:g> altına düşmez, grafik birimi sürekli <xliff:g id="gpu">%2$d</xliff:g> MHz hızında, bellek ise tam hızda çalışır. PS1, N64 ve PSP oyunları içindir. Pil daha hızlı tükenir.</string>
@@ -103,7 +103,7 @@
     <string name="game_turbo_title">Game Turbo (oyun oynarken maksimum saat hızları)</string>
     <string name="game_turbo_summary">Bir oyun öndeyken stok CPU (1296 MHz), GPU (520 MHz) ve bellek saat hızlarını korur. Oyun oynarken daha fazla pil kullanır. Önceki sınırlar ve normal governor\'lar daha sonra geri yüklenir. Açıkça belirtilen uygulama profilleri önceliklidir. Hız aşırtmayı etkinleştirmez.</string>
     <string name="game_affinity_title">Oyunu özel çekirdeklere sabitle</string>
-    <string name="game_affinity_summary">Deneysel: RetroArch veya PPSSPP\'yi 2–3. çekirdeklerde, arka plan işlerini ve seçilen cihaz kesmelerini 0–1. çekirdeklerde tutar, sonra geri yükler. Dört çekirdeğin tümü aynıdır; olası kazanç daha az çekişmeden kaynaklanır ve kesin değildir.</string>
+    <string name="game_affinity_summary">Deneysel: RetroArch veya PPSSPP\'yi 2-3. çekirdeklerde, arka plan işlerini ve seçilen cihaz kesmelerini 0-1. çekirdeklerde tutar, sonra geri yükler. Dört çekirdeğin tümü aynıdır; olası kazanç daha az çekişmeden kaynaklanır ve kesin değildir.</string>
     <string name="perf_subtitle">Konsolunun oyunları çalıştırma şekli</string>
     <string name="perf_hint">PS1, N64 ve PSP en iyi Performans modunda çalışır.</string>
     <string name="perf_mode_saver_tag">Daha uzun pil ömrü. 8 ve 16 bit oyunlar için harika.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.andr36oid.subsystemsetup"
-    android:versionCode="34"
+    android:versionCode="35"
     android:versionName="11"
     android:sharedUserId="android.uid.system">
 
@@ -46,6 +46,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- Native PortMaster runtime: black cover that asks init to run the port. -->
+        <activity android:name=".NativePortActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true"
+            android:launchMode="singleTask" android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
         <activity android:name=".RetroArchActivity" android:exported="true" android:theme="@style/SubsystemTheme" />
         <activity android:name=".EmulationStationActivity" android:exported="false" android:theme="@style/SubsystemTheme" />
@@ -99,6 +104,12 @@
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.ACTION_SHUTDOWN" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".EntryRefreshReceiver" android:exported="true"
+            android:directBootAware="true" android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="org.andr36oid.gamecomfort.REFRESH_ENTRIES" />
             </intent-filter>
         </receiver>
     </application>

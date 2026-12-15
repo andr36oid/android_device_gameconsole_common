@@ -143,4 +143,22 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">DEPO</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">Kare süresi grafiği</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Son 20 gösterilen kare arasındaki süreyi gösterir.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Sahne etiketi</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">Etiket yok</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Oynanış</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Menü</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Ara sahne</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">En yüksek %d ms</string>
+    <string name="overlay_fps_log">FPS değerlerini dosyaya kaydet</string>
+    <string name="overlay_fps_log_summary">Test edenler için: overlay görünürken her oyun ve gün için Android/data/org.andr36oid.perfoverlay/files/fps-log içinde bir dosya</string>
 </resources>

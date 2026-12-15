@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">Eksperymentalne</string>
+    <string name="kt_experimental_summary">Dla testerów. Domyślnie wyłączone. Daj nam znać, jak działają.</string>
+    <string name="kt_exact_fps">Dokładny licznik klatek</string>
+    <string name="kt_exact_fps_summary">Nakładka wydajności zlicza wszystkie klatki gry bez szacowania.</string>
+    <string name="kt_mem_compaction">Kompresuj pamięć aplikacji w tle</string>
+    <string name="kt_mem_compaction_summary">Zwalnia pamięć dla otwartej gry. Wymaga jądra 5.10.</string>
+    <string name="kt_mem_freezer">Zamrażaj aplikacje w tle</string>
+    <string name="kt_mem_freezer_summary">Aplikacje w tle nie korzystają z procesora, dopóki do nich nie wrócisz. Wymaga jądra 5.10.</string>
+    <string name="kt_tether_phone_mac">Naprawa tetheringu USB w niektórych telefonach</string>
+    <string name="kt_tether_phone_mac_what">Używa adresu sieciowego wybranego przez telefon dla konsoli zamiast losowego.</string>
+    <string name="kt_tether_phone_mac_why">Dla telefonów, na których tethering USB się łączy, ale żadna strona się nie ładuje. Zostaw wyłączone, jeśli tethering działa. Po zmianie odłącz telefon i podłącz go ponownie.</string>
+    <string name="kt_wireless_display">Wyświetlanie bezprzewodowe</string>
+    <string name="kt_wireless_display_summary">Przesyła ekran konsoli przez Wi-Fi Direct. Zużywa więcej pamięci i działa po ponownym uruchomieniu.</string>
+    <string name="kt_wireless_display_unsupported">Ten adapter Wi-Fi nie zgłasza obsługi Wi-Fi Direct.</string>
+</resources>

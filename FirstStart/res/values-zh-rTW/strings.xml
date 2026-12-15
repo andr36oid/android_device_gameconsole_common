@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">首次啟動</string>
+    <!-- Shown for a moment when the home button (FN) is pressed during the first-start
+         tutorial, before the tutorial comes back -->
+    <string name="home_title">主畫面</string>
+    <string name="home_back">返回教學</string>
+    <string name="home_skip">略過教學</string>
+    <string name="home_body">完成教學後，這裡會開啟主畫面 Yasaburō。\n\n教學等一下就會回來。</string>
+</resources>

@@ -14,16 +14,19 @@
 
     <!-- Sound-check step -->
     <string name="av_sound_title">Sound check</string>
-    <string name="av_sound_body">A short tune is playing on a loop. Do you hear the music?</string>
-    <string name="av_sound_playing">Music is playing…</string>
-    <string name="av_sound_opt_speaker">Yes – from the speaker</string>
-    <string name="av_sound_opt_hp">Yes – from headphones (plug in)</string>
+    <string name="av_sound_body">This plays a short tune to check the speaker and the headphone jack. Nothing plays until you start it.</string>
+    <string name="av_sound_playing">Music is playing. Do you hear it?</string>
+    <string name="av_sound_ready">Ready when you are.</string>
+    <string name="av_sound_play">Play the test tune</string>
+    <string name="av_sound_play_again">Play it again</string>
+    <string name="av_sound_opt_speaker">Yes - from the speaker</string>
+    <string name="av_sound_opt_hp">Yes - from headphones (plug in)</string>
     <string name="av_sound_opt_none">No sound at all</string>
     <string name="av_sound_skip">Skip this check</string>
     <string name="av_sound_replay_hint">Y replays the tune</string>
 
     <!-- Speaker: all good, nothing to change -->
-    <string name="av_sound_speaker_ok">Great – sound is working.</string>
+    <string name="av_sound_speaker_ok">Great - sound is working.</string>
 
     <!-- Headphones -->
     <string name="av_sound_hp_prompt">Plug in your headphones. Choose \"I hear it\" once the music comes through them.</string>

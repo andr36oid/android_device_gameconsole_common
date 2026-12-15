@@ -7,10 +7,10 @@
     <string name="finder_title">Bilinmeyen tuşu bul</string>
     <string name="finder_intro">Bazı konsollarda hiçbir yazılımın kullanmadığı bir tuş bulunur. Bu özellik, tuşun bağlı olduğu çip pinini arar.\n\nÖnce konsolu yere koyun ve birkaç saniye hiçbir şeye dokunmayın. Sonra sonuç çıkana kadar bilinmeyen tuşu basılı tutun.</string>
     <string name="finder_start">Başlat</string>
-    <string name="finder_idle">Hiçbir şeye dokunma…</string>
+    <string name="finder_idle">Hiçbir şeye dokunma</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Şimdi bilinmeyen tuşu basılı tutun ve bırakmayın. %1$d içinde başlıyor…</string>
-    <string name="finder_held">Bilinmeyen tuşu basılı tutmaya devam et…</string>
+    <string name="finder_get_ready">Şimdi bilinmeyen tuşu basılı tutun ve bırakmayın. %1$d içinde başlıyor</string>
+    <string name="finder_held">Bilinmeyen tuşu basılı tutmaya devam et</string>
     <string name="finder_again">Yeniden tara</string>
     <string name="finder_missing">Bu sistem çip pinlerini henüz okuyamıyor: daha yeni bir çekirdek gerekiyor.</string>
     <string name="finder_no_answer">Tarama bitmedi. Tekrar dene.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">ADC girişindeki bir tuş henüz kullanılamıyor. Lütfen ekleyebilmemiz için bize bir sorun raporu gönder.</string>
 
     <string name="finder_use">Tuş olarak kullan</string>
-    <string name="finder_saving">Kaydediliyor…</string>
+    <string name="finder_saving">Kaydediliyor</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Kullanmak için yeniden başlat; Tuş eşleme içinde Ekstra tuş %1$d olarak görünecek.</string>
     <string name="finder_added_paused">Kaydedildi, ancak Kernel Ayarları kapalı. Ayarlar &gt; Sistem &gt; Kernel Ayarları bölümünden yeniden açıp konsolu yeniden başlatın. Ardından Tuş eşleme bölümünde Ekstra tuş %1$d olarak görünecek.</string>

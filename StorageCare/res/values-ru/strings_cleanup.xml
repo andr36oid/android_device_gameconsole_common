@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">Быстрая очистка</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">Удалить старые обновления</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">Очистить кэш приложений</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">Удалить остатки</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">Очистить кэш шейдеров</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">Самое новое скачанное обновление и обновление, которое сейчас ставится, останутся.</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">Удалить незавершённые файлы резервного копирования и сжатия образов старше суток?</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">Игры пересоберут эти кэши шейдеров при следующем запуске.</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">Очистка завершена.</string>
+</resources>

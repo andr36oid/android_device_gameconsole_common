@@ -142,6 +142,7 @@ public class StatusLightFragment extends PreferenceFragment {
         mNotify.setOnPreferenceChangeListener((p, value) -> {
             Settings.System.putInt(c.getContentResolver(), NOTIFICATION_PULSE,
                     (Boolean) value ? 1 : 0);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.statuslight.launcher"), null);
             return true;
         });
         notif.addPreference(mNotify);

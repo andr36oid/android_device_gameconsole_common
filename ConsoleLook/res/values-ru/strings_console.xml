@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">Ретро</string>
+    <string name="cx_orbit">Орбита</string>
+    <string name="cx_signal">Сигнал</string>
+    <string name="cx_cartridge">Картридж</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">Анимация загрузки</string>
+    <string name="cx_progress">Индикатор загрузки</string>
+    <string name="cx_details">Подробности загрузки</string>
+    <string name="cx_log">Журнал загрузки</string>
+    <string name="cx_theme">Тема</string>
+    <string name="cx_sounds">Звуки интерфейса</string>
+    <string name="cx_enabled">Включено</string>
+    <string name="cx_style">Стиль звуков</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">Не удалось применить настройку журнала загрузки</string>
+    <string name="cx_update_current">Последняя версия</string>
+    <string name="cx_update_ready">Обновление готово</string>
+    <string name="cx_update_unchecked">Не проверено</string>
+    <string name="cx_update_open">Открыть</string>
+</resources>

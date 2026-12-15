@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">تەقلىدلىگۈچ ھۆججەتلىرى</string>
+    <string name="app_summary">ئويۇن قوزغالمىدىمۇ؟ بەزى سىستېمىلارغا كېرەكلىك BIOS ھۆججەتلىرىنى تەكشۈرۈڭ</string>
+    <string name="intro">بەزى سىستېمىلاردا ئويۇننى قوزغىتىش ئۈچۈن ئەسلى ئۈسكۈنىنىڭ BIOS ھۆججىتى كېرەك. ئۇلارنى EASYROMS دىكى bios قىسقۇچىغا قويۇڭ.</string>
+    <string name="intro_internal">بەزى سىستېمىلاردا ئويۇننى قوزغىتىش ئۈچۈن ئەسلى ئۈسكۈنىنىڭ BIOS ھۆججىتى كېرەك. ئۇلارنى ئىچكى ساقلىغۇچتىكى bios قىسقۇچىغا قويۇڭ.</string>
+    <string name="checking">تەكشۈرۈۋاتىدۇ</string>
+    <string name="check_failed">تەكشۈرۈشنى باشلىغىلى بولمىدى. ئۈسكۈنىنى قايتا قوزغىتىپ سىناڭ.</string>
+    <string name="no_easyroms_title">EASYROMS ھازىر ئىشلىتىلمەيدۇ</string>
+    <string name="no_easyroms_summary">EASYROMS رايونى بار SD كارتىنى قايتا سېلىپ، بۇ بەتنى قايتا ئېچىڭ.</string>
+    <string name="systems_category">سىستېمىلار</string>
+    <string name="fix_title">ھۆججەت نامىنى تۈزەت</string>
+    <plurals name="fix_summary">
+        <item quantity="one">%1$d ھۆججەتنىڭ نامى خاتا، شۇڭا تەقلىدلىگۈچ ئۇنى تاپالمايدۇ</item>
+        <item quantity="other">%1$d ھۆججەتنىڭ نامى خاتا، شۇڭا تەقلىدلىگۈچ ئۇلارنى تاپالمايدۇ</item>
+    </plurals>
+    <string name="fix_dialog_title">بۇ ھۆججەتلەرنىڭ نامىنى ئۆزگەرتەمدۇق؟</string>
+    <string name="fix_dialog_message">EASYROMS دىكى bios قىسقۇچىدا:\n\n%1$s</string>
+    <string name="fix_dialog_message_internal">ئىچكى ساقلىغۇچتىكى bios قىسقۇچىدا:\n\n%1$s</string>
+    <string name="fix_line">%1$s → %2$s\n</string>
+    <string name="fix_button">نامىنى ئۆزگەرت</string>
+    <plurals name="fix_done">
+        <item quantity="one">%1$d ھۆججەتنىڭ نامى ئۆزگەرتىلدى.</item>
+        <item quantity="other">%1$d ھۆججەتنىڭ نامى ئۆزگەرتىلدى.</item>
+    </plurals>
+    <plurals name="fix_failed">
+        <item quantity="one">%1$d ھۆججەتنىڭ نامىنى ئۆزگەرتكىلى بولمىدى.</item>
+        <item quantity="other">%1$d ھۆججەتنىڭ نامىنى ئۆزگەرتكىلى بولمىدى.</item>
+    </plurals>
+    <string name="level_ready">تەييار</string>
+    <string name="level_not_needed">ئىختىيارىي: ئويناش ئۈچۈن كېرەك ئەمەس</string>
+    <string name="level_missing">يوق: %1$s</string>
+    <string name="level_missing_one_of">يوق: %1$s ياكى شۇنىڭغا ئوخشاش</string>
+    <string name="level_wrong_version">نەشرى خاتا: %1$s. ئويۇنلار قوزغالماسلىقى مۇمكىن</string>
+    <string name="level_wrong_name">بىر ھۆججەتنىڭ نامى خاتا. «ھۆججەت نامىنى تۈزەت»نى ئىشلىتىڭ</string>
+    <string name="state_found">تېپىلدى</string>
+    <string name="state_missing_needed">كېرەك، لېكىن يوق</string>
+    <string name="state_missing_one_of">يوق. بۇلارنىڭ بىرى بولسىلا يېتىدۇ</string>
+    <string name="state_missing_optional">يوق، ئىختىيارىي</string>
+    <string name="state_wrong_version">نەشرى خاتا: ئويۇن قوزغالماسلىقى مۇمكىن</string>
+    <string name="state_wrong_version_is">ھۆججەت خاتا: بۇ %1$s. «ھۆججەت نامىنى تۈزەت»نى ئىشلىتىڭ</string>
+    <string name="state_wrong_name">%1$s نامىدا تېپىلدى. «ھۆججەت نامىنى تۈزەت»نى ئىشلىتىڭ</string>
+    <string name="details_what">نېمە ھۆججەت: %1$s</string>
+    <string name="details_cores">ئىشلىتىدىغانلار: %1$s</string>
+    <string name="details_md5">توغرا ھۆججەتنىڭ MD5 قىممىتى: %1$s</string>
+    <string name="details_md5_any">بۇ نامدىكى ھەرقانداق ھۆججەت يارايدۇ</string>
+    <string name="details_folder">بۇ نامدىكى قىسقۇچقا تەقلىدلىگۈچنىڭ تولۇق چۈشۈرۈلمىسىدىكى ھۆججەتلەرنىڭ ھەممىسىنى قويۇڭ</string>
+    <string name="details_folder_found">قىسقۇچىڭىز: %1$s</string>
+    <string name="details_file">ھۆججىتىڭىز: %1$s\nMD5 قىممىتى: %2$s</string>
+    <string name="details_file_big">ھۆججىتىڭىز: %1$s\nلازىملىق ھۆججەتتىن بەك چوڭ</string>
+    <string name="close">ياپ</string>
+    <string name="path_easyroms">EASYROMS</string>
+    <string name="path_internal">ئىچكى ساقلىغۇچ</string>
+</resources>

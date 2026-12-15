@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">Eksperimental</string>
+    <string name="kt_experimental_summary">Untuk penguji. Dari awal nonaktif. Beri tahu kami hasilnya.</string>
+    <string name="kt_exact_fps">Hitung frame aktual</string>
+    <string name="kt_exact_fps_summary">Overlay performa menghitung setiap frame yang ditampilkan game, tanpa perkiraan.</string>
+    <string name="kt_mem_compaction">Kompresi memori aplikasi latar belakang</string>
+    <string name="kt_mem_compaction_summary">Membebaskan memori untuk game yang sedang dibuka. Perlu kernel 5.10.</string>
+    <string name="kt_mem_freezer">Bekukan aplikasi latar belakang</string>
+    <string name="kt_mem_freezer_summary">Prosesor berhenti menjalankan aplikasi latar belakang sampai Anda membukanya lagi. Perlu kernel 5.10.</string>
+    <string name="kt_tether_phone_mac">Perbaikan tethering USB untuk beberapa ponsel</string>
+    <string name="kt_tether_phone_mac_what">Menggunakan alamat jaringan yang dipilih ponsel untuk konsol, bukan alamat acak.</string>
+    <string name="kt_tether_phone_mac_why">Untuk ponsel yang tethering USB-nya terhubung, tetapi tidak ada halaman yang terbuka. Biarkan nonaktif jika tethering berfungsi. Setelah mengubahnya, cabut ponsel lalu colokkan lagi.</string>
+    <string name="kt_wireless_display">Layar nirkabel</string>
+    <string name="kt_wireless_display_summary">Menampilkan layar konsol lewat Wi-Fi Direct. Memakai lebih banyak memori dan berlaku setelah restart.</string>
+    <string name="kt_wireless_display_unsupported">Adaptor Wi-Fi ini tidak melaporkan dukungan Wi-Fi Direct.</string>
+</resources>

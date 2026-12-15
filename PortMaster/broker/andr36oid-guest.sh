@@ -17,52 +17,52 @@ scan_images() {
 }
 publish_setup_complete() {
   [ -n "$IMAGE" ] && return 0
+  local version helper
+  helper=${DIRECT_HELPER:-/system/bin/andr36oid-direct}
+  version=$(cat "$ROOT/home/ark/.config/.VERSION" "$ROOT/etc/os-release" 2>/dev/null | head -12 | tr -d '\r')
+  if [ -x "$helper" ]; then
+    printf '%s\n' "$version" | "$helper" setup-publish "$STATE" "$CONTROL" "$FAMILY" "$GENERATION" "$EFFECTIVE" || return 1
+  else
   mkdir -p "$CONTROL/ready" "$CONTROL/versions"
   printf '%s\n' "$EFFECTIVE" > "$CONTROL/ready/$(ready_key).tmp" || return 1
   "$SUPPORT" fsync "$CONTROL/ready/$(ready_key).tmp" || return 1
   mv "$CONTROL/ready/$(ready_key).tmp" "$CONTROL/ready/$(ready_key)" || return 1
   "$SUPPORT" fsync "$CONTROL/ready" || return 1
-  local version
-  version=$(cat "$ROOT/home/ark/.config/.VERSION" "$ROOT/etc/os-release" 2>/dev/null | head -12 | tr -d '\r')
   printf '%s\n' "$version" > "$CONTROL/versions/$(ready_key)"
   "$SUPPORT" fsync "$CONTROL/versions/$(ready_key)" || return 1
   cp "$CONTROL/versions/$(ready_key)" "$STATE/version.txt"; chmod 0644 "$STATE/version.txt"
+  fi
   publish ready 1
-  setprop persist.andr36oid.subsystem.booted 1
-  update_settings_entry org.andr36oid.subsystemsetup
+  [ "$(getprop persist.andr36oid.subsystem.booted)" = 1 ] || setprop persist.andr36oid.subsystem.booted 1
+  # Readiness is already published. A delayed Settings Binder response must
+  # not block guest staging. Android also refreshes this row on framework boot.
+  if [ "${A36_DIRECT_BOOT:-0}" != 1 ]; then
+    update_settings_entry org.andr36oid.subsystemsetup </dev/null >/dev/null 2>&1 6<&- 7>&- 8>&- 9>&- &
+  fi
   # Join the native setup worker, never wait on its queue while holding the
   # broker operation lock. The firstboot gate revalidates durable readiness.
-  if command -v gameconsole-setup >/dev/null; then gameconsole-setup firstboot >/dev/null 2>&1 7>&- 9>&- & fi
+  # Direct admission already requires the first-boot certificate. A completed
+  # Android boot also needs no repeat BOOT mount/certificate worker per launch.
+  if [ "${A36_DIRECT_BOOT:-0}" != 1 ] && [ "$(getprop sys.andr36oid.firstboot.done)" != 1 ] && command -v gameconsole-setup >/dev/null; then
+    gameconsole-setup firstboot >/dev/null 2>&1 7>&- 9>&- &
+  fi
 }
 select_image() {
-  local selected oldfamily="" newfamily family keep
-  selected=$(prop select_id); keep=$(prop select_keep)
+  local selected
+  selected=$(prop select_id)
   valid_id "$selected" || return 2
   acquire_operation select || return 1
   trap 'release_operation' EXIT
-  if resolve_selected_image; then oldfamily=$FAMILY; fi
   resolve_selected_image "$selected" || return 1
-  newfamily=$FAMILY
-  for family in "$oldfamily" "$newfamily"; do
-    valid_id "$family" || continue
-    [ ! -L "$STATE/images/$family" ] || return 1
-  done
-  # Do not discard state unless the requested selection can be persisted.
+  # Choosing the default never discards either container's writable state.
   setprop "$SELECT_PROP" "$selected" || return 1
-  # Default is a clean system overlay. Games and saves on /roms are independent.
-  # Re-selecting the current family (including its EROFS copy) is a no-op.
-  if [ "$keep" != 1 ] && [ "$oldfamily" != "$newfamily" ]; then
-    for oldfamily in "$oldfamily" "$newfamily"; do
-      valid_id "$oldfamily" || continue
-      rm -f -- "$CONTROL/ready/$oldfamily-"* || return 1
-      rm -rf -- "$STATE/images/$oldfamily" || return 1
-    done
-  fi
   publish select_error ""
   operation_done "done"
   release_operation; trap - EXIT
-  scan_images
+  scan_images || return $?
+  if command -v gameconsole-setup >/dev/null; then gameconsole-setup reconcile-ports >/dev/null 2>&1 7>&- 9>&- & fi
 }
+
 # Native buttonmon historically uses alias existence to select event2. Append
 # an override after its function definitions: queries expand event_num at call
 # time. Resolve the actual alias, including multi-digit event numbers.
@@ -208,6 +208,74 @@ EOF
 <feature name="rightstick"><up axis="-3"/><down axis="+3"/><left axis="-2"/><right axis="+2"/></feature>
 </controller></device></buttonmap>
 EOF
+    # written as dArkOSen ships it (B confirms); A where its switch is set to A
+    [ -e "$(root_path "$ROOT" /var/cache/Switch_AB)" ] || confirm_edit "${dir#"$ROOT"}/GO-Super_Gamepad_17b_4a.xml" \
+      -e 's/feature name="a" button="0"/feature name="a" button="1"/' -e 's/feature name="b" button="1"/feature name="b" button="0"/'
+  fi
+  apply_confirm_button || log "confirm button switch skipped; continuing"
+}
+# The confirm button (owner 2026-12-02). dArkOSen ships B to confirm and A to go back
+# (its "US" buttons: /var/cache/Switch_AB, EmulationStation's InvertButtons). The subsystem
+# setting "Confirm with A" (persist.andr36oid.subsystem.confirm_a, default 1) makes A confirm,
+# as in Android. The edits are those of dArkOSen's own "SWITCH A/B BUTTONS GLOBALLY"
+# (usr/local/bin/b_swap.sh), made from here before the session. Only a changed setting
+# switches, so a switch made in EmulationStation's menu stays until the setting changes.
+apply_confirm_button() {
+  local want flag mark have
+  want=$(getprop persist.andr36oid.subsystem.confirm_a 2>/dev/null); [ "$want" = 0 ] || want=1
+  have=$(root_path "$ROOT" /usr/local/bin/b_swap.sh) || return 1
+  [ -e "$have" ] || return 0
+  flag=$(root_path "$ROOT" /var/cache/Switch_AB) || return 1
+  mark=$(root_path "$ROOT" /var/cache/andr36oid-confirm-a) || return 1
+  [ "$(cat "$mark" 2>/dev/null)" != "$want" ] || return 0
+  have=1; [ ! -e "$flag" ] || have=0
+  if [ "$have" != "$want" ]; then
+    switch_confirm_button "$want" "$flag" || return 1
+  fi
+  printf '%s\n' "$want" > "$mark" || return 1
+  log "confirm button: $([ "$want" = 1 ] && echo A || echo B)"
+}
+# One guest file through sed, written back into the same file so its owner and mode stay
+# (EmulationStation runs as ark and saves its settings there). A missing file is skipped.
+confirm_edit() {
+  local file="$1" tmp; shift
+  file=$(root_path "$ROOT" "$file") || return 1
+  [ -f "$file" ] || return 0
+  tmp=$file.andr36oid-tmp
+  sed "$@" "$file" > "$tmp" && cat "$tmp" > "$file"; local rc=$?
+  rm -f "$tmp"; return $rc
+}
+# $1 1: A confirms ("JP"), 0: B confirms ("US"); $2 the Switch_AB flag.
+switch_confirm_button() {
+  local a=1 b=0 key_a=enter key_b=esc swap=false es
+  [ "$1" = 1 ] || { a=0; b=1; key_a=esc; key_b=enter; swap=true; }
+  confirm_edit /opt/inttools/keys.gptk -e "s/^a = .*/a = $key_a/" -e "s/^b = .*/b = $key_b/" || return 1
+  confirm_edit /opt/dingux/oshgamepad.cfg -e "s|^input_player1_a_btn = .*|input_player1_a_btn = \"$a\"|" \
+    -e "s|^input_player1_b_btn = .*|input_player1_b_btn = \"$b\"|" || return 1
+  confirm_edit /opt/system/Tools/PortMaster/gamecontrollerdb.txt \
+    -e "/^190000004b4800000011000000010000,/s/a:b[01],b:b[01]/a:b$a,b:b$b/" || return 1
+  confirm_edit /home/ark/.config/retroarch/retroarch.cfg \
+    -e "s/^menu_swap_ok_cancel_buttons = .*/menu_swap_ok_cancel_buttons = \"$swap\"/" || return 1
+  confirm_edit /home/ark/.config/retroarch32/retroarch.cfg \
+    -e "s/^menu_swap_ok_cancel_buttons = .*/menu_swap_ok_cancel_buttons = \"$swap\"/" || return 1
+  confirm_edit /opt/system/Tools/ThemeMaster/paramcontrols.txt \
+    -e "s/a_key = 30[45]/a_key = 30$((4+a))/" -e "s/b_key = 30[45]/b_key = 30$((4+b))/" || return 1
+  confirm_edit /opt/351Files/351Files.cfg -e "s/^OK=[01]\$/OK=$a/" -e "s/^BACK=[01]\$/BACK=$b/" || return 1
+  confirm_edit /home/ark/.kodi/userdata/addon_data/peripheral.joystick/resources/buttonmaps/xml/linux/GO-Super_Gamepad_17b_4a.xml \
+    -e "s/feature name=\"a\" button=\"[01]\"/feature name=\"a\" button=\"$a\"/" \
+    -e "s/feature name=\"b\" button=\"[01]\"/feature name=\"b\" button=\"$b\"/" || return 1
+  # EmulationStation: InvertButtons only for B, one line, after the first as dArkOSen does
+  confirm_edit /home/ark/.emulationstation/es_settings.cfg -e '/bool name="InvertButtons"/d' || return 1
+  if [ "$1" = 0 ]; then
+    es=$(root_path "$ROOT" /home/ark/.emulationstation/es_settings.cfg) || return 1
+    if [ -f "$es" ]; then
+      { IFS= read -r line; printf '%s\n%s\n' "$line" '<bool name="InvertButtons" value="true" />'; cat; } \
+        < "$es" > "$es.andr36oid-tmp" && cat "$es.andr36oid-tmp" > "$es"; local rc=$?
+      rm -f "$es.andr36oid-tmp"; [ "$rc" = 0 ] || return 1
+    fi
+    : > "$2" || return 1
+  else
+    rm -f "$2" || return 1
   fi
 }
 # Hotkey daemons start inside the same PID namespace as the frontend.
@@ -366,7 +434,9 @@ prepare_storage_tools_apply() {
   return 0
 }
 write_guest_session() {
+  container_bind_runtime || return 1
   repair_port_launch_boundary || return 1
+  if [ -n "${CONTAINER_CONTENT:-}" ]; then "$DIRECT_HELPER" content-configure "$ROOT" "$CONTAINER_CONTENT" || return 1; fi
   if [ -z "$IMAGE" ]; then
     local sudo_path
     sudo_path=$(root_path "$ROOT" /usr/local/bin/sudo) || return 1
@@ -411,6 +481,9 @@ EOF
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export HOME=/home/ark XDG_RUNTIME_DIR=/run/user/0
 handoff=$1; mute=$2; shift 2
+if [ -x /run/andr36oid-content-helper ]; then
+  export HM_PORTS_DIR=/run/andr36oid-shared-roms/ports HM_SCRIPTS_DIR=/run/andr36oid-shared-roms/ports
+fi
 if [ "$handoff" = 1 ]; then
   # dArkOSen's ogage opens a fixed /dev/input/event0-10 list and aborts (a Rust
   # unwrap) on a node that exists but cannot be opened (ENXIO) - e.g. a stale
@@ -440,15 +513,15 @@ run_in_subsystem() {
   [ -n "$IMAGE" ] || mode=native
   [ "$(getprop persist.andr36oid.subsystem.hotkeys)" != 0 ] || keys=quiet
   subsystem_muted && mute=1
+  write_guest_session || return 1
   if [ "$SESSION_MODE" = systemd ]; then
     mode=init; [ -n "$IMAGE" ] || mode=native-init
   else
-    write_guest_session || return 1
     set -- /bin/sh /run/andr36oid-session.sh "$HANDOFF" "$mute" "$@"
   fi
   PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     HOME=/home/ark TERM=linux XDG_RUNTIME_DIR=/run/user/0 \
-    A36_STORAGE_READY="${STORAGE_TOOLS_READY:-0}" \
+    A36_CONTENT_VIEW=1 A36_STORAGE_READY="${STORAGE_TOOLS_READY:-0}" \
     ALSA_TMPDIR=/run/alsa TMPDIR=/tmp SDL_VIDEODRIVER="$video" \
     SDL_VIDEO_EGL_DRIVER=libEGL.so SDL_KMSDRM_REQUIRE_DRM_MASTER="$HANDOFF" \
     "$GUEST" "$ROOT" "$mode" "$keys" -- "$@"
@@ -484,7 +557,7 @@ restore_guest_mixer() {
 }
 
 # Only brightness is delegated writable sysfs; governors, regulators and block
-# devices remain read-only. Snapshot before exposing it and restore on every exit.
+# devices remain read-only. Snapshot before exposing it to the guest.
 prepare_guest_hardware() {
   [ "$HANDOFF" = 1 ] || return 0
   local node real
@@ -492,7 +565,7 @@ prepare_guest_hardware() {
   # Gamma snapshot is cosmetic (restores dArkOSen's LUT tweaks on return). Some
   # panels' DRM drivers reject the legacy GETGAMMA ioctl (EFAULT); that must not
   # block the handoff. Best-effort: on failure skip it and leave no stale snapshot.
-  "$GUEST" --save-gamma "$STATE/session.gamma" ||
+  display_exec 2 "$GUEST" --save-gamma "$STATE/session.gamma" ||
     { log "could not snapshot display gamma; continuing without it"; rm -f "$STATE/session.gamma"; }
   : > "$STATE/session.brightness"
   for node in /sys/class/backlight/*/brightness; do
@@ -504,13 +577,21 @@ prepare_guest_hardware() {
       track_mount "$ROOT$real" || return 1
     fi
   done
+  prepare_live_backlight || return 1
+  if [ "${A36_DIRECT_BOOT:-0}" != 1 ]; then
+    levels_snapshot_backlight || return 1
+    if ! subsystem_muted; then
+      levels_music_plan > "$STATE/levels.music.plan" || return 1
+    fi
+    : > "$ROOT/run/.a36-host-levels"
+  fi
 }
 restore_guest_hardware() {
-  local node value failed=0 brightness_failed=0
+  local node value target level setting failed=0 brightness_failed=0
   restore_guest_mixer || failed=1
   if [ -f "$STATE/session.gamma" ]; then
     if [ "$DID_HANDOFF" = 1 ]; then
-      if "$GUEST" --restore-gamma "$STATE/session.gamma"; then
+      if display_exec 2 "$GUEST" --restore-gamma "$STATE/session.gamma"; then
         rm -f "$STATE/session.gamma"
       else
         log "could not restore display gamma"; failed=1
@@ -522,10 +603,17 @@ restore_guest_hardware() {
   if [ -f "$STATE/session.brightness" ]; then
     while read -r node value; do
       case "$node" in /sys/devices/*/brightness) ;; *) brightness_failed=1; continue;; esac
+      if [ -s "$STATE/levels.brightness.return" ] &&
+         read -r target level setting < "$STATE/levels.brightness.return" &&
+         [ "$node" = "$target" ]; then
+        value=$level
+      fi
       case "$value" in ''|*[!0-9]*) brightness_failed=1; continue;; esac
       printf '%s\n' "$value" > "$node" || { log "could not restore brightness"; brightness_failed=1; }
     done < "$STATE/session.brightness"
-    if [ "$brightness_failed" = 0 ]; then rm -f "$STATE/session.brightness"; else failed=1; fi
+    if [ "$brightness_failed" = 0 ]; then
+      rm -f "$STATE/session.brightness" "$STATE/session.live-brightness"
+    else failed=1; fi
   fi
   return "$failed"
 }

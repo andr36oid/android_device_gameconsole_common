@@ -90,13 +90,19 @@ var diskName = regexp.MustCompile(`^mmcblk[0-9]+$`)
 // Find looks at every mmcblk disk under sysBlock for the partition and returns its
 // device under devBlock (/dev/block/mmcblk1p6), "" if no card has it.
 func Find(sysBlock, devBlock string, guid [16]byte) (string, error) {
+	return FindExcept(sysBlock, devBlock, guid, "")
+}
+
+// FindExcept never treats the built-in eMMC as the data card, even for a
+// duplicated PARTUUID.
+func FindExcept(sysBlock, devBlock string, guid [16]byte, excluded string) (string, error) {
 	disks, err := os.ReadDir(sysBlock)
 	if err != nil {
 		return "", err
 	}
 	for _, d := range disks {
 		name := d.Name()
-		if !diskName.MatchString(name) {
+		if name == excluded || !diskName.MatchString(name) {
 			continue // mmcblk2boot0, mmcblk2rpmb, loop, zram
 		}
 		f, err := os.Open(filepath.Join(devBlock, name))

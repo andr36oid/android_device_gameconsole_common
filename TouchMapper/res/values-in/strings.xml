@@ -141,4 +141,5 @@
     <string name="editor_replaced_stick">Kontrol tunggal untuk <xliff:g id="stick">%1$s</xliff:g> sudah dihapus. Setiap arah kini berfungsi sendiri-sendiri.</string>
     <string name="editor_replaced_stick_directions">Kontrol terpisah untuk setiap arah <xliff:g id="stick">%1$s</xliff:g> sudah dihapus. Kini stik berfungsi sebagai satu kontrol.</string>
     <string name="touch_overlay_off">Overlay sentuh dinonaktifkan - gamepad dipulihkan</string>
+    <string name="editor_game_keeps_covering">Game ini terus mengambil alih layar, jadi editor ditutup. Perubahan yang belum disimpan hilang.</string>
 </resources>

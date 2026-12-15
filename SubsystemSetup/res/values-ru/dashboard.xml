@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">Показывать EmulationStation в списке приложений</string>
   <string name="asl_advanced">Расширенные настройки Linux</string>
   <string name="asl_shared">Игры и сохранения на EASYROMS доступны и Android. Изменения системы хранятся во внутренней памяти. Размеры оригинала и EROFS показаны отдельно.</string>
-  <string name="asl_info">Образ: %1$s\nРасположение: %2$s\nОригинал: %3$s · EROFS: %4$s\nИзменения системы: %5$s\nВерсия: %6$s</string>
-  <string name="asl_working">Выполняется… Можно уйти с этой страницы и вернуться для проверки.</string>
+  <string name="asl_info">Образ: %1$s\nРасположение: %2$s\nОригинал: %3$s - EROFS: %4$s\nИзменения системы: %5$s\nВерсия: %6$s</string>
+  <string name="asl_working">Выполняется. Можно уйти с этой страницы и вернуться для проверки.</string>
   <string name="asl_failed">Операция не удалась. Откройте состояние и журнал последнего запуска.</string>
   <string name="asl_sync">Синхронизация с Android</string>
   <string name="asl_mute">Отключить звук Linux</string>
   <string name="asl_hotkeys">Горячие клавиши выхода</string>
+  <string name="asl_confirm_a">Подтверждение кнопкой A, как в Android</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">Удерживайте Select + Start для выхода из игры. Если она зависла, удерживайте восемь секунд для возврата в Android. Fn + Start в течение двух секунд также возвращает в Android.</string>
   <string name="asl_ready">Готово</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">Штатное управление требует соответствующего ядра andr36oid с гостевым режимом. Другие образы Linux сохраняют обычный интерфейс ввода.</string>
   <string name="asl_empty">Нет доступных образов</string>
   <string name="asl_launch_confirm">Сохраните работу в Android. Linux займёт экран; при выходе вы вернётесь в Android.</string>
-  <string name="asl_op_progress">%1$s · записано %2$s · %3$s секунд</string>
+  <string name="asl_op_progress">%1$s - записано %2$s - %3$s секунд</string>
   <string name="asl_sync_favorite">Избранное</string>
   <string name="asl_sync_playcount">Количество запусков</string>
   <string name="asl_sync_lastplayed">Последняя игра</string>

@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_name">Mulai pertama</string>
     <string name="home_title">Layar utama</string>
-    <string name="home_body">Layar utama Anda, Daijishou, terbuka di sini setelah tutorial selesai.\n\nTutorial akan kembali sebentar lagi.</string>
     <string name="home_back">Kembali ke tutorial</string>
     <string name="home_skip">Lewati tutorial</string>
+    <string name="home_body">Layar utama Anda, Yasaburō, akan terbuka di sini setelah panduan selesai.\n\nPanduan akan kembali sebentar lagi.</string>
 </resources>

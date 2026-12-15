@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">Duplikat: ya</string>
+ <string name="cx_dups_off_short">Duplikat: tidak</string>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_cleanup">Kosongkan ruang</string>
+    <string name="cx_rules">Aturan pemindaian</string>
+    <string name="cx_scanning">Memindai</string>
+    <string name="cx_scan_failed">Pemindaian gagal</string>
+    <string name="cx_not_scanned">Belum dipindai</string>
+    <string name="cx_dups_on">Duplikat disertakan</string>
+    <string name="cx_dups_off">Duplikat dilewati</string>
+    <plurals name="cx_states"><item quantity="other">%d save state per game</item></plurals>
+    <plurals name="cx_backups"><item quantity="other">%d cadangan per lokasi</item></plurals>
+    <string name="cx_nothing">Tidak ada yang perlu dihapus</string>
+    <string name="cx_keep_states">Simpan save state</string>
+</resources>

@@ -40,8 +40,6 @@ public class DetailsFragment extends PreferenceFragment {
     private Preference mCapacityReset;
     /** Null when the kernel can't count the charge or change the capacity */
     private Preference mMeasure;
-    /** Null when the kernel has no charge limit */
-    private ListPreference mLimit;
     /** Null when the kernel has no charging speed setting */
     private ListPreference mSpeed;
     /** Null when the kernel has no sleep modes to choose from */
@@ -53,10 +51,9 @@ public class DetailsFragment extends PreferenceFragment {
         addPreferencesFromResource(R.xml.details);
         mHeader = findPreference("header");
         mGraph = (GraphPreference) findPreference("graph");
-        setUpChargeLimit();
         setUpChargeSpeed();
-        if (mLimit == null && mSpeed == null) {
-            getPreferenceScreen().removePreference(findPreference("limit_category"));
+        if (mSpeed == null) {
+            getPreferenceScreen().removePreference(findPreference("charging_category"));
         }
         setUpDeepSleep();
         if (!ChargeDiag.isSupported()) {
@@ -129,12 +126,6 @@ public class DetailsFragment extends PreferenceFragment {
                             .setNegativeButton(android.R.string.cancel, null);
                     break;
                 default:
-                    if (mLimit != null && ChargeLimit.chosen() != 0) {
-                        // The battery has to get full, which the limit stops
-                        dialog.setMessage(R.string.measure_limit_on)
-                                .setPositiveButton(android.R.string.ok, null);
-                        break;
-                    }
                     dialog.setMessage(R.string.measure_how)
                             .setPositiveButton(R.string.measure_start, (d, w) -> {
                                 Measure.start(context);
@@ -175,32 +166,6 @@ public class DetailsFragment extends PreferenceFragment {
         }
     }
 
-    private void setUpChargeLimit() {
-        mLimit = (ListPreference) findPreference("charge_limit");
-        if (!ChargeLimit.isSupported()) {
-            ((PreferenceCategory) findPreference("limit_category")).removePreference(mLimit);
-            mLimit = null;
-            return;
-        }
-        final int n = ChargeLimit.CHOICES.length;
-        final CharSequence[] entries = new CharSequence[n];
-        final CharSequence[] values = new CharSequence[n];
-        for (int i = 0; i < n; i++) {
-            final int percent = ChargeLimit.CHOICES[i];
-            entries[i] = percent == 0 ? getString(R.string.limit_off)
-                    : getString(R.string.limit_choice, percent);
-            values[i] = Integer.toString(percent);
-        }
-        mLimit.setEntries(entries);
-        mLimit.setEntryValues(values);
-        mLimit.setOnPreferenceChangeListener((preference, value) -> {
-            final int percent = Integer.parseInt((String) value);
-            ChargeLimit.choose(percent);
-            showLimit(percent);
-            return true;
-        });
-    }
-
     private void setUpDeepSleep() {
         mDeepSleep = (SwitchPreference) findPreference("deep_sleep");
         if (!DeepSleep.isSupported()) {
@@ -214,16 +179,10 @@ public class DetailsFragment extends PreferenceFragment {
         });
     }
 
-    private void showLimit(int percent) {
-        mLimit.setValue(Integer.toString(percent));
-        mLimit.setSummary(listSummary(percent == 0 ? getString(R.string.limit_summary_off)
-                : getString(R.string.limit_summary, percent, percent - ChargeLimit.HYSTERESIS)));
-    }
-
     private void setUpChargeSpeed() {
         mSpeed = (ListPreference) findPreference("charge_speed");
         if (!ChargeSpeed.isSupported()) {
-            ((PreferenceCategory) findPreference("limit_category")).removePreference(mSpeed);
+            ((PreferenceCategory) findPreference("charging_category")).removePreference(mSpeed);
             mSpeed = null;
             return;
         }
@@ -307,9 +266,6 @@ public class DetailsFragment extends PreferenceFragment {
             History.record(context, Gauge.read());
         }
         mGraph.reload();
-        if (mLimit != null) {
-            showLimit(ChargeLimit.chosen());
-        }
         if (mSpeed != null) {
             showSpeed(ChargeSpeed.chosen());
         }
@@ -346,8 +302,7 @@ public class DetailsFragment extends PreferenceFragment {
         } else if (g.isCharging()) {
             status = getString(R.string.status_charging);
         } else if (plugged(context) != 0) {
-            status = getString(mLimit != null && ChargeLimit.isHolding()
-                    ? R.string.status_limit_hold : R.string.status_not_charging);
+            status = getString(R.string.status_not_charging);
         } else {
             status = getString(R.string.status_discharging);
         }

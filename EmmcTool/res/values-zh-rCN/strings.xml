@@ -6,7 +6,7 @@
     <string name="state_no_emmc">此主机没有 andr36oid 能开启的内置 eMMC。</string>
     <string name="state_open_tweaks">打开 Kernel Tweaks</string>
     <string name="state_off">内置 eMMC 已关闭。请开启 Kernel Tweaks > 内置 eMMC 存储，然后重启主机。</string>
-    <string name="state_reading">正在读取 eMMC…</string>
+    <string name="state_reading">正在读取 eMMC</string>
     <string name="state_failed">无法读取 eMMC 的信息。</string>
     <string name="state_missing">已开启，但没有 eMMC 响应。此主机可能没有 eMMC，或者内核因其引脚被其他功能占用而将其关闭。问题报告中有详细信息。</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s，固件 %2$s</string>
     <string name="unknown">未知</string>
     <string name="wear_title">磨损</string>
-    <string name="wear_used">已用掉额定寿命的 %1$d–%2$d%%</string>
+    <string name="wear_used">已用掉额定寿命的 %1$d-%2$d%%</string>
     <string name="wear_worn_out">已磨损：超过额定寿命</string>
     <string name="wear_unknown">芯片未报告此项</string>
     <string name="wear_spare_low">备用块即将用完</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">读取速度</string>
     <string name="speed_title">测试读取速度</string>
     <string name="speed_summary">约需 16 秒，仅读取数据</string>
-    <string name="speed_running">正在测试…</string>
+    <string name="speed_running">正在测试</string>
     <string name="speed_result">大文件：%1$s/秒\n小文件：%2$d 次读取/秒（%3$s/秒）</string>
     <string name="speed_failed">速度测试无法读取 eMMC。</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">备份 %1$s？</string>
     <string name="confirm_text">%1$s 将保存到 %2$s 上的 \"eMMC backup\" 文件夹。完成前主机将保持唤醒。</string>
-    <string name="confirm_split">该存储使用 FAT32，最大只支持 4 GB 的文件，因此镜像会分成编号的分段（.001、.002…）。使用镜像前请在电脑上合并。</string>
+    <string name="confirm_split">该存储使用 FAT32，最大只支持 4 GB 的文件，因此镜像会分成编号的分段（.001、.002）。使用镜像前请在电脑上合并。</string>
     <string name="confirm_ok">备份</string>
     <string name="no_space_title">空间不足</string>
     <string name="no_space_text">%1$s 需要 %2$s 可用空间，目前只有 %3$s。</string>
 
-    <string name="progress_title">正在备份…</string>
+    <string name="progress_title">正在备份</string>
     <string name="progress_starting">正在开始。点按可停止。</string>
     <string name="progress_summary">%1$s / %2$s，剩余 %3$s。点按可停止。</string>
     <string name="stop_title">停止备份？</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">取消</string>
     <string name="inst_continue">继续</string>
     <string name="inst_start">开始</string>
-    <string name="inst_working">处理中…</string>
+    <string name="inst_working">处理中</string>
     <string name="inst_details">详细信息</string>
     <string name="inst_elapsed">已运行 %1$s</string>
     <string name="inst_left">剩余 %1$s</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">失败</string>
     <string name="inst_st_restart">等待重启</string>
 
-    <string name="inst_checking">正在检查主机…</string>
+    <string name="inst_checking">正在检查主机</string>
     <string name="inst_checks">写入任何内容之前</string>
     <string name="inst_inspect_failed">安装程序无法检查主机。</string>
     <string name="inst_check_again">重新检查</string>
@@ -105,15 +105,15 @@
     <string name="inst_chk_room">%1$s 上的备份：可用 %2$s，需要 %3$s</string>
 
     <string name="inst_warn1_title">原厂系统将会被删除</string>
-    <string name="inst_warn1">内置 eMMC 上的所有内容都将被替换：主机出厂时的系统、游戏和设置。系统会先制作完整副本，你可以在这里恢复，但只能使用这张 SD 卡，并且只能在主机仍能启动时恢复。</string>
+    <string name="inst_warn1">内置 eMMC 上的所有内容都将被替换：主机出厂时的系统、游戏和设置。系统会先制作完整副本，您可以在这里恢复，但只能使用这张 SD 卡，并且只能在主机仍能启动时恢复。</string>
     <string name="inst_warn2_title">这可能会让主机变砖</string>
     <string name="inst_warn2">写入用于启动主机的引导加载器，是对主机最危险的操作。如果出错，主机可能根本无法开机，andr36oid 也无法挽救。\n\neMMC 和内存是同一颗芯片（eMCP）的主机风险最大：没有简单的方法强制它们进入恢复模式。要恢复它们，可能需要打开外壳并焊接，也可能无法恢复。</string>
     <string name="inst_warn3_title">风险自负</string>
-    <string name="inst_warn3">这是实验性功能。没有人能保证它能在你的主机上运行；如果无法运行，也没有人能替你修复。\n\n分区大小现已固定。之后的 andr36oid 版本只有在能放得下时，才能安装到 eMMC 上。</string>
+    <string name="inst_warn3">这是实验性功能。没有人能保证它能在您的主机上运行；如果无法运行，也没有人能替您修复。\n\n分区大小现已固定。之后的 andr36oid 版本只有在能放得下时，才能安装到 eMMC 上。</string>
     <string name="inst_understand">我已了解</string>
 
     <string name="inst_layout_title">eMMC 如何划分</string>
-    <string name="inst_layout_text">system 和 vendor 会保留空间，供以后的版本扩展；你的应用和数据使用剩下的空间。</string>
+    <string name="inst_layout_text">system 和 vendor 会保留空间，供以后的版本扩展；您的应用和数据使用剩下的空间。</string>
     <string name="inst_summary_title">每次写入，按顺序</string>
     <string name="inst_sum_backup">读取 eMMC 的全部 %1$s（扇区 0-%2$d）及其两个引导区，再次读取以进行比对，复制到 %3$s，然后回读。不会向 eMMC 写入任何内容。</string>
     <string name="inst_sum_step1">eMMC 扇区 64-32767（原厂引导加载器，16 MiB）被清空。然后重启：主机必须自行从 SD 卡的引导加载器启动。</string>
@@ -143,7 +143,7 @@
     <string name="inst_done">andr36oid 已安装到 eMMC。没有 SD 卡时，主机从 eMMC 启动；插入其他可启动的 SD 卡时，则从卡启动。</string>
 
     <string name="inst_failed_title">已停止</string>
-    <string name="inst_failed_choice">此后未再写入任何内容。你的原厂 eMMC 已备份到 %1$s。\n\n要恢复原厂 eMMC，还是保持现状？</string>
+    <string name="inst_failed_choice">此后未再写入任何内容。您的原厂 eMMC 已备份到 %1$s。\n\n要恢复原厂 eMMC，还是保持现状？</string>
     <string name="inst_failed_nothing">eMMC 上没有写入任何内容。</string>
     <string name="inst_cut_off">%1$s 在完成前被中断（断电了？）。</string>
     <string name="inst_test_failed">测试中 andr36oid 未能从 eMMC 启动。</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">已完成</string>
     <string name="inst_log">日志</string>
     <string name="inst_problems">阻碍因素</string>
-    <string name="inst_starting">正在启动…</string>
+    <string name="inst_starting">正在启动</string>
     <string name="inst_start_summary">第 0 步仅读取 eMMC，目前不会向其写入任何内容。</string>
     <string name="inst_sectors">%1$s，扇区 %2$d-%3$d</string>
     <string name="inst_op_run">%1$s / %2$s，%3$s/秒</string>
@@ -185,7 +185,7 @@
     <string name="inst_update_working">新版 andr36oid 会按分区逐一从 SD 卡复制到 eMMC。每个分区在开始下一个之前，都会被回读并与 SD 卡比对。</string>
     <string name="inst_shut_down">关机</string>
     <string name="inst_found_title">andr36oid 已经在 eMMC 上</string>
-    <string name="inst_found">andr36oid 是从另一张 SD 卡安装到这台掌机 eMMC 上的，所以这张卡没有它的记录。\n\n这张卡可以接管它，且不会向 eMMC 写入任何内容。之后你可以把 eMMC 更新为这张卡上的 andr36oid，或者恢复原厂系统。</string>
+    <string name="inst_found">andr36oid 是从另一张 SD 卡安装到这台掌机 eMMC 上的，所以这张卡没有它的记录。\n\n这张卡可以接管它，且不会向 eMMC 写入任何内容。之后您可以把 eMMC 更新为这张卡上的 andr36oid，或者恢复原厂系统。</string>
     <string name="inst_found_backup">原厂 eMMC 的备份在这张卡上：%1$s</string>
     <string name="inst_found_no_backup">这张卡上没有原厂 eMMC 的备份。以后要恢复原厂系统的话，请先把另一张卡 EASYROMS 里（在 \"eMMC backup\" 中）的那个文件夹复制到这张卡的 EASYROMS 中。</string>
     <string name="inst_take_over">接管</string>
@@ -205,7 +205,7 @@
     <string name="inst_adv_entry">高级：写入任意镜像</string>
     <string name="inst_lbl_advanced">高级</string>
     <string name="inst_adv_warn_title">此后风险自负</string>
-    <string name="inst_adv_warn">这会把你选择的 SD 卡镜像写入 eMMC，替换原厂系统。它不是 andr36oid，这里的一切都未经测试。
+    <string name="inst_adv_warn">这会把您选择的 SD 卡镜像写入 eMMC，替换原厂系统。它不是 andr36oid，这里的一切都未经测试。
 
 镜像自带的引导程序会替换主机的引导程序。如果它不适合这台主机，主机可能再也无法启动，连从 SD 卡也不行。如果 eMMC 是焊在板上的（eMCP），只有焊接维修才能救回。
 
@@ -225,8 +225,8 @@ eMMC 上的所有内容都会被此镜像替换。</string>
     <string name="inst_adv_working">镜像会先读取一次进行检查，然后写入 eMMC，再从 eMMC 读回校验。</string>
     <string name="inst_adv_done_title">镜像已写入</string>
     <string name="inst_adv_done">%1$s 已写入 eMMC，读回校验一致。请关闭主机，关机后取出 SD 卡，然后开机。</string>
-    <string name="inst_custom_title">eMMC 上是你自己的镜像</string>
-    <string name="inst_custom">%1$s（%2$s）已在高级模式下写入 eMMC。它不是 andr36oid。你可以安装 andr36oid、恢复原厂系统，或写入其他镜像。</string>
+    <string name="inst_custom_title">eMMC 上是您自己的镜像</string>
+    <string name="inst_custom">%1$s（%2$s）已在高级模式下写入 eMMC。它不是 andr36oid。您可以安装 andr36oid、恢复原厂系统，或写入其他镜像。</string>
     <string name="inst_custom_install">安装 andr36oid</string>
     <string name="inst_adv_another">写入其他镜像</string>
     <string name="inst_adv_write_again">写入镜像</string>
@@ -235,7 +235,7 @@ eMMC 上的所有内容都会被此镜像替换。</string>
     <!-- The data card: Android's data on an SD card (datacard.go in emmcinstall) -->
     <string name="inst_lbl_data">Android 数据</string>
     <string name="inst_dc_where_title">Android 的数据要存在哪里？</string>
-    <string name="inst_dc_where">Android 的数据就是你的应用、它们的存档和设置，以及你的文件。这些数据可以放在 SD 卡上而不是 eMMC 上，eMMC 容量小时很有用。数据卡必须一直插在掌机里：没有它，Android 无法启动。\n\n现在选择。数据卡在最后制作，也就是 eMMC 测试启动成功之后。</string>
+    <string name="inst_dc_where">Android 的数据就是您的应用、它们的存档和设置，以及您的文件。这些数据可以放在 SD 卡上而不是 eMMC 上，eMMC 容量小时很有用。数据卡必须一直插在掌机里：没有它，Android 无法启动。\n\n现在选择。数据卡在最后制作，也就是 eMMC 测试启动成功之后。</string>
     <string name="inst_dc_emmc">在 eMMC 上</string>
     <string name="inst_dc_emmc_sub">和普通安装一样。最后可以取出 SD 卡。</string>
     <string name="inst_dc_original">在这张 SD 卡上</string>
@@ -244,7 +244,7 @@ eMMC 上的所有内容都会被此镜像替换。</string>
     <string name="inst_dc_new_sub">卡槽 2 中的 %1$s 卡会被清空，并存放 Android 的数据。这张 SD 卡保持不变。</string>
     <string name="inst_dc_new_none">在卡槽 2 插入一张卡，再打开此页面即可选择此项。</string>
     <string name="inst_dc_what_title">新卡上放什么？</string>
-    <string name="inst_dc_what">卡槽 2 中卡上的所有内容（%1$s，%2$s）都会被清空。\n\n它会得到这张 SD 卡的分区布局、你选择的 Android 数据，以及存放游戏的 EASYROMS。它无法自己启动掌机：掌机从 eMMC 启动，并用这张卡存放数据。</string>
+    <string name="inst_dc_what">卡槽 2 中卡上的所有内容（%1$s，%2$s）都会被清空。\n\n它会得到这张 SD 卡的分区布局、您选择的 Android 数据，以及存放游戏的 EASYROMS。它无法自己启动掌机：掌机从 eMMC 启动，并用这张卡存放数据。</string>
     <string name="inst_dc_a">全部复制</string>
     <string name="inst_dc_a_sub">Android 数据及所有已安装的应用，以及 EASYROMS（%1$s）。需要 %2$s。</string>
     <string name="inst_dc_b">只复制 Android 数据</string>
@@ -285,7 +285,7 @@ eMMC 上的所有内容都会被此镜像替换。</string>
     <string name="inst_dc_returned">eMMC 已更新，这张卡又是数据卡了。现在重启：andr36oid 从 eMMC 启动。</string>
     <string name="inst_test_hands_off">从 eMMC 启动时请不要按任何按键。等这个向导在第 2 步重新出现后再操作。</string>
     <string name="inst_revive_title">让数据卡重新启动？</string>
-    <string name="inst_revive">eMMC 上的 andr36oid 把 Android 的数据放在一张 SD 卡上，而这张卡本身无法启动主机。它可以恢复为普通的 andr36oid SD 卡：你的应用、存档和设置都会保留在卡上。\n\n如果它不是当前插在主机里的那张卡，请先把它插入卡槽 2。</string>
+    <string name="inst_revive">eMMC 上的 andr36oid 把 Android 的数据放在一张 SD 卡上，而这张卡本身无法启动主机。它可以恢复为普通的 andr36oid SD 卡：您的应用、存档和设置都会保留在卡上。\n\n如果它不是当前插在主机里的那张卡，请先把它插入卡槽 2。</string>
     <string name="inst_revive_go">让它启动</string>
     <string name="inst_revive_leave">保持不变</string>
     <string name="inst_revive_done_title">数据卡已可以重新启动</string>
@@ -298,16 +298,21 @@ eMMC 上的所有内容都会被此镜像替换。</string>
     <string name="inst_dc_kept_title">这张卡保持为 SD 卡</string>
     <string name="inst_dc_kept">andr36oid 将照常启动，eMMC 安装不会再询问。eMMC 不会被更改。</string>
     <string name="inst_goback_title">恢复原厂系统</string>
-    <string name="inst_goback">只有掌机从 SD 卡运行时，才能把原厂系统放回 eMMC，而数据卡本身无法启动掌机。因此需要两步：\n\n1. 让卡能够启动：数据卡会获得这个 andr36oid 和一个引导程序，从而自行启动掌机。你的应用、存档和设置都保留在卡上。\n\n2. 从卡启动。eMMC 安装随后会提议从备份恢复原厂系统。</string>
+    <string name="inst_goback">只有掌机从 SD 卡运行时，才能把原厂系统放回 eMMC，而数据卡本身无法启动掌机。因此需要两步：\n\n1. 让卡能够启动：数据卡会获得这个 andr36oid 和一个引导程序，从而自行启动掌机。您的应用、存档和设置都保留在卡上。\n\n2. 从卡启动。eMMC 安装随后会提议从备份恢复原厂系统。</string>
     <string name="inst_goback_go">让卡能够启动</string>
     <string name="inst_goback_done_title">数据卡现在可以自行启动了</string>
     <string name="inst_goback_done_slot1">关机后再开机：掌机会从数据卡启动。然后 eMMC 安装会打开，并提议恢复原厂系统。</string>
     <string name="inst_goback_done_slot2">关闭掌机。如果插槽 1 有卡，先取出；把插槽 2 的数据卡移到插槽 1，然后开机：掌机会从数据卡启动。然后 eMMC 安装会打开，并提议恢复原厂系统。</string>
     <string name="inst_goback_restore_title">把原厂系统放回 eMMC 吗？</string>
-    <string name="inst_goback_restore">你选择了返回原厂系统。这张卡启动了掌机，带着你的应用和数据。\n\n放回原厂 eMMC 会把 %1$s 中的备份写入 eMMC。之后掌机在没有 SD 卡时启动原厂系统，插槽 1 插着这张卡时启动 andr36oid。\n\n保留 eMMC 上的 andr36oid 则会把 eMMC 更新为这张卡的版本，并把卡重新做成数据卡。</string>
+    <string name="inst_goback_restore">您选择了返回原厂系统。这张卡启动了掌机，带着您的应用和数据。\n\n放回原厂 eMMC 会把 %1$s 中的备份写入 eMMC。之后掌机在没有 SD 卡时启动原厂系统，插槽 1 插着这张卡时启动 andr36oid。\n\n保留 eMMC 上的 andr36oid 则会把 eMMC 更新为这张卡的版本，并把卡重新做成数据卡。</string>
     <string name="inst_goback_no_backup">没有找到这台掌机原厂 eMMC 的备份。请把它的文件夹（在 \"eMMC backup\" 中）复制到这张卡的 EASYROMS 中，然后重新打开 eMMC 安装。\n\n保留 eMMC 上的 andr36oid 则会把 eMMC 更新为这张卡的版本，并把卡重新做成数据卡。</string>
     <string name="inst_goback_keep">保留 eMMC 上的 andr36oid</string>
-    <string name="inst_goback_stock">关闭掌机。没有 SD 卡时，它启动原厂系统。插槽 1 插着这张卡时，它启动 andr36oid，带着你的应用和数据。</string>
+    <string name="inst_goback_stock">关闭掌机。没有 SD 卡时，它启动原厂系统。插槽 1 插着这张卡时，它启动 andr36oid，带着您的应用和数据。</string>
     <string name="inst_chk_size_datacard">容量足以安装数据卡（数据会保留在 SD 卡上）</string>
-    <string name="inst_dc_where_small">此 eMMC 太小，无法容纳 Android 数据，因此数据会保留在 SD 卡上。系统安装在 eMMC 中，主机使用该卡存储数据。数据卡必须留在主机中：没有数据卡，Android 无法启动。\n\n现在由你选择。eMMC 测试成功开始后，数据卡会最后创建。</string>
+    <string name="inst_dc_where_small">此 eMMC 太小，无法容纳 Android 数据，因此数据会保留在 SD 卡上。系统安装在 eMMC 中，主机使用该卡存储数据。数据卡必须留在主机中：没有数据卡，Android 无法启动。\n\n现在由您选择。eMMC 测试成功开始后，数据卡会最后创建。</string>
+    <string name="inst_dc_relink_title">重新使用数据卡</string>
+    <string name="inst_dc_relink_body">本机的数据卡已插入，但 Android 启动时使用了 eMMC 上的数据。没有删除任何数据。您可以重新使用数据卡，也可以继续使用 eMMC 上的数据。使用数据卡期间，您无法访问这段时间在 eMMC 上新增或更改的数据。两份数据都会保留。</string>
+    <string name="inst_dc_keep_emmc">继续使用 eMMC 上的数据</string>
+    <string name="inst_dc_relink_go">重新使用数据卡</string>
+    <string name="inst_dc_relink_restart">请重启掌机以使用数据卡。保存数据卡设置时，掌机会再自动重启一次。使用数据卡期间，您无法访问这段时间在 eMMC 上新增或更改的数据。两份数据都会保留。</string>
 </resources>

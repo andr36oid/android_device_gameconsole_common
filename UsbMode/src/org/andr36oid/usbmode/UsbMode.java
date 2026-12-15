@@ -172,6 +172,7 @@ final class UsbMode {
 
     void setDeviceMarker(boolean device) {
         prefs().edit().putInt(KEY_DEVICE_BOOT, device ? bootCount() : -1).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
     }
 
     /**
@@ -219,6 +220,7 @@ final class UsbMode {
     void setFunctions(String functions) {
         UsbDriveControl.stop();
         prefs().edit().putString(KEY_FUNCTIONS, functions).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         if (isDevice()) {
             applyFunctions(true);
         }

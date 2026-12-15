@@ -24,13 +24,24 @@
     <string name="scan_title">Look for files to remove</string>
     <string name="scan_summary">Nothing is removed until you pick it and confirm. Takes up to a minute on a full card.</string>
     <string name="scan_again_summary">Look again</string>
-    <string name="scan_running">Looking…</string>
-    <string name="scan_running_files">Looked at %1$s files…</string>
-    <string name="scan_running_dups">Comparing ROMs of the same size…</string>
-    <string name="delete_running">Removing %1$s of %2$s…</string>
+    <string name="scan_running">Looking</string>
+    <string name="scan_running_files">Looked at %1$s files</string>
+    <string name="scan_running_dups">Comparing ROMs of the same size</string>
+    <string name="delete_running">Removing %1$s of %2$s</string>
     <string name="busy">Busy with something else, try again in a moment</string>
     <string name="failed">That didn\'t work (%1$s)</string>
 
+    <string name="shrink_title">Shrink PSP games</string>
+    <string name="shrink_summary">Compresses disc images (ISO to CSO). Saves stay.</string>
+    <string name="shrink_none">No PSP disc images on EASYROMS that could be smaller</string>
+    <string name="shrink_confirm">Takes a few minutes and needs free space for the smaller copy. The original is deleted only after the copy was unpacked and is the same, byte for byte. Keep the console on the charger and don\'t play meanwhile.</string>
+    <string name="shrink_start">Shrink</string>
+    <string name="shrink_packing">Compressing, %1$s %%</string>
+    <string name="shrink_checking">Comparing with the original, %1$s %%</string>
+    <string name="shrink_done">%1$s before, %2$s now</string>
+    <string name="shrink_failed_pack">Not enough free space, or the card has a problem. The game was left as it is.</string>
+    <string name="shrink_failed_check">The copy was not the same as the original. The game was left as it is.</string>
+    <string name="shrink_failed_small">This game hardly gets smaller. It was left as it is.</string>
     <string name="cat_found">Can be removed</string>
     <string name="group_title_size">%1$s: %2$s</string>
     <string name="group_states">Old save states</string>
@@ -40,6 +51,7 @@
     <string name="group_shots">Screenshots</string>
     <string name="group_apks">Downloaded app installers</string>
     <string name="group_dups">Same ROM twice</string>
+    <string name="group_broken">Broken games</string>
     <string name="group_caches">App caches</string>
     <string name="picked_all">All %1$d picked</string>
     <string name="picked_none">%1$d found, none picked</string>
@@ -58,13 +70,14 @@
     <string name="about_shots">Screenshots from RetroArch, PPSSPP and Android. Camera and other pictures are not listed.</string>
     <string name="about_apks">App installers in Download and at the top of EASYROMS. Installed apps stay installed.</string>
     <string name="about_dups">ROMs that are byte for byte the same as one in another folder. The copy shown under "same as" stays.</string>
+    <string name="about_broken">These files are cut off, empty or miss a part, usually after a copy or download that stopped. Copy them to the card again, or remove them.</string>
     <string name="group_more">And %1$d smaller ones, not shown. Pick all or none decides for them.</string>
     <string name="pick_all">Pick all</string>
     <string name="pick_none">Pick none</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Same as %1$s</string>
 
-    <string name="cat_folders">Biggest folders on EASYROMS</string>
+    <string name="cat_folders">Space by system on EASYROMS</string>
     <string name="folder_summary">%1$s, %2$d files</string>
 
     <string name="confirm_title">Remove for good?</string>

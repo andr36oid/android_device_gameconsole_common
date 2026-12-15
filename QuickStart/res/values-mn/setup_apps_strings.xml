@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_apps_title">Суулгах аппууд</string>
+    <string name="setup_apps_body">Эдгээр апп andr36oid-д дагалдаж, картаас шууд сууна. Интернэт хэрэггүй. Хүсэхгүй аппын тэмдгийг арилгана уу.</string>
+    <string name="setup_apps_all">Бүгдийг сонгох / болих</string>
+    <string name="setup_apps_next">Суулгах</string>
+    <string name="setup_apps_space">Эдгээр апп SD картанд түр 2 GB эзэлнэ. Суулгасны дараа дараагийн асаалтаар зайг Android-д буцааж өгч, сонгоогүй аппыг картаас арилгана. Хэрэгтэй бүхнээ одоо сонгоорой.</string>
+    <string name="setup_apps_by">бүтээсэн: %1$s</string>
+</resources>

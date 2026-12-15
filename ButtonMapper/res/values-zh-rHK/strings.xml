@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="button_mapping_title">按鍵對應（測試版）</string>
+    <string name="button_mapping_summary">更改掌機按鍵的功能</string>
+    <!-- The buttons of the console -->
+    <string name="button_dpad_up">方向鍵：上</string>
+    <string name="button_dpad_down">方向鍵：下</string>
+    <string name="button_dpad_left">方向鍵：左</string>
+    <string name="button_dpad_right">方向鍵：右</string>
+    <string name="button_a">A 鍵</string>
+    <string name="button_b">B 鍵</string>
+    <string name="button_x">X 鍵</string>
+    <string name="button_y">Y 鍵</string>
+    <string name="button_l1">L1 鍵</string>
+    <string name="button_r1">R1 鍵</string>
+    <string name="button_l2">L2 鍵</string>
+    <string name="button_r2">R2 鍵</string>
+    <string name="button_l3">按下左搖桿（L3）</string>
+    <string name="button_r3">按下右搖桿（R3）</string>
+    <string name="button_select">Select 鍵</string>
+    <string name="button_start">Start 鍵</string>
+    <string name="button_function">FN 鍵</string>
+    <string name="button_volume_down">降低音量鍵</string>
+    <string name="button_volume_up">提高音量鍵</string>
+    <string name="button_power">電源鍵</string>
+    <!-- What a button can do, grouped -->
+    <string name="section_game">遊戲按鍵</string>
+    <string name="section_menu">選單操作</string>
+    <string name="section_system">系統</string>
+    <string name="section_media">音樂和影片</string>
+    <string name="section_off">關閉</string>
+    <string name="action_button_a">A 鍵</string>
+    <string name="action_button_b">B 鍵</string>
+    <string name="action_button_x">X 鍵</string>
+    <string name="action_button_y">Y 鍵</string>
+    <string name="action_button_l1">L1 鍵</string>
+    <string name="action_button_r1">R1 鍵</string>
+    <string name="action_button_l2">L2 鍵</string>
+    <string name="action_button_r2">R2 鍵</string>
+    <string name="action_button_l3">按下左搖桿（L3）</string>
+    <string name="action_button_r3">按下右搖桿（R3）</string>
+    <string name="action_button_select">Select 鍵</string>
+    <string name="action_button_start">Start 鍵</string>
+    <string name="action_up">上</string>
+    <string name="action_down">下</string>
+    <string name="action_left">左</string>
+    <string name="action_right">右</string>
+    <string name="action_ok">確定</string>
+    <string name="action_back">返回</string>
+    <string name="action_home">主畫面</string>
+    <string name="action_menu">應用程式選單</string>
+    <string name="action_screenshot">螢幕截圖</string>
+    <string name="action_power">電源（睡眠和電源選單）</string>
+    <string name="action_volume_up">提高音量</string>
+    <string name="action_volume_down">降低音量</string>
+    <string name="action_mute">靜音</string>
+    <string name="action_brightness_up">調亮</string>
+    <string name="action_brightness_down">調暗</string>
+    <string name="action_play_pause">播放或暫停</string>
+    <string name="action_next">下一首</string>
+    <string name="action_previous">上一首</string>
+    <string name="action_nothing">無功能（停用按鍵）</string>
+    <!-- First choice in the list, puts the button back to what it did originally -->
+    <string name="action_original">原有功能：<xliff:g id="action">%1$s</xliff:g></string>
+    <string name="choose_title"><xliff:g id="button">%1$s</xliff:g>：要指定甚麼功能？</string>
+    <!-- Below the drawing, about the selected button -->
+    <string name="status_default">功能：<xliff:g id="action">%1$s</xliff:g></string>
+    <string name="status_changed">功能：<xliff:g id="action">%1$s</xliff:g>（原為 <xliff:g id="default_action">%2$s</xliff:g>）</string>
+    <string name="status_locked">功能：<xliff:g id="action">%1$s</xliff:g>。此按鍵無法更改。</string>
+    <!-- Shown on the screen of the drawn console -->
+    <string name="screen_hint">用方向鍵選擇按鍵，或直接按該鍵。\n\n再按 <xliff:g id="button">%1$s</xliff:g> 變更功能。</string>
+    <string name="screen_hint_no_ok">按一下按鍵即可選取。\n\n再按一下即可變更。</string>
+    <string name="rescue_tip">按鍵設定改錯？同時按住兩個音量鍵 5 秒，即可重設。</string>
+    <string name="power_locked_title">電源鍵功能維持不變</string>
+    <string name="power_locked_message">只有電源鍵能喚醒掌機，因此它會一直保留原本的功能。</string>
+    <!-- Things the console always needs a button for -->
+    <string name="function_up">上</string>
+    <string name="function_down">下</string>
+    <string name="function_left">左</string>
+    <string name="function_right">右</string>
+    <string name="function_select">確定</string>
+    <string name="function_back">返回</string>
+    <string name="function_home">主畫面</string>
+    <string name="function_power">Power</string>
+    <string name="blocked_title">這樣會令您無法操作掌機</string>
+    <string name="blocked_message">屆時以下功能將沒有對應按鍵：<xliff:g id="functions">%1$s</xliff:g>。\n\n請先將這些功能分配給其他按鍵。</string>
+    <string name="swap_title">要與 <xliff:g id="other_button">%1$s</xliff:g> 對調？</string>
+    <string name="swap_message"><xliff:g id="other_button">%1$s</xliff:g> 目前負責此功能。要對調兩個按鍵，還是只更改 <xliff:g id="button">%2$s</xliff:g>？</string>
+    <string name="swap_needed_message"><xliff:g id="other_button">%1$s</xliff:g> 目前負責此功能。若只更改 <xliff:g id="button">%2$s</xliff:g>，以下功能將沒有對應按鍵：<xliff:g id="functions">%3$s</xliff:g>。\n\n要對調兩個按鍵？</string>
+    <string name="swap_confirm">對調</string>
+    <string name="swap_only_this">只改這個</string>
+    <string name="problem_title">缺少部分按鍵功能</string>
+    <string name="problem_message">以下功能未有對應按鍵：<xliff:g id="functions">%1$s</xliff:g>。\n\n要切換至「標準」配置？</string>
+    <string name="problem_fix">使用標準</string>
+    <string name="problem_later">稍後</string>
+    <!-- Profiles: button layouts to switch between -->
+    <string name="profile_standard">標準</string>
+    <string name="profile_default_name">配置 %d</string>
+    <string name="profile_button">配置：<xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="profiles_title">按鍵配置</string>
+    <string name="profile_new">建立配置</string>
+    <string name="profiles_close">關閉</string>
+    <string name="profile_rename">重新命名</string>
+    <string name="profile_rename_title">重新命名配置</string>
+    <string name="profile_rename_save">儲存</string>
+    <string name="profile_delete">刪除</string>
+    <string name="profile_delete_title">要刪除「<xliff:g id="profile">%1$s</xliff:g>」？</string>
+    <string name="profile_delete_message">刪除後會移除其中的按鍵變更，並恢復「標準」配置。</string>
+    <string name="profile_delete_message_inactive">刪除後會移除其中的按鍵變更，目前使用的按鍵會保留。</string>
+    <string name="profile_delete_choose">刪除配置</string>
+    <string name="profile_delete_choose_title">要刪除哪個配置？</string>
+    <string name="profile_created">已建立「<xliff:g id="profile">%1$s</xliff:g>」。按鍵變更將儲存在這個配置。</string>
+    <string name="profile_forked">「標準」配置會保留。您的變更已儲存在新配置「<xliff:g id="profile">%1$s</xliff:g>」。</string>
+    <string name="profile_blocked_message">使用「<xliff:g id="profile">%1$s</xliff:g>」後，以下功能會沒有對應按鍵：<xliff:g id="functions">%2$s</xliff:g>。</string>
+    <!-- Quick Settings tile that switches to the next profile -->
+    <string name="tile_label">按鍵配置</string>
+    <!-- Shown after a change to the buttons used in menus -->
+    <string name="confirm_title">要保留新的按鍵設定？</string>
+    <plurals name="confirm_message">
+        <item quantity="other">用 <xliff:g id="button">%1$s</xliff:g> 選擇「保留」。否則 <xliff:g id="seconds">%2$d</xliff:g> 秒後會還原。</item>
+    </plurals>
+    <plurals name="confirm_message_generic">
+        <item quantity="other">按「保留」。否則 <xliff:g id="seconds">%d</xliff:g> 秒後會還原。</item>
+    </plurals>
+    <string name="confirm_keep">保留</string>
+    <string name="confirm_undo">還原</string>
+    <string name="section_extra_buttons">額外按鍵</string>
+    <string name="button_extra">額外按鍵 <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="action_fn">Fn（按一下返回主畫面，按住使用快捷鍵）</string>
+    <string name="action_button_number">遊戲按鍵 <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> 現已用作 Fn。按一下可返回主畫面，按住再按其他鍵可用快捷鍵。</string>
+    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> 現已用作 Fn。只有一個鍵可用作 Fn，所以 <xliff:g id="old_button">%2$s</xliff:g> 已恢復原本功能。</string>
+    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> 現已取代原有的 Fn 組合鍵。</string>
+    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> 已不再用作 Fn。</string>
+    <string name="profile_import">匯入配置</string>
+    <string name="profile_export">匯出已命名的配置</string>
+    <string name="profile_imported">已匯入配置。請選取要使用的配置。Fn 和復原設定會留在此掌機。</string>
+    <string name="profile_exported">已匯出已命名的配置。Fn 和復原屬於掌機設定，不會一併匯出。</string>
+    <string name="profile_document_failed">無法儲存或載入配置。請檢查檔案、支援的按鍵、選單必要按鍵，以及配置數目是否超過 20 個。</string>
+</resources>

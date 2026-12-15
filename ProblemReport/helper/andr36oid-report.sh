@@ -18,8 +18,8 @@
 #                  after 5 minutes (20 on the first start of a card or of a new
 #                  version), it saves a small start log on BOOT for the endless boot logo case, see
 #                  startlog_mode.
-#   boottiming     by init on sys.boot_completed=1. Saves a small timing snapshot
-#                  to BOOT/andr36oid-reports/boot-timing.txt, once per kernel boot.
+#   boottiming     by init on sys.andr36oid.boot_success=1. Keeps the latest
+#                  timing snapshot and a rolling boot budget, once per kernel boot.
 #
 # Talks to the app through /data/misc/andr36oid-report:
 #   note.txt  what the user typed (optional, written by the app)
@@ -90,6 +90,7 @@ status() {
 	chown system:system "$DIR/status.tmp"
 	chmod 0660 "$DIR/status.tmp"
 	mv -f "$DIR/status.tmp" "$DIR/status"
+	case "$*" in done*|error*|"running 1 "*) /system/bin/content call --uri content://org.andr36oid.report.launcher --method changed >/dev/null 2>&1 || true ;; esac
 }
 
 step() {
@@ -750,12 +751,12 @@ startlog_mode() {
 		limit=$START_WAIT_FIRST
 		first="no, first start of a new version"
 	fi
-	while [ "$(getprop sys.boot_completed)" != 1 ]; do
+	while [ "$(getprop sys.andr36oid.boot_success)" != 1 ]; do
 		[ "$waited" -ge "$limit" ] && break
 		sleep "$START_STEP"
 		waited=$((waited + START_STEP))
 	done
-	if [ "$(getprop sys.boot_completed)" = 1 ]; then
+	if [ "$(getprop sys.andr36oid.boot_success)" = 1 ]; then
 		[ "$first" = no ] || echo "$build" >"$START_BUILD"
 		return 0
 	fi
@@ -803,14 +804,49 @@ boottiming_finish() {
 	fi
 }
 
+record_boot_budget() {
+	local id=$1 mode=$2 observed=$3 history tmp row duration baseline slow
+	history=$DIR/boot-history
+	case $id in '' | *[!0-9a-f-]*) return 1 ;; esac
+	[ "${#id}" -eq 36 ] || return 1
+	[ "$mode" = android ] || [ "$mode" = linux ] || return 1
+	duration=$(echo "$observed" | awk '$1 ~ /^[0-9]+\.[0-9]+$/ { printf "%.0f", $1 * 1000 }')
+	[ -n "$duration" ] || return 1
+	if [ -f "$history" ] && grep -q "^$id " "$history"; then
+		return 0
+	fi
+	baseline=$(awk -v mode="$mode" '$2 == mode && $3 ~ /^[0-9]+$/ { print $3 }' \
+		"$history" 2>/dev/null | tail -n 5 | sort -n | awk '
+		{ samples[NR]=$1 }
+		END {
+			if (NR < 3) print 0
+			else if (NR % 2) print samples[int(NR / 2) + 1]
+			else printf "%.0f\n", (samples[NR / 2] + samples[NR / 2 + 1]) / 2
+		}')
+	slow=0
+	if [ "$baseline" -gt 0 ] && [ "$duration" -ge $((baseline + 5000)) ] \
+		&& [ "$((duration * 2))" -ge "$((baseline * 3))" ]; then
+		slow=1
+	fi
+	row="$id $mode $duration $baseline $slow"
+	tmp=$(mktemp "$DIR/boot-history.XXXXXX") || return 1
+	if { [ ! -f "$history" ] || tail -n 19 "$history"; } >"$tmp" \
+		&& echo "$row" >>"$tmp" && chmod 0644 "$tmp" && mv -f "$tmp" "$history"; then
+		[ "$slow" -eq 0 ] || log "slow $mode startup: ${duration} ms (recent median ${baseline} ms)"
+		return 0
+	fi
+	rm -f "$tmp"
+	return 1
+}
+
 # No polling and no framework calls. Observe the completion trigger before any
 # contention on BOOT. A successful atomic replacement keeps just the latest boot;
 # failures leave the previous report intact and may be retried with ctl.start.
 boottiming_mode() {
-	local observed completed pid free kb out
+	local observed completed pid free kb out id mode snapshot launch_ns
 	observed=$(cat /proc/uptime 2>/dev/null)
 	completed=$(getprop sys.boot_completed)
-	[ "$completed" = 1 ] || return 0
+	[ "$(getprop sys.andr36oid.boot_success)" = 1 ] || return 0
 	[ ! -e "$TIMING_WORK/done" ] || return 0
 	if ! mkdir "$TIMING_WORK" 2>/dev/null; then
 		pid=$(cat "$TIMING_WORK/pid" 2>/dev/null)
@@ -822,6 +858,17 @@ boottiming_mode() {
 	echo $$ >"$TIMING_WORK/pid"
 	trap boottiming_finish EXIT
 	trap 'exit 0' TERM INT
+	id=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
+	mode=android
+	[ "$completed" = 1 ] || mode=linux
+	# Init's first service-start time stays fixed even if the snapshot is retried
+	# an hour later after another boot_completed event.
+	launch_ns=$(getprop ro.boottime.andr36oid-boottiming)
+	case $launch_ns in
+		'' | *[!0-9]*) ;;
+		*) observed=$(awk -v ns="$launch_ns" 'BEGIN { printf "%.3f", ns / 1e9 }') ;;
+	esac
+	record_boot_budget "$id" "$mode" "$observed" || log "boot budget could not be saved"
 	timeout 5 getprop >"$TIMING_WORK/props.tmp" || return 1
 	# Keep original kernel timestamps; no dmesg -T wall-clock conversion. Bound
 	# both the read time and storage even on a noisy kernel. Errors stay visible.
@@ -829,10 +876,12 @@ boottiming_mode() {
 	{
 		echo "andr36oid boot timing"
 		echo "Saved: $(date -u)"
-		echo "Kernel boot ID: $(cat /proc/sys/kernel/random/boot_id 2>/dev/null)"
+		echo "Kernel boot ID: $id"
 		echo "sys.boot_completed=$completed"
-		echo "Completion observed /proc/uptime (seconds, idle seconds): $observed"
-		echo "Reporter first start CLOCK_BOOTTIME ns: $(getprop ro.boottime.andr36oid-boottiming)"
+		echo "sys.andr36oid.boot_success=$(getprop sys.andr36oid.boot_success)"
+		echo "direct guest first frame=$(getprop sys.andr36oid.subsystem.direct_frame)"
+		echo "Completion observed at reporter startup (seconds since boot): $observed"
+		echo "Reporter first start CLOCK_BOOTTIME ns: $launch_ns"
 		echo "Observation follows init trigger dispatch/scheduling; it is an upper bound, not the exact property-set time."
 		echo
 		echo "== All ro.boottime.*: raw value, property (numeric ascending)"
@@ -871,6 +920,12 @@ boottiming_mode() {
 	# Use the same privacy filter as problem reports, retaining timing columns.
 	scrub_rules >"$TIMING_WORK/scrub.tmp"
 	sed -E -f "$TIMING_WORK/scrub.tmp" "$TIMING_WORK/report.tmp" >"$TIMING_WORK/clean.tmp" || return 1
+	if snapshot=$(mktemp "$DIR/boot-timing.XXXXXX"); then
+		if ! cat "$TIMING_WORK/clean.tmp" >"$snapshot" || ! chmod 0644 "$snapshot" \
+			|| ! mv -f "$snapshot" "$DIR/boot-timing.txt"; then
+			rm -f "$snapshot"
+		fi
+	fi
 	if ! boot_open; then
 		log "boot timing: BOOT unavailable/busy, previous report kept"
 		return 1
@@ -1036,6 +1091,7 @@ run logcat-previous-start.txt 30 logcat -L -b all -v threadtime
 
 step 3 kernel
 run kernel.txt 10 dmesg
+show boot-timing.txt "$DIR/boot-history" "$DIR/boot-timing.txt"
 # the previous start's kernel log and crash records, kept in RAM across a restart
 for f in /sys/fs/pstore/*; do
 	[ -f "$f" ] || continue
@@ -1202,6 +1258,14 @@ if [ -d /data/misc/andr36oid-emmcinstall ]; then
 		>"$WORK/emmc-install/progress-end.jsonl" 2>/dev/null
 fi
 
+# logs saved when Android's core restarted without a reboot (AdbWatch restartlog, the last 5)
+if [ -d /data/misc/andr36oid-restart ]; then
+	mkdir -p "$WORK/core-restarts"
+	for f in /data/misc/andr36oid-restart/*.log; do
+		[ -f "$f" ] && cp "$f" "$WORK/core-restarts/"
+	done
+fi
+
 if command -v zip >/dev/null 2>&1; then
 	FILE=$NAME.zip
 else
@@ -1253,6 +1317,9 @@ if cp "$ZIP" "$OUT.tmp" && mv -f "$OUT.tmp" "$OUT"; then
 	fi
 	sync
 	log "saved $OUT ($(wc -c <"$OUT") bytes)"
+	# Publish the packed file in place, even when there is no room for another copy.
+	chown system:system "$ZIP" && chmod 0660 "$ZIP" && mv -f "$ZIP" "$DIR/latest.zip" ||
+		log "could not publish the report for Remote Control"
 	status "done $SHOWN/andr36oid-reports/$FILE"
 	boot_result "Problem report saved: $SHOWN/andr36oid-reports/$FILE"
 else

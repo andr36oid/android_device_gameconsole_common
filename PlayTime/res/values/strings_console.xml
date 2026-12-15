@@ -1,0 +1,10 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_play">Play time today</string>
+ <string name="cx_breaks">Break reminders</string>
+ <string name="cx_parental">Parental controls</string>
+ <string name="cx_pin">PIN required</string>
+<plurals name="cx_minutes"><item quantity="one">%d minute</item><item quantity="other">%d minutes</item></plurals>
+</resources>

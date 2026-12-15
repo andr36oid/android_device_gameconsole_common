@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK 安裝程式</string>
+    <plurals name="ask_title">
+        <item quantity="other">從 EASYROMS 安裝 %d 個應用程式？</item>
+    </plurals>
+    <string name="install">安裝</string>
+    <string name="not_now">稍後</string>
+    <string name="installing_title">正在安裝應用程式</string>
+    <string name="installing">正在安裝 %3$s（第 %1$d 個，共 %2$d 個）</string>
+    <string name="done_title">完成</string>
+    <plurals name="installed">
+        <item quantity="other">已安裝 %d 個應用程式。</item>
+    </plurals>
+    <string name="failed">未安裝：</string>
+</resources>

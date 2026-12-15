@@ -23,6 +23,18 @@ service andr36oid-subsystem /system/bin/sh /system/etc/andr36oid-subsystem.sh la
     disabled
     oneshot
 
+# The boot records of an Android start that andr36oid-direct-quick.sh released
+# before zygote: the full admission, off the boot path. It reaches the same
+# "intentional Android" result and publishes what the subsystem screens read.
+service andr36oid-subsystem-record /system/bin/sh /system/etc/andr36oid-subsystem.sh direct-prepare
+    user root
+    group root system mount inet net_raw audio input
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+    ioprio idle 0
+    priority 10
+
 # Separate services let scans/stop work while the main oneshot is running, and
 # keep storage-ready scans from overwriting a pending launch request.
 service andr36oid-subsystem-scan /system/bin/sh /system/etc/andr36oid-subsystem.sh scan-prop
@@ -41,6 +53,29 @@ service andr36oid-subsystem-stop /system/bin/sh /system/etc/andr36oid-subsystem.
     disabled
     oneshot
 
+# Low-priority, read-only picture/theme inspection, independent of session entry.
+service andr36oid-esthemes /system/bin/sh /system/etc/andr36oid-subsystem.sh esthemes-prop
+    class late_start
+    user root
+    group root system mount
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+    ioprio idle 0
+    priority 10
+
+on property:sys.andr36oid.esthemes.request=* && property:sys.boot_completed=1
+    start andr36oid-esthemes
+
+on post-fs-data
+    setprop sys.andr36oid.esthemes.available 1
+
+on property:sys.andr36oid.subsystem.rel_state=done && property:sys.boot_completed=1
+    start andr36oid-esthemes
+
+on property:init.svc.andr36oid-subsystem=stopped && property:sys.andr36oid.subsystem.session=ended && property:sys.boot_completed=1
+    start andr36oid-esthemes
+
 on property:sys.andr36oid.subsystem.request=run
     start andr36oid-subsystem
 
@@ -57,8 +92,13 @@ on property:sys.andr36oid.subsystem.request=stop
 on property:init.svc.andr36oid-subsystem=stopped && property:sys.andr36oid.subsystem.session=running
     start andr36oid-subsystem-stop
 
-# Ordinary Android boot first. The SINGLE scan service samples START before any
-# card wait, scans under storage/operation locks and decides once per /dev boot.
+# Sample START once before hotfix/card preparation and Android's boot completion.
+# The later scan consumes this snapshot; releasing START never cancels it.
+on post-fs-data
+    exec - root root input -- /system/bin/andr36oid-guest --bounded-exec 5 -- /system/bin/sh /system/etc/andr36oid-boot-key.sh
+
+# Ordinary Android boot first. The SINGLE scan service uses the early snapshot,
+# scans under storage/operation locks and decides once per /dev boot.
 # Later framework-return/storage triggers refresh the catalog without relaunch.
 on early-init
     setprop sys.andr36oid.boottarget android
@@ -72,9 +112,22 @@ on property:sys.andr36oid.easyroms.ready=1 && property:sys.boot_completed=1
 on property:init.svc.andr36oid-subsystem=stopped && property:sys.andr36oid.subsystem.session=ended
     start andr36oid-subsystem-scan
 
+# Puts what EmulationStation still holds for itself into the game lists on the cards
+# (PortMaster/direct/gamelist.go). Yasaburo asks for it before it changes a list.
+service andr36oid-gamelists /system/bin/andr36oid-direct gamelist-settle /data/local/tmp/portmaster /data/misc/andr36oid-subsystem
+    class late_start
+    user root
+    group root system media_rw
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.andr36oid.gamelists.request=*
+    start andr36oid-gamelists
+
 # A separate, short-lived static watcher outlives a zygote restart and the scan
 # service. It clears the armed failure count only after a real live 30s payload.
-service andr36oid-subsystem-boot-watch /system/bin/sh /system/etc/andr36oid-subsystem.sh boot-watch
+service andr36oid-subsystem-boot-watch /system/bin/andr36oid-guest --bounded-exec 240 --admission /system/bin/sh /system/etc/andr36oid-subsystem.sh boot-watch
     class late_start
     user root
     group root system
@@ -125,7 +178,7 @@ on property:sys.andr36oid.subsystem.request=select
     start andr36oid-subsystem-select
 
 # Optional resident mounts never retain a guest or a session wake lock.
-service andr36oid-subsystem-shutdown /system/bin/sh /system/etc/andr36oid-subsystem.sh shutdown
+service andr36oid-subsystem-shutdown /system/bin/andr36oid-guest --bounded-exec 30 -- /system/bin/sh /system/etc/andr36oid-subsystem.sh shutdown
     user root
     group root system mount
     seclabel u:r:shell:s0
@@ -177,3 +230,12 @@ on property:sys.andr36oid.subsystem.request=cancel-release
     setprop sys.andr36oid.subsystem.rel_cancel_dispatch_job ${sys.andr36oid.subsystem.rel_request_job:-invalid}
     setprop sys.andr36oid.subsystem.request ""
     start andr36oid-subsystem-release-cancel
+
+# Android keys its cache of parsed apps on this property, but sets it only while the
+# framework starts. So the first start after power on had another cache than every start
+# after a game system, and each threw the other's away: 3 seconds more, every time.
+on init
+    setprop sys.isolated_storage_snapshot true
+
+on property:persist.sys.isolated_storage=false
+    setprop sys.isolated_storage_snapshot false

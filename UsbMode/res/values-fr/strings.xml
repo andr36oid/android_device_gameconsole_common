@@ -5,8 +5,8 @@
     <string name="usb_mode_summary">Utiliser le port OTG pour des accessoires ou pour se connecter à un ordinateur</string>
 
     <string name="usb_mode_switch">Connecter à un ordinateur</string>
-    <string name="usb_mode_switch_on">Le port OTG sert de périphérique pour un ordinateur</string>
-    <string name="usb_mode_switch_off">Le port OTG alimente des accessoires comme des manettes, des clés et des adaptateurs réseau</string>
+    <string name="usb_mode_switch_on">Activé : un ordinateur branché sur le port OTG voit la console. Les manettes et les clés n\'y fonctionnent plus</string>
+    <string name="usb_mode_switch_off">Désactivé : le port OTG sert aux manettes, clés et adaptateurs réseau. Activez-le pour brancher un ordinateur</string>
 
     <string name="usb_mode_about">Activez cette option pour accéder à la console depuis un ordinateur via le port OTG : transfert de fichiers (MTP) ou de photos (PTP), et adb une fois le débogage USB activé dans les Options pour les développeurs.\n\nTant qu\'elle est activée, les accessoires branchés sur le port OTG ne fonctionnent pas. La console démarre toujours avec l\'option désactivée, un redémarrage remet le port en mode accessoires.\n\nCertaines consoles n\'ont pas le port câblé pour cela. Si l\'ordinateur ne voit rien avec un bon câble de données, la console n\'en est pas capable.\n\nN\'activez jamais cette option si votre console a le Wi-Fi intégré, comme la R36XX. Ces consoles utilisent ce même port USB pour leur Wi-Fi.\n\nNe l\'utilisez jamais pendant que la console charge par son autre port. Débranchez d\'abord le chargeur. Si un chargeur est branché pendant que l\'option est activée, le port repasse immédiatement en mode accessoires.</string>
 
@@ -32,7 +32,7 @@
     <string name="usb_mode_failed">Impossible de changer le mode du port USB</string>
 
     <!-- Quick Settings tile -->
-    <string name="tile_label">Mode USB (bêta)</string>
+    <string name="tile_label">Mode USB</string>
     <string name="tile_host">Accessoires</string>
     <string name="tile_device">Ordinateur</string>
     <!-- USB drive -->
@@ -64,7 +64,7 @@
     <string name="usb_drive_sharing">Partage en cours : %1$s avec l\'ordinateur</string>
     <string name="usb_drive_eject">Éjectez-le d\'abord sur l\'ordinateur, puis arrêtez ici.</string>
     <string name="usb_drive_stop">Arrêter et le rendre à Android</string>
-    <string name="usb_drive_working">Attribution du stockage à l\'ordinateur ou restitution à Android…</string>
+    <string name="usb_drive_working">Attribution du stockage à l\'ordinateur ou restitution à Android</string>
     <string name="usb_drive_failed">Impossible de partager ce stockage. Il est peut-être occupé ou a été retiré.</string>
     <string name="usb_drive_empty">Aucun stockage à partager n\'est présent.</string>
     <string name="usb_drive_android_card">Cette carte contient des partitions Android.</string>
@@ -75,7 +75,7 @@
     <string name="usb_drive_image_hint">Partagez un fichier .iso ou .img depuis EASYROMS/isos. EASYROMS reste disponible dans Android.</string>
     <string name="usb_drive_image_empty">Placez des fichiers .iso ou .img dans le dossier isos à la racine de EASYROMS.</string>
     <string name="usb_drive_image_unavailable">EASYROMS doit être monté dans Android pour partager une image disque.</string>
-    <string name="usb_drive_image_names">Utilisez des noms de fichiers simples (A–Z, a–z, 0–9, espaces, points, tirets et traits de soulignement), de 91 caractères maximum. Commencez par une lettre ou un chiffre et évitez deux points consécutifs.</string>
+    <string name="usb_drive_image_names">Utilisez des noms de fichiers simples (A-Z, a-z, 0-9, espaces, points, tirets et traits de soulignement), de 91 caractères maximum. Commencez par une lettre ou un chiffre et évitez deux points consécutifs.</string>
     <string name="usb_drive_image_cd">Comme CD/DVD</string>
     <string name="usb_drive_image_usb">Comme clé USB</string>
     <string name="usb_drive_image_cd_ro">Le mode CD/DVD est toujours en lecture seule.</string>
@@ -112,7 +112,7 @@
     <string name="usb_link_guide">Échange et combats dans les jeux Game Boy par le réseau câblé.\n\n1. Sur la première console, choisis ce préréglage puis Démarrer. Elle est le périphérique USB et l’hôte réseau, 192.168.36.1. Laisse la seconde en mode Accessoires/hôte USB ; elle reçoit 192.168.36.2. Utilise un câble de données, avec adaptateur OTG de ce côté si nécessaire.\n\n2. Ouvre RetroArch sur les deux avec les mêmes versions de cœur et des jeux compatibles. Sauvegarde les parties et utilise des sauvegardes séparées. Pour GB/GBC, Gambatte fourni possède sa liaison réseau : Menu rapide → Options du cœur → GB Link, afficher les réglages, puis Network Server sur .1 et Network Client sur .2, serveur 192.168.36.1 et même port. Redémarre le contenu ; laisse le netplay ordinaire de RetroArch désactivé.\n\n3. Pour GBA, gpSP fourni utilise le netplay par paquets. Règle Link Cable Connectivity sur le mode câble ou adaptateur sans fil adapté, ferme puis recharge le contenu. Sur .1, démarre l’hôte netplay ; sur .2, connecte-toi à 192.168.36.1, port 55435. Annonce publique et relais sont inutiles.\n\nSameBoy et TGB Dual ne sont pas fournis ; leurs modes locaux à deux jeux ne relient pas automatiquement deux sauvegardes séparées par le netplay ordinaire. mGBA fourni ne propose pas cette méthode. La compatibilité dépend du jeu. Choisis cœur et contenu dans RetroArch ; aucune sauvegarde ni configuration n’est modifiée.</string>
     <string name="usb_link_open">Ouvrir RetroArch</string>
     <string name="usb_stream_title">Moonlight par câble</string>
-    <string name="usb_stream_guide">Diffuse les jeux du PC par USB au lieu du Wi-Fi. Moonlight est fourni.\n\n1. Configure Sunshine sur le PC (sunshine-stream.org), ajoute les jeux et autorise ses ports dans le pare-feu du réseau local.\n\n2. Démarre la liaison réseau ici et connecte le PC comme hôte USB. Console : 192.168.36.1 ; PC par DHCP : 192.168.36.2, sans passerelle ni partage Internet. Utilise NCM, ou RNDIS dans Avancé sur les anciens Windows.\n\n3. Dans Moonlight, ajoute manuellement 192.168.36.2 et associe avec le code PIN dans Sunshine. Si le PC a une autre adresse, utilise-la. Moonlight transmet les boutons de la console au PC ; la fonction manette USB est inutile.\n\nCommence à 640×480, 60 images/s, H.264, 5–10 Mbit/s. Active le décodage matériel disponible ; réduis débit ou fréquence en cas de retard. Coupe le Wi-Fi pour le premier test. Garde l’écran allumé. Reviens via la notification USB ou maintiens Select+Start pour arrêter la liaison.</string>
+    <string name="usb_stream_guide">Diffuse les jeux du PC par USB au lieu du Wi-Fi. Moonlight est fourni.\n\n1. Configure Sunshine sur le PC (sunshine-stream.org), ajoute les jeux et autorise ses ports dans le pare-feu du réseau local.\n\n2. Démarre la liaison réseau ici et connecte le PC comme hôte USB. Console : 192.168.36.1 ; PC par DHCP : 192.168.36.2, sans passerelle ni partage Internet. Utilise NCM, ou RNDIS dans Avancé sur les anciens Windows.\n\n3. Dans Moonlight, ajoute manuellement 192.168.36.2 et associe avec le code PIN dans Sunshine. Si le PC a une autre adresse, utilise-la. Moonlight transmet les boutons de la console au PC ; la fonction manette USB est inutile.\n\nCommence à 640×480, 60 images/s, H.264, 5-10 Mbit/s. Active le décodage matériel disponible ; réduis débit ou fréquence en cas de retard. Coupe le Wi-Fi pour le premier test. Garde l’écran allumé. Reviens via la notification USB ou maintiens Select+Start pour arrêter la liaison.</string>
     <string name="usb_stream_open">Ouvrir Moonlight</string>
     <string name="usb_link_missing">L’application est indisponible. Active-la dans l’installateur ; Moonlight est aussi sur F-Droid (moonlight-stream.org).</string>
     <string name="usb_sound_title">Microphone à sons</string>
@@ -142,11 +142,11 @@
     <string name="controller_about">Utiliser la console comme manette USB pour un ordinateur.</string>
     <string name="controller_battery">La console fonctionne sur sa batterie en mode manette. Débranche d’abord le chargeur de l’autre port.</string>
     <string name="controller_busy">Arrête le mode disque USB avant de démarrer le mode manette.</string>
-    <string name="controller_active">Mode manette – %1$s</string>
+    <string name="controller_active">Mode manette - %1$s</string>
     <string name="controller_exit">Maintiens Select + Start pendant 2 secondes pour arrêter. Power arrête aussi le mode. Fn, ou Select + L1, correspond à Guide.</string>
     <string name="controller_connected">Connectée</string>
-    <string name="controller_disconnected">Non connectée – branche un câble USB de données.</string>
-    <string name="controller_preparing">Préparation de la manette…</string>
+    <string name="controller_disconnected">Non connectée - branche un câble USB de données.</string>
+    <string name="controller_preparing">Préparation de la manette</string>
     <string name="controller_stopped">Manette arrêtée. Les commandes sont de nouveau dans Android.</string>
     <string name="controller_failed">Échec du mode manette. Reviens au mode USB et réessaie.</string>
     <string name="controller_stop">Arrêter le mode manette</string>
@@ -189,7 +189,7 @@
     <string name="usb_device_policy_unavailable">La validation des fonctions USB est indisponible. Réessaie après avoir redémarré les paramètres.</string>
     <string name="usb_device_boot_hint">Redémarre le PC et appuie sur la touche du menu de démarrage (souvent F12, F11, Échap ou F8) sur le clavier ici.</string>
     <string name="usb_device_failed">Échec de la session d’appareil USB. Arrête-la, vérifie le câble et le stockage, puis réessaie.</string>
-    <string name="usb_device_preparing">Préparation de l’appareil USB…</string>
+    <string name="usb_device_preparing">Préparation de l’appareil USB</string>
     <string name="usb_device_stop">Arrêter</string>
     <string name="usb_device_exit">Maintiens Select + Start pendant 2 secondes pour arrêter. Power arrête aussi le mode tant que l’écran est allumé.</string>
     <string name="usb_device_dark">Éteindre l’écran</string>
@@ -198,7 +198,7 @@
     <string name="usb_device_route_keyboard">Écran clavier · Select + L1 : relais de la manette</string>
     <string name="usb_device_route_gamepad">Relais de la manette · Select + L1 : écran clavier</string>
     <string name="usb_device_battery">Batterie : %1$d%%</string>
-    <string name="usb_device_low_battery">Batterie : %1$d%% — faible. La console fonctionne sur batterie pendant cette session.</string>
+    <string name="usb_device_low_battery">Batterie : %1$d%% - faible. La console fonctionne sur batterie pendant cette session.</string>
     <string name="usb_device_cd">CD : %1$s</string>
     <string name="usb_device_disk">Disque : %1$s</string>
     <string name="usb_device_controller_type">Type de manette</string>
@@ -305,7 +305,7 @@
     <string name="usb_virtual_recovery">Une opération interrompue n’a pas pu être nettoyée sans risque. Réinsère sa carte EASYROMS inscriptible, puis actualise. Arrête le partage et ferme toute application qui utilise l’image.</string>
     <string name="usb_charging_title">Débranchez le chargeur</string>
     <string name="usb_charging_body">La console ne peut pas charger et servir de périphérique USB en même temps. Un chargeur branché remet le port USB en mode accessoires, ce qui empêche le démarrage.\n\nDébranchez le chargeur pour continuer. La console fonctionnera sur batterie pendant la session.</string>
-    <string name="usb_charging_wait">En attente du débranchement du chargeur…</string>
+    <string name="usb_charging_wait">En attente du débranchement du chargeur</string>
     <string-array name="usb_mode_functions_entries" translatable="false">
         <item>Transfert de fichiers</item>
         <item>Transfert de photos (PTP)</item>
@@ -320,14 +320,14 @@
     <string name="usb_drive_image_warning">Ne modifiez, remplacez ou supprimez pas ce fichier dans Android avant d\'arrêter le partage.</string>
     <string name="keyboard_legend_keys">Croix : choisir · A : maintenir une touche · B : Retour arrière · X : Espace · Y / Start : Entrée\nVolume : luminosité</string>
     <string name="usb_device_title_setting">Émulateur de périphériques USB (alpha / expérimental)</string>
-    <string name="usb_stage_validate">Vérification de la configuration…</string>
-    <string name="usb_stage_save">Enregistrement de l\'état actuel…</string>
-    <string name="usb_stage_gate">Mise en pause de l\'USB d\'Android…</string>
-    <string name="usb_stage_unbind">Libération du port USB…</string>
-    <string name="usb_stage_configure">Configuration du périphérique USB…</string>
-    <string name="usb_stage_controller">Démarrage de la manette…</string>
-    <string name="usb_stage_role">Passage du port en mode périphérique…</string>
-    <string name="usb_stage_bind">Connexion à l\'ordinateur…</string>
+    <string name="usb_stage_validate">Vérification de la configuration</string>
+    <string name="usb_stage_save">Enregistrement de l\'état actuel</string>
+    <string name="usb_stage_gate">Mise en pause de l\'USB d\'Android</string>
+    <string name="usb_stage_unbind">Libération du port USB</string>
+    <string name="usb_stage_configure">Configuration du périphérique USB</string>
+    <string name="usb_stage_controller">Démarrage de la manette</string>
+    <string name="usb_stage_role">Passage du port en mode périphérique</string>
+    <string name="usb_stage_bind">Connexion à l\'ordinateur</string>
     <string name="usb_drive_iso_hint">Choisissez une ISO pour démarrer ou installer un système. Seules les images de disques optiques figurent ici ; les lecteurs USB ordinaires sont dans l\'usage Lecteur.</string>
     <string name="usb_hint_next">Suivant</string>
     <string name="usb_hint_start">Démarrer</string>
@@ -336,7 +336,7 @@
     <string name="usb_hint_wake">Réveiller / arrêter</string>
     <string name="usb_hint_keys_screen_off">Select + R1</string>
     <string name="usb_hint_keys_wake">Start + Select</string>
-    <string name="usb_device_dark_hint">Extinction de l\'écran… Appuyez sur Start + Select pour annuler.</string>
+    <string name="usb_device_dark_hint">Extinction de l\'écran. Appuyez sur Start + Select pour annuler.</string>
     <string name="usb_device_dac">DAC audio USB</string>
     <string name="usb_device_connect_only">Connecter uniquement</string>
     <string name="usb_device_connect_only_summary">Démarre le réseau filaire sans ouvrir d\'appli.</string>
@@ -367,8 +367,8 @@
     <string name="usb_role_custom_summary">Choisir vous-même les fonctions USB et la manette.</string>
     <string name="usb_wizard_functions">Fonctions USB</string>
     <string name="usb_wizard_controller_summary">Choisissez comment votre console apparaît comme manette de jeu.</string>
-    <string name="usb_wizard_conflict">%1$s ne peut pas être combiné avec %2$s — choisissez l\'un des deux.</string>
-    <string name="usb_wizard_requires">%1$s nécessite %2$s — activez-le d\'abord.</string>
+    <string name="usb_wizard_conflict">%1$s ne peut pas être combiné avec %2$s - choisissez l\'un des deux.</string>
+    <string name="usb_wizard_requires">%1$s nécessite %2$s - activez-le d\'abord.</string>
     <string name="usb_wizard_review">Vérifier et démarrer</string>
     <string name="usb_wizard_review_summary">Votre console apparaîtra comme : %1$s</string>
     <string name="usb_wizard_filesystem">Système de fichiers</string>
@@ -377,14 +377,14 @@
     <string name="usb_wizard_writable">Lecture et écriture</string>
     <string name="usb_wizard_unknown_filesystem">Système de fichiers inconnu</string>
     <string name="usb_emulator_wifi_info">Le Wi-Fi de ce port USB (%1$s) sera déconnecté pendant l\'émulation. Rebranchez l\'adaptateur ou redémarrez la console ensuite si nécessaire.</string>
-    <string name="usb_emulator_checking">Vérification des options disponibles…</string>
+    <string name="usb_emulator_checking">Vérification des options disponibles</string>
     <string name="usb_emulator_controller_hint">Votre PC verra une manette. Ouvrez un jeu ou les réglages de manette pour l\'utiliser.</string>
     <string name="usb_emulator_input_hint">La console sert de clavier et de souris pour votre PC.</string>
     <string name="usb_emulator_keyboard_hint">La console sert de clavier pour votre PC.</string>
     <string name="usb_emulator_mouse_hint">La console sert de souris pour votre PC.</string>
     <string name="usb_emulator_drive_hint">Apparaît comme un lecteur USB sur le PC. Ouvrez-le dans votre gestionnaire de fichiers.</string>
     <string name="usb_emulator_cd_hint">Votre PC verra un lecteur CD/DVD en lecture seule.</string>
-    <string name="usb_emulator_preparing_storage">Préparation du lecteur choisi… Les applis qui l\'utilisent peuvent prendre du temps à se fermer.</string>
+    <string name="usb_emulator_preparing_storage">Préparation du lecteur choisi. Les applis qui l\'utilisent peuvent prendre du temps à se fermer.</string>
     <string name="usb_emulator_session_hint">Select + R1 éteint l\'écran. Appuyez sur Start + Select pour le réveiller ; maintenez 2 secondes pour arrêter. Power réveille aussi l\'écran.</string>
     <string name="usb_emulator_cable_prompt">Branchez maintenant le câble USB-C à l\'ordinateur.</string>
     <string name="usb_emulator_cable_hint">Si l\'ordinateur ne détecte pas la console, retournez la fiche USB-C. Si cela échoue encore, redémarrez la console et réessayez.</string>
@@ -392,11 +392,11 @@
     <string name="usb_image_change_label">Changer le nom du volume</string>
     <string name="usb_image_create_only">Créer le fichier sans se connecter à l\'ordinateur.</string>
     <string name="usb_image_create_use">Créer et utiliser</string>
-    <string name="usb_image_finding">Recherche de la nouvelle image disque…</string>
+    <string name="usb_image_finding">Recherche de la nouvelle image disque</string>
     <string name="usb_image_size_clamped">Taille ajustée à l\'espace disponible : %1$s Go.</string>
     <string name="usb_emulator_start_app">Démarrer la connexion réseau USB et ouvrir l\'appli.</string>
-    <string name="usb_emulator_preparing_easyroms">Préparation d\'EASYROMS… Les applis qui l\'utilisent peuvent prendre du temps à se fermer.</string>
-    <string name="usb_emulator_stopping">Arrêt de l\'émulateur de périphériques USB…</string>
+    <string name="usb_emulator_preparing_easyroms">Préparation d\'EASYROMS. Les applis qui l\'utilisent peuvent prendre du temps à se fermer.</string>
+    <string name="usb_emulator_stopping">Arrêt de l\'émulateur de périphériques USB</string>
     <string name="usb_emulator_stop_wait">En attente de la fermeture du stockage et de son retour à Android.</string>
     <string name="usb_drive_image_unsupported">Ces images disque sont dans un format que la console ne peut pas partager directement. Convertis-les d\'abord en simple .img : <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_audioin_title">Entrée audio</string>

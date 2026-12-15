@@ -94,6 +94,7 @@ final class PerformanceProfiles {
             return apply();
         }
         prefs().edit().putInt(PREF_PROFILE, profile).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         updateTile(mContext);
         final Overclock overclock = new Overclock(mContext);
         if (profile == BATTERY_SAVER && overclock.isOn()) {
@@ -112,6 +113,7 @@ final class PerformanceProfiles {
     boolean setCpuCap(int khz) {
         if (!GameTurbo.userChange(mContext)) return false;
         prefs().edit().putInt(PREF_CPU_CAP, Math.max(0, khz)).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         updateTile(mContext);
         final Overclock overclock = new Overclock(mContext);
         if (khz > 0 && overclock.isOn()) {

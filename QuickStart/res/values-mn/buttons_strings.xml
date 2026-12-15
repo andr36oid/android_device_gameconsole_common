@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_all">Бүх товч</string>
+    <string name="buttons_missing_first">%1$s байхгүй</string>
+    <string name="buttons_missing_more">, %1$s байхгүй</string>
+    <string name="buttons_missing_volume">дууны товч</string>
+    <string name="buttons_not_checked">Хараахан шалгаагүй</string>
+    <string name="buttons_hint">%1$s (энэ загварт байдаг, шалгаагүй)</string>
+    <string name="button_select">Select</string>
+    <string name="button_start">Start</string>
+    <string name="button_up">Дээш</string>
+    <string name="button_down">Доош</string>
+    <string name="button_left">Зүүн</string>
+    <string name="button_right">Баруун</string>
+    <string name="button_extra">Нэмэлт товч %1$d</string>
+    <string name="button_other">Товч %1$d</string>
+    <string name="fn_standin_row">Fn товчлол</string>
+    <string name="fn_standin_title">Fn-ийн үүргийг юу гүйцэтгэх вэ?</string>
+    <string name="fn_standin_fn">Fn товч</string>
+    <string name="fn_standin_fn_after_all">Fn товч (энэ консолд байна)</string>
+    <string name="fn_standin_start_vol_down_recommended">Start + Vol− удаан дарах (зөвлөмж)</string>
+    <string name="fn_standin_start_vol_up">Start + Vol+ удаан дарах</string>
+    <string name="fn_standin_l2_r2">L2 + R2 зэрэг дарах</string>
+    <string name="fn_standin_own_combo">Өөрийн товчны хослол</string>
+    <string name="fn_standin_combo">%1$s + %2$s</string>
+    <string name="fn_combo_press_now">Нэг товчийг дарж байгаад нөгөөг дарна уу. Эхнийх нь тоглоомд ч хэвийн ажиллана. Зөвхөн хоёр дахь даралт Fn-г нээнэ. B-г дангаар дарвал цуцална.</string>
+    <string name="fn_combo_refused_single">Нэг товч дарлаа. Түүнийг дарж байгаад хоёр дахь товч дарна уу. Дан товч ашиглах бол \"Өөр товчийг Fn болгох\"-ыг сонгоно уу. B-г дангаар дарвал цуцална.</string>
+    <string name="fn_combo_refused_power">Асаах товчийг хослолд оруулах боломжгүй. Өөр хоёр товч турших эсвэл B-г дангаар дарж цуцална уу.</string>
+    <string name="fn_combo_refused_fn">Fn товч өөрөө Fn-ийн үүрэгтэй. Өөр хоёр товч турших эсвэл B-г дангаар дарж цуцална уу.</string>
+    <string name="fn_combo_refused_reset">%1$s + %2$s-г зэрэг удаан дарахад товчийн тохиргоо сэргэнэ. Өөр хоёр товч турших эсвэл B-г дангаар дарж цуцална уу.</string>
+    <string name="fn_combo_refused_mouse">%1$s + %2$s хулганы горимыг солино. Өөр хоёр товч турших эсвэл B-г дангаар дарж цуцална уу.</string>
+    <string name="fn_combo_confirm_title">%1$s + %2$s-г Fn болгох уу?</string>
+    <string name="fn_combo_confirm">Fn товчлолыг нээхдээ %1$s-г дарж байгаад %2$s-г дарна, эсвэл эсрэгээр нь дарна. Дарж буй эхний товч тоглоомд ч хэвийн ажиллана. Хоёр дахь нь эхнийхийг дарж байх үед л Fn-г нээнэ. «Тохиргоо &gt; Удирдлага &gt; Fn товчлол» хэсгээс өөрчилж болно.</string>
+    <string name="fn_standin_other">Өөр товчийг Fn болгох</string>
+    <string name="fn_standin_button">%1$s Fn-ийн үүрэгтэй</string>
+    <string name="fn_standin_press">Одоо товчоо дарна уу</string>
+    <string name="fn_standin_press_now">Fn-ийн үүргийг гүйцэтгэх товчийг дарна уу. Нэмэлт товч байж болно. B цуцална.</string>
+    <string name="fn_standin_refused">%1$s-г цэсээр шилжих эсвэл дуу тохируулахад ашигладаг тул Fn болгож болохгүй. Өөр товч дарна уу. B цуцална.</string>
+    <string name="fn_standin_confirm_title">%1$s-г Fn болгох уу?</string>
+    <string name="fn_standin_confirm">%1$s Fn товчийн үүргийг гүйцэтгэнэ. Дангаар нь дарвал нүүр дэлгэц нээнэ. Дарж байгаад өөр товч дарвал товчлол ажиллана. Өмнөх үүрэг нь тоглоомд ч ажиллахгүй. «Тохиргоо &gt; Удирдлага &gt; Fn товчлол» хэсгээс өөрчилж болно.</string>
+    <string name="fn_standin_confirm_ok">Fn болгох</string>
+    <string name="tutorial_standin_intro">Энэ консолд FN товч байхгүй тул %1$s үүргийг нь гүйцэтгэнэ. «Тохиргоо &gt; Удирдлага &gt; Fn товчлол» хэсгээс өөрчилж болно.</string>
+    <string name="tutorial_check_buttons">Зарим товч байхгүй юу?</string>
+</resources>

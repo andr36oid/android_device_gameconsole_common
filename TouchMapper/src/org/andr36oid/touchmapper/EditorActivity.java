@@ -1,5 +1,7 @@
 package org.andr36oid.touchmapper;
 
+import android.widget.Toast;
+import android.content.Intent;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.ApplicationInfo;
@@ -49,6 +51,10 @@ public class EditorActivity extends Activity implements Choreographer.FrameCallb
     private static final float SIZE_STEP = 1.12f;
     private static final float RESIZE_SPEED = 1.2f;  // per second at full tilt, as a factor
 
+    /** A game that covers the editor more often than this wins; the editor closes. */
+    static final int MAX_RETAKES = 8;
+
+    private int mRetakes;
     private Bitmap mBackground;
     private EditorView mView;
     private Profile mProfile;
@@ -141,8 +147,33 @@ public class EditorActivity extends Activity implements Choreographer.FrameCallb
         // Not on a restart for a configuration change: switching touch controls off removes
         // the virtual touchscreen, which is one.
         if (!isFinishing() && !isChangingConfigurations()) {
+            final String edited = getIntent().getStringExtra(EXTRA_PACKAGE);
+            if (shouldRetake(WatcherService.foregroundPackage(this), edited, mRetakes)) {
+                // The game put itself in front again (some do when they lose focus). The
+                // user did not leave: come back with everything as it was.
+                mRetakes++;
+                startActivity(new Intent(this, EditorActivity.class)
+                        .putExtra(EXTRA_PACKAGE, edited)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                                | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                                | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+                return;
+            }
+            if (edited != null && edited.equals(WatcherService.foregroundPackage(this))) {
+                Toast.makeText(this, R.string.editor_game_keeps_covering,
+                        Toast.LENGTH_LONG).show();
+            }
             finish();
         }
+    }
+
+    /**
+     * Whether the editor comes back after being covered. Only the edited game itself in
+     * front counts: from the editor the user can reach it only by closing the editor, so
+     * this is the game taking the screen back. Home or any other app means the user left.
+     */
+    static boolean shouldRetake(String front, String edited, int retakes) {
+        return edited != null && edited.equals(front) && retakes < MAX_RETAKES;
     }
 
     @Override

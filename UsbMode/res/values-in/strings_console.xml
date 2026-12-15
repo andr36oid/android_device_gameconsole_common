@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_mode">Mode USB</string>
+    <string name="cx_device">Komputer</string>
+    <string name="cx_host">Aksesori</string>
+    <string name="cx_drive">Drive virtual</string>
+    <string name="cx_pad">Pengontrol USB</string>
+    <string name="cx_input">Keyboard dan mouse</string>
+    <string name="cx_sharing">Sedang berbagi</string>
+    <string name="cx_not_sharing">Tidak berbagi</string>
+</resources>

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="no_subsystem">Subsistem dArkOSen belum terpasang. Letakkan image dArkOSen di subsystem/darkosen/ terlebih dahulu.</string>
+    <string name="app_label">Subsistem andr36oid</string>
+    <string name="portmaster">PortMaster</string>
 </resources>

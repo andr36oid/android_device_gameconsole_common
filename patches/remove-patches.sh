@@ -49,7 +49,10 @@ git clean -f -d
 cd ../../hardware/interfaces || exit 1
 git reset --hard
 git clean -f -d
-cd ../../memory/libion || exit 1
+cd ../../netd || exit 1
+git reset --hard
+git clean -f -d
+cd ../memory/libion || exit 1
 git reset --hard
 git clean -f -d
 

@@ -1,0 +1,8 @@
+// Upstream 3dsdec.c is vendored from lcdyk0517/3dsdec at
+// 4928fa4ef798eb917e1605d8216ece0c48fb73e6.
+cc_binary {
+    name: "3dsdec",
+    srcs: ["android_main.c"],
+    shared_libs: ["libcrypto"],
+    compile_multilib: "64",
+}

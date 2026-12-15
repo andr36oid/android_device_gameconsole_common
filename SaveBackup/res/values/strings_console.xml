@@ -1,0 +1,16 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_working">Backing up</string>
+ <string name="cx_never">None yet</string>
+ <string name="cx_backup">Save backup</string>
+ <string name="cx_target">Backup target</string>
+ <string name="cx_both">Internal and card</string>
+ <string name="cx_card">Games card</string>
+ <string name="cx_usb">USB drive</string>
+ <string name="cx_internal">Internal storage</string>
+ <string name="cx_last_today">Last today %1$s</string>
+ <string name="cx_last_date">Last %1$s %2$s</string>
+ <string name="cx_both_short">Internal + card</string>
+</resources>

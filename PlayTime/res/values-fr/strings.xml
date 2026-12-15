@@ -53,7 +53,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Éteindre la console après <xliff:g id="time">%1$s</xliff:g> sans le code PIN</string>
     <string name="parental_shutdown_never">Garder la page « Temps écoulé » affichée</string>
-    <string name="parental_refill_custom">Personnalisé…</string>
+    <string name="parental_refill_custom">Personnalisé</string>
     <string name="parental_refill_custom_title">Heures de repos</string>
     <string name="parental_allowed">Applis autorisées</string>
     <string name="parental_allowed_none">Aucune. Les applis choisies ici ne consomment pas de temps de jeu et restent ouvertes quand le temps est écoulé, comme les applis d\'apprentissage.</string>

@@ -41,7 +41,7 @@
     <string name="pair_summary">ペアリングモードのコントローラーを検索</string>
     <string name="bluetooth_off">Bluetooth をオンにする</string>
     <string name="bluetooth_off_summary">Bluetooth はオフです</string>
-    <string name="bluetooth_turning_on">Bluetooth をオンにしています…</string>
+    <string name="bluetooth_turning_on">Bluetooth をオンにしています</string>
     <string name="bluetooth_missing">Bluetooth がありません</string>
     <string name="bluetooth_missing_summary">この本体には Bluetooth がありません。ワイヤレスコントローラーを使うには USB Bluetooth アダプターを OTG ポートに接続するか、USB コントローラーを使ってください。</string>
     <string name="paired_connected">ペアリング済み、接続中</string>
@@ -55,14 +55,14 @@
     <string name="pair_how_title">コントローラーをペアリングモードにする</string>
     <string name="pair_how">Xbox: 上の小さなペアリングボタンを、Xbox ボタンが速く点滅するまで押し続けます。\nPlayStation 4 または 5: Share（Create）と PS を、ライトが点滅するまで押し続けます。\nSwitch Pro: USB ポートの横にある上の小さなボタンを押し続けます。\n8BitDo: スイッチ、または Start + 任意のボタンでモードを選び、Pair を 3 秒間押し続けます。</string>
     <string name="pair_found_title">見つかったコントローラー</string>
-    <string name="pair_searching">検索中…</string>
+    <string name="pair_searching">検索中</string>
     <string name="pair_search_again">再検索</string>
     <string name="pair_search_again_summary">これ以上見つかりません。A を押すと再検索します。</string>
     <string name="pair_show_all">すべての Bluetooth 機器を表示</string>
     <string name="pair_show_all_summary">コントローラーと名乗らない機器も表示します</string>
     <string name="pair_device_summary">A を押してペアリング</string>
-    <string name="pair_pairing">ペアリング中… 確認が表示されたら「ペアリング」を選んでください。</string>
-    <string name="pair_connecting">ペアリング済み。接続中…</string>
+    <string name="pair_pairing">ペアリング中。 確認が表示されたら「ペアリング」を選んでください。</string>
+    <string name="pair_connecting">ペアリング済み。接続中</string>
     <string name="pair_connected">接続しました。すぐに使えます。</string>
     <string name="pair_failed">ペアリングに失敗しました。コントローラーをもう一度ペアリングモードにして、A を押してください。</string>
     <string name="pair_no_name">名前のない機器（%1$s）</string>

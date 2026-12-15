@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_games_title">ئويۇنلىرىڭىزنى ھازىر قوشامسىز؟</string>
+    <string name="add_games_body">ئويۇنلىرىڭىز بۇ SD كارتىنىڭ EASYROMS دىسكىسىغا قويۇلىدۇ. ھازىر قوشسىڭىز، Yasaburō تۇنجى ئېچىلغاندا ئۇلارنى تاپىدۇ:\n\n1. «ھازىر ئۆچۈر»نى تاللاڭ.\n2. SD كارتىنى كومپيۇتېرغا سېلىڭ. ھەر ئويۇننى EASYROMS دىكى ئۆز سىستېمىسىنىڭ قىسقۇچىغا كۆچۈرۈڭ، مەسىلەن nes، snes، gba ياكى psx.\n3. BIOS ھۆججەتلىرى بولسا (PlayStation، Sega CD ۋە بەزى سىستېمىلارغا كېرەك)، EASYROMS دىكى bios قىسقۇچىغا كۆچۈرۈڭ.\n4. Android ئەپلىرى (.apk ھۆججەتلىرى) بولسا، EASYROMS دىكى apk ناملىق قىسقۇچقا كۆچۈرۈڭ. ئۈسكۈنە قوزغالغاندا ئۇلارنى ئورنىتىشنى سورايدۇ.\n5. كارتىنى قايتا سېلىپ، ئۈسكۈنىنى قوزغىتىڭ. Yasaburō ئېچىلىپ، ئويۇنلىرىڭىزنى كۆرسىتىدۇ.\n\nياكى ھازىر داۋاملاشتۇرۇپ، ئويۇنلارنى كېيىن قوشۇڭ.</string>
+    <string name="add_games_shut_down">ھازىر ئۆچۈر</string>
+    <string name="add_games_later">ھازىر ئەمەس</string>
+</resources>

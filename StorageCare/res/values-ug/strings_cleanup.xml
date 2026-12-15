@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">تېز تازىلاش</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">كونا يېڭىلاشلارنى ئۆچۈرۈش</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">ئەپ كەشلىرىنى تازىلاش</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">قالغان ھۆججەتلەرنى تازىلاش</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">شېيدېر كەشلىرىنى تازىلاش</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">ئەڭ يېڭى چۈشۈرۈلگەن يېڭىلاش ۋە داۋاملىشىۋاتقان يېڭىلاش ساقلىنىدۇ.</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">بىر كۈندىن ئېشىپ كەتكەن، توختاپ قالغان زاپاس ۋە دىسك سىقىش ۋاقىتلىق ھۆججەتلىرىنى ئۆچۈرەمسىز؟</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">كېيىنكى قېتىم ئويناشتا بۇ شېيدېر كەشلىرى قايتا قۇرۇلىدۇ.</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">تازىلاش تاماملاندى.</string>
+</resources>

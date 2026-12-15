@@ -38,7 +38,6 @@
     <string name="measure_summary">Averigua cuánto aguanta de verdad la batería: una carga completa y luego juega hasta que la consola se apague</string>
     <string name="measure_how">Así se averigua cuánta carga aguanta de verdad la batería, para que el porcentaje sea más preciso.\n\n1. Carga hasta que la consola diga que está llena.\n2. Desenchúfala y usa la consola como de costumbre hasta que se apague sola. Suspender y reiniciar está bien, pero no la cargues en medio.\n3. Cárgala y enciéndela de nuevo. El resultado aparecerá aquí.\n\nUna notificación muestra cuánto falta.</string>
     <string name="measure_start">Iniciar</string>
-    <string name="measure_limit_on">El límite de carga está activado, así que la batería nunca se llena. Desactiva primero el límite de carga.</string>
     <string name="measure_charge">Esperando: carga hasta llenar y luego desenchufa</string>
     <string name="measure_unplug">Llena. Desenchufa el cargador para empezar</string>
     <string name="measure_running"><xliff:g id="mah">%1$d</xliff:g> mAh usados hasta ahora. Sigue hasta que la consola se apague.</string>
@@ -74,10 +73,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Cuidado de la batería</string>
-    <string name="limit_setting">Límite de carga</string>
-    <string name="limit_off">Desactivado, cargar al 100%</string>
-    <string name="limit_choice">Detener al <xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="limit_summary_off">Desactivado. Si la consola suele estar conectada al cargador, un límite ayuda a que la batería dure más años.</string>
-    <string name="limit_summary">Deja de cargar al <xliff:g id="limit">%1$d</xliff:g>%% y vuelve a empezar al <xliff:g id="resume">%2$d</xliff:g>%%. Entre ambos niveles, la consola funciona con el cargador. Desactívalo antes de un viaje largo para cargarla por completo.</string>
-    <string name="status_limit_hold">Conectada, mantenida en el límite de carga</string>
 </resources>

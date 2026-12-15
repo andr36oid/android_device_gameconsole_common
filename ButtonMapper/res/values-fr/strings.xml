@@ -121,7 +121,7 @@
     <string name="profile_delete_title">Supprimer « <xliff:g id="profile">%1$s</xliff:g> » ?</string>
     <string name="profile_delete_message">Ses modifications de boutons sont supprimées et les boutons Standard sont de nouveau utilisés.</string>
     <string name="profile_delete_message_inactive">Ses modifications de boutons sont supprimées. Les boutons que vous utilisez actuellement ne changent pas.</string>
-    <string name="profile_delete_choose">Supprimer un profil…</string>
+    <string name="profile_delete_choose">Supprimer un profil</string>
     <string name="profile_delete_choose_title">Quel profil supprimer ?</string>
     <string name="profile_created">Nouveau profil « <xliff:g id="profile">%1$s</xliff:g> ». Les modifications de boutons y sont enregistrées.</string>
     <string name="profile_forked">Les boutons Standard ne changent pas, votre modification est enregistrée dans le nouveau profil « <xliff:g id="profile">%1$s</xliff:g> ».</string>
@@ -145,14 +145,14 @@
 
     <string name="section_extra_buttons">Boutons supplémentaires</string>
     <string name="button_extra">Bouton supplémentaire <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_fn">FN (appui court pour l\'écran d\'accueil, appui long pour les raccourcis)</string>
+    <string name="action_fn">Fn (appui court pour l\'écran d\'accueil, appui long pour les raccourcis)</string>
     <string name="action_button_number">Bouton de jeu <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="fn_set">La <xliff:g id="button">%1$s</xliff:g> est FN maintenant : appui court pour l\'écran d\'accueil, appui long puis un autre bouton pour un raccourci.</string>
-    <string name="fn_replaced_button">La <xliff:g id="button">%1$s</xliff:g> est FN maintenant. Une seule touche peut être FN, donc la <xliff:g id="old_button">%2$s</xliff:g> refonctionne comme avant.</string>
-    <string name="fn_replaced_volume">La <xliff:g id="button">%1$s</xliff:g> est FN maintenant, à la place de la combinaison de boutons FN.</string>
-    <string name="fn_cleared">La <xliff:g id="button">%1$s</xliff:g> n\'est plus FN.</string>
-    <string name="profile_import">Importer des profils…</string>
-    <string name="profile_export">Exporter les profils nommés…</string>
+    <string name="fn_set">La <xliff:g id="button">%1$s</xliff:g> est Fn maintenant : appui court pour l\'écran d\'accueil, appui long puis un autre bouton pour un raccourci.</string>
+    <string name="fn_replaced_button">La <xliff:g id="button">%1$s</xliff:g> est Fn maintenant. Une seule touche peut être Fn, donc la <xliff:g id="old_button">%2$s</xliff:g> refonctionne comme avant.</string>
+    <string name="fn_replaced_volume">La <xliff:g id="button">%1$s</xliff:g> est Fn maintenant, à la place de la combinaison de boutons Fn.</string>
+    <string name="fn_cleared">La <xliff:g id="button">%1$s</xliff:g> n\'est plus Fn.</string>
+    <string name="profile_import">Importer des profils</string>
+    <string name="profile_export">Exporter les profils nommés</string>
     <string name="profile_imported">Profils importés. Sélectionne-en un pour l’utiliser. Les réglages Fn et de secours restent sur cette console.</string>
     <string name="profile_exported">Profils nommés exportés. Les réglages Fn et de secours sont propres à la console et ne sont pas inclus.</string>
     <string name="profile_document_failed">Impossible d’enregistrer ou de charger les profils. Vérifie le fichier, les boutons pris en charge, les commandes sûres du menu et la limite de 20 profils.</string>

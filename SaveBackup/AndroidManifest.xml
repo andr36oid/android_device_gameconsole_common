@@ -86,5 +86,7 @@
             android:name=".SummaryProvider"
             android:authorities="org.andr36oid.savebackup.summary"
             android:exported="true" />
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.savebackup.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

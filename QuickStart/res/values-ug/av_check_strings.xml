@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="av_stick_hint">تاياقچە خاتا يۆنىلىشتە ماڭسا، بۇ يەردە ئۆزگەرتىڭ:</string>
+    <string name="av_chip_invert_x">سول / ئوڭنى ئالماشتۇر</string>
+    <string name="av_chip_invert_y">ئۈستى / ئاستىنى ئالماشتۇر</string>
+    <string name="av_chip_swap">ئىككى تاياقچىنى ئالماشتۇر</string>
+    <string name="av_chip_on">%1$s\nئوچۇق</string>
+    <string name="av_chip_off">%1$s\nتاقاق</string>
+    <string name="av_sound_title">ئاۋاز سىنىقى</string>
+    <string name="av_sound_body">ياڭراتقۇ ۋە تىڭشىغۇچ ئېغىزىنى سىناش ئۈچۈن قىسقا مۇزىكا قويۇلىدۇ. سىز باشلىغۇچە ئاۋاز چىقمايدۇ.</string>
+    <string name="av_sound_playing">مۇزىكا قويدى. ئاڭلاۋاتامسىز؟</string>
+    <string name="av_sound_ready">تەييار بولغاندا باشلاڭ.</string>
+    <string name="av_sound_play">سىناق مۇزىكىسىنى قوي</string>
+    <string name="av_sound_play_again">قايتا قوي</string>
+    <string name="av_sound_opt_speaker">ھەئە - ياڭراتقۇدىن</string>
+    <string name="av_sound_opt_hp">ھەئە - تىڭشىغۇچتىن (چېتىڭ)</string>
+    <string name="av_sound_opt_none">ھېچ ئاۋاز يوق</string>
+    <string name="av_sound_skip">بۇ سىناقتىن ئاتلا</string>
+    <string name="av_sound_replay_hint">Y مۇزىكىنى قايتا قويىدۇ</string>
+    <string name="av_sound_speaker_ok">ياخشى - ئاۋاز ئىشلەۋاتىدۇ.</string>
+    <string name="av_sound_hp_prompt">تىڭشىغۇچنى چېتىڭ. مۇزىكىنى تىڭشىغۇچتىن ئاڭلىسىڭىز، \"ئاڭلىدىم\"نى تاللاڭ.</string>
+    <string name="av_sound_hp_hear">ئاڭلىدىم</string>
+    <string name="av_sound_hp_still">يەنىلا ئاۋاز يوق</string>
+    <string name="av_sound_hp_fixed">تىڭشىغۇچ ئېغىزىنى بايقاش ئۇسۇلى ئۆزگەرتىلدى. قايتا ئاڭلاپ بېقىڭ.</string>
+    <string name="av_sound_hp_no_fix">بۇ ئۈسكۈنىدە سىنايدىغان تىڭشىغۇچ تۈزەتمىسى يوق.</string>
+    <string name="av_sound_force_applied">ياڭراتقۇ بىلەن تىڭشىغۇچ تەڭ ئېچىلدى. ئەمدى مۇزىكا ئاڭلىنامدۇ؟</string>
+    <string name="av_sound_no_knob">بۇ ئۈسكۈنىدە سىنايدىغان ئاۋاز تۈزەتمىسى يوق. ئەمدى مۇزىكا ئاڭلىنامدۇ؟</string>
+    <string name="av_sound_hear_yes">ھەئە، ئاڭلىدىم</string>
+    <string name="av_sound_hear_no">يەنىلا ئاڭلانمىدى</string>
+    <string name="av_sound_left_default">ئاۋاز كۆڭۈلدىكى تەڭشەكتە قالدى. كېيىن «تەڭشەكلەر › سىستېما › Kernel Tweaks»تىن ئۆزگەرتەلەيسىز.</string>
+</resources>

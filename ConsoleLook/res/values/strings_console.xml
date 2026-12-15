@@ -1,0 +1,25 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_lineage">LineageOS</string>
+ <string name="cx_retro">Retro</string>
+ <string name="cx_orbit">Orbit</string>
+ <string name="cx_signal">Signal</string>
+ <string name="cx_cartridge">Cartridge</string>
+ <string name="cx_xp">Windows XP</string>
+ <string name="cx_animation">Boot animation</string>
+ <string name="cx_progress">Boot progress</string>
+ <string name="cx_details">Boot details</string>
+ <string name="cx_log">Boot log</string>
+ <string name="cx_theme">Theme</string>
+ <string name="cx_sounds">UI sounds</string>
+ <string name="cx_enabled">Enabled</string>
+ <string name="cx_style">Sound style</string>
+ <string name="cx_android">Android</string>
+<string name="cx_boot_failed">The boot log setting could not be applied</string>
+ <string name="cx_update_current">Up to date</string>
+ <string name="cx_update_ready">Update ready</string>
+ <string name="cx_update_unchecked">Not checked</string>
+ <string name="cx_update_open">Open</string>
+</resources>

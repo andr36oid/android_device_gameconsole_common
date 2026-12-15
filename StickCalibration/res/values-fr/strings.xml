@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> directions sur 4</string>
     <string name="cal_directions_done">Toutes les directions atteintes</string>
-    <string name="cal_measuring">Mesure du centre, ne touchez pas aux sticks…</string>
+    <string name="cal_measuring">Mesure du centre, ne touchez pas aux sticks</string>
     <string name="cal_saved">Enregistré. Les jeux et applis utilisent maintenant le nouveau calibrage.</string>
     <string name="cal_not_applied">Enregistré, mais le pilote ne l\'a pas pris en compte. Redémarrez la console et vérifiez à nouveau.</string>
     <string name="cal_left_short">Le stick gauche n\'a pas atteint le bord dans toutes les directions. Continuez les cercles, puis relâchez et appuyez sur A.</string>

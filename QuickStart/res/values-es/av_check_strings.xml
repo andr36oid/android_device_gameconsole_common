@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nActivado</string>
     <string name="av_chip_off">%1$s\nDesactivado</string>
     <string name="av_sound_title">Comprobación de sonido</string>
-    <string name="av_sound_body">Una melodía corta se está reproduciendo en bucle. ¿Oyes la música?</string>
-    <string name="av_sound_playing">La música se está reproduciendo…</string>
-    <string name="av_sound_opt_speaker">Sí – por el altavoz</string>
-    <string name="av_sound_opt_hp">Sí – por los auriculares (conéctalos)</string>
+    <string name="av_sound_opt_speaker">Sí - por el altavoz</string>
+    <string name="av_sound_opt_hp">Sí - por los auriculares (conéctalos)</string>
     <string name="av_sound_opt_none">No se oye nada</string>
     <string name="av_sound_skip">Omitir esta comprobación</string>
     <string name="av_sound_replay_hint">Y vuelve a reproducir la melodía</string>
-    <string name="av_sound_speaker_ok">Genial – el sonido funciona.</string>
+    <string name="av_sound_speaker_ok">Genial - el sonido funciona.</string>
     <string name="av_sound_hp_prompt">Conecta tus auriculares. Elige \"La oigo\" cuando la música se escuche por ellos.</string>
     <string name="av_sound_hp_hear">La oigo</string>
     <string name="av_sound_hp_still">Sigue sin haber sonido</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Sí, la oigo</string>
     <string name="av_sound_hear_no">Sigue sin oírse nada</string>
     <string name="av_sound_left_default">Se ha dejado el sonido con su configuración predeterminada. Puedes cambiarla más tarde en Ajustes › Sistema › Ajustes del kernel.</string>
+    <string name="av_sound_body">Reproduce una melodía corta para probar el altavoz y la toma de auriculares. Solo sonará cuando la inicies.</string>
+    <string name="av_sound_playing">Suena la melodía. ¿La oyes?</string>
+    <string name="av_sound_ready">Cuando quieras.</string>
+    <string name="av_sound_play">Probar sonido</string>
+    <string name="av_sound_play_again">Repetir melodía</string>
 </resources>

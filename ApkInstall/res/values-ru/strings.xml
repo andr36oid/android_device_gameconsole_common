@@ -10,7 +10,7 @@
     <string name="install">Установить</string>
     <string name="not_now">Не сейчас</string>
     <string name="installing_title">Установка приложений</string>
-    <string name="installing">Установка %3$s (%1$d из %2$d)…</string>
+    <string name="installing">Установка %3$s (%1$d из %2$d)</string>
     <string name="done_title">Готово</string>
     <plurals name="installed">
         <item quantity="one">Установлено %d приложение.</item>

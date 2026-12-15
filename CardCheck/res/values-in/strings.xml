@@ -22,8 +22,8 @@
     <string name="speed_category">Kecepatan</string>
     <string name="speed_title">Uji kecepatan</string>
     <string name="speed_summary">Menulis dan membaca file 256 MB. Butuh sekitar satu menit.</string>
-    <string name="speed_running_write">Menulis…</string>
-    <string name="speed_running_read">Membaca…</string>
+    <string name="speed_running_write">Menulis</string>
+    <string name="speed_running_read">Membaca</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Tulis %1$s, baca %2$s</string>
     <string name="speed_good">Bagus untuk semua sistem.</string>
@@ -37,13 +37,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Mengisi ruang kosong (%1$s) dengan data uji, membaca semuanya kembali, lalu menghapusnya. Kartu palsu yang mengaku punya ruang lebih besar dari aslinya akan gagal. Butuh sekitar %2$s.</string>
     <string name="full_summary_unknown_time">Mengisi ruang kosong (%1$s) dengan data uji, membaca semuanya kembali, lalu menghapusnya. Kartu palsu yang mengaku punya ruang lebih besar dari aslinya akan gagal. Butuh berjam-jam pada kartu besar; uji kecepatan dulu untuk perkiraan yang lebih tepat.</string>
-    <string name="full_probe">Mencari tanda-tanda kartu palsu…</string>
+    <string name="full_probe">Mencari tanda-tanda kartu palsu</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Menulis data uji: %1$s dari %2$s, sisa sekitar %3$s</string>
     <string name="full_reading">Membaca kembali: %1$s dari %2$s, sisa sekitar %3$s</string>
     <string name="full_writing_start">Menulis data uji: %1$s dari %2$s</string>
     <string name="full_reading_start">Membaca kembali: %1$s dari %2$s</string>
-    <string name="full_stopping">Menghentikan dan menghapus data uji…</string>
+    <string name="full_stopping">Menghentikan dan menghapus data uji</string>
 
     <string name="full_pass">Lulus. Semua %1$s data uji terbaca sama seperti yang ditulis. Kartu ini asli.</string>
     <string name="full_bad_data">Gagal. %1$s data uji terbaca salah, mulai setelah sekitar %2$s. Kartu ini palsu atau rusak dan sebenarnya hanya muat sekitar %3$s. Salin game Anda dari kartu ini dan gunakan kartu lain.</string>
@@ -101,7 +101,7 @@
     <string name="advice_untested">Uji kecepatan untuk melihat seberapa cepat game akan dimuat.</string>
     <string name="advice_good">Tidak ditemukan masalah.</string>
     <string name="speed_summary_small">Menulis dan membaca file 256 MB, lalu blok kecil 4 KB. Butuh sekitar satu menit dan ruang kosong 1 GB.</string>
-    <string name="speed_running_small">Menguji blok kecil…</string>
+    <string name="speed_running_small">Menguji blok kecil</string>
     <string name="speed_small">Blok kecil: %1$s pembacaan dan %2$s penulisan per detik</string>
     <string name="marks_title">Arti tanda pada kartu</string>
     <string name="marks_text">Class 10, U1, dan V10: menulis minimal 10 MB/s. U3 dan V30: minimal 30 MB/s. A1: minimal 1500 pembacaan kecil dan 500 penulisan kecil per detik, membantu game dengan banyak file. A2 menjanjikan lebih, tetapi konsol ini memakai kartu A2 seperti kartu A1.</string>

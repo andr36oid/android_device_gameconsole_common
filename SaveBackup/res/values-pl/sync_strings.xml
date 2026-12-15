@@ -14,14 +14,14 @@
     <string name="sync_switch_off">Wył.</string>
     <string name="sync_switch_on">Wł. Synchronizuje przez Wi-Fi podczas ładowania i gdy ta strona jest otwarta.</string>
     <string name="sync_status_off">Twoje zapisy gier i stany zapisu są takie same na każdym dodanym urządzeniu, przez Wi-Fi, bez chmury. ROM-y nigdy nie są kopiowane. Używa aplikacji Syncthing.</string>
-    <string name="sync_status_starting">Uruchamianie Syncthing…</string>
+    <string name="sync_status_starting">Uruchamianie Syncthing</string>
     <string name="sync_status_no_devices">Nie ma jeszcze urządzeń. Dodaj je poniżej.</string>
-    <string name="sync_status_scanning">Szukanie zmienionych zapisów…</string>
+    <string name="sync_status_scanning">Szukanie zmienionych zapisów</string>
     <plurals name="sync_status_syncing">
-        <item quantity="one">Synchronizacja, został %1$d plik…</item>
-        <item quantity="few">Synchronizacja, zostały %1$d pliki…</item>
-        <item quantity="many">Synchronizacja, zostało %1$d plików…</item>
-        <item quantity="other">Synchronizacja, zostało %1$d pliku…</item>
+        <item quantity="one">Synchronizacja, został %1$d plik</item>
+        <item quantity="few">Synchronizacja, zostały %1$d pliki</item>
+        <item quantity="many">Synchronizacja, zostało %1$d plików</item>
+        <item quantity="other">Synchronizacja, zostało %1$d pliku</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="one">Nie udało się zsynchronizować %1$d pliku. Szczegóły znajdziesz w Syncthing.</item>
@@ -32,10 +32,10 @@
     <string name="sync_status_folder_error">Nie można zsynchronizować folderu z zapisami. Czy EASYROMS jest zamontowany? Szczegóły znajdziesz w Syncthing.</string>
     <string name="sync_status_waiting">Tu wszystko aktualne. Czekanie, aż twoje urządzenia będą online.</string>
     <string name="sync_status_done">Wszystko aktualne</string>
-    <string name="sync_step_prepare">Konfigurowanie Syncthing…</string>
-    <string name="sync_step_start">Uruchamianie Syncthing. Pierwsze uruchomienie trwa do dwóch minut…</string>
-    <string name="sync_step_folders">Dodawanie folderów z zapisami…</string>
-    <string name="sync_step_stop">Zatrzymywanie…</string>
+    <string name="sync_step_prepare">Konfigurowanie Syncthing</string>
+    <string name="sync_step_start">Uruchamianie Syncthing. Pierwsze uruchomienie trwa do dwóch minut</string>
+    <string name="sync_step_folders">Dodawanie folderów z zapisami</string>
+    <string name="sync_step_stop">Zatrzymywanie</string>
     <string name="sync_my_id_title">Identyfikator tej konsoli</string>
     <string name="sync_my_id_none">Widoczny, gdy Syncthing działa</string>
     <string name="sync_my_id_message">Na komputerze lub telefonie otwórz Syncthing, wybierz Add Remote Device i wpisz ten identyfikator albo zeskanuj kod. Komputer pojawi się wtedy poniżej w sekcji Dodaj urządzenie.</string>

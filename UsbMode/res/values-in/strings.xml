@@ -5,8 +5,8 @@
     <string name="usb_mode_summary">Gunakan port OTG untuk aksesori atau untuk terhubung ke komputer</string>
 
     <string name="usb_mode_switch">Hubungkan ke komputer</string>
-    <string name="usb_mode_switch_on">Port OTG berfungsi sebagai perangkat untuk komputer</string>
-    <string name="usb_mode_switch_off">Port OTG memberi daya ke aksesori seperti gamepad, drive, dan adaptor jaringan</string>
+    <string name="usb_mode_switch_on">Aktif: komputer yang dicolok ke port OTG melihat konsol. Gamepad dan drive tidak berfungsi di sana</string>
+    <string name="usb_mode_switch_off">Nonaktif: port OTG untuk gamepad, drive, dan adaptor jaringan. Aktifkan untuk mencolokkan komputer</string>
 
     <string name="usb_mode_about">Aktifkan ini untuk mengakses konsol dari komputer lewat port OTG: transfer file (MTP) atau transfer foto (PTP), dan adb setelah debug USB diaktifkan di Opsi developer.\n\nSelama aktif, aksesori yang dicolokkan ke port OTG tidak berfungsi. Konsol selalu menyala dengan fitur ini nonaktif, memulai ulang akan mengembalikan port ke mode aksesori.\n\nBeberapa konsol tidak menyambungkan port untuk fungsi ini. Jika komputer tidak mendeteksi apa pun dengan kabel data yang bagus, konsol tidak mendukungnya.\n\nJangan pernah aktifkan ini jika konsol Anda punya Wi-Fi bawaan, seperti R36XX. Konsol tersebut memakai port USB yang sama untuk Wi-Fi-nya.\n\nJangan pernah gunakan ini saat konsol sedang diisi daya dari port lainnya. Cabut charger dulu. Jika charger dicolokkan saat fitur ini aktif, port langsung kembali ke mode aksesori.</string>
 
@@ -32,7 +32,7 @@
     <string name="usb_mode_failed">Tidak bisa mengganti mode port USB</string>
 
     <!-- Quick Settings tile -->
-    <string name="tile_label">Mode USB (beta)</string>
+    <string name="tile_label">Mode USB</string>
     <string name="tile_host">Aksesori</string>
     <string name="tile_device">Komputer</string>
     <!-- USB drive -->
@@ -64,7 +64,7 @@
     <string name="usb_drive_sharing">Membagikan: %1$s dengan komputer</string>
     <string name="usb_drive_eject">Keluarkan dari komputer terlebih dahulu, lalu hentikan di sini.</string>
     <string name="usb_drive_stop">Hentikan dan kembalikan ke Android</string>
-    <string name="usb_drive_working">Memberikan penyimpanan ke komputer atau mengembalikannya ke Android…</string>
+    <string name="usb_drive_working">Memberikan penyimpanan ke komputer atau mengembalikannya ke Android</string>
     <string name="usb_drive_failed">Tidak dapat membagikan penyimpanan ini. Mungkin sedang digunakan atau telah dilepas.</string>
     <string name="usb_drive_empty">Tidak ada penyimpanan untuk dibagikan.</string>
     <string name="usb_drive_android_card">Kartu ini berisi partisi Android.</string>
@@ -75,7 +75,7 @@
     <string name="usb_drive_image_hint">Bagikan satu file .iso atau .img dari EASYROMS/isos. EASYROMS tetap tersedia di Android.</string>
     <string name="usb_drive_image_empty">Letakkan file .iso atau .img di folder isos pada direktori utama EASYROMS.</string>
     <string name="usb_drive_image_unavailable">EASYROMS harus terpasang di Android untuk membagikan citra disk.</string>
-    <string name="usb_drive_image_names">Gunakan nama file sederhana (A–Z, a–z, 0–9, spasi, titik, tanda hubung, dan garis bawah), maksimal 91 karakter. Awali dengan huruf atau angka dan hindari dua titik berurutan.</string>
+    <string name="usb_drive_image_names">Gunakan nama file sederhana (A-Z, a-z, 0-9, spasi, titik, tanda hubung, dan garis bawah), maksimal 91 karakter. Awali dengan huruf atau angka dan hindari dua titik berurutan.</string>
     <string name="usb_drive_image_cd">Sebagai CD/DVD</string>
     <string name="usb_drive_image_usb">Sebagai flash drive USB</string>
     <string name="usb_drive_image_cd_ro">CD/DVD selalu hanya baca.</string>
@@ -100,7 +100,7 @@
     <string name="usb_macro_duplicate">Duplikat</string>
     <string name="usb_macro_delete">Hapus (sisakan minimal satu profil)</string>
     <string name="usb_macro_name">Nama profil</string>
-    <string name="usb_macro_bad_name">Masukkan 1–60 karakter tanpa karakter kontrol.</string>
+    <string name="usb_macro_bad_name">Masukkan 1-60 karakter tanpa karakter kontrol.</string>
     <string name="usb_macro_streaming">Streaming</string>
     <string name="usb_macro_editing">Penyuntingan</string>
     <string name="usb_macro_media">Putar/jeda|Lagu berikutnya|Lagu sebelumnya|Naikkan volume|Turunkan volume|Bisukan</string>
@@ -112,7 +112,7 @@
     <string name="usb_link_guide">Bertukar dan bertarung dalam gim Game Boy melalui jaringan kabel.\n\n1. Pilih preset ini lalu Mulai pada konsol pertama. Konsol ini menjadi perangkat USB dan host jaringan 192.168.36.1. Biarkan konsol kedua dalam mode Aksesori/host USB; alamatnya 192.168.36.2. Gunakan kabel data dan adaptor OTG pada sisi kedua bila perlu.\n\n2. Buka RetroArch di keduanya dengan versi core sama dan gim kompatibel. Cadangkan dan gunakan simpanan terpisah. Untuk GB/GBC, Gambatte bawaan memiliki tautan jaringan sendiri: Menu Cepat → Opsi Core → GB Link, tampilkan pengaturan tautan. Pilih Network Server pada .1 dan Network Client pada .2, IP server 192.168.36.1 dan port sama. Mulai ulang konten; matikan netplay RetroArch biasa.\n\n3. Untuk GBA, gpSP bawaan memakai netplay paket. Atur Link Cable Connectivity ke mode kabel atau adaptor nirkabel yang sesuai; tutup dan muat ulang konten. Pada .1 mulai host netplay; pada .2 hubungkan ke 192.168.36.1 port 55435. Pengumuman publik dan relay tidak diperlukan.\n\nSameBoy dan TGB Dual tidak disertakan; mode dua gim lokalnya tidak otomatis menghubungkan dua simpanan terpisah lewat netplay biasa. mGBA bawaan tidak mendukung cara ini. Kompatibilitas bergantung pada gim. Pilih core dan konten di RetroArch; simpanan dan konfigurasi tidak diubah.</string>
     <string name="usb_link_open">Buka RetroArch</string>
     <string name="usb_stream_title">Moonlight lewat kabel</string>
-    <string name="usb_stream_guide">Streaming gim PC melalui USB, bukan Wi-Fi. Moonlight sudah disertakan.\n\n1. Siapkan Sunshine pada PC (sunshine-stream.org), tambahkan gim dan izinkan port streaming pada firewall jaringan lokal.\n\n2. Mulai tautan jaringan di sini dan hubungkan PC sebagai host USB. Konsol: 192.168.36.1; PC melalui DHCP: 192.168.36.2, tanpa gateway atau berbagi Internet. Gunakan NCM, atau RNDIS di Lanjutan untuk Windows lama.\n\n3. Buka Moonlight, tambahkan 192.168.36.2 secara manual dan pasangkan dengan PIN di Sunshine. Jika alamat PC berbeda, gunakan alamat tersebut. Moonlight mengirim tombol konsol ke PC; fungsi pengontrol USB tidak diperlukan.\n\nMulai dari 640×480, 60 fps, H.264, 5–10 Mbps. Aktifkan dekode perangkat keras bila tersedia; turunkan bitrate atau fps jika lambat. Matikan Wi-Fi untuk uji pertama. Biarkan layar menyala. Kembali lewat notifikasi USB atau tahan Select+Start untuk menghentikan tautan.</string>
+    <string name="usb_stream_guide">Streaming gim PC melalui USB, bukan Wi-Fi. Moonlight sudah disertakan.\n\n1. Siapkan Sunshine pada PC (sunshine-stream.org), tambahkan gim dan izinkan port streaming pada firewall jaringan lokal.\n\n2. Mulai tautan jaringan di sini dan hubungkan PC sebagai host USB. Konsol: 192.168.36.1; PC melalui DHCP: 192.168.36.2, tanpa gateway atau berbagi Internet. Gunakan NCM, atau RNDIS di Lanjutan untuk Windows lama.\n\n3. Buka Moonlight, tambahkan 192.168.36.2 secara manual dan pasangkan dengan PIN di Sunshine. Jika alamat PC berbeda, gunakan alamat tersebut. Moonlight mengirim tombol konsol ke PC; fungsi pengontrol USB tidak diperlukan.\n\nMulai dari 640×480, 60 fps, H.264, 5-10 Mbps. Aktifkan dekode perangkat keras bila tersedia; turunkan bitrate atau fps jika lambat. Matikan Wi-Fi untuk uji pertama. Biarkan layar menyala. Kembali lewat notifikasi USB atau tahan Select+Start untuk menghentikan tautan.</string>
     <string name="usb_stream_open">Buka Moonlight</string>
     <string name="usb_link_missing">Aplikasi tidak tersedia. Aktifkan di pemasang aplikasi; Moonlight juga tersedia di F-Droid (moonlight-stream.org).</string>
     <string name="usb_sound_title">Mikrofon papan suara</string>
@@ -146,7 +146,7 @@
     <string name="controller_exit">Tahan Select + Start selama 2 detik untuk berhenti. Power juga menghentikannya. Fn, atau Select + L1, adalah Guide.</string>
     <string name="controller_connected">Terhubung</string>
     <string name="controller_disconnected">Tidak terhubung - colokkan kabel data USB.</string>
-    <string name="controller_preparing">Menyiapkan pengontrol…</string>
+    <string name="controller_preparing">Menyiapkan pengontrol</string>
     <string name="controller_stopped">Pengontrol dihentikan. Kontrol kembali ke Android.</string>
     <string name="controller_failed">Mode pengontrol gagal. Kembali ke mode USB dan coba lagi.</string>
     <string name="controller_stop">Hentikan mode pengontrol</string>
@@ -189,7 +189,7 @@
     <string name="usb_device_policy_unavailable">Validasi fungsi USB tidak tersedia. Coba lagi setelah memulai ulang Setelan.</string>
     <string name="usb_device_boot_hint">Mulai ulang PC dan tekan tombol menu boot (biasanya F12, F11, Esc, atau F8) pada keyboard di sini.</string>
     <string name="usb_device_failed">Sesi perangkat USB gagal. Hentikan, periksa kabel dan penyimpanan, lalu coba lagi.</string>
-    <string name="usb_device_preparing">Menyiapkan perangkat USB…</string>
+    <string name="usb_device_preparing">Menyiapkan perangkat USB</string>
     <string name="usb_device_stop">Hentikan</string>
     <string name="usb_device_exit">Tahan Select + Start selama 2 detik untuk berhenti. Power juga menghentikannya saat layar menyala.</string>
     <string name="usb_device_dark">Matikan layar</string>
@@ -198,7 +198,7 @@
     <string name="usb_device_route_keyboard">Layar keyboard · Select + L1: passthrough gamepad</string>
     <string name="usb_device_route_gamepad">Passthrough gamepad · Select + L1: layar keyboard</string>
     <string name="usb_device_battery">Baterai: %1$d%%</string>
-    <string name="usb_device_low_battery">Baterai: %1$d%% — rendah. Konsol menggunakan baterai selama sesi ini.</string>
+    <string name="usb_device_low_battery">Baterai: %1$d%% - rendah. Konsol menggunakan baterai selama sesi ini.</string>
     <string name="usb_device_cd">CD: %1$s</string>
     <string name="usb_device_disk">Drive: %1$s</string>
     <string name="usb_device_controller_type">Jenis pengontrol</string>
@@ -305,7 +305,7 @@
     <string name="usb_virtual_recovery">Operasi yang terputus tidak dapat dibersihkan dengan aman. Masukkan kembali kartu EASYROMS yang dapat ditulis, lalu segarkan. Hentikan pembagian dan tutup aplikasi yang menggunakan citra.</string>
     <string name="usb_charging_title">Cabut pengisi daya</string>
     <string name="usb_charging_body">Konsol tidak bisa mengisi daya sekaligus menjadi perangkat USB. Pengisi daya yang terhubung memaksa port USB kembali ke mode aksesori, jadi fitur ini tidak bisa dimulai.\n\nCabut pengisi daya untuk melanjutkan. Konsol memakai baterai selama sesi ini.</string>
-    <string name="usb_charging_wait">Menunggu pengisi daya dicabut…</string>
+    <string name="usb_charging_wait">Menunggu pengisi daya dicabut</string>
     <string-array name="usb_mode_functions_entries" translatable="false">
         <item>Transfer file</item>
         <item>Transfer foto (PTP)</item>
@@ -320,14 +320,14 @@
     <string name="usb_drive_image_warning">Jangan edit, ganti, atau hapus file ini di Android sampai Anda berhenti membagikannya.</string>
     <string name="keyboard_legend_keys">D-pad: pilih · A: tahan tombol · B: Hapus mundur · X: Spasi · Y / Start: Enter\nVolume: kecerahan</string>
     <string name="usb_device_title_setting">Emulator Perangkat USB (Alfa / Eksperimental)</string>
-    <string name="usb_stage_validate">Memeriksa pengaturan…</string>
-    <string name="usb_stage_save">Menyimpan keadaan saat ini…</string>
-    <string name="usb_stage_gate">Menjeda USB bawaan Android…</string>
-    <string name="usb_stage_unbind">Melepas port USB…</string>
-    <string name="usb_stage_configure">Menyiapkan perangkat USB…</string>
-    <string name="usb_stage_controller">Memulai pengontrol…</string>
-    <string name="usb_stage_role">Mengalihkan port ke mode perangkat…</string>
-    <string name="usb_stage_bind">Menghubungkan ke komputer…</string>
+    <string name="usb_stage_validate">Memeriksa pengaturan</string>
+    <string name="usb_stage_save">Menyimpan keadaan saat ini</string>
+    <string name="usb_stage_gate">Menjeda USB bawaan Android</string>
+    <string name="usb_stage_unbind">Melepas port USB</string>
+    <string name="usb_stage_configure">Menyiapkan perangkat USB</string>
+    <string name="usb_stage_controller">Memulai pengontrol</string>
+    <string name="usb_stage_role">Mengalihkan port ke mode perangkat</string>
+    <string name="usb_stage_bind">Menghubungkan ke komputer</string>
     <string name="usb_drive_iso_hint">Pilih ISO untuk boot atau instalasi. Hanya citra cakram optik yang tampil di sini; drive USB biasa ada pada pilihan Drive.</string>
     <string name="usb_hint_next">Berikutnya</string>
     <string name="usb_hint_start">Mulai</string>
@@ -336,7 +336,7 @@
     <string name="usb_hint_wake">Bangunkan / hentikan</string>
     <string name="usb_hint_keys_screen_off">Select + R1</string>
     <string name="usb_hint_keys_wake">Start + Select</string>
-    <string name="usb_device_dark_hint">Mematikan layar… Tekan Start + Select untuk membatalkan.</string>
+    <string name="usb_device_dark_hint">Mematikan layar. Tekan Start + Select untuk membatalkan.</string>
     <string name="usb_device_dac">DAC audio USB</string>
     <string name="usb_device_connect_only">Hubungkan saja</string>
     <string name="usb_device_connect_only_summary">Mulai jaringan kabel tanpa membuka aplikasi.</string>
@@ -367,8 +367,8 @@
     <string name="usb_role_custom_summary">Pilih sendiri fungsi USB dan pengontrol.</string>
     <string name="usb_wizard_functions">Fungsi USB</string>
     <string name="usb_wizard_controller_summary">Pilih bagaimana konsol dikenali sebagai pengontrol game.</string>
-    <string name="usb_wizard_conflict">%1$s tidak bisa digabung dengan %2$s — pilih salah satu.</string>
-    <string name="usb_wizard_requires">%1$s membutuhkan %2$s — aktifkan dahulu.</string>
+    <string name="usb_wizard_conflict">%1$s tidak bisa digabung dengan %2$s - pilih salah satu.</string>
+    <string name="usb_wizard_requires">%1$s membutuhkan %2$s - aktifkan dahulu.</string>
     <string name="usb_wizard_review">Tinjau dan mulai</string>
     <string name="usb_wizard_review_summary">Konsol akan dikenali sebagai: %1$s</string>
     <string name="usb_wizard_filesystem">Sistem file</string>
@@ -377,14 +377,14 @@
     <string name="usb_wizard_writable">Baca dan tulis</string>
     <string name="usb_wizard_unknown_filesystem">Sistem file tidak dikenal</string>
     <string name="usb_emulator_wifi_info">Wi-Fi pada port USB ini (%1$s) akan terputus selama emulasi. Setelahnya, hubungkan ulang adaptor atau restart konsol jika perlu.</string>
-    <string name="usb_emulator_checking">Memeriksa opsi yang tersedia…</string>
+    <string name="usb_emulator_checking">Memeriksa opsi yang tersedia</string>
     <string name="usb_emulator_controller_hint">PC akan mengenali gamepad. Buka game atau setelan pengontrol untuk memakainya.</string>
     <string name="usb_emulator_input_hint">Konsol bertindak sebagai keyboard dan mouse untuk PC.</string>
     <string name="usb_emulator_keyboard_hint">Konsol bertindak sebagai keyboard untuk PC.</string>
     <string name="usb_emulator_mouse_hint">Konsol bertindak sebagai mouse untuk PC.</string>
     <string name="usb_emulator_drive_hint">Tampil sebagai drive USB di PC. Buka di pengelola file.</string>
     <string name="usb_emulator_cd_hint">PC akan mengenali drive CD/DVD hanya-baca.</string>
-    <string name="usb_emulator_preparing_storage">Menyiapkan drive pilihan… Aplikasi yang memakainya mungkin perlu waktu untuk menutup.</string>
+    <string name="usb_emulator_preparing_storage">Menyiapkan drive pilihan. Aplikasi yang memakainya mungkin perlu waktu untuk menutup.</string>
     <string name="usb_emulator_session_hint">Select + R1 mematikan layar. Tekan Start + Select untuk membangunkan; tahan 2 detik untuk berhenti. Power juga membangunkan layar.</string>
     <string name="usb_emulator_cable_prompt">Hubungkan kabel USB-C ke komputer sekarang.</string>
     <string name="usb_emulator_cable_hint">Jika komputer tidak mendeteksinya, balik konektor USB-C. Jika tetap gagal, restart konsol lalu coba lagi.</string>
@@ -392,11 +392,11 @@
     <string name="usb_image_change_label">Ubah label volume</string>
     <string name="usb_image_create_only">Buat file tanpa menghubungkan ke komputer.</string>
     <string name="usb_image_create_use">Buat dan gunakan</string>
-    <string name="usb_image_finding">Mencari citra disk baru…</string>
+    <string name="usb_image_finding">Mencari citra disk baru</string>
     <string name="usb_image_size_clamped">Ukuran disesuaikan dengan ruang tersedia: %1$s GB.</string>
     <string name="usb_emulator_start_app">Mulai sambungan jaringan USB dan buka aplikasi.</string>
-    <string name="usb_emulator_preparing_easyroms">Menyiapkan EASYROMS… Aplikasi yang memakainya mungkin perlu waktu untuk menutup.</string>
-    <string name="usb_emulator_stopping">Menghentikan Emulator Perangkat USB…</string>
+    <string name="usb_emulator_preparing_easyroms">Menyiapkan EASYROMS. Aplikasi yang memakainya mungkin perlu waktu untuk menutup.</string>
+    <string name="usb_emulator_stopping">Menghentikan Emulator Perangkat USB</string>
     <string name="usb_emulator_stop_wait">Menunggu penyimpanan selesai ditutup dan kembali ke Android.</string>
     <string name="usb_drive_image_unsupported">Image disk ini dalam format yang tidak bisa dibagikan langsung oleh konsol. Ubah dulu ke .img biasa: <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_audioin_title">Audio masuk</string>

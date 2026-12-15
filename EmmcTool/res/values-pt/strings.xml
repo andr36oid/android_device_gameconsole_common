@@ -6,7 +6,7 @@
     <string name="state_no_emmc">Esta consola não tem uma eMMC integrada que o andr36oid possa ativar.</string>
     <string name="state_open_tweaks">Abrir Kernel Tweaks</string>
     <string name="state_off">A eMMC integrada está desativada. Ative Kernel Tweaks > Armazenamento eMMC integrado e depois reinicie a consola.</string>
-    <string name="state_reading">A ler a eMMC…</string>
+    <string name="state_reading">A ler a eMMC</string>
     <string name="state_failed">Não foi possível ler os detalhes da eMMC.</string>
     <string name="state_missing">Ativada, mas nenhuma eMMC respondeu. Esta consola pode não ter uma, ou o kernel deixou-a desligada porque outra coisa usa os seus pinos. Um relatório de problema tem os detalhes.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, firmware %2$s</string>
     <string name="unknown">Desconhecido</string>
     <string name="wear_title">Desgaste</string>
-    <string name="wear_used">%1$d–%2$d%% da vida útil nominal utilizada</string>
+    <string name="wear_used">%1$d-%2$d%% da vida útil nominal utilizada</string>
     <string name="wear_worn_out">Gasta: ultrapassou a vida útil nominal</string>
     <string name="wear_unknown">O chip não informa isto</string>
     <string name="wear_spare_low">Blocos de reserva a esgotar-se</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Velocidade de leitura</string>
     <string name="speed_title">Testar a velocidade de leitura</string>
     <string name="speed_summary">Demora cerca de 16 segundos e só lê</string>
-    <string name="speed_running">A testar…</string>
+    <string name="speed_running">A testar</string>
     <string name="speed_result">Ficheiros grandes: %1$s/s\nFicheiros pequenos: %2$d leituras/s (%3$s/s)</string>
     <string name="speed_failed">O teste de velocidade não conseguiu ler a eMMC.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">Fazer cópia de %1$s?</string>
     <string name="confirm_text">A cópia de %1$s vai para a pasta \"eMMC backup\" em %2$s. A consola fica ativa até terminar.</string>
-    <string name="confirm_split">Este armazenamento usa FAT32, que aceita ficheiros até 4 GB, por isso a imagem é dividida em partes numeradas (.001, .002…). Junte-as num computador antes de usar a imagem.</string>
+    <string name="confirm_split">Este armazenamento usa FAT32, que aceita ficheiros até 4 GB, por isso a imagem é dividida em partes numeradas (.001, .002). Junte-as num computador antes de usar a imagem.</string>
     <string name="confirm_ok">Fazer cópia</string>
     <string name="no_space_title">Espaço insuficiente</string>
     <string name="no_space_text">%1$s precisa de %2$s livres para isto, e tem %3$s.</string>
 
-    <string name="progress_title">A fazer cópia…</string>
+    <string name="progress_title">A fazer cópia</string>
     <string name="progress_starting">A iniciar. Toque para parar.</string>
     <string name="progress_summary">%1$s de %2$s, faltam %3$s. Toque para parar.</string>
     <string name="stop_title">Parar a cópia?</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">Cancelar</string>
     <string name="inst_continue">Continuar</string>
     <string name="inst_start">Iniciar</string>
-    <string name="inst_working">A trabalhar…</string>
+    <string name="inst_working">A trabalhar</string>
     <string name="inst_details">Detalhes</string>
     <string name="inst_elapsed">Em execução há %1$s</string>
     <string name="inst_left">faltam %1$s</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">Falhou</string>
     <string name="inst_st_restart">A aguardar um reinício</string>
 
-    <string name="inst_checking">A verificar a consola…</string>
+    <string name="inst_checking">A verificar a consola</string>
     <string name="inst_checks">Antes de escrever qualquer coisa</string>
     <string name="inst_inspect_failed">O instalador não conseguiu analisar a consola.</string>
     <string name="inst_check_again">Verificar novamente</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">Concluído até agora</string>
     <string name="inst_log">Registo</string>
     <string name="inst_problems">O que o trava</string>
-    <string name="inst_starting">A iniciar…</string>
+    <string name="inst_starting">A iniciar</string>
     <string name="inst_start_summary">O passo 0 só lê a eMMC. Ainda não se escreve nada nela.</string>
     <string name="inst_sectors">%1$s, setores %2$d-%3$d</string>
     <string name="inst_op_run">%1$s de %2$s, %3$s/s</string>
@@ -310,4 +310,9 @@ Tudo na eMMC é substituído por esta imagem.</string>
     <string name="inst_goback_stock">Desliga a consola. Sem cartão SD arranca o sistema original. Com este cartão na ranhura 1 arranca o andr36oid, com as tuas apps e dados.</string>
     <string name="inst_chk_size_datacard">Grande o suficiente para uma instalação com cartão de dados (os dados permanecem no cartão SD)</string>
     <string name="inst_dc_where_small">Este eMMC é pequeno demais para armazenar os dados do Android, então os dados permanecem em um cartão SD. O sistema fica no eMMC e o console usa o cartão para os dados. O cartão de dados precisa permanecer no console: sem ele, o Android não inicia.\n\nVocê escolhe agora. O cartão de dados é criado por último, depois que o teste do eMMC for iniciado com sucesso.</string>
+    <string name="inst_dc_relink_title">Voltar a usar o cartão de dados</string>
+    <string name="inst_dc_relink_body">O cartão de dados desta consola está inserido, mas o Android arrancou com os dados da eMMC. Nada foi apagado. Pode voltar a usar o cartão ou continuar a usar a eMMC. As alterações feitas desde então na eMMC ficam indisponíveis enquanto usar o cartão. Ambas as cópias são mantidas.</string>
+    <string name="inst_dc_keep_emmc">Manter os dados na eMMC</string>
+    <string name="inst_dc_relink_go">Voltar a usar o cartão de dados</string>
+    <string name="inst_dc_relink_restart">Reinicie para usar o cartão de dados. A consola reinicia mais uma vez para assegurar a escolha do cartão. As alterações feitas desde então na eMMC ficam indisponíveis enquanto usar o cartão. Nenhuma das cópias será apagada.</string>
 </resources>

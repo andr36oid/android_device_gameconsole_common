@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="action_labels">
+        <item>Энгийн товч</item>
+        <item>Үүрэггүй</item>
+        <item>Зүүн товшилт</item>
+        <item>Баруун товшилт</item>
+        <item>Дунд товшилт</item>
+        <item>Буцах</item>
+        <item>Урагшлах</item>
+        <item>Заагч харагдвал зүүн товшилт, бусад үед энгийн товч</item>
+        <item>Нарийвчлал: дарж байх үед заагч удааширна</item>
+        <item>Гүйлгэх: дарж байх үед заагчийн стик гүйлгэнэ</item>
+    </string-array>
+    <string-array name="toggle_ms_labels">
+        <item>0.5 секунд</item>
+        <item>0.75 секунд</item>
+        <item>1 секунд</item>
+        <item>1.5 секунд</item>
+        <item>2 секунд</item>
+        <item>3 секунд</item>
+        <item>5 секунд</item>
+        <item>10 секунд</item>
+    </string-array>
+    <string-array name="speed_labels">
+        <item>25%</item>
+        <item>40%</item>
+        <item>60%</item>
+        <item>80%</item>
+        <item>100% (өгөгдмөл)</item>
+        <item>125%</item>
+        <item>150%</item>
+        <item>200%</item>
+        <item>250%</item>
+        <item>300%</item>
+    </string-array>
+    <string-array name="curve_labels">
+        <item>Унтраалттай (шугаман)</item>
+        <item>Бага</item>
+        <item>Дунд (өгөгдмөл)</item>
+        <item>Их</item>
+        <item>Маш их</item>
+    </string-array>
+    <string-array name="deadzone_labels">
+        <item>4%</item>
+        <item>6%</item>
+        <item>8%</item>
+        <item>10% (өгөгдмөл)</item>
+        <item>12%</item>
+        <item>15%</item>
+        <item>20%</item>
+        <item>25%</item>
+    </string-array>
+    <string-array name="precision_labels">
+        <item>15%</item>
+        <item>25%</item>
+        <item>35% (өгөгдмөл)</item>
+        <item>50%</item>
+        <item>70%</item>
+    </string-array>
+    <string-array name="scroll_speed_labels">
+        <item>25%</item>
+        <item>50%</item>
+        <item>75%</item>
+        <item>100% (өгөгдмөл)</item>
+        <item>150%</item>
+        <item>200%</item>
+        <item>300%</item>
+    </string-array>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_mode">USB mode</string>
+ <string name="cx_device">Computer</string>
+ <string name="cx_host">Accessories</string>
+ <string name="cx_drive">Virtual drive</string>
+ <string name="cx_pad">USB controller</string>
+ <string name="cx_input">Keyboard and mouse</string>
+ <string name="cx_sharing">Sharing</string>
+ <string name="cx_not_sharing">Not sharing</string>
+</resources>

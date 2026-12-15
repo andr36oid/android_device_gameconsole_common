@@ -27,15 +27,15 @@
     <string name="where_usb">USB-Stick</string>
 
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Wird gestartet…</string>
-    <string name="step_scan">Spielstände werden gesucht…</string>
+    <string name="step_start">Wird gestartet</string>
+    <string name="step_scan">Spielstände werden gesucht</string>
     <!-- %1$d: file number, %2$d: all files -->
-    <string name="step_backup">Datei %1$d von %2$d wird gesichert…</string>
-    <string name="step_backup_plain">Wird gesichert…</string>
-    <string name="step_copy">Backup wird an die anderen Orte kopiert…</string>
-    <string name="step_list">Backups werden gelesen…</string>
-    <string name="step_plan">Vergleich mit den Spielständen auf der Konsole…</string>
-    <string name="step_restore">Wird wiederhergestellt…</string>
+    <string name="step_backup">Datei %1$d von %2$d wird gesichert</string>
+    <string name="step_backup_plain">Wird gesichert</string>
+    <string name="step_copy">Backup wird an die anderen Orte kopiert</string>
+    <string name="step_list">Backups werden gelesen</string>
+    <string name="step_plan">Vergleich mit den Spielständen auf der Konsole</string>
+    <string name="step_restore">Wird wiederhergestellt</string>
 
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">%1$s gesichert</string>
@@ -153,4 +153,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Einstellungen</string>
+    <string name="settings_backup">Einstellungen sichern</string>
+    <string name="settings_backup_sub">Launcher, Haustiere, Tasten, Aussehen, RetroArch und PPSSPP als eine Datei auf EASYROMS. Ohne Passwörter, Uhren und Bildschirmeinstellungen.</string>
+    <string name="settings_restore">Einstellungen wiederherstellen</string>
+    <string name="settings_restore_sub">Aus der Datei auf EASYROMS, auch eine von einer anderen Konsole</string>
+    <string name="settings_restore_ask">Die Einstellungen auf dieser Konsole werden durch die von EASYROMS ersetzt, danach startet sie neu. Spielstände bleiben, wie sie sind.</string>
+    <string name="settings_saved">Einstellungen auf EASYROMS gesichert</string>
+    <string name="settings_none">Auf EASYROMS gibt es keine Einstellungssicherung</string>
+    <string name="settings_failed">Das hat nicht geklappt. Ist EASYROMS da und hat noch etwas freien Platz?</string>
 </resources>

@@ -7,10 +7,10 @@
     <string name="finder_title">不明なボタンを探す</string>
     <string name="finder_intro">本体によっては、どのファームウェアも使っていないボタンがあります。このツールは、そのボタンが接続されているチップのピンを探します。\n\nまず本体を置いて、数秒間何も触らないでください。その後、結果が表示されるまで不明なボタンを押し続けてください。</string>
     <string name="finder_start">開始</string>
-    <string name="finder_idle">何も触らないでください…</string>
+    <string name="finder_idle">何も触らないでください</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">不明なボタンを今押し続けてください。開始まで %1$d…</string>
-    <string name="finder_held">不明なボタンを押し続けてください…</string>
+    <string name="finder_get_ready">不明なボタンを今押し続けてください。開始まで %1$d</string>
+    <string name="finder_held">不明なボタンを押し続けてください</string>
     <string name="finder_again">もう一度スキャン</string>
     <string name="finder_missing">このシステムはまだチップのピンを読み取れません。新しいカーネルが必要です。</string>
     <string name="finder_no_answer">スキャンが完了しませんでした。もう一度試してください。</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">ADC 入力にあるボタンはまだ使えません。追加できるよう、問題レポートを送ってください。</string>
 
     <string name="finder_use">ボタンとして使う</string>
-    <string name="finder_saving">保存中…</string>
+    <string name="finder_saving">保存中</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">使うには再起動してください。ボタン割り当てに「追加ボタン %1$d」として表示されます。</string>
     <string name="finder_added_paused">保存しましたが、カーネル調整がオフです。設定 > システム > カーネル調整 でオンに戻してから再起動してください。そうすると、ボタン割り当てに「追加ボタン %1$d」として表示されます。</string>

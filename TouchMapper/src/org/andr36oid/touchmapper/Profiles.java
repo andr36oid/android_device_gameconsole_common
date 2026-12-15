@@ -133,6 +133,7 @@ final class Profiles {
     static void setProperty(String name, String value) {
         try {
             SystemProperties.set(name, value);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.touchmapper.launcher"), null);
         } catch (RuntimeException e) {
             Log.w(TAG, "Couldn't set " + name, e);
         }

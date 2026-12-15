@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="av_stick_hint">如果搖桿方向相反，可在此調整：</string>
+    <string name="av_chip_invert_x">左右反轉</string>
+    <string name="av_chip_invert_y">上下反轉</string>
+    <string name="av_chip_swap">對調兩支搖桿</string>
+    <string name="av_chip_on">%1$s\n開啟</string>
+    <string name="av_chip_off">%1$s\n關閉</string>
+    <string name="av_sound_title">音效測試</string>
+    <string name="av_sound_opt_speaker">有，從喇叭播出</string>
+    <string name="av_sound_opt_hp">有，從耳機播出（請插入耳機）</string>
+    <string name="av_sound_opt_none">完全沒有聲音</string>
+    <string name="av_sound_skip">略過這項測試</string>
+    <string name="av_sound_replay_hint">按 Y 重播音樂</string>
+    <string name="av_sound_speaker_ok">太好了，音效正常。</string>
+    <string name="av_sound_hp_prompt">請插入耳機。聽到耳機播出音樂後，選擇\"聽到了\"。</string>
+    <string name="av_sound_hp_hear">聽到了</string>
+    <string name="av_sound_hp_still">仍然沒有聲音</string>
+    <string name="av_sound_hp_fixed">已切換耳機插孔的偵測方式。請再聽一次。</string>
+    <string name="av_sound_hp_no_fix">此掌機無法在這裏修正耳機音效。</string>
+    <string name="av_sound_force_applied">已同時開啟喇叭和耳機輸出。現在聽到音樂嗎？</string>
+    <string name="av_sound_no_knob">此掌機無法在這裏調整音效。現在聽到音樂嗎？</string>
+    <string name="av_sound_hear_yes">有，聽到了</string>
+    <string name="av_sound_hear_no">還是沒有聲音</string>
+    <string name="av_sound_left_default">已保留預設音效設定。稍後可到「設定」›「系統」›「Kernel Tweaks」變更。</string>
+    <string name="av_sound_body">播放一小段音樂，測試喇叭和耳機插孔。按下播放後才會有聲音。</string>
+    <string name="av_sound_playing">正在播放音樂。 您聽到嗎？</string>
+    <string name="av_sound_ready">準備好後即可開始。</string>
+    <string name="av_sound_play">播放測試音樂</string>
+    <string name="av_sound_play_again">重播音樂</string>
+</resources>

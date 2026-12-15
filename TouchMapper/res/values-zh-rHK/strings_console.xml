@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_touch">觸控對應</string>
+    <string name="cx_profile">應用程式配置</string>
+    <string name="cx_choose_app">選擇應用程式</string>
+    <plurals name="cx_profiles"><item quantity="other">%d 個配置</item></plurals>
+    <string name="cx_none">無</string>
+</resources>

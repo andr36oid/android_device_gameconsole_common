@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_category">Limpeza rápida</string>
+    <string name="cleanup_updates">Limpar atualizações antigas</string>
+    <string name="cleanup_caches">Limpar cache dos apps</string>
+    <string name="cleanup_leftovers">Limpar arquivos restantes</string>
+    <string name="cleanup_shaders">Limpar cache de shaders</string>
+    <string name="cleanup_updates_confirm">A atualização baixada mais recente e qualquer atualização em andamento serão mantidas.</string>
+    <string name="cleanup_leftovers_confirm">Remover os arquivos de backup e de compressão de disco inacabados com mais de um dia?</string>
+    <string name="cleanup_shaders_confirm">Os jogos vão recriar esses caches de shaders na próxima vez que você jogar.</string>
+    <string name="cleanup_done">Limpeza concluída.</string>
+</resources>

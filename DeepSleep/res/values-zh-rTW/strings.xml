@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deep_sleep_title">深度睡眠</string>
+    <string name="deep_sleep_summary">調整睡眠時的省電步驟，找出睡眠問題</string>
+    <string name="deep_sleep_intro">這些步驟會影響掌機睡眠的深度。關閉部分步驟可避免掌機在睡眠時當機，但會更耗電。變更從下次睡眠起生效，重新啟動後也會保留。如果無法喚醒掌機，請按住電源鍵 7 秒。</string>
+    <string name="deep_sleep_reset">還原預設值</string>
+    <string name="deep_sleep_state">目前：%1$s。這台掌機的預設值：%2$s</string>
+    <string name="deep_sleep_unsupported">這套系統無法變更睡眠步驟。</string>
+    <string name="deep_sleep_steps">睡眠步驟</string>
+    <string name="deep_sleep_wake">喚醒中</string>
+    <string name="step_armoff">關閉核心</string>
+    <string name="step_armoff_summary">關閉處理器核心（ARMOFF）</string>
+    <string name="step_logoff">關閉邏輯電路</string>
+    <string name="step_logoff_summary">一併切斷邏輯電路的電源（ARMOFF_LOGOFF）</string>
+    <string name="step_ddrpd">記憶體省電</string>
+    <string name="step_ddrpd_summary">讓 RAM 進入省電模式（ARMOFF_DDRPD）</string>
+    <string name="step_plls">關閉時脈產生器</string>
+    <string name="step_plls_summary">關閉 PLL（PMU_HW_PLLS_PD）</string>
+    <string name="step_32k">32 kHz 時脈</string>
+    <string name="step_32k_summary">電源控制器改用低速的 32 kHz 時脈（PMU_PMUALIVE_32K）</string>
+    <string name="step_osc">關閉 24 MHz 晶體振盪器</string>
+    <string name="step_osc_summary">停用主晶體振盪器（PMU_DIS_OSC）</string>
+    <string name="step_clk_gt">時脈閘控</string>
+    <string name="step_clk_gt_summary">停止晶片閒置區塊的時脈（CLK_GT）</string>
+    <string name="step_pmic_lp">電源晶片低功耗模式</string>
+    <string name="step_pmic_lp_summary">讓電源晶片進入低功耗模式並降低電壓（PMIC_LP）</string>
+    <string name="wake_usb">USB 喚醒</string>
+    <string name="wake_usb_summary">插入傳輸線或 USB 裝置即可喚醒掌機（USB_WKUP_EN）</string>
+    <string name="deep_sleep_idle">掌機運作時</string>
+    <string name="idle_core">核心閒置時斷電</string>
+    <string name="idle_core_summary">閒置的核心會完全斷電。停用時只會停止核心時脈，稍微耗電一些。立即生效（cpu-sleep）</string>
+    <string name="idle_cluster">核心群組閒置時斷電</string>
+    <string name="idle_cluster_summary">四個核心都閒置時，整個核心群組會斷電。停用會稍微增加耗電。立即生效（cluster-sleep）</string>
+</resources>

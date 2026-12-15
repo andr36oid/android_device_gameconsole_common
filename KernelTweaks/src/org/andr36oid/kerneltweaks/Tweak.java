@@ -14,6 +14,7 @@ final class Tweak {
     static final int AXES = 1;
     /** stick_sensitivity: a percent per stick (left, right), each picked from {@link #values} */
     static final int STICKS = 2;
+    static final int SWITCH = 3;
 
     /** risk levels, shown as a colored dot left of the title; every tweak needs one */
     static final int SAFE = 1;
@@ -29,12 +30,13 @@ final class Tweak {
     final String file;
     /** sys.andr36oid.kt.* instead of persist: gone after a restart */
     boolean once;
-    /** a kernel command line option: takes effect at the next start */
+    /** a boot-time setting: takes effect at the next start */
     boolean atBoot;
     /** a system property instead of a kernel file, {@link #file} is its name */
     boolean systemSetting;
     /** Hide an optional control unless this kernel exports its node. */
     String requiredNode;
+    boolean kernel510Only;
     String[] values = {};
     /** a label per value, or 0 to use {@link #unit} */
     int[] labels;
@@ -44,6 +46,8 @@ final class Tweak {
     int scale = 1;
     /** {@link #SAFE}, {@link #LAST_RESORT} or {@link #RISKY}; 0 until set */
     int level;
+    /** a warning to agree to before a new value is saved, 0 for none */
+    int confirm;
 
     private Tweak(String key, int kind, int title, int what, int why, String file) {
         this.key = key;
@@ -64,6 +68,17 @@ final class Tweak {
 
     static Tweak sticks(String key, int title, int what, int why, String file) {
         return new Tweak(key, STICKS, title, what, why, file);
+    }
+
+    static Tweak toggle(String key, int title, int summary, String property) {
+        return new Tweak(key, SWITCH, title, summary, summary, property)
+                .values("false", "true").labels(R.string.kt_off, R.string.kt_on).systemSetting();
+    }
+
+    Tweak kernel510Only() { kernel510Only = true; return this; }
+
+    boolean availableOnKernel(String release) {
+        return !kernel510Only || release.startsWith("5.10.");
     }
 
     Tweak values(String... v) {
@@ -88,6 +103,11 @@ final class Tweak {
 
     Tweak level(int l) {
         level = l;
+        return this;
+    }
+
+    Tweak confirm(int message) {
+        confirm = message;
         return this;
     }
 

@@ -47,6 +47,24 @@ final class Banner {
         mHandler.postDelayed(mHide, durationMs);
     }
 
+    /** A notification's line, with its own icon; same strip, same time on screen. */
+    void showNote(android.graphics.drawable.Drawable icon, CharSequence text) {
+        if (mView != null) {
+            // A battery warning or an earlier line is up: it keeps its time.
+            return;
+        }
+        mView = LayoutInflater.from(mContext).inflate(R.layout.note_banner, null);
+        ((TextView) mView.findViewById(R.id.text)).setText(text);
+        final android.widget.ImageView image = mView.findViewById(R.id.icon);
+        if (icon != null) {
+            image.setImageDrawable(icon);
+        } else {
+            image.setVisibility(View.GONE);
+        }
+        mWindowManager.addView(mView, layoutParams());
+        mHandler.postDelayed(mHide, SHOW_MS);
+    }
+
     void hide() {
         mHandler.removeCallbacks(mHide);
         if (mView != null) {

@@ -115,7 +115,7 @@
     <string name="ra_repair_apply">Apply selected repairs</string>
     <string name="ra_repair_restore">Restore backup</string>
     <string name="ra_repair_restore_about">Restore the files saved before the repair. Restore is refused if those files were edited afterward. Exit RetroArch first.</string>
-    <string name="ra_repair_wait">Waiting for the setup worker… Keep RetroArch closed.</string>
+    <string name="ra_repair_wait">Waiting for the setup worker. Keep RetroArch closed.</string>
     <string name="ra_repair_ready">Preview ready. Cancel leaves your settings unchanged.</string>
     <string name="ra_repair_applied">Selected repairs applied. The backup is available through Restore backup.</string>
     <string name="ra_repair_restored">Backup restored.</string>
@@ -124,4 +124,11 @@
     <string name="ra_repair_backup">A backup already exists. Restore it before making another repair.</string>
     <string name="ra_repair_error">Unable to complete the request. Check that RetroArch has a global configuration, uses the default override directory and is closed. Restore also requires an existing backup and unchanged repaired files. Any backup made before a failed write is kept for recovery.</string>
     <string name="ra_repair_timeout">The setup worker has not answered yet. The request may still be queued; keep RetroArch closed and check again later.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">About %1$s left</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Full in about %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi off in games</string>
+    <string name="wifi_off_in_games_summary">Saves battery. Wi-Fi comes back in the launcher, and stays on while Remote Control, Cast or the hotspot are in use.</string>
 </resources>

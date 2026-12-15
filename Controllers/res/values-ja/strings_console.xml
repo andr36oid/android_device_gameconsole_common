@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">標準</string>
+    <string name="cx_builtin">内蔵コントローラー</string>
+    <string name="cx_external">外部コントローラー</string>
+</resources>

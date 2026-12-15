@@ -78,6 +78,18 @@ on property:init.svc.andr36oid-usb-drive=stopped && property:sys.andr36oid.usbdr
     start andr36oid-usb-drive
 
 on early-init
+    setprop sys.andr36oid.subsystem.direct 0
+    # The persistent boot choice is read after /data. Do not let a class_start
+    # expose Android or take DRM/audio before that choice has been admitted.
+    stop surfaceflinger
+    stop bootanim
+    stop vendor.hwcomposer-2-1
+    stop hwcomposer-2-1
+    stop zygote
+    stop zygote_secondary
+    stop netd
+    stop audioserver
+    stop joyMouse
     # Full CPU clock while starting: the kernel picks schedutil, which climbs slowly through
     # a start that is mostly short bursts. sys.boot_completed hands it back to schedutil.
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor "performance"
@@ -97,10 +109,6 @@ on early-init
     chmod 777 /sys/kernel/debug/sync/sw_sync
     chown graphics graphics /sys/kernel/debug/sync/info
 
-    # Vop bandwidth for ddr dvfs
-    chown system system /sys/class/devfreq/dmc/vop_bandwidth
-    chmod 0660 /sys/class/devfreq/dmc/vop_bandwidth
-
     # Screen density per DTB: the 720x720 DTBs set ro.boot.lcd_density (200)
     # in /firmware/android. ro.sf.lcd_density (178, build.prop) is already
     # set and can't change, so use qemu.sf.lcd_density, the override that
@@ -118,15 +126,11 @@ on init
     symlink /etc/firmware /vendor/firmware
     symlink /lib/firmware /vendor/firmware
   
-    setprop sys.init_log_level 8
-
     # disable cursor blink for fbcon, if no splash screen support
     write /sys/class/graphics/fbcon/cursor_blink 0
         
     setprop init.svc.console stopped
     
-    write /sys/fs/cgroup/memory.use_hierarchy 1
-
     # disable transparent huge pages
     write /sys/kernel/mm/transparent_hugepage/enabled "never"
     # khugepaged starts before init (THP is "madvise" in the defconfig) and raises
@@ -153,6 +157,12 @@ on init
     chown root root /sys/class/devfreq/dmc/system_status
     chmod 0666 /sys/class/devfreq/dmc/system_status
 
+# Classify eMMC data before any writable mount or direct-start certificate check.
+# A legacy marker migration uses the existing CID-bound read-only mode, then
+# restarts. Missing-card/error paths start only the native wait picture.
+on early-fs && property:ro.boot.boot_devices=ff390000.dwmmc
+    exec_start andr36oid-data-guard
+
 on fs
    # /dev/block/by-name so that we can use the same fstabs everywhere.
    # symlink /dev/block/platform/ff370000.dwmmc/by-name /dev/block/by-name
@@ -171,29 +181,27 @@ on property:sys.powerctl=*
     start bootanim
 
 on late-fs
-    # Start services for bootanim
+    # Native mount/setup helpers run before the persistent start choice.
     start servicemanager
-    start hwcomposer-2-1
     start gralloc-2-0
-    start surfaceflinger
-    start bootanim
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 120 -- /system/bin/sh /system/etc/andr36oid-direct-graphics.sh
 
     # First start on a fresh card: add userdata and EASYROMS before /data is mounted
     # (/system/etc/andr36oid-firstresize.sh). It runs after bootanim is started, so the
     # boot animation shows "Resizing SD card ..." under the logo meanwhile.
-    exec - root root -- /system/bin/sh /system/etc/andr36oid-firstresize.sh
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 600 -- /system/bin/sh /system/etc/andr36oid-firstresize.sh
 
-    # An eMMC install with Android's data on an SD card (androidboot.datacard): wait
-    # for that card in either slot and link it as /dev/block/by-name/a36data for
-    # fstab.emmcsd. Exits at once without a data card; turns off after 3 minutes.
-    exec - root root -- /system/bin/andr36oid-datacard
 
     # Publish the boot/data card's EASYROMS before the public volumes are mounted
-    exec - root root -- /system/bin/sh /system/etc/andr36oid-easyroms.sh
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 120 -- /system/bin/sh /system/etc/andr36oid-easyroms.sh ${ro.boot.fstab_suffix:-rk30board} ${ro.boot.boot_devices:-ff370000.dwmmc}
 
     # Mount RW partitions which need run fsck    
     mount_all --late
-    
+
+    # Ready Ultra Android boots can start SurfaceFlinger once the real /data
+    # mount is available. The worker must not block init's post-fs-data work.
+    exec_background - root root input -- /system/bin/andr36oid-guest --bounded-exec 6 -- /system/bin/sh /system/etc/andr36oid-direct-graphics.sh after-mount
+
     # set RLIMIT_MEMLOCK to 8MB
     setrlimit 8 8388608 8388608
 
@@ -204,11 +212,14 @@ on late-fs
     # and the built-in eMMC (mmcblk2), else the power menu's eMMC graph stays at zero
     write /sys/block/mmcblk2/queue/iostats 1
     write /sys/block/mmcblk0/queue/scheduler mq-deadline
-    write /sys/block/mmcblk0/queue/iosched/slice_idle 0
     write /sys/block/mmcblk0/queue/rotational 0    
     write /sys/block/mmcblk0/queue/read_ahead_kb 2048
     write /sys/block/mmcblk0/bdi/read_ahead_kb 2048
     write /sys/block/mmcblk0/queue/nr_requests 256
+    # The eMMC as the system disk of an eMMC install keeps the 128 slots it always had:
+    # without this line it would get twice the hardware queue depth, 16 since that is 8.
+    # Started from the SD card, andr36oid-mmc-idle.sh takes its scheduler away later.
+    write /sys/block/mmcblk2/queue/nr_requests 128
 
     # Hardware video codec (mpp_service, H.264 encoder/decoders). Built in on 4.19, a
     # module on 5.10: without it /dev/mpp_service is missing, OMX.rk.video_encoder.avc
@@ -229,8 +240,14 @@ on late-fs
     insmod /vendor/lib/modules/bfusb.ko
     
 on post-fs-data
+    # Reads ahead what the rest of the start needs while init keeps the card idle.
+    start andr36oid-readahead
     # /data is formatted and mounted: the boot animation drops "Resizing SD card ..."
     setprop sys.andr36oid.resizing 0
+
+    # Existing module-backed USB Ethernet/serial drivers have no modalias loader.
+    # Run separately: a slow dongle probe must not delay direct admission/zygote.
+    start andr36oid-usb-modules
 
     # Storage through sdcardfs instead of FUSE: with FUSE every file read and write on
     # the cards (ROMs, saves) goes through MediaProvider, whose CPU time then shows up as
@@ -263,16 +280,86 @@ on post-fs-data
 # in init's default mount namespace, before the queued zygote-start event.
 # late-fs already published EASYROMS, which hotfixes read before vold mounts it.
 on load_persist_props_action
-    exec - root root system -- /system/bin/sh /system/etc/andr36oid-hotfix.sh
+    # Memory at 928 MHz until boot_completed where the kernel offers it (not on the
+    # first start; a start that does not finish switches it off on this console).
+    # In the background: nothing after this waits for the memory clock (2026-12-03, -0.47 s).
+    exec_background - root root system -- /system/bin/andr36oid-guest --bounded-exec 5 -- /system/bin/sh /system/etc/andr36oid-boot-ramoc.sh start
+    exec - root root system -- /system/bin/andr36oid-guest --bounded-exec 600 -- /system/bin/sh /system/etc/andr36oid-hotfix.sh
     setprop sys.andr36oid.hotfix.applying 0
+    # Reads the cards' hotfix folders in the background, while Android starts, and
+    # restarts once when that changed the hotfixes stored in /data.
+    start andr36oid-hotfix-sync
+    # Bounded admission only; the full session is a separate init service.
+    # Missing/unsafe prerequisites leave the normal Android/late path enabled.
+    exec - root root system mount audio input inet net_raw -- /system/bin/andr36oid-guest --bounded-exec 60 --admission /system/bin/sh /system/etc/andr36oid-direct-quick.sh
+    # Missing/failed admission helpers must fail open before zygote-start.
+    setprop sys.andr36oid.subsystem.direct_checked 1
 
+on property:sys.andr36oid.subsystem.direct_checked=1 && property:sys.andr36oid.subsystem.direct=0
+    setprop sys.andr36oid.framework.allowed 1
+    setprop sys.andr36oid.graphics.start 1
+
+on property:sys.andr36oid.framework.allowed=1 && property:sys.andr36oid.subsystem.direct_checked=1
+    # This is the first framework start after admission/direct return, not a
+    # runtime Android fullscreen handoff. Also protect fail-open recovery:
+    # Android must create its own supplicant after HAL adapter initialization.
+    stop wpa_supplicant
+    start netd
+    start zygote
+    start zygote_secondary
+
+on property:sys.andr36oid.graphics.start=1
+    start vendor.hwcomposer-2-1
+    start hwcomposer-2-1
+    start surfaceflinger
+    start bootanim
+    start audioserver
+    start joyMouse
+
+# One native success event. Android publishes it at BOOT_COMPLETED; direct
+# mode publishes it only after a visible guest frame plus the health commit.
+# Never set sys.boot_completed for a container.
 on property:sys.boot_completed=1
+    setprop sys.andr36oid.boot_success 1
+
+on property:sys.andr36oid.boot_success=1
+    bootchart stop
     setprop persist.andr36oid.hotfix.tries 0
+
+# Magisk injects its normal completion hook on Android BOOT_COMPLETED. Finish
+# native root bookkeeping for direct mode too, without releasing the framework.
+# Root is optional; failure here cannot block a usable guest or the init queue.
+on property:sys.andr36oid.boot_success=1 && property:sys.andr36oid.subsystem.direct=1
+    exec_background u:r:magisk:s0 root root -- /system/bin/andr36oid-guest --bounded-exec 15 -- /system/bin/sh -c "if [ -x /debug_ramdisk/magisk ]; then exec /debug_ramdisk/magisk --boot-complete; fi"
 
 # Twenty apps wake up only to hear that the console has started and then sit in
 # memory. Once the start-up rush is over, let Android drop the ones it already
 # counts as idle (about 60 MB on a 1 GB console). persist.andr36oid.boot_trim=0
 # turns this off.
+service andr36oid-usb-modules /system/bin/timeout -k 2 25 /system/bin/sh /system/etc/andr36oid-usb-modules.sh
+    user root
+    group root
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+service andr36oid-readahead /system/bin/sh /system/etc/andr36oid-readahead.sh
+    user root
+    group root system
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+    ioprio be 7
+
+service andr36oid-hotfix-sync /system/bin/sh /system/etc/andr36oid-hotfix.sh sync
+    user root
+    group root system
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+    ioprio idle 0
+    priority 10
+
 service andr36oid-boot-trim /system/bin/sh /system/etc/andr36oid-boot-trim.sh
     user root
     group root
@@ -313,6 +400,12 @@ on boot
     # Settings > Performance > Memory overclock raises it above the stock top
     chown root system /sys/class/devfreq/dmc/max_freq
     chmod 0664 /sys/class/devfreq/dmc/max_freq
+    # Mali GPU: the driver keeps pages a closed GPU context gave back in a device pool
+    # for reuse, up to 64 MB per memory group. They count as used RAM, and its shrinker
+    # only gives them back slowly, after page cache. 4096 pages (16 MB) is enough for the
+    # next game start; each running game keeps its own context pool (not changed here).
+    # One value per memory group; only group 0 is used here (no memory group manager).
+    write /sys/class/misc/mali0/device/mem_pool_max_size "4096 4096 4096 4096 4096 4096 4096 4096 4096 4096 4096 4096 4096 4096 4096 4096"
     # Settings > Performance > CPU undervolt, the kernel resets it on every boot
     chown root system /sys/module/rockchip_cpufreq/parameters/undervolt_uv
     chmod 0664 /sys/module/rockchip_cpufreq/parameters/undervolt_uv
@@ -329,11 +422,9 @@ on boot
     # without the keros node and never overrides a value the user already chose,
     # so a user who turned the lights off stays dark across every boot. Runs here,
     # after persisted props have loaded, so the saved choice is already visible.
-    exec - root root -- /system/bin/sh /system/etc/andr36oid-keros-seed.sh
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 120 -- /system/bin/sh /system/etc/andr36oid-keros-seed.sh ${persist.andr36oid.stickled.preset:-unset} ${persist.andr36oid.stickled.sleep:-unset}
 
     # Kernel Tweaks from ktweak
-    	# Limit max perf event processing time to this much CPU usage
-    	write /proc/sys/kernel/perf_cpu_time_max_percent 5
 	write /proc/sys/kernel/randomize_va_space 0
 	# Execute child process before parent after fork	
 	write /proc/sys/kernel/sched_child_runs_first 1
@@ -349,17 +440,22 @@ on boot
 	# Disable SYN cookies
 	write /proc/sys/net/ipv4/tcp_syncookies 0
 	write /proc/sys/net/ipv4/tcp_timestamps 0
+	# Remote Control's page on port 80, so its address needs no number: apps may only take ports
+	# from here up (the kernel's default is 1024, which put it on 8080)
+	write /proc/sys/net/ipv4/ip_unprivileged_port_start 80
 
     	# VM
     	# Laptop mode holds back writeback for spinning disks. Off lets the SD card flush early and in smaller bursts
     	write proc/sys/vm/laptop_mode 0
     	write proc/sys/vm/compact_unevictable_allowed 0  
-    	# Start non-blocking writeback later  	
-    	write proc/sys/vm/dirty_background_ratio 10
-    	# Start blocking writeback later
-    	write proc/sys/vm/dirty_ratio 30
-    	# Require dirty memory to stay in memory for longer
-    	write proc/sys/vm/dirty_expire_centisecs 3000
+    	# Start writing in the background at 16 MB of unwritten data: an amount a slow card clears in seconds
+    	write proc/sys/vm/dirty_background_bytes 16777216
+    	# Writers wait at the kernel default
+    	write proc/sys/vm/dirty_ratio 20
+    	# Unwritten data reaches the card within 5-10 s (age 5 s + flusher every 5 s), not 30-35 s:
+    	# a handheld loses power without warning (held power button, flat battery, a freeze), and
+    	# saves on the exFAT games card have no journal. AOSP itself uses 2 s.
+    	write proc/sys/vm/dirty_expire_centisecs 500
     	# Run the dirty memory flusher threads less often
     	write proc/sys/vm/dirty_writeback_centisecs 500
    	write proc/sys/vm/extfrag_threshold 750
@@ -370,14 +466,30 @@ on boot
     	#write proc/sys/vm/stat_interval 120
     	# Allow more inodes and dentries to be cached
     	write proc/sys/vm/vfs_cache_pressure 200
-    	write proc/sys/vm/watermark_scale_factor 100
-
-	# Disable unnecessary printk logging
-	write /proc/sys/kernel/printk_devkmsg off
+    	# How far above min_free_kbytes kswapd wakes and stops, in 1/10000 of RAM. Both
+    	# gaps are held back from MemAvailable (the high mark as a reserve, the low mark
+    	# again inside the page cache estimate), so the 100 copied from ktweak kept about
+    	# 20 MiB out of "used" on its own. 10 is the kernel default and gives min/4 (3 MiB)
+    	# here. persist.andr36oid.mem.watermark_scale_factor=100 brings back the old value.
+    	write /proc/sys/vm/watermark_scale_factor ${persist.andr36oid.mem.watermark_scale_factor:-10}
+    	# 5.10 only (4.19 has no such file; the write fails quietly). After a fragmentation
+    	# event the kernel raises all three marks by 4 MiB steps, up to 1.5x the high mark,
+    	# and kswapd then reclaims page cache to the raised mark. Each step takes 4 MiB off
+    	# MemAvailable until it clears. 15000 (kernel default) brings it back.
+    	write /proc/sys/vm/watermark_boost_factor ${persist.andr36oid.mem.watermark_boost_factor:-0}
 
     write /sys/block/mmcblk0/queue/iostats 1
     write /sys/block/mmcblk0/queue/read_ahead_kb 512
-    write /sys/block/mmcblk0/queue/nr_requests 2048
+    # Each queued request holds an 8 KiB scatter list, so 2048 requests pinned about 16 MiB
+    # of kernel memory. Both kernel lines now keep the 256 from late-fs. 5.10's mq-deadline
+    # keeps a quarter of them for reads (iosched/async_depth). 4.19 has no such reserve: when
+    # small writes take all 256 slots, a read queues for the next free one (a card write
+    # takes a few ms); once in, mq-deadline sends it before the writes. Hardware
+    # read-latency comparison is still required before release.
+    # No scheduler on the eMMC boot areas, nor on the eMMC when Android runs from the SD
+    # card: frees their 8 KiB-per-slot request sets (about 2-3 MB). Never the system disk.
+    # In the background, so the boot does not wait for it.
+    exec_background - root root -- /system/bin/andr36oid-guest --bounded-exec 15 -- /system/bin/sh /system/etc/andr36oid-mmc-idle.sh
     write /sys/block/mmcblk0/queue/add_random 0 
     # Cap each discard at 128MB, as AOSP init.rc asks for mmcblk0. One big SD erase blocks all reads until it ends
     write /sys/block/mmcblk0/queue/discard_max_bytes 134217728
@@ -385,10 +497,16 @@ on boot
     write /sys/block/mmcblk1/queue/read_ahead_kb 512
     write /sys/block/mmcblk1/queue/iostats 1
     write /sys/block/mmcblk1/queue/add_random 0
+    # The same discard cap: on an eMMC install with Android's data on a card (a36data) that card
+    # can sit in this slot
+    write /sys/block/mmcblk1/queue/discard_max_bytes 134217728
     # Built-in eMMC (mmcblk2), the system disk on an eMMC install: the same as the boot card
     write /sys/block/mmcblk2/queue/read_ahead_kb 512
     write /sys/block/mmcblk2/queue/iostats 1
     write /sys/block/mmcblk2/queue/add_random 0
+    # and the discard cap: /data lives here on an eMMC install. init.rc's own cap only reaches
+    # dm devices (/sys/devices/virtual/block) and fails here: dev.mnt.blk.data is unset (boot log)
+    write /sys/block/mmcblk2/queue/discard_max_bytes 134217728
   
     trigger sys-boot-completed-set
     
@@ -442,7 +560,7 @@ on property:sys.boot_completed=1
     chown root system /sys/class/devfreq/ff400000.gpu/max_freq
     chmod 0664 /sys/class/devfreq/ff400000.gpu/max_freq
 
-on property:sys.boot_completed=1
+on property:sys.andr36oid.boot_success=1
     # Back from the start's performance governor (early-init) to schedutil
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor "schedutil"
     # The rockchip cpufreq driver keeps governor settings per policy, so the knobs are
@@ -522,7 +640,7 @@ on property:persist.andr36oid.stickled.speed=*
 # driver also comes up dark at probe and the default is only seeded when the
 # property was never set (andr36oid-keros-seed.sh).
 on property:persist.andr36oid.stickled.preset=*
-    write /sys/class/leds/keros::ambient/brightness ${persist.andr36oid.stickled.preset}
+    exec_background - root root -- /system/bin/andr36oid-guest --bounded-exec 5 -- /system/bin/sh /system/etc/andr36oid-stickled-preset.sh ${persist.andr36oid.stickled.preset}
 
 # Stick lights "Lights off" behaviour: when the keros rings go dark. Mapped to the
 # driver's sleep_mode attr (0 = off with the display, 1 = off when the SoC
@@ -613,6 +731,21 @@ on property:persist.andr36oid.deep_sleep=0
 on property:persist.andr36oid.deep_sleep=1
     write /sys/power/mem_sleep deep
 
+service andr36oid-boot-sleep-check /system/bin/sh /system/etc/andr36oid-boot-sleep-check.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+on early-init
+    setprop sys.andr36oid.sleep_check_started 0
+
+on property:sys.boot_completed=1 && property:sys.andr36oid.sleep_check_started=0
+    setprop sys.andr36oid.sleep_check_started 1
+    start andr36oid-boot-sleep-check
+
 # Keep logging to the saved kernel log (pstore) through sleep and note each device's suspend
 # and resume, so the log after a console that didn't wake up shows the step it hung in
 on boot
@@ -680,7 +813,7 @@ on shutdown
     # its database on /data and its log on /cache open. Both then fail to unmount, and
     # the next start may spend 25 s checking /data (measured on an R36 Ultra: start
     # 90 s, 65 s with the daemon gone).
-    exec - root root -- /system/bin/toybox pkill -9 magiskd
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 120 -- /system/bin/toybox pkill -9 magiskd
 
 # Kernel Tweaks > Storage layer set to FUSE (androidboot.storage_fuse=1 from
 # kernel-tweaks.txt): Android's own FUSE storage again. Runs after the action above.
@@ -708,11 +841,51 @@ on property:init.svc.andr36oid-rk915-trial-watchdog=stopped && property:sys.andr
 # at 2% load, 1% with this off). Let them follow the real load once boot is
 # over; boot itself keeps the default. Only 5.10 has this file, the write
 # fails quietly on 4.19. persist.andr36oid.rt_top_speed=1 keeps the default.
-on property:sys.boot_completed=1
+on property:sys.andr36oid.boot_success=1
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
 
-on property:sys.boot_completed=1 && property:persist.andr36oid.rt_top_speed=1
+on property:sys.andr36oid.boot_success=1 && property:persist.andr36oid.rt_top_speed=1
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 1024
 
 on property:persist.andr36oid.rt_top_speed=0
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
+
+# Memory reserve switches: a change applies at once, no restart (boot values: see on boot).
+on property:sys.boot_completed=1 && property:persist.andr36oid.mem.watermark_scale_factor=*
+    write /proc/sys/vm/watermark_scale_factor ${persist.andr36oid.mem.watermark_scale_factor}
+
+on property:sys.boot_completed=1 && property:persist.andr36oid.mem.watermark_boost_factor=*
+    write /proc/sys/vm/watermark_boost_factor ${persist.andr36oid.mem.watermark_boost_factor}
+
+# ProcessList asks for three screens of extra free memory (sys.sysctl.extra_free_kbytes,
+# 720x720: 6075 kB, 640x480: 3600 kB) and system/core init.rc writes it. Like the scale
+# factor it is counted against MemAvailable twice, so it costs about twice its size in
+# "used". This file is parsed after init.rc, so these actions run after its write.
+# persist.andr36oid.mem.extra_free_kbytes=<kB> sets a value (the old behaviour is the
+# number above for the panel); unset or 0 means none.
+on property:sys.sysctl.extra_free_kbytes=*
+    write /proc/sys/vm/extra_free_kbytes ${persist.andr36oid.mem.extra_free_kbytes:-0}
+
+on property:sys.boot_completed=1
+    write /proc/sys/vm/extra_free_kbytes ${persist.andr36oid.mem.extra_free_kbytes:-0}
+
+on property:sys.boot_completed=1 && property:persist.andr36oid.mem.extra_free_kbytes=*
+    write /proc/sys/vm/extra_free_kbytes ${persist.andr36oid.mem.extra_free_kbytes}
+
+# The card wait owns a 180 s countdown plus 20 s shutdown. The outer service
+# deadline also covers a stuck helper; Android must not continue without /data.
+service andr36oid-data-guard /system/bin/andr36oid-guest --bounded-exec 240 -- /system/bin/andr36oid-datacard
+    disabled
+    oneshot
+    user root
+    group root
+    timeout_period 245
+    reboot_on_failure shutdown
+
+# Back to the normal memory policy at once; the start marker goes 20 s later.
+on property:sys.boot_completed=1
+    exec_background - root root system -- /system/bin/sh /system/etc/andr36oid-boot-ramoc.sh done
+
+# A restart the user asks for in those 20 s is not a failed start.
+on shutdown && property:persist.andr36oid.boot_ram_oc.state=settling
+    setprop persist.andr36oid.boot_ram_oc.state ""

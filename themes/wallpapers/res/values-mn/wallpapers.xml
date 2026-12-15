@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="wallpaper_titles">
+        <item>Пиксел нар жаргах</item>
+        <item>Шөнийн толгод</item>
+        <item>Консолын хүрээ</item>
+        <item>Товчны хээ</item>
+        <item>Тунгалаг нил ягаан их бие</item>
+        <item>Ногоон дэлгэц</item>
+    </string-array>
+</resources>

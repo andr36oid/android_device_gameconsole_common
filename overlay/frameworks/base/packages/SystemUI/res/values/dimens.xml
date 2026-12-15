@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atkinson Hyperlegible Next runs a little wider than Roboto: at 12sp "Button profile"
+         and "Screen record" lost their last letter on the six-column panel. -->
+    <dimen name="qs_tile_text_size">11sp</dimen>
+</resources>

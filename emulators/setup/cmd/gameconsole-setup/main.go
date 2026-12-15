@@ -9,6 +9,7 @@
 //	gameconsole-setup sync-library     merge ES/Daijishou library state after a subsystem
 //	gameconsole-setup sync-retroarch   share core options and video settings after a subsystem
 //	gameconsole-setup magisk    the boot animation is up: root as new as the Magisk app
+//	gameconsole-setup available-cores  Yasaburo asked: list RetroArch's cores for its players
 //
 // All but early go through one worker (package worker): a start that finds another one
 // working leaves its request and exits, and the worker runs it next. So no two of them
@@ -36,12 +37,36 @@ const (
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: gameconsole-setup early|main|apps|players|magisk|reconcile-ports|reconcile-platforms|watch-platforms|sync-library|sync-retroarch|repair-retroarch|firstboot")
+		fmt.Fprintln(os.Stderr, "usage: gameconsole-setup early|main|apps|players|magisk|available-cores|reconcile-ports|reconcile-platforms|watch-platforms|sync-library|sync-retroarch|repair-retroarch|firstboot|achievements-enable|achievements-disable|achievements-status|achievements-fetch|achievements-sync")
 		os.Exit(2)
 	}
 	s := setup.New()
 	job := os.Args[1]
 	switch job {
+	case "achievements-serve", "achievements-status", "achievements-fetch", "achievements-sync":
+		var err error
+		switch job {
+		case "achievements-serve":
+			err = s.ServeAchievements()
+		case "achievements-status":
+			err = s.AchievementsStatus(os.Stdout)
+		default:
+			err = s.OnlineAchievements(context.Background(), job, os.Stdin, os.Stdout)
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	case "watch-yasaburo-sync":
+		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		defer cancel()
+		executable, err := os.Executable()
+		if err != nil { s.Log("frontend watcher: %v", err); return }
+		s.WatchYasaburoSync(ctx, func() {
+			if err := exec.CommandContext(ctx, executable, "sync-yasaburo").Run(); err != nil && ctx.Err() == nil { s.Log("frontend sync request: %v", err) }
+		})
+		return
 	case "watch-config":
 		if err := s.NativeWatchConfig(os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -87,7 +112,7 @@ func main() {
 			s.Props.Set("sys.powerctl", "reboot,magisk")
 		}
 		return
-	case "main", "apps", "reconcile-ports", "reconcile-platforms", "sync-library", "sync-retroarch", "repair-retroarch", "firstboot":
+	case "main", "apps", "reconcile-ports", "reconcile-platforms", "sync-library", "sync-retroarch", "repair-retroarch", "reset-player", "firstboot", "sync-yasaburo", "restore-yasaburo-sync", "available-cores", "achievements-enable", "achievements-disable":
 	case "players":
 		if s.Props.Get("sys.boot_completed") != "1" {
 			return
@@ -186,6 +211,17 @@ func drain(q *worker.Queue, ready func() bool, runMain func(), runJob func(job s
 
 func run(s *setup.Setup, job string) {
 	switch job {
+	case "achievements-enable", "achievements-disable":
+		if err := s.ConfigureAchievements(job == "achievements-enable"); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			s.Log("offline achievements: %v", err)
+		}
+	case "available-cores":
+		s.AvailableJob()
+	case "sync-yasaburo":
+		s.SyncYasaburo()
+	case "restore-yasaburo-sync":
+		s.RestoreYasaburoSync()
 	case "firstboot":
 		s.FirstBootRecord()
 	case "apps":
@@ -203,5 +239,7 @@ func run(s *setup.Setup, job string) {
 		s.SyncRetroArch()
 	case "repair-retroarch":
 		s.RepairRetroArchJob()
+	case "reset-player":
+		s.ResetPlayerJob()
 	}
 }

@@ -47,6 +47,7 @@ public class CreditsActivity extends Activity {
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private ScrollView mScroll;
+    private FrameLayout mPage;
     private LinearLayout mContent;
     // Lucid by HoliznaCC0 plays while the credits roll, if it is still in Music (one of the
     // example tracks the first start copies there). Deleted: the credits stay silent.
@@ -88,11 +89,13 @@ public class CreditsActivity extends Activity {
         Choreographer.getInstance().postFrameCallback(mRollFrame);
     };
 
-    // Fade out at the end, back to the top, fade in and roll again.
-    private final Runnable mStartOver = () -> mContent.animate().alpha(0f).setDuration(FADE_MS)
+    // Fade out at the end, back to the top, fade in and roll again. The whole page fades, so
+    // the watching icon goes with the credits in the same frames instead of staying until
+    // the jump back to the top takes it off the screen.
+    private final Runnable mStartOver = () -> mPage.animate().alpha(0f).setDuration(FADE_MS)
             .withEndAction(() -> {
                 mScroll.scrollTo(0, 0);
-                mContent.animate().alpha(1f).setDuration(FADE_MS)
+                mPage.animate().alpha(1f).setDuration(FADE_MS)
                         .withEndAction(() -> rollAfter(START_DELAY_MS));
             });
 
@@ -118,13 +121,14 @@ public class CreditsActivity extends Activity {
         mScroll.setFocusable(false);
         mScroll.setDefaultFocusHighlightEnabled(false);
         // The watching icon sits on top of the credits' bottom corner instead of below them:
-        // the credits keep their length, and with it their timing to the song.
-        final FrameLayout page = new FrameLayout(this);
-        page.addView(mContent);
-        page.addView(watching(), new FrameLayout.LayoutParams(
+        // the credits keep their length, and with it their timing to the song. Bottom left:
+        // the button hint has the bottom right.
+        mPage = new FrameLayout(this);
+        mPage.addView(mContent);
+        mPage.addView(watching(), new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM | Gravity.END));
-        mScroll.addView(page);
+                Gravity.BOTTOM | Gravity.START));
+        mScroll.addView(mPage);
         setContentView(mScroll);
         HintBar.overlay(this, "B", getString(org.andr36oid.hints.R.string.andr36oid_hint_back));
     }
@@ -279,11 +283,15 @@ public class CreditsActivity extends Activity {
         project(R.drawable.avatar_djparentx, "djparentx", R.string.credits_djparentx, true);
         project(R.drawable.logo_lineageos, "LineageOS", R.string.credits_lineageos);
         project(R.drawable.logo_android, "Android", R.string.credits_android);
-        project(R.drawable.logo_sprout, "Sprout Launcher", R.string.credits_sprout);
         project(R.drawable.logo_bfi, "BFI", R.string.credits_bfi);
         project(R.drawable.logo_r36tuner, "R36 Tuner Next", R.string.credits_r36tuner);
         project(R.drawable.logo_dpadplayer, "D-PAD Player", R.string.credits_dpadplayer);
         project(R.drawable.logo_yabasanshiro, "Yaba Sanshiro", R.string.credits_yabasanshiro);
+        project(R.drawable.logo_azahar, "Azahar", R.string.credits_azahar);
+        project(R.drawable.logo_pocketnative, "Pocket Native", R.string.credits_pocketnative, false,
+                "whovian64/pocket-native");
+        project(R.drawable.avatar_tyrannotorus, "Deadstation", R.string.credits_deadstation, true);
+        project(R.drawable.avatar_tyrannotorus, "Deadcast", R.string.credits_deadcast, true);
         project(R.drawable.logo_gammaos, "GammaOS", R.string.credits_gammaos);
         project(R.drawable.logo_fpsmeter, "FPS Meter", R.string.credits_fpsmeter);
 
@@ -304,8 +312,8 @@ public class CreditsActivity extends Activity {
     private View watching() {
         final LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setGravity(Gravity.END);
-        column.setPadding(0, 0, dp(12), dp(8));
+        column.setGravity(Gravity.START);
+        column.setPadding(dp(12), 0, 0, dp(8));
         column.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
 
         final TextView bubble = text(getString(R.string.credits_watching), 14,
@@ -322,7 +330,7 @@ public class CreditsActivity extends Activity {
         tail.setImageResource(R.drawable.andr36oid_bubble_tail);
         final LinearLayout.LayoutParams tailParams =
                 new LinearLayout.LayoutParams(dp(12), dp(7));
-        tailParams.setMarginEnd(dp(18));
+        tailParams.setMarginStart(dp(18));
         column.addView(tail, tailParams);
 
         final ImageView icon = new ImageView(this);
@@ -417,6 +425,11 @@ public class CreditsActivity extends Activity {
 
     /** The same row; a person's picture fills the round avatar frame instead of a logo tile. */
     private void project(int logoRes, String name, int detailRes, boolean avatar) {
+        project(logoRes, name, detailRes, avatar, null);
+    }
+
+    /** The same row with the project's GitHub repository under its line, marked like a person's account. */
+    private void project(int logoRes, String name, int detailRes, boolean avatar, String repo) {
         final LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
@@ -440,7 +453,20 @@ public class CreditsActivity extends Activity {
                 Typeface.NORMAL);
         detail.setGravity(Gravity.START);
         lines.addView(detail);
-        row.addView(lines, margins(14, 0, 0, 0));
+        if (repo != null) {
+            final LinearLayout link = new LinearLayout(this);
+            link.setGravity(Gravity.CENTER_VERTICAL);
+            final ImageView mark = new ImageView(this);
+            mark.setImageResource(R.drawable.ic_github);
+            mark.setAlpha(0.7f);
+            link.addView(mark, new LinearLayout.LayoutParams(dp(13), dp(13)));
+            link.addView(text(repo, 12, getColor(R.color.credits_detail), Typeface.NORMAL), margins(5, 0, 0, 0));
+            lines.addView(link, margins(0, 2, 0, 0));
+        }
+        // the rest of the row's width, measured once: wrapped, a third line was cut (Pocket Native, 2026-12-14)
+        final LinearLayout.LayoutParams rest = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        rest.leftMargin = dp(14);
+        row.addView(lines, rest);
 
         // Fixed width, so the logos line up under each other.
         final LinearLayout.LayoutParams params =

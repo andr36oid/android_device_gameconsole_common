@@ -6,7 +6,7 @@
     <string name="state_no_emmc">Ta konsola nie ma wbudowanego eMMC, który andr36oid może włączyć.</string>
     <string name="state_open_tweaks">Otwórz Kernel Tweaks</string>
     <string name="state_off">Wbudowany eMMC jest wyłączony. Włącz Kernel Tweaks > Wbudowana pamięć eMMC, a potem uruchom konsolę ponownie.</string>
-    <string name="state_reading">Odczytywanie eMMC…</string>
+    <string name="state_reading">Odczytywanie eMMC</string>
     <string name="state_failed">Nie udało się odczytać danych eMMC.</string>
     <string name="state_missing">Włączono, ale żaden eMMC nie odpowiedział. Ta konsola może go nie mieć, albo jądro zostawiło go wyłączonego, bo jego piny używa coś innego. Raport o problemie zawiera szczegóły.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, firmware %2$s</string>
     <string name="unknown">Nieznany</string>
     <string name="wear_title">Zużycie</string>
-    <string name="wear_used">Zużyto %1$d–%2$d%% znamionowej żywotności</string>
+    <string name="wear_used">Zużyto %1$d-%2$d%% znamionowej żywotności</string>
     <string name="wear_worn_out">Zużyty: przekroczono znamionową żywotność</string>
     <string name="wear_unknown">Układ tego nie podaje</string>
     <string name="wear_spare_low">Bloki zapasowe się kończą</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Szybkość odczytu</string>
     <string name="speed_title">Testuj szybkość odczytu</string>
     <string name="speed_summary">Trwa około 16 sekund i tylko odczytuje</string>
-    <string name="speed_running">Testowanie…</string>
+    <string name="speed_running">Testowanie</string>
     <string name="speed_result">Duże pliki: %1$s/s\nMałe pliki: %2$d odczytów/s (%3$s/s)</string>
     <string name="speed_failed">Test szybkości nie mógł odczytać eMMC.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">Wykonać kopię: %1$s?</string>
     <string name="confirm_text">%1$s trafi do folderu \"eMMC backup\" na %2$s. Konsola pozostanie włączona do końca.</string>
-    <string name="confirm_split">Ten nośnik używa FAT32, który obsługuje pliki do 4 GB, więc obraz zostanie podzielony na numerowane części (.001, .002…). Przed użyciem obrazu połącz je na komputerze.</string>
+    <string name="confirm_split">Ten nośnik używa FAT32, który obsługuje pliki do 4 GB, więc obraz zostanie podzielony na numerowane części (.001, .002). Przed użyciem obrazu połącz je na komputerze.</string>
     <string name="confirm_ok">Wykonaj kopię</string>
     <string name="no_space_title">Za mało miejsca</string>
     <string name="no_space_text">%1$s potrzebuje %2$s wolnego miejsca, a jest %3$s.</string>
 
-    <string name="progress_title">Tworzenie kopii…</string>
+    <string name="progress_title">Tworzenie kopii</string>
     <string name="progress_starting">Uruchamianie. Dotknij, aby zatrzymać.</string>
     <string name="progress_summary">%1$s z %2$s, pozostało %3$s. Dotknij, aby zatrzymać.</string>
     <string name="stop_title">Zatrzymać kopiowanie?</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">Anuluj</string>
     <string name="inst_continue">Dalej</string>
     <string name="inst_start">Start</string>
-    <string name="inst_working">Trwa…</string>
+    <string name="inst_working">Trwa</string>
     <string name="inst_details">Szczegóły</string>
     <string name="inst_elapsed">Działa od %1$s</string>
     <string name="inst_left">pozostało %1$s</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">Niepowodzenie</string>
     <string name="inst_st_restart">Czeka na ponowne uruchomienie</string>
 
-    <string name="inst_checking">Sprawdzanie konsoli…</string>
+    <string name="inst_checking">Sprawdzanie konsoli</string>
     <string name="inst_checks">Przed zapisaniem czegokolwiek</string>
     <string name="inst_inspect_failed">Instalator nie mógł sprawdzić konsoli.</string>
     <string name="inst_check_again">Sprawdź ponownie</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">Dotąd gotowe</string>
     <string name="inst_log">Dziennik</string>
     <string name="inst_problems">Co blokuje</string>
-    <string name="inst_starting">Uruchamianie…</string>
+    <string name="inst_starting">Uruchamianie</string>
     <string name="inst_start_summary">Krok 0 tylko odczytuje eMMC. Na eMMC nic jeszcze nie jest zapisywane.</string>
     <string name="inst_sectors">%1$s, sektory %2$d-%3$d</string>
     <string name="inst_op_run">%1$s z %2$s, %3$s/s</string>
@@ -310,4 +310,9 @@ Cała zawartość eMMC zostanie zastąpiona tym obrazem.</string>
     <string name="inst_goback_stock">Wyłącz konsolę. Bez karty SD uruchomi system fabryczny. Z tą kartą w slocie 1 uruchomi andr36oid z Twoimi aplikacjami i danymi.</string>
     <string name="inst_chk_size_datacard">Wystarczająco dużo miejsca na instalację z kartą danych (dane pozostaną na karcie SD)</string>
     <string name="inst_dc_where_small">Ta pamięć eMMC jest zbyt mała, aby pomieścić dane Androida, więc dane pozostaną na karcie SD. System trafi na eMMC, a konsola będzie używać karty na dane. Karta danych musi pozostać w konsoli: bez niej Android się nie uruchomi.\n\nWybierz teraz. Karta danych zostanie utworzona na końcu, po pomyślnym rozpoczęciu testu eMMC.</string>
+    <string name="inst_dc_relink_title">Wróć do karty z danymi</string>
+    <string name="inst_dc_relink_body">Karta z danymi tej konsoli jest włożona, ale Android uruchomił się z danymi na eMMC. Nic nie usunięto. Możesz wrócić do karty albo dalej używać danych z eMMC. Zmiany wprowadzone od tego czasu na eMMC będą niedostępne podczas korzystania z karty. Obie kopie zostaną zachowane.</string>
+    <string name="inst_dc_keep_emmc">Dalej używaj danych z eMMC</string>
+    <string name="inst_dc_relink_go">Wróć do karty z danymi</string>
+    <string name="inst_dc_relink_restart">Uruchom konsolę ponownie, żeby wrócić do karty z danymi. Konsola uruchomi się jeszcze raz, żeby zabezpieczyć wybór karty. Zmiany wprowadzone od tego czasu na eMMC będą niedostępne podczas korzystania z karty. Obie kopie zostaną zachowane.</string>
 </resources>

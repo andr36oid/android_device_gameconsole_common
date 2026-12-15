@@ -143,4 +143,14 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">ARM</string>
+    <string name="show_frame_times">Gráfico de tempo de quadro</string>
+    <string name="show_frame_times_summary">Mostra o tempo entre os últimos 20 quadros apresentados.</string>
+    <string name="frame_scene_title">Rótulo da cena</string>
+    <string name="frame_scene_off">Sem rótulo</string>
+    <string name="frame_scene_gameplay">Jogo</string>
+    <string name="frame_scene_menu">Menu</string>
+    <string name="frame_scene_cutscene">Cena</string>
+    <string name="frame_time_peak">Pico de %d ms</string>
+    <string name="overlay_fps_log">Gravar FPS em um arquivo</string>
+    <string name="overlay_fps_log_summary">Para testers: enquanto o overlay estiver visível, é gravado um arquivo por jogo e por dia em Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
 </resources>

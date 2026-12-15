@@ -18,7 +18,7 @@
         <item>Внизу справа</item>
     </string-array>
 
-    <string name="overlay_about">FPS — сколько кадров экран показал за последнюю секунду. Если на экране ничего не движется, значение падает до 0, это нормально.\n\nЦифры обновляются раз в секунду (см. «Обновление») и почти не нагружают консоль. Если с оверлеем игра стала медленнее, выключите его или оставьте только FPS.\n\nПосле первого использования оверлея в быстрых настройках появится плитка «Оверлей производительности».</string>
+    <string name="overlay_about">FPS - сколько кадров экран показал за последнюю секунду. Если на экране ничего не движется, значение падает до 0, это нормально.\n\nЦифры обновляются раз в секунду (см. «Обновление») и почти не нагружают консоль. Если с оверлеем игра стала медленнее, выключите его или оставьте только FPS.\n\nПосле первого использования оверлея в быстрых настройках появится плитка «Оверлей производительности».</string>
 
     <!-- Foreground service notification -->
     <string name="channel_name">Оверлей производительности</string>
@@ -143,4 +143,22 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">ДИСК</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">График времени кадров</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Показывает время между последними 20 выведенными кадрами.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Название сцены</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">Без названия</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Игровой процесс</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Меню</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Ролик</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">Пик %d мс</string>
+    <string name="overlay_fps_log">Записывать FPS в файл</string>
+    <string name="overlay_fps_log_summary">Для тестировщиков: пока оверлей показан, для каждой игры и дня создаётся файл в Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Bei jedem Start fragen</string>
+    <string name="cth_android_kept">Android lief weiter.</string>
+    <string name="cth_trigger_adb">über adb</string>
+    <string name="cth_background_stopped">Beenden</string>
+    <string name="cth_system_exit">Systemende</string>
+    <string name="ct_openwrt_web">Weboberfläche öffnen</string>
+    <string name="ct_no_browser">Kein Browser installiert.</string>
+    <string name="ct_boot_menu_failed">Das Menü konnte beim letzten Start nicht angezeigt werden. Die gespeicherte Auswahl wurde verwendet.</string>
+    <string name="ct_boot_menu_setup">Schließ zuerst die Android-Einrichtung ab.</string>
+    <string name="ct_boot_menu_android_once">Starte nach dem Update einmal Android.</string>
+    <string name="ct_boot_menu_parental">Android muss starten, um die Kindersicherung zu prüfen.</string>
+    <string name="ct_boot_menu_storage">Beim letzten Start musste der Speicher geprüft werden.</string>
+</resources>

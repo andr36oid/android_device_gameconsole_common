@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ethernet_title">Ethernet</string>
+    <string name="ethernet_summary">USB Ethernet адаптер, утасны USB сүлжээ хуваалцах горим, USB модем</string>
+    <string name="ethernet_unavailable">Энэ хувилбарт Ethernet байхгүй</string>
+    <string name="ethernet_none_title">Юу ч залгаагүй</string>
+    <string name="ethernet_none_summary">USB Ethernet адаптер залгах эсвэл USB сүлжээ хуваалцах горимтой утас холбоно уу. iPhone дээр «Personal Hotspot»-ыг асаана уу.</string>
+    <string name="ethernet_iface_adapter">Утастай адаптер (%1$s)</string>
+    <string name="ethernet_iface_phone">Утас, USB сүлжээ хуваалцсан (%1$s)</string>
+    <string name="ethernet_iface_modem">USB үүрэн сүлжээний модем (%1$s)</string>
+    <string name="ethernet_status">Төлөв</string>
+    <string name="ethernet_status_connected">Холбогдсон</string>
+    <string name="ethernet_status_no_internet">Холбогдсон, интернэтгүй</string>
+    <string name="ethernet_status_connecting">Холбогдож байна</string>
+    <string name="ethernet_status_unplugged">Кабель салсан</string>
+    <string name="ethernet_status_phone_waiting">Утсыг хүлээж байна</string>
+    <string name="ethernet_status_modem_waiting">Үүрэн сүлжээг хүлээж байна</string>
+    <string name="ethernet_ip_address">IP хаяг</string>
+    <string name="ethernet_gateway">Гарц</string>
+    <string name="ethernet_dns">DNS сервер</string>
+    <string name="ethernet_mac">MAC хаяг</string>
+    <string name="ethernet_speed">Холболтын хурд</string>
+    <string name="ethernet_speed_value">%1$d Mbps</string>
+    <string name="ethernet_unknown">Боломжгүй</string>
+    <string name="ethernet_not_set">Тохируулаагүй</string>
+    <string name="ethernet_ip_settings">IP тохиргоо</string>
+    <string name="ethernet_ip_dhcp">DHCP</string>
+    <string name="ethernet_ip_static">Тогтмол</string>
+    <string name="ethernet_static_ip">Тогтмол IP хаяг</string>
+    <string name="ethernet_static_ip_hint">Жишээ нь 192.168.1.50/24</string>
+    <string name="ethernet_static_gateway">Тогтмол гарц</string>
+    <string name="ethernet_static_gateway_hint">Жишээ нь 192.168.1.1. Гарцгүй бол хоосон орхино.</string>
+    <string name="ethernet_static_dns">Тогтмол DNS сервер</string>
+    <string name="ethernet_static_dns_hint">Жишээ нь 1.1.1.1, 8.8.8.8</string>
+    <string name="ethernet_static_needs_ip">Эхлээд IP хаягийг тохируулна уу</string>
+    <string name="ethernet_invalid_ip">IPv4 хаяг оруулна уу. Хүсвэл /24 гэх мэт угтварын урт нэмнэ.</string>
+    <string name="ethernet_invalid_gateway">IPv4 хаяг оруулах эсвэл хоосон орхино уу</string>
+    <string name="ethernet_invalid_dns">IP хаягуудыг таслалаар тусгаарлаж оруулна уу</string>
+    <string name="ethernet_save_failed">IP тохиргоог өөрчилж чадсангүй</string>
+</resources>

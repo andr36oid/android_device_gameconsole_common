@@ -17,5 +17,6 @@ their owners.
 The sw-*.jpg pictures are not from the pack: they come from the Nintendo Switch
 EmulationStation theme that dArkOSen ships (es-theme-switch, Jetup13 fork,
 _art/artwork/), cropped from 600x600 to 16:9 and scaled to 854x480. They cover Ports,
-Doom, ScummVM and the systems the pack only has its default arcade cabinet for.
+Doom, ScummVM, Tools (sw-tools.jpg, from tools.jpg) and the systems the pack only has its
+default arcade cabinet for.
 scripts/gen-daijishou.py assigns them by platform id (OWN_ART).

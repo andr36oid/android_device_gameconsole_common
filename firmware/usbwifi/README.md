@@ -24,3 +24,8 @@ built-in Android search path), aic8800 reads `/vendor/firmware/<chip>/`.
 MediaTek (mt7601u/mt76x0/mt76x2u) and Ralink (rt2x00) firmware lives in
 `../mediatek` and `../ralink`, Realtek vendor drivers carry theirs inside
 the module.
+
+C11 adds the RTL8723BU Bluetooth-coexistence Wi-Fi variant and the signed
+wireless regulatory database. See ../USB-SUPPORT.md and the source/notices
+in LICENSES. The per-kernel ID and dependency lists are selected by
+A36_WIFI_KERNEL_LINE; a list entry alone is not physical adapter validation.

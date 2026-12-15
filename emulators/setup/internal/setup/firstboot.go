@@ -124,6 +124,10 @@ func hex64(value string) bool {
 	}
 	return true
 }
+
+// guestPartition: the game system's partition, called DARKOS on older cards.
+func guestPartition(name string) bool { return name == "LINUX" || name == "DARKOS" }
+
 func (s *Setup) preparedGuestReady(boot string) bool {
 	manifest := filepath.Join(boot, "andr36oid-darkosen.json")
 	if _, err := os.Lstat(manifest); os.IsNotExist(err) {
@@ -131,13 +135,13 @@ func (s *Setup) preparedGuestReady(boot string) bool {
 		// optional no-guest install merely because its JSON disappeared.
 		for _, line := range strings.Split(fsx.ReadTrim(filepath.Join(boot, "andr36oid-layout.txt")), "\n") {
 			f := strings.Fields(line)
-			if len(f) > 0 && f[0] == "DARKOS" {
+			if len(f) > 0 && guestPartition(f[0]) {
 				return false
 			}
 		}
 		if system, e := s.bootSystem(); e == nil {
 			part := strings.TrimSuffix(system, "p2") + "p14"
-			if keyValues(fsx.ReadTrim(filepath.Join(s.BlockSys, filepath.Base(part), "uevent")))["PARTNAME"] == "DARKOS" {
+			if guestPartition(keyValues(fsx.ReadTrim(filepath.Join(s.BlockSys, filepath.Base(part), "uevent")))["PARTNAME"]) {
 				return false
 			}
 		}
@@ -151,7 +155,7 @@ func (s *Setup) preparedGuestReady(boot string) bool {
 	part := disk + "p14"
 	out, err := s.R.Run(s.ErofsSupport, "partition-cached", manifest, disk, part, s.BlockSys, filepath.Join(s.SubsystemControl, "prepared/cache"), s.Props.Get("ro.build.version.incremental"), "-")
 	if err != nil {
-		s.Log("firstboot waits for validated DARKOS: %s", out)
+		s.Log("firstboot waits for validated LINUX partition: %s", out)
 		return false
 	}
 	info := keyValues(out)
@@ -182,7 +186,7 @@ func (s *Setup) FirstBootRecord() {
 	}
 	err := s.withFirstBoot(func(boot string) error {
 		if !s.preparedGuestReady(boot) {
-			return errors.New("required in-wizard DARKOS setup is not complete")
+			return errors.New("required in-wizard game system setup is not complete")
 		}
 		layout := "legacy"
 		marker := filepath.Join(boot, "andr36oid-layout.txt")
@@ -215,4 +219,12 @@ func (s *Setup) FirstBootRecord() {
 		return
 	}
 	_ = s.Props.Set("sys.andr36oid.firstboot.done", "1")
+	// The native early-start gate cannot read /data before firstresize. Mirror
+	// confirmed completion onto /metadata, tied to the data filesystem UUID and
+	// this build. A new/wiped filesystem or build invalidates that certificate.
+	if sys.Exists("/system/bin/andr36oid-direct") {
+		if _, err := s.R.Run("/system/bin/andr36oid-direct", "certify"); err != nil {
+			s.Log("direct-start completion certificate deferred: %v", err)
+		}
+	}
 }

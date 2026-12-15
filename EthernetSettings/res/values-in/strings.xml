@@ -15,7 +15,7 @@
     <string name="ethernet_status">Status</string>
     <string name="ethernet_status_connected">Terhubung</string>
     <string name="ethernet_status_no_internet">Terhubung, tanpa internet</string>
-    <string name="ethernet_status_connecting">Menghubungkan…</string>
+    <string name="ethernet_status_connecting">Menghubungkan</string>
     <string name="ethernet_status_unplugged">Kabel tidak tercolok</string>
     <string name="ethernet_status_phone_waiting">Menunggu ponsel</string>
     <string name="ethernet_status_modem_waiting">Menunggu jaringan seluler</string>

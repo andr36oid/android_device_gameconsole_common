@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_current">Ток зарядки</string>
+    <string name="cx_deep">Глубокий сон</string>
+    <string name="cx_capacity">Измерение ёмкости</string>
+    <string name="cx_health">Состояние батареи</string>
+    <string name="cx_not_measured">Нет замера</string>
+    <string name="cx_measuring">Измерение</string>
+    <string name="cx_waiting">Сначала зарядите</string>
+    <string name="cx_failed">Прервано</string>
+    <string name="cx_health_worn">%1$d %% - изношена, скоро замените</string>
+</resources>

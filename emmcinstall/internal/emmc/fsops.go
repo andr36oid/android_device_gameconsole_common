@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -32,10 +33,18 @@ type fsOps struct {
 }
 
 func (c *Config) fsops() *fsOps {
+	ops := fsOps{mount: loopMount, mkfs: loopMkfs, unmountVol: smUnmount, used: usedBytes}
 	if c.fs != nil {
-		return c.fs
+		ops = *c.fs
 	}
-	return &fsOps{mount: loopMount, mkfs: loopMkfs, unmountVol: smUnmount, used: usedBytes}
+	mount := ops.mount
+	ops.mount = func(c *Config, dev string, s span, fstype string, rw bool, fn func(string) error) error {
+		if dev == c.EmmcDev && fstype == "vfat" && c.BootLock != "" {
+			return withBootLock(c.BootLock, 30*time.Second, func() error { return mount(c, dev, s, fstype, rw, fn) })
+		}
+		return mount(c, dev, s, fstype, rw, fn)
+	}
+	return &ops
 }
 
 // Loop devices (linux/loop.h)
@@ -114,9 +123,10 @@ func (c *Config) withLoop(dev string, s span, rw bool, fn func(loop string) erro
 			err = fmt.Errorf("loop device %s doesn't let go: %w", path, cerr)
 		}
 	}()
-	info := loopInfo64{Offset: uint64(s.off()), SizeLimit: uint64(s.n())}
+	info := loopInfo64{Offset: uint64(s.off()), SizeLimit: uint64(s.n()), Flags: 4} // AUTOCLEAR after a killed helper
+
 	if !rw {
-		info.Flags = loFlagsReadOnly
+		info.Flags |= loFlagsReadOnly
 	}
 	if err := ioctl(lf.Fd(), loopSetStatus64, uintptr(unsafe.Pointer(&info))); err != nil {
 		return fmt.Errorf("loop device %s: %w", path, err)
@@ -136,7 +146,7 @@ func (c *Config) withLoop(dev string, s span, rw bool, fn func(loop string) erro
 
 func loopMount(c *Config, dev string, s span, fstype string, rw bool, fn func(dir string) error) error {
 	return c.withLoop(dev, s, rw, func(loop string) error {
-		dir := c.BootMnt + ".fs"
+		dir := c.BootMnt + "-boot"
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			return err
 		}
@@ -145,6 +155,12 @@ func loopMount(c *Config, dev string, s span, fstype string, rw bool, fn func(di
 			flags |= syscall.MS_RDONLY
 		}
 		data := ""
+		if !rw && fstype == "ext4" {
+			data = "noload"
+		}
+		if !rw && fstype == "f2fs" {
+			data = "norecovery"
+		}
 		if fstype == "vfat" || fstype == "exfat" {
 			data = "utf8"
 		}
@@ -188,7 +204,9 @@ func smUnmount(c *Config, majMin string) error {
 // writeBootFile writes a small file on a FAT folder and reads it back.
 func writeBootFile(dir, name, content string) error {
 	path := filepath.Join(dir, name)
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644)
+	tmp := path + ".new"
+	defer os.Remove(tmp)
+	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644)
 	if err != nil {
 		return err
 	}
@@ -200,6 +218,9 @@ func writeBootFile(dir, name, content string) error {
 		err = cerr
 	}
 	if err != nil {
+		return err
+	}
+	if err := os.Rename(tmp, path); err != nil {
 		return err
 	}
 	if err := syncDir(dir); err != nil {

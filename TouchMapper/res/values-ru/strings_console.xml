@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_touch">Сенсорное управление</string>
+    <string name="cx_profile">Профиль приложения</string>
+    <string name="cx_choose_app">Выберите приложение</string>
+    <plurals name="cx_profiles">
+        <item quantity="one">%d профиль</item>
+        <item quantity="few">%d профиля</item>
+        <item quantity="many">%d профилей</item>
+        <item quantity="other">%d профиля</item>
+    </plurals>
+    <string name="cx_none">Нет</string>
+</resources>

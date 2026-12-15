@@ -29,12 +29,15 @@ import java.util.Map;
 public class FreeSpaceFragment extends PreferenceFragment {
 
     private static final String TAG = "StorageCare";
-    private static final int MAX_FOLDERS = 8;
+    /** Every system folder, biggest first: "card space by system" (owner pick 2026-12-13). */
+    private static final int MAX_FOLDERS = 200;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private Helper.Runner mRunner;
     private PreferenceCategory mSpace, mHealth, mFound, mFolders;
-    private Preference mScan, mRemove;
+    private PreferenceCategory mQuickCleanup;
+    private Preference mScan, mRemove, mShrink;
+    private boolean mClearingCaches;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -46,11 +49,20 @@ public class FreeSpaceFragment extends PreferenceFragment {
         mFolders = (PreferenceCategory) findPreference("folders");
         mScan = findPreference("scan");
         mRemove = findPreference("remove");
+        mQuickCleanup = (PreferenceCategory) findPreference("quick_cleanup");
         mRunner = new Helper.Runner(mHandler, new Helper.Runner.Listener() {
             @Override
             public void onProgress(String status) {
                 if (!isAdded()) return;
                 mScan.setEnabled(false);
+                mShrink.setEnabled(false);
+                mQuickCleanup.setEnabled(false);
+                final String[] w = status.split(" ");
+                if (w.length == 3 && w[1].startsWith("shrink_")) {
+                    mShrink.setSummary(getString(w[1].equals("shrink_pack")
+                            ? R.string.shrink_packing : R.string.shrink_checking, w[2]));
+                    return;
+                }
                 mScan.setSummary(Texts.progress(getActivity(), status));
             }
 
@@ -64,22 +76,33 @@ public class FreeSpaceFragment extends PreferenceFragment {
             startScan();
             return true;
         });
+        mShrink = findPreference("shrink");
+        mShrink.setOnPreferenceClickListener(p -> {
+            if (!mRunner.active() && !mRunner.start(Helper.DISCS_REQUEST)) {
+                Toast.makeText(getActivity(), R.string.busy, Toast.LENGTH_SHORT).show();
+            }
+            return true;
+        });
         mRemove.setOnPreferenceClickListener(p -> {
             confirmRemove();
             return true;
         });
+        quickCleanup("clear-updates", R.string.cleanup_updates_confirm);
+        quickCleanup("clear-caches", R.string.confirm_caches);
+        quickCleanup("clear-leftovers", R.string.cleanup_leftovers_confirm);
+        quickCleanup("clear-shaders", R.string.cleanup_shaders_confirm);
         for (String key : new String[] {Prefs.KEEP_STATES, Prefs.KEEP_BACKUPS, Prefs.DUPS}) {
             findPreference(key).setOnPreferenceChangeListener((p, v) -> {
                 // the old scan used the old numbers
                 mHandler.post(() -> {
-                    Picks.clear();
+                    Prefs.afterChange(getActivity(),key);
                     refresh();
                 });
                 return true;
             });
         }
         findPreference(Prefs.WARN).setOnPreferenceChangeListener((p, v) -> {
-            mHandler.post(() -> Checks.schedule(getActivity()));
+            mHandler.post(() -> Prefs.afterChange(getActivity(),Prefs.WARN));
             return true;
         });
     }
@@ -105,10 +128,33 @@ public class FreeSpaceFragment extends PreferenceFragment {
         showHealth(c);
         showFound(c);
         showFolders(c);
+        mQuickCleanup.setEnabled(!mRunner.active() && !mClearingCaches);
         if (!mRunner.active()) {
             mScan.setEnabled(true);
+            mShrink.setEnabled(true);
+            mShrink.setSummary(R.string.shrink_summary);
             mScan.setSummary(Picks.scan == null ? R.string.scan_summary : R.string.scan_again_summary);
         }
+    }
+
+    private void quickCleanup(String action, int message) {
+        findPreference(action).setOnPreferenceClickListener(p -> {
+            if (mRunner.active() || mClearingCaches) return true;
+            new AlertDialog.Builder(getActivity())
+                    .setTitle(p.getTitle())
+                    .setMessage(message)
+                    .setPositiveButton(R.string.confirm_remove, (dialog, button) -> {
+                        if ("clear-caches".equals(action)) {
+                            clearCaches(null, true);
+                        } else if (!mRunner.start("action=" + action + "\n")) {
+                            Toast.makeText(getActivity(), R.string.busy, Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                    .getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
+            return true;
+        });
     }
 
     private void showSpace(Context c) {
@@ -263,7 +309,7 @@ public class FreeSpaceFragment extends PreferenceFragment {
     private void remove() {
         final List<Scan.Item> items = Picks.pickedItems();
         if (items.isEmpty()) {
-            clearCaches(null);
+            clearCaches(null, Picks.caches);
             return;
         }
         if (!Helper.writeDeleteList(items) || !mRunner.start(Helper.deleteRequest(getActivity()))) {
@@ -272,8 +318,55 @@ public class FreeSpaceFragment extends PreferenceFragment {
         }
     }
 
+    private void chooseDisc() {
+        final Context c = getActivity();
+        final List<String[]> discs = Helper.discs();
+        if (discs.isEmpty()) {
+            Toast.makeText(c, R.string.shrink_none, Toast.LENGTH_LONG).show();
+            return;
+        }
+        final String[] rows = new String[discs.size()];
+        for (int i = 0; i < rows.length; i++) {
+            rows[i] = getString(R.string.group_title_size, discs.get(i)[1],
+                    Texts.size(c, Long.parseLong(discs.get(i)[0])));
+        }
+        new AlertDialog.Builder(c)
+                .setTitle(R.string.shrink_title)
+                .setItems(rows, (d, i) -> new AlertDialog.Builder(c)
+                        .setTitle(discs.get(i)[1])
+                        .setMessage(R.string.shrink_confirm)
+                        .setPositiveButton(R.string.shrink_start, (e, w) -> {
+                            if (!mRunner.start(Helper.shrinkRequest(discs.get(i)[1]))) {
+                                Toast.makeText(c, R.string.busy, Toast.LENGTH_SHORT).show();
+                            }
+                        })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     private void finished(String status) {
         final String[] w = status.split(" ");
+        if (status.startsWith("done discs")) {
+            refresh();
+            chooseDisc();
+            return;
+        }
+        if (status.startsWith("done shrink") && w.length == 4 || status.startsWith("error shrink_")) {
+            final Context c = getActivity();
+            refresh();
+            new AlertDialog.Builder(c)
+                    .setTitle(R.string.shrink_title)
+                    .setMessage(w.length == 4 ? getString(R.string.shrink_done,
+                            Texts.size(c, Long.parseLong(w[2])), Texts.size(c, Long.parseLong(w[3])))
+                            : getString(status.endsWith("_check") ? R.string.shrink_failed_check
+                            : status.endsWith("_small") ? R.string.shrink_failed_small
+                            : R.string.shrink_failed_pack))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        }
         if (status.startsWith("done scan")) {
             Picks.take(Helper.scan());
             Picks.cacheBytes = -1;
@@ -281,7 +374,13 @@ public class FreeSpaceFragment extends PreferenceFragment {
             return;
         }
         if (status.startsWith("done delete") && w.length >= 6) {
-            clearCaches(w);
+            clearCaches(w, Picks.caches);
+            return;
+        }
+        if (status.startsWith("done cleanup")) {
+            Toast.makeText(getActivity(), R.string.cleanup_done, Toast.LENGTH_SHORT).show();
+            Picks.clear();
+            refresh();
             return;
         }
         if (status.startsWith("done health")) {
@@ -294,12 +393,14 @@ public class FreeSpaceFragment extends PreferenceFragment {
     }
 
     /** Clears the app caches if picked, then shows what was done and scans again. */
-    private void clearCaches(String[] deleteStatus) {
+    private void clearCaches(String[] deleteStatus, boolean clearCaches) {
         final Context app = getActivity().getApplicationContext();
-        if (!Picks.caches) {
-            done(deleteStatus, 0);
+        if (!clearCaches) {
+            done(deleteStatus, 0, false);
             return;
         }
+        mClearingCaches = true;
+        mQuickCleanup.setEnabled(false);
         final long before = Volumes.internal()[0];
         try {
             app.getPackageManager().freeStorageAndNotify(null, Long.MAX_VALUE,
@@ -307,16 +408,17 @@ public class FreeSpaceFragment extends PreferenceFragment {
                         @Override
                         public void onRemoveCompleted(String pkg, boolean succeeded) {
                             final long freed = Math.max(0, Volumes.internal()[0] - before);
-                            mHandler.post(() -> done(deleteStatus, freed));
+                            mHandler.post(() -> done(deleteStatus, freed, true));
                         }
                     });
         } catch (RuntimeException e) {
             Log.w(TAG, "clearing caches", e);
-            done(deleteStatus, 0);
+            done(deleteStatus, 0, true);
         }
     }
 
-    private void done(String[] w, long cacheFreed) {
+    private void done(String[] w, long cacheFreed, boolean clearedCaches) {
+        mClearingCaches = false;
         if (!isAdded()) return;
         final Context c = getActivity();
         long files = 0, bytes = 0, failed = 0, refused = 0;
@@ -332,7 +434,7 @@ public class FreeSpaceFragment extends PreferenceFragment {
         }
         final StringBuilder msg = new StringBuilder(getString(R.string.result_removed, files,
                 Texts.size(c, bytes)));
-        if (Picks.caches) {
+        if (clearedCaches) {
             msg.append("\n").append(getString(R.string.result_caches, Texts.size(c, cacheFreed)));
         }
         if (failed + refused > 0) {

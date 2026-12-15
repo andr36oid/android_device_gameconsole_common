@@ -21,10 +21,10 @@
     <string name="scan_title">Szukaj plików do usunięcia</string>
     <string name="scan_summary">Nic nie zostanie usunięte, dopóki tego nie wybierzesz i nie potwierdzisz. Na pełnej karcie trwa to do minuty.</string>
     <string name="scan_again_summary">Szukaj ponownie</string>
-    <string name="scan_running">Szukanie…</string>
-    <string name="scan_running_files">Przejrzane pliki: %1$s…</string>
-    <string name="scan_running_dups">Porównywanie ROM-ów o tym samym rozmiarze…</string>
-    <string name="delete_running">Usuwanie %1$s z %2$s…</string>
+    <string name="scan_running">Szukanie</string>
+    <string name="scan_running_files">Przejrzane pliki: %1$s</string>
+    <string name="scan_running_dups">Porównywanie ROM-ów o tym samym rozmiarze</string>
+    <string name="delete_running">Usuwanie %1$s z %2$s</string>
     <string name="busy">Trwa inne zadanie, spróbuj ponownie za chwilę</string>
     <string name="failed">To nie zadziałało (%1$s)</string>
     <string name="cat_found">Można usunąć</string>
@@ -58,7 +58,6 @@
     <string name="pick_none">Odznacz wszystkie</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Taki sam jak %1$s</string>
-    <string name="cat_folders">Największe foldery na EASYROMS</string>
     <string name="folder_summary">%1$s, pliki: %2$d</string>
     <string name="confirm_title">Usunąć na zawsze?</string>
     <string name="confirm_files">Pliki i foldery (%1$d, %2$s) zostaną usunięte. Tego nie da się cofnąć.</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">Zmniejsz gry PSP</string>
+    <string name="shrink_summary">Kompresuje obrazy płyt (ISO do CSO). Zapisy zostają.</string>
+    <string name="shrink_none">Na EASYROMS nie ma obrazów płyt PSP, które dałoby się zmniejszyć</string>
+    <string name="shrink_confirm">To trwa kilka minut i potrzebuje wolnego miejsca na mniejszą kopię. Oryginał zostanie usunięty dopiero po rozpakowaniu kopii i sprawdzeniu, że jest identyczna co do bajta. Trzymaj konsolę na ładowarce i w tym czasie nie graj.</string>
+    <string name="shrink_start">Zmniejsz</string>
+    <string name="shrink_packing">Kompresja, %1$s %%</string>
+    <string name="shrink_checking">Porównywanie z oryginałem, %1$s %%</string>
+    <string name="shrink_done">Przed: %1$s, teraz: %2$s</string>
+    <string name="shrink_failed_pack">Za mało wolnego miejsca albo problem z kartą. Gra została bez zmian.</string>
+    <string name="shrink_failed_check">Kopia nie była taka sama jak oryginał. Gra została bez zmian.</string>
+    <string name="shrink_failed_small">Ta gra prawie się nie zmniejsza. Została bez zmian.</string>
+    <string name="group_broken">Uszkodzone gry</string>
+    <string name="about_broken">Te pliki są ucięte, puste albo brakuje w nich części, zwykle po przerwanym kopiowaniu lub pobieraniu. Skopiuj je na kartę jeszcze raz albo usuń.</string>
+    <string name="cat_folders">Miejsce według systemu na EASYROMS</string>
 </resources>

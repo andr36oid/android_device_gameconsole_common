@@ -102,7 +102,7 @@
     <string name="game_turbo_title">Game Turbo（游戏时最高时钟频率）</string>
     <string name="game_turbo_summary">游戏位于前台时，保持 CPU（1296 MHz）、GPU（520 MHz）和内存的标准时钟频率。游戏时会消耗更多电量。之后会恢复之前的限制和正常调速器。明确指定的应用配置优先。不启用超频。</string>
     <string name="game_affinity_title">将游戏固定到专用核心</string>
-    <string name="game_affinity_summary">实验性功能：让 RetroArch 或 PPSSPP 使用核心 2–3，让后台工作和选定的设备中断使用核心 0–1，然后恢复原状。四个核心完全相同；任何收益都来自更少的争用，效果并不确定。</string>
+    <string name="game_affinity_summary">实验性功能：让 RetroArch 或 PPSSPP 使用核心 2-3，让后台工作和选定的设备中断使用核心 0-1，然后恢复原状。四个核心完全相同；任何收益都来自更少的争用，效果并不确定。</string>
     <string name="perf_subtitle">主机运行游戏的方式</string>
     <string name="perf_hint">PS1、N64 和 PSP 在“性能”模式下运行效果最佳。</string>
     <string name="perf_mode_saver_tag">更长的电池续航。适合 8 位和 16 位游戏。</string>

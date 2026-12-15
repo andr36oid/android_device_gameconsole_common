@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_light">Statuslicht</string>
+    <string name="cx_hardware">Hardware</string>
+    <string name="cx_follow">Wie im Akkubetrieb</string>
+    <string name="cx_keep">Wie im Betrieb</string>
+    <string name="cx_custom">Eigene Farben</string>
+    <string name="cx_battery">Akkufarben</string>
+    <string name="cx_charge_full">Laden / voll</string>
+</resources>

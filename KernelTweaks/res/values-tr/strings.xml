@@ -59,8 +59,8 @@
     <string name="kt_restart_later">Sonra</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · değiştirildi, normalde <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - değiştirildi, normalde <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Bu konsolda kullanılamıyor</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Ayarlanamadı, hâlâ <xliff:g id="value">%1$s</xliff:g></string>
@@ -81,7 +81,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Sistem ayarı: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Açılış seçeneği: <xliff:g id="option">%1$s</xliff:g> (yeniden başlattıktan sonra geçerli olur)</string>
-    <string name="kt_working">Uygulanıyor…</string>
+    <string name="kt_working">Uygulanıyor</string>
 
     <!-- Values -->
     <string name="kt_on">Açık</string>
@@ -405,7 +405,25 @@
     <string name="kt_no_radios">Açılışta radyoları devre dışı bırak</string>
     <string name="kt_no_radios_what">Açık, yeniden başlattıktan sonra USB adaptörler dahil Wi-Fi ve Bluetooth sürücülerinin yüklenmesini engeller. Varsayılan kapalıdır.</string>
     <string name="kt_no_radios_why">Radyoları kullanmamak veya paylaşılan USB bağlantı noktasını boşaltmak için kullanın. Açıkken Wi-Fi ve Bluetooth kullanılamaz. Değişiklik yeniden başlatma gerektirir.</string>
+    <string name="kt_ui_vulkan">Arayüzü Vulkan ile çiz</string>
+    <string name="kt_ui_vulkan_what">Menüler, durum çubuğu ve uygulamaların ekranları OpenGL yerine Vulkan ile çizilir. Oyunlar ve emülatörler değişmez, kendileri seçer.</string>
+    <string name="kt_ui_vulkan_why">Kaydırma ve animasyonlar daha akıcı olabilir. Daha fazla bellek kullanır, bu yüzden belleği az olan konsolda arka plandaki uygulamalar daha erken kapatılabilir. Arayüz titrerse veya uygulamalar daha sık kapanırsa kapat.</string>
+    <string name="kt_ui_vulkan_confirm">Sistem arayüzü şimdi yeniden başlar: ekran bir an kararır ve geri gelir. Açık uygulamalar yeniden başlatılana kadar eski şekilde çizer, konsol yeniden başlatıldıktan sonra her şey yeni şekli kullanır.\n\nVulkan ile çizim daha fazla bellek kullanır.</string>
     <string name="kt_app_compile">Şarj olurken uygulamaları hızlandır</string>
     <string name="kt_app_compile_what">Konsol şarj cihazında boşta dururken kullandığınız uygulamaları hazırlar, böylece daha hızlı açılırlar. Bu işlem birkaç dakika sürer ve yaklaşık günde bir kez yapılır.</string>
     <string name="kt_app_compile_why">Uygulamalar üçte bir oranına kadar daha hızlı açılır. Konsol şarj olurken meşgul oluyor veya ısınıyorsa kapatın.</string>
+    <string name="kt_gpu_poll">Grafik hızını kontrol et</string>
+    <string name="kt_gpu_poll_what">Grafik çipi yükünü ne sıklıkta kontrol edip daha yüksek veya düşük hız seçtiği.</string>
+    <string name="kt_gpu_poll_why">Daha kısa süre, sakin bir sahne yoğunlaştığında grafik çipinin tam hıza daha çabuk çıkmasını sağlar; o anda daha az yavaş kare olur. İşlemci süresinin çok azını kullanır. Performans profili grafik çipini tam hızda tutarken hiçbir şeyi değiştirmez.</string>
+    <string name="kt_boot_ram_oc">Başlangıçta daha hızlı bellek</string>
+    <string name="kt_boot_ram_oc_summary">Android başlayana kadar belleği 928 MHz hızında çalıştırır, yaklaşık 3 saniye daha erken başlar. Bir sonraki açılıştan itibaren geçerli.</string>
+    <string name="kt_boot_ram_oc_failed">Bununla başlatma tamamlanmadığı için kapatıldı. Buradan tekrar deneyebilirsin.</string>
+    <string name="kt_boot_ram_oc_warning">Her konsol bu bellek hızını kaldıramaz: başlarken çökebilir ve veriler bozulabilir. Başlatma tamamlanmazsa konsol bunu kendi kendine kapatır.</string>
+    <string name="kt_spk_amp">Hoparlör amplifikatörü</string>
+    <string name="kt_spk_amp_auto">Konsol dosyalarına göre</string>
+    <string name="kt_spk_amp_builtin">Dahili</string>
+    <string name="kt_spk_amp_external">Harici</string>
+    <string name="kt_spk_amp_what">Hoparlörü hangi amplifikatörün çalıştırdığı: ses çipinin içindeki mi, yoksa kart üzerindeki ayrı bir amplifikatör mü.</string>
+    <string name="kt_spk_amp_why">Aynı görünen klon kartlar burada farklı olabilir. Kulaklıklar çalışıyor ama hoparlör sessiz kalıyor ve yukarıdaki iki kulaklık ayarı da işe yaramıyorsa diğer amplifikatörü dene. Bir sonraki sesle birlikte geçerli olur.</string>
+    <string name="kt_axis_flipped">Ters</string>
 </resources>

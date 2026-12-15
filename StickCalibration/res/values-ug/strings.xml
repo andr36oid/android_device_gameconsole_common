@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="cal_title">تاياقچىلارنى توغرىلا</string>
+    <string name="cal_summary">ئۆزلۈكىدىن يۆتكىلىدىغان ياكى گىرۋەككە يەتمەيدىغان تاياقچىلار ئۈچۈن</string>
+    <string name="cal_left">سول تاياقچە</string>
+    <string name="cal_right">ئوڭ تاياقچە</string>
+    <string name="cal_status_factory">زاۋۇت تەڭشىكى ئىشلىتىلىۋاتىدۇ</string>
+    <string name="cal_status_calibrated">توغرىلانغان</string>
+    <string name="cal_status_unsupported">بۇ سىستېمىنىڭ تاياقچە قوزغاتقۇچىنى توغرىلىغىلى بولمايدۇ</string>
+    <string name="cal_deadzone">ئىنكاسسىز رايون: <xliff:g id="percent">%1$d</xliff:g> %%</string>
+    <string name="cal_hint_idle">A  توغرىلا     X  زاۋۇت تەڭشىكى     ◀ ▶  ئىنكاسسىز رايون     B  قايت</string>
+    <string name="cal_hint_idle_factory">A  توغرىلا     B  قايت</string>
+    <string name="cal_hint_back">B  قايت</string>
+    <string name="cal_hint_capture">A  تامام     B  ۋاز كەچ</string>
+    <string name="cal_step_circles">ئىككى تاياقچىنى گىرۋەككە يەتكۈزۈپ، ئاستا تولۇق چەمبەر سىزىڭ. ھەربىرىنى ئۈچ قېتىم ئايلاندۇرۇڭ.</string>
+    <string name="cal_step_release">ئاندىن ئىككى تاياقچىنى قويۇۋېتىپ، A نى بېسىڭ.</string>
+    <string name="cal_directions">4 يۆنىلىشنىڭ <xliff:g id="done">%1$d</xliff:g> ى</string>
+    <string name="cal_directions_done">بارلىق يۆنىلىشكە يەتتى</string>
+    <string name="cal_measuring">ئوتتۇرا نۇقتا ئۆلچىنىۋاتىدۇ، تاياقچىلارغا تەگمەڭ</string>
+    <string name="cal_saved">ساقلاندى. ئويۇنلار ۋە ئەپلەر ئەمدى يېڭى قىممەتنى ئىشلىتىدۇ.</string>
+    <string name="cal_not_applied">ساقلاندى، ئەمما قوزغاتقۇچ قوبۇل قىلمىدى. ئۈسكۈنىنى قايتا قوزغىتىپ تەكشۈرۈڭ.</string>
+    <string name="cal_left_short">سول تاياقچە ھەر يۆنىلىشتە گىرۋەككە يەتمىدى. ئايلاندۇرۇشنى داۋاملاشتۇرۇپ، ئاندىن قويۇۋېتىپ A نى بېسىڭ.</string>
+    <string name="cal_right_short">ئوڭ تاياقچە ھەر يۆنىلىشتە گىرۋەككە يەتمىدى. ئايلاندۇرۇشنى داۋاملاشتۇرۇپ، ئاندىن قويۇۋېتىپ A نى بېسىڭ.</string>
+    <string name="cal_not_still">ئوتتۇرا نۇقتا ئۆلچىنىۋاتقاندا بىر تاياقچە مىدىرلىدى. ئىككىسىنى قويۇۋېتىپ A نى قايتا بېسىڭ.</string>
+    <string name="cal_reset_confirm">زاۋۇت تەڭشىكىگە قايتىش ئۈچۈن X نى يەنە بېسىڭ</string>
+    <string name="cal_reset_done">زاۋۇت تەڭشىكىگە قايتتى</string>
+    <string name="cal_deadzone_needs_cal">ئىنكاسسىز رايوننى ئۆزگەرتىش ئۈچۈن ئالدى بىلەن توغرىلاڭ</string>
+</resources>

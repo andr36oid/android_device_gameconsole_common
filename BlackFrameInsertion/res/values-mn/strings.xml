@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bfi_title">Хар кадр оруулах (туршилтын, гүйцэтгэл буурч магадгүй)</string>
+    <string name="bfi_summary">Хөдөлгөөнийг тодруулахын тулд кадруудын дундуур хар кадр оруулна</string>
+    <string name="bfi_switch">Хар кадр оруулах</string>
+    <string name="bfi_switch_on">Асаалттай. Дэлгэц бараантаж, анивчиж магадгүй.</string>
+    <string name="bfi_switch_off">Унтраалттай</string>
+    <string name="bfi_about">Хуучны CRT дэлгэц шиг энгийн кадруудын завсар хар кадр харуулна. Хөдөлгөөн тодрох боловч дэлгэц бараантаж, анивчиж магадгүй. Сэргээх давтамж дор хаяж 100 Hz байх ёстой. Үүнээс буурахад болон консолоо дахин асаахад идэвхгүй болно. Дэлгэц унтарвал түр зогсоно.</string>
+    <string name="bfi_normal_frames">Дараалсан энгийн кадр</string>
+    <string name="bfi_black_frames">Дараалсан хар кадр</string>
+    <string name="bfi_pattern_hint">Нэг энгийн, нэг хар кадрыг туршсан. Хар кадр олшроход дэлгэц илүү бараантаж, анивчина.</string>
+    <string name="bfi_fps_hint">Зөвлөгөө: 60 fps тоглоомд 120 Hz, нэг энгийн, нэг хар кадр хамгийн сайн таарна. Тоглоомын кадр бүрд яг нэг энгийн кадр оногдоно.</string>
+    <string name="bfi_warning_title">Анивчдаг дүрс</string>
+    <string name="bfi_warning">Хар кадр оруулахад дэлгэц бүхлээрээ секундэд олон удаа анивчина. Анивчсан гэрлээс болж таталт өгдөг эсвэл толгой өвддөг бол бүү ашиглаарай. Бие тавгүйтвэл даруй зогсооно уу.\n\nДэлгэц бараантаж, зарим самбарт анивчилт, дүрсний мөр үлддэг. Тоглоом удааширч магадгүй.</string>
+    <string name="bfi_warning_ok">Асаах</string>
+    <string name="bfi_low_rate">Дор хаяж 100 Hz хэрэгтэй. Эхлээд «Дэлгэц > Сэргээх дээд давтамж»-ийг нэмнэ үү.</string>
+    <string name="bfi_credit">PakoVM-ийн BFI дээр суурилсан (github.com/pakovm-git/BFI), MIT лицензтэй</string>
+</resources>

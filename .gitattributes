@@ -1,3 +1,8 @@
 *.apk filter=lfs diff=lfs merge=lfs -text
 emulators/libretro/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 mali/g7p1/**/*.so filter=lfs diff=lfs merge=lfs -text
+gnu/*.tar.xz filter=lfs diff=lfs merge=lfs -text
+PocketNative/toolchain/**/*.so* filter=lfs diff=lfs merge=lfs -text
+PocketNative/toolchain/clang filter=lfs diff=lfs merge=lfs -text
+PocketNative/toolchain/ld.lld filter=lfs diff=lfs merge=lfs -text
+PocketNative/toolchain/3dsrecomp filter=lfs diff=lfs merge=lfs -text

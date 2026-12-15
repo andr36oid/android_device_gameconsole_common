@@ -93,6 +93,7 @@ final class BrightnessRules {
                                 .putBoolean("suppressed", record.suppressed);
                     }
                     boolean saved = edit.commit();
+                    android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
                     if (saved && record == null) invalidJournal = false;
                     return saved;
                 } catch (RuntimeException e) {

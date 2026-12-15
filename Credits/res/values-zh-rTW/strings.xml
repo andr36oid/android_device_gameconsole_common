@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="credits_title">致謝</string>
+    <string name="credits_tagline">適用於 RK3326 的 Android 11</string>
+    <string name="credits_team">團隊</string>
+    <string name="credits_role_port">最初的移植工作</string>
+    <string name="credits_role_ux">使用者體驗與裝置支援</string>
+    <string name="credits_role_clones">相容機型支援</string>
+    <string name="credits_role_legend">審查與回饋，傳奇人物</string>
+    <string name="credits_role_beta">測試版回饋</string>
+    <string name="credits_on_youtube">YouTube 頻道</string>
+    <string name="credits_based_on">本專案採用了以下前人作品</string>
+    <string name="credits_djparentx">來自 dArkOSen 的 Linux 5.10 核心</string>
+    <string name="credits_lineageos">自由且開放原始碼的 Android ROM</string>
+    <string name="credits_android">由 Google 開發</string>
+    <string name="credits_bfi">插入黑畫面，由 PakoVM 開發</string>
+    <string name="credits_r36tuner">GPU 和記憶體超頻，由 zenmode-adri 開發</string>
+    <string name="credits_dpadplayer">Music 應用程式，由 jbriones95 開發</string>
+    <string name="credits_yabasanshiro">Saturn 模擬器，由 pirry 和 devMiyax 開發</string>
+    <string name="credits_azahar">3DS 模擬器，由 Azahar 團隊開發，延續 Citra</string>
+    <string name="credits_pocketnative">將 3DS 遊戲重新編譯後在主機上原生執行，作者 whovian64</string>
+    <string name="credits_deadstation">以 PPSSPP 為基礎的 PSP 模擬器，由 tyrannotorus 開發</string>
+    <string name="credits_deadcast">以 Flycast 為基礎的 Dreamcast 模擬器，由 tyrannotorus 開發</string>
+    <string name="credits_gammaos">點子與靈感來自 TheGammaSqueeze</string>
+    <string name="credits_fpsmeter">效能資訊浮層的遊戲 FPS 測量方式，來自 rdevz-ph</string>
+    <string name="credits_example_music">範例音樂作者</string>
+    <string name="credits_now_playing">正在播放：%2$s 的《%1$s》</string>
+</resources>

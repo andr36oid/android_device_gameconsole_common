@@ -38,7 +38,6 @@
     <string name="measure_summary">Descubre quanto a bateria realmente guarda: uma carga completa e depois jogue até o console desligar</string>
     <string name="measure_how">Isso descobre quanta carga a bateria realmente guarda, para a porcentagem ficar mais precisa.\n\n1. Carregue até o console dizer que está cheio.\n2. Desconecte e use o console normalmente até ele desligar sozinho. Suspensão e reinícios são tranquilos, mas não carregue no meio do caminho.\n3. Carregue e ligue de novo. O resultado aparece aqui.\n\nUma notificação mostra quanto falta.</string>
     <string name="measure_start">Iniciar</string>
-    <string name="measure_limit_on">O limite de carga está ativado, então a bateria nunca fica cheia. Desative o limite de carga primeiro.</string>
     <string name="measure_charge">Aguardando: carregue até cheio e depois desconecte</string>
     <string name="measure_unplug">Cheio. Desconecte o carregador para começar</string>
     <string name="measure_running"><xliff:g id="mah">%1$d</xliff:g> mAh usados até agora. Continue até o console desligar.</string>
@@ -74,10 +73,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Cuidados com a bateria</string>
-    <string name="limit_setting">Limite de carga</string>
-    <string name="limit_off">Desativado, carregar até 100%</string>
-    <string name="limit_choice">Parar em <xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="limit_summary_off">Desativado. Se o console fica conectado ao carregador, um limite ajuda a bateria a durar mais anos.</string>
-    <string name="limit_summary">Para de carregar em <xliff:g id="limit">%1$d</xliff:g>%% e recomeça em <xliff:g id="resume">%2$d</xliff:g>%%. Nesse intervalo, o console usa a energia do carregador. Desative o limite antes de uma viagem longa para carregar totalmente a bateria.</string>
-    <string name="status_limit_hold">Conectado, mantido no limite de carga</string>
 </resources>

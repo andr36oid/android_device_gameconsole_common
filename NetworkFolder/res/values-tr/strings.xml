@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Ağ klasörü</string>
+    <string name="app_summary">Bilgisayar veya NAS üzerindeki paylaşılan klasöre bu konsoldan erişin</string>
+    <string name="intro">Paylaşılan klasör tüm uygulamalarda dahili depolamada “Network” adıyla görünür. Büyük oyunlar Wi-Fi üzerinden yavaş yüklenir. Bilgisayar kapalıyken klasör boş görünür.</string>
+    <string name="connect">Bağlan</string>
+    <string name="disconnect">Bağlantıyı kes</string>
+    <string name="state_on">Bağlı</string>
+    <string name="state_off">Bağlı değil</string>
+    <string name="state_working">Bağlanıyor</string>
+    <string name="server">Bilgisayar veya NAS</string>
+    <string name="server_hint">Adı veya adresi, örneğin 192.168.1.20</string>
+    <string name="share">Paylaşılan klasör</string>
+    <string name="share_hint">Ağdaki adı, örneğin Games</string>
+    <string name="user">Kullanıcı</string>
+    <string name="user_hint">Klasörü herkes açabiliyorsa boş bırakın</string>
+    <string name="password">Parola</string>
+    <string name="password_set">Ayarlanmış</string>
+    <string name="at_start">Her açılışta bağlan</string>
+    <string name="error_config">Önce bilgisayarı ve paylaşılan klasörü girin. Virgül veya tırnak işareti kullanmayın.</string>
+    <string name="error_server">Bilgisayar yanıt vermiyor. Açık mı, aynı ağa bağlı mı ve paylaşım etkin mi?</string>
+    <string name="error_login">Kullanıcı adı veya parola yanlış</string>
+    <string name="error_share">Bu adda paylaşılan bir klasör yok</string>
+    <string name="error_kernel">Bu sistem ağ klasörlerini açamıyor</string>
+    <string name="drive_category">Bu konsolu bir PC ile paylaş</string>
+    <string name="drive">Bu konsolu ağ sürücüsü olarak kullan</string>
+    <string name="drive_about">Aynı ağdaki bir bilgisayar, Mac veya telefondan oyun kartına ve dahili depolamaya erişebilirsiniz. Bu özellik açıkken biraz bellek kullanır.</string>
+    <string name="drive_login">Adres ve parola</string>
+    <string name="drive_address">\\\\%1$s (Windows) veya smb://%1$s</string>
+    <string name="drive_no_network">Şu anda ağ bağlantısı yok</string>
+    <string name="drive_user">Kullanıcı andr36oid, parola %1$s. Yeni bir parola almak için basın.</string>
+    <string name="drive_new_title">Yeni parola oluşturulsun mu?</string>
+    <string name="drive_new_message">Eski parolayı kaydetmiş bir PC, Mac veya telefon yeni parolayla tekrar giriş yapmalıdır.</string>
+    <string name="drive_new_yes">Yeni parola</string>
+</resources>

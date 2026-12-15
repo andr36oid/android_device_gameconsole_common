@@ -17,15 +17,18 @@
     <string name="credits_djparentx">Ядро Linux 5.10 из dArkOSen</string>
     <string name="credits_lineageos">Свободная прошивка Android с открытым исходным кодом</string>
     <string name="credits_android">от Google</string>
-    <string name="credits_sprout">Главный экран Simple UI, автор Indiegesindel</string>
     <string name="credits_bfi">Вставка чёрного кадра, автор PakoVM</string>
     <string name="credits_r36tuner">Разгон GPU и памяти, автор zenmode-adri</string>
     <string name="credits_dpadplayer">Приложение Music, автор jbriones95</string>
     <string name="credits_yabasanshiro">Эмулятор Saturn, авторы pirry и devMiyax</string>
+    <string name="credits_azahar">Эмулятор 3DS, команда Azahar, преемник Citra</string>
+    <string name="credits_pocketnative">Запускает игры 3DS нативно, перекомпилированные под консоль, автор whovian64</string>
+    <string name="credits_deadstation">Эмулятор PSP на основе PPSSPP, автор tyrannotorus</string>
+    <string name="credits_deadcast">Эмулятор Dreamcast на основе Flycast, автор tyrannotorus</string>
     <string name="credits_gammaos">Идеи и вдохновение, автор TheGammaSqueeze</string>
     <string name="credits_fpsmeter">Как оверлей производительности измеряет FPS в играх, от rdevz-ph</string>
 
     <string name="credits_example_music">Музыка для примера</string>
-    <string name="credits_now_playing">Сейчас играет: %1$s — %2$s</string>
+    <string name="credits_now_playing">Сейчас играет: %1$s - %2$s</string>
     <string name="credits_watching" translatable="false">наблюдаю</string>
 </resources>

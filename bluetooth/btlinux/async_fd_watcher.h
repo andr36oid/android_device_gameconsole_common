@@ -25,7 +25,8 @@ namespace hardware {
 namespace bluetooth {
 namespace async {
 
-using ReadCallback = std::function<void(int)>;
+// false removes the fd after its callback returns, on the watcher thread.
+using ReadCallback = std::function<bool(int)>;
 using TimeoutCallback = std::function<void(void)>;
 
 class AsyncFdWatcher {
@@ -54,10 +55,10 @@ class AsyncFdWatcher {
   std::mutex timeout_mutex_;
 
   std::map<int, ReadCallback> watched_fds_;
-  int notification_listen_fd_;
-  int notification_write_fd_;
+  int notification_listen_fd_{-1};
+  int notification_write_fd_{-1};
   TimeoutCallback timeout_cb_;
-  std::chrono::milliseconds timeout_ms_;
+  std::chrono::milliseconds timeout_ms_{0};
 };
 
 

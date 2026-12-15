@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Pasta de rede</string>
+    <string name="app_summary">Uma pasta partilhada de um PC ou NAS nesta consola</string>
+    <string name="intro">A pasta partilhada aparece como «Network» no armazenamento interno de todas as aplicações. Os jogos grandes demoram a carregar por Wi-Fi. Quando o PC está desligado, a pasta fica vazia.</string>
+    <string name="connect">Ligar</string>
+    <string name="disconnect">Desligar</string>
+    <string name="state_on">Ligada</string>
+    <string name="state_off">Sem ligação</string>
+    <string name="state_working">A ligar</string>
+    <string name="server">PC ou NAS</string>
+    <string name="server_hint">Nome ou endereço, por exemplo 192.168.1.20</string>
+    <string name="share">Pasta partilhada</string>
+    <string name="share_hint">Nome na rede, por exemplo Games</string>
+    <string name="user">Utilizador</string>
+    <string name="user_hint">Deixa em branco se qualquer pessoa puder abrir a pasta</string>
+    <string name="password">Palavra-passe</string>
+    <string name="password_set">Definida</string>
+    <string name="at_start">Ligar sempre que a consola arranca</string>
+    <string name="error_config">Indica primeiro o PC e a pasta partilhada. Não podes usar vírgulas nem aspas.</string>
+    <string name="error_server">O PC não responde. Está ligado, na mesma rede e com a partilha ativa?</string>
+    <string name="error_login">O utilizador ou a palavra-passe está incorreto</string>
+    <string name="error_share">Não há nenhuma pasta partilhada com esse nome</string>
+    <string name="error_kernel">Este sistema não consegue abrir pastas de rede</string>
+    <string name="drive_category">Partilhar esta consola com um PC</string>
+    <string name="drive">Usar esta consola como unidade de rede</string>
+    <string name="drive_about">Podes abrir o cartão de jogos e o armazenamento interno num PC, Mac ou telemóvel na mesma rede. Esta opção usa alguma memória enquanto está ativa.</string>
+    <string name="drive_login">Endereço e palavra-passe</string>
+    <string name="drive_address">\\\\%1$s (Windows) ou smb://%1$s</string>
+    <string name="drive_no_network">Sem rede de momento</string>
+    <string name="drive_user">Utilizador andr36oid, palavra-passe %1$s. Prime para gerar uma nova palavra-passe.</string>
+    <string name="drive_new_title">Criar uma nova palavra-passe?</string>
+    <string name="drive_new_message">Um PC, Mac ou telemóvel que guardou a palavra-passe antiga tem de iniciar sessão de novo com a nova.</string>
+    <string name="drive_new_yes">Nova palavra-passe</string>
+</resources>

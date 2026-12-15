@@ -121,15 +121,15 @@ func TestFirstBootLockAndFailedWritePreserveExistingState(t *testing.T) {
 
 func TestFirstBootMissingGuestJSONCannotBypassRequiredPartition(t *testing.T) {
 	s, _, marker := firstBootCase(t)
-	write(t, filepath.Join(s.BootDev, "andr36oid-layout.txt"), "prepared-1\nDARKOS 100 200\n")
+	write(t, filepath.Join(s.BootDev, "andr36oid-layout.txt"), "prepared-1\nLINUX 100 200\n")
 	s.FirstBootRecord()
 	if sys_exists(marker) {
 		t.Fatal("missing manifest bypassed required guest")
 	}
 	must(t, os.Remove(filepath.Join(s.BootDev, "andr36oid-layout.txt")))
-	write(t, filepath.Join(s.BlockSys, "mmcblk9p14/uevent"), "PARTNAME=DARKOS\n")
+	write(t, filepath.Join(s.BlockSys, "mmcblk9p14/uevent"), "PARTNAME=LINUX\n")
 	s.FirstBootRecord()
 	if sys_exists(marker) {
-		t.Fatal("DARKOS label bypassed required guest")
+		t.Fatal("LINUX label bypassed required guest")
 	}
 }

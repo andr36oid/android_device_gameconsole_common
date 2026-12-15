@@ -1,0 +1,13 @@
+ <resources>
+ <plurals name="cx_saved_short"><item quantity="other">%d tweak</item></plurals>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_tweaks">Kernel Tweaks</string>
+    <string name="cx_profiles">Profil kernel</string>
+    <string name="cx_saved">%1$d penyesuaian tersimpan</string>
+    <plurals name="cx_saved"><item quantity="other">%d penyesuaian tersimpan</item></plurals>
+    <string name="cx_swap_value">%1$s / 200</string>
+    <string name="cx_sdcardfs">Akses cepat (sdcardfs)</string>
+    <string name="cx_fuse">Kompatibilitas (FUSE)</string>
+</resources>

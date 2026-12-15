@@ -2,7 +2,7 @@
 // played apps, and optional break reminders. Runs as the system user, which may read
 // the usage stats.
 android_app {
-    name: "Andr36oidPlayTime",
+    name: "andr36oidPlayTime",
     static_libs: ["andr36oid-hint-bar"],
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],

@@ -55,7 +55,7 @@ final class StockClockSession {
     boolean start() {
         try {
             if (!"0".equals(io.read("/sys/devices/system/cpu/cpufreq/boost").trim())) return false;
-            if (saved != null) return active() && pinned();
+            if (saved != null) return active() && (pinned() || repinAfterBoost());
             long[] min = new long[3], max = new long[3], targets = new long[3];
             String[] governors = new String[3];
             for (int i = 0; i < 3; i++) {
@@ -78,7 +78,7 @@ final class StockClockSession {
                 io.write(DEVICES[i] + maxName(i), Long.toString(targets[i]));
                 io.write(DEVICES[i] + minName(i), Long.toString(targets[i]));
             }
-            if (!pinned()) throw new IOException("stock clock readback mismatch");
+            if (!pinned() && !repinAfterBoost()) throw new IOException("stock clock readback mismatch");
             return true;
         } catch (IOException | RuntimeException e) {
             stop();
@@ -101,6 +101,7 @@ final class StockClockSession {
             if (!journal.save(null)) return false;
             saved = null; return true;
         }
+        try { adoptBoostEnd(); } catch (IOException | RuntimeException e) { /* the loop decides */ }
         boolean ok = true;
         for (int i = 0; i < 3; i++) {
             try {
@@ -122,6 +123,47 @@ final class StockClockSession {
         if (ok && journal.save(null)) saved = null;
         else ok = false;
         return ok;
+    }
+
+    /**
+     * The power HAL (device/gameconsole/common/power/Power.cpp) raises the CPU minimum to the
+     * top on app starts and button presses, and writes its own earlier minimum back when the
+     * boost ends. A game start puts Turbo's pin inside the launch boost, so that write lands
+     * on the pin: CPU minimum below target, CPU maximum, GPU and memory still pinned. Only that
+     * HAL and this app write scaling_min_freq, so this exact pattern is the boost ending, not
+     * a user or thermal change, and the value is the real minimum from before the boost (the
+     * snapshot may hold the boosted one). Returns it, or -1 for any other state.
+     */
+    private long boostEndMin() throws IOException {
+        long min = number(io.read(CPU + "scaling_min_freq"));
+        if (min >= saved.target[0] || number(io.read(CPU + "scaling_max_freq")) != saved.target[0]) return -1;
+        for (int i = 1; i < 3; i++) {
+            if (number(io.read(DEVICES[i] + minName(i))) != saved.target[i]
+                    || number(io.read(DEVICES[i] + maxName(i))) != saved.target[i]) return -1;
+        }
+        return min;
+    }
+
+    /** Keeps the minimum the boost put back as the one to restore. False for any other state. */
+    private boolean adoptBoostEnd() throws IOException {
+        long min = boostEndMin();
+        if (min < 0) return false;
+        if (min == saved.min[0]) return true;
+        long[] mins = saved.min.clone();
+        mins[0] = min;
+        Snapshot next = new Snapshot(saved.boot, mins, saved.max, saved.target, saved.governor);
+        if (!next.valid() || !journal.save(next)) return false;
+        saved = next;
+        return true;
+    }
+
+    /** Puts the CPU minimum back after the boost ended on top of the pin; nothing else. */
+    private boolean repinAfterBoost() {
+        try {
+            if (!active() || !adoptBoostEnd()) return false;
+            io.write(CPU + "scaling_min_freq", Long.toString(saved.target[0]));
+            return pinned();
+        } catch (IOException | RuntimeException e) { return false; }
     }
     private static long number(String text) { return Long.parseLong(text.trim()); }
     private static long[] frequencies(String text) {

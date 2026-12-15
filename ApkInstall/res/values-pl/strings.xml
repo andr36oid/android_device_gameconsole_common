@@ -10,7 +10,7 @@
     <string name="install">Zainstaluj</string>
     <string name="not_now">Nie teraz</string>
     <string name="installing_title">Instalowanie aplikacji</string>
-    <string name="installing">Instalowanie %3$s (%1$d z %2$d)…</string>
+    <string name="installing">Instalowanie %3$s (%1$d z %2$d)</string>
     <string name="done_title">Gotowe</string>
     <plurals name="installed">
         <item quantity="one">Zainstalowano %d aplikację.</item>

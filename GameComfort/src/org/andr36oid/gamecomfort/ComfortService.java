@@ -1,5 +1,6 @@
 package org.andr36oid.gamecomfort;
 
+import android.app.ActivityManager;
 import android.app.Service;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -23,11 +24,18 @@ public class ComfortService extends Service {
     static final String EXTRA_GAME_WAS_OPEN = "game_was_open";
     /** Lets the home screen come up and settle first */
     private static final long CONTINUE_AFTER_BOOT_MS = 10000;
+    /**
+     * A minute after every start Android has the permission controller look at all apps, and it
+     * stays in memory afterwards (20 MB). By then it is done.
+     */
+    private static final long CLOSE_PERMISSIONS_MS = 120000;
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
     private Banner mBanner;
+    private NoteBanner mNoteBanner;
     private GameWatcher mGameWatcher;
+    private BatteryForecast mBatteryForecast;
     private boolean mWatchingBattery;
     /** Level to warn about once the screen comes on, -1 for none. */
     private int mPendingPercent = -1;
@@ -42,7 +50,9 @@ public class ComfortService extends Service {
     private final BroadcastReceiver mScreenReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if (mPendingPercent >= 0) {
+            final boolean interactive = Intent.ACTION_SCREEN_ON.equals(intent.getAction());
+            mBatteryForecast.screen(interactive);
+            if (interactive && mPendingPercent >= 0) {
                 showWarning(mPendingPercent);
                 mPendingPercent = -1;
             }
@@ -55,7 +65,10 @@ public class ComfortService extends Service {
         // START_STICKY can recreate this process without another boot receiver.
         BatteryBootCheck.start(this);
         mBanner = new Banner(this);
-        mGameWatcher = new GameWatcher(this);
+        mNoteBanner = new NoteBanner(this, mBanner);
+        mNoteBanner.start();
+        mBatteryForecast = new BatteryForecast(this);
+        mGameWatcher = new GameWatcher(this, mBatteryForecast);
     }
 
     @Override
@@ -64,10 +77,18 @@ public class ComfortService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
-        watchBattery(Comfort.isBatteryWarningOn(this));
+        watchBattery(true);
+        if (!Comfort.isBatteryWarningOn(this)) {
+            mPendingPercent = -1;
+            mBanner.hide();
+        }
         // Refresh brightness rules even when the watched task has not changed.
         mGameWatcher.start();
         if (intent != null && intent.getBooleanExtra(EXTRA_AFTER_BOOT, false)) {
+            // Only when nothing uses it: this leaves alone what is open or has a service at work
+            mHandler.postDelayed(() -> getSystemService(ActivityManager.class)
+                    .killBackgroundProcesses("com.android.permissioncontroller"),
+                    CLOSE_PERMISSIONS_MS);
             if (intent.getBooleanExtra(EXTRA_GAME_WAS_OPEN, false) && Continue.isOnBoot(this)) {
                 mHandler.postDelayed(this::continueAfterBoot, CONTINUE_AFTER_BOOT_MS);
             } else {
@@ -97,6 +118,8 @@ public class ComfortService extends Service {
         mHandler.removeCallbacksAndMessages(null);
         watchBattery(false);
         mGameWatcher.stop();
+        mBatteryForecast.stop();
+        mNoteBanner.stop();
         mBanner.hide();
         super.onDestroy();
     }
@@ -106,6 +129,8 @@ public class ComfortService extends Service {
         return null;
     }
 
+    private boolean mBatterySaved;
+
     private void watchBattery(boolean watch) {
         if (watch == mWatchingBattery) {
             return;
@@ -114,7 +139,9 @@ public class ComfortService extends Service {
         if (watch) {
             // Sticky, so this also delivers the current level right away.
             registerReceiver(mBatteryReceiver, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-            registerReceiver(mScreenReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
+            final IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_ON);
+            screen.addAction(Intent.ACTION_SCREEN_OFF);
+            registerReceiver(mScreenReceiver, screen);
         } else {
             unregisterReceiver(mBatteryReceiver);
             unregisterReceiver(mScreenReceiver);
@@ -127,8 +154,17 @@ public class ComfortService extends Service {
         final int scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
         final int percent = level < 0 || scale <= 0 ? -1 : level * 100 / scale;
         final boolean plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
+        mBatteryForecast.battery(intent, percent);
+        // save the RetroArch game at 5 % on battery, once per discharge (2026-12-13)
+        if (plugged || percent > 5) mBatterySaved = false;
+        if (SleepSaveRules.batterySave(percent, plugged, mBatterySaved)
+                && getSystemService(PowerManager.class).isInteractive()) {
+            mBatterySaved = true;
+            Continue.BACKGROUND.execute(() -> SleepSave.save(this, "low battery"));
+        }
 
         final int[] thresholds = Comfort.getThresholds(this);
+        if (thresholds.length == 0) return;
         final int warned = Comfort.getWarned(this);
         final int warn = LowBattery.warnAbout(thresholds, warned, percent, plugged);
         final int next = LowBattery.nextWarned(thresholds, warned, percent, plugged);

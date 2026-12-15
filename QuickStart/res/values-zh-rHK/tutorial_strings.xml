@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Hands-on tutorial that runs once after the setup wizard -->
+    <string name="tutorial_label">教學</string>
+    <!-- Above the progress bar, e.g. "Step 3 of 11" -->
+    <string name="tutorial_step">第 <xliff:g id="current">%1$d</xliff:g> 步，共 <xliff:g id="total">%2$d</xliff:g> 步</string>
+    <!-- Buttons at the bottom -->
+    <string name="tutorial_back">返回</string>
+    <string name="tutorial_start">開始</string>
+    <string name="tutorial_next">下一步</string>
+    <string name="tutorial_skip_step">略過這一步</string>
+    <string name="tutorial_skip_all">略過教學</string>
+    <!-- On the FN steps, for consoles without an FN button: skips all of them -->
+    <string name="tutorial_no_fn">沒有 FN 鍵</string>
+    <string name="tutorial_done">完成</string>
+    <string name="tutorial_open_guide">開啟完整指南</string>
+    <!-- Shown under the list once everything on a step was done -->
+    <string name="tutorial_well_done">做得好。按 A 繼續。</string>
+    <!-- Welcome -->
+    <string name="tutorial_welcome_title">來試試按鍵吧</string>
+    <string name="tutorial_welcome_body">這部掌機沒有觸控螢幕，所有操作都用按鍵完成。跟着簡短的教學逐一試用各按鍵，約需 3 分鐘。\n\n按 A 繼續，按 B 返回。熟悉的步驟可按 Select 略過。</string>
+    <!-- A, B, X, Y -->
+    <string name="tutorial_face_title">A、B、X 和 Y</string>
+    <string name="tutorial_face_body">A 用來確認，可開啟選取的項目或按下畫面上的按鈕。\n\nB 用來返回上一頁。\n\nX 和 Y 的功能因應用程式和遊戲而異。\n\n每個鍵各按一次。</string>
+    <string name="tutorial_press_a">按 A</string>
+    <string name="tutorial_press_b">按 B</string>
+    <string name="tutorial_press_x">按 X</string>
+    <string name="tutorial_press_y">按 Y</string>
+    <!-- D-pad -->
+    <string name="tutorial_dpad_title">方向鍵</string>
+    <string name="tutorial_dpad_body">方向鍵可在清單、選單和按鈕之間移動。左搖桿在選單中也有同樣功能。\n\n每個方向各按一次。</string>
+    <string name="tutorial_dpad_up">上</string>
+    <string name="tutorial_dpad_down">下</string>
+    <string name="tutorial_dpad_left">左</string>
+    <string name="tutorial_dpad_right">右</string>
+    <!-- Sticks -->
+    <string name="tutorial_sticks_title">搖桿</string>
+    <string name="tutorial_sticks_body">遊戲會用到兩支搖桿。搖桿也可以像按鍵一樣按下，即 L3 和 R3。\n\n試試推動兩支搖桿，看看圓點如何移動，再按下其中一支搖桿。</string>
+    <string name="tutorial_stick_left">推動左搖桿</string>
+    <string name="tutorial_stick_right">推動右搖桿</string>
+    <string name="tutorial_stick_click">按下一支搖桿（L3 或 R3）</string>
+    <!-- Shoulder buttons -->
+    <string name="tutorial_shoulder_title">肩鍵</string>
+    <string name="tutorial_shoulder_body">肩鍵在背面：L1 和 R1 在外側，L2 和 R2 緊靠內側。很多應用程式可用 L1 和 R1 切換分頁或頁面。\n\n每個鍵各按一次。</string>
+    <string name="tutorial_press_l1">按 L1</string>
+    <string name="tutorial_press_r1">按 R1</string>
+    <string name="tutorial_press_l2">按 L2</string>
+    <string name="tutorial_press_r2">按 R2</string>
+    <!-- FN = home -->
+    <string name="tutorial_home_title">按 FN 返回主畫面</string>
+    <string name="tutorial_home_task">按 FN</string>
+    <string name="tutorial_home_back">歡迎回來。就是這麼簡單。</string>
+    <!-- FN + volume -->
+    <string name="tutorial_brightness_title">FN 快捷鍵：亮度</string>
+    <string name="tutorial_brightness_body">FN 還有一個用途：按住 FN 再按其他鍵，即可使用快捷鍵。\n\n按住 FN 再按 Vol+ 可調亮螢幕，按 Vol− 可調暗。單按音量鍵仍可調校音量。</string>
+    <string name="tutorial_brightness_up">調亮：FN + Vol+</string>
+    <string name="tutorial_brightness_down">調暗：FN + Vol−</string>
+    <string name="tutorial_brightness_hint">已調至最亮？先試試調暗。</string>
+    <!-- After FN alone was pressed on a step that wants FN plus another button -->
+    <string name="tutorial_fn_alone">剛才只按了 FN，所以開啟了主畫面。按住 FN，再按另一個鍵。</string>
+    <!-- FN + Y -->
+    <string name="tutorial_shade_title">FN 快捷鍵：快速設定</string>
+    <string name="tutorial_shade_body">按住 FN 再按 Y，開啟通知和「快速設定」。這裏有 Wi-Fi、藍牙等圖塊。\n\n現在試試開啟。再按一次 FN + Y 即可關閉。</string>
+    <string name="tutorial_shade_open">開啟：FN + Y</string>
+    <!-- Joystick mouse -->
+    <string name="tutorial_mouse_title">搖桿滑鼠</string>
+    <string name="tutorial_mouse_body">部分應用程式原為觸控螢幕設計。使用這類程式時，可用右搖桿移動滑鼠游標。按 A 點擊，按 L1 模擬滑鼠右鍵，左搖桿用來捲動畫面。\n\n同時按住兩支搖桿（L3 + R3）1 秒，即可開啟或關閉。</string>
+    <string name="tutorial_mouse_body_fn">部分應用程式原為觸控螢幕設計。使用這類程式時，可用右搖桿移動滑鼠游標。按 A 點擊，按 L1 模擬滑鼠右鍵，左搖桿用來捲動畫面。\n\n同時按住兩支搖桿（L3 + R3）1 秒，或按 FN + X，即可開啟或關閉。</string>
+    <string name="tutorial_mouse_on">開啟滑鼠</string>
+    <string name="tutorial_mouse_off">再次關閉</string>
+    <!-- Power -->
+    <string name="tutorial_power_title">電源鍵</string>
+    <string name="tutorial_power_body">按一下電源鍵讓掌機睡眠，再按一次即可喚醒。\n\n按住電源鍵 1 秒可開啟電源選單，當中有關機、重新啟動等選項。按 B 關閉選單。</string>
+    <string name="tutorial_power_sleep">按電源鍵進入睡眠，再按一次喚醒</string>
+    <string name="tutorial_power_menu">按住電源鍵開啟選單，再按 B 關閉</string>
+    <!-- Games -->
+    <string name="tutorial_games_title">遊戲要放在哪裏？</string>
+    <!-- Under the games text, when the EASYROMS partition was found -->
+    <string name="tutorial_games_space">這張記憶卡的 EASYROMS：共 <xliff:g id="total">%2$s</xliff:g>，尚餘 <xliff:g id="free">%1$s</xliff:g>。</string>
+    <!-- Finish -->
+    <string name="tutorial_done_title">準備就緒</string>
+    <string name="tutorial_done_body">基本操作就這些。\n\n快速入門指南還介紹了模擬器、速度和電池、上網方式，以及遇到問題時如何處理。您可在此開啟指南，或隨時到「設定」&gt;「快速入門指南」查看。</string>
+    <string name="tutorial_done_body_fn_help">基本操作就這些。忘記快捷鍵？在任何應用程式或遊戲中，單獨按住 FN 一會，即可查看所有快捷鍵。\n\n快速入門指南還介紹了模擬器、速度和電池、上網方式，以及遇到問題時如何處理。您可在此開啟指南，或隨時到「設定」&gt;「快速入門指南」查看。</string>
+    <!-- Guide bottom bar: X opens the tutorial -->
+    <string name="hint_tutorial">教學</string>
+    <string name="tutorial_change_fn">變更 FN</string>
+    <string name="tutorial_home_body">無論在哪個畫面，即使在遊戲中，單按 FN 即可返回主畫面 Yasaburō。您的遊戲和應用程式都在這裏。\n\n現在試按 FN。幾秒後會自動返回教學。</string>
+    <string name="tutorial_games_body_ready">將 SD 記憶卡插入電腦。除了較小的 BOOT 磁碟，還會看到較大的 EASYROMS 磁碟，用來存放遊戲。\n\n請將遊戲放到對應系統的資料夾，例如 nes、snes、gba、megadrive 或 psx。\n\n按 FN 返回 Yasaburō 時，它會自動在各系統的資料夾搜尋新遊戲，並顯示所有有遊戲的系統。</string>
+    <string name="tutorial_games_body_ready_no_fn">將 SD 記憶卡插入電腦。除了較小的 BOOT 磁碟，還會看到較大的 EASYROMS 磁碟，用來存放遊戲。\n\n請將遊戲放到對應系統的資料夾，例如 nes、snes、gba、megadrive 或 psx。\n\n每次返回主畫面 Yasaburō 時，它都會自動在各系統的資料夾搜尋新遊戲，並顯示所有有遊戲的系統。</string>
+</resources>

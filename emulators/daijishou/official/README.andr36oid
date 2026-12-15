@@ -53,3 +53,11 @@ Additional libraries reusing Phase 1/base cores:
   loading in cap32/cart.c. No new emulator binary is needed for these systems.
   The c16 and atarixegs folders join their existing plus4 and atari800 platforms
   to preserve dArkOSen card paths without duplicating a machine library.
+
+Vulkan cores sources (reports/vulkan-cores)
+
+Unmodified files copied from that same revision (platforms/):
+  SegaDreamcast.json, SegaNAOMI.json, Atomiswave.json.
+
+Nintendo3DS.json derives from the same pinned revision and keeps its Azahar
+RetroArch player. The generator uses the dArkOS4Clone Azahar 3DS extensions.

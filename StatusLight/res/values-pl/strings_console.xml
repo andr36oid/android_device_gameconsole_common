@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_light">Lampka stanu</string>
+    <string name="cx_hardware">Wg sprzętu</string>
+    <string name="cx_follow">Wg poziomu baterii</string>
+    <string name="cx_keep">Jak po wybudzeniu</string>
+    <string name="cx_custom">Własne</string>
+    <string name="cx_battery">Kolory baterii</string>
+    <string name="cx_charge_full">Ładowanie / pełna</string>
+</resources>

@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">Duplikaty: tak</string>
+ <string name="cx_dups_off_short">Duplikaty: nie</string>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_cleanup">Czyszczenie pamięci</string>
+    <string name="cx_rules">Opcje skanowania</string>
+    <string name="cx_scanning">Szukanie plików</string>
+    <string name="cx_scan_failed">Błąd skanowania</string>
+    <string name="cx_not_scanned">Brak skanowania</string>
+    <string name="cx_dups_on">Z duplikatami</string>
+    <string name="cx_dups_off">Bez duplikatów</string>
+    <plurals name="cx_states"><item quantity="one">%d stan zapisu na grę</item><item quantity="few">%d stany zapisu na grę</item><item quantity="many">%d stanów zapisu na grę</item><item quantity="other">%d stanu zapisu na grę</item></plurals>
+    <plurals name="cx_backups"><item quantity="one">%d kopia na miejsce</item><item quantity="few">%d kopie na miejsce</item><item quantity="many">%d kopii na miejsce</item><item quantity="other">%d kopii na miejsce</item></plurals>
+    <string name="cx_nothing">Nie ma czego usunąć</string>
+    <string name="cx_keep_states">Zachowaj stany zapisu</string>
+</resources>

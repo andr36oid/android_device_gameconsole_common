@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="cal_title">Стик тохируулах</string>
+    <string name="cal_summary">Өөрөө хөдлөх эсвэл ирмэгт хүрэхгүй стикийг тохируулна</string>
+    <string name="cal_left">Зүүн стик</string>
+    <string name="cal_right">Баруун стик</string>
+    <string name="cal_status_factory">Үйлдвэрийн тохиргоотой</string>
+    <string name="cal_status_calibrated">Тохируулсан</string>
+    <string name="cal_status_unsupported">Энэ системийн стикийн драйвер тохируулахыг дэмждэггүй</string>
+    <string name="cal_deadzone">Үл тооцох бүс: <xliff:g id="percent">%1$d</xliff:g> %%</string>
+    <string name="cal_hint_idle">A  Тохируулах     X  Үйлдвэрийнх     ◀ ▶  Үл тооцох бүс     B  Буцах</string>
+    <string name="cal_hint_idle_factory">A  Тохируулах     B  Буцах</string>
+    <string name="cal_hint_back">B  Буцах</string>
+    <string name="cal_hint_capture">A  Дуусгах     B  Цуцлах</string>
+    <string name="cal_step_circles">Хоёр стикийг ирмэг хүртэл нь удаан бүтэн тойруулна. Тус бүрийг гурав тойруулна.</string>
+    <string name="cal_step_release">Дараа нь хоёр стикийг тавиад A дарна уу.</string>
+    <string name="cal_directions">4 чиглэлээс <xliff:g id="done">%1$d</xliff:g></string>
+    <string name="cal_directions_done">Бүх чиглэлд хүрсэн</string>
+    <string name="cal_measuring">Төвийг хэмжиж байна. Стикт бүү хүрээрэй</string>
+    <string name="cal_saved">Хадгаллаа. Тоглоом, апп шинэ тохиргоог ашиглана.</string>
+    <string name="cal_not_applied">Хадгалсан ч драйвер хэрэгжүүлсэнгүй. Консолоо дахин асаагаад шалгана уу.</string>
+    <string name="cal_left_short">Зүүн стик бүх чиглэлд ирмэгт хүрээгүй. Үргэлжлүүлэн тойруулаад тавьж, A дарна уу.</string>
+    <string name="cal_right_short">Баруун стик бүх чиглэлд ирмэгт хүрээгүй. Үргэлжлүүлэн тойруулаад тавьж, A дарна уу.</string>
+    <string name="cal_not_still">Төвийг хэмжих үед стик хөдөлсөн. Хоёуланг нь тавиад A-г дахин дарна уу.</string>
+    <string name="cal_reset_confirm">Үйлдвэрийн тохиргоонд буцах бол X-г дахин дарна уу</string>
+    <string name="cal_reset_done">Үйлдвэрийн тохиргоонд буцлаа</string>
+    <string name="cal_deadzone_needs_cal">Эхлээд стикийг тохируулаад үл тооцох бүсийг өөрчилнө</string>
+</resources>

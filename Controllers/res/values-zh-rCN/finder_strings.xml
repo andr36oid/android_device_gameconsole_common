@@ -7,10 +7,10 @@
     <string name="finder_title">查找未知按键</string>
     <string name="finder_intro">有些掌机上有一个任何固件都没用到的按键。这个功能会查找它所接的芯片引脚。\n\n先把掌机放下，几秒钟内什么都别碰。然后按住未知按键，直到显示结果。</string>
     <string name="finder_start">开始</string>
-    <string name="finder_idle">什么都别碰……</string>
+    <string name="finder_idle">什么都别碰</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">现在按住未知按键，并一直按着。%1$d 秒后开始……</string>
-    <string name="finder_held">继续按住未知按键……</string>
+    <string name="finder_get_ready">现在按住未知按键，并一直按着。%1$d 秒后开始</string>
+    <string name="finder_held">继续按住未知按键</string>
     <string name="finder_again">重新扫描</string>
     <string name="finder_missing">此系统还无法读取芯片引脚：需要更新的内核。</string>
     <string name="finder_no_answer">扫描没有完成。请重试。</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">ADC 输入上的按键暂时无法使用。请给我们发送问题报告，以便我们添加它。</string>
 
     <string name="finder_use">作为按键使用</string>
-    <string name="finder_saving">正在保存……</string>
+    <string name="finder_saving">正在保存</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">重启后即可使用；它会在按键映射中显示为额外按键 %1$d。</string>
     <string name="finder_added_paused">已保存，但内核调整已关闭。请到设置 > 系统 > 内核调整中重新打开，然后重启；之后它会在按键映射中显示为额外按键 %1$d。</string>

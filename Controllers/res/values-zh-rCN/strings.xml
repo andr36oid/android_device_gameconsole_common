@@ -38,7 +38,7 @@
     <string name="pair_summary">搜索处于配对模式的手柄</string>
     <string name="bluetooth_off">开启蓝牙</string>
     <string name="bluetooth_off_summary">蓝牙已关闭</string>
-    <string name="bluetooth_turning_on">正在开启蓝牙…</string>
+    <string name="bluetooth_turning_on">正在开启蓝牙</string>
     <string name="bluetooth_missing">没有蓝牙</string>
     <string name="bluetooth_missing_summary">这台掌机没有蓝牙。要使用无线手柄，请将 USB 蓝牙适配器插入 OTG 接口，或者使用 USB 手柄。</string>
     <string name="paired_connected">已配对，已连接</string>
@@ -51,14 +51,14 @@
     <string name="pair_how_title">让手柄进入配对模式</string>
     <string name="pair_how">Xbox：按住顶部的小配对键，直到 Xbox 键快速闪烁。\nPlayStation 4 或 5：同时按住 Share（Create）和 PS 键，直到指示灯闪烁。\nSwitch Pro：按住顶部 USB 接口旁的小按键。\n8BitDo：用开关或 Start + 某个按键选择模式，然后按住 Pair 3 秒。</string>
     <string name="pair_found_title">找到的手柄</string>
-    <string name="pair_searching">正在搜索…</string>
+    <string name="pair_searching">正在搜索</string>
     <string name="pair_search_again">重新搜索</string>
     <string name="pair_search_again_summary">没有找到更多设备。按 A 重新搜索。</string>
     <string name="pair_show_all">显示所有蓝牙设备</string>
     <string name="pair_show_all_summary">包括没有标明自己是手柄的设备</string>
     <string name="pair_device_summary">按 A 配对</string>
-    <string name="pair_pairing">正在配对… 如果出现询问，请选择“配对”。</string>
-    <string name="pair_connecting">已配对。正在连接…</string>
+    <string name="pair_pairing">正在配对。 如果出现询问，请选择“配对”。</string>
+    <string name="pair_connecting">已配对。正在连接</string>
     <string name="pair_connected">已连接，可以使用了。</string>
     <string name="pair_failed">配对失败。请让手柄重新进入配对模式，然后按 A。</string>
     <string name="pair_no_name">未命名设备（%1$s）</string>

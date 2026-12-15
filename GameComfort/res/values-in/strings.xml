@@ -102,7 +102,7 @@
     <string name="ra_repair_apply">Terapkan perbaikan yang dipilih</string>
     <string name="ra_repair_restore">Pulihkan cadangan</string>
     <string name="ra_repair_restore_about">Memulihkan file yang disimpan sebelum perbaikan. Pemulihan ditolak jika file tersebut diedit setelahnya. Keluar dari RetroArch terlebih dahulu.</string>
-    <string name="ra_repair_wait">Menunggu pekerja penyiapan… Biarkan RetroArch tertutup.</string>
+    <string name="ra_repair_wait">Menunggu pekerja penyiapan. Biarkan RetroArch tertutup.</string>
     <string name="ra_repair_ready">Pratinjau siap. Membatalkan tidak mengubah setelanmu.</string>
     <string name="ra_repair_applied">Perbaikan yang dipilih diterapkan. Cadangan tersedia melalui Pulihkan cadangan.</string>
     <string name="ra_repair_restored">Cadangan dipulihkan.</string>
@@ -111,4 +111,11 @@
     <string name="ra_repair_backup">Cadangan sudah ada. Pulihkan sebelum membuat perbaikan lain.</string>
     <string name="ra_repair_error">Tidak dapat menyelesaikan permintaan. Pastikan RetroArch memiliki konfigurasi global, menggunakan direktori penggantian default, dan tertutup. Pemulihan juga memerlukan cadangan yang ada serta file yang diperbaiki tanpa perubahan. Cadangan yang dibuat sebelum penulisan gagal tetap disimpan untuk pemulihan.</string>
     <string name="ra_repair_timeout">Pekerja penyiapan belum menjawab. Permintaan mungkin masih dalam antrean; biarkan RetroArch tertutup dan periksa lagi nanti.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Sisa sekitar %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Penuh dalam sekitar %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi nonaktif saat bermain</string>
+    <string name="wifi_off_in_games_summary">Menghemat baterai. Wi-Fi kembali aktif di peluncur, dan tetap menyala saat Remote Control, Cast, atau hotspot sedang digunakan.</string>
 </resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="usb_check_title">USB 裝置</string>
+    <string name="usb_check_summary">查看已接駁的裝置是否可用</string>
+    <string name="usb_check_link_summary">查看 OTG 插口接駁了哪些裝置，以及是否可用</string>
+    <string name="usb_check_plugged_in">已接駁</string>
+    <string name="usb_check_none">未接駁任何裝置</string>
+    <string name="usb_check_none_summary">請把裝置接駁至 OTG 插口，可用 OTG 轉接器或集線器。此頁會自動更新。</string>
+    <string name="usb_check_port_device">OTG 插口已設為「連接至電腦」（USB 模式）。切換回配件模式後才可使用配件。</string>
+    <string name="usb_check_works">可用</string>
+    <string name="usb_check_wifi_off">支援此裝置。開啟 Wi-Fi 即可使用。</string>
+    <string name="usb_check_not_started">支援此裝置，但驅動程式未啟動。請拔除裝置，再重新插入。</string>
+    <string name="usb_check_no_power">已辨識裝置，但未能啟動。裝置可能需要較大電力，可試用自帶電源的集線器。</string>
+    <string name="usb_check_cd_mode">裝置處於驅動程式光碟模式，掌機會在數秒內自動切換。如未有切換，請拔除裝置再插入。</string>
+    <string name="usb_check_cd_unknown">裝置處於驅動程式光碟模式，掌機無法切換（晶片 <xliff:g id="chip_id" example="0bda:1a2b">%1$s</xliff:g>）。</string>
+    <string name="usb_check_not_supported">不支援（晶片 <xliff:g id="chip_id" example="0bda:885a">%1$s</xliff:g>）</string>
+    <string name="usb_check_not_supported_named">不支援：<xliff:g id="chip_name" example="Realtek RTL8852AU">%1$s</xliff:g>（晶片 <xliff:g id="chip_id" example="0bda:885a">%2$s</xliff:g>）</string>
+    <string name="usb_check_bt_only">藍牙可用，Wi-Fi 不受支援（晶片 <xliff:g id="chip" example="0bda:d723">%1$s</xliff:g>）。</string>
+    <string name="usb_check_wifi_hint">支援採用 RTL8188、RTL8811CU/8821CU、RTL8812BU 或 MT7601U 晶片的轉接器。</string>
+    <string name="usb_check_kind_wifi">Wi-Fi 轉接器</string>
+    <string name="usb_check_kind_bluetooth">藍牙轉接器</string>
+    <string name="usb_check_kind_network">網絡轉接器或數據機</string>
+    <string name="usb_check_kind_audio">音效卡或耳機</string>
+    <string name="usb_check_kind_gamepad">遊戲控制器</string>
+    <string name="usb_check_kind_keyboard">鍵盤</string>
+    <string name="usb_check_kind_mouse">滑鼠</string>
+    <string name="usb_check_kind_input">控制器、鍵盤或滑鼠</string>
+    <string name="usb_check_kind_storage">USB 儲存裝置或讀卡器</string>
+    <string name="usb_check_kind_serial">串列埠轉接器</string>
+    <string name="usb_check_kind_video">攝影機或電視接收器</string>
+    <string name="usb_check_kind_hub">USB 集線器</string>
+    <string name="usb_check_kind_other">USB 裝置</string>
+    <string name="usb_check_tree">USB 連接結構</string>
+    <string name="usb_check_tree_summary">列出各集線器及插口接駁的裝置、速度和所需電力</string>
+    <string name="usb_check_copy">複製詳細資料</string>
+    <string name="usb_check_copy_summary">可複製資料到社群聊天室求助。問題報告也包含這些資料。</string>
+    <string name="usb_check_copied">已複製詳細資料</string>
+    <string name="usb_check_about">晶片欄顯示裝置 ID（製造商：型號）。求助時請提供這個 ID。選取裝置後按 A，即可查看掌機掌握的所有資料。</string>
+</resources>

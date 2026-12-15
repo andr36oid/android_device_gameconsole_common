@@ -11,7 +11,7 @@
 
     <string name="save_title">Guardar relatório</string>
     <string name="save_summary">Guardado no EASYROMS, na pasta andr36oid-reports</string>
-    <string name="save_running">A guardar %1$s (passo %2$d de %3$d)…</string>
+    <string name="save_running">A guardar %1$s (passo %2$d de %3$d)</string>
     <string name="save_done">Guardado: %1$s</string>
     <string name="save_done_toast">Relatório guardado em %1$s</string>
     <string name="save_failed">Não guardado. %1$s</string>
@@ -40,4 +40,18 @@
     <string name="crash_title">A consola reiniciou depois de um erro</string>
     <string name="crash_text">Guarde já um relatório de problema, enquanto os registos ainda existem, e envie-o com uma descrição do que aconteceu.</string>
     <string name="crash_action">Guardar relatório</string>
+    <string name="qr_title">Mostrar como código QR</string>
+    <string name="qr_summary">O mais importante para a câmara de um telemóvel: a versão, a consola e a última falha</string>
+    <string name="recent_crashes_title">Falhas recentes</string>
+    <string name="recent_crashes_summary">Registos de falhas, despejos de memória e excertos do registo</string>
+    <string name="recent_crashes_empty">Não foram registadas falhas recentes.</string>
+    <string name="recent_crash_expired">Este registo de falha já não está disponível.</string>
+    <string name="recent_crash_qr">Mostrar código QR</string>
+    <string name="boot_budget_title">Tempo de arranque</string>
+    <string name="boot_budget_empty">A aguardar a primeira medição do arranque.</string>
+    <string name="boot_budget_android">Android</string>
+    <string name="boot_budget_linux">Linux</string>
+    <string name="boot_budget_first">%1$s arrancou em %2$.1f segundos.</string>
+    <string name="boot_budget_sample">%1$s arrancou em %2$.1f segundos. Mediana recente: %3$.1f segundos.</string>
+    <string name="boot_budget_slow">Arranque lento. %1$s demorou %2$.1f segundos. Mediana recente: %3$.1f segundos.</string>
 </resources>

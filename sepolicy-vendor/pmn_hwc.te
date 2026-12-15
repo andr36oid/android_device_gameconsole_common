@@ -1,0 +1,2 @@
+vendor_public_prop(vendor_andr36oid_hwc_lend_prop)
+set_prop(hal_graphics_composer_default, vendor_andr36oid_hwc_lend_prop)

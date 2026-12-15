@@ -6,7 +6,7 @@
 android_app {
     name: "ProblemReport",
     static_libs: ["andr36oid-hint-bar"],
-    srcs: ["src/**/*.java"],
+    srcs: ["src/**/*.java", ":andr36oid-qr"],
     resource_dirs: ["res"],
     certificate: "platform",
     platform_apis: true,

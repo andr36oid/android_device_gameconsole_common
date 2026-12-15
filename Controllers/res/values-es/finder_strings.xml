@@ -7,10 +7,10 @@
     <string name="finder_title">Encontrar un botón desconocido</string>
     <string name="finder_intro">Algunas consolas tienen un botón que ningún firmware usa. Esto busca el pin del chip al que está conectado.\n\nPrimero deja la consola quieta y no toques nada durante unos segundos. Luego mantén pulsado el botón desconocido hasta que salga el resultado.</string>
     <string name="finder_start">Iniciar</string>
-    <string name="finder_idle">No toques nada…</string>
+    <string name="finder_idle">No toques nada</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Mantén pulsado el botón desconocido ahora y sigue manteniéndolo. Empieza en %1$d…</string>
-    <string name="finder_held">Sigue manteniendo pulsado el botón desconocido…</string>
+    <string name="finder_get_ready">Mantén pulsado el botón desconocido ahora y sigue manteniéndolo. Empieza en %1$d</string>
+    <string name="finder_held">Sigue manteniendo pulsado el botón desconocido</string>
     <string name="finder_again">Escanear de nuevo</string>
     <string name="finder_missing">Este sistema todavía no puede leer los pines del chip: necesita un kernel más nuevo.</string>
     <string name="finder_no_answer">El escaneo no terminó. Inténtalo de nuevo.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Un botón en una entrada ADC todavía no se puede usar. Envíanos un informe de problema para que lo añadamos.</string>
 
     <string name="finder_use">Usarlo como botón</string>
-    <string name="finder_saving">Guardando…</string>
+    <string name="finder_saving">Guardando</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Reinicia para usarlo; aparecerá como Botón extra %1$d en Asignación de botones.</string>
     <string name="finder_added_paused">Guardado, pero los Ajustes del kernel están desactivados. Actívalos de nuevo en Ajustes > Sistema > Ajustes del kernel y reinicia; entonces aparecerá como Botón extra %1$d en Asignación de botones.</string>

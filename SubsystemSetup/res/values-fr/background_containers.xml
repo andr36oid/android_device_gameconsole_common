@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Démarrer avec la console</string>
+    <string name="bg_memory">Limite de mémoire</string>
+    <string name="bg_shell">Ouvrir un terminal</string>
+    <string name="bg_remove">Supprimer ce conteneur</string>
+    <string name="bg_stop">Arrêter maintenant</string>
+    <string name="bg_hold_remove">Maintenez pour supprimer ce conteneur.</string>
+    <string name="bg_remove_confirm">Supprimer %1$s et ses réglages ? Le fichier d\'origine et les jeux sont conservés.</string>
+    <string name="bg_shell_command">Exécutez cette commande depuis un ordinateur avec adb :</string>
+    <string name="bg_copy">Copier la commande</string>
+    <string name="bg_needs_stop">Arrêt nécessaire</string>
+    <string name="bg_on">Activé</string>
+    <string name="bg_off">Désactivé</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s tourne en arrière-plan</string>
+    <string name="bg_home_running_many">%1$s tournent en arrière-plan</string>
+    <string name="bg_cpu">Limite de temps CPU</string>
+    <string name="bg_cpu_value">%1$d %% d\'un cœur</string>
+</resources>

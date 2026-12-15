@@ -61,7 +61,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Turn the console off after <xliff:g id="time">%1$s</xliff:g> without the PIN</string>
     <string name="parental_shutdown_never">Keep the time up page on</string>
-    <string name="parental_refill_custom">Custom…</string>
+    <string name="parental_refill_custom">Custom</string>
     <string name="parental_refill_custom_title">Hours of rest</string>
     <string name="parental_allowed">Allowed apps</string>
     <string name="parental_allowed_none">None. Apps picked here don\'t use up play time and still open when it\'s up, like learning apps.</string>

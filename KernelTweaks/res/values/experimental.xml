@@ -1,0 +1,16 @@
+<resources>
+    <string name="kt_cat_experimental">Experimental</string>
+    <string name="kt_experimental_summary">For testers. Off by default. Tell us what you see.</string>
+    <string name="kt_exact_fps">Exact frame counter</string>
+    <string name="kt_exact_fps_summary">The performance overlay counts every frame a game shows, instead of estimating.</string>
+    <string name="kt_mem_compaction">Compress memory of background apps</string>
+    <string name="kt_mem_compaction_summary">Frees memory for the game in front. Needs the 5.10 kernel.</string>
+    <string name="kt_mem_freezer">Freeze background apps</string>
+    <string name="kt_mem_freezer_summary">Background apps get no processor time until you return to them. Needs the 5.10 kernel.</string>
+    <string name="kt_tether_phone_mac">USB tethering fix for some phones</string>
+    <string name="kt_tether_phone_mac_what">Uses the network address the phone picks for the console, instead of a random one.</string>
+    <string name="kt_tether_phone_mac_why">For phones where USB tethering connects but no page loads. Leave it off if tethering works. After changing it, unplug the phone and plug it in again.</string>
+    <string name="kt_wireless_display">Wireless display</string>
+    <string name="kt_wireless_display_summary">Cast the console screen over Wi-Fi Direct. Uses more memory and takes effect after a restart.</string>
+    <string name="kt_wireless_display_unsupported">This Wi-Fi adapter does not report Wi-Fi Direct support.</string>
+</resources>

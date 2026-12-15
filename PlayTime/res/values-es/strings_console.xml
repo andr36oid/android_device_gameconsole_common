@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Activado</string>
+    <string name="cx_off">Desactivado</string>
+    <string name="cx_default">Predeterminado</string>
+    <string name="cx_play">Tiempo de juego hoy</string>
+    <string name="cx_breaks">Avisos de descanso</string>
+    <string name="cx_parental">Control parental</string>
+    <string name="cx_pin">Requiere PIN</string>
+    <plurals name="cx_minutes"><item quantity="one">%d minuto</item><item quantity="other">%d minutos</item></plurals>
+</resources>

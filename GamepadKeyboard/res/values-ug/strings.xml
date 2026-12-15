@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">كونتروللىغۇچ ھەرپتاختىسى</string>
+    <string name="hint_grid">A نى بېسىپ تۇرۇڭ: قوشۇمچە ھەرپلەر · L1/R1 نۇربەلگە · L2 يوشۇر · R2 چوڭ تېكىست · R3 تاياقچىدا يېزىش</string>
+    <string name="hint_sticks">سول تاياقچە: گۇرۇپپا · ئوڭ تاياقچە: ھەرپ، قويۇۋېتىپ ياز · B ئۆچۈر · X بوشلۇق · Y چوڭ ھەرپ · START كىرگۈز · R3 كۇنۇپكىلار</string>
+    <string name="stick_left">گۇرۇپپا</string>
+    <string name="stick_right">قويۇۋېتىپ ياز</string>
+    <string name="key_space">بوشلۇق</string>
+    <string name="key_go">بار</string>
+    <string name="key_search">ئىزدە</string>
+    <string name="key_send">يوللا</string>
+    <string name="key_next">كېيىنكى</string>
+    <string name="key_done">تامام</string>
+    <string name="key_previous">قايت</string>
+    <string name="no_other_keyboard">باشقا ھەرپتاختا ئورنىتىلمىغان.</string>
+    <string name="switched_to_tv">Android TV ھەرپتاختىسى ئېچىلدى. قايتىش ئۈچۈن «تەڭشەكلەر &gt; سىستېما &gt; تىل &amp; كىرگۈزۈش &gt; ئېكران ھەرپتاختىسى &gt; كونتروللىغۇچ ھەرپتاختىسى»غا كىرىڭ.</string>
+    <string name="which_self">ھازىرقى ھەرپتاختا: كونتروللىغۇچ ھەرپتاختىسى</string>
+    <string name="which_self_summary">كونا قۇرۇلمىلاردىكى Android TV ھەرپتاختىسىغا ئالماشتۇرۇش ئۈچۈن تاللاڭ</string>
+    <string name="which_other">ھازىرقى ھەرپتاختا: باشقا ھەرپتاختا</string>
+    <string name="which_other_summary">كونتروللىغۇچ ھەرپتاختىسىغا قايتىش ئۈچۈن تاللاڭ</string>
+    <string name="pref_layout">ھەرپ ئورۇنلاشتۇرۇشى</string>
+    <string name="pref_sticks_summary">ھەرپ كۇنۇپكىلىرىنىڭ ئورنىغا ئىككى تاياقچە چەمبىرىكىنى ئاچىدۇ. R3 بىلەن خالىغان ۋاقىتتا ئالماشتۇرۇڭ.</string>
+    <string name="pref_auto_big">ھەرپتاختا يېپىۋالغان تېكىستنى كۆرسەت</string>
+    <string name="pref_auto_big_summary">ھەرپتاختا يېزىش رامكىسىنى يېپىۋالسا، تېكىست ئۈستىدە چوڭ بىر قۇردا كۆرۈنىدۇ. R2 بىلەن قولدا كۆرسەتكىلى بولىدۇ.</string>
+    <string name="pref_hints">كۇنۇپكا كۆرسەتمىلىرىنى كۆرسەت</string>
+    <string name="pref_hints_summary">كۇنۇپكىلار ئۈستىدىكى كۆرسەتمە قۇرى ۋە كۇنۇپكىلارنىڭ نامى</string>
+    <string name="buttons_title">كۇنۇپكىلار</string>
+    <string name="buttons_help">D-pad ياكى سول تاياقچە: يۆتكە\nA: ياز (é، ü، ß ئۈچۈن بېسىپ تۇرۇڭ)\nB: ئۆچۈر (رامكا بوش بولسا: ياپ)\nX: بوشلۇق\nY: چوڭ-كىچىك ھەرپ (ئىككى قېتىم: چوڭ ھەرپنى قۇلۇپلا)\nL1 / R1: نۇربەلگىنى يۆتكە\nL2: ھەرپتاختىنى ياپ\nR2: چوڭ تېكىست قۇرىنى ئاچ ياكى تاقا\nStart: كىرگۈز / تامام\nSelect: ھەرپ ياكى بەلگە\nL3: Android TV ھەرپتاختىسىغا ئالماشتۇر\nR3: كۇنۇپكا ياكى تاياقچە بىلەن ياز\n\nتاياقچىدا يېزىش: سول تاياقچە تۆت ھەرپلىك گۇرۇپپىنى تاللايدۇ، ئوڭ تاياقچە ھەرپنى كۆرسىتىدۇ. قويۇۋەتسىڭىز ھەرپ يېزىلىدۇ.</string>
+    <string-array name="layout_entries">
+        <item>ئاپتوماتىك (سىستېما تىلىدىن)</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+        <item>AZERTY</item>
+    </string-array>
+    <string name="pref_sticks">تاياقچە بىلەن يېزىشتا باشلا</string>
+</resources>

@@ -103,7 +103,7 @@
 
         <Button
             android:id="@+id/back"
-            style="@style/Andr36oidSetupButton.Secondary"
+            style="@style/andr36oidSetupButton.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tutorial_back" />
@@ -111,7 +111,7 @@
         <!-- Only on the FN steps, for consoles that don't have one -->
         <Button
             android:id="@+id/no_fn"
-            style="@style/Andr36oidSetupButton.Secondary"
+            style="@style/andr36oidSetupButton.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
@@ -122,7 +122,7 @@
              this console in the Controls app -->
         <Button
             android:id="@+id/check_buttons"
-            style="@style/Andr36oidSetupButton.Secondary"
+            style="@style/andr36oidSetupButton.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
@@ -136,14 +136,14 @@
 
         <Button
             android:id="@+id/secondary"
-            style="@style/Andr36oidSetupButton.Secondary"
+            style="@style/andr36oidSetupButton.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp" />
 
         <Button
             android:id="@+id/next"
-            style="@style/Andr36oidSetupButton.Primary"
+            style="@style/andr36oidSetupButton.Primary"
             android:focusedByDefault="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Activado</string>
+    <string name="cx_off">Desactivado</string>
+    <string name="cx_default">Predeterminado</string>
+    <string name="cx_touch">Controles táctiles</string>
+    <string name="cx_profile">Perfil de la app</string>
+    <string name="cx_choose_app">Elige una app</string>
+    <plurals name="cx_profiles"><item quantity="one">%d perfil</item><item quantity="other">%d perfiles</item></plurals>
+    <string name="cx_none">Ninguno</string>
+</resources>

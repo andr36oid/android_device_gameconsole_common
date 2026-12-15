@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_working">Нөөцөлж байна</string>
+    <string name="cx_never">Одоогоор алга</string>
+    <string name="cx_backup">Хадгалалтыг нөөцлөх</string>
+    <string name="cx_target">Нөөц хадгалах газар</string>
+    <string name="cx_both">Дотоод сан ба карт</string>
+    <string name="cx_card">Тоглоомын карт</string>
+    <string name="cx_usb">USB диск</string>
+    <string name="cx_internal">Дотоод хадгалах сан</string>
+    <string name="cx_last_today">Сүүлд өнөөдөр %1$s</string>
+    <string name="cx_last_date">Сүүлд %1$s %2$s</string>
+    <string name="cx_both_short">Дотоод сан + карт</string>
+</resources>

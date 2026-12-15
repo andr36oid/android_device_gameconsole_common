@@ -1,5 +1,8 @@
 on post-fs-data
-    mkdir /data/misc/gameconsole 0700 root root
+    # search only, for Yasaburo: it reads yasaburo/available.json (gameconsole-setup
+    # WriteAvailable); everything else in here stays 0600 (init's umask is 077)
+    mkdir /data/misc/gameconsole 0711 root root
+    mkdir /data/misc/gameconsole/yasaburo 0755 root root
     # before system_server starts: it reads the folder access (URI grants) for
     # Daijishou only then. Waits for it; the step is a blkid call and a small file.
     exec_start gameconsole-emu-early
@@ -26,6 +29,26 @@ on boot
 on property:sys.boot_completed=1
     start gameconsole-emu
     start gameconsole-platform-watch
+    start gameconsole-achievements
+
+# The service exits immediately until the console owner enables offline achievements.
+service gameconsole-achievements /system/bin/gameconsole-setup achievements-serve
+    class main
+    user root
+    group root system inet
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+# Unreviewed sync is available only in a VM and defaults to Off.
+on property:sys.boot_completed=1 && property:ro.boot.andr36oid_vm=1
+    start gameconsole-yasaburo-sync-watch
+
+service gameconsole-yasaburo-sync-watch /system/bin/gameconsole-setup watch-yasaburo-sync
+    class main
+    user root
+    group root system
+    disabled
 
 # File notifications enqueue the same serialized worker used for setup. A
 # property/manual trigger also works when notifications are unavailable.
@@ -56,6 +79,19 @@ on property:sys.andr36oid.subsystem.session=ended
 on property:sys.boot_completed=1 && property:persist.andr36oid.sync.at_boot=1
     start gameconsole-library
     start gameconsole-ra-sync
+
+# Yasaburo is in front again after RetroArch ran (cores may have come or gone): list
+# RetroArch's cores and their info for its players (gameconsole-setup, AvailableJob).
+# It sets a new value each time; the job answers with it in sys.andr36oid.cores.
+service gameconsole-cores /system/bin/gameconsole-setup available-cores
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:sys.andr36oid.cores.request=*
+    start gameconsole-cores
 
 # Settings > Controllers changed who is player 1 in RetroArch: written into
 # retroarch.cfg once RetroArch is closed (gameconsole-setup, RetroArchPlayers)
@@ -122,6 +158,8 @@ service gameconsole-library /system/bin/gameconsole-setup sync-library
     group root system
     disabled
     oneshot
+    priority 19
+    ioprio idle 7
 
 service gameconsole-ra-sync /system/bin/gameconsole-setup sync-retroarch
     class main
@@ -139,6 +177,15 @@ on property:sys.andr36oid.subsystem_changed=1
 
 # Explicit GameComfort preview/apply/restore, independent of automatic sync.
 service gameconsole-ra-repair /system/bin/gameconsole-setup repair-retroarch
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+
+# One player's settings back to ours, saves kept (owner pick 2026-12-13): GameComfort sets
+# sys.andr36oid.player_reset_request and starts this.
+service gameconsole-player-reset /system/bin/gameconsole-setup reset-player
     class main
     user root
     group root system

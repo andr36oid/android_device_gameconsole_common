@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_play">Czas gry dziś</string>
+    <string name="cx_breaks">Przypomnienia o przerwie</string>
+    <string name="cx_parental">Kontrola rodzicielska</string>
+    <string name="cx_pin">Wymagany PIN</string>
+    <plurals name="cx_minutes"><item quantity="one">%d minuta</item><item quantity="few">%d minuty</item><item quantity="many">%d minut</item><item quantity="other">%d minuty</item></plurals>
+</resources>

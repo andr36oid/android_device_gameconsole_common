@@ -35,6 +35,11 @@ final class Prefs {
         return get(c).getBoolean(WARN, true);
     }
 
+    static void afterChange(Context context,String key) {
+        context.getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.storagecare.launcher"),null);
+        if(WARN.equals(key))Checks.schedule(context);else Picks.clear();
+    }
+
     /** The level last warned about for a volume (Space.OK/LOW/FULL). */
     static int warned(Context c, String volume) {
         return get(c).getInt("warned_" + volume, Space.OK);

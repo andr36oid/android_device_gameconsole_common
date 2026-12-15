@@ -25,6 +25,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -61,10 +62,12 @@ public class SubsystemSetupActivity extends Activity {
     static String mintLaunchToken(){String t=Long.toHexString(new java.security.SecureRandom().nextLong());sLaunchToken=t;return t;}
     private static boolean consumeLaunchToken(String t){String want=sLaunchToken;sLaunchToken=null;return want!=null&&want.equals(t);}
     private static final int SAVE_LOG=41;
-    private enum Screen { SPLASH, HOME, SETUP, PROGRESS, LOGS, SETTINGS, IMAGES, OPTIMIZE, SYNC, ADVANCED, PICKER, UPDATE, UPDATING }
+    private enum Screen { SPLASH, HOME, SETUP, PROGRESS, FAILED, LOGS, HISTORY, HISTORY_DETAIL, SETTINGS, IMAGES, CONTAINER, OPTIMIZE, SYNC, ADVANCED, PICKER, ADD, UPDATE, UPDATING }
     private final Handler handler=new Handler(Looper.getMainLooper());
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Runnable poll=this::refresh;
+    /** The page an install began from, and how it ended: Done goes back there (Add) or on to the containers. */
+    private Screen relReturn;private boolean relEndedOk;private ReleaseSource focusAdded;
     private final EnumMap<Screen,Page> pages=new EnumMap<>(Screen.class);
     private final ArrayDeque<Screen> history=new ArrayDeque<>();
     private final Map<String,Row> imageRows=new LinkedHashMap<>();
@@ -75,20 +78,44 @@ public class SubsystemSetupActivity extends Activity {
     private SubsystemBackend backend;
     private FrameLayout host;
     private HintBar hints;
+    private TextView handoverNetworkHint;
     private TextView statusText,statusDot,splashMessage,setupStep,setupTitle,setupBody,setupInfo;
+    private TextView failTitle,failCause,failHint;
+    /** A start this screen asked for: when (wall clock), what, and whether the player came from the launcher. */
+    private long launchAskedAt,launchEndedAt;private boolean awaitingLaunch,launchFromOutside;private String launchLabel="",failedAttempt="";
     private TextView progressTitle,progressPhase,progressDescription,progressDetail,progressElapsed,progressNote,logStatus,logText,optimizeInfo,optimizeResult,imagesEmpty;
     private final OptimizeProgress optimizeProgress=new OptimizeProgress();
     private ProgressBar workBar;
     private ScrollView logScroll;
-    private LinearLayout imageList,splashActions;
+    private LinearLayout imageList,splashActions,historyList;
+    private final List<StartHistory.Entry> startHistory=new ArrayList<>();
+    private final Map<String,Row> historyRows=new LinkedHashMap<>();
+    private String attemptId="";
+    private TextView historyEmpty,attemptHeading,attemptTimeline;
     private Row setupReadyRow,playRow,optimizeRow,imagesRow,setupContinue,keepRow,optimizeAction,recoverRow;
     private Screen screen,restoreScreen;
+    private String containerId="",onceContainer="";
+    private TextView containerHeading,containerDescription,setupNetworkHint,progressNetworkHint,backgroundHome;
+    private Row containerStart,containerDefault,containerRename,containerUpdate,containerRemoveFull,containerRetroArch,containerBoot,containerMemory,containerCpu,containerShell,containerRemove,containerWeb;
+    private String startingContainerName="";
+    private boolean handoverOffline;
+    private String releaseContainerId="";
+    private Row bootChoiceRow,bootOpenRow,bootMenuRow;
     private Snapshot snapshot=new Snapshot(),cachedSnapshot;
+    private String backgroundToken="";
+    private long backgroundRequestedAt;
+    private boolean backgroundPending;
     private String log="",optLog="",version="",latestLog="",exportLog="",launchTarget="";
     private String scanBaseline="",observedDone="",requestDone="",pendingVerb="",deferredRequest="";
     private long overlays,scanAt,requestedAt;
     private int setupIndex;
     private ReleaseUpdate release;
+    private OpenWrtDownload openwrt;
+    private ReleaseSource releaseSource=ReleaseSource.DARKOS;
+    private final Map<ReleaseSource,ReleaseUpdate.Offer> sourceOffers=new EnumMap<>(ReleaseSource.class);
+    private final Map<ReleaseSource,String> sourceErrors=new EnumMap<>(ReleaseSource.class);
+    private final Map<ReleaseSource,Row> sourceRows=new EnumMap<>(ReleaseSource.class);
+    private boolean sourcesChecking;
     private ReleaseUpdate.State relState=new ReleaseUpdate.State();
     private ReleaseUpdate.Installed relInstalled=new ReleaseUpdate.Installed();
     private ReleaseUpdate.Offer relOffer;
@@ -104,7 +131,15 @@ public class SubsystemSetupActivity extends Activity {
 
     static final class Image {
         final String id,name,path; final long original,optimized;
-        Image(String[] v) {id=v[0];name=v[1];path=v[2];original=number(v[3]);optimized=number(v[4]);}
+        final ContainerCatalog.Entry container;
+        final BackgroundContainerStatus background;
+        Image(ContainerCatalog.Entry entry) { this(entry,BackgroundContainerStatus.unknown(entry.id)); }
+        Image(ContainerCatalog.Entry entry,BackgroundContainerStatus status) {
+            background=status;
+            container=entry;id=entry.id;name=entry.displayName;path=entry.location;
+            original=entry.originalBytes;optimized=entry.optimizedBytes;
+        }
+        boolean running() { return "background".equals(container.kind)?background.busy():container.running(); }
     }
     /** Read property state off the UI thread, including the resolver's publication guard. */
     private static final class Snapshot {
@@ -127,7 +162,7 @@ public class SubsystemSetupActivity extends Activity {
         }
         static Snapshot read() {
             Snapshot s=new Snapshot();String beforeOperation=get(P+"operation"),guard=get(P+"resolve_guard");
-            for(String key:new String[]{"ready","image","operation","request","session","resolved","resolve_state","resolve_seq",
+            for(String key:new String[]{"ready","image","operation","request","session","resolved","resolve_selection","resolve_state","resolve_seq",
                     "done_seq","result","provisioning","opt_state","opt_bytes","opt_total","opt_elapsed",
                     "opt_free","opt_available","opt_required","opt_job","launch_error","opt_error","select_error"}) s.values.put(key,get(P+key));
             s.values.put("resolve_guard",guard);
@@ -163,7 +198,7 @@ public class SubsystemSetupActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         setContentView(R.layout.subsystem_shell);
-        backend=new SubsystemBackend(this);release=new ReleaseUpdate(this);
+        backend=new SubsystemBackend(this);release=new ReleaseUpdate(this);openwrt=new OpenWrtDownload(this);
         hints=HintBar.attachDefault(this);
         host=findViewById(R.id.screen_host);statusText=findViewById(R.id.status_text);statusDot=findViewById(R.id.status_dot);
         if(saved!=null) {
@@ -174,9 +209,15 @@ public class SubsystemSetupActivity extends Activity {
             pending=saved.getBoolean("pending");pendingVerb=saved.getString("pending_verb","");
             deferredRequest=saved.getString("deferred_request","");
             requestedAt=saved.getLong("requested_at");requestDone=saved.getString("request_done","");
+            handoverOffline=saved.getBoolean("handover_offline",false);
+            startingContainerName=saved.getString("starting_container_name","");
             launchTarget=saved.getString("launch_target","");portLaunch=saved.getBoolean("port_launch");
-            exportLog=saved.getString("export_log","");
+            exportLog=saved.getString("export_log","");attemptId=saved.getString("attempt_id","");
+            launchAskedAt=saved.getLong("launch_asked_at");launchLabel=saved.getString("launch_label","");launchFromOutside=saved.getBoolean("launch_from_outside");
+            awaitingLaunch=saved.getBoolean("awaiting_launch");failedAttempt=saved.getString("failed_attempt","");
+            containerId=saved.getString("container_id","");
         } else {
+            if(getIntent().getBooleanExtra("containers",false))restoreScreen=Screen.IMAGES;
             // The activity is exported only for Settings' IA_SETTINGS injection, which
             // carries no extras. A launch spec reaches the broker-privileged handoff, so
             // honor it only when it carries a one-shot token minted by an in-process
@@ -191,7 +232,7 @@ public class SubsystemSetupActivity extends Activity {
         }
         observedDone=get(P+"done_seq");
         // Construct all screens exactly once. No route rebuilds in the polling path.
-        buildSplash();buildHome();buildSetup();buildProgress();buildLogs();buildSettings();buildImages();buildOptimize();buildSync();buildAdvanced();buildPicker();buildUpdate();buildUpdating();
+        buildSplash();buildHome();buildSetup();buildProgress();buildFailure();buildLogs();buildHistory();buildSettings();buildImages();buildContainer();buildOptimize();buildSync();buildAdvanced();buildPicker();buildAdd();buildUpdate();buildUpdating();
         switchScreen(Screen.SPLASH);
         // An active operation owns the storage lock, so do not issue a competing scan.
         Snapshot opening=Snapshot.read();
@@ -206,13 +247,17 @@ public class SubsystemSetupActivity extends Activity {
         out.putString("advanced_rootfs",advancedRootfs);out.putBoolean("advanced_handoff",advancedHandoff);
         out.putString("screen",screen.name());out.putInt("setup_step",setupIndex);out.putBoolean("keep_original",keepOriginal);
         out.putBoolean("pending",pending);out.putString("pending_verb",pendingVerb);out.putString("deferred_request",deferredRequest);out.putLong("requested_at",requestedAt);
+        out.putBoolean("handover_offline",handoverOffline);out.putString("starting_container_name",startingContainerName);
         out.putString("request_done",requestDone);out.putString("launch_target",launchTarget);out.putBoolean("port_launch",portLaunch);
-        out.putString("export_log",exportLog);
+        out.putString("attempt_id",attemptId);out.putString("export_log",exportLog);out.putString("container_id",containerId);
+        out.putLong("launch_asked_at",launchAskedAt);out.putString("launch_label",launchLabel);out.putBoolean("launch_from_outside",launchFromOutside);
+        out.putBoolean("awaiting_launch",awaitingLaunch);out.putString("failed_attempt",failedAttempt);
     }
     @Override protected void onResume() {super.onResume();resumed=true;handler.removeCallbacks(poll);handler.post(poll);}
-    @Override protected void onPause() {resumed=false;handler.removeCallbacks(poll);super.onPause();}
+    @Override protected void onPause() {resumed=false;handler.removeCallbacks(poll);handler.removeCallbacks(holdFire);holdTarget=null;super.onPause();}
     @Override protected void onDestroy() {handler.removeCallbacksAndMessages(null);io.shutdownNow();super.onDestroy();}
     @Override public void onBackPressed() {
+        if(screen==Screen.FAILED){closeFailure();return;}
         if(screen==Screen.SETUP&&setupIndex>0) {setupIndex--;updateSetup();return;}
         if(screen==Screen.PICKER&&!pickerPath.isEmpty()) {pickerUp();return;}
         if(screen==Screen.UPDATING) {if(relState.finished)finishRelease();else if(relState.cancellable)confirmCancelRelease();return;}
@@ -244,23 +289,24 @@ public class SubsystemSetupActivity extends Activity {
         reading=true;
         io.execute(()->{
             List<Image> found=new ArrayList<>();
-            String listing=tail("/data/local/tmp/portmaster/images.tsv",131072);
-            for(String line:listing.split("\n")) {
-                String[] v=line.split("\t",-1);
-                if(v.length==6&&v[0].matches("[0-9a-f]{64}"))found.add(new Image(v));
-            }
+            String catalog="/data/local/tmp/portmaster/containers.tsv";
+            if(!new File(catalog).isFile())catalog="/data/local/tmp/portmaster/images.tsv";
+            for(ContainerCatalog.Entry entry:ContainerCatalog.parseLines(tail(catalog,524288)))found.add(new Image(entry,"background".equals(entry.kind)?backend.backgroundStatus(entry.id):BackgroundContainerStatus.unknown(entry.id)));
             String boot=tail("/data/local/tmp/portmaster/boot.log",65536);
             String optimization=tail("/data/local/tmp/portmaster/optimize.log",65536);
             String ver=tail("/data/local/tmp/portmaster/version.txt",1024);
             long used=number(tail("/data/local/tmp/portmaster/overlay-bytes",64));
+            List<StartHistory.Entry> foundHistory=StartHistory.read(StartHistory.DIRECTORY);
             List<SubsystemBackend.Archive> foundArchives=backend.archives();
-            ReleaseUpdate.State updating=release.poll();
+            ReleaseUpdate.State updating=openwrt.active()?openwrt.poll():release.poll();
             ReleaseUpdate.Installed have=ReleaseUpdate.installed();
             Snapshot next=Snapshot.read();
+            next.values.put("android_online",backend.online()?"1":"0");
             handler.post(()->{
                 reading=false;if(isDestroyed())return;
-                relState=updating;relInstalled=have;
+                relState=updating;relInstalled=have;startHistory.clear();startHistory.addAll(foundHistory);updateHistory();
                 if(next.stable){archives.clear();archives.addAll(foundArchives);applySnapshot(next,found,boot,optimization,ver,used);}
+                pollBackgroundRequest();
                 retryScanIfTimedOut();
                 if(resumed)handler.postDelayed(poll,1000);
             });
@@ -284,50 +330,85 @@ public class SubsystemSetupActivity extends Activity {
         boolean scanFinished=scanWaiting&&next.settled()&&!scanBaseline.equals(next.value("resolve_seq"))&&
                 !"scan".equals(next.value("operation"));
         if(scanFinished)scanWaiting=false;
-        if(!initialResolved&&(snapshot.working()||pending||snapshot.settled()||failed||cleanupFailed)) {
+        // Atomic on-disk rows remain useful while a new property publication
+        // is pending. Do not hide them behind the opening spinner. An automatic
+        // launch intent still waits for the live resolver, as before.
+        boolean knownCatalog=!found.isEmpty()&&launchTarget.isEmpty();
+        if(!initialResolved&&(snapshot.working()||pending||snapshot.settled()||failed||cleanupFailed||knownCatalog)) {
             initialResolved=true;
-            Screen destination=failed||cleanupFailed?Screen.LOGS:relState.active?Screen.UPDATING:isBusy()?Screen.PROGRESS:idleScreen();
+            Screen destination=failed||cleanupFailed?failurePage():relState.active?Screen.UPDATING:isBusy()?Screen.PROGRESS:
+                    !snapshot.settled()&&knownCatalog?Screen.IMAGES:idleScreen();
             // Resolve launcher intents before exposing Home. request() paints
             // Progress before posting the broker trigger to the next frame.
-            if(!launchTarget.isEmpty()&&snapshot.ready()&&!isBusy()) {
-                String target=launchTarget;launchTarget="";launch(target,false);
+            if(!launchTarget.isEmpty()&&snapshot.ready()&&!launchBusy()) {
+                String target=launchTarget;launchTarget="";launchFromOutside=true;launch(target,false);
                 destination=isBusy()?Screen.PROGRESS:Screen.LOGS;
             } else if(!isBusy()&&!relState.active&&restoreScreen!=null&&restoreScreen!=Screen.SPLASH&&restoreScreen!=Screen.PROGRESS&&restoreScreen!=Screen.UPDATING) {
                 destination=restoreScreen==Screen.SETUP&&snapshot.ready()?Screen.HOME:restoreScreen;
             }
             if(screen==Screen.SPLASH)switchScreen(destination);
-            restoreScreen=null;launchTarget="";portLaunch=false;
+            restoreScreen=null;launchTarget=heldLaunch(launchTarget,snapshot.ready(),launchBusy());if(launchTarget.isEmpty())portLaunch=false;
+        }
+        // A game asked for while the broker was busy (Play right after switching the system) starts once it is free.
+        if(initialResolved&&(failed||cleanupFailed)){launchTarget="";portLaunch=false;}
+        if(initialResolved&&launchNow(launchTarget,snapshot.ready(),launchBusy(),relState.active)) {
+            String target=launchTarget;launchTarget="";portLaunch=false;launchFromOutside=true;launch(target,false);
+            if(screen!=Screen.PROGRESS&&isBusy()){history.clear();switchScreen(Screen.PROGRESS);}
         }
         // No cached publication yet (or the opening operation ended before our
         // first poll). Only this case needs the neutral opening spinner.
         if(!initialResolved&&!scanAttempted&&!snapshot.working()&&!pending)requestScan();
         boolean busy=isBusy();
         if(initialResolved&&relState.active) {
-            if(screen!=Screen.UPDATING&&screen!=Screen.LOGS){history.clear();switchScreen(Screen.UPDATING);}
+            if(screen!=Screen.UPDATING&&screen!=Screen.LOGS){relReturn=screen;history.clear();switchScreen(Screen.UPDATING);}
         } else if(initialResolved) {
-            if(screen==Screen.UPDATING){history.clear();switchScreen(Screen.UPDATE);}
+            if(screen==Screen.UPDATING){history.clear();Screen back=relReturn==Screen.ADD?(relEndedOk?Screen.IMAGES:Screen.ADD):Screen.UPDATE;relReturn=null;
+                if(back==Screen.IMAGES){focusAdded=releaseSource;Image added=installedSystem(releaseSource);Row row=added==null?null:imageRows.get(added.id);if(row!=null){pages.get(Screen.IMAGES).focus=row;focusAdded=null;}}
+                if(back==Screen.ADD)updateAdd();switchScreen(back);}
             else if(failed||(cleanupFailed&&!wasCleanupFailed)) {
                 if(failed)toast(R.string.asl_failed);
-                if(screen!=Screen.LOGS)open(Screen.LOGS);
+                if(screen!=failurePage())open(failurePage());
             } else if(busy&&!wasBusy&&screen!=Screen.PROGRESS) {
                 history.clear();switchScreen(Screen.PROGRESS);
             } else if(!busy&&wasBusy&&screen==Screen.PROGRESS) {
-                history.clear();switchScreen(idleScreen());
+                if(launchAskedAt>0){awaitingLaunch=true;launchEndedAt=SystemClock.elapsedRealtime();}
+                else {history.clear();switchScreen(idleScreen());}
             } else if(snapshot.ready()&&screen==Screen.SETUP) {
                 history.clear();switchScreen(Screen.HOME);
             }
         }
+        if(awaitingLaunch&&!busy)settleLaunch();
         wasBusy=busy;wasCleanupFailed=cleanupFailed;
         updateLauncher(this);
         updateViews();
     }
     private boolean isBusy() {return pending||snapshot.working();}
+    /** Busy for a start: also while the broker has not yet prepared the system just switched to (night 14, Ultra). */
+    private boolean launchBusy() {return isBusy()||selectionPending(get(SELECT),snapshot.value("resolve_selection"));}
+    /**
+     * The saved selection is not the one the broker last prepared: right after a switch the old system still reads
+     * ready while its replacement is prepared as a scan, and Play would start the system switched away from.
+     */
+    static boolean selectionPending(String selected,String preparedFor) {
+        return selected!=null&&!selected.isEmpty()&&!selected.equals(preparedFor);
+    }
+    /** What is still to start after the first look: a game asked for while the broker is busy waits for it. */
+    static String heldLaunch(String target,boolean ready,boolean busy) {
+        return target==null||target.isEmpty()||!busy?"":target;
+    }
+    /** Whether a held game starts now: the system is ready, nothing else runs and no update is on. */
+    static boolean launchNow(String target,boolean ready,boolean busy,boolean updating) {
+        return target!=null&&!target.isEmpty()&&ready&&!busy&&!updating;
+    }
     private Screen idleScreen() {return snapshot.ready()?Screen.HOME:Screen.SETUP;}
     private Image selected() {
         String wanted=get(SELECT),resolved=snapshot.value("resolved");
-        for(Image image:images)if(image.id.equals(resolved))return image;
+        for(Image image:images)if(image.container.isDefault)return image;
         for(Image image:images)if(image.id.equals(wanted))return image;
-        return images.isEmpty()?null:images.get(0);
+        if(!wanted.isEmpty())return null;
+        for(Image image:images)if(image.id.equals(resolved)&&!ReleaseSource.explicitDefaultOnly(image.container.system))return image;
+        for(Image image:images)if(!ReleaseSource.explicitDefaultOnly(image.container.system))return image;
+        return null;
     }
     private String size(long value) {return Formatter.formatFileSize(this,value);}
     private String optBytes(long value) {return OptimizeProgress.bytes(value,Locale.getDefault(),getString(R.string.ss_unit_gb),getString(R.string.ss_unit_mb));}
@@ -336,20 +417,25 @@ public class SubsystemSetupActivity extends Activity {
         return getString(R.string.asl_info,image.name,image.path,size(image.original),size(image.optimized),size(overlays),version.isEmpty()?image.name:version);
     }
     private void updateViews() {
-        int status=!initialResolved?R.string.ss_checking:isBusy()?R.string.ss_working:snapshot.ready()?R.string.asl_ready:R.string.ss_not_setup;
+        int status=!initialResolved||(!snapshot.settled()&&scanWaiting)?R.string.ss_checking:isBusy()?R.string.ss_working:snapshot.ready()?R.string.asl_ready:R.string.ss_not_setup;
         setText(statusText,getString(status));
         setText(statusDot,initialResolved&&!snapshot.ready()&&!isBusy()?"○":"●");
         statusDot.setTextColor(color(android.R.attr.colorAccent));
-        playRow.title(snapshot.ready()?R.string.ss_play:R.string.ss_setup);
-        playRow.subtitle(getString(snapshot.ready()?R.string.ss_play_note:R.string.ss_setup_note));
         Image image=selected();
+        playRow.title(snapshot.ready()&&image!=null?getString(R.string.ct_start_named,image.name):getString(R.string.ss_setup));
+        playRow.subtitle(image!=null&&!image.container.usable?getString(R.string.ct_unusable):getString(snapshot.ready()?R.string.ct_default_note:R.string.ct_setup_note));
+        playRow.setEnabled(!isBusy()&&(image==null||image.container.usable));
+        List<String> runningNames=new ArrayList<>();
+        for(Image runningImage:images)if("background".equals(runningImage.container.kind)&&runningImage.background.fresh&&"running".equals(runningImage.background.state))runningNames.add(runningImage.name);
+        setText(backgroundHome,runningNames.isEmpty()?"":getString(runningNames.size()==1?R.string.bg_home_running:R.string.bg_home_running_many,android.text.TextUtils.join(", ",runningNames)));
+        backgroundHome.setVisibility(runningNames.isEmpty()?View.GONE:View.VISIBLE);
         boolean optimized=alreadyOptimized(),optFailed=optimizeFailed();
         String optResult=optimized?getString(R.string.ss_already_optimized):"";
         if(optFailed)optResult+=(optResult.isEmpty()?"":"\n")+optimizeFailure();
         optimizeRow.subtitle(optResult.isEmpty()?getString(R.string.ss_optimize_note):optResult.replace('\n',' '));
         optimizeRow.setEnabled((snapshot.available()||image!=null||optFailed)&&!isBusy());
-        imagesRow.subtitle(image==null?getString(R.string.ss_images_note):image.name);
-        updateSetup();updateProgress();updateImages();updateSettings();updateRelease();
+        imagesRow.subtitle(image==null?getString(R.string.ct_containers_note):image.name);
+        updateSetup();updateProgress();updateImages();updateContainer();updateSettings();updateRelease();updateAdd();
         setText(optimizeInfo,info());
         keepRow.subtitle(getString(keepOriginal?R.string.ss_on:R.string.ss_off));keepRow.setSelected(keepOriginal);
         setText(optimizeResult,optResult);optimizeResult.setVisibility(optResult.isEmpty()?View.GONE:View.VISIBLE);
@@ -376,6 +462,7 @@ public class SubsystemSetupActivity extends Activity {
     /** Visibility and focus change only on navigation or a real operation transition. */
     private void switchScreen(Screen next) {
         if(screen==next)return;
+        if(next!=Screen.IMAGES)focusAdded=null;
         Page old=pages.get(screen);
         if(old!=null) {View focus=getCurrentFocus();if(focus!=null&&isInside(focus,old.root))old.focus=focus;old.root.setVisibility(View.GONE);}
         screen=next;Page page=pages.get(next);page.root.setVisibility(View.VISIBLE);
@@ -383,6 +470,12 @@ public class SubsystemSetupActivity extends Activity {
             hints.set("A",getString(R.string.ss_copy_save),"B",getString(R.string.andr36oid_hint_back));
             hints.setLeading(getString(R.string.ss_log_keys));
             if(followLog)updateLogText();
+        } else if(next==Screen.HISTORY||next==Screen.HISTORY_DETAIL) {
+            hints.set("A",getString(R.string.cth_details),"Y",getString(R.string.cth_full_log),"X",getString(R.string.cth_save),"B",getString(R.string.andr36oid_hint_back));
+            hints.setLeading(null);
+        } else if(next==Screen.IMAGES) {
+            hints.set("A",getString(R.string.ct_open),"X",getString(R.string.ct_start_once),"B",getString(R.string.andr36oid_hint_back));
+            hints.setLeading(null);
         } else {
             hints.set("A",getString(R.string.andr36oid_hint_select),"B",getString(R.string.andr36oid_hint_back));
             hints.setLeading(null);
@@ -430,20 +523,20 @@ public class SubsystemSetupActivity extends Activity {
         p.column.addView(splashMessage,lp(-1,-2,0,16,0,12));
         splashActions=column();splashActions.setVisibility(View.GONE);p.column.addView(splashActions,new LinearLayout.LayoutParams(-1,-2));
         row(splashActions,"↻",R.string.asl_scan,"",this::retryScan);
-        row(splashActions,"≡",R.string.ss_logs,"",()->open(Screen.LOGS)).chevron();
+        row(splashActions,"≡",R.string.cth_title,"",()->open(Screen.HISTORY)).chevron();
     }
     private void buildHome() {
         Page p=new Page(Screen.HOME,true);
-        playRow=row(p.column,"▶",R.string.ss_play,getString(R.string.ss_play_note),()->{
+        playRow=row(p.column,"▶",R.string.ss_play,getString(R.string.ct_default_note),()->{
             if(!snapshot.ready()){setupIndex=0;updateSetup();open(Screen.SETUP);return;}
-            showDialog(new AlertDialog.Builder(this).setTitle(R.string.ss_play)
-                .setItems(new CharSequence[]{getString(R.string.subsystem_open_es),getString(R.string.asl_ra)},(d,w)->launch(w==0?"ES":"RA",true))
-                .setNegativeButton(android.R.string.cancel,null));
+            launch("ES",true);
         });
-        imagesRow=row(p.column,"▣",R.string.ss_images,getString(R.string.ss_images_note),()->open(Screen.IMAGES)).chevron();
-        relHomeRow=row(p.column,"⇩",R.string.rel_title,"",()->open(Screen.UPDATE)).chevron();
+        backgroundHome=secondary("",12);backgroundHome.setVisibility(View.GONE);
+        p.column.addView(backgroundHome,lp(-1,-2,0,0,0,8));
+        imagesRow=row(p.column,"▣",R.string.ct_containers,getString(R.string.ct_containers_note),()->open(Screen.IMAGES)).chevron();
+        relHomeRow=row(p.column,"⇩",R.string.ct_add,"",()->open(Screen.ADD)).chevron();
         row(p.column,"⚙",R.string.ss_settings,getString(R.string.ss_settings_note),()->open(Screen.SETTINGS)).chevron();
-        row(p.column,"≡",R.string.ss_logs,getString(R.string.ss_logs_note),()->open(Screen.LOGS)).chevron();
+        row(p.column,"≡",R.string.cth_title,getString(R.string.cth_note),()->open(Screen.HISTORY)).chevron();
     }
     private void buildSetup() {
         Page p=new Page(Screen.SETUP,true);
@@ -452,14 +545,15 @@ public class SubsystemSetupActivity extends Activity {
         setupTitle=text("",22,true);setupTitle.setAccessibilityHeading(true);p.column.addView(setupTitle,lp(-1,-2,0,0,0,8));
         setupBody=secondary("",14);p.column.addView(setupBody,lp(-1,-2,0,0,0,8));
         setupInfo=secondary("",12);p.column.addView(setupInfo,lp(-1,-2,0,0,0,12));
+        setupNetworkHint=secondary(getString(R.string.ct_network_hint),12);p.column.addView(setupNetworkHint,lp(-1,-2,0,0,0,12));
         setupReadyRow=toggle(p.column,R.string.ss_prestage_title,SubsystemBackend.PRESTAGE,false);
         setupContinue=row(p.column,"→",R.string.subsystem_continue,"",()->{
             if(setupIndex<3){setupIndex++;updateSetup();pages.get(Screen.SETUP).focus=setupContinue;}
             else launch("SETUP",false);
         });
-        relSetupRow=row(p.column,"⇩",R.string.rel_get,getString(R.string.rel_get_note),()->open(Screen.UPDATE)).chevron();
+        relSetupRow=row(p.column,"⇩",R.string.ct_add,getString(R.string.ct_add_note),()->open(Screen.ADD)).chevron();
         row(p.column,"↻",R.string.asl_scan,getString(R.string.ss_images_note),this::retryScan);
-        row(p.column,"▣",R.string.ss_images,getString(R.string.ss_images_note),()->open(Screen.IMAGES)).chevron();
+        row(p.column,"▣",R.string.ct_containers,getString(R.string.ct_containers_note),()->open(Screen.IMAGES)).chevron();
         row(p.column,"⚙",R.string.asl_advanced,getString(R.string.ss_advanced_note),()->open(Screen.ADVANCED)).chevron();
         updateSetup();
     }
@@ -470,6 +564,7 @@ public class SubsystemSetupActivity extends Activity {
         setText(setupTitle,getString(title));setText(setupBody,getString(body));
         setText(setupInfo,setupIndex==3?getString(R.string.asl_perf_note):setupIndex==2?"":
                 setupIndex==1?(scanWaiting?getString(R.string.ss_phase_scan):selected()==null?getString(R.string.asl_empty):selected().name):getString(R.string.subsystem_step_ports_summary));
+        setupNetworkHint.setVisibility(setupIndex==3?View.VISIBLE:View.GONE);
         if(setupReadyRow!=null)setupReadyRow.setVisibility(setupIndex==2?View.VISIBLE:View.GONE);
         setupContinue.title(setupIndex==3?R.string.asl_start_setup:setupIndex==1&&snapshot.available()?R.string.ss_setup_next:R.string.subsystem_continue);
         setupContinue.setEnabled((setupIndex==0||snapshot.available())&&!isBusy());
@@ -478,8 +573,10 @@ public class SubsystemSetupActivity extends Activity {
         Page p=new Page(Screen.PROGRESS,false);
         LinearLayout center=column();center.setGravity(Gravity.CENTER);
         p.column.addView(center,new LinearLayout.LayoutParams(-1,0,1));
-        progressTitle=text(getString(R.string.ss_progress),24,true);progressTitle.setGravity(Gravity.CENTER);progressTitle.setAccessibilityHeading(true);
+        progressTitle=text(getString(R.string.ct_starting),24,true);progressTitle.setGravity(Gravity.CENTER);progressTitle.setAccessibilityHeading(true);
         center.addView(progressTitle,lp(-1,-2,0,0,0,14));
+        handoverNetworkHint=secondary(getString(R.string.ct_network_hint),12);handoverNetworkHint.setGravity(Gravity.CENTER);handoverNetworkHint.setVisibility(View.GONE);
+        center.addView(handoverNetworkHint,lp(-1,-2,0,0,0,12));
         progressPhase=secondary("",16);progressPhase.setGravity(Gravity.CENTER);progressPhase.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         center.addView(progressPhase,lp(-1,-2,0,0,0,12));
         progressDescription=secondary("",13);progressDescription.setGravity(Gravity.CENTER);progressDescription.setVisibility(View.GONE);
@@ -492,15 +589,27 @@ public class SubsystemSetupActivity extends Activity {
         center.addView(progressElapsed,lp(-1,-2,0,0,0,10));
         progressNote=secondary(getString(R.string.ss_progress_note),12);progressNote.setGravity(Gravity.CENTER);
         center.addView(progressNote,new LinearLayout.LayoutParams(-1,-2));
+        progressNetworkHint=secondary(getString(R.string.ct_network_hint),12);progressNetworkHint.setGravity(Gravity.CENTER);
+        center.addView(progressNetworkHint,lp(-1,-2,0,8,0,0));
         LinearLayout actions=new LinearLayout(this);actions.setGravity(Gravity.CENTER);p.column.addView(actions,new LinearLayout.LayoutParams(-1,-2));
-        Button logs=button(R.string.ss_view_log,()->open(Screen.LOGS),true);actions.addView(logs,new LinearLayout.LayoutParams(0,dp(48),1));
+        Button logs=button(R.string.cth_title,()->open(Screen.HISTORY),true);actions.addView(logs,new LinearLayout.LayoutParams(0,dp(48),1));
     }
     private void updateProgress() {
         String op=pending?pendingVerb:snapshot.value("operation");
         if(op.isEmpty())op=snapshot.value("request");
         boolean optimize="optimize".equals(op),unpack="unpack".equals(op),running="running".equals(snapshot.value("session"));
+        progressNetworkHint.setVisibility(unpack||"1".equals(snapshot.value("provisioning"))||"SETUP".equals(get(SubsystemBackend.PORT))?View.VISIBLE:View.GONE);
         boolean handoff=!optimize&&!unpack&&("run".equals(op)||running)&&!"0".equals(get(SubsystemBackend.HANDOFF));
+        handoverNetworkHint.setVisibility(HandoverHint.show(handoff,handoverOffline)?View.VISIBLE:View.GONE);
         setText(progressTitle,getString(optimize?R.string.ss_optimize:unpack?R.string.ss_extract:handoff?R.string.ss_progress:running?R.string.ss_running:"run".equals(op)&&"1".equals(snapshot.value("provisioning"))?R.string.subsystem_provisioning:R.string.ss_progress));
+        if(!optimize&&!unpack){
+            String label=startingContainerName;
+            if(label.isEmpty())for(Image image:images)if(image.id.equals(snapshot.value("resolved"))){label=image.name;break;}
+            if(label.isEmpty()){Image image=selected();if(image!=null)label=image.name;}
+            // Before the handover Android is still on screen, so the system is still starting.
+            boolean shownRunning=running&&!handoff;
+            setText(progressTitle,label.isEmpty()?getString(R.string.ct_starting):getString(shownRunning?R.string.ct_running_named:R.string.ct_starting_named,label));
+        }
         progressDescription.setVisibility(optimize||unpack?View.VISIBLE:View.GONE);
         progressElapsed.setVisibility(optimize||unpack?View.VISIBLE:View.GONE);
         workBar.setVisibility(View.VISIBLE);
@@ -612,6 +721,109 @@ public class SubsystemSetupActivity extends Activity {
                     "\n"+getString(R.string.subsystem_optimize_time));
         }
     }
+
+    /** A start that failed while this screen was up: what, why and what to do, until the player says OK. */
+    private void buildFailure() {
+        Page p=new Page(Screen.FAILED,false);
+        LinearLayout center=column();center.setGravity(Gravity.CENTER);
+        p.column.addView(center,new LinearLayout.LayoutParams(-1,0,1));
+        failTitle=text("",24,true);failTitle.setGravity(Gravity.CENTER);failTitle.setAccessibilityHeading(true);
+        center.addView(failTitle,lp(-1,-2,0,0,0,16));
+        failCause=text("",16,false);failCause.setGravity(Gravity.CENTER);failCause.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        center.addView(failCause,lp(-1,-2,24,0,24,12));
+        failHint=secondary("",14);failHint.setGravity(Gravity.CENTER);center.addView(failHint,lp(-1,-2,24,0,24,0));
+        LinearLayout actions=new LinearLayout(this);actions.setGravity(Gravity.CENTER);p.column.addView(actions,new LinearLayout.LayoutParams(-1,-2));
+        Button ok=button(android.R.string.ok,this::closeFailure,true);actions.addView(ok,new LinearLayout.LayoutParams(0,dp(48),1));
+        Button logs=button(R.string.cth_title,()->{attemptId=failedAttempt;open(Screen.HISTORY_DETAIL);updateAttemptDetails();},false);
+        actions.addView(logs,lp(0,dp(48),12,0,0,0));((LinearLayout.LayoutParams)logs.getLayoutParams()).weight=1;
+        p.focus=ok;
+    }
+    private void settleLaunch() {
+        StartHistory.Entry e=startHistory.isEmpty()?null:startHistory.get(0);
+        LaunchResult.Verdict verdict=LaunchResult.decide(launchAskedAt,e==null?-1:e.started,e==null?"":e.outcome,
+                SystemClock.elapsedRealtime()-launchEndedAt);
+        if(verdict==LaunchResult.Verdict.WAIT)return;
+        awaitingLaunch=false;launchAskedAt=0;
+        if(verdict==LaunchResult.Verdict.FAILED&&e!=null){showFailure(e);return;}
+        if(screen==Screen.PROGRESS){history.clear();switchScreen(idleScreen());}
+    }
+    private void showFailure(StartHistory.Entry e) {
+        failedAttempt=e.id;
+        getSharedPreferences("subsystem_setup",MODE_PRIVATE).edit().putString("failure_notified",e.id).apply();
+        setText(failTitle,launchLabel.isEmpty()?getString(R.string.sf_title):getString(R.string.sf_title_named,launchLabel));
+        setText(failCause,StartHistory.cause(this,e));
+        String hint=StartHistory.hint(this,e);setText(failHint,hint);failHint.setVisibility(hint.isEmpty()?View.GONE:View.VISIBLE);
+        history.clear();switchScreen(Screen.FAILED);
+    }
+    /** OK: back to where the player started it - the launcher for a game or port, else Home. */
+    private void closeFailure() {
+        failedAttempt="";
+        if(launchFromOutside){launchFromOutside=false;finish();return;}
+        history.clear();switchScreen(idleScreen());
+    }
+    private Screen failurePage() {return startHistory.isEmpty()?Screen.LOGS:Screen.HISTORY;}
+    private void buildHistory() {
+        Page p=new Page(Screen.HISTORY,true);p.heading(R.string.cth_title,R.string.cth_note);
+        historyEmpty=secondary(getString(R.string.cth_empty),14);p.column.addView(historyEmpty,lp(-1,-2,0,8,0,8));
+        historyList=column();p.column.addView(historyList,new LinearLayout.LayoutParams(-1,-2));
+        row(p.column,"≡",R.string.cth_full_log,"",()->open(Screen.LOGS)).chevron();
+        Page detail=new Page(Screen.HISTORY_DETAIL,true);
+        attemptHeading=text("",22,true);attemptHeading.setAccessibilityHeading(true);detail.column.addView(attemptHeading,lp(-1,-2,0,0,0,12));
+        attemptTimeline=text("",14,false);detail.column.addView(attemptTimeline,lp(-1,-2,0,0,0,12));
+        row(detail.column,"≡",R.string.cth_full_log,"",()->open(Screen.LOGS)).chevron();
+        row(detail.column,"⇩",R.string.cth_save,"",this::saveAttemptReport);
+    }
+    private StartHistory.Entry currentAttempt() {
+        if(screen==Screen.HISTORY){View focus=getCurrentFocus();for(Map.Entry<String,Row> row:historyRows.entrySet())if(row.getValue()==focus){attemptId=row.getKey();break;}}
+        for(StartHistory.Entry e:startHistory)if(e.id.equals(attemptId))return e;
+        return startHistory.isEmpty()?null:startHistory.get(0);
+    }
+    private String attemptTrigger(StartHistory.Entry e) {
+        switch(e.trigger){case "boot":return getString(R.string.cth_trigger_boot);case "start_held":return getString(R.string.cth_trigger_start);case "start_menu":return getString(R.string.cth_trigger_menu);case "adb":return getString(R.string.cth_trigger_adb);default:return getString(R.string.cth_trigger_app);}
+    }
+    private String attemptSummary(StartHistory.Entry e) {
+        if(e.failed())return getString(R.string.cth_stopped,e.failingStep,StartHistory.step(this,e.failingStep))+"\n"+StartHistory.cause(this,e)+hintLine(e)+"\n"+getString("android_running".equals(e.action)?R.string.cth_android_kept:R.string.cth_android);
+        if("cancelled".equals(e.outcome))return getString(R.string.cth_cancelled);
+        if(e.live())return getString(R.string.cth_running,StartHistory.clock(e.runtime()));
+        if(e.interrupted())return getString(R.string.cth_incomplete);
+        String end=getString("background_stop".equals(e.endedBy)?R.string.cth_background_stopped:"system_exit".equals(e.endedBy)?R.string.cth_system_exit:"power_off".equals(e.endedBy)?R.string.cth_power_off:"reboot".equals(e.endedBy)?R.string.cth_reboot:"diagnostic_guard".equals(e.endedBy)?R.string.cth_diagnostic:R.string.cth_back_android);
+        return getString(R.string.cth_ran,StartHistory.clock(e.runtime()),end);
+    }
+    private String hintLine(StartHistory.Entry e){String hint=StartHistory.hint(this,e);return hint.isEmpty()?"":"\n"+hint;}
+    private void updateHistory() {
+        Map<String,StartHistory.Entry> wanted=new LinkedHashMap<>();for(StartHistory.Entry e:startHistory)wanted.put(e.id,e);
+        Iterator<Map.Entry<String,Row>> iterator=historyRows.entrySet().iterator();
+        while(iterator.hasNext()){Map.Entry<String,Row> row=iterator.next();if(!wanted.containsKey(row.getKey())){historyList.removeView(row.getValue());iterator.remove();}}
+        int rowIndex=0;
+        for(StartHistory.Entry e:startHistory){Row r=historyRows.get(e.id);
+            if(r==null){final String id=e.id;r=new Row(e.failed()?"✕":e.interrupted()?"!":e.live()?"◐":"✓","","",()->{attemptId=id;open(Screen.HISTORY_DETAIL);updateAttemptDetails();});
+                r.detail.setSingleLine(false);r.detail.setMaxLines(6);r.setMinimumHeight(dp(112));historyRows.put(e.id,r);historyList.addView(r,rowIndex,lp(-1,-2,0,0,0,6));}
+            String when=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT).format(new java.util.Date(e.started));
+            r.title(getString(R.string.cth_when,when,e.name,attemptTrigger(e)));r.subtitle(attemptSummary(e));
+            r.glyphView.setText(e.failed()?"✕":e.interrupted()?"!":e.live()?"◐":"✓");rowIndex++;}
+        historyEmpty.setVisibility(startHistory.isEmpty()?View.VISIBLE:View.GONE);
+        updateAttemptDetails();
+    }
+    private String attemptDetails(StartHistory.Entry e) {
+        StringBuilder text=new StringBuilder(attemptSummary(e)).append("\n\n");
+        List<org.json.JSONObject> steps=new ArrayList<>();for(int i=0;i<e.steps.length();i++){org.json.JSONObject step=e.steps.optJSONObject(i);if(step!=null)steps.add(step);}
+        steps.sort(java.util.Comparator.comparingLong(v->v.optLong("start_ms")));
+        for(org.json.JSONObject step:steps){long end=step.optLong("end_ms");
+            text.append(StartHistory.clock(step.optLong("start_ms"))).append(end>0?" - "+StartHistory.clock(end):"").append("  ")
+                .append(StartHistory.step(this,step.optInt("number"))).append("\n");}
+        if(e.reconstructed)text.append("\n").append(getString(R.string.cth_reconstructed)).append("\n");
+        if(e.notes!=null)for(int i=0;i<e.notes.length();i++)text.append("\n").append(StartHistory.note(this,e.notes.optString(i)));
+        if(e.raw!=null&&e.raw.length()>0){text.append("\n\n").append(getString(R.string.cth_last_lines)).append("\n");for(int i=0;i<e.raw.length();i++)text.append(e.raw.optString(i)).append("\n");}
+        return text.toString();
+    }
+    private void updateAttemptDetails() {StartHistory.Entry e=currentAttempt();setText(attemptHeading,e==null?getString(R.string.cth_title):e.name);setText(attemptTimeline,e==null?getString(R.string.cth_empty):attemptDetails(e));}
+    private void saveAttemptReport() {
+        StartHistory.Entry e=currentAttempt();if(e==null)return;
+        exportLog=e.name+"\n"+attemptDetails(e)+"\n\n"+e.rawJson;
+        Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"container-start-"+e.id+".txt");
+        try{startActivityForResult(intent,SAVE_LOG);}catch(RuntimeException error){toast(R.string.ss_save_failed);}
+    }
+
     private void buildLogs() {
         Page p=new Page(Screen.LOGS,false);
         TextView heading=text(getString(R.string.ss_logs),20,true);heading.setAccessibilityHeading(true);
@@ -682,14 +894,26 @@ public class SubsystemSetupActivity extends Activity {
         Page p=new Page(Screen.SETTINGS,true);p.heading(R.string.ss_settings,R.string.ss_settings_note);
         toggle(p.column,R.string.ss_prestage_title,SubsystemBackend.PRESTAGE,false);
         toggle(p.column,R.string.asl_mute,"persist.andr36oid.subsystem.mute",false);
+        toggle(p.column,R.string.asl_close_apps_for_freeze,"persist.andr36oid.subsystem.close_apps_for_freeze",true);
+        // The launcher's "Play in dArkOS" and its "RetroArch (game system)" players need this switch, so it shows
+        // always (2026-12-15: it was hidden with Daijishou gone, and the refusal pointed at a row nobody could see)
         toggle(p.column,R.string.asl_daijishou_cores,SubsystemBackend.DAIJISHOU_CORES,false);
-        toggle(p.column,R.string.asl_daijishou_tools,SubsystemBackend.DAIJISHOU_TOOLS,true);
+        // The image no longer ships Daijishou: its tools row only matters if someone installed it
+        if(daijishouInstalled()){
+            toggle(p.column,R.string.asl_daijishou_tools,SubsystemBackend.DAIJISHOU_TOOLS,true);
+        }
         toggle(p.column,R.string.asl_hotkeys,"persist.andr36oid.subsystem.hotkeys",true);
+        // On: A confirms and B goes back, as in Android; off: B confirms, as dArkOSen ships (applied at the next start)
+        toggle(p.column,R.string.asl_confirm_a,"persist.andr36oid.subsystem.confirm_a",true);
         choose(p.column,R.string.asl_retries,"persist.andr36oid.subsystem.retries",new String[]{"1","2","3","4","5"},"3");
         choose(p.column,R.string.asl_audio_rate,"persist.andr36oid.subsystem.rate",new String[]{"44100","48000"},"44100");
         choose(p.column,R.string.asl_audio_buffer,"persist.andr36oid.subsystem.buffer",new String[]{"2048","4096","8192"},"4096");
         row(p.column,"⇄",R.string.asl_sync,getString(R.string.ss_sync_note),()->open(Screen.SYNC)).chevron();
         row(p.column,"⚙",R.string.asl_advanced,getString(R.string.ss_advanced_note),()->open(Screen.ADVANCED)).chevron();
+    }
+    private boolean daijishouInstalled() {
+        try{getPackageManager().getPackageInfo("com.magneticchen.daijishou",0);return true;}
+        catch(PackageManager.NameNotFoundException e){return false;}
     }
     private void buildSync() {
         Page p=new Page(Screen.SYNC,true);p.heading(R.string.asl_sync,R.string.ss_sync_note);
@@ -743,15 +967,26 @@ public class SubsystemSetupActivity extends Activity {
     }
     private void updateSettings() {for(Setting setting:settings)setting.update();}
     private void buildImages() {
-        Page p=new Page(Screen.IMAGES,true);p.heading(R.string.ss_images,R.string.ss_images_note);
+        Page p=new Page(Screen.IMAGES,true);p.heading(R.string.ct_containers,R.string.ct_containers_note);
+        bootChoiceRow=row(p.column,"⏻",R.string.ct_boot_choice,"",this::chooseBootContainer);
+        bootOpenRow=row(p.column,"▶",R.string.ct_open,"",this::chooseBootTarget);
+        bootMenuRow=row(p.column,"☷",R.string.ct_boot_menu,"",()->{if(!isBusy()){put("persist.andr36oid.subsystem.boot_menu","1".equals(get("persist.andr36oid.subsystem.boot_menu"))?"0":"1");updateBootChoice();}});
         imagesEmpty=secondary(getString(R.string.asl_empty),14);p.column.addView(imagesEmpty,lp(-1,-2,0,0,0,12));
         imageList=column();p.column.addView(imageList,new LinearLayout.LayoutParams(-1,-2));
-        row(p.column,"↻",R.string.asl_scan,getString(R.string.ss_images_note),this::retryScan);
-        p.column.addView(secondary(getString(R.string.asl_change),12),lp(-1,-2,0,8,0,0));
+        row(p.column,"＋",R.string.ct_add,"",this::openAdd).chevron();
+        row(p.column,"↻",R.string.ct_look_again,"",this::retryScan);
     }
+    private final java.util.Set<String> removing=new java.util.HashSet<>();
+    private java.util.Set<String> imageIds(){java.util.Set<String> ids=new java.util.HashSet<>();for(Image image:images)ids.add(image.id);return ids;}
+    /** After a removal: back to the list the container page came from (not a new history entry for the removed page). */
+    private long removedAt;
+    private void removedContainer(String id){removing.add(id);removedAt=SystemClock.uptimeMillis();if(!history.isEmpty()&&history.peek()==Screen.IMAGES)history.pop();switchScreen(Screen.IMAGES);updateImages();}
     /** Reconcile catalog membership only; existing image rows and their focus survive polls. */
     private void updateImages() {
-        Map<String,Image> current=new LinkedHashMap<>();for(Image image:images)current.put(image.id,image);
+        updateBootChoice();
+        Map<String,Image> current=new LinkedHashMap<>();for(Image image:images)if(!removing.contains(image.id))current.put(image.id,image);
+        // A removed container leaves the list at once; the next scan that no longer reports it ends the wait.
+        removing.retainAll(imageIds());if(SystemClock.uptimeMillis()-removedAt>60000)removing.clear();/* a removal the broker refused shows again */
         Iterator<Map.Entry<String,Row>> iterator=imageRows.entrySet().iterator();
         boolean lostFocus=false;
         while(iterator.hasNext()) {
@@ -763,13 +998,20 @@ public class SubsystemSetupActivity extends Activity {
             Row row=imageRows.get(image.id);
             if(row==null) {
                 final String id=image.id;
-                row=new Row("▣",image.name,"",()->{for(Image candidate:images)if(candidate.id.equals(id)){select(candidate);break;}});
+                row=new Row("▣",image.name,"",()->{containerId=id;updateContainer();open(Screen.CONTAINER);checkSources();});
                 imageRows.put(id,row);imageList.addView(row,index,lp(-1,dp(52),0,0,0,4));
             }
-            row.title(image.name);boolean selected=active!=null&&active.id.equals(image.id);row.setSelected(selected);
-            String sizes=getString(R.string.ss_image_sizes,size(image.original),size(image.optimized));
-            row.subtitle(selected?getString(R.string.ss_image_selected,sizes):getString(R.string.ss_image_summary,image.path,sizes));
+            ContainerCatalog.Entry entry=image.container;
+            row.title(image.name);
+            boolean selected=entry.isDefault||active!=null&&active.id.equals(image.id);row.setSelected(selected);
+            row.glyphView.setText(selected?"★":"background".equals(entry.kind)?"◐":"▣");
+            String kind=getString("background".equals(entry.kind)?R.string.ct_background:R.string.ct_fullscreen);
+            String place=getString("partition".equals(entry.place)?R.string.ct_partition:"games".equals(entry.place)?R.string.ct_games_card:R.string.ct_internal);
+            row.subtitle(!entry.usable?getString(R.string.ct_unusable):("other".equals(entry.system)?getString(R.string.ct_other_system)+" - ":"")+kind+" - "+place+" - "+size(entry.systemBytes()));
+            row.tag("orphaned".equals(image.background.state)?getString(R.string.bg_needs_stop):image.running()?getString(R.string.ct_running):selected?getString(R.string.ct_default):"updating".equals(entry.state)?getString(R.string.ct_updating):"");
             row.setEnabled(!isBusy());index++;
+            // the system an install just added takes the focus once its row is there
+            if(focusAdded!=null&&focusAdded.system.equals(entry.system)&&screen==Screen.IMAGES&&row.isEnabled()){focusAdded=null;final Row added=row;handler.post(()->{if(added.isShown())added.requestFocus();});}
         }
         // Copied-but-unextracted release archives sit below any images in the same
         // picker; selecting one extracts it into darkosen.img (confirm first).
@@ -792,6 +1034,206 @@ public class SubsystemSetupActivity extends Activity {
         imagesEmpty.setVisibility(images.isEmpty()&&archives.isEmpty()?View.VISIBLE:View.GONE);
         if(lostFocus&&screen==Screen.IMAGES)focusFirst(pages.get(Screen.IMAGES).root);
     }
+    private Image bootContainer() {
+        String id=get(SubsystemBackend.BOOT_CONTAINER);
+        if(id.isEmpty())return selected();
+        for(Image image:images)if(image.id.equals(id))return image;
+        return null;
+    }
+    private void updateBootChoice() {
+        boolean enabled="subsystem".equals(get(SubsystemBackend.DEFAULT));
+        String id=get(SubsystemBackend.BOOT_CONTAINER);Image image=bootContainer();
+        bootChoiceRow.subtitle(!enabled?getString(R.string.ct_android):id.isEmpty()?getString(R.string.ct_boot_default):
+                image==null?getString(R.string.ct_unavailable):image.name);
+        bootChoiceRow.setEnabled(!isBusy());
+        boolean menuOn="1".equals(get("persist.andr36oid.subsystem.boot_menu"));
+        String menuText=getString(menuOn?R.string.ss_on:R.string.ss_off);
+        if(menuOn && "skipped".equals(get("sys.andr36oid.subsystem.boot_menu_state"))) {
+            String reason=get("sys.andr36oid.subsystem.boot_menu_detail");int message=R.string.ct_boot_menu_failed;
+            if("apps_incomplete".equals(reason)||"setup_incomplete".equals(reason))message=R.string.ct_boot_menu_setup;
+            else if("setup_certificate".equals(reason))message=R.string.ct_boot_menu_android_once;
+            else if(reason.startsWith("parental_policy"))message=R.string.ct_boot_menu_parental;
+            else if("previous_cleanup".equals(reason)||"storage_busy".equals(reason))message=R.string.ct_boot_menu_storage;
+            menuText+=" - "+getString(message);
+        }
+        bootMenuRow.subtitle(menuText);bootMenuRow.setEnabled(!isBusy());
+        bootOpenRow.setVisibility(enabled&&image!=null&&image.container.hasPortMaster?View.VISIBLE:View.GONE);
+        bootOpenRow.subtitle(getString("PM".equals(SubsystemBackend.defaultTarget())?R.string.subsystem_target_pm:R.string.subsystem_target_es));
+        bootOpenRow.setEnabled(!isBusy());
+    }
+    private void chooseBootContainer() {
+        ArrayList<String> labels=new ArrayList<>(),ids=new ArrayList<>();
+        labels.add(getString(R.string.ct_android));ids.add("android");
+        Image current=selected();
+        labels.add(getString(R.string.ct_boot_default)+(current==null?"":" - "+current.name));ids.add("");
+        for(Image image:images)if(image.container.usable&&"fullscreen".equals(image.container.kind)){labels.add(image.name);ids.add(image.id);}
+        String chosen="subsystem".equals(get(SubsystemBackend.DEFAULT))?get(SubsystemBackend.BOOT_CONTAINER):"android";
+        TextView hint=secondary(getString(R.string.ct_boot_start_hint),14);
+        hint.setPadding(dp(24),dp(12),dp(24),dp(8));
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.ct_boot_choice)
+            .setSingleChoiceItems(labels.toArray(new String[0]),ids.indexOf(chosen),(dialog,which)->{
+                String id=ids.get(which);
+                // Save the id first so enabling cannot launch an older pinned choice.
+                boolean ok=SubsystemBackend.saveBootChoice(id);
+                if(!ok)toast(R.string.subsystem_setting_failed);
+                updateBootChoice();dialog.dismiss();
+            }).setView(hint)
+            .setNegativeButton(android.R.string.cancel,null));
+    }
+    private void chooseBootTarget() {
+        String[] labels={getString(R.string.subsystem_target_es),getString(R.string.subsystem_target_pm)};
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.ct_open).setSingleChoiceItems(labels,
+            "PM".equals(SubsystemBackend.defaultTarget())?1:0,(dialog,which)->{
+                if(!SubsystemBackend.set(SubsystemBackend.DEFAULT_TARGET,which==1?"PM":"ES"))toast(R.string.subsystem_setting_failed);
+                updateBootChoice();dialog.dismiss();
+            }).setNegativeButton(android.R.string.cancel,null));
+    }
+    private Image currentContainer() {
+        for(Image image:images)if(image.id.equals(containerId))return image;
+        return null;
+    }
+    private String containerSummary(ContainerCatalog.Entry entry) {
+        if(!entry.usable)return getString(R.string.ct_unusable);
+        String kind=getString("background".equals(entry.kind)?R.string.ct_background:R.string.ct_fullscreen);
+        String place=getString("partition".equals(entry.place)?R.string.ct_partition:"games".equals(entry.place)?R.string.ct_games_card:R.string.ct_internal);
+        return kind+" - "+place;
+    }
+    private void buildContainer() {
+        Page p=new Page(Screen.CONTAINER,true);
+        containerHeading=text("",22,true);containerHeading.setAccessibilityHeading(true);
+        p.column.addView(containerHeading,lp(-1,-2,0,0,0,2));
+        containerDescription=secondary("",12);p.column.addView(containerDescription,lp(-1,-2,0,0,0,8));
+        containerStart=row(p.column,"▶",R.string.ct_start_now,"",()->{Image image=currentContainer();if(image!=null)startOnce(image);});
+        containerDefault=row(p.column,"★",R.string.ct_make_default,"",()->{Image image=currentContainer();if(image!=null)select(image);});
+        containerUpdate=row(p.column,"⟳",R.string.rel_update,"",()->{Image image=currentContainer();if(image!=null){openUpdate(image);if(releaseWanted())confirmRelease();else checkRelease();}});
+        containerBoot=row(p.column,"⟳",R.string.bg_boot,"",()->{Image image=currentContainer();if(image!=null)backgroundAction("boot",image.background.fresh&&image.background.autostart||!image.background.fresh&&image.container.startAtBoot?"0":"1");});
+        containerMemory=row(p.column,"▤",R.string.bg_memory,"",this::chooseBackgroundMemory);
+        containerCpu=row(p.column,"▤",R.string.bg_cpu,"",this::chooseBackgroundCpu);
+        containerShell=row(p.column,">_",R.string.bg_shell,"",this::backgroundShell);
+        containerWeb=row(p.column,"◎",R.string.ct_openwrt_web,"",()->{Image image=currentContainer();if(image!=null&&!image.background.address.isEmpty())try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("http://"+image.background.address+"/")));}catch(android.content.ActivityNotFoundException error){toast(R.string.ct_no_browser);}});
+        containerRename=row(p.column,"✎",R.string.ct_rename,"",this::renameContainer);
+        containerRemove=row(p.column,"✕",R.string.bg_remove,"",()->toast(R.string.bg_hold_remove));
+        containerRemove.setOnLongClickListener(view->{confirmBackgroundRemove();return true;});
+        containerRetroArch=row(p.column,"⇄",R.string.ct_share_retroarch,"",this::toggleContainerRetroArch);
+        containerRemoveFull=row(p.column,"✕",R.string.ct_remove,"",()->toast(R.string.ct_hold_remove));
+        containerRemoveFull.setOnLongClickListener(view->{confirmFullScreenRemove();return true;});
+    }
+    private void updateContainer() {
+        Image image=currentContainer();
+        setText(containerHeading,image==null?getString(R.string.ct_containers):image.name);
+        setText(containerDescription,image==null?getString(R.string.ct_unavailable):containerSummary(image.container));
+        boolean background=image!=null&&"background".equals(image.container.kind);
+        containerStart.title(getString(background&&image.running()?R.string.bg_stop:R.string.ct_start_now));
+        containerStart.setVisibility(image!=null&&!image.container.usable?View.GONE:View.VISIBLE);
+        containerStart.setEnabled(image!=null&&image.container.usable&&(background||!image.running())&&!isBusy()&&!backgroundPending);
+        for(Row row:new Row[]{containerBoot,containerMemory,containerCpu,containerShell,containerRemove})row.setVisibility(background?View.VISIBLE:View.GONE);
+        containerWeb.setVisibility(background&&"openwrt".equals(image.container.system)&&image.background.shellAvailable()&&!image.background.address.isEmpty()?View.VISIBLE:View.GONE);
+        if(background)containerWeb.subtitle(image.background.address);
+        if(background){
+            boolean boot=image.background.fresh?image.background.autostart:image.container.startAtBoot;
+            containerBoot.subtitle(getString(boot?R.string.bg_on:R.string.bg_off));containerBoot.setEnabled(!isBusy()&&!backgroundPending);
+            containerMemory.subtitle(getString(R.string.bg_memory_value,image.background.fresh?image.background.memoryMb:image.container.memoryMb));containerMemory.setEnabled(!image.running()&&!isBusy()&&!backgroundPending);
+            containerCpu.subtitle(getString(R.string.bg_cpu_value,image.background.fresh?image.background.cpuPercent:image.container.cpuPercent));containerCpu.setEnabled(!image.running()&&!isBusy()&&!backgroundPending);
+            containerShell.setEnabled(image.background.shellAvailable()&&!isBusy());containerRemove.setEnabled(!image.running()&&!isBusy()&&!backgroundPending);
+            if(image.background.fresh&&!image.background.error.isEmpty())containerDescription.append("\n"+image.background.error);
+        }
+        containerStart.subtitle(image!=null&&"background".equals(image.container.kind)&&!"1".equals(snapshot.value("android_online"))?getString(R.string.ct_network_hint):"");
+        containerDefault.setVisibility(image==null||!image.container.usable||image.container.isDefault||"background".equals(image.container.kind)?View.GONE:View.VISIBLE);
+        ReleaseSource updateSource=image==null?null:ReleaseSource.forSystem(image.container.system);
+        ReleaseUpdate.Offer update=updateSource==null?null:sourceOffers.get(updateSource);
+        boolean newer=image!=null&&update!=null&&ReleaseUpdate.newer(update,ReleaseUpdate.forSource(relInstalled,updateSource,image.container));
+        containerUpdate.setVisibility(newer?View.VISIBLE:View.GONE);
+        if(newer){containerUpdate.title(getString(R.string.ct_update_available,update.darkosen));containerUpdate.setEnabled(!isBusy()&&!image.container.running());}
+        containerDefault.setEnabled(image!=null&&!isBusy());containerRename.setEnabled(image!=null&&!isBusy());
+        containerRemoveFull.setVisibility(image!=null&&"fullscreen".equals(image.container.kind)?View.VISIBLE:View.GONE);
+        containerRemoveFull.setEnabled(image!=null&&!image.container.running()&&!isBusy());
+        // The share works on the ArkOS family's /home/ark/.config/retroarch; MustardOS and Debian keep RetroArch elsewhere or not at all.
+        boolean arkHome=image!=null&&!"mustardos".equals(image.container.system)&&!"debian".equals(image.container.system);
+        containerRetroArch.setVisibility(image!=null&&"fullscreen".equals(image.container.kind)&&arkHome?View.VISIBLE:View.GONE);
+        containerRetroArch.subtitle(image!=null&&image.container.shareRetroArch?getString(R.string.ss_on):getString(R.string.ss_off));
+        containerRetroArch.setEnabled(image!=null&&"stopped".equals(image.container.state)&&!isBusy());
+    }
+    private void toggleContainerRetroArch() {
+        Image image=currentContainer();if(image==null||isBusy()||image.container.running())return;
+        io.execute(()->{
+            try{
+                if(!image.container.shareRetroArch&&!SubsystemBackend.set("persist.andr36oid.sync.retroarch","1"))throw new java.io.IOException("sharing setting");
+                String token=SubsystemBackend.containerRequest(this,image.id,"retroarch_sync",image.container.shareRetroArch?"0":"1");
+                handler.post(()->{if(isDestroyed())return;try{put(P+"container_edit",token);request("select");}catch(RuntimeException error){toast(R.string.asl_failed);}});
+            }catch(java.io.IOException|RuntimeException error){handler.post(()->toast(R.string.asl_failed));}
+        });
+    }
+    private void startOnce(Image image) {
+        if(isBusy()||!image.container.usable)return;
+        if("background".equals(image.container.kind)){containerId=image.id;backgroundAction(image.running()?"bg_stop":"bg_start","");return;}
+        if(image.running())return;
+        showDialog(new AlertDialog.Builder(this).setTitle(image.name).setMessage(R.string.ss_handoff_warning)
+            .setPositiveButton(R.string.ct_start_now,(d,w)->{onceContainer=image.id;launch("ES",false);})
+            .setNegativeButton(android.R.string.cancel,null));
+    }
+    private void confirmFullScreenRemove() {
+        Image image=currentContainer();if(image==null||isBusy()||image.container.running())return;
+        if(image.container.isDefault&&images.size()>1){toast(R.string.ct_choose_default_first);return;}
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.ct_remove).setMessage(getString(R.string.ct_remove_confirm,image.name))
+            .setPositiveButton(android.R.string.ok,(dialog,which)->io.execute(()->{
+                try{String token=SubsystemBackend.containerRequest(this,image.id,"remove","");handler.post(()->{put(P+"container_edit",token);request("select");removedContainer(image.id);});}
+                catch(java.io.IOException|RuntimeException error){handler.post(()->toast(R.string.asl_failed));}
+            })).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void backgroundAction(String action,String value) {
+        Image image=currentContainer();if(image==null||isBusy()||backgroundPending)return;
+        backgroundPending=true;backgroundToken="";backgroundRequestedAt=SystemClock.elapsedRealtime();updateContainer();
+        io.execute(()->{
+            try{
+                String token=SubsystemBackend.containerRequest(this,image.id,action,value);
+                handler.post(()->{if(isDestroyed())return;try{backgroundToken=token;put(P+"container_edit",token);put(SubsystemBackend.REQUEST,"select");}catch(RuntimeException error){backgroundPending=false;toast(R.string.asl_failed);updateContainer();}});
+            }catch(java.io.IOException|RuntimeException error){handler.post(()->{backgroundPending=false;toast(R.string.asl_failed);updateContainer();});}
+        });
+    }
+    private void pollBackgroundRequest(){
+        if(!backgroundPending)return;
+        if(!backgroundToken.isEmpty()&&backgroundToken.equals(get(P+"bg_done_token"))){
+            backgroundPending=false;if(!"0".equals(get(P+"bg_error")))toast(R.string.asl_failed);updateContainer();
+        }else if(SystemClock.elapsedRealtime()-backgroundRequestedAt>120000){backgroundPending=false;toast(R.string.asl_failed);updateContainer();}
+    }
+    private void chooseBackgroundMemory(){
+        Image image=currentContainer();if(image==null||image.running()||isBusy())return;
+        int[] limits={64,128,256,384,512};String[] labels=new String[limits.length];for(int i=0;i<limits.length;i++)labels[i]=getString(R.string.bg_memory_value,limits[i]);
+        int selected=2;for(int i=0;i<limits.length;i++)if(limits[i]==image.container.memoryMb)selected=i;
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.bg_memory).setSingleChoiceItems(labels,selected,(dialog,which)->{dialog.dismiss();backgroundAction("memory_mb",Integer.toString(limits[which]));}).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void chooseBackgroundCpu(){
+        Image image=currentContainer();if(image==null||image.running()||isBusy())return;
+        int[] limits={10,25,50,100,200};String[] labels=new String[limits.length];for(int i=0;i<limits.length;i++)labels[i]=getString(R.string.bg_cpu_value,limits[i]);
+        int selected=2;for(int i=0;i<limits.length;i++)if(limits[i]==image.container.cpuPercent)selected=i;
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.bg_cpu).setSingleChoiceItems(labels,selected,(dialog,which)->{dialog.dismiss();backgroundAction("cpu_percent",Integer.toString(limits[which]));}).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void confirmBackgroundRemove(){
+        Image image=currentContainer();if(image==null||image.running()||isBusy())return;
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.bg_remove).setMessage(getString(R.string.bg_remove_confirm,image.name)).setPositiveButton(android.R.string.ok,(dialog,which)->{backgroundAction("bg_remove","");removedContainer(image.id);}).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void backgroundShell(){
+        Image image=currentContainer();if(image==null||!image.background.shellAvailable())return;
+        String command=SubsystemBackend.backgroundShellCommand(image.id);
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.bg_shell).setMessage(getString(R.string.bg_shell_command)+"\n\n"+command).setPositiveButton(R.string.bg_copy,(dialog,which)->{android.content.ClipboardManager clipboard=getSystemService(android.content.ClipboardManager.class);if(clipboard!=null)clipboard.setPrimaryClip(android.content.ClipData.newPlainText(getString(R.string.bg_shell),command));}).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void renameContainer() {
+        Image image=currentContainer();if(image==null||isBusy())return;
+        EditText name=new EditText(this);name.setSingleLine(true);name.setText(image.name);name.selectAll();
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.ct_rename).setView(name)
+            .setPositiveButton(android.R.string.ok,(d,w)->{
+                final String value;
+                try{value=ContainerCatalog.encodeName(name.getText().toString());}
+                catch(IllegalArgumentException error){toast(R.string.ct_invalid_name);return;}
+                if("background".equals(image.container.kind)){backgroundAction("name_hex",value);return;}
+                io.execute(()->{
+                    try{
+                        String token=SubsystemBackend.containerRequest(this,image.id,"name_hex",value);
+                        handler.post(()->{if(isDestroyed())return;try{put(P+"container_edit",token);request("select");}catch(RuntimeException error){toast(R.string.asl_failed);}});
+                    }catch(java.io.IOException|RuntimeException error){handler.post(()->toast(R.string.asl_failed));}
+                });
+            }).setNegativeButton(android.R.string.cancel,null));
+    }
     private void confirmExtract(SubsystemBackend.Archive archive) {
         if(isBusy())return;
         showDialog(new AlertDialog.Builder(this).setTitle(archive.display)
@@ -803,13 +1245,90 @@ public class SubsystemSetupActivity extends Activity {
             })
             .setNegativeButton(android.R.string.cancel,null));
     }
+
+    private Image installedSystem(ReleaseSource source) {
+        Image first=null;for(Image image:images)if(source.system.equals(image.container.system)){
+            if(image.container.isDefault)return image;if(first==null)first=image;
+        }return first;
+    }
+    private ReleaseUpdate.Installed releaseInstalled() {
+        Image image=installedSystem(releaseSource);
+        if(!releaseContainerId.isEmpty()){image=null;for(Image item:images)if(item.id.equals(releaseContainerId)&&item.container.system.equals(releaseSource.system)){image=item;break;}}
+        return ReleaseUpdate.forSource(relInstalled,releaseSource,image==null?null:image.container);
+    }
+    private void openUpdate(Image image) {
+        ReleaseSource source=image==null?ReleaseSource.DARKOS:ReleaseSource.forSystem(image.container.system);
+        if(source==null){toast(R.string.ct_no_download_source);return;}
+        releaseSource=source;releaseContainerId=image==null?"":image.id;relOffer=sourceOffers.get(source);relChecked=relOffer!=null;relCheckError="";
+        updateRelease();open(Screen.UPDATE);
+    }
+    private void buildAdd() {
+        Page p=new Page(Screen.ADD,true);p.heading(R.string.ct_add,R.string.ct_add_note);
+        for(ReleaseSource source:ReleaseSource.values()){
+            Row r=new Row(source==ReleaseSource.DARKOS?"●":"○",source==ReleaseSource.ARKOS?getString(R.string.ct_arkos_legacy_label):source==ReleaseSource.MUSTARDOS?getString(R.string.ct_mustardos_label):source.label,"",()->pickSource(source));
+            sourceRows.put(source,r);p.column.addView(r,lp(-1,dp(64),0,0,0,4));
+            if(source==ReleaseSource.DARKOS)p.focus=r;
+        }
+        row(p.column,"◐",R.string.ct_openwrt,getString(R.string.ct_openwrt_background)+" - "+OpenWrtDownload.VERSION+" - "+size(OpenWrtDownload.DOWNLOAD_BYTES),this::confirmOpenWrt);
+        row(p.column,"▢",R.string.ct_from_file,"",()->{importSystem="other";chooseRootFile();}).chevron();
+    }
+    private void confirmOpenWrt() {
+        if(isBusy()||relState.active)return;
+        for(Image image:images)if("openwrt".equals(image.container.system)){containerId=image.id;open(Screen.CONTAINER);return;}
+        if(!OpenWrtDownload.squashfsAvailable()){showDialog(new AlertDialog.Builder(this).setMessage(R.string.ct_openwrt_prepared).setPositiveButton(R.string.ct_from_file,(d,w)->{importSystem="openwrt";chooseRootFile();}).setNegativeButton(android.R.string.cancel,null));return;}
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.ct_openwrt).setMessage(getString(R.string.ct_openwrt_confirm,size(OpenWrtDownload.DOWNLOAD_BYTES),size(OpenWrtDownload.REQUIRED)))
+            .setPositiveButton(R.string.rel_install,(d,w)->io.execute(()->{String error=openwrt.start();handler.post(()->{if(!error.isEmpty())toast(releaseError(error));handler.removeCallbacks(poll);handler.post(poll);});})).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void openAdd() {releaseSource=ReleaseSource.DARKOS;updateAdd();open(Screen.ADD);checkSources();}
+    private String importSystem="other";
+    private void chooseRootFile() {
+        if(!"1".equals(get(P+"background_available"))&&!new File("/system/bin/andr36oid-container-init.sh").isFile()){toast(R.string.ct_background_unavailable);return;}
+        pickerPath="";pickerForContainer=true;open(Screen.PICKER);loadPicker();
+    }
+    private void confirmRootImport(File file) {
+        showDialog(new AlertDialog.Builder(this).setTitle(file.getName()).setMessage(R.string.ct_import_confirm)
+            .setPositiveButton(R.string.ct_add,(dialog,which)->io.execute(()->{
+                try{String token=SubsystemBackend.importContainer(this,file,importSystem,"openwrt".equals(importSystem)?OpenWrtDownload.VERSION:"","openwrt".equals(importSystem)?"OpenWrt "+OpenWrtDownload.VERSION:file.getName());handler.post(()->{backgroundPending=true;backgroundToken=token;backgroundRequestedAt=SystemClock.elapsedRealtime();put(P+"container_edit",token);put(SubsystemBackend.REQUEST,"select");updateContainer();});}
+                catch(java.io.IOException|RuntimeException e){handler.post(()->toast(R.string.ct_import_failed));}
+            })).setNegativeButton(android.R.string.cancel,null));
+    }
+    private void checkSources() {
+        if(sourcesChecking)return;sourcesChecking=true;updateAdd();
+        new Thread(()->{
+            Map<ReleaseSource,ReleaseUpdate.Offer> offers=new EnumMap<>(ReleaseSource.class);
+            Map<ReleaseSource,String> errors=new EnumMap<>(ReleaseSource.class);
+            for(ReleaseSource source:ReleaseSource.values())try{ReleaseUpdate.Offer offer=release.check(source);if(offer!=null)offers.put(source,offer);else errors.put(source,"none");}
+                catch(java.io.IOException|RuntimeException error){errors.put(source,"offline");}
+            handler.post(()->{if(isDestroyed())return;sourceOffers.clear();sourceOffers.putAll(offers);sourceErrors.clear();sourceErrors.putAll(errors);sourcesChecking=false;updateAdd();});
+        },"container-sources").start();
+    }
+    private void updateAdd() {
+        for(ReleaseSource source:ReleaseSource.values()){
+            Row r=sourceRows.get(source);if(r==null)continue;r.glyphView.setText(source==releaseSource?"●":"○");
+            Image installed=installedSystem(source);ReleaseUpdate.Offer offer=sourceOffers.get(source);
+            String note=source==ReleaseSource.DARKOS?getString(R.string.ct_recommended):source==ReleaseSource.DARKOSEN?getString(R.string.ct_last_free):"";
+            if(installed!=null)note=(note.isEmpty()?"":note+" - ")+getString(R.string.ct_installed);
+            if(offer!=null)note=(note.isEmpty()?"":note+" - ")+offer.darkosen+" - "+size(offer.downloadSize);
+            else if(sourcesChecking)note=(note.isEmpty()?"":note+" - ")+getString(R.string.rel_checking);
+            // Not disabled while the check runs: a disabled row loses the focus, and the page would jump to its end.
+            r.subtitle(note);r.setEnabled(!isBusy());
+        }
+    }
+    private void pickSource(ReleaseSource source) {
+        if(sourcesChecking){toast(R.string.rel_checking);return;}
+        releaseSource=source;Image existing=installedSystem(source);releaseContainerId=existing==null?"":existing.id;updateAdd();relOffer=sourceOffers.get(source);relChecked=relOffer!=null;
+        if(relOffer==null){checkSources();toast(R.string.ct_source_unavailable);return;}
+        if(!ReleaseUpdate.newer(relOffer,releaseInstalled())){toast(R.string.ct_already_current);return;}
+        confirmRelease();
+    }
+
     private void buildUpdate() {
-        Page p=new Page(Screen.UPDATE,true);p.heading(R.string.rel_title,R.string.rel_note);
+        Page p=new Page(Screen.UPDATE,true);p.heading(R.string.ct_download_title,R.string.ct_download_note);
         relInstalledText=text("",15,true);p.column.addView(relInstalledText,lp(-1,-2,0,4,0,2));
         relStoredText=secondary("",13);p.column.addView(relStoredText,lp(-1,-2,0,0,0,12));
         relCheckRow=row(p.column,"↻",R.string.rel_check,"",this::checkRelease);
         relInstallRow=row(p.column,"⇩",R.string.rel_install,"",this::confirmRelease);
-        p.column.addView(secondary(getString(R.string.rel_keep),12),lp(-1,-2,0,8,0,0));
+        p.column.addView(secondary(getString(R.string.ct_release_keep),12),lp(-1,-2,0,8,0,0));
     }
     private void buildUpdating() {
         Page p=new Page(Screen.UPDATING,false);
@@ -821,6 +1340,7 @@ public class SubsystemSetupActivity extends Activity {
         relBar.setProgressTintList(accent());relBar.setIndeterminateTintList(accent());
         center.addView(relBar,lp(-1,dp(12),8,14,8,6));
         relDetail=secondary("",13);relDetail.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);center.addView(relDetail,lp(-1,-2,8,0,0,10));
+        center.addView(secondary(getString(R.string.ct_network_hint),12),lp(-1,-2,8,0,8,10));
         relMessage=text("",14,false);relMessage.setVisibility(View.GONE);center.addView(relMessage,lp(-1,-2,8,0,8,10));
         relNote=secondary(getString(R.string.rel_stay_on),12);center.addView(relNote,lp(-1,-2,8,0,8,0));
         relDoneRow=row(p.column,"✓",R.string.rel_done,"",this::finishRelease);
@@ -839,25 +1359,26 @@ public class SubsystemSetupActivity extends Activity {
             case "no_space":case "file_limit":return R.string.rel_e_space;
             case "card_unavailable":return R.string.rel_e_card;
             case "incompatible_build":case "tool_missing":return R.string.rel_e_system;
-            case "busy":case "recovery_pending":return R.string.rel_e_busy;
+            case "busy":case "recovery_pending":return R.string.ct_release_busy;
             case "interrupted":return R.string.rel_e_stopped;
             case "power_hold":return R.string.rel_e_power;
             case "output_exists":return R.string.rel_e_exists;
             case "setup_failed":return R.string.rel_e_setup;
-            case "partition_invalid":return R.string.rel_e_partition;
+            case "partition_invalid":return R.string.ct_release_slot;
             default:return R.string.rel_e_other;
         }
     }
     private void checkRelease() {
         if(relChecking||relState.active)return;
         relChecking=true;relCheckError="";updateRelease();
+        final ReleaseSource requestedSource=releaseSource;
         // Not the polling thread: a slow network must not freeze the rest of the page.
         new Thread(()->{
             ReleaseUpdate.Offer found=null;String error="";
-            try{found=release.check();if(found==null)error="none";}
+            try{found=release.check(requestedSource);if(found==null)error="none";}
             catch(java.io.IOException|RuntimeException e){error=snapshotOnline()?"server":"offline";}
             final ReleaseUpdate.Offer offer=found;final String problem=error;
-            handler.post(()->{if(isDestroyed())return;relChecking=false;relChecked=true;relOffer=offer;relCheckError=problem;updateRelease();
+            handler.post(()->{if(isDestroyed())return;relChecking=false;if(releaseSource!=requestedSource){updateRelease();return;}relChecked=true;relOffer=offer;relCheckError=problem;updateRelease();
                 if(offer!=null&&relInstallRow.isShown()&&screen==Screen.UPDATE)relInstallRow.requestFocus();});
         },"release-check").start();
     }
@@ -866,33 +1387,50 @@ public class SubsystemSetupActivity extends Activity {
         android.net.NetworkCapabilities caps=cm==null?null:cm.getNetworkCapabilities(cm.getActiveNetwork());
         return caps!=null&&caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
-    private boolean releaseWanted() {return relOffer!=null&&ReleaseUpdate.newer(relOffer,relInstalled);}
+    private boolean releaseWanted() {return relOffer!=null&&ReleaseUpdate.newer(relOffer,releaseInstalled());}
     private void confirmRelease() {
         if(relOffer==null||isBusy()||relState.active)return;
         final ReleaseUpdate.Offer offer=relOffer;
-        String where=getString(relInstalled.partition&&offer.imageSize<=relInstalled.capacity?R.string.rel_to_partition:R.string.rel_to_card);
-        showDialog(new AlertDialog.Builder(this).setTitle(getString(R.string.rel_confirm_title,releaseName(offer.darkosen,offer.revision)))
-            .setMessage(getString(R.string.rel_confirm,size(offer.downloadSize),size(ReleaseUpdate.required(offer)),where))
-            .setPositiveButton(R.string.rel_install,(dialog,which)->io.execute(()->{
-                String problem=release.start(offer,ReleaseUpdate.installed());
-                handler.post(()->{if(isDestroyed())return;
-                    if(!problem.isEmpty()){showDialog(new AlertDialog.Builder(this).setMessage(releaseError(problem)).setPositiveButton(android.R.string.ok,null));return;}
-                    handler.removeCallbacks(poll);handler.post(poll);});
-            }))
-            .setNegativeButton(android.R.string.cancel,null));
+        final ReleaseUpdate.Installed target=releaseInstalled();
+        String where=getString(ReleaseUpdate.usePartition(offer,target)?R.string.ct_release_to_partition:R.string.ct_release_to_card,ReleaseSource.label(offer.distribution));
+        AlertDialog.Builder dialog=new AlertDialog.Builder(this).setTitle(getString(R.string.ct_release_confirm,ReleaseSource.label(offer.distribution),releaseName(offer.darkosen,offer.revision)));
+        String sizes=getString(R.string.rel_confirm,size(offer.downloadSize),size(ReleaseUpdate.required(offer)),where);
+        if(ReleaseUpdate.canReplace(offer,target)){
+            String old=ReleaseSource.label(target.partitionDistribution);
+            dialog.setMessage(sizes+"\n\n"+getString(R.string.ct_release_replace_hint,old))
+                .setPositiveButton(R.string.ct_release_keep_both,(d,which)->startRelease(offer,target,false))
+                .setNeutralButton(getString(R.string.ct_release_replace,old),(d,which)->confirmReplace(offer,target,old));
+        }else dialog.setMessage(sizes).setPositiveButton(R.string.rel_install,(d,which)->startRelease(offer,target,false));
+        showDialog(dialog.setNegativeButton(android.R.string.cancel,null));
+    }
+    private void confirmReplace(ReleaseUpdate.Offer offer,ReleaseUpdate.Installed target,String old) {
+        String fresh=ReleaseSource.label(offer.distribution);
+        showDialog(new AlertDialog.Builder(this).setTitle(getString(R.string.ct_release_replace_title,old,fresh))
+            .setMessage(getString(R.string.ct_release_replace_text,old,fresh))
+            .setPositiveButton(getString(R.string.ct_release_replace,old),(d,which)->startRelease(offer,target,true))
+            .setNegativeButton(android.R.string.cancel,null),true);
+    }
+    private void startRelease(ReleaseUpdate.Offer offer,ReleaseUpdate.Installed target,boolean replace) {
+        io.execute(()->{
+            String problem=release.start(offer,target,replace);
+            handler.post(()->{if(isDestroyed())return;
+                if(!problem.isEmpty()){showDialog(new AlertDialog.Builder(this).setMessage(releaseError(problem)).setPositiveButton(android.R.string.ok,null));return;}
+                handler.removeCallbacks(poll);handler.post(poll);});
+        });
     }
     private void confirmCancelRelease() {
         if(!relState.active||relState.finished||!relState.cancellable)return;
         showDialog(new AlertDialog.Builder(this).setMessage(R.string.rel_cancel_confirm)
-            .setPositiveButton(R.string.rel_cancel,(dialog,which)->io.execute(()->{release.cancel();handler.post(()->{handler.removeCallbacks(poll);handler.post(poll);});}))
-            .setNegativeButton(R.string.rel_continue,null));
+            .setPositiveButton(R.string.rel_cancel,(dialog,which)->io.execute(()->{if(openwrt.active())openwrt.cancel();else release.cancel();handler.post(()->{handler.removeCallbacks(poll);handler.post(poll);});}))
+            .setNegativeButton(R.string.rel_continue,null),true);
     }
     private void finishRelease() {
-        io.execute(()->{release.acknowledge();handler.post(()->{if(isDestroyed())return;relChecked=false;relOffer=null;handler.removeCallbacks(poll);handler.post(poll);requestScan();});});
+        relEndedOk=relState.finished&&relState.success;
+        io.execute(()->{if(openwrt.active())openwrt.acknowledge();else release.acknowledge();handler.post(()->{if(isDestroyed())return;relChecked=false;relOffer=null;handler.removeCallbacks(poll);handler.post(poll);requestScan();});});
     }
     private void updateRelease() {
-        ReleaseUpdate.Installed have=relInstalled;
-        String installed=!have.present()?getString(R.string.rel_none):have.release()?getString(R.string.rel_installed,releaseName(have.darkosen,have.revision)):getString(R.string.rel_own);
+        ReleaseUpdate.Installed have=releaseInstalled();
+        String installed=!have.present()?getString(R.string.ct_release_none,ReleaseSource.label(have.distribution)):have.release()?getString(R.string.rel_installed,releaseName(have.darkosen,have.revision)):getString(R.string.ct_release_own);
         setText(relInstalledText,installed);
         setText(relStoredText,!have.present()?getString(have.partition?R.string.rel_has_partition:R.string.rel_no_partition)
                 :getString("partition".equals(have.transport)?R.string.rel_on_partition:R.string.rel_on_card));
@@ -902,7 +1440,7 @@ public class SubsystemSetupActivity extends Activity {
         relCheckRow.subtitle(relChecking?getString(R.string.rel_checking):!relCheckError.isEmpty()?getString("offline".equals(relCheckError)?R.string.rel_offline:"none".equals(relCheckError)?R.string.rel_nothing:R.string.rel_server)
                 :!relChecked?"":wanted?getString(R.string.rel_available,releaseName(relOffer.darkosen,relOffer.revision),size(relOffer.downloadSize))
                 :getString(have.release()?R.string.rel_newest:R.string.rel_own_kept));
-        relCheckRow.setEnabled(!relChecking&&!isBusy());
+        relCheckRow.setEnabled(!isBusy());relCheckRow.setAlpha(relChecking||isBusy()?0.45f:1f);/* stays focusable while checking; checkRelease ignores a second press */
         showControl(relInstallRow,wanted&&!relChecking,relCheckRow);
         if(wanted){relInstallRow.title(have.present()?R.string.rel_update:R.string.rel_install);
             relInstallRow.subtitle(getString(ReleaseUpdate.needsNewerSystem(relOffer)?R.string.rel_e_system:R.string.rel_install_note));
@@ -910,8 +1448,8 @@ public class SubsystemSetupActivity extends Activity {
         ReleaseUpdate.State st=relState;
         getWindow().setFlags(st.active&&!st.finished?android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON:0,android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if(!st.active)return;
-        String name=releaseName(st.version,1);
-        setText(relTitle,st.finished?getString(st.success?R.string.rel_result_ok:R.string.rel_result_failed,name):getString(R.string.rel_working,name));
+        String name=ReleaseSource.label(st.distribution)+" "+releaseName(st.version,1);
+        setText(relTitle,st.finished?getString(st.success?R.string.ct_release_result_ok:R.string.ct_release_result_failed,name):getString(R.string.ct_release_working,name));
         int[] labels={R.string.rel_step_download,R.string.rel_step_check,R.string.rel_step_write,R.string.rel_step_finish};
         for(int i=0;i<4;i++) {
             boolean past=i<st.step||(st.finished&&st.success),now=i==st.step&&!st.finished,bad=i==st.step&&st.finished&&!st.success;
@@ -925,11 +1463,12 @@ public class SubsystemSetupActivity extends Activity {
         setText(relDetail,counted?getString(R.string.rel_bytes,size(Math.min(st.done,st.total)),size(st.total)):"");
         relDetail.setVisibility(st.finished?View.GONE:View.VISIBLE);
         relMessage.setVisibility(st.finished?View.VISIBLE:View.GONE);
-        if(st.finished)setText(relMessage,getString(!st.success?releaseError(st.error):st.storedAsFile?R.string.rel_ok_card:R.string.rel_ok));
+        if(st.finished)setText(relMessage,getString(!st.success?releaseError(st.error):"openwrt".equals(st.distribution)?R.string.ct_openwrt_ready:st.storedAsFile?R.string.ct_release_ok_card:R.string.rel_ok));
         relNote.setVisibility(st.finished?View.GONE:View.VISIBLE);
         setText(relNote,getString(st.step>=ReleaseUpdate.WRITING?R.string.rel_no_power_off:R.string.rel_stay_on));
-        showControl(relCancel,!st.finished&&st.cancellable,relDoneRow);
-        showControl(relDoneRow,st.finished,relCancel);
+        // Done shows before Stop goes, so a focused Stop hands its focus to a row that is there.
+        if(st.finished){showControl(relDoneRow,true,relCancel);showControl(relCancel,false,relDoneRow);}
+        else{showControl(relCancel,st.cancellable,relDoneRow);showControl(relDoneRow,false,relCancel);}
         showControl(relLogRow,st.finished&&!st.success,relDoneRow);
     }
     private void buildOptimize() {
@@ -986,7 +1525,7 @@ public class SubsystemSetupActivity extends Activity {
     // Advanced: another rootfs image, headless mode, native init. Same rows as every
     // other page; the choices apply to launches started from this page only.
     private String advancedRootfs="",pickerPath="";
-    private boolean advancedHandoff=true;
+    private boolean advancedHandoff=true,pickerForContainer;
     private int pickerGeneration;
     private List<File> pickerRoots=new ArrayList<>();
     private Row advancedImage,advancedDisplay,advancedHold;
@@ -1003,7 +1542,7 @@ public class SubsystemSetupActivity extends Activity {
         optimizeRow=row(p.column,"↗",R.string.ss_optimize,getString(R.string.ss_optimize_note),()->open(Screen.OPTIMIZE)).chevron();
         advancedImage=row(p.column,"▣",R.string.subsystem_rootfs,"",()->showDialog(new AlertDialog.Builder(this).setTitle(R.string.subsystem_rootfs)
             .setItems(new CharSequence[]{getString(R.string.subsystem_choose_image),getString(R.string.subsystem_automatic_image)},(d,w)->{
-                if(w==0){pickerPath="";open(Screen.PICKER);loadPicker();}else{advancedRootfs="";updateAdvanced();}
+                if(w==0){pickerForContainer=false;pickerPath="";open(Screen.PICKER);loadPicker();}else{advancedRootfs="";updateAdvanced();}
             }).setNegativeButton(android.R.string.cancel,null)));
         advancedDisplay=row(p.column,"◐",R.string.subsystem_display_mode,"",()->showDialog(new AlertDialog.Builder(this).setTitle(R.string.subsystem_display_mode)
             .setSingleChoiceItems(new CharSequence[]{getString(R.string.subsystem_full_handoff),getString(R.string.subsystem_keep_android)},advancedHandoff?0:1,(d,w)->{
@@ -1075,7 +1614,7 @@ public class SubsystemSetupActivity extends Activity {
                     Arrays.sort(files,java.util.Comparator.comparing((File f)->!f.isDirectory()).thenComparing(File::getName,String.CASE_INSENSITIVE_ORDER));
                     for(File file:files) {
                         if(file.isHidden()||!SubsystemBackend.inside(file,roots))continue;
-                        if(!(file.isDirectory()&&file.canRead())&&!SubsystemBackend.eligible(file,roots))continue;
+                        if(!(file.isDirectory()&&file.canRead())&&!(pickerForContainer?SubsystemBackend.rootFile(file,roots):SubsystemBackend.eligible(file,roots)))continue;
                         if(entries.size()==500){limited=true;break;}
                         entries.add(file.getCanonicalFile());names.add(file.getName());
                     }
@@ -1091,6 +1630,7 @@ public class SubsystemSetupActivity extends Activity {
                     final File file=entries.get(i);final boolean folder=folders.get(i);
                     Row row=new Row(folder?"▸":"▣",names.get(i),notes.get(i),()->{
                         if(folder){pickerPath=file.getAbsolutePath();loadPicker();}
+                        else if(pickerForContainer){confirmRootImport(file);}
                         else {advancedRootfs=file.getAbsolutePath();updateAdvanced();onBackPressedFromPicker();}
                     });
                     row.setContentDescription(getString(folder?R.string.subsystem_picker_folder:R.string.subsystem_picker_image,file.getAbsolutePath()));
@@ -1105,15 +1645,14 @@ public class SubsystemSetupActivity extends Activity {
     }
     private void onBackPressedFromPicker() {
         pickerGeneration++;
+        if(pickerForContainer){pickerForContainer=false;if(!history.isEmpty()&&history.peek()==Screen.ADD)history.pop();switchScreen(Screen.ADD);return;}
         if(!history.isEmpty()&&history.peek()==Screen.ADVANCED){history.pop();}
         switchScreen(Screen.ADVANCED);
     }
     private void select(Image image) {
-        CheckBox keep=new CheckBox(this);keep.setText(R.string.asl_keep_overlay);
-        showDialog(new AlertDialog.Builder(this).setTitle(image.name).setMessage(R.string.asl_change).setView(keep)
-            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(android.R.string.ok,(d,w)->{
-                try{put(P+"select_id",image.id);put(P+"select_keep",keep.isChecked()?"1":"0");request("select");}catch(RuntimeException e){toast(R.string.asl_failed);}
-            }));
+        if(isBusy()||!image.container.usable)return;
+        try{put(P+"container_edit","");put(P+"select_id",image.id);put(P+"select_keep","1");request("select");}
+        catch(RuntimeException error){toast(R.string.asl_failed);}
     }
     private void launch(String target,boolean confirm) {
         if(confirm) {
@@ -1124,7 +1663,15 @@ public class SubsystemSetupActivity extends Activity {
         try {
             String queued=target;
             if(!portLaunch&&"RACORE".equals(target))queued=SubsystemBackend.retroArchRequest(this,getIntent().getStringExtra("CORE"),getIntent().getStringExtra("ROM"));
+            Image launchImage=selected();for(Image image:images)if(image.id.equals(onceContainer)){launchImage=image;break;}
+            if(launchImage!=null&&!launchImage.container.usable){toast(R.string.ct_unusable);return;}
+            startingContainerName=launchImage==null?"":launchImage.name;
+            handoverOffline=!backend.online();
+            put(P+"once_id",onceContainer);onceContainer="";
             put(SubsystemBackend.ROOTFS,"");put(SubsystemBackend.HANDOFF,!portLaunch&&"SETUP".equals(target)?"0":"1");put(SubsystemBackend.PORT,queued);
+            launchLabel=LaunchResult.label(target,getIntent().getStringExtra("ROM"),startingContainerName);
+            launchAskedAt=System.currentTimeMillis();awaitingLaunch=false;failedAttempt="";
+            getSharedPreferences("subsystem_setup",MODE_PRIVATE).edit().putString("failure_label",launchLabel).putLong("failure_asked_at",launchAskedAt).apply();
             request("run");portLaunch=false;
         }catch(java.io.IOException|RuntimeException e){toast(R.string.subsystem_launch_failed);}
     }
@@ -1173,8 +1720,11 @@ public class SubsystemSetupActivity extends Activity {
         finally{deferredRequest="";}
     }
     /** Dialog windows do not dispatch through Activity's gamepad key handler. */
-    private void showDialog(AlertDialog.Builder builder) {
+    private void showDialog(AlertDialog.Builder builder) {showDialog(builder,false);}
+    /** keepSafe: the focus starts on the negative button (stopping an install is never one A press away by accident). */
+    private void showDialog(AlertDialog.Builder builder,boolean keepSafe) {
         AlertDialog dialog=builder.create();
+        if(keepSafe)dialog.setOnShowListener(d->{android.widget.Button safe=dialog.getButton(AlertDialog.BUTTON_NEGATIVE);if(safe!=null)safe.requestFocus();});
         dialog.setOnKeyListener((d,key,event)->{
             if(key==KeyEvent.KEYCODE_BUTTON_B) {if(event.getAction()==KeyEvent.ACTION_UP)dialog.cancel();return true;}
             if(key!=KeyEvent.KEYCODE_BUTTON_A)return false;
@@ -1188,6 +1738,10 @@ public class SubsystemSetupActivity extends Activity {
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int key=event.getKeyCode();boolean up=event.getAction()==KeyEvent.ACTION_UP;
         if(key==KeyEvent.KEYCODE_BUTTON_B) {if(up)onBackPressed();return true;}
+        if(screen==Screen.HISTORY||screen==Screen.HISTORY_DETAIL) {
+            if(key==KeyEvent.KEYCODE_BUTTON_Y){if(up)open(Screen.LOGS);return true;}
+            if(key==KeyEvent.KEYCODE_BUTTON_X){if(up)saveAttemptReport();return true;}
+        }
         if(screen==Screen.LOGS) {
             boolean pageUp=key==KeyEvent.KEYCODE_BUTTON_L1||key==KeyEvent.KEYCODE_BUTTON_L2||key==KeyEvent.KEYCODE_PAGE_UP||key==KeyEvent.KEYCODE_DPAD_UP;
             boolean pageDown=key==KeyEvent.KEYCODE_BUTTON_R1||key==KeyEvent.KEYCODE_BUTTON_R2||key==KeyEvent.KEYCODE_PAGE_DOWN||key==KeyEvent.KEYCODE_DPAD_DOWN;
@@ -1201,9 +1755,23 @@ public class SubsystemSetupActivity extends Activity {
                 if(!up){if(logScroll.hasFocus())recoverRow.requestFocus();else logScroll.requestFocus();}return true;
             }
         }
-        if(key==KeyEvent.KEYCODE_BUTTON_A) {if(up){View focus=getCurrentFocus();if(focus!=null&&focus.isEnabled())focus.performClick();}return true;}
+        if(screen==Screen.IMAGES&&key==KeyEvent.KEYCODE_BUTTON_X) {
+            if(up){View focus=getCurrentFocus();for(Map.Entry<String,Row> row:imageRows.entrySet())if(row.getValue()==focus){for(Image image:images)if(image.id.equals(row.getKey())){startOnce(image);break;}break;}}
+            return true;
+        }
+        if(key==KeyEvent.KEYCODE_BUTTON_A) {
+            View focus=getCurrentFocus();
+            // A row with a hold action (Remove) gets it when A stays down; a short press is a click as before.
+            if(!up){if(event.getRepeatCount()==0){handler.removeCallbacks(holdFire);holdFired=false;
+                holdTarget=focus!=null&&focus.isEnabled()&&focus.isLongClickable()?focus:null;if(holdTarget!=null)handler.postDelayed(holdFire,HOLD_MS);}return true;}
+            handler.removeCallbacks(holdFire);boolean held=holdFired;holdFired=false;holdTarget=null;
+            if(!held&&focus!=null&&focus.isEnabled())focus.performClick();return true;
+        }
         return super.dispatchKeyEvent(event);
     }
+    private static final long HOLD_MS=600;
+    private View holdTarget;private boolean holdFired;
+    private final Runnable holdFire=()->{View v=holdTarget;holdTarget=null;if(v!=null&&v.hasFocus()&&v.isEnabled()){holdFired=true;v.performLongClick();}};
     private Row row(LinearLayout parent,String glyph,int title,String subtitle,Runnable action) {
         Row row=new Row(glyph,getString(title),subtitle,action);parent.addView(row,lp(-1,dp(52),0,0,0,4));return row;
     }
@@ -1230,8 +1798,14 @@ public class SubsystemSetupActivity extends Activity {
         void title(String value){setText(heading,value);}
         void subtitle(String value){setText(detail,value);}
         @Override public void setSelected(boolean selected){super.setSelected(selected);if(rail!=null)updateRail();}
-        @Override public void setEnabled(boolean enabled){super.setEnabled(enabled);setAlpha(enabled?1f:0.45f);}
-        void updateRail(){rail.setVisibility(hasFocus()||isSelected()?View.VISIBLE:View.INVISIBLE);}
+        @Override public void setEnabled(boolean enabled){
+            // Android clears the focus of a view it disables and the window then starts again from the top:
+            // the focus goes to the next row instead (or the one above at the end of a page).
+            if(!enabled&&isEnabled()&&isFocused()){View next=focusSearch(View.FOCUS_DOWN);if(next==null||next==this)next=focusSearch(View.FOCUS_UP);if(next!=null&&next!=this)next.requestFocus();}
+            super.setEnabled(enabled);setAlpha(enabled?1f:0.45f);}
+        // The accent bar is the focus only; a selected row (the default container, an option that is on) keeps a grey frame.
+        void updateRail(){rail.setVisibility(hasFocus()?View.VISIBLE:View.INVISIBLE);}
+        void tag(String value){setText(arrow,value);arrow.setTextSize(12);arrow.setLayoutParams(new LinearLayout.LayoutParams(-2,-1));arrow.setVisibility(value.isEmpty()?View.GONE:View.VISIBLE);}
         Row chevron(){arrow.setVisibility(View.VISIBLE);return this;}
     }
     private Button button(int label,Runnable action,boolean primary) {
@@ -1243,6 +1817,9 @@ public class SubsystemSetupActivity extends Activity {
     private void showControl(View control,boolean visible,View fallback) {
         int visibility=visible?View.VISIBLE:View.GONE;if(control.getVisibility()==visibility)return;
         boolean focused=control.hasFocus();control.setVisibility(visibility);if(focused)focusFirst(fallback);
+        // A control that went away earlier (Stop once writing starts) can leave the focus on the scroll page itself,
+        // where A does nothing; the next control to appear takes it.
+        if(visible){View f=getCurrentFocus();if(f==null||!f.isShown()||f instanceof android.widget.ScrollView)focusFirst(control);}
     }
     private LinearLayout column(){LinearLayout v=new LinearLayout(this);v.setOrientation(LinearLayout.VERTICAL);return v;}
     private TextView text(String value,float size,boolean medium) {

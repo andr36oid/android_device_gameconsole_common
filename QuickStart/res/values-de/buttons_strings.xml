@@ -38,36 +38,36 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">FN-Kurzbefehle</string>
-    <string name="fn_standin_title">Was funktioniert als FN?</string>
-    <string name="fn_standin_fn">Die FN-Taste</string>
+    <string name="fn_standin_row">Fn-Kurzbefehle</string>
+    <string name="fn_standin_title">Was funktioniert als Fn?</string>
+    <string name="fn_standin_fn">Die Fn-Taste</string>
     <string name="fn_standin_start_vol_down_recommended">Start halten + Vol− (empfohlen)</string>
     <string name="fn_standin_start_vol_up">Start halten + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 zusammen</string>
-    <string name="fn_standin_own_combo">Eigene Tastenkombination…</string>
+    <string name="fn_standin_own_combo">Eigene Tastenkombination</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">Halte eine Taste und drück eine zweite. Die erste funktioniert weiter wie immer, auch in Spielen; nur der zweite Druck öffnet FN. B allein bricht ab.</string>
-    <string name="fn_combo_refused_single">Das war nur eine Taste. Halte sie und drück eine zweite, oder nimm „Eine andere Taste als FN nutzen“ für eine einzelne Taste. B allein bricht ab.</string>
+    <string name="fn_combo_press_now">Halte eine Taste und drück eine zweite. Die erste funktioniert weiter wie immer, auch in Spielen; nur der zweite Druck öffnet Fn. B allein bricht ab.</string>
+    <string name="fn_combo_refused_single">Das war nur eine Taste. Halte sie und drück eine zweite, oder nimm „Eine andere Taste als Fn nutzen“ für eine einzelne Taste. B allein bricht ab.</string>
     <string name="fn_combo_refused_power">Power kann nicht Teil der Kombination sein. Versuch zwei andere Tasten, oder B allein zum Abbrechen.</string>
-    <string name="fn_combo_refused_fn">Die FN-Taste ist schon FN. Versuch zwei andere Tasten, oder B allein zum Abbrechen.</string>
+    <string name="fn_combo_refused_fn">Die Fn-Taste ist schon Fn. Versuch zwei andere Tasten, oder B allein zum Abbrechen.</string>
     <string name="fn_combo_refused_reset">%1$s + %2$s zusammen gehalten setzt die Tastenbelegung zurück. Versuch zwei andere Tasten, oder B allein zum Abbrechen.</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s schaltet den Mausmodus um. Versuch zwei andere Tasten, oder B allein zum Abbrechen.</string>
-    <string name="fn_combo_confirm_title">%1$s + %2$s als FN nutzen?</string>
-    <string name="fn_combo_confirm">Halte %1$s und drück %2$s (oder umgekehrt), um die FN-Kurzbefehle zu öffnen. Die gehaltene Taste funktioniert wie immer, auch in Spielen; die zweite öffnet FN nur, solange die erste gehalten wird. Du kannst das unter Einstellungen &gt; Steuerung &gt; FN-Kurzbefehle ändern.</string>
-    <string name="fn_standin_other">Eine andere Taste als FN nutzen</string>
+    <string name="fn_combo_confirm_title">%1$s + %2$s als Fn nutzen?</string>
+    <string name="fn_combo_confirm">Halte %1$s und drück %2$s (oder umgekehrt), um die Fn-Kurzbefehle zu öffnen. Die gehaltene Taste funktioniert wie immer, auch in Spielen; die zweite öffnet Fn nur, solange die erste gehalten wird. Du kannst das unter Einstellungen &gt; Steuerung &gt; Fn-Kurzbefehle ändern.</string>
+    <string name="fn_standin_other">Eine andere Taste als Fn nutzen</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s funktioniert als FN</string>
-    <string name="fn_standin_press">Taste jetzt drücken…</string>
-    <string name="fn_standin_press_now">Drück die Taste, die als FN funktionieren soll. Es kann auch eine Extra-Taste sein. B bricht ab.</string>
-    <string name="fn_standin_refused">%1$s kann nicht FN sein: Die Taste braucht man zum Bewegen in den Menüs oder für die Lautstärke. Drück eine andere Taste oder B zum Abbrechen.</string>
-    <string name="fn_standin_confirm_title">%1$s als FN nutzen?</string>
-    <string name="fn_standin_confirm">%1$s übernimmt dann die Aufgabe der FN-Taste: Drückt man sie allein, öffnet sich der Startbildschirm, hält man sie und drückt eine andere Taste, gibt es eine Verknüpfung. Sie verliert überall ihre eigene Aufgabe, auch in Spielen. Du kannst das unter Einstellungen &gt; Steuerung &gt; FN-Kurzbefehle ändern.</string>
-    <string name="fn_standin_confirm_ok">Als FN nutzen</string>
+    <string name="fn_standin_button">%1$s funktioniert als Fn</string>
+    <string name="fn_standin_press">Taste jetzt drücken</string>
+    <string name="fn_standin_press_now">Drück die Taste, die als Fn funktionieren soll. Es kann auch eine Extra-Taste sein. B bricht ab.</string>
+    <string name="fn_standin_refused">%1$s kann nicht Fn sein: Die Taste braucht man zum Bewegen in den Menüs oder für die Lautstärke. Drück eine andere Taste oder B zum Abbrechen.</string>
+    <string name="fn_standin_confirm_title">%1$s als Fn nutzen?</string>
+    <string name="fn_standin_confirm">%1$s übernimmt dann die Aufgabe der Fn-Taste: Drückt man sie allein, öffnet sich der Startbildschirm, hält man sie und drückt eine andere Taste, gibt es eine Verknüpfung. Sie verliert überall ihre eigene Aufgabe, auch in Spielen. Du kannst das unter Einstellungen &gt; Steuerung &gt; Fn-Kurzbefehle ändern.</string>
+    <string name="fn_standin_confirm_ok">Als Fn nutzen</string>
 
     <!-- Tutorial on consoles without FN: what the FN steps say instead of FN -->
     <!-- At the top of the Home step; %1$s is "Vol+ + Vol−" or a button like "L3" -->
     <string name="tutorial_standin_intro">Diese Konsole hat keine FN-Taste, daher übernimmt %1$s deren Aufgabe. Das kannst du unter Einstellungen &gt; Steuerung &gt; FN-Kurzbefehle ändern.</string>
     <!-- Tutorial, shoulder buttons step: opens Settings > Controls > Buttons on this console -->
     <string name="tutorial_check_buttons">Tasten fehlen?</string>
-    <string name="fn_standin_fn_after_all">Die FN-Taste (diese Konsole hat doch eine)</string>
+    <string name="fn_standin_fn_after_all">Die Fn-Taste (diese Konsole hat doch eine)</string>
 </resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_mode">USB modu</string>
+    <string name="cx_device">Bilgisayar</string>
+    <string name="cx_host">Aksesuarlar</string>
+    <string name="cx_drive">Sanal sürücü</string>
+    <string name="cx_pad">USB oyun kolu</string>
+    <string name="cx_input">Klavye ve fare</string>
+    <string name="cx_sharing">Paylaşım açık</string>
+    <string name="cx_not_sharing">Paylaşım kapalı</string>
+</resources>

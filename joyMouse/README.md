@@ -137,7 +137,7 @@ Everything the page sets is a system property, so it also works from adb.
   accumulation, 250 Hz output, and the inverse of Android 11's pointer
   acceleration so the configured speeds are what ends up on screen. Top speed
   scales with the panel diagonal.
-* Scrolling: wheel notches at 3–14 per second depending on deflection, the
+* Scrolling: wheel notches at 3-14 per second depending on deflection, the
   first one immediately, dominant axis only.
 * Toasts: on each switch the daemon runs `cmd activity broadcast` to
   `JoyMouseSettings` (permission-protected receiver), which shows the toast.

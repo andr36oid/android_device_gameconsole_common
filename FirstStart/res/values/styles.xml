@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="HomeTheme" parent="Andr36oidSetupTheme">
+    <style name="HomeTheme" parent="andr36oidSetupTheme">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
     </style>

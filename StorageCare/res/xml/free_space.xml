@@ -9,11 +9,30 @@
         android:key="health"
         android:title="@string/cat_health" />
 
+    <PreferenceCategory
+        android:key="quick_cleanup"
+        android:title="@string/cleanup_category">
+        <Preference android:key="clear-updates" android:persistent="false"
+            android:title="@string/cleanup_updates" />
+        <Preference android:key="clear-caches" android:persistent="false"
+            android:title="@string/cleanup_caches" />
+        <Preference android:key="clear-leftovers" android:persistent="false"
+            android:title="@string/cleanup_leftovers" />
+        <Preference android:key="clear-shaders" android:persistent="false"
+            android:title="@string/cleanup_shaders" />
+    </PreferenceCategory>
+
     <Preference
         android:key="scan"
         android:persistent="false"
         android:title="@string/scan_title"
         android:summary="@string/scan_summary" />
+
+    <Preference
+        android:key="shrink"
+        android:persistent="false"
+        android:title="@string/shrink_title"
+        android:summary="@string/shrink_summary" />
 
     <PreferenceCategory
         android:key="found"

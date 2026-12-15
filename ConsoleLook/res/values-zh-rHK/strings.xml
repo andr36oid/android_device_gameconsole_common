@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="look_title">個人化</string>
+    <string name="look_summary">輔助色、音效和開機動畫</string>
+    <string name="accent_title">輔助色</string>
+    <string name="accent_default">LineageOS 藍綠色（預設）</string>
+    <string name="sounds_title">介面音效</string>
+    <string name="sounds_android">Android（預設）</string>
+    <string name="sounds_retro">復古</string>
+    <string name="sounds_summary">%1$s。開啟「觸控音效」後播放（音效 &gt; 進階）。</string>
+    <string name="bootanim_title">開機動畫</string>
+    <string name="bootanim_lineage">LineageOS（預設）</string>
+    <string name="bootanim_retro">andr36oid 復古</string>
+    <string name="bootanim_summary">%1$s。下次開機時顯示。</string>
+    <string name="bootanim_orbit">andr36oid 軌道</string>
+    <string name="bootanim_signal">andr36oid 信號</string>
+    <string name="bootanim_cartridge">andr36oid 卡匣</string>
+    <string name="boot_progress_title">開機進度列</string>
+    <string name="boot_progress_summary">開機時，標誌下方的細長進度列會顯示進度。下次開機時生效。</string>
+    <string name="boot_details_title">顯示開機詳細資料</string>
+    <string name="boot_details_summary">標誌下方會顯示掌機正在進行的工作，例如「正在掛接分割區」。下次開機時生效。</string>
+    <string name="boot_log_title">開機時一律顯示記錄</string>
+    <string name="boot_log_summary">以捲動文字顯示開機進度，取代標誌和動畫。下次開機時生效。</string>
+</resources>

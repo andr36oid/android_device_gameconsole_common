@@ -48,6 +48,7 @@ final class AppProfiles {
 
     static void setEnabled(Context context, boolean on) {
         prefs(context).edit().putBoolean(PREF_ENABLED, on).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         update(context);
     }
 
@@ -58,6 +59,7 @@ final class AppProfiles {
 
     static void setChoice(Context context, String pkg, int profile) {
         prefs(context).edit().putInt(PREF_APP + pkg, profile).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         update(context);
     }
 

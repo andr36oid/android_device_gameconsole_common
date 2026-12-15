@@ -16,6 +16,19 @@
             android:title="@string/show_fps"
             android:summary="@string/show_fps_summary" />
         <CheckBoxPreference
+            android:key="show_frame_times"
+            android:defaultValue="false"
+            android:title="@string/show_frame_times"
+            android:summary="@string/show_frame_times_summary" />
+        <ListPreference
+            android:key="frame_scene"
+            android:defaultValue="off"
+            android:dependency="show_frame_times"
+            android:entries="@array/frame_scene_entries"
+            android:entryValues="@array/frame_scene_values"
+            android:summary="%s"
+            android:title="@string/frame_scene_title" />
+        <CheckBoxPreference
             android:key="show_cpu"
             android:defaultValue="true"
             android:title="@string/show_cpu" />
@@ -123,6 +136,11 @@
             android:entryValues="@array/interval_values"
             android:summary="%s"
             android:title="@string/overlay_interval" />
+        <SwitchPreference
+            android:key="fps_log"
+            android:defaultValue="false"
+            android:title="@string/overlay_fps_log"
+            android:summary="@string/overlay_fps_log_summary" />
         <Preference
             android:key="reset"
             android:title="@string/overlay_reset"

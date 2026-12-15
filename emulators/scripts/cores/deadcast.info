@@ -1,0 +1,35 @@
+# Software Information
+display_name = "Sega - Dreamcast/Naomi (Deadcast, experimental)"
+authors = "flyinghead|tyrannotorus"
+supported_extensions = "chd|cdi|elf|bin|cue|gdi|lst|zip|dat|7z|m3u"
+corename = "Deadcast (experimental)"
+license = "GPLv2"
+permissions = ""
+categories = "Emulator"
+display_version = "1.2.8"
+
+# Hardware Information
+manufacturer = "Sega"
+systemname = "Sega Dreamcast"
+systemid = "dreamcast"
+
+# Libretro Features
+database = "Sega - Dreamcast|Sega - Naomi|Sega - Naomi 2|Atomiswave"
+supports_no_game = "false"
+savestate = "true"
+savestate_features = "basic"
+is_experimental = "true"
+
+# BIOS / Firmware
+firmware_count = 2
+firmware0_desc = "dc/dc_boot.bin (Dreamcast BIOS)"
+firmware0_path = "dc/dc_boot.bin"
+firmware0_opt = "true"
+firmware1_desc = "dc/naomi.zip (Naomi Bios from MAME)"
+firmware1_path = "dc/naomi.zip"
+firmware1_opt = "true"
+notes = "(!) Vulkan only: set the video driver to vulkan.|(!) dc_boot.bin (md5): e10c53c2f8b90bab96ead2d368858623|Deadcast is Flycast with tyrannotorus's speed changes for small ARM64 handhelds, with Flycast's libretro front end put back."
+hw_render = "true"
+required_hw_api = "Vulkan >= 1.1"
+
+description = "Deadcast is tyrannotorus's Flycast fork, tuned for small ARM64 handhelds, as an experimental libretro core. Like Flycast it runs Dreamcast, NAOMI and Atomiswave games. It draws with Vulkan only."

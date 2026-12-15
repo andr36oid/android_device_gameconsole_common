@@ -27,7 +27,7 @@ include $(BUILD_PREBUILT)
 # "Syncthing" instead of "Syncthing-Fork" as the app's name, in every language the
 # app has a name for: overlay/AndroidManifest.xml
 include $(CLEAR_VARS)
-LOCAL_PACKAGE_NAME := Andr36oidSyncthingName
+LOCAL_PACKAGE_NAME := andr36oidSyncthingName
 LOCAL_MANIFEST_FILE := overlay/AndroidManifest.xml
 LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/overlay/res
 LOCAL_PRODUCT_MODULE := true

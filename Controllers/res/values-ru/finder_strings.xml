@@ -7,10 +7,10 @@
     <string name="finder_title">Найти неизвестную кнопку</string>
     <string name="finder_intro">Некоторые консоли имеют кнопку, которую не использует ни одна прошивка. Здесь ищется вывод чипа, к которому она подключена.\n\nСначала положите консоль и несколько секунд ничего не трогайте. Затем удерживайте неизвестную кнопку, пока не появится результат.</string>
     <string name="finder_start">Начать</string>
-    <string name="finder_idle">Ничего не трогайте…</string>
+    <string name="finder_idle">Ничего не трогайте</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Удерживайте неизвестную кнопку и продолжайте её держать. Начало через %1$d…</string>
-    <string name="finder_held">Продолжайте удерживать неизвестную кнопку…</string>
+    <string name="finder_get_ready">Удерживайте неизвестную кнопку и продолжайте её держать. Начало через %1$d</string>
+    <string name="finder_held">Продолжайте удерживать неизвестную кнопку</string>
     <string name="finder_again">Сканировать снова</string>
     <string name="finder_missing">Эта система пока не может читать выводы чипа: нужно ядро посвежее.</string>
     <string name="finder_no_answer">Сканирование не завершилось. Попробуйте ещё раз.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Кнопку на входе ADC пока нельзя использовать. Пожалуйста, отправьте нам отчёт о проблеме, и мы её добавим.</string>
 
     <string name="finder_use">Использовать как кнопку</string>
-    <string name="finder_saving">Сохранение…</string>
+    <string name="finder_saving">Сохранение</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Перезапустите, чтобы использовать её; она появится как Доп. кнопка %1$d в разделе «Переназначение кнопок».</string>
     <string name="finder_added_paused">Сохранено, но Настройки ядра выключены. Включите их снова в разделе Настройки > Система > Настройки ядра и перезапустите; после этого кнопка появится как Доп. кнопка %1$d в разделе «Переназначение кнопок».</string>

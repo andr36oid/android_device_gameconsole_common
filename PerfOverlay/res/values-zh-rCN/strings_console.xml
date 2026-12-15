@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_overlay">性能浮窗</string>
+</resources>

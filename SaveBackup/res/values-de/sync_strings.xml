@@ -12,12 +12,12 @@
     <string name="sync_switch_off">Aus</string>
     <string name="sync_switch_on">An. Synchronisiert im WLAN beim Laden und solange diese Seite offen ist.</string>
     <string name="sync_status_off">Deine Spielstände und Savestates werden auf jedem Gerät, das du hinzufügst, gleich gehalten, über WLAN, ohne Cloud. ROMs werden nie kopiert. Dafür wird die App Syncthing genutzt.</string>
-    <string name="sync_status_starting">Syncthing wird gestartet…</string>
+    <string name="sync_status_starting">Syncthing wird gestartet</string>
     <string name="sync_status_no_devices">Noch keine Geräte. Füge unten eins hinzu.</string>
-    <string name="sync_status_scanning">Suche nach geänderten Spielständen…</string>
+    <string name="sync_status_scanning">Suche nach geänderten Spielständen</string>
     <plurals name="sync_status_syncing">
-        <item quantity="one">Wird synchronisiert, noch %1$d Datei…</item>
-        <item quantity="other">Wird synchronisiert, noch %1$d Dateien…</item>
+        <item quantity="one">Wird synchronisiert, noch %1$d Datei</item>
+        <item quantity="other">Wird synchronisiert, noch %1$d Dateien</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="one">%1$d Datei konnte nicht synchronisiert werden. Details in Syncthing.</item>
@@ -26,10 +26,10 @@
     <string name="sync_status_folder_error">Ein Spielstand-Ordner kann nicht synchronisiert werden. Ist EASYROMS eingebunden? Details in Syncthing.</string>
     <string name="sync_status_waiting">Hier alles aktuell. Warte darauf, dass deine Geräte online kommen.</string>
     <string name="sync_status_done">Alles aktuell</string>
-    <string name="sync_step_prepare">Syncthing wird eingerichtet…</string>
-    <string name="sync_step_start">Syncthing wird gestartet. Der erste Start dauert bis zu zwei Minuten…</string>
-    <string name="sync_step_folders">Spielstand-Ordner werden hinzugefügt…</string>
-    <string name="sync_step_stop">Wird beendet…</string>
+    <string name="sync_step_prepare">Syncthing wird eingerichtet</string>
+    <string name="sync_step_start">Syncthing wird gestartet. Der erste Start dauert bis zu zwei Minuten</string>
+    <string name="sync_step_folders">Spielstand-Ordner werden hinzugefügt</string>
+    <string name="sync_step_stop">Wird beendet</string>
     <string name="sync_my_id_title">ID dieser Konsole</string>
     <string name="sync_my_id_none">Erscheint, sobald Syncthing läuft</string>
     <string name="sync_my_id_message">Öffne Syncthing auf deinem PC oder Smartphone, wähle „Gerät hinzufügen“ (Add Remote Device) und gib diese ID ein oder scanne den Code. Der PC erscheint dann unten unter „Gerät hinzufügen“.</string>

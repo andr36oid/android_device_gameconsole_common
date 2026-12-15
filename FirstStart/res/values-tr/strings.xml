@@ -4,7 +4,7 @@
     <!-- Shown for a moment when the home button (FN) is pressed during the first-start
          tutorial, before the tutorial comes back -->
     <string name="home_title">Ana ekran</string>
-    <string name="home_body">Ana ekranınız Daijishou, eğitim bitince burada açılır.\n\nEğitim birazdan geri gelecek.</string>
     <string name="home_back">Eğitime dön</string>
     <string name="home_skip">Eğitimi atla</string>
+    <string name="home_body">Eğitim bitince ana ekranınız Yasaburō burada açılır.\n\nBirazdan eğitime dönersiniz.</string>
 </resources>

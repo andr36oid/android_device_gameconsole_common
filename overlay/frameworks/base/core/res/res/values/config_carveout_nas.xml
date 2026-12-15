@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The notification assistant (smart replies, automatic ranking) keeps
+         android.ext.services bound and resident for nothing on a console.
+         Existing installs keep their saved choice until
+         cmd notification disallow_assistant is run once. -->
+    <string name="config_defaultAssistantAccessComponent" translatable="false"></string>
+</resources>

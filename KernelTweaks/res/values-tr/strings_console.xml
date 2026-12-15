@@ -1,0 +1,13 @@
+ <resources>
+ <plurals name="cx_saved_short"><item quantity="other">%d tweak</item></plurals>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_tweaks">Kernel Ayarları</string>
+    <string name="cx_profiles">Kernel profilleri</string>
+    <string name="cx_saved">%1$d kayıtlı ayar</string>
+    <plurals name="cx_saved"><item quantity="one">%d kayıtlı ayar</item><item quantity="other">%d kayıtlı ayar</item></plurals>
+    <string name="cx_swap_value">%1$s / 200</string>
+    <string name="cx_sdcardfs">Hızlı erişim (sdcardfs)</string>
+    <string name="cx_fuse">Uyumluluk (FUSE)</string>
+</resources>

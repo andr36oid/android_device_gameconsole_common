@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rgb_title">Стикийн гэрэл</string>
+    <string name="rgb_summary">Стик тойрсон гэрлийн өнгө</string>
+    <string name="rgb_missing">Энэ консол стикийн гэрэлгүй</string>
+    <string name="rgb_preview_left">Зүүн</string>
+    <string name="rgb_preview_right">Баруун</string>
+    <string name="rgb_preset_off">Унтраалттай</string>
+    <string name="rgb_preset_red">Улаан</string>
+    <string name="rgb_preset_amber">Хув шар</string>
+    <string name="rgb_preset_green">Ногоон</string>
+    <string name="rgb_preset_teal">Хөх ногоон</string>
+    <string name="rgb_preset_blue">Цэнхэр</string>
+    <string name="rgb_preset_pink">Ягаан</string>
+    <string name="rgb_preset_mint">Гаан ногоон</string>
+    <string name="rgb_preset_breathing">Тодорч бүдгэрэх</string>
+    <string name="rgb_preset_rainbow">Солонго</string>
+    <string name="rgb_sleep_label">Гэрэл унтрах</string>
+    <string name="rgb_sleep_screen">Дэлгэцтэй хамт</string>
+    <string name="rgb_sleep_deepsleep">Унтах үед</string>
+    <string name="rgb_sleep_never">Хэзээ ч үгүй</string>
+</resources>

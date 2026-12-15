@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">EmulationStation’ı uygulama listesinde göster</string>
   <string name="asl_advanced">Gelişmiş Linux ayarları</string>
   <string name="asl_shared">EASYROMS üzerindeki oyunlar ve kayıtlar Android ile paylaşılır. Sistem değişiklikleri dahili depolamada tutulur. Asıl dosya ve EROFS boyutları ayrı gösterilir.</string>
-  <string name="asl_info">İmaj: %1$s\nKonum: %2$s\nAsıl dosya: %3$s · EROFS: %4$s\nSistem değişiklikleri: %5$s\nSürüm: %6$s</string>
-  <string name="asl_working">Çalışıyor… İlerlemeyi görmek için bu sayfadan ayrılıp geri dönebilirsiniz.</string>
+  <string name="asl_info">İmaj: %1$s\nKonum: %2$s\nAsıl dosya: %3$s - EROFS: %4$s\nSistem değişiklikleri: %5$s\nSürüm: %6$s</string>
+  <string name="asl_working">Çalışıyor. İlerlemeyi görmek için bu sayfadan ayrılıp geri dönebilirsiniz.</string>
   <string name="asl_failed">İşlem başarısız. Durum ve son açılış günlüğünü inceleyin.</string>
   <string name="asl_sync">Android ile eşitle</string>
   <string name="asl_mute">Linux sesini kapat</string>
   <string name="asl_hotkeys">Çıkış kısayolları</string>
+  <string name="asl_confirm_a">A ile onayla, Android\'deki gibi</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">Oyundan çıkmak için Select + Start tuşlarını basılı tutun. Kilitlenirse Android’e dönmek için sekiz saniye tutun. Android’e dönmek için Fn + Start tuşlarını iki saniye tutun.</string>
   <string name="asl_ready">Hazır</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">Yerel kontroller uyumlu andr36oid konuk modu çekirdeği gerektirir. Genel Linux imajları normal giriş arayüzünü korur.</string>
   <string name="asl_empty">Kullanılabilir imaj yok</string>
   <string name="asl_launch_confirm">Android’deki çalışmanızı kaydedin. Linux ekranı devralır; çıkınca Android’e dönersiniz.</string>
-  <string name="asl_op_progress">%1$s · %2$s yazıldı · %3$s saniye</string>
+  <string name="asl_op_progress">%1$s - %2$s yazıldı - %3$s saniye</string>
   <string name="asl_sync_favorite">Favoriler</string>
   <string name="asl_sync_playcount">Oynama sayısı</string>
   <string name="asl_sync_lastplayed">Son oynanma</string>

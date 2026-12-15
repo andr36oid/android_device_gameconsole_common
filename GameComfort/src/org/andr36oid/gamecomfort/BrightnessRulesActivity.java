@@ -51,6 +51,7 @@ public final class BrightnessRulesActivity extends Activity {
                     enabled.setChecked(on);
                     Comfort.update(activity);
                 }
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
                 return false;
             });
             screen.addPreference(enabled);
@@ -91,6 +92,7 @@ public final class BrightnessRulesActivity extends Activity {
                         rule.setValue(chosen);
                         Comfort.update(activity);
                     }
+                    android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
                     return false;
                 });
                 screen.addPreference(rule);

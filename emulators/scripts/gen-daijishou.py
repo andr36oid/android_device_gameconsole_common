@@ -125,7 +125,12 @@ CORE_EXTENSIONS = {
     'bk': 'bin|zip|7z',
     'sameduck': 'bin|duck|zip|7z',
     '81': 'p|tzx|t81|zip|7z',
+    'azahar': '3ds|cci|cxi|cia|3dsx|zcci|zcia',
 }
+
+
+def extension_regex(extensions):
+    return r"(?i)^(?!(?:\._|\.).*).*\.(?:" + extensions + r")$"
 
 
 def sql_text(s):
@@ -323,6 +328,8 @@ def generate():
         with open(os.path.join(DJ, "official", fname), encoding="utf-8") as f:
             data = json.load(f)
         platform, players = data["platform"], data["playerList"]
+        if platform["uniqueId"] == "3ds":
+            platform["acceptedFilenameRegex"] = extension_regex(CORE_EXTENSIONS["azahar"])
         if platform["uniqueId"] == "ports":
             # Ports and RACORE must share the setup package's single ES launcher
             # entry: Daijishou's package preflight uses MAIN/LAUNCHER matches.
@@ -355,8 +362,7 @@ def generate():
                 p = dict(p)
                 extensions = CORE_EXTENSIONS.get(ra_core(p))
                 if extensions:
-                    p["acceptedFilenameRegex"] = (
-                        r"(?i)^(?!(?:\._|\.).*).*\.(?:" + extensions + r")$")
+                    p["acceptedFilenameRegex"] = extension_regex(extensions)
                 p["amStartArguments"] = "\n".join(
                     [p["amStartArguments"].rstrip("\n")] + list(RETROARCH_EXTRAS))
             lines.append("player\t%d\t%s\t%s" % (n, want, player_values(p)))
@@ -366,9 +372,9 @@ def generate():
                 alternate = dict(p)
                 core = darkosen[ra_core(p)]
                 alternate["uniqueId"] = platform["uniqueId"] + ".andr36oid.darkosen"
-                alternate["name"] = "RetroArch (dArkOSen)"
+                alternate["name"] = "RetroArch (game system)"
                 alternate["description"] = (
-                    "Linux core: " + core + ". Enable Daijishou dArkOSen cores in "
+                    "Linux core: " + core + ". Enable Daijishou game system cores in "
                     "subsystem settings, then select this player. Exit to return to Android.")
                 alternate["amStartArguments"] = (
                     "-n org.andr36oid.subsystemsetup/.RetroArchActivity\n"

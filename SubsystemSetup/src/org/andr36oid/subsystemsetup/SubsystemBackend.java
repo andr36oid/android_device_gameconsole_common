@@ -8,6 +8,7 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.Environment;
 import android.os.SystemProperties;
 import android.os.storage.StorageManager;
 import android.os.storage.VolumeInfo;
@@ -28,6 +29,7 @@ final class SubsystemBackend {
     static final String DAIJISHOU_TOOLS = "persist.andr36oid.subsystem.daijishou_tools";
     static final String DEFAULT = "persist.andr36oid.subsystem.default";
     static final String DEFAULT_TARGET = "persist.andr36oid.subsystem.default_target";
+    static final String BOOT_CONTAINER = "persist.andr36oid.subsystem.boot_container";
     static final String PRESTAGE = "persist.andr36oid.subsystem.prestage";
     static final String ROOTFS = "sys.andr36oid.subsystem.rootfs";
     static final String HANDOFF = "sys.andr36oid.subsystem.handoff";
@@ -118,8 +120,67 @@ final class SubsystemBackend {
         return "RACORE:" + id;
     }
 
+    static String containerRequest(Context context, String id, String action, String value) throws IOException {
+        if (id == null || !id.matches("[0-9a-f]{64}") || action == null
+                || !action.matches("name_hex|kind|boot|memory_mb|cpu_percent|bg_start|bg_stop|bg_remove|bg_network|bg_init|bg_cpu_shares|bg_pids|bg_stop_seconds|retroarch_sync|import|remove|background_start|background_stop|background_remove") || value == null
+                || value.length() > 512 || value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0 || value.indexOf('\0') >= 0)
+            throw new IOException("Invalid container request");
+        String token = java.util.UUID.randomUUID().toString().replace("-", "");
+        File temporary = new File(context.getFilesDir(), "container-" + token + ".tmp");
+        File request = new File(context.getFilesDir(), "container-" + token + ".request");
+        try {
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(temporary)) {
+                out.write((id + "\n" + action + "\n" + value + "\n").getBytes(StandardCharsets.UTF_8));
+                out.getFD().sync();
+            }
+            Files.move(temporary.toPath(), request.toPath());
+        } finally { temporary.delete(); }
+        return token;
+    }
+
+    static String importContainer(Context context,File source) throws IOException {
+        return importContainer(context,source,"other","",source.getName());
+    }
+    static String importContainer(Context context,File source,String system,String version,String name)throws IOException {
+        if(!system.matches("other|openwrt")||!version.matches("[a-zA-Z0-9._+\\-]{0,64}"))throw new IOException("invalid container metadata");
+        String importToken=java.util.UUID.randomUUID().toString().replace("-","");
+        String path=source.getCanonicalPath();if(path.length()>4096||!source.isFile()||!source.canRead())throw new IOException("Invalid root filesystem");
+        String id;
+        try{byte[] hash=java.security.MessageDigest.getInstance("SHA-256").digest((path+"\0"+importToken).getBytes(StandardCharsets.UTF_8));StringBuilder b=new StringBuilder();for(byte value:hash)b.append(String.format(java.util.Locale.ROOT,"%02x",value));id=b.toString();}
+        catch(java.security.NoSuchAlgorithmException e){throw new IOException(e);}
+        StringBuilder pathHex=new StringBuilder();for(byte value:path.getBytes(StandardCharsets.UTF_8))pathHex.append(String.format(java.util.Locale.ROOT,"%02x",value));
+        String nameHex=ContainerCatalog.encodeName(name);
+        File temporary=new File(context.getFilesDir(),"container-import-"+importToken+".tmp");
+        File request=new File(context.getFilesDir(),"container-import-"+importToken+".conf");
+        try{
+            try(java.io.FileOutputStream out=new java.io.FileOutputStream(temporary)){out.write(("format=1\nid="+id+"\nkind=background\nsystem="+system+"\nversion="+version+"\nsource_path_hex="+pathHex+"\nname_hex="+nameHex+"\n").getBytes(StandardCharsets.UTF_8));out.getFD().sync();}
+            Files.move(temporary.toPath(),request.toPath());
+        }finally{temporary.delete();}
+        try{return containerRequest(context,id,"import",importToken);}catch(IOException|RuntimeException error){request.delete();throw error;}
+    }
+
+    BackgroundContainerStatus backgroundStatus(String id) {
+        String boot;
+        try { boot=new String(Files.readAllBytes(new File("/proc/sys/kernel/random/boot_id").toPath()),StandardCharsets.US_ASCII).trim(); }
+        catch(IOException|RuntimeException error) { return BackgroundContainerStatus.unknown(id); }
+        return BackgroundContainerStatus.read(new File("/data/misc/andr36oid-containers/public/"+id+".status"),id,boot,android.os.SystemClock.elapsedRealtime());
+    }
+    static String backgroundShellCommand(String id) {
+        if(id==null||!id.matches("[0-9a-f]{64}")) throw new IllegalArgumentException("container id");
+        return "adb shell -t '/debug_ramdisk/su -c \"/system/bin/sh /system/bin/andr36oid-container-init.sh shell "+id+"\"'";
+    }
+
     static String defaultTarget() {
         return "PM".equals(get(DEFAULT_TARGET)) ? "PM" : "ES";
+    }
+
+    static boolean saveBootChoice(String id) {
+        if(id==null||!(id.isEmpty()||"android".equals(id)||id.matches("[0-9a-f]{64}")))return false;
+        // A deliberate selection is also an explicit retry after the fail-safe.
+        return set(BOOT_CONTAINER,"android".equals(id)?"":id)
+                &&set("persist.andr36oid.subsystem.autostart_failures","0")
+                &&set("persist.andr36oid.subsystem.autostart_error","")
+                &&set(DEFAULT,"android".equals(id)?"android":"subsystem");
     }
 
     // Called on the activity's single IO executor, including DownloadManager and log IO.
@@ -149,7 +210,7 @@ final class SubsystemBackend {
         return s;
     }
 
-    private boolean online() {
+    boolean online() {
         try {
             final ConnectivityManager cm = mContext.getSystemService(ConnectivityManager.class);
             if (cm == null) return false;
@@ -174,6 +235,9 @@ final class SubsystemBackend {
     private File gamesCard() {
         try {
             String id = get("sys.andr36oid.easyroms.id");
+            if (id.isEmpty() && "1".equals(get("sys.andr36oid.easyroms.ready"))) {
+                return Environment.getExternalStorageDirectory();
+            }
             if (id.isEmpty() && !"1".equals(get("sys.andr36oid.easyroms.ready"))) {
                 id = "public:179,7";
             }
@@ -287,6 +351,7 @@ final class SubsystemBackend {
                 }
             }
         }
+        addRoot(roots, Environment.getExternalStorageDirectory());
         for (String path : new String[] {"/storage/emulated/0/subsystem", "/EASYROMS", "/SD2",
                 "/USB", "/mnt/SD2", "/mnt/USB"}) addRoot(roots, new File(path));
         return new ArrayList<>(roots.values());
@@ -306,6 +371,9 @@ final class SubsystemBackend {
 
     String storageLabel(File root) {
         try {
+            if (Environment.getExternalStorageDirectory().getCanonicalFile().equals(root)) {
+                return mContext.getString(R.string.subsystem_internal_storage);
+            }
             final File games = gamesCard();
             if (games != null && games.getCanonicalFile().equals(root)) {
                 return mContext.getString(R.string.subsystem_games_card);
@@ -339,6 +407,14 @@ final class SubsystemBackend {
         }
     }
 
+    static boolean rootFile(File file,List<File> roots) {
+        try{String name=file.getName().toLowerCase(java.util.Locale.ROOT);
+            return file.isFile()&&file.canRead()&&file.length()>0&&inside(file,roots)
+                &&(name.endsWith(".img")||name.endsWith(".ext4")||name.endsWith(".erofs")||name.endsWith(".squashfs")||name.endsWith(".sqsh")||name.endsWith(".btrfs")
+                ||name.endsWith(".tar")||name.endsWith(".tar.gz")||name.endsWith(".tgz")||name.endsWith(".tar.xz")||name.endsWith(".txz"));}
+        catch(IOException|SecurityException e){return false;}
+    }
+
     static boolean inside(File file, List<File> roots) throws IOException {
         final String path = file.getCanonicalPath();
         for (File root : roots) {
@@ -356,7 +432,8 @@ final class SubsystemBackend {
 
     /**
      * Release archives a user copied into the games card's subsystem/darkosen without
-     * extracting them (split {@code *.7z.001}, a lone {@code *.7z}, or a {@code *.zip}).
+     * extracting them (split {@code *.7z.001}, a lone {@code *.7z}, a {@code *.zip}, or a
+     * lone {@code *.img.xz} as legacy ArkOS ships it).
      * The broker's unpack dispatch looks for the primary volume by bare name under a
      * games card's subsystem/darkosen, so only that directory is offered, and only when
      * no usable image is there yet (the broker refuses to overwrite one anyway).
@@ -367,7 +444,7 @@ final class SubsystemBackend {
         if (card == null) return out;
         final File dir = new File(card, "subsystem/darkosen");
         if (!dir.isDirectory() || !dir.canRead()) return out;
-        if (new File(dir, IMAGE_NAME).exists() || new File(dir, PARTIAL_NAME).exists()) return out;
+        if (new File(dir, PARTIAL_NAME).exists()) return out;
         final File[] files = dir.listFiles();
         if (files == null) return out;
         final Map<String, Archive> byDisplay = new LinkedHashMap<>();
@@ -381,7 +458,10 @@ final class SubsystemBackend {
                 if (new File(dir, name + ".001").exists()) continue; // first volume represents the set
                 display = name.substring(0, name.length() - 3);
             } else if (lower.endsWith(".zip")) display = name.substring(0, name.length() - 4);
+            else if (lower.endsWith(".img.xz")) display = name.substring(0, name.length() - 7);
             else continue;
+            // The broker refuses to overwrite the image this archive would become.
+            if (new File(dir, unpackedName(lower)).exists()) continue;
             if (name.indexOf('/') >= 0
                     || name.getBytes(StandardCharsets.UTF_8).length > SystemProperties.PROP_VALUE_MAX) continue;
             final long size = archiveSize(dir, name, lower);
@@ -390,6 +470,18 @@ final class SubsystemBackend {
         }
         out.addAll(byDisplay.values());
         return out;
+    }
+
+    /** Same rule as the broker's unp_output_name: ArkOS-family archives get their own name. */
+    static String unpackedName(String lower) {
+        if (lower.contains("darkosen") || lower.contains("darkosre")) return IMAGE_NAME;
+        if (lower.contains("mustardos")) return "mustardos.img";
+        if (lower.startsWith("debian")) return "debian.img";
+        if (lower.contains("darkos4clone")) return "darkos4clone.img";
+        if (lower.contains("arkos4clone")) return "arkos4clone.img";
+        if (lower.contains("darkos")) return IMAGE_NAME;
+        if (lower.contains("arkos")) return "arkos.img";
+        return IMAGE_NAME;
     }
 
     /** Total on-disk size of an archive, summing every split volume. */

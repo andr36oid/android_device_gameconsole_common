@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_steps">%1$d / %2$d langkah</string>
+    <string name="cx_power_usb">Tombol daya + USB</string>
+    <string name="cx_power">Tombol daya</string>
+</resources>

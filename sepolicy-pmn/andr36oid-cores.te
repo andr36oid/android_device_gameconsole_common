@@ -1,0 +1,10 @@
+system_internal_prop(andr36oid_cores_request_prop)
+system_internal_prop(andr36oid_cores_status_prop)
+
+# Yasaburo (platform-signed home screen) asks the setup service to list RetroArch's cores
+# after RetroArch ran; init starts gameconsole-cores on the request, the job answers in
+# the status property.
+set_prop(platform_app, andr36oid_cores_request_prop)
+get_prop(platform_app, andr36oid_cores_status_prop)
+set_prop(system_app, andr36oid_cores_request_prop)
+get_prop(system_app, andr36oid_cores_status_prop)

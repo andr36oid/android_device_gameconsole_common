@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netplay_title">Хамт тоглох</string>
+    <string name="netplay_intro">Чиглүүлэгч байхгүй үед ч хоёр консол Wi-Fi-аар хамт тоглож болно. Нэг нь Wi-Fi цэг үүсгэж, нөгөө нь холбогдоно. Хоёуланд нь Wi-Fi (суурилуулсан эсвэл USB адаптер) ба ижил тоглоом хэрэгтэй.</string>
+    <string name="netplay_hotspot_q">1. Эхний консол дээр Wi-Fi цэг үүсгэнэ</string>
+    <string name="netplay_hotspot_a">Wi-Fi адаптераа залгаад «Тохиргоо &gt; Wi-Fi &amp; Bluetooth &gt; Хотспот &amp; сүлжээ хуваалцах &gt; Wi-Fi хотспот» хэсгээс асаана уу. Нэр, нууц үг тэр хуудсанд байна. Хоёр дахь консолоос «Тохиргоо &gt; Wi-Fi &amp; Bluetooth &gt; Wi-Fi» хэсгээр холбогдоно. Интернэтгүй гэж гарвал хэвийн.</string>
+    <string name="netplay_hotspot_fail">Хотспот асахгүй байна уу? Зарим адаптер хотспот үүсгэдэггүй. Адаптеруудаа консол хооронд солих эсвэл хоёуланг нь гэрийн Wi-Fi, утасны хотспотын аль нэгэнд холбоно уу.</string>
+    <string name="netplay_game_q">2. Хоёуланд нь ижил тоглоом эхлүүлнэ</string>
+    <string name="netplay_game_a">Хоёр консолд ижил тоглоомын файл (ижил хувилбар, бүс) ба ижил эмулятор ашиглана уу. Зөрвөл холбогдохгүй эсвэл тоглоомын явц зөрнө.</string>
+    <string name="netplay_host_q">3. Эхний консол: тоглолт нээх</string>
+    <string name="netplay_menu">RetroArch цэсийг нээх</string>
+    <string name="netplay_host_a">Үндсэн цэсэнд очтолоо B дараад «Netplay» хэсгээс «Start Netplay Host»-ыг сонгоно уу. Цэсийг хаагаад хүлээнэ.</string>
+    <string name="netplay_join_q">4. Хоёр дахь консол: нэгдэх</string>
+    <string name="netplay_join_a">Цэсийг адилхан нээгээд «Netplay» хэсгээс «Refresh Netplay LAN List»-ийг сонгоно уу. Жагсаалтаас эхний консолоо сонгоно. Тоглоом хоёуланд нь дахин эхэлж, хоёр дахь консол тоглогч 2 болно.</string>
+    <string name="netplay_join_ip">Жагсаалтад алга уу? Хоёр дахь консолын «Тохиргоо &gt; Wi-Fi &amp; Bluetooth &gt; Wi-Fi»-аас хотспотоо сонгоод «Нэмэлт &gt; Гарц» хэсгээс эхний консолын хаягийг харна. «Netplay» хэсгээс «Connect to Netplay Host»-ыг сонгоод хаягийг бичнэ үү.</string>
+    <string name="netplay_games_q">Аль тоглоом илүү сайн ажиллах вэ</string>
+    <string name="netplay_games_a">NES, Master System, Mega Drive, PC Engine тоглоом сайн ажиллана. SNES-д товч арай удаан хариулна. Game Boy, GBA тоглоом нэг консолоор хоёул тоглох горимгүй. PlayStation тоглоомыг сүлжээгээр тоглоход энэ консолын хүчин чадал хүрэхгүй.</string>
+    <string name="netplay_tips">Консолуудаа ойрхон байлгаарай. Хотспот илүү цэнэг зарцуулдаг тул дуусмагц унтраана уу. Сүлжээнд төхөөрөмжийн нэрээр харагдана. RetroArch-д «Settings &gt; User &gt; Username» хэсгээс солино.</string>
+</resources>

@@ -1,0 +1,20 @@
+diff --git a/libnetdbpf/include/netdbpf/bpf_shared.h b/libnetdbpf/include/netdbpf/bpf_shared.h
+index d913653..420027d 100644
+--- a/libnetdbpf/include/netdbpf/bpf_shared.h
++++ b/libnetdbpf/include/netdbpf/bpf_shared.h
+@@ -80,10 +80,12 @@ typedef struct {
+ // we don't have a total limit for data entries but only have limitation of tags each uid can have.
+ // (default is 1024 in kernel);
+ 
+-const int COOKIE_UID_MAP_SIZE = 10000;
++// andr36oid: smaller than AOSP's 10000, 10000 and 5000 entries, which are allocated at the start
++// and take 2.4 MB more. A console has far fewer sockets, apps and connections.
++const int COOKIE_UID_MAP_SIZE = 2000;
+ const int UID_COUNTERSET_MAP_SIZE = 2000;
+-const int APP_STATS_MAP_SIZE = 10000;
+-const int STATS_MAP_SIZE = 5000;
++const int APP_STATS_MAP_SIZE = 1000;
++const int STATS_MAP_SIZE = 2000;
+ const int IFACE_INDEX_NAME_MAP_SIZE = 1000;
+ const int IFACE_STATS_MAP_SIZE = 1000;
+ const int CONFIGURATION_MAP_SIZE = 2;

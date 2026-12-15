@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">Retro</string>
+    <string name="cx_orbit">Umlaufbahn</string>
+    <string name="cx_signal">Signal</string>
+    <string name="cx_cartridge">Spielmodul</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">Startanimation</string>
+    <string name="cx_progress">Startfortschritt</string>
+    <string name="cx_details">Startdetails</string>
+    <string name="cx_log">Startprotokoll</string>
+    <string name="cx_theme">Akzentfarbe</string>
+    <string name="cx_sounds">Systemtöne</string>
+    <string name="cx_enabled">Aktiviert</string>
+    <string name="cx_style">Tonstil</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">Die Einstellung fürs Startprotokoll konnte nicht übernommen werden</string>
+    <string name="cx_update_current">Aktuell</string>
+    <string name="cx_update_ready">Update bereit</string>
+    <string name="cx_update_unchecked">Nicht geprüft</string>
+    <string name="cx_update_open">Öffnen</string>
+</resources>

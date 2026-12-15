@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="guide_title">快速入門指南</string>
+    <string name="guide_summary">按鍵、快捷鍵、遊戲，以及遇到問題時的處理方法</string>
+    <!-- Bottom bar: what the buttons do in the guide -->
+    <string name="hint_choose">選擇</string>
+    <string name="hint_read">查看</string>
+    <string name="hint_scroll">捲動</string>
+    <string name="hint_page">主題</string>
+    <string name="hint_back">主題清單</string>
+    <string name="hint_close">關閉</string>
+    <!-- Joins two buttons pressed together, e.g. "FN + Start" -->
+    <string name="key_plus">+</string>
+    <!-- Between two alternative buttons, e.g. "L1 / R1" -->
+    <string name="key_or">/</string>
+    <!-- Welcome -->
+    <string name="welcome_title">歡迎</string>
+    <string name="welcome_intro">andr36oid 讓這部掌機運行 Android。遊戲、模擬器和應用程式都可以用按鍵操作，無需觸控螢幕。</string>
+    <string name="welcome_choose">選擇主題</string>
+    <string name="welcome_read">開啟主題，再用方向鍵捲動</string>
+    <string name="welcome_page">上一個或下一個主題</string>
+    <string name="welcome_tutorial">在互動教學中再試一次各個按鍵</string>
+    <string name="welcome_close">關閉指南</string>
+    <string name="welcome_again">您可隨時重開此指南，它在「設定」的第一項。</string>
+    <!-- Buttons -->
+    <string name="buttons_title">按鍵</string>
+    <string name="buttons_a">選擇、確認</string>
+    <string name="buttons_b">返回</string>
+    <string name="buttons_fn">主畫面</string>
+    <string name="buttons_power_tap">按一下：睡眠或喚醒</string>
+    <string name="buttons_power_hold">按住：開啟電源選單，當中有主畫面、切換應用程式、關閉背景應用程式、關機和重新啟動</string>
+    <string name="buttons_volume">音量</string>
+    <string name="buttons_select">開啟應用程式的選單（如有）</string>
+    <string name="buttons_stick">左搖桿可像方向鍵一樣移動</string>
+    <!-- FN shortcuts -->
+    <string name="shortcuts_title">FN 快捷鍵</string>
+    <string name="shortcuts_intro">按住 FN 再按另一個鍵。單按 FN 仍會返回主畫面。</string>
+    <string name="shortcuts_brightness">調亮或調暗螢幕</string>
+    <string name="shortcuts_screenshot">螢幕截圖，儲存到 Pictures/Screenshots</string>
+    <string name="shortcuts_last_app">返回上次使用的應用程式</string>
+    <string name="shortcuts_panel">通知和快速設定</string>
+    <string name="shortcuts_mouse">開啟或關閉搖桿滑鼠</string>
+    <string name="shortcuts_profile">下一個效能模式</string>
+    <string name="shortcuts_overlay">開啟或關閉效能浮窗</string>
+    <string name="shortcuts_touch">觸控對應編輯器（在遊戲中）</string>
+    <string name="shortcuts_hold_help">忘記快捷鍵？在任何應用程式或遊戲中單獨按住 FN 一會，即可顯示清單。放開 FN 即可關閉。</string>
+    <!-- Games -->
+    <string name="games_title">您的遊戲</string>
+    <string name="games_where">遊戲放在 SD 記憶卡的 EASYROMS 分割區。電腦上會顯示名為 EASYROMS 的磁碟。掌機上則可在「檔案」應用程式找到 EASYROMS 儲存空間。</string>
+    <string name="games_folders">為每個系統建立各自的資料夾，例如 nes、snes、gb、gba、megadrive 或 psx。為 ArkOS 或 dArkOS 設定的記憶卡已採用這些名稱，可直接玩卡上的遊戲。</string>
+    <string name="games_folders_ready">掌機會在 EASYROMS 自動建立這些資料夾，並附上 README，列明各系統的資料夾。</string>
+    <string name="games_wifi_transfer">手邊沒有電腦或讀卡器？在掌機開啟 Wi-Fi transfer，用手機掃描 QR 碼，或用同一網絡的瀏覽器輸入畫面上的網址，即可把遊戲直接傳送到 EASYROMS。</string>
+    <!-- Emulators -->
+    <string name="emulators_title">模擬器</string>
+    <string name="emulators_included">已預載 RetroArch、PPSSPP、Flycast（Dreamcast）、Mupen64Plus AE（N64）和 EasyRPG Player。RetroArch 內置 Nintendo、Sega、PlayStation、N64、街機、Neo Geo、PC Engine、Atari、MSX、DOS、Amiga、ZX Spectrum、C64、PICO-8 等系統的核心。EASYROMS 的 README 列明各系統的資料夾。</string>
+    <string name="emulators_psp">PSP 遊戲用 PPSSPP 運行。PlayStation 遊戲無需 BIOS 也能啟動，但將 BIOS 檔案放進 EASYROMS 的 bios 資料夾，效果會更好。</string>
+    <string name="emulators_updates">模擬器和其他應用程式一樣，可以解除安裝。安裝 F-Droid 後，亦可用它更新模擬器。</string>
+    <!-- Speed and battery -->
+    <string name="speed_title">速度和電池</string>
+    <string name="speed_profiles">「設定」&gt;「效能」有三個模式。省電適合長時間玩舊系統，平衡適合日常使用，效能適合 PS1、N64 和 PSP。也可在「快速設定」圖塊切換。</string>
+    <string name="speed_overclock_alone">在「設定」&gt;「CPU 超頻（實驗功能）」可提高處理器頻率，以應付要求較高的遊戲。重新啟動後會關閉超頻。若掌機沒有反應，請選擇較低頻率。</string>
+    <string name="speed_overclock">同一頁的「CPU 超頻（實驗功能）」可提高處理器頻率，以應付要求較高的遊戲。重新啟動後會關閉超頻。若掌機沒有反應，請選擇較低頻率。</string>
+    <string name="speed_screen">螢幕最耗電。調低亮度可玩得更久。</string>
+    <!-- Mouse and button mapping -->
+    <string name="mouse_title">滑鼠和按鍵</string>
+    <string name="mouse_toggle">同時按住兩支搖桿 1 秒：開啟或關閉搖桿滑鼠</string>
+    <string name="mouse_pointer">移動游標</string>
+    <string name="mouse_click">點擊，按住 R1 可拖曳</string>
+    <string name="mouse_right_click">按滑鼠右鍵</string>
+    <string name="mouse_scroll">捲動</string>
+    <string name="mouse_settings">到「設定」&gt;「控制」&gt;「搖桿滑鼠」可調整速度、按鍵和組合鍵。</string>
+    <string name="mapping_settings">到「設定」&gt;「控制」&gt;「按鍵對應（測試版）」可對調按鍵，並為不同遊戲設立配置。</string>
+    <string name="mapping_reset">按鍵設定改錯，無法操作？同時按住兩個音量鍵 5 秒，即可恢復所有按鍵的預設功能。</string>
+    <!-- Touch controls -->
+    <string name="touch_title">觸控對應</string>
+    <string name="touch_intro">有些遊戲只能用觸控螢幕操作。「觸控對應」可為這類遊戲設定專用配置，讓各按鍵或搖桿觸碰螢幕指定位置。遊戲在前景運行時會自動啟用，其他應用程式仍使用原有按鍵。</string>
+    <string name="touch_open">在遊戲畫面上開啟編輯器</string>
+    <string name="touch_settings">也可到「設定」&gt;「控制」&gt;「觸控對應」&gt;「加入應用程式」。遊戲啟動後，畫面上會開啟編輯器。</string>
+    <string name="touch_move">將十字游標移到想要的位置</string>
+    <string name="touch_add">在該處加入控制項，再按下對應的按鍵或推動搖桿</string>
+    <string name="touch_size">縮小或放大選取的控制項</string>
+    <string name="touch_save">儲存並返回遊戲</string>
+    <string name="touch_kinds">控制項可模擬點按、按住、滑動、螢幕搖桿或轉動視角。在編輯器按 Select 可查看更多選項，例如切換至第二組控制項的 Shift 鍵及螢幕標籤。</string>
+    <string name="touch_other_buttons">未對應控制項的按鍵仍可照常使用。FN 和它的快捷鍵也一直可用。</string>
+    <!-- Internet -->
+    <string name="internet_title">上網</string>
+    <string name="internet_wifi">大部分 R36S 掌機沒有內置 Wi-Fi，但有些型號有，例如 R36XX。如有內置 Wi-Fi，到「設定」&gt;「Wi-Fi 和藍牙」開啟 Wi-Fi 即可。否則，請將 USB Wi-Fi 轉接器插入 OTG 插口（如有需要，可用 USB-C 轉接器），再到同一頁開啟 Wi-Fi。藍牙裝置可在同一頁的「藍牙和裝置」找到。</string>
+    <string name="internet_browser">Thorium 是網頁瀏覽器。</string>
+    <!-- Troubleshooting -->
+    <string name="trouble_title">疑難排解</string>
+    <string name="trouble_intro">大部分問題可用電腦和 SD 記憶卡解決。記憶卡在電腦上會顯示為兩個磁碟：較小的 BOOT 存放開機檔案，較大的 EASYROMS 存放遊戲。</string>
+    <string name="trouble_first_boot_q">首次啟動需時較長</string>
+    <string name="trouble_first_boot_a">首次啟動時會設定 SD 記憶卡並自動重新啟動，然後由 Android 準備應用程式。設定畫面會顯示步驟、進度列和剩餘時間，完成後便會開啟主畫面。請等候幾分鐘，較慢的記憶卡可需時 10 分鐘。期間請勿關機。</string>
+    <string name="trouble_panel_q">首次啟動時掌機已開機，但螢幕一直沒有畫面</string>
+    <string name="trouble_stuck_q">更新或安裝 Magisk 模組後無法啟動</string>
+    <string name="trouble_stuck_a">先在沒有 root 權限的情況下啟動。在電腦開啟 BOOT，將 ramdisk.uimg 改名為 ramdisk-magisk.uimg，再將 ramdisk-stock.uimg 改名為 ramdisk.uimg。應用程式和遊戲會保留。日後改回原名即可恢復 root 權限。</string>
+    <string name="trouble_frozen_q">掌機沒有反應</string>
+    <string name="trouble_frozen_a">按住電源鍵約 10 秒，直至關機，再重新開機。如果是在 CPU 超頻時無反應，下次請選較低頻率。每次重新啟動都會關閉超頻。</string>
+    <string name="trouble_bios_q">遊戲無法啟動，或啟動後沒有畫面</string>
+    <string name="trouble_bios_a">部分系統（如 Sega CD 和 PC Engine CD）需要原主機的 BIOS 檔案。加入 BIOS 檔案後，PlayStation 遊戲運作也會較好。請將檔案放入 EASYROMS 的 bios 資料夾。到「設定」&gt;「模擬器檔案」可查看缺少哪些檔案。</string>
+    <string name="trouble_buttons_q">按鍵功能不正確</string>
+    <string name="trouble_recovery_q">復原模式和恢復原廠設定</string>
+    <string name="trouble_recovery_a">開機時按住 FN</string>
+    <string name="trouble_clock_q">日期或時間不正確</string>
+    <string name="trouble_clock_a">電池完全耗盡時，掌機會失去時間設定。可到「設定」&gt;「系統」&gt;「日期和時間」調整。開啟「使用網絡提供的時間」後，連接網絡便會自動設定。</string>
+    <!-- USB and computers -->
+    <string name="usb_title">USB 和電腦</string>
+    <string name="usb_card">將 SD 記憶卡插入電腦，把遊戲複製到 EASYROMS，是最簡單的方法。開機前請將卡插回掌機。</string>
+    <string name="usb_mode_q">將掌機連接至電腦</string>
+    <string name="usb_mode_a">到「設定」&gt;「USB 模式（測試版）」&gt;「連接至電腦」開啟功能，再用數據線連接 OTG 插口和電腦的 USB-A 插口。預設為檔案傳輸。在同一頁的「USB 用途」可改為相片傳輸或僅限 adb。功能開啟時，無法使用 OTG 插口的控制器和轉接器。重新啟動後功能會關閉。</string>
+    <string name="usb_mode_wifi">若掌機有內置 Wi-Fi（如 R36XX），切勿使用此功能。內置 Wi-Fi 共用這個 USB 插口，切換後會停止運作，可能要重新啟動才會恢復。功能會在切換前要求確認。</string>
+    <string name="usb_mode_charging">掌機使用另一個插口充電時，切勿使用此功能。請先拔除充電器。功能開啟時插入充電器，USB 模式會切回配件模式。</string>
+    <string name="usb_adb">使用 adb 時，還要到「設定」&gt;「系統」&gt;「開發人員選項」開啟「USB 偵錯」。要顯示開發人員選項，請到「設定」&gt;「關於掌機」，在「版本號碼」上按 A 7 次。</string>
+    <string name="usb_host_only">OTG 插口用於接駁配件，例如控制器、USB 儲存裝置和網絡轉接器。此版本無法透過 OTG 插口連接電腦。</string>
+    <string name="usb_dongles_q">配件</string>
+    <string name="usb_dongles_a">將配件插入 OTG 插口，如有需要可使用 USB-C 轉接器或小型集線器。只要 Android 有該晶片的驅動程式，便可使用 USB 控制器、鍵盤、滑鼠、USB 儲存裝置，以及 Wi-Fi、藍牙和乙太網絡轉接器。使用常見 Realtek 晶片的轉接器相容性較佳。對於內置 Wi-Fi 的掌機（如 R36XX），接駁 OTG 裝置可能會令內置 Wi-Fi 停止運作。</string>
+    <string name="usb_dongles_trouble">沒有反應？請拔除裝置，等幾秒再插入。有些轉接器需要較多電力，可改用自帶電源的集線器。</string>
+    <!-- SD card -->
+    <string name="card_title">SD 記憶卡</string>
+    <string name="card_layout">記憶卡存放所有內容：Android、應用程式和資料約佔一半卡（介乎 16 GB 至 64 GB），其餘空間屬於 EASYROMS。16 GB 或以下的卡會全數分配給 Android，沒有 EASYROMS。EASYROMS 採用 exFAT，Windows、macOS 和 Linux 都能讀取。</string>
+    <string name="card_noroms_q">將全部空間分配給應用程式，略過 EASYROMS</string>
+    <string name="card_noroms_a">首次開機前，在 BOOT 建立名為 .noroms 的空白檔案。首次啟動時，整張卡會分配給應用程式。也可在 BOOT 的 userdata-size.txt 寫入所需的 GB 數（或 all）來自訂大小。此方法只適用於剛寫入系統的卡。之後請將 BIOS 檔案放在內部儲存空間的 bios 資料夾。</string>
+    <string name="card_backup_q">備份存檔</string>
+    <string name="card_backup_a">如存檔與遊戲同放在 EASYROMS，用電腦便可輕鬆複製。應用程式內的存檔會留在記憶卡的 Android 分割區，可到各模擬器的設定查看存檔位置。</string>
+    <!-- Battery -->
+    <string name="heatsink_title">加裝散熱片</string>
+    <string name="heatsink_intro">您知道嗎？很多 NVMe SSD 用的散熱片剛好能裝進 R36S 類型的掌機。如果使用超頻或快速充電，加裝散熱片有助降低掌機內部温度。</string>
+    <string name="heatsink_needs">只需一塊售價約 $2、附有導熱墊的散熱片、一把螺絲批，以及少許熱熔膠來固定散熱片。</string>
+    <string name="battery_title">電池保養</string>
+    <string name="battery_percent_q">電量百分比不準確</string>
+    <string name="battery_percent_a">電量計會在使用時持續校正估算值。電池耗盡或掌機長時間未用後，請在開機狀態充至 100%，然後再接駁充電器半小時，讓電量計重新校正。</string>
+    <string name="battery_details">到「設定」&gt;「電池」&gt;「電池詳細資料」可查看電壓。約 4.2 V 為充滿，低於 3.5 V 便接近耗盡。</string>
+    <string name="battery_sleep_q">睡眠還是關機？</string>
+    <string name="battery_sleep_a">短暫休息可按一下電源鍵進入睡眠，仍會消耗少量電力。如果超過一天不用，可在電源選單關機。</string>
+    <string name="battery_storage_q">長時間存放掌機</string>
+    <string name="battery_storage_a">充至約一半電量後關機。每隔幾個月補充電量。電池長時間完全沒電可能會受損。</string>
+    <!-- Community -->
+    <string name="community_title">社群</string>
+    <string name="community_text">有疑問、想分享心得，還是想展示您的掌機？來 Telegram 找 andr36oid 社群：t.me/andr36oid\n\n用手機掃描 QR 碼即可加入。</string>
+    <string name="community_disclaimer">andr36oid 項目與「LineageOS for Clones」Discord 伺服器無關。我們的系統核心開發人員都不是該伺服器的成員。該處的建議並非由我們提供，亦未必適用於 andr36oid。andr36oid 沒有 Discord 伺服器，官方交流渠道只有 GitHub 和 Telegram。</string>
+    <string name="community_qr_description">t.me/andr36oid 的 QR 碼</string>
+    <string name="magisk_title">Root（Magisk）</string>
+    <string name="magisk_intro">掌機隨附 Magisk，完成一次設定後便可使用 root 權限。</string>
+    <string name="magisk_setup_q">啟用 root：先開啟 Magisk</string>
+    <string name="magisk_setup_a">開啟 Magisk 應用程式並完成設定。程式會要求重新啟動掌機，請確認。重新啟動後便有 root 權限。</string>
+    <string name="magisk_use">之後如果應用程式要求 root 權限，畫面會提示您用按鍵允許或拒絕。可用 Magisk 管理 root 權限和模組。</string>
+    <string name="magisk_modules">root 權限的相關檔案在記憶卡的 BOOT 分割區，更新系統後會保留。</string>
+    <string name="magisk_broken_q">模組令掌機無法啟動</string>
+    <string name="magisk_broken_a">請見「疑難排解」。在 BOOT 用 ramdisk-stock.uimg 取代 ramdisk.uimg，掌機便可在不使用 root 權限和模組的情況下啟動。</string>
+    <!-- Key names drawn in the badges that aren't just the printed label -->
+    <string name="key_dpad">方向鍵</string>
+    <string name="key_power">Power</string>
+    <string name="key_volume">Vol</string>
+    <string name="key_right_stick">右搖桿</string>
+    <string name="key_left_stick">左搖桿</string>
+    <string name="welcome_settings_search">在「設定」搜尋選項</string>
+    <string name="speed_close_apps">記憶體不足？到「設定」&gt;「效能」開啟「啟動遊戲時關閉背景應用程式」。開啟遊戲時會關閉其他應用程式，並顯示關閉了多少個。電源選單也有「關閉背景應用程式」。</string>
+    <string name="speed_stats">電源選單頂部會顯示掌機的 CPU、TEMP、BAT、RAM 和 SD 狀態。SD 顯示記憶卡的使用率（%）和讀寫速度。主要在讀取時會顯示綠色向上箭嘴，主要在寫入時則顯示紅色向下箭嘴。</string>
+    <string name="speed_overlay_stor">在「效能浮窗」勾選「SD 記憶卡讀寫」後，STOR 顯示 SD 記憶卡的讀寫忙碌程度（%），與已用儲存空間無關。</string>
+    <string name="community_free">andr36oid 是免費軟件。如果您曾付費購買，請向賣家要求退款。</string>
+    <string name="pads_title">使用第二個控制器遊玩</string>
+    <string name="pads_connect">將 USB 控制器插入 OTG 插口，有需要時可用轉接器。要使用藍牙控制器，請到「設定」&gt;「控制」&gt;「外置控制器」&gt;「配對藍牙控制器」，讓控制器進入配對模式，在清單選取它並按 A。該頁列有 Xbox、PlayStation、Switch 和 8BitDo 控制器的配對方法。</string>
+    <string name="pads_players">在 RetroArch，掌機的內置按鍵仍控制玩家 1。其他控制器依首次按下按鍵的次序，依次控制玩家 2、3 等。</string>
+    <string name="pads_alone">想自己用較大的控制器玩？到「設定」&gt;「控制」&gt;「RetroArch 玩家 1」，選擇「外置控制器」。請先關閉 RetroArch，下次開啟時生效。</string>
+    <string name="pads_menu">任何控制器都可用 L1 + R1 + Start + Select，或按 Xbox、PS 或 Capture 鍵開啟 RetroArch 選單。按兩次 Start + Select 可離開遊戲。PSP 遊戲只有一個玩家，任何控制器都可操作。</string>
+    <string name="trouble_panel_a">掌機的螢幕與這張卡預設的螢幕不同。請在電腦上開啟 BOOT 的 Panels 資料夾。將其中一個 Panel 資料夾的全部檔案複製到 BOOT 根目錄，取代原有檔案。預設使用 Panel4，請逐一試用其他資料夾。</string>
+    <string name="trouble_sticks_q">搖桿漂移或無法推到盡頭</string>
+    <string name="trouble_sticks_a">到「設定」&gt;「控制」&gt;「校準搖桿」，再按 A。慢慢將兩支搖桿推到最外圍，沿邊各轉幾圈。放開搖桿，再按 A。之後所有遊戲和應用程式都會採用校準後的搖桿設定，重新啟動後亦會保留。</string>
+    <string name="trouble_sticks_more">還有輕微漂移？按方向鍵的左或右可調整死區，即搖桿中心附近不會觸發輸入的範圍。按兩次 X 可恢復原廠設定。</string>
+    <string name="trouble_recovery_more">這會開啟復原選單。如果按住 FN 沒有反應（如 Soy Sauce 和部分其他相容機型），可在電腦上於 BOOT 建立名為 recovery.txt 的空白檔案。用完後請刪除，否則每次開機都會進入復原模式。在復原選單用方向鍵或音量鍵移動，按 A 或 Power 確認。要恢復原廠設定，依次選擇 Factory reset、Format data/factory reset、Reboot system now。這會清除應用程式、設定和內部儲存空間的所有檔案，EASYROMS 的遊戲會保留。請勿使用其他選項，因為這個復原程式比系統舊，無法為系統安裝更新。</string>
+    <string name="rescue_title">掌機無法啟動時</string>
+    <string name="rescue_intro">請依次試用以下方法。EASYROMS 上的遊戲會保留。</string>
+    <string name="rescue_safe_q">安全模式</string>
+    <string name="rescue_safe_row">開機時按住 Vol−，直至主畫面出現</string>
+    <string name="rescue_safe_a">請先關機。如果掌機沒有反應，按住 Power 10 秒。進入安全模式後，左下角會顯示「安全模式」。自行安裝的應用程式以及 RetroArch 和 PPSSPP 都不會運行。請解除安裝有問題的應用程式，或還原相關設定。正常重新啟動即可離開安全模式。</string>
+    <string name="rescue_magisk_q">安裝 Magisk 模組後無法啟動</string>
+    <string name="rescue_magisk_a">關機再開機，最多試三次。兩次未能完成啟動後，Magisk 會自動停用所有模組。進入安全模式也會停用模組。模組會保持停用，直至您在 Magisk 逐一重新啟用。</string>
+    <string name="card_sync_q">在兩部裝置同步存檔</string>
+    <string name="card_sync_a">「設定」&gt;「存檔備份」&gt;「同步存檔」可透過家用 Wi-Fi，在掌機與電腦、手機或另一部掌機之間同步遊戲存檔和即時存檔。無需雲端服務或帳戶，亦不會複製遊戲和 BIOS 檔案。掌機連接 Wi-Fi 充電時，或開啟該頁時，便會同步。</string>
+    <string name="card_sync_pair">在電腦或手機安裝 Syncthing，再加入該頁顯示的掌機 ID，或掃描 QR 碼。電腦或手機便會在掌機的「加入裝置」下顯示，選取後按 A。兩部掌機同步時，請在兩邊開啟「同步存檔」，然後互相選取對方。改用另一部裝置遊玩前，請先離開遊戲。</string>
+    <string name="clone_title">使用相容機型</string>
+    <string name="clone_intro">很多掌機外形與 R36S 相似，內部卻不同。記憶卡預設使用原版 R36S 的檔案開機。相容機型通常需要使用 SD 記憶卡 BOOT 磁碟的其他檔案。</string>
+    <string name="clone_which_q">該選哪個資料夾？</string>
+    <string name="clone_which_a">在電腦上開啟 BOOT。Panels 有原版 R36S 各款螢幕及 R36S Plus 的資料夾。Experimental 有各已知相容機型的資料夾，例如 K36、G80、R36 Max、R36 Ultra 和 Soy Sauce 主機板。兩個資料夾各有 README.txt，列明掌機與資料夾的對應關係。Experimental 的檔案未經測試，只應在 Panels 無法使用時試用。</string>
+    <string name="clone_soy">Soy Sauce 主機板（板上印有 Y3506）切勿使用 Panel5 或 Panel6，即使畫面看來正常也一樣。請使用 Experimental 裏的 Soy 資料夾。</string>
+    <string name="clone_copy_q">複製所有檔案</string>
+    <string name="clone_copy_a">先在 BOOT 建立名為 Backup 的資料夾，將下列檔案從 BOOT 根目錄複製進去：rk3326-r36s-android.dtb、六個 rg351 檔案、logo.bmp、logo_kernel.bmp 和 battery_*.bmp 檔案。然後將所選資料夾內所有檔案複製至 BOOT 根目錄，取代現有檔案。務必全部複製：六個 rg351 檔案是同一檔案的六種名稱，掌機會自動選用所需的檔案。</string>
+    <string name="clone_black_q">螢幕沒有畫面，或按鍵沒有反應</string>
+    <string name="clone_black_a">請試另一個可能適合掌機的資料夾。如果只看不到開機標誌，Android 仍可啟動，便可保留此配置。要還原，將 Backup 或 Panels/Panel4 的檔案複製到 BOOT 根目錄。</string>
+    <string name="clone_emmc">部分相容機型（如 R36 Ultra、R36 Max 和 R39 Max）會優先從內置儲存空間啟動，可能完全不讀取 SD 記憶卡。</string>
+    <string name="games_library_ready">主畫面 Yasaburō 會將這些資料夾整理成遊戲庫。它知道各系統在 EASYROMS 的資料夾，每次返回主畫面都會自動尋找新遊戲。資料夾內有遊戲，對應的系統便會顯示。</string>
+</resources>

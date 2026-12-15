@@ -69,17 +69,13 @@
 #define CAPTURE_CODEC_SAMPLING_RATE 16000
 
 /* Playback codec parameters */
-/* number of base blocks in a short period (low latency) */
-#define PLAYBACK_PERIOD_MULTIPLIER 32  /* 21 ms */
-/* number of frames per short period: 1024 frames = 21.3 ms at 48 kHz.
- * It was 2048 (42.7 ms, 171 ms in the ALSA buffer), which added about
- * 85 ms to the HAL buffer, 21 ms to the AudioFlinger mixer and more to
- * every app's track buffer (sized from the mixer period and HAL latency).
- * Emulators felt late. RetroArch picks its block size from this too
- * (PROPERTY_OUTPUT_FRAMES_PER_BUFFER). */
+/* 1024 frames = 21.3 ms at 48 kHz, two of them in the ALSA buffer. With four the
+ * sound was 85 ms later all the way to the speaker (a test app: 191 ms, now 105);
+ * two never ran dry with six busy loops and the card under load. RetroArch picks its
+ * block size from the period too (PROPERTY_OUTPUT_FRAMES_PER_BUFFER). */
+#define PLAYBACK_PERIOD_MULTIPLIER 32
 #define PLAYBACK_PERIOD_SIZE (CODEC_BASE_FRAME_COUNT * PLAYBACK_PERIOD_MULTIPLIER)
-/* number of pseudo periods for low latency playback: 4 x 21.3 = 85 ms */
-#define PLAYBACK_PERIOD_COUNT 4
+#define PLAYBACK_PERIOD_COUNT 2
 #define PLAYBACK_PERIOD_START_THRESHOLD 2
 #define PLAYBACK_CODEC_SAMPLING_RATE 48000
 #define MIN_WRITE_SLEEP_US      2000
@@ -183,6 +179,10 @@ static int start_output_stream(struct alsa_stream_out *out)
         }
      }
 
+    ALOGI("Playback PCM: requested %u x %u frames, got %u x %u, start %u, avail_min %u",
+          (unsigned int)PLAYBACK_PERIOD_SIZE, (unsigned int)PLAYBACK_PERIOD_COUNT,
+          out->config.period_size, out->config.period_count,
+          out->config.start_threshold, out->config.avail_min);
     out->unavailable = false;
     adev->active_output = out;
     return 0;
@@ -202,13 +202,13 @@ static int out_set_sample_rate(struct audio_stream *stream, uint32_t rate)
 
 static size_t out_get_buffer_size(const struct audio_stream *stream)
 {
-    ALOGV("out_get_buffer_size: %d", 4096);
-
     /* return the closest majoring multiple of 16 frames, as
      * audioflinger expects audio buffers to be a multiple of 16 frames */
     size_t size = PLAYBACK_PERIOD_SIZE;
     size = ((size + 15) / 16) * 16;
-    return size * audio_stream_out_frame_size((struct audio_stream_out *)stream);
+    const size_t bytes = size * audio_stream_out_frame_size((struct audio_stream_out *)stream);
+    ALOGV("out_get_buffer_size: %zu", bytes);
+    return bytes;
 }
 
 static audio_channel_mask_t out_get_channels(const struct audio_stream *stream)

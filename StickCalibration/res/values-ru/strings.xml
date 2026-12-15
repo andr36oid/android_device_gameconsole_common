@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions">Направлений: <xliff:g id="done">%1$d</xliff:g> из 4</string>
     <string name="cal_directions_done">Все направления пройдены</string>
-    <string name="cal_measuring">Измеряется центр, не трогайте стики…</string>
+    <string name="cal_measuring">Измеряется центр, не трогайте стики</string>
     <string name="cal_saved">Сохранено. Игры и приложения уже используют новую калибровку.</string>
     <string name="cal_not_applied">Сохранено, но драйвер её не принял. Перезапустите консоль и проверьте снова.</string>
     <string name="cal_left_short">Левый стик дошёл до края не во всех направлениях. Продолжайте вращать, затем отпустите и нажмите A.</string>

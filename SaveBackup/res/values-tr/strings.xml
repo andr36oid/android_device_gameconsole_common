@@ -27,15 +27,15 @@
     <string name="where_usb">USB sürücü</string>
 
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Başlatılıyor…</string>
-    <string name="step_scan">Kayıt dosyaları aranıyor…</string>
+    <string name="step_start">Başlatılıyor</string>
+    <string name="step_scan">Kayıt dosyaları aranıyor</string>
     <!-- %1$d: file number, %2$d: all files -->
-    <string name="step_backup">Dosya yedekleniyor: %1$d / %2$d…</string>
-    <string name="step_backup_plain">Yedekleniyor…</string>
-    <string name="step_copy">Yedek diğer konumlara kopyalanıyor…</string>
-    <string name="step_list">Yedekler okunuyor…</string>
-    <string name="step_plan">Konsoldaki kayıtlarla karşılaştırılıyor…</string>
-    <string name="step_restore">Geri yükleniyor…</string>
+    <string name="step_backup">Dosya yedekleniyor: %1$d / %2$d</string>
+    <string name="step_backup_plain">Yedekleniyor</string>
+    <string name="step_copy">Yedek diğer konumlara kopyalanıyor</string>
+    <string name="step_list">Yedekler okunuyor</string>
+    <string name="step_plan">Konsoldaki kayıtlarla karşılaştırılıyor</string>
+    <string name="step_restore">Geri yükleniyor</string>
 
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">%1$s yedeklendi</string>
@@ -153,4 +153,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Ayarlar</string>
+    <string name="settings_backup">Ayarları yedekle</string>
+    <string name="settings_backup_sub">Başlatıcı, evcil hayvanlar, tuşlar, görünüm, RetroArch ve PPSSPP ayarları, EASYROMS üzerinde tek dosya olarak. Parolalar, saatler ve ekran ayarları hariç.</string>
+    <string name="settings_restore">Ayarları geri yükle</string>
+    <string name="settings_restore_sub">EASYROMS üzerindeki dosyadan, ya da başka bir konsoldan gelen dosyadan</string>
+    <string name="settings_restore_ask">Bu konsoldaki ayarlar EASYROMS\'taki ayarlarla değiştirilecek, sonra konsol yeniden başlayacak. Kayıtlı oyunlar olduğu gibi kalır.</string>
+    <string name="settings_saved">Ayarlar EASYROMS\'a yedeklendi</string>
+    <string name="settings_none">EASYROMS üzerinde ayar yedeği yok</string>
+    <string name="settings_failed">Olmadı. EASYROMS takılı mı, biraz boş alan var mı?</string>
 </resources>

@@ -82,6 +82,16 @@ static int splash_paint(const char *source_path,const char *fb,const char *rotat
     }
     unsigned width=rotation%180?v.yres:v.xres,height=rotation%180?v.xres:v.yres;
     if(!width||!height||width>8192||height>8192||loading_load(source_path,width,height,&frame))goto done;
+    if(frame.width!=width||frame.height!=height) {
+        unsigned char *canvas=calloc((size_t)width*height,4);if(!canvas)goto done;
+        unsigned dw=width,dh=(unsigned)((uint64_t)frame.height*width/frame.width);
+        if(dh>height){dh=height;dw=(unsigned)((uint64_t)frame.width*height/frame.height);}
+        if(!dw||!dh){free(canvas);goto done;}
+        unsigned ox=(width-dw)/2,oy=(height-dh)/2;
+        for(unsigned y=0;y<dh;y++)for(unsigned x=0;x<dw;x++)memcpy(canvas+((size_t)(y+oy)*width+x+ox)*4,frame.pixels+((size_t)(y*frame.height/dh)*frame.width+x*frame.width/dw)*4,4);
+        free(frame.pixels);frame.pixels=canvas;frame.width=width;frame.height=height;
+    }
+    loading_label(&frame);
     clock_gettime(CLOCK_MONOTONIC,&decoded);
     result=splash_render(fd,&frame,&v,&f,rotation);
     clock_gettime(CLOCK_MONOTONIC,&finished);

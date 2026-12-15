@@ -1,0 +1,16 @@
+ <resources>
+ <string name="cx_both_short">Dahili + kart</string>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_working">Yedekleniyor</string>
+    <string name="cx_never">Henüz yedek yok</string>
+    <string name="cx_backup">Kayıt yedekleme</string>
+    <string name="cx_target">Yedek konumu</string>
+    <string name="cx_both">Dahili ve kart</string>
+    <string name="cx_card">Oyun kartı</string>
+    <string name="cx_usb">USB sürücü</string>
+    <string name="cx_internal">Dahili depolama</string>
+    <string name="cx_last_today">Son yedek: bugün, %1$s</string>
+    <string name="cx_last_date">Son yedek: %1$s %2$s</string>
+</resources>

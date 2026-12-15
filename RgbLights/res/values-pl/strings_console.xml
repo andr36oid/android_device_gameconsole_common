@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_lights">Podświetlenie gałek</string>
+</resources>

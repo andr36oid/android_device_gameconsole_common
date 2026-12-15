@@ -21,10 +21,10 @@
     <string name="scan_title">Silinecek dosyaları ara</string>
     <string name="scan_summary">Siz seçip onaylamadan hiçbir şey silinmez. Dolu bir kartta bir dakikaya kadar sürer.</string>
     <string name="scan_again_summary">Yeniden ara</string>
-    <string name="scan_running">Aranıyor…</string>
-    <string name="scan_running_files">%1$s dosyaya bakıldı…</string>
-    <string name="scan_running_dups">Aynı boyuttaki ROM\'lar karşılaştırılıyor…</string>
-    <string name="delete_running">%1$s / %2$s siliniyor…</string>
+    <string name="scan_running">Aranıyor</string>
+    <string name="scan_running_files">%1$s dosyaya bakıldı</string>
+    <string name="scan_running_dups">Aynı boyuttaki ROM\'lar karşılaştırılıyor</string>
+    <string name="delete_running">%1$s / %2$s siliniyor</string>
     <string name="busy">Başka bir işle meşgul, birazdan tekrar deneyin</string>
     <string name="failed">Olmadı (%1$s)</string>
     <string name="cat_found">Silinebilir</string>
@@ -58,7 +58,6 @@
     <string name="pick_none">Hiçbirini seçme</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Aynısı: %1$s</string>
-    <string name="cat_folders">EASYROMS\'taki en büyük klasörler</string>
     <string name="folder_summary">%1$s, %2$d dosya</string>
     <string name="confirm_title">Kalıcı olarak silinsin mi?</string>
     <string name="confirm_files">%1$d dosya ve klasör (%2$s) silinecek. Bu geri alınamaz.</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">PSP oyunlarını küçült</string>
+    <string name="shrink_summary">Disk görüntülerini sıkıştırır (ISO\'dan CSO\'ya). Kayıtlar kalır.</string>
+    <string name="shrink_none">EASYROMS üzerinde küçültülebilecek PSP disk görüntüsü yok</string>
+    <string name="shrink_confirm">Birkaç dakika sürer ve küçük kopya için boş alan gerekir. Orijinal, kopya açıldıktan ve bayt bayt aynı olduğu doğrulandıktan sonra silinir. Konsolu şarjda tutun ve bu sırada oynamayın.</string>
+    <string name="shrink_start">Küçült</string>
+    <string name="shrink_packing">Sıkıştırılıyor, %1$s %%</string>
+    <string name="shrink_checking">Orijinalle karşılaştırılıyor, %1$s %%</string>
+    <string name="shrink_done">Önce %1$s, şimdi %2$s</string>
+    <string name="shrink_failed_pack">Boş alan yetersiz ya da kartta sorun var. Oyuna dokunulmadı.</string>
+    <string name="shrink_failed_check">Kopya orijinalle aynı değildi. Oyuna dokunulmadı.</string>
+    <string name="shrink_failed_small">Bu oyun pek küçülmüyor. Olduğu gibi bırakıldı.</string>
+    <string name="group_broken">Bozuk oyunlar</string>
+    <string name="about_broken">Bu dosyalar kesik, boş ya da eksik; genelde yarım kalan bir kopyalama ya da indirmeden sonra oluşur. Karta yeniden kopyalayın ya da silin.</string>
+    <string name="cat_folders">EASYROMS üzerinde sisteme göre alan</string>
 </resources>

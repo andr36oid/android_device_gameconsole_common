@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="save_summary_file">SD картын BOOT дискний andr36oid-reports хавтаст .zip файл хадгална. BOOT бүх компьютерт харагдана.</string>
+    <string name="confirm_title">Алдааны тайланг хадгалах уу?</string>
+    <string name="confirm_message">Компьютерт SD картын BOOT дискний andr36oid-reports хавтсыг нээгээд .zip файлыг илгээнэ үү.\n\nБагтсан зүйл: Android, цөмийн бүртгэл (өмнөх асаалтынх ч), гацалтын тайлан, консолын загвар, DTB, товч, стик, батерей, температур, SD карт, дуу, дэлгэц, аппын жагсаалт, ROM хавтас бүрийн тоглоомын тоо.\n\nОруулаагүй зүйл: Wi-Fi нэр, нууц үг, бүртгэл, харилцагч, таны тоглоом, файлын нэр, серийн дугаар.</string>
+    <string name="confirm_save">Хадгалах</string>
+    <string name="privacy_file">Wi-Fi нэр, нууц үг, бүртгэл, харилцагч, тоглоом, файлын нэр, серийн дугаар орохгүй. Аппын жагсаалт орно. Бүртгэлд Bluetooth төхөөрөмжийн нэр байж болно. Нийтэд тавихаасаа өмнө шалгаарай.</string>
+    <string name="pc_title">Товч эсвэл дэлгэц ажиллахгүй байна уу?</string>
+    <string name="pc_text">Компьютерт SD картын BOOT дискэнд make-report.txt файл үүсгэнэ үү. Алдааг файлд бичиж болно. Картаа буцааж хийгээд асаана. Таван минут хүлээсний дараа тайлан BOOT дээр хадгалагдаж, анхны файл устна.</string>
+    <string name="error_no_room">BOOT, EASYROMS болон дотоод санд зай алга.</string>
+    <string name="save_busy">Асаах үед тайлан үүсгэж байна (make-report.txt). Хадгалтал хүлээнэ үү.</string>
+</resources>

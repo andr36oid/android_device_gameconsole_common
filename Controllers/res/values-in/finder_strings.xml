@@ -7,10 +7,10 @@
     <string name="finder_title">Cari tombol yang tidak dikenal</string>
     <string name="finder_intro">Beberapa konsol punya tombol yang tidak dipakai firmware mana pun. Ini mencari pin chip tempat tombol itu tersambung.\n\nPertama, letakkan konsol dan jangan sentuh apa pun selama beberapa detik. Lalu tahan tombol yang tidak dikenal sampai hasilnya muncul.</string>
     <string name="finder_start">Mulai</string>
-    <string name="finder_idle">Jangan sentuh apa pun…</string>
+    <string name="finder_idle">Jangan sentuh apa pun</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Tahan tombol yang tidak dikenal sekarang dan terus tahan. Mulai dalam %1$d…</string>
-    <string name="finder_held">Terus tahan tombol yang tidak dikenal…</string>
+    <string name="finder_get_ready">Tahan tombol yang tidak dikenal sekarang dan terus tahan. Mulai dalam %1$d</string>
+    <string name="finder_held">Terus tahan tombol yang tidak dikenal</string>
     <string name="finder_again">Pindai lagi</string>
     <string name="finder_missing">Sistem ini belum bisa membaca pin chip: perlu kernel yang lebih baru.</string>
     <string name="finder_no_answer">Pemindaian belum selesai. Coba lagi.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Tombol di input ADC belum bisa dipakai. Tolong kirim laporan masalah supaya kami bisa menambahkannya.</string>
 
     <string name="finder_use">Pakai sebagai tombol</string>
-    <string name="finder_saving">Menyimpan…</string>
+    <string name="finder_saving">Menyimpan</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Restart untuk memakainya; tombol ini muncul sebagai Tombol ekstra %1$d di Pemetaan tombol.</string>
     <string name="finder_added_paused">Tersimpan, tetapi Kernel Tweaks dimatikan. Nyalakan lagi di Pengaturan > Sistem > Kernel Tweaks lalu restart; setelah itu tombol ini muncul sebagai Tombol ekstra %1$d di Pemetaan tombol.</string>

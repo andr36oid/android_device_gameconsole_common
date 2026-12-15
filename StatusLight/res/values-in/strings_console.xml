@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_light">Lampu status</string>
+    <string name="cx_hardware">Perangkat keras</string>
+    <string name="cx_follow">Ikuti baterai</string>
+    <string name="cx_keep">Sama seperti saat aktif</string>
+    <string name="cx_custom">Kustom</string>
+    <string name="cx_battery">Warna baterai</string>
+    <string name="cx_charge_full">Mengisi / penuh</string>
+</resources>

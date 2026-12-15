@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Carpeta de red</string>
+    <string name="app_summary">Una carpeta compartida de un PC o NAS en esta consola</string>
+    <string name="intro">La carpeta compartida aparece como «Network» en el almacenamiento interno para todas las aplicaciones. Los juegos grandes tardan en cargar por Wi-Fi. Si el PC está apagado, la carpeta está vacía.</string>
+    <string name="connect">Conectar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="state_on">Conectada</string>
+    <string name="state_off">Sin conexión</string>
+    <string name="state_working">Conectando</string>
+    <string name="server">PC o NAS</string>
+    <string name="server_hint">Nombre o dirección, por ejemplo 192.168.1.20</string>
+    <string name="share">Carpeta compartida</string>
+    <string name="share_hint">Nombre en la red, por ejemplo Games</string>
+    <string name="user">Usuario</string>
+    <string name="user_hint">Déjalo en blanco si cualquiera puede abrir la carpeta</string>
+    <string name="password">Contraseña</string>
+    <string name="password_set">Configurada</string>
+    <string name="at_start">Conectar al iniciar la consola</string>
+    <string name="error_config">Primero indica el PC y la carpeta compartida. No se admiten comas ni comillas.</string>
+    <string name="error_server">El PC no responde. ¿Está encendido, en la misma red y con el uso compartido activado?</string>
+    <string name="error_login">El usuario o la contraseña no son correctos</string>
+    <string name="error_share">No hay ninguna carpeta compartida con ese nombre</string>
+    <string name="error_kernel">Este sistema no puede abrir carpetas de red</string>
+    <string name="drive_category">Compartir esta consola con un PC</string>
+    <string name="drive">Usar esta consola como unidad de red</string>
+    <string name="drive_about">Desde un PC, Mac o teléfono en la misma red puedes abrir la tarjeta de juegos y el almacenamiento interno. Esta opción consume algo de memoria mientras está activa.</string>
+    <string name="drive_login">Dirección y contraseña</string>
+    <string name="drive_address">\\\\%1$s (Windows) o smb://%1$s</string>
+    <string name="drive_no_network">No hay red en este momento</string>
+    <string name="drive_user">Usuario andr36oid, contraseña %1$s. Pulsa para generar otra contraseña.</string>
+    <string name="drive_new_title">¿Crear una contraseña nueva?</string>
+    <string name="drive_new_message">Un PC, Mac o teléfono que guardó la contraseña anterior tendrá que iniciar sesión de nuevo con la nueva.</string>
+    <string name="drive_new_yes">Contraseña nueva</string>
+</resources>

@@ -6,7 +6,7 @@
     <string name="state_no_emmc">This console has no built-in eMMC that andr36oid can switch on.</string>
     <string name="state_open_tweaks">Open Kernel Tweaks</string>
     <string name="state_off">The built-in eMMC is switched off. Switch on Kernel Tweaks > Built-in eMMC storage, then restart the console.</string>
-    <string name="state_reading">Reading the eMMC…</string>
+    <string name="state_reading">Reading the eMMC</string>
     <string name="state_failed">The eMMC\'s details couldn\'t be read.</string>
     <string name="state_missing">Switched on, but no eMMC answered. This console may not have one, or the kernel left it off because something else uses its pins. A problem report has the details.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, firmware %2$s</string>
     <string name="unknown">Unknown</string>
     <string name="wear_title">Wear</string>
-    <string name="wear_used">%1$d–%2$d%% of its rated life used</string>
+    <string name="wear_used">%1$d-%2$d%% of its rated life used</string>
     <string name="wear_worn_out">Worn out: past its rated life</string>
     <string name="wear_unknown">The chip doesn\'t report it</string>
     <string name="wear_spare_low">Spare blocks running low</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Read speed</string>
     <string name="speed_title">Test the read speed</string>
     <string name="speed_summary">Takes about 16 seconds and only reads</string>
-    <string name="speed_running">Testing…</string>
+    <string name="speed_running">Testing</string>
     <string name="speed_result">Big files: %1$s/s\nSmall files: %2$d reads/s (%3$s/s)</string>
     <string name="speed_failed">The speed test couldn\'t read the eMMC.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">Back up %1$s?</string>
     <string name="confirm_text">%1$s go to the folder \"eMMC backup\" on %2$s. The console stays awake until it\'s done.</string>
-    <string name="confirm_split">That storage uses FAT32, which takes files up to 4 GB, so the image is split into numbered pieces (.001, .002…). Join them on a computer before using the image.</string>
+    <string name="confirm_split">That storage uses FAT32, which takes files up to 4 GB, so the image is split into numbered pieces (.001, .002). Join them on a computer before using the image.</string>
     <string name="confirm_ok">Back up</string>
     <string name="no_space_title">Not enough space</string>
     <string name="no_space_text">%1$s needs %2$s free for this, it has %3$s.</string>
 
-    <string name="progress_title">Backing up…</string>
+    <string name="progress_title">Backing up</string>
     <string name="progress_starting">Starting. Tap to stop.</string>
     <string name="progress_summary">%1$s of %2$s, %3$s left. Tap to stop.</string>
     <string name="stop_title">Stop the backup?</string>
@@ -79,7 +79,7 @@
     <string name="inst_cancel">Cancel</string>
     <string name="inst_continue">Continue</string>
     <string name="inst_start">Start</string>
-    <string name="inst_working">Working…</string>
+    <string name="inst_working">Working</string>
     <string name="inst_details">Details</string>
     <string name="inst_elapsed">Running for %1$s</string>
     <string name="inst_left">%1$s left</string>
@@ -92,7 +92,7 @@
     <string name="inst_st_failed">Failed</string>
     <string name="inst_st_restart">Waiting for a restart</string>
 
-    <string name="inst_checking">Checking the console…</string>
+    <string name="inst_checking">Checking the console</string>
     <string name="inst_checks">Before anything is written</string>
     <string name="inst_inspect_failed">The installer couldn\'t look at the console.</string>
     <string name="inst_check_again">Check again</string>
@@ -174,7 +174,7 @@
     <string name="inst_finished_earlier">%1$d parts before these, all checked</string>
     <string name="inst_log">Log</string>
     <string name="inst_problems">What stops it</string>
-    <string name="inst_starting">Starting…</string>
+    <string name="inst_starting">Starting</string>
     <string name="inst_start_summary">Step 0 only reads the eMMC. Nothing is written to it yet.</string>
     <string name="inst_sectors">%1$s, sectors %2$d-%3$d</string>
     <string name="inst_op_run">%1$s of %2$s, %3$s/s</string>
@@ -308,4 +308,9 @@
     <string name="inst_dc_keep_yes">Keep it</string>
     <string name="inst_dc_kept_title">This card stays an SD card</string>
     <string name="inst_dc_kept">It starts andr36oid as before, and eMMC Installation won\'t ask again. The eMMC isn\'t changed.</string>
+    <string name="inst_dc_relink_title">Use the data card again</string>
+    <string name="inst_dc_relink_body">The data card of this console is inserted, but Android started with the data on the eMMC. Nothing was deleted. You can use the data card again or keep using the data on the eMMC. Changes made on the eMMC since then will not be available while you use the card. Both copies will be kept.</string>
+    <string name="inst_dc_keep_emmc">Keep the data on the eMMC</string>
+    <string name="inst_dc_relink_go">Use the data card again</string>
+    <string name="inst_dc_relink_restart">Restart to use your data card. The console will restart once more while it protects the card choice. Changes made on the eMMC since then will not be available while you use the card. Neither copy will be deleted.</string>
 </resources>

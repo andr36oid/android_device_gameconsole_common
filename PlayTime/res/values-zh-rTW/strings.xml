@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="play_time_title">遊玩時間</string>
+    <string name="play_time_summary">查看遊玩時間、最常玩的遊戲和休息提醒</string>
+    <!-- Header above the week chart -->
+    <string name="today">今天：<xliff:g id="time">%1$s</xliff:g></string>
+    <string name="this_week">最近 7 天：<xliff:g id="time">%1$s</xliff:g></string>
+    <string name="most_played">最近 7 天最常玩</string>
+    <string name="nothing_played">還沒有記錄。挑個遊戲來玩吧！</string>
+    <!-- Summary of an app in the most played list: time, and the share of all play time -->
+    <string name="app_time"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="breaks">休息提醒</string>
+    <string name="break_reminder">提醒我休息</string>
+    <string-array name="break_entries">
+        <item>不提醒</item>
+        <item>30 分鐘後</item>
+        <item>45 分鐘後</item>
+        <item>1 小時後</item>
+        <item>1 小時 30 分鐘後</item>
+        <item>2 小時後</item>
+    </string-array>
+    <string name="about">遊玩時間以應用程式在螢幕上開啟的時間計算。停在主畫面、設定頁面或螢幕關閉時不會計時。\n\n休息提醒以螢幕持續亮著的時間計算。暫停至少 2 分鐘後會重新計時。</string>
+    <!-- Durations -->
+    <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> 分鐘</string>
+    <string name="duration_h"><xliff:g id="hours">%1$d</xliff:g> 小時</string>
+    <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> 小時 <xliff:g id="minutes">%2$d</xliff:g> 分鐘</string>
+    <!-- Break reminder notification -->
+    <string name="channel_name">休息提醒</string>
+    <string name="break_title">你已經玩了 <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="break_text">要休息一下嗎？讓眼睛歇一歇，起來伸展一下。遊戲會等你。</string>
+    <string name="break_text_battery">要休息一下嗎？讓眼睛歇一歇，起來伸展一下。剩餘電量 <xliff:g id="percent">%1$d</xliff:g>%%。</string>
+    <!-- Parental controls (Settings > Play time > Parental controls) -->
+    <string name="parental_title">家長監護</string>
+    <string name="parental_off_summary">已關閉。可用 PIN 碼限制掌機的遊玩時間。</string>
+    <!-- %1$s: time left, e.g. "42 min" -->
+    <string name="parental_on_summary">已開啟 · 剩餘 <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="parental_switch_summary">限制掌機的遊玩時間，時間到後須輸入 PIN 碼才能繼續玩</string>
+    <string name="parental_limit">可遊玩的時間</string>
+    <string name="parental_refill">恢復遊玩時間的條件</string>
+    <plurals name="parental_refill_hours">
+        <item quantity="other">休息 <xliff:g id="hours">%1$d</xliff:g> 小時</item>
+    </plurals>
+    <string name="parental_refill_pin">只接受 PIN 碼解鎖</string>
+    <string name="parental_shutdown">時間用完時</string>
+    <!-- %1$s: e.g. "2 min" -->
+    <string name="parental_shutdown_after"><xliff:g id="time">%1$s</xliff:g> 內未輸入 PIN 碼就關機</string>
+    <string name="parental_shutdown_never">停留在「時間已到」畫面</string>
+    <string name="parental_refill_custom">自訂</string>
+    <string name="parental_refill_custom_title">休息時間</string>
+    <string name="parental_allowed">允許使用的應用程式</string>
+    <string name="parental_allowed_none">未選擇。可在這裡加入學習等應用程式，這些應用程式不會扣遊玩時間，時間到後仍可開啟。</string>
+    <string name="parental_blocked_apps">禁止使用的應用程式</string>
+    <string name="parental_blocked_none">未選擇。開啟家長監護時，這裡選取的應用程式將無法開啟。</string>
+    <!-- toast when a blocked app is opened; %1$s: the app's name -->
+    <string name="parental_blocked">家長監護已禁止使用 <xliff:g id="app">%1$s</xliff:g></string>
+    <!-- time up page, above the buttons of the allowed apps -->
+    <string name="parental_still_open">仍可使用的應用程式：</string>
+    <string name="parental_left_title">剩餘時間</string>
+    <!-- %1$s left of %2$s, e.g. "42 min of 1 h" -->
+    <string name="parental_left_summary">還剩 <xliff:g id="left">%1$s</xliff:g>，共 <xliff:g id="allowed">%2$s</xliff:g>。選取可增加時間。</string>
+    <string name="parental_change_pin">變更 PIN 碼</string>
+    <string name="parental_about">螢幕亮著時會計時，使用允許的應用程式時除外。掌機沒有時鐘電池，因此不會在固定時間恢復遊玩額度。螢幕關閉或掌機睡眠達到指定時數後，額度才會恢復。關機的時間不算休息，因為掌機不知道關了多久。晚上可按電源鍵讓掌機睡眠。\n\n時間到之前 10 分鐘和 2 分鐘會提醒你。時間到後會出現鎖定畫面，直到輸入 PIN 碼。如果沒輸入，掌機會依上述設定關機。重新啟動也不會恢復遊玩時間。\n\n忘記 PIN 碼了嗎？必須重新設定記憶卡才能清除。</string>
+    <string name="parental_left">剩餘遊玩時間：<xliff:g id="time">%1$s</xliff:g></string>
+    <string name="parental_warning_channel">遊玩時間提醒</string>
+    <string name="parental_warning">再過 <xliff:g id="time">%1$s</xliff:g> 就到時間了。記得存檔！</string>
+    <string name="parental_up_title">遊玩時間已到</string>
+    <plurals name="parental_up_text_rest">
+        <item quantity="other">該休息一下了！掌機睡眠 <xliff:g id="hours">%1$d</xliff:g> 小時後可繼續玩，家長也能輸入 PIN 碼增加時間。</item>
+    </plurals>
+    <string name="parental_up_text_pin">該休息一下了！家長可輸入 PIN 碼增加遊玩時間。</string>
+    <!-- %1$s: minutes:seconds, e.g. "1:45" -->
+    <string name="parental_shutdown_in">掌機將在 <xliff:g id="time">%1$s</xliff:g> 後關機。</string>
+    <string name="parental_more_time">增加遊玩時間</string>
+    <!-- %1$s: e.g. "30 min" -->
+    <string name="parental_add">增加 <xliff:g id="time">%1$s</xliff:g></string>
+    <!-- %1$s: the whole allowance, e.g. "1 h" -->
+    <string name="parental_start_over">重設時間（<xliff:g id="time">%1$s</xliff:g>）</string>
+    <!-- PIN pad: A, B and Start are the console's buttons -->
+    <string name="pin_hint">A：輸入 · B：刪除 · Start：確定</string>
+    <string name="pin_check_title">輸入 PIN 碼</string>
+    <string name="pin_check_text">需要輸入 PIN 碼才能變更家長監護設定。</string>
+    <string name="pin_new_title">設定 PIN 碼</string>
+    <string name="pin_new_text">設定 4 位數 PIN 碼。請只讓家長知道，這組 PIN 碼可用來變更設定或增加遊玩時間。</string>
+    <string name="pin_again_title">再輸入一次</string>
+    <string name="pin_mismatch">兩次輸入不同，請重新設定。</string>
+    <string name="pin_wrong">PIN 碼不正確</string>
+    <string name="pin_wait">嘗試次數過多。請等候 <xliff:g id="seconds">%1$d</xliff:g> 秒。</string>
+</resources>

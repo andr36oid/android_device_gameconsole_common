@@ -76,6 +76,14 @@ final class Chapters {
         mContext = context;
     }
 
+    /**
+     * Whether the guide points to the Telegram community and mentions the Discord server. Not in Chinese, in any script
+     * or region (owner 2026-12-02); everyone still gets the free-software note.
+     */
+    static boolean communityLinks(String language) {
+        return !"zh".equals(language);
+    }
+
     static List<Chapter> build(Context context) {
         return new Chapters(context).build();
     }
@@ -83,8 +91,6 @@ final class Chapters {
     private List<Chapter> build() {
         final boolean fnShortcuts = SystemProperties.getBoolean("ro.andr36oid.fn_hotkeys", false);
         final boolean romFolders = SystemProperties.getBoolean("ro.andr36oid.rom_folders", false);
-        final boolean daijishouPlatforms =
-                SystemProperties.getBoolean("ro.andr36oid.daijishou_platforms", false);
         final boolean powerMenuStats =
                 SystemProperties.getBoolean("ro.andr36oid.power_menu_stats", false);
         final boolean profiles = hasComponent(new ComponentName("org.andr36oid.cpuoverclock",
@@ -123,13 +129,7 @@ final class Chapters {
         if (wifiTransfer) {
             para(c, R.string.games_wifi_transfer);
         }
-        if (!HomeChoice.isSimpleUi(mContext)) {
-            para(c, daijishouPlatforms ? R.string.games_library_ready : R.string.games_library);
-        } else if (HomeChoice.keepsDaijishou(mContext)) {
-            para(c, R.string.games_library_simple);
-        } else {
-            para(c, R.string.games_library_simple_no_daijishou);
-        }
+        para(c, R.string.games_library_ready);
 
         c = chapter(R.string.emulators_title, chapters);
         para(c, R.string.emulators_included);
@@ -245,10 +245,12 @@ final class Chapters {
         }
 
         c = chapter(R.string.community_title, chapters);
-        para(c, R.string.community_text);
-        image(c, R.drawable.community_qr, R.string.community_qr_description);
         para(c, R.string.community_free);
-        para(c, R.string.community_disclaimer);
+        if (communityLinks(mContext.getResources().getConfiguration().getLocales().get(0).getLanguage())) {
+            para(c, R.string.community_text);
+            image(c, R.drawable.community_qr, R.string.community_qr_description);
+            para(c, R.string.community_disclaimer);
+        }
 
         c = chapter(R.string.usb_title, chapters);
         para(c, R.string.usb_card);

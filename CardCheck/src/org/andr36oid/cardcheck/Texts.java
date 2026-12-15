@@ -22,6 +22,36 @@ final class Texts {
         return Formatter.formatFileSize(c, Math.max(0, mb) * MB);
     }
 
+    /** Sizes cards and USB sticks are sold in, in MB as the label counts them (10^6 bytes). */
+    private static final long[] FLASH_MB = {128, 256, 512, 1000, 2000, 4000, 8000, 16000, 32000,
+            64000, 128000, 200000, 256000, 400000, 512000, 1000000, 1500000, 2000000};
+    /** The same for USB drives, with the sizes hard disks and SSDs are sold in. */
+    private static final long[] DRIVE_MB = {128, 256, 512, 1000, 2000, 4000, 8000, 16000, 32000,
+            64000, 120000, 128000, 160000, 200000, 240000, 250000, 256000, 320000, 400000, 480000,
+            500000, 512000, 640000, 750000, 1000000, 1500000, 2000000, 3000000, 4000000, 5000000,
+            6000000, 8000000};
+
+    /**
+     * A card or drive by the size printed on it, as the launcher's Performance tab shows it.
+     * Makers count a GB as 10^9 bytes and a card holds a little less than its label (a "200GB"
+     * SanDisk has 196.9 GB), so the size is the smallest size such media are sold in that it
+     * fills to at least 90 %. Anything else keeps its plain size.
+     */
+    static String labelSize(Context c, long bytes, boolean usbDrive) {
+        if (bytes > 0) {
+            for (long mb : usbDrive ? DRIVE_MB : FLASH_MB) {
+                final double label = mb * 1e6;
+                if (bytes <= label * 1.001 && bytes >= label * 0.9) {
+                    if (mb < 1000) return mb + " MB";
+                    if (mb < 1000000) return (mb / 1000) + " GB";
+                    if (mb % 1000000 == 0) return (mb / 1000000) + " TB";
+                    return String.format(Locale.ROOT, "%.1f TB", mb / 1e6);
+                }
+            }
+        }
+        return Formatter.formatShortFileSize(c, Math.max(0, bytes));
+    }
+
     static String duration(Context c, double seconds) {
         final int minutes = (int) Math.max(1, Math.round(seconds / 60));
         if (minutes < 60) return c.getString(R.string.minutes, minutes);

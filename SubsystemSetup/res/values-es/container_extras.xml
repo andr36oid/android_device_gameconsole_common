@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Preguntar en cada arranque</string>
+    <string name="cth_android_kept">Android siguió en marcha.</string>
+    <string name="cth_trigger_adb">desde adb</string>
+    <string name="cth_background_stopped">Detener</string>
+    <string name="cth_system_exit">Cierre del sistema</string>
+    <string name="ct_openwrt_web">Abrir la interfaz web</string>
+    <string name="ct_no_browser">No hay ningún navegador instalado.</string>
+    <string name="ct_boot_menu_failed">El menú no se pudo mostrar en el último arranque. Se usó la opción guardada.</string>
+    <string name="ct_boot_menu_setup">Termina primero de configurar Android.</string>
+    <string name="ct_boot_menu_android_once">Inicia Android una vez tras la actualización.</string>
+    <string name="ct_boot_menu_parental">Android debe arrancar para comprobar el control parental.</string>
+    <string name="ct_boot_menu_storage">Hubo que comprobar el almacenamiento en el último arranque.</string>
+</resources>

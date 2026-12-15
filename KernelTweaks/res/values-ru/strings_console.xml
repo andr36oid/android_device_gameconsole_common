@@ -1,0 +1,18 @@
+ <resources>
+ <plurals name="cx_saved_short"><item quantity="one">%d твик</item><item quantity="few">%d твика</item><item quantity="many">%d твиков</item><item quantity="other">%d твика</item></plurals>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_tweaks">Настройки ядра</string>
+    <string name="cx_profiles">Профили ядра</string>
+    <string name="cx_saved">Сохранено настроек: %1$d</string>
+    <plurals name="cx_saved">
+        <item quantity="one">%d сохранённая настройка</item>
+        <item quantity="few">%d сохранённые настройки</item>
+        <item quantity="many">%d сохранённых настроек</item>
+        <item quantity="other">%d сохранённой настройки</item>
+    </plurals>
+    <string name="cx_swap_value">%1$s / 200</string>
+    <string name="cx_sdcardfs">Быстрый доступ (sdcardfs)</string>
+    <string name="cx_fuse">Совместимость (FUSE)</string>
+</resources>

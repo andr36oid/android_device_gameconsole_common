@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Pasta de rede</string>
+    <string name="app_summary">Uma pasta compartilhada de um PC ou NAS neste console</string>
+    <string name="intro">A pasta compartilhada aparece como “Network” no armazenamento interno para todos os apps. Jogos grandes demoram para carregar pelo Wi-Fi. Quando o PC está desligado, a pasta fica vazia.</string>
+    <string name="connect">Conectar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="state_on">Conectada</string>
+    <string name="state_off">Sem conexão</string>
+    <string name="state_working">Conectando</string>
+    <string name="server">PC ou NAS</string>
+    <string name="server_hint">Nome ou endereço, por exemplo 192.168.1.20</string>
+    <string name="share">Pasta compartilhada</string>
+    <string name="share_hint">Nome na rede, por exemplo Games</string>
+    <string name="user">Usuário</string>
+    <string name="user_hint">Deixe em branco se qualquer pessoa puder abrir a pasta</string>
+    <string name="password">Senha</string>
+    <string name="password_set">Definida</string>
+    <string name="at_start">Conectar sempre que o console for ligado</string>
+    <string name="error_config">Primeiro informe o PC e a pasta compartilhada. Não use vírgulas nem aspas.</string>
+    <string name="error_server">O PC não responde. Ele está ligado, na mesma rede e com o compartilhamento ativado?</string>
+    <string name="error_login">Usuário ou senha incorretos</string>
+    <string name="error_share">Não há nenhuma pasta compartilhada com esse nome</string>
+    <string name="error_kernel">Este sistema não consegue abrir pastas de rede</string>
+    <string name="drive_category">Compartilhar este console com um PC</string>
+    <string name="drive">Usar este console como unidade de rede</string>
+    <string name="drive_about">Você pode abrir o cartão de jogos e o armazenamento interno em um PC, Mac ou celular na mesma rede. Esta opção usa um pouco de memória enquanto está ativa.</string>
+    <string name="drive_login">Endereço e senha</string>
+    <string name="drive_address">\\\\%1$s (Windows) ou smb://%1$s</string>
+    <string name="drive_no_network">Sem rede no momento</string>
+    <string name="drive_user">Usuário andr36oid, senha %1$s. Pressione para gerar uma nova senha.</string>
+    <string name="drive_new_title">Criar uma nova senha?</string>
+    <string name="drive_new_message">Um PC, Mac ou celular que salvou a senha antiga terá que entrar de novo com a nova.</string>
+    <string name="drive_new_yes">Nova senha</string>
+</resources>

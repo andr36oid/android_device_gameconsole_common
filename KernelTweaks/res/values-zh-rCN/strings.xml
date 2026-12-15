@@ -58,8 +58,8 @@
     <string name="kt_restart_later">稍后</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · 已更改，正常为 <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - 已更改，正常为 <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">此掌机不支持</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">设置失败，仍为 <xliff:g id="value">%1$s</xliff:g></string>
@@ -80,7 +80,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">系统设置：<xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">启动参数：<xliff:g id="option">%1$s</xliff:g>（重启后生效）</string>
-    <string name="kt_working">正在应用…</string>
+    <string name="kt_working">正在应用</string>
 
     <!-- Values -->
     <string name="kt_on">开启</string>
@@ -404,7 +404,25 @@
     <string name="kt_no_radios">启动时禁用无线设备</string>
     <string name="kt_no_radios_what">开启后，重启时不加载 Wi-Fi 和蓝牙驱动，包括 USB 适配器。默认关闭。</string>
     <string name="kt_no_radios_why">用于不使用无线设备或释放共享 USB 接口。开启期间无法使用 Wi-Fi 和蓝牙。更改后需要重启。</string>
+    <string name="kt_ui_vulkan">用 Vulkan 绘制界面</string>
+    <string name="kt_ui_vulkan_what">菜单、状态栏和应用自己的画面改用 Vulkan 绘制,不再用 OpenGL。游戏和模拟器不受影响,它们自己选择。</string>
+    <string name="kt_ui_vulkan_why">滚动和动画可能更流畅。它会占用更多内存,所以在内存较小的主机上,后台应用可能更早被关闭。如果界面闪烁或应用更常被关闭,请关掉它。</string>
+    <string name="kt_ui_vulkan_confirm">系统界面现在会重新启动:屏幕会黑一下然后恢复。已打开的应用在重新启动前仍用旧方式绘制,主机重启后全部使用新方式。\n\n用 Vulkan 绘制会占用更多内存。</string>
     <string name="kt_app_compile">充电时加快应用速度</string>
-    <string name="kt_app_compile_what">主机连接充电器且处于空闲状态时，会准备你使用的应用，让它们打开得更快。此过程需要几分钟，大约每天进行一次。</string>
+    <string name="kt_app_compile_what">主机连接充电器且处于空闲状态时，会准备您使用的应用，让它们打开得更快。此过程需要几分钟，大约每天进行一次。</string>
     <string name="kt_app_compile_why">应用打开速度最多可提升三分之一。如果主机充电时变得繁忙或发热，请关闭此选项。</string>
+    <string name="kt_gpu_poll">图形速度检查</string>
+    <string name="kt_gpu_poll_what">图形芯片检查负载并选择更快或更慢速度的频率。</string>
+    <string name="kt_gpu_poll_why">更短的间隔能让图形芯片在平静场景变繁忙时更快达到全速，因此那一刻卡顿更少。会占用一点处理器时间。性能配置将图形芯片保持全速时，此设置不起作用。</string>
+    <string name="kt_boot_ram_oc">启动时加速内存</string>
+    <string name="kt_boot_ram_oc_summary">启动 Android 前让内存运行在 928 MHz，启动时间约提前 3 秒。从下次启动起生效。</string>
+    <string name="kt_boot_ram_oc_failed">由于使用此设置时启动未完成，已自动关闭。您可以在这里重试。</string>
+    <string name="kt_boot_ram_oc_warning">不是每台掌机都能承受这么快的内存速度：启动时可能崩溃，数据也可能损坏。如果启动未完成，掌机会自动关闭此设置。</string>
+    <string name="kt_spk_amp">扬声器功放</string>
+    <string name="kt_spk_amp_auto">按掌机文件所述</string>
+    <string name="kt_spk_amp_builtin">内置</string>
+    <string name="kt_spk_amp_external">外置</string>
+    <string name="kt_spk_amp_what">让扬声器发声的是哪个功放：声音芯片内置的，还是电路板上单独的。</string>
+    <string name="kt_spk_amp_why">外观看起来相同的仿制板卡在这里可能不同。如果耳机有声音而扬声器没声音，并且上面的两个耳机设置都没用，请尝试另一个功放。从下一次开始播放的声音起生效。</string>
+    <string name="kt_axis_flipped">已反转</string>
 </resources>

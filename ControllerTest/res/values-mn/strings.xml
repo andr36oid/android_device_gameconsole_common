@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="test_title">Удирдлага шалгах</string>
+    <string name="test_summary">Товч, стик бүрийг туршиж, цэнэгийг харна</string>
+    <string name="test_hint">Гарахдаа START + SELECT удаан дарна · FN нүүр дэлгэц нээнэ · <xliff:g id="done">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> товч шалгасан</string>
+    <string name="test_all_tested">Бүх товч ажиллаж байна</string>
+    <string name="test_leaving">Гарч байна</string>
+    <string name="test_no_key">Дурын товч дарна уу</string>
+    <string name="test_no_stick">Аналог стик олдсонгүй</string>
+    <string name="test_battery_unknown">Батерей: мэдээлэл алга</string>
+</resources>

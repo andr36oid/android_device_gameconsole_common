@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">重複オン</string>
+ <string name="cx_dups_off_short">重複オフ</string>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">初期値</string>
+    <string name="cx_cleanup">空き容量を増やす</string>
+    <string name="cx_rules">スキャン条件</string>
+    <string name="cx_scanning">スキャン中</string>
+    <string name="cx_scan_failed">スキャンに失敗</string>
+    <string name="cx_not_scanned">未スキャン</string>
+    <string name="cx_dups_on">重複を含める</string>
+    <string name="cx_dups_off">重複を除く</string>
+    <plurals name="cx_states"><item quantity="other">ゲームごとに %d 件</item></plurals>
+    <plurals name="cx_backups"><item quantity="other">保存先ごとに %d 件</item></plurals>
+    <string name="cx_nothing">削除できる項目はありません</string>
+    <string name="cx_keep_states">保持するセーブステート</string>
+</resources>

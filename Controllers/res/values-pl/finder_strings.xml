@@ -7,10 +7,10 @@
     <string name="finder_title">Znajdź nieznany przycisk</string>
     <string name="finder_intro">Niektóre konsole mają przycisk, którego żadne oprogramowanie nie używa. To szuka pinu układu, do którego jest podłączony.\n\nNajpierw odłóż konsolę i przez kilka sekund niczego nie dotykaj. Potem przytrzymaj nieznany przycisk, aż pojawi się wynik.</string>
     <string name="finder_start">Rozpocznij</string>
-    <string name="finder_idle">Niczego nie dotykaj…</string>
+    <string name="finder_idle">Niczego nie dotykaj</string>
     <!-- %1$d counts down 3, 2, 1 -->
-    <string name="finder_get_ready">Przytrzymaj teraz nieznany przycisk i trzymaj go dalej. Start za %1$d…</string>
-    <string name="finder_held">Trzymaj nieznany przycisk…</string>
+    <string name="finder_get_ready">Przytrzymaj teraz nieznany przycisk i trzymaj go dalej. Start za %1$d</string>
+    <string name="finder_held">Trzymaj nieznany przycisk</string>
     <string name="finder_again">Szukaj ponownie</string>
     <string name="finder_missing">Ten system nie może jeszcze odczytać pinów układu: potrzebuje nowszego jądra.</string>
     <string name="finder_no_answer">Skanowanie się nie zakończyło. Spróbuj ponownie.</string>
@@ -36,7 +36,7 @@
     <string name="finder_adc_report">Przycisku na wejściu ADC nie da się jeszcze użyć. Wyślij nam raport o problemie, to go dodamy.</string>
 
     <string name="finder_use">Użyj jako przycisku</string>
-    <string name="finder_saving">Zapisywanie…</string>
+    <string name="finder_saving">Zapisywanie</string>
     <!-- %1$d is the number in "Extra button 1" -->
     <string name="finder_added">Uruchom ponownie, żeby go użyć; pojawi się jako Dodatkowy przycisk %1$d w Mapowaniu przycisków.</string>
     <string name="finder_added_paused">Zapisano, ale Ustawienia jądra są wyłączone. Włącz je z powrotem w Ustawienia > System > Ustawienia jądra i uruchom ponownie; wtedy pojawi się jako Dodatkowy przycisk %1$d w Mapowaniu przycisków.</string>

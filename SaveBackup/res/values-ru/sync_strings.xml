@@ -14,14 +14,14 @@
     <string name="sync_switch_off">Выкл.</string>
     <string name="sync_switch_on">Вкл. Синхронизация по Wi-Fi во время зарядки и пока открыта эта страница.</string>
     <string name="sync_status_off">Игровые и быстрые сохранения остаются одинаковыми на всех добавленных устройствах, по Wi-Fi, без облака. ROM-файлы никогда не копируются. Используется приложение Syncthing.</string>
-    <string name="sync_status_starting">Запуск Syncthing…</string>
+    <string name="sync_status_starting">Запуск Syncthing</string>
     <string name="sync_status_no_devices">Устройств пока нет. Добавьте их ниже.</string>
-    <string name="sync_status_scanning">Поиск изменённых сохранений…</string>
+    <string name="sync_status_scanning">Поиск изменённых сохранений</string>
     <plurals name="sync_status_syncing">
-        <item quantity="one">Синхронизация, остался %1$d файл…</item>
-        <item quantity="few">Синхронизация, осталось %1$d файла…</item>
-        <item quantity="many">Синхронизация, осталось %1$d файлов…</item>
-        <item quantity="other">Синхронизация, осталось %1$d файла…</item>
+        <item quantity="one">Синхронизация, остался %1$d файл</item>
+        <item quantity="few">Синхронизация, осталось %1$d файла</item>
+        <item quantity="many">Синхронизация, осталось %1$d файлов</item>
+        <item quantity="other">Синхронизация, осталось %1$d файла</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="one">Не удалось синхронизировать %1$d файл. Подробности в Syncthing.</item>
@@ -32,10 +32,10 @@
     <string name="sync_status_folder_error">Папку с сохранениями не удаётся синхронизировать. EASYROMS подключён? Подробности в Syncthing.</string>
     <string name="sync_status_waiting">Здесь всё актуально. Ждём, когда ваши устройства появятся в сети.</string>
     <string name="sync_status_done">Всё актуально</string>
-    <string name="sync_step_prepare">Настройка Syncthing…</string>
-    <string name="sync_step_start">Запуск Syncthing. Первый запуск занимает до двух минут…</string>
-    <string name="sync_step_folders">Добавление папок с сохранениями…</string>
-    <string name="sync_step_stop">Остановка…</string>
+    <string name="sync_step_prepare">Настройка Syncthing</string>
+    <string name="sync_step_start">Запуск Syncthing. Первый запуск занимает до двух минут</string>
+    <string name="sync_step_folders">Добавление папок с сохранениями</string>
+    <string name="sync_step_stop">Остановка</string>
     <string name="sync_my_id_title">ID этой консоли</string>
     <string name="sync_my_id_none">Появится, когда запустится Syncthing</string>
     <string name="sync_my_id_message">На компьютере или телефоне откройте Syncthing, выберите «Добавить удалённое устройство» и введите этот ID или отсканируйте код. Затем компьютер появится ниже, в разделе «Добавить устройство».</string>

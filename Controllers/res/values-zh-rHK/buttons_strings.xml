@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Controls > Buttons on this console: press every button once -->
+    <string name="check_title">本機按鍵</string>
+    <string name="check_intro">每個按鍵各按一次。Fn 會開啟主畫面，之後會自動返回此頁。</string>
+    <string name="check_how_to_finish">按住 Start 2 秒或選擇「完成」。如要直接離開，請按住 B。</string>
+    <string name="check_done">完成</string>
+    <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
+    <string name="check_saved">目前設定：%1$s</string>
+    <string name="check_extras_none">找不到額外按鍵</string>
+    <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
+    <string name="check_extras">找到額外按鍵：%1$s</string>
+    <!-- %1$s is a button, e.g. "L3" -->
+    <string name="check_standin_note">%1$s 目前用作 Fn，按下也會開啟主畫面。</string>
+    <string name="check_missing_title">要儲存？</string>
+    <!-- %1$s is a list like "Fn, L3/R3" -->
+    <string name="check_missing">這部掌機缺少：%1$s。\n\n如果掌機有其中任何一個按鍵，請選擇「返回」，再按該鍵。</string>
+    <string name="check_missing_save">儲存</string>
+    <string name="check_missing_back">返回</string>
+    <string name="check_leave_unsaved">離開而不儲存</string>
+    <string name="check_reset">恢復預設</string>
+    <string name="check_reset_confirm">要清除已辨識的按鍵和 Fn 替代鍵？系統會恢復 andr36oid 為此型號預設的按鍵，並改回使用 Fn 鍵。</string>
+    <string name="check_saved_toast">已儲存：%1$s</string>
+    <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
+    <string name="buttons_all">所有按鍵</string>
+    <string name="buttons_missing_first">沒有 %1$s</string>
+    <string name="buttons_missing_more">，沒有 %1$s</string>
+    <string name="buttons_missing_volume">音量鍵</string>
+    <string name="buttons_not_checked">尚未測試</string>
+    <!-- Before the check, from what is known about this console model -->
+    <string name="buttons_hint">%1$s（此型號本身已有，尚未測試）</string>
+    <string name="button_select">Select</string>
+    <string name="button_start">Start</string>
+    <string name="button_up">上</string>
+    <string name="button_down">下</string>
+    <string name="button_left">左</string>
+    <string name="button_right">右</string>
+    <string name="button_extra">額外按鍵 %1$d</string>
+    <!-- A button the console reports with an unknown code -->
+    <string name="button_other">按鍵 %1$d</string>
+    <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
+         without Fn) -->
+    <string name="fn_standin_row">Fn 快捷鍵</string>
+    <string name="fn_standin_title">用哪個鍵代替 Fn？</string>
+    <string name="fn_standin_fn">Fn 鍵</string>
+    <string name="fn_standin_start_vol_down_recommended">按住 Start + Vol−（建議）</string>
+    <string name="fn_standin_start_vol_up">按住 Start + Vol+</string>
+    <string name="fn_standin_l2_r2">同時按 L2 + R2</string>
+    <string name="fn_standin_own_combo">自訂按鍵組合</string>
+    <string name="fn_standin_combo">%1$s + %2$s</string>
+    <string name="fn_combo_press_now">按住一個按鍵，再按另一個。第一個按鍵照常運作，在遊戲中亦一樣。按第二個鍵才會開啟 Fn。單獨按 B 可取消。</string>
+    <string name="fn_combo_refused_single">剛才只按了一個鍵。請按住它再按另一個鍵，或選擇「以另一個鍵代替 Fn」來使用單一按鍵。單獨按 B 可取消。</string>
+    <string name="fn_combo_refused_power">Power 鍵不能用於組合。請改用兩個其他按鍵，或單獨按 B 取消。</string>
+    <string name="fn_combo_refused_fn">Fn 鍵已用作 Fn。請改用兩個其他按鍵，或單獨按 B 取消。</string>
+    <string name="fn_combo_refused_reset">同時按住 %1$s + %2$s 會重設按鍵對應。請改用兩個其他按鍵，或單獨按 B 取消。</string>
+    <string name="fn_combo_refused_mouse">%1$s + %2$s 用於切換滑鼠模式。請改用兩個其他按鍵，或單獨按 B 取消。</string>
+    <string name="fn_combo_confirm_title">要用 %1$s + %2$s 代替 Fn？</string>
+    <string name="fn_combo_confirm">按住 %1$s 再按 %2$s（次序可對調），即可開啟 Fn 快捷鍵。按住的鍵照常運作，包括在遊戲中。只有按住第一個鍵時，第二個鍵才會開啟 Fn。可到「設定」&gt;「控制」&gt;「Fn 快捷鍵」變更。</string>
+    <string name="fn_standin_other">以另一個鍵代替 Fn</string>
+    <!-- %1$s is a button, e.g. "L3" -->
+    <string name="fn_standin_button">%1$s 用作 Fn</string>
+    <string name="fn_standin_press">請按下按鍵</string>
+    <string name="fn_standin_press_now">請按下要用作 Fn 的鍵。可以使用額外按鍵。按 B 取消。</string>
+    <string name="fn_standin_refused">%1$s 用於操作選單或調校音量，無法代替 Fn。請按其他鍵，或按 B 取消。</string>
+    <string name="fn_standin_confirm_title">要用 %1$s 代替 Fn？</string>
+    <string name="fn_standin_confirm">%1$s 將取代 Fn：單獨按下可開啟主畫面，按住再按其他鍵則可使用快捷鍵。這個鍵將失去原有功能，包括在遊戲中。可到「設定」&gt;「控制」&gt;「Fn 快捷鍵」變更。</string>
+    <string name="fn_standin_confirm_ok">用作 Fn</string>
+    <string name="fn_standin_fn_after_all">Fn 鍵（已找到掌機的 Fn 鍵）</string>
+</resources>

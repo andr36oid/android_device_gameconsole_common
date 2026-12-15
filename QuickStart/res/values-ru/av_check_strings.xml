@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nВкл.</string>
     <string name="av_chip_off">%1$s\nВыкл.</string>
     <string name="av_sound_title">Проверка звука</string>
-    <string name="av_sound_body">Короткая мелодия воспроизводится по кругу. Вы слышите музыку?</string>
-    <string name="av_sound_playing">Воспроизводится музыка…</string>
-    <string name="av_sound_opt_speaker">Да – через динамик</string>
-    <string name="av_sound_opt_hp">Да – через наушники (подключите их)</string>
+    <string name="av_sound_opt_speaker">Да - через динамик</string>
+    <string name="av_sound_opt_hp">Да - через наушники (подключите их)</string>
     <string name="av_sound_opt_none">Звука нет</string>
     <string name="av_sound_skip">Пропустить эту проверку</string>
     <string name="av_sound_replay_hint">Y повторно воспроизводит мелодию</string>
-    <string name="av_sound_speaker_ok">Отлично – звук работает.</string>
+    <string name="av_sound_speaker_ok">Отлично - звук работает.</string>
     <string name="av_sound_hp_prompt">Подключите наушники. Выберите \"Я слышу звук\", когда музыка начнёт звучать в них.</string>
     <string name="av_sound_hp_hear">Я слышу звук</string>
     <string name="av_sound_hp_still">Звука всё ещё нет</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Да, я слышу звук</string>
     <string name="av_sound_hear_no">По-прежнему ничего</string>
     <string name="av_sound_left_default">Звук оставлен по умолчанию. Позже его можно изменить в Настройки › Система › Настройки ядра.</string>
+    <string name="av_sound_body">Короткая мелодия поможет проверить динамик и разъём для наушников. Она заиграет, когда вы её включите.</string>
+    <string name="av_sound_playing">Играет музыка. Слышите?</string>
+    <string name="av_sound_ready">Можно начинать.</string>
+    <string name="av_sound_play">Включить мелодию</string>
+    <string name="av_sound_play_again">Включить ещё раз</string>
 </resources>

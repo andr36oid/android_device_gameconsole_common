@@ -4,7 +4,7 @@
     <string name="app_summary">ゲームが起動しない？ 一部のシステムに必要な BIOS ファイルを確認しましょう</string>
     <string name="intro">一部のシステムでは、ゲームを起動する前に元の本体のファイル（BIOS）が必要です。これらのファイルを EASYROMS の bios フォルダーに入れてください。</string>
     <string name="intro_internal">一部のシステムでは、ゲームを起動する前に元の本体のファイル（BIOS）が必要です。これらのファイルを内部ストレージの bios フォルダーに入れてください。</string>
-    <string name="checking">確認中…</string>
+    <string name="checking">確認中</string>
     <string name="check_failed">確認を実行できませんでした。端末を再起動してから、もう一度お試しください。</string>
     <string name="no_easyroms_title">EASYROMS は現在利用できません</string>
     <string name="no_easyroms_summary">EASYROMS パーティションのある SD カードを挿し直してから、このページをもう一度開いてください。</string>

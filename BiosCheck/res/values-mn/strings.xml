@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Эмуляторын файл</string>
+    <string name="app_summary">Тоглоом асахгүй байна уу? Зарим системд хэрэгтэй BIOS файлыг шалгана уу</string>
+    <string name="intro">Зарим систем тоглоом эхлэхээс өмнө эх консолоос авсан BIOS файл шаарддаг. Эдгээр файлыг EASYROMS дээрх bios хавтаст хийнэ үү.</string>
+    <string name="intro_internal">Зарим систем тоглоом эхлэхээс өмнө эх консолоос авсан BIOS файл шаарддаг. Эдгээр файлыг дотоод хадгалах сангийн bios хавтаст хийнэ үү.</string>
+    <string name="checking">Шалгаж байна</string>
+    <string name="check_failed">Шалгалт эхэлсэнгүй. Консолоо дахин асаагаад оролдоно уу.</string>
+    <string name="no_easyroms_title">EASYROMS одоогоор харагдахгүй байна</string>
+    <string name="no_easyroms_summary">EASYROMS хуваалттай SD картаа буцааж хийгээд энэ хуудсыг дахин нээнэ үү.</string>
+    <string name="systems_category">Систем</string>
+    <string name="fix_title">Файлын нэр засах</string>
+    <plurals name="fix_summary">
+        <item quantity="one">%1$d файлын нэр буруу тул эмулятор олохгүй байна</item>
+        <item quantity="other">%1$d файлын нэр буруу тул эмулятор олохгүй байна</item>
+    </plurals>
+    <string name="fix_dialog_title">Эдгээр файлын нэрийг өөрчлөх үү?</string>
+    <string name="fix_dialog_message">EASYROMS дээрх bios хавтаст:\n\n%1$s</string>
+    <string name="fix_dialog_message_internal">Дотоод хадгалах сангийн bios хавтаст:\n\n%1$s</string>
+    <string name="fix_line">%1$s → %2$s\n</string>
+    <string name="fix_button">Нэр өөрчлөх</string>
+    <plurals name="fix_done">
+        <item quantity="one">%1$d файлын нэрийг өөрчиллөө.</item>
+        <item quantity="other">%1$d файлын нэрийг өөрчиллөө.</item>
+    </plurals>
+    <plurals name="fix_failed">
+        <item quantity="one">%1$d файлын нэрийг өөрчилж чадсангүй.</item>
+        <item quantity="other">%1$d файлын нэрийг өөрчилж чадсангүй.</item>
+    </plurals>
+    <string name="level_ready">Бэлэн</string>
+    <string name="level_not_needed">Заавал биш: тоглоход шаардлагагүй</string>
+    <string name="level_missing">Дутуу: %1$s</string>
+    <string name="level_missing_one_of">Дутуу: %1$s эсвэл адил файл</string>
+    <string name="level_wrong_version">Буруу хувилбар: %1$s. Тоглоом асахгүй байж магадгүй</string>
+    <string name="level_wrong_name">Файлын нэр буруу. «Файлын нэр засах»-ыг ашиглана уу</string>
+    <string name="state_found">Олдсон</string>
+    <string name="state_missing_needed">Дутуу, шаардлагатай</string>
+    <string name="state_missing_one_of">Дутуу. Эдгээрийн нэг байхад болно</string>
+    <string name="state_missing_optional">Дутуу, заавал биш</string>
+    <string name="state_wrong_version">Буруу хувилбар: тоглоом асахгүй байж магадгүй</string>
+    <string name="state_wrong_version_is">Буруу файл: энэ нь %1$s байна. «Файлын нэр засах»-ыг ашиглана уу</string>
+    <string name="state_wrong_name">%1$s нэрээр олдлоо. «Файлын нэр засах»-ыг ашиглана уу</string>
+    <string name="details_what">Юу болох нь: %1$s</string>
+    <string name="details_cores">Ашигладаг цөм: %1$s</string>
+    <string name="details_md5">Зөв файлын MD5: %1$s</string>
+    <string name="details_md5_any">Ийм нэртэй файл байхад болно</string>
+    <string name="details_folder">Ийм нэртэй, эмуляторын бүтэн багцын бүх файлыг агуулсан хавтас</string>
+    <string name="details_folder_found">Таны хавтас: %1$s</string>
+    <string name="details_file">Таны файл: %1$s\nФайлын MD5: %2$s</string>
+    <string name="details_file_big">Таны файл: %1$s\nЭнэ файл хэт том байна</string>
+    <string name="close">Хаах</string>
+    <string name="path_easyroms">EASYROMS</string>
+    <string name="path_internal">Дотоод хадгалах сан</string>
+</resources>

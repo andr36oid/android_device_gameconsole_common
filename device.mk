@@ -23,6 +23,16 @@
 # Default language English (UK). ro.product.locale is the first entry of
 # PRODUCT_LOCALES; set before any inherit so it comes ahead of full_base's en_US.
 PRODUCT_LOCALES := en_GB
+# Uyghur: Android translates it, but languages_default.mk leaves it out, and the product locales go to aapt2 as -c,
+# which strips values-ug from every app (Settings included). Our apps and the launcher are translated too.
+PRODUCT_LOCALES += ug_CN
+
+# Users can enable the startup sound in Sound settings.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.bootanim.play_sound=0
+
+# Faster Linux switch (owner pick 2026-12-13): keep the subsystem's mounts staged while Android is idle.
+# Ultra: entry 25.5 s cold -> 13.0 s warm, no measurable memory cost; a choice in Subsystem settings stays.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.andr36oid.subsystem.prestage=1
 
 # Experimental, fresh cards only. Validate every kernel in the declared image
 # set before compiling a system which can request a compression-feature format.
@@ -93,7 +103,7 @@ PRODUCT_AAPT_PREF_CONFIG := mdpi
 PRODUCT_AAPT_PREBUILT_DPI := normal ldpi mdpi hdpi xhdpi
 
 # Soong namespaces
-PRODUCT_SOONG_NAMESPACES := device/gameconsole/common 
+PRODUCT_SOONG_NAMESPACES := device/gameconsole/common packages/apps/Bluetooth packages/apps/RemoteControl
 
 # 4 apps in the background
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -115,10 +125,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/power/andr36oid-boot-sleep-check.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-boot-sleep-check.sh \
     	$(LOCAL_PATH)/fstab.rk30board:$(TARGET_COPY_OUT_RAMDISK)/fstab.rk30board \
     	$(LOCAL_PATH)/fstab.rk30board:$(TARGET_COPY_OUT_ROOT)/fstab.rk30board \
     	$(LOCAL_PATH)/fstab.rk30board:$(TARGET_COPY_OUT_VENDOR)/fstab.rk30board \
     	$(LOCAL_PATH)/fstab.rk30board:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.rk30board \
+        $(LOCAL_PATH)/fstab.emmcguard:$(TARGET_COPY_OUT_RAMDISK)/fstab.emmcguard \
+        $(LOCAL_PATH)/fstab.emmcguard:$(TARGET_COPY_OUT_ROOT)/fstab.emmcguard \
+        $(LOCAL_PATH)/fstab.emmcguard:$(TARGET_COPY_OUT_VENDOR)/fstab.emmcguard \
+        $(LOCAL_PATH)/fstab.emmcguard:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.emmcguard \
     	$(LOCAL_PATH)/fstab.emmc:$(TARGET_COPY_OUT_RAMDISK)/fstab.emmc \
     	$(LOCAL_PATH)/fstab.emmc:$(TARGET_COPY_OUT_ROOT)/fstab.emmc \
     	$(LOCAL_PATH)/fstab.emmc:$(TARGET_COPY_OUT_VENDOR)/fstab.emmc \
@@ -218,6 +233,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
 	andr36oid-clock
 
+# The hotspot keeps the real Wi-Fi MAC, so the console keeps its address afterwards (overlay-rro/WifiOverlay)
+PRODUCT_PACKAGES += \
+	andr36oidWifiOverlay
+
 # First start on a fresh card: userdata and EASYROMS are added by Android itself
 # (firstresize/andr36oid-firstresize.sh), no resizer kernel and no restart
 PRODUCT_PACKAGES += \
@@ -226,6 +245,10 @@ PRODUCT_PACKAGES += \
 # The boot/data disk's EASYROMS identity, shared by the setup and Settings helpers
 PRODUCT_PACKAGES += \
 	andr36oid-easyroms
+
+# No I/O scheduler on the eMMC parts Android does not run from (mmcidle/)
+PRODUCT_PACKAGES += \
+	andr36oid-mmc-idle
 
 # USB drive's root helper lends unmounted storage to the computer
 PRODUCT_PACKAGES += \
@@ -241,24 +264,55 @@ PRODUCT_PACKAGES += \
 	SubsystemBridge \
 	mkfs.erofs \
 	fsck.erofs \
-	andr36oid-erofs-support
+	andr36oid-erofs-support \
+	andr36oid-direct \
+	andr36oid-wifi-start
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-boot.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-boot.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-attempts.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-attempts.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-direct.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-direct.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-direct-quick.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-direct-quick.sh \
+	$(LOCAL_PATH)/boot-ramoc/andr36oid-boot-ramoc.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-boot-ramoc.sh \
+	$(LOCAL_PATH)/readahead/andr36oid-readahead.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-readahead.sh \
+	$(LOCAL_PATH)/readahead/andr36oid-readahead.list:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-readahead.list \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-direct-graphics.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-direct-graphics.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-direct-early.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-direct-early.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-boot-key.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-boot-key.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-boot-trim.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-boot-trim.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-prepared.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-prepared.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-release.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-release.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-update.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-update.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-images.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-images.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-containers.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-containers.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-container-remove.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-container-remove.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-guest.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-guest.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-mustardos.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-mustardos.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-subsystem.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-subsystem.sh \
+	$(LOCAL_PATH)/PortMaster/broker/andr36oid-levels.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-levels.sh \
 	$(LOCAL_PATH)/PortMaster/subsystem/andr36oid-subsystem.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/andr36oid-subsystem.rc \
-	$(LOCAL_PATH)/PortMaster/subsystem/input/es_input.cfg:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-es_input.cfg \
 	$(LOCAL_PATH)/PortMaster/subsystem/input/retroarch/GO-Super-Gamepad.cfg:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-retroarch-GO-Super-Gamepad.cfg \
 	$(LOCAL_PATH)/PortMaster/subsystem/splash/prebuilt/andr36oid-loading.pack:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-splash.raw \
 	$(LOCAL_PATH)/PortMaster/subsystem/shutdown/andr36oid-shutdownanimation.zip:$(TARGET_COPY_OUT_SYSTEM)/media/shutdownanimation.zip
 
 # Accepted KMS/loading splash is on by default; a persisted 0 remains an opt-out.
 PRODUCT_PRODUCT_PROPERTIES += persist.andr36oid.subsystem.kms_splash=1
+
+# Native PortMaster runtime: one port straight from Android, no subsystem boot.
+# Files under PortMaster/native are copied from work/portmaster-native/runtime.
+# System text face
+PRODUCT_PACKAGES += AtkinsonHyperlegibleNext-VF.ttf AtkinsonHyperlegibleNext-Italic-VF.ttf
+
+PRODUCT_PACKAGES += andr36oid-pmn-kms andr36oid-pmn-guard andr36oid-pmn-panvk
+PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/PortMaster/native/andr36oid-pmn.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/andr36oid-pmn.sh \
+	$(LOCAL_PATH)/PortMaster/native/pmn-gpu.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/pmn-gpu.sh \
+	$(LOCAL_PATH)/PortMaster/native/guest/pmn-guest-init.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/guest/pmn-guest-init.sh \
+	$(LOCAL_PATH)/PortMaster/native/guest/selftest.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/guest/selftest.sh \
+	$(LOCAL_PATH)/PortMaster/native/guest/input-selftest.py:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/guest/input-selftest.py \
+	$(LOCAL_PATH)/PortMaster/native/guest/control-fallback.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/guest/control-fallback.txt \
+	$(LOCAL_PATH)/PortMaster/native/guest/shims/sudo:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/guest/shims/sudo \
+	$(LOCAL_PATH)/PortMaster/native/guest/shims/systemctl:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-pmn/guest/shims/systemctl \
+	$(LOCAL_PATH)/PortMaster/native/andr36oid-pmn.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/andr36oid-pmn.rc
 
 # BOOT/hotfix/*.fix.zip, applied before zygote on every start
 PRODUCT_PACKAGES += \
@@ -323,6 +377,7 @@ PRODUCT_PROPERTY_OVERRIDES += aaudio.mmap_exclusive_policy=2
 # framework only turns Bluetooth on while a controller is present and turns
 # it back on when one is plugged in.
 PRODUCT_PACKAGES += \
+        Bluetooth \
     	audio.bluetooth.default \
     	android.hardware.bluetooth.audio@2.0-impl \
     	android.hardware.bluetooth@1.1-service.btusb
@@ -407,15 +462,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     	android.hardware.gatekeeper@1.0-service.software
 
-# Memtrack HAL
-PRODUCT_PACKAGES += \
-	memtrack.default \
-	android.hardware.memtrack@1.0-impl \
-	android.hardware.memtrack@1.0-service
+# No memtrack HAL: memtrack/memtrack_odroidgo2.c had no getMemory, so it only
+# ever reported 0 (GL/EGL mtrack 0 in dumpsys meminfo); without it libmemtrack
+# reports the same 0.
 
-# ThermalHAL
-PRODUCT_PACKAGES += \
-     	android.hardware.thermal@2.0-service.mock \
+# No thermal HAL: the mock one reported fixed fake values. ThermalManagerService
+# runs without one ("No Thermal HAL service on this device"); our own clock
+# and temperature code reads sysfs.
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -439,11 +492,9 @@ PRODUCT_PACKAGES += \
     	android.hardware.media.omx@1.0-service \
 	android.hardware.media.c2@1.0-service
 	
-# PowerHAL. The AIDL one is for newer GSIs, which only talk to Power AIDL.
+# PowerHAL (AIDL). PowerManagerService and SurfaceFlinger connect to AIDL first
+# and never open the HIDL one while AIDL is there, and power.default did nothing.
 PRODUCT_PACKAGES += \
-    	power.default \
-    	android.hardware.power@1.0-impl \
-    	android.hardware.power@1.0-service \
     	android.hardware.power-service.andr36oid
 
 # RenderScript HIDL
@@ -481,6 +532,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
                               
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
+    $(LOCAL_PATH)/configs/permissions/andr36oid.wireless_display.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/andr36oid.wireless_display.xml \
+    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/andr36oid/android.hardware.wifi.direct.xml \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     $(LOCAL_PATH)/configs/wifi/p2p_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
@@ -489,13 +542,33 @@ PRODUCT_COPY_FILES += \
 # USB WiFi: VID:PID whitelist and per-driver module chains, generated from
 # the kernel build by scripts/android/gen-usb-wifi-list.sh, plus firmware
 USB_WIFI_PATH := device/gameconsole/common
+# The image wrapper selects the module set as well as this matching ID/load set.
+# The normal 4.19 build keeps its default; 5.10 wrappers set this explicitly.
+A36_WIFI_KERNEL_LINE ?= 4.19
+ifneq ($(A36_WIFI_KERNEL_LINE),4.19)
+ifneq ($(A36_WIFI_KERNEL_LINE),5.10)
+$(error A36_WIFI_KERNEL_LINE must be 4.19 or 5.10)
+endif
+endif
 PRODUCT_COPY_FILES += \
-    $(USB_WIFI_PATH)/configs/wifi/wifi_id_list.txt:$(TARGET_COPY_OUT_VENDOR)/etc/wifi_id_list.txt \
-    $(foreach f,$(notdir $(wildcard $(USB_WIFI_PATH)/configs/wifi/modprobe.d/*)),\
-        $(USB_WIFI_PATH)/configs/wifi/modprobe.d/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/modprobe.d/$(f)) \
+    $(USB_WIFI_PATH)/configs/wifi/wifi_id_list-$(A36_WIFI_KERNEL_LINE).txt:$(TARGET_COPY_OUT_VENDOR)/etc/wifi_id_list.txt \
+    $(foreach f,$(notdir $(wildcard $(USB_WIFI_PATH)/configs/wifi/modprobe.d-$(A36_WIFI_KERNEL_LINE)/*)),\
+        $(USB_WIFI_PATH)/configs/wifi/modprobe.d-$(A36_WIFI_KERNEL_LINE)/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/modprobe.d/$(f)) \
     $(foreach f,$(shell cd $(USB_WIFI_PATH)/firmware/usbwifi && find . -type f ! -path './LICENSES/*' ! -name README.md | sed 's|^\./||'),\
         $(USB_WIFI_PATH)/firmware/usbwifi/$(f):$(TARGET_COPY_OUT_VENDOR)/firmware/$(f)) \
     $(LOCAL_PATH)/configs/wifi/RT2870STA.dat:$(TARGET_COPY_OUT_SYSTEM)/etc/Wireless/RT2870STA/RT2870STA.dat
+
+ifeq ($(A36_WIFI_KERNEL_LINE),5.10)
+PRODUCT_COPY_FILES += \
+    $(USB_WIFI_PATH)/firmware/mediatek/mt7668pr2h.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/mediatek/mt7668pr2h.bin \
+    $(USB_WIFI_PATH)/firmware/usbwifi-510/rtw88/rtw8822c_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/rtw88/rtw8822c_fw.bin \
+    $(USB_WIFI_PATH)/firmware/usbwifi-510/rtw88/rtw8822c_wow_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/rtw88/rtw8822c_wow_fw.bin
+endif
+
+# Optional modules register their USB IDs without delaying Android or a guest.
+PRODUCT_COPY_FILES += \
+    $(USB_WIFI_PATH)/configs/usb/modules-$(A36_WIFI_KERNEL_LINE).txt:$(TARGET_COPY_OUT_VENDOR)/etc/andr36oid-usb-modules.txt \
+    $(USB_WIFI_PATH)/configs/usb/andr36oid-usb-modules.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-usb-modules.sh
 
 # Wi-Fi chip on the SDIO bus (RK915 clones): SDIO id list for libwifi_hal,
 # module chain in configs/wifi/modprobe.d/rk915, firmware from Rockchip
@@ -508,6 +581,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(foreach f,$(shell cd $(USB_WIFI_PATH)/firmware/usbbt && find . -type f ! -path './LICENSES/*' ! -name README.md | sed 's|^\./||'),\
         $(USB_WIFI_PATH)/firmware/usbbt/$(f):$(TARGET_COPY_OUT_VENDOR)/firmware/$(f))
+
+# Keyspan firmware for the USB serial modules shipped on both kernel lines.
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(shell cd $(USB_WIFI_PATH)/firmware/usbserial && find . -type f ! -path './LICENSES/*' ! -name README.md | sed 's|^\./||'),\
+        $(USB_WIFI_PATH)/firmware/usbserial/$(f):$(TARGET_COPY_OUT_VENDOR)/firmware/$(f))
 	    
 # Physical keylayout is selected per kernel image. Public Android scan codes
 # remain legacy on both through the capability-gated EventHub layer.
@@ -541,8 +619,9 @@ PRODUCT_RUNTIMES := runtime_libart_default
 PRODUCT_PRODUCT_PROPERTIES += \
 	ro.andr36oid.power_menu_stats=true
 
-PRODUCT_PRODUCT_PROPERTIES += \
-	ro.statsd.enable=false
+# The biggest size Android may draw in while Remote Control has the console's screen off:
+# the H.264 encoder's limit
+PRODUCT_PRODUCT_PROPERTIES += ro.andr36oid.remote_screen=1920x1080
 
 # Shown in Settings > About console and in the boot animation
 ANDR36OID_VERSION := $(shell device/gameconsole/common/version.sh $(TARGET_BUILD_VARIANT))
@@ -628,7 +707,7 @@ PRODUCT_PACKAGES += \
 # Controllers: connected pads with battery and RetroArch player, who is player 1 in
 # RetroArch, Bluetooth pairing with the buttons only (Settings > Controllers)
 PRODUCT_PACKAGES += \
-	Andr36oidControllers \
+	andr36oidControllers \
 	andr36oid-gpio-scan
 
 # CPU overclock (Settings > CPU overclock, Quick Settings tile once used)
@@ -645,15 +724,24 @@ PRODUCT_PACKAGES += \
 	andr36oid-ktweaks \
 	andr36oid-hz-preview
 
+# GPU and memory clock caps while games run, so the heat budget goes to the CPU (smartcap/)
+PRODUCT_PACKAGES += andr36oid-smartcap
+
 PRODUCT_PACKAGES += SubsystemSetup # Settings > System: andr36oid Subsystem for Linux
 PRODUCT_PACKAGES += org.andr36oid.syncsettings # Settings > System: library and RetroArch sync
+
+# Play 3DS games built with the Pocket Native PC kit.
+PRODUCT_PACKAGES += PocketNative
 # Boot-time hold-START reader used by the subsystem broker/rc to pick the boot OS
 PRODUCT_PACKAGES += andr36oid-keyheld
+PRODUCT_PACKAGES += andr36oid-mustard-volume
 # Namespace supervisor: opts the guest PID namespace into the native dArkOSen input
 # ABI (PR_ANDR36OID_GUEST) before the display handoff. The broker aborts a session
 # without it (/system/bin/andr36oid-guest), so it must ship alongside the wrapper .sh.
 PRODUCT_PACKAGES += andr36oid-guest
 PRODUCT_PACKAGES += andr36oid-fn-watch
+# MAME chdman for Yasaburo's "Compress to CHD" (disc games to CHD on the console)
+PRODUCT_PACKAGES += chdman
 # RGB lights (Settings > Display > RGB lights), shown only on consoles with an
 # RGB LED (R36 Ultra); off unless chosen
 PRODUCT_PACKAGES += \
@@ -663,7 +751,8 @@ PRODUCT_PACKAGES += \
 # unit out of the box but never overrides a saved choice (incl. "off"); no-op on
 # consoles without the keros node. Run from init.rk30board.rc "on boot".
 PRODUCT_PACKAGES += \
-	andr36oid-keros-seed
+	andr36oid-keros-seed \
+	andr36oid-stickled-preset
 
 # Status light (Settings > Display > Status light): battery, charging and notification
 # colours of the LED by the power button, on consoles whose DTB has the status LED
@@ -684,14 +773,14 @@ $(call inherit-product, device/gameconsole/common/FlipperApp/product.mk)
 
 # Credits, an easter egg behind the andr36oid version in Settings > About console
 PRODUCT_PACKAGES += \
-	Andr36oidCredits
+	andr36oidCredits
 
 # Quick start guide (Settings > Quick start guide), and its tutorial once after the first
 # setup. The first-start launcher is only shipped as an APK: gameconsole-emu installs it as a
 # user app while the setup wizard runs, and the guide uninstalls it after the tutorial.
 PRODUCT_PACKAGES += \
-	Andr36oidGuide \
-	Andr36oidFirstStart-preinstall
+	andr36oidGuide \
+	andr36oidFirstStart-preinstall
 
 # Controller test (Settings > Controller test)
 PRODUCT_PACKAGES += \
@@ -756,19 +845,21 @@ PRODUCT_PACKAGES += \
 
 # Play time: time played per day, most played apps, break reminders (Settings > Play time)
 PRODUCT_PACKAGES += \
-	Andr36oidPlayTime
+	andr36oidPlayTime
 
-# Second home screen next to Daijishou: the andr36oid launcher (our SproutLauncher fork,
-# apps/Andr36oidLauncher). The setup wizard asks which one is home. Only when its APK is in
-# the tree; without it the build and the wizard stay Daijishou-only.
-# ro.andr36oid.launcher_home is the launcher's home activity (package/class): the one place
-# the setup wizard, the quick start guide and gameconsole-emu learn its id from.
-ifneq ($(wildcard device/gameconsole/common/apps/Andr36oidLauncher/Andr36oidLauncher.apk),)
+# Remote Control: the console in a computer's browser on the same Wi-Fi (screen, buttons,
+# files, clipboard). Hidden among the apps until a Wi-Fi adapter was seen once; nothing of
+# it runs until it is turned on.
 PRODUCT_PACKAGES += \
-	Andr36oidLauncher
-PRODUCT_PRODUCT_PROPERTIES += \
-	ro.andr36oid.launcher_home=org.andr36oid.launcher/games.indiegesindel.sproutlauncher.MainActivity
-endif
+	andr36oidRemoteControl
+
+# Cast: a phone's screen on the console, hidden among the apps by default
+PRODUCT_PACKAGES += \
+	andr36oidCast
+
+# Parts of Android's apps that only cost memory and start time on a console
+PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/configs/permissions/andr36oid-components.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/andr36oid-components.xml
 
 # Run the network stack and tethering inside system_server instead of
 # two separate persistent processes (same as Android Go).
@@ -800,8 +891,12 @@ PRODUCT_COPY_FILES += \
  	
 PRODUCT_PACKAGES += \
 	usb_modeswitch \
-	Daijishou \
+	Yasaburo \
 	LeanbackIME \
+
+# Offline game-picture names. Pictures themselves are fetched only by the visible launcher.
+PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/configs/yasaburo/game-pictures.zip:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/yasaburo/game-pictures.zip
 
 # On-screen keyboard made for the controller (key grid or stick typing), a second
 # keyboard to choose in Settings. The Android TV keyboard above stays the default.
@@ -879,10 +974,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	debug.hwui.use_buffer_age=false \
 	debug.hwui.use_partial_updates=false \
 	debug.sf.disable_backpressure=1 \
-	debug.sf.enable_gl_backpressure=1 \
 	vendor.hwc.compose_policy=6 \
 	vendor.hwc.device.primary=DSI \
-	ro.config.media_vol_steps=30 \
+	ro.config.media_vol_steps=45 \
+	audio.safemedia.bypass=true \
 	vendor.gralloc.no_afbc_for_fb_target_layer = 1 \
 
 # Stick calibration (Settings > Calibrate sticks); the joypad driver applies it, init hands
@@ -899,6 +994,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
 	ProblemReport \
 	andr36oid-report
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.crash_log_lines=32
 
 # omx
 PRODUCT_PACKAGES += \
@@ -930,6 +1026,7 @@ PRODUCT_PACKAGES += \
 # APKs and duplicate ROMs; low space and EASYROMS error notifications
 PRODUCT_PACKAGES += \
 	StorageCare \
+	NetworkFolder \
 	andr36oid-storagecare
 
 # APK installer: at start, offers to install the APKs in EASYROMS/apk
@@ -999,34 +1096,30 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_PROPERTY_OVERRIDES += \
      ro.config.low_ram=true
 
-# Speed profile services and wifi-service to reduce RAM and storage.
-PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
+# No memory group per app process (low_ram turns them on by default): 90-odd groups
+# of about 17 KB each. Apps then go to /acct/uid_*/pid_* (cpuacct) for killing and
+# accounting, system_server stays in the root group, and lmkd (PSI mode, unaffected)
+# no longer sets per-app soft limits. The memory controller itself stays mounted for
+# the container groups (/dev/memcg/andr36oid-*); the freezer is cgroup v2 and separate.
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.config.per_app_memcg=false
 
-# Compile the generic boot-image hot set on the host. Soong already falls back to
-# this profile; naming it here makes the intended input explicit for this product.
-PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
-PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/config/boot-image-profile.txt
+# Trial 2026-12-03 (L36): system_server and the boot image fully compiled (speed) for a
+# quicker start. Kept only if idle RAM grows by less than 15 MB (owner); otherwise back to
+# speed-profile for system_server and the generic boot-image profile.
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := false
 
 # Apps with a real profile below use speed-profile; keep the storage-saving
 # quicken fallback for other shipped apps. An empty speed-profile is not a warm
 # native-code cache. Fully compile only these small first-run UI modules.
 PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := quicken
-PRODUCT_DEXPREOPT_SPEED_APPS += LineageSetupWizard Andr36oidGuide
+PRODUCT_DEXPREOPT_SPEED_APPS += LineageSetupWizard andr36oidGuide Yasaburo
 
 # Profiles for compiling apps ahead of time: a <module>.prof here makes the build
 # compile that app with speed-profile (only the methods in the profile, plus an app
-# image) instead of quicken. Daijishou.prof is the baseline profile Daijishou ships
-# inside its APK (assets/dexopt/baseline.prof), so its start-up code is compiled
-# before the first start instead of being interpreted and JIT-compiled on every boot
-# until the idle compile runs. +6.5 MB on /system. After updating Daijishou.apk,
-# refresh it with: unzip -p apps/Daijishou/Daijishou.apk assets/dexopt/baseline.prof
-# > dexpreopt-profiles/Daijishou.prof (an old one only prints "Profile out of date"
-# and the app is compiled as before), then run apps/Daijishou/unbind-apps-hotkeys.py
-# dexpreopt-profiles/Daijishou.prof apps/Daijishou/Daijishou.apk (R2 and Y off on the
-# Apps page; it updates the profile to match).
+# image) instead of quicken. See dexpreopt-profiles/README.md.
 PRODUCT_DEX_PREOPT_PROFILE_DIR := device/gameconsole/common/dexpreopt-profiles
-# The alternate home screen also ships a compatible baseline profile. Refresh
-# Andr36oidLauncher.prof from its APK on every update; see dexpreopt-profiles/README.md.
 
 # Always preopt extracted APKs to prevent extracting out of the APK for gms
 # modules.
@@ -1072,9 +1165,15 @@ TARGET_VNDK_USE_CORE_VARIANT := true
 PRODUCT_PACKAGES += \
 	andr36oid-dtbhint
 
-# madvise random in ART to reduce page cache thrashing.
+# Who stopped adb (and so Wi-Fi debugging), logged to /data/misc/andr36oid-adbwatch.log (AdbWatch/)
+PRODUCT_PACKAGES += \
+	andr36oid-adbwatch \
+	andr36oid-restartlog \
+	andr36oid-cardremount
+
+# Let the kernel read ahead across Dex page faults on compressed EROFS.
 PRODUCT_PROPERTY_OVERRIDES += \
-	dalvik.vm.madvise-random=true
+	dalvik.vm.madvise-random=false
 
 # Give slow-starting apps more time before the ANR dialog pops up
 # (needs patches/frameworks/base/0001-am-wm-Make-ANR-timeouts-scalable...).
@@ -1117,6 +1216,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 else
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.logd.kernel=false
+# No symbol tables for JIT-compiled code on release builds (RAM and JIT thread time in every app)
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.minidebuginfo=false
 endif
 
 PRODUCT_PACKAGES += andr36oid-pad-codes
@@ -1144,9 +1246,45 @@ PRODUCT_COPY_FILES += \
     device/gameconsole/common/rk915-trial/vendor/$(ANDR36OID_RK915_TRIAL)/manifest.conf:$(TARGET_COPY_OUT_VENDOR)/etc/andr36oid-rk915-trial/$(ANDR36OID_RK915_TRIAL)/manifest.conf
 endif
 
-# Opt-in RAM round 3: keep eager secondary zygote until hardware qualification.
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_zygote32=0
+# Owner-qualified idle defaults. Kernel boot arguments with 0 keep the eager path.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_zygote32=1
 
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_ime=0 ro.andr36oid.no_inline_autofill=0
+# The native watcher samples battery history; Java remains the fallback if unavailable.
+PRODUCT_PRODUCT_PROPERTIES += persist.andr36oid.ram.boot_batterydetails=1
 
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_bluetooth=0
+# One cached-helper pass at five minutes, separately switchable from the early trim.
+PRODUCT_PRODUCT_PROPERTIES += persist.andr36oid.boot_trim_helpers=1
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_ime=1 ro.andr36oid.no_inline_autofill=0
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_bluetooth=1
+
+# Background containers: private roots/limits and native init manager.
+PRODUCT_PACKAGES += \
+    andr36oid-nsrun \
+    andr36oid-container.sh \
+    andr36oid-container-net.sh \
+    andr36oid-container-init.sh
+# Idle RAM carve-out items: each one is a folder under ram-carveout/ with a
+# product.mk (packages, properties) and, if it removes modules, an Android.mk.
+# Delete a folder to undo that item.
+-include $(sort $(wildcard device/gameconsole/common/ram-carveout/*/product.mk))
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/PortMaster/background/andr36oid-background.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/andr36oid-background.rc \
+    $(LOCAL_PATH)/PortMaster/broker/andr36oid-container-catalog.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-container-catalog.sh
+
+# Mainline U-Boot proper, using C11's vendor first-stage loader and trust.
+ANDR36OID_OTA_CLASSIC_SWITCH ?= true
+ifneq ($(ANDR36OID_OTA_CLASSIC_SWITCH),true)
+ifneq ($(ANDR36OID_OTA_CLASSIC_SWITCH),false)
+$(error ANDR36OID_OTA_CLASSIC_SWITCH must be true or false)
+endif
+endif
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.ota.classic_switch=$(ANDR36OID_OTA_CLASSIC_SWITCH)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/bootloader/classic/uboot.img:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-bootloader/classic/uboot.img \
+    $(LOCAL_PATH)/bootloader/classic/manifest.json:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-bootloader/classic/manifest.json
+
+# Avoid boot-time shader priming competing with the first visible frames.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += service.sf.prime_shader_cache=0

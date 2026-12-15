@@ -121,7 +121,7 @@
     <string name="profile_delete_title">Hapus “<xliff:g id="profile">%1$s</xliff:g>”?</string>
     <string name="profile_delete_message">Perubahan tombolnya dihapus dan tombol Standar dipakai lagi.</string>
     <string name="profile_delete_message_inactive">Perubahan tombolnya dihapus. Tombol yang Anda pakai sekarang tetap seperti semula.</string>
-    <string name="profile_delete_choose">Hapus profil…</string>
+    <string name="profile_delete_choose">Hapus profil</string>
     <string name="profile_delete_choose_title">Hapus profil yang mana?</string>
     <string name="profile_created">Profil baru “<xliff:g id="profile">%1$s</xliff:g>”. Perubahan tombol disimpan di sana.</string>
     <string name="profile_forked">Tombol Standar tetap seperti semula, perubahan Anda disimpan di profil baru “<xliff:g id="profile">%1$s</xliff:g>”.</string>
@@ -143,14 +143,14 @@
 
     <string name="section_extra_buttons">Tombol ekstra</string>
     <string name="button_extra">Tombol ekstra <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_fn">FN (tekan untuk layar utama, tahan untuk pintasan)</string>
+    <string name="action_fn">Fn (tekan untuk layar utama, tahan untuk pintasan)</string>
     <string name="action_button_number">Tombol game <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> sekarang FN: tekan untuk layar utama, tahan lalu tekan tombol lain untuk pintasan.</string>
-    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> sekarang FN. Hanya satu tombol yang bisa jadi FN, jadi <xliff:g id="old_button">%2$s</xliff:g> kembali berfungsi seperti semula.</string>
-    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> sekarang FN, menggantikan kombinasi tombol FN.</string>
-    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> tidak lagi FN.</string>
-    <string name="profile_import">Impor profil…</string>
-    <string name="profile_export">Ekspor profil bernama…</string>
+    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> sekarang Fn: tekan untuk layar utama, tahan lalu tekan tombol lain untuk pintasan.</string>
+    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> sekarang Fn. Hanya satu tombol yang bisa jadi Fn, jadi <xliff:g id="old_button">%2$s</xliff:g> kembali berfungsi seperti semula.</string>
+    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> sekarang Fn, menggantikan kombinasi tombol Fn.</string>
+    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> tidak lagi Fn.</string>
+    <string name="profile_import">Impor profil</string>
+    <string name="profile_export">Ekspor profil bernama</string>
     <string name="profile_imported">Profil diimpor. Pilih salah satu untuk menggunakannya. Setelan Fn dan pemulihan tetap berada di konsol ini.</string>
     <string name="profile_exported">Profil bernama diekspor. Setelan Fn dan pemulihan adalah setelan konsol dan tidak disertakan.</string>
     <string name="profile_document_failed">Tidak dapat menyimpan atau memuat profil. Periksa file, tombol yang didukung, kontrol menu aman, dan batas 20 profil.</string>

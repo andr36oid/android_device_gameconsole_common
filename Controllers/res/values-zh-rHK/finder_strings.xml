@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings > Controls > Buttons on this console > Find an unknown button: looks for
+         the chip pin a button no firmware uses is wired to. GPIO2_A5 style pin names and
+         "ADC" stay as they are. -->
+    <string name="finder_entry">找出未識別的按鍵</string>
+    <string name="finder_title">找出未識別的按鍵</string>
+    <string name="finder_intro">有些掌機有韌體未使用的按鍵。此功能可找出按鍵接駁的晶片接腳。\n\n先放下掌機，等幾秒，期間不要碰任何按鍵。然後按住未識別的按鍵，直至顯示結果。</string>
+    <string name="finder_start">開始</string>
+    <string name="finder_idle">請先放下掌機</string>
+    <!-- %1$d counts down 3, 2, 1 -->
+    <string name="finder_get_ready">現在按住未識別的按鍵。%1$d 秒後開始</string>
+    <string name="finder_held">繼續按住未識別的按鍵</string>
+    <string name="finder_again">重新掃描</string>
+    <string name="finder_missing">系統需要較新版本的核心才能讀取晶片接腳。</string>
+    <string name="finder_no_answer">掃描未完成。請再試一次。</string>
+    <!-- %1$s is a pin like GPIO2_A5 -->
+    <string name="finder_found">按鍵接駁至 %1$s。</string>
+    <!-- %1$s is a pin like GPIO2_A5, %2$s a button like L1 -->
+    <string name="finder_known_one">按鍵接駁至 %1$s，對應 %2$s，已可使用。</string>
+    <string name="finder_already">按鍵接駁至 %1$s，已加入為額外按鍵。如仍未能使用，請重新啟動掌機。</string>
+    <string name="finder_other_use">按鍵接駁至 %1$s，但該接腳已有其他用途，無法用作按鍵。</string>
+    <string name="finder_several">多個接腳的訊號有變。請重新掃描，並只按住未識別的按鍵。</string>
+    <!-- %1$s is a pin like GPIO2_A5, %2$s a button like L1 -->
+    <string name="finder_item_known">%1$s，對應 %2$s</string>
+    <string name="finder_item_other_use">%1$s，另有用途</string>
+    <string name="finder_nothing">未偵測到變化。有些按鍵接駁至電源晶片，或未接駁至主晶片，因此無法用此方法找出。</string>
+    <string name="finder_adc_only">接腳訊號沒有變化，但其中一路 ADC 輸入有變。</string>
+    <string name="finder_adc">有變化的 ADC 輸入：</string>
+    <!-- Channel 2: 1020 to 310 -->
+    <string name="finder_adc_item">通道 %1$s：由 %2$d 變為 %3$d</string>
+    <!-- %4$s is a device tree node, e.g. odroidgo3-joypad -->
+    <string name="finder_adc_item_used">通道 %1$s：由 %2$d 變為 %3$d（%4$s 正在使用）</string>
+    <string name="finder_adc_report">暫時無法使用接駁至 ADC 輸入的按鍵。請把問題報告傳送給我們，讓我們加入支援。</string>
+    <string name="finder_use">用作按鍵</string>
+    <string name="finder_saving">正在儲存</string>
+    <!-- %1$d is the number in "Extra button 1" -->
+    <string name="finder_added">重新啟動後即可使用。它會在「按鍵對應（測試版）」顯示為「額外按鍵 %1$d」。</string>
+    <string name="finder_added_paused">已儲存，但 Kernel Tweaks 已關閉。請到「設定」>「系統」>「Kernel Tweaks」重新啟用，再重新啟動掌機。它會在「按鍵對應（測試版）」顯示為「額外按鍵 %1$d」。</string>
+    <string name="finder_save_failed">無法儲存供下次開機使用。請再試一次。</string>
+    <string name="finder_full">已達 8 個額外按鍵的上限。</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Ativado</string>
+    <string name="cx_off">Desativado</string>
+    <string name="cx_default">Predefinição</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">Retro</string>
+    <string name="cx_orbit">Órbita</string>
+    <string name="cx_signal">Sinal</string>
+    <string name="cx_cartridge">Cartucho</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">Animação de arranque</string>
+    <string name="cx_progress">Progresso do arranque</string>
+    <string name="cx_details">Detalhes do arranque</string>
+    <string name="cx_log">Registo de arranque</string>
+    <string name="cx_theme">Tema</string>
+    <string name="cx_sounds">Sons da interface</string>
+    <string name="cx_enabled">Ativar sons</string>
+    <string name="cx_style">Estilo dos sons</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">Não foi possível aplicar a opção de registo de arranque</string>
+    <string name="cx_update_current">Atualizado</string>
+    <string name="cx_update_ready">Atualização pronta</string>
+    <string name="cx_update_unchecked">Por verificar</string>
+    <string name="cx_update_open">Abrir</string>
+</resources>

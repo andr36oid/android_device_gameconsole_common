@@ -1,0 +1,12 @@
+# andr36oid-smartcap: GPU and memory clock caps while games run, see README.md.
+# Switch off with: setprop persist.andr36oid.smartcap off (caps go back at once).
+service andr36oid-smartcap /vendor/bin/andr36oid-smartcap
+    class late_start
+    user root
+    seclabel u:r:shell:s0
+    group system
+    writepid /dev/cpuset/system-background/tasks
+    disabled
+
+on property:sys.boot_completed=1
+    start andr36oid-smartcap

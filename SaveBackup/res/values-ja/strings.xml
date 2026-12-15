@@ -20,14 +20,14 @@
     <string name="where_easyroms">EASYROMS</string>
     <string name="where_usb">USBドライブ</string>
 
-    <string name="step_start">開始しています…</string>
-    <string name="step_scan">セーブデータを探しています…</string>
-    <string name="step_backup">ファイル %1$d / %2$d をバックアップしています…</string>
-    <string name="step_backup_plain">バックアップしています…</string>
-    <string name="step_copy">バックアップを別の保存先にコピーしています…</string>
-    <string name="step_list">バックアップを読み込んでいます…</string>
-    <string name="step_plan">本体上のセーブデータと比べています…</string>
-    <string name="step_restore">復元しています…</string>
+    <string name="step_start">開始しています</string>
+    <string name="step_scan">セーブデータを探しています</string>
+    <string name="step_backup">ファイル %1$d / %2$d をバックアップしています</string>
+    <string name="step_backup_plain">バックアップしています</string>
+    <string name="step_copy">バックアップを別の保存先にコピーしています</string>
+    <string name="step_list">バックアップを読み込んでいます</string>
+    <string name="step_plan">本体上のセーブデータと比べています</string>
+    <string name="step_restore">復元しています</string>
 
     <string name="backup_done">%1$s をバックアップしました</string>
     <string name="backup_unchanged">前回のバックアップから変更はありません</string>
@@ -120,4 +120,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">設定</string>
+    <string name="settings_backup">設定をバックアップ</string>
+    <string name="settings_backup_sub">ランチャー、ペット、ボタン、見た目、RetroArch と PPSSPP を、EASYROMS に 1 つのファイルとして保存します。パスワード、時計、画面の設定は含みません。</string>
+    <string name="settings_restore">設定を復元</string>
+    <string name="settings_restore_sub">EASYROMS のファイル、または別の本体のファイルから</string>
+    <string name="settings_restore_ask">この本体の設定は EASYROMS の設定に置き換えられ、その後再起動します。セーブデータはそのままです。</string>
+    <string name="settings_saved">設定を EASYROMS にバックアップしました</string>
+    <string name="settings_none">EASYROMS に設定のバックアップがありません</string>
+    <string name="settings_failed">うまくいきませんでした。EASYROMS があり、空き容量はありますか?</string>
 </resources>

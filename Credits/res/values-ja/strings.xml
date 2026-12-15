@@ -17,11 +17,14 @@
     <string name="credits_djparentx">dArkOSen の Linux 5.10 カーネル</string>
     <string name="credits_lineageos">自由でオープンソースの Android ROM</string>
     <string name="credits_android">Google 製</string>
-    <string name="credits_sprout">Simple UI のホーム画面、作者は Indiegesindel</string>
     <string name="credits_bfi">黒フレーム挿入、作者は PakoVM</string>
     <string name="credits_r36tuner">GPU とメモリのオーバークロック、作者は zenmode-adri</string>
     <string name="credits_dpadplayer">Music アプリ、作者は jbriones95</string>
     <string name="credits_yabasanshiro">Saturn エミュレーター、作者は pirry と devMiyax</string>
+    <string name="credits_azahar">3DS エミュレーター、作者は Azahar チーム（Citra の後継）</string>
+    <string name="credits_pocketnative">3DSのゲームを本体向けに再コンパイルしてネイティブで動かす、whovian64作</string>
+    <string name="credits_deadstation">PPSSPP をもとにした PSP エミュレーター、作者は tyrannotorus</string>
+    <string name="credits_deadcast">Flycast をもとにした Dreamcast エミュレーター、作者は tyrannotorus</string>
     <string name="credits_gammaos">アイデアとインスピレーション、作者は TheGammaSqueeze</string>
     <string name="credits_fpsmeter">パフォーマンス表示でゲームの FPS を測る仕組み、作者は rdevz-ph</string>
 

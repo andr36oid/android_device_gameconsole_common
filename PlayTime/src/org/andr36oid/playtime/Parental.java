@@ -74,7 +74,9 @@ final class Parental {
     /** Turns the limits on or off; on needs a PIN set first. */
     static void setOn(Context context, boolean on) {
         prefs(context).edit().putBoolean(KEY_ON, on).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         Settings.Global.putInt(context.getContentResolver(), GLOBAL_ON, on ? 1 : 0);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         BootStart.set(context, on || Breaks.getMinutes(context) > 0);
         final Intent service = new Intent(context, ParentalService.class);
         if (on) {
@@ -94,6 +96,7 @@ final class Parental {
         if (isUnlocked(context) != unlocked) {
             Settings.Global.putInt(context.getContentResolver(), GLOBAL_UNLOCKED,
                     unlocked ? 1 : 0);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         }
     }
 
@@ -169,6 +172,7 @@ final class Parental {
 
     static void setLimitMinutes(Context context, int minutes) {
         prefs(context).edit().putInt(KEY_LIMIT, minutes).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         refresh(context);
     }
 
@@ -178,6 +182,7 @@ final class Parental {
 
     static void setRefillHours(Context context, int hours) {
         prefs(context).edit().putInt(KEY_REFILL, hours).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
     }
 
     static int shutdownMinutes(Context context) {
@@ -186,6 +191,7 @@ final class Parental {
 
     static void setShutdownMinutes(Context context, int minutes) {
         prefs(context).edit().putInt(KEY_SHUTDOWN, minutes).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
     }
 
     // ---- apps
@@ -211,6 +217,7 @@ final class Parental {
                 .putStringSet(allowed ? KEY_ALLOWED : KEY_BLOCKED, new HashSet<>(apps))
                 .putStringSet(allowed ? KEY_BLOCKED : KEY_ALLOWED, other)
                 .commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         refresh(context);
     }
 
@@ -221,7 +228,9 @@ final class Parental {
     }
 
     static void setUsedMs(Context context, long ms) {
+        long before=prefs(context).getLong(KEY_USED,0);
         prefs(context).edit().putLong(KEY_USED, ms).apply();
+        if(before/60_000!=ms/60_000)context.getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"),null);
     }
 
     static long allowanceMs(Context context) {
@@ -239,6 +248,7 @@ final class Parental {
         final long over = Math.max(0, usedMs(context) - allowanceMs(context));
         p.edit().putLong(KEY_EXTRA, p.getLong(KEY_EXTRA, 0) + over + minutes * 60_000L)
                 .putInt(KEY_WARNED, 0).commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         refresh(context);
     }
 
@@ -246,6 +256,7 @@ final class Parental {
     static void refill(Context context) {
         prefs(context).edit().putLong(KEY_USED, 0).putLong(KEY_EXTRA, 0).putInt(KEY_WARNED, 0)
                 .commit();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.playtime.launcher"), null);
         refresh(context);
     }
 

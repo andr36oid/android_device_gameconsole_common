@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Анхны асаалт</string>
+    <string name="home_title">Нүүр дэлгэц</string>
+    <string name="home_body">Заавар дуусахад Yasaburō нүүр дэлгэц энд нээгдэнэ.\n\nЗаавар удахгүй буцаж гарна.</string>
+    <string name="home_back">Заавар руу буцах</string>
+    <string name="home_skip">Зааврыг алгасах</string>
+</resources>

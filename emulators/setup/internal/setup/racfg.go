@@ -3,6 +3,9 @@ package setup
 import (
 	"bufio"
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"os"
 	"strings"
@@ -61,6 +64,12 @@ func cfgGet(path, key string) string {
 // Only one setup process runs at a time (see the worker), so there is no lock: RetroArch
 // itself isn't running when this matters (it writes the whole file back when it quits).
 func (s *Setup) cfgSet(path, key, value string) error {
+	if err := s.recoverConfigInPlace(path); err != nil {
+		return err
+	}
+	if cfgGet(path, key) == value {
+		return nil
+	}
 	old, err := os.ReadFile(path)
 	if err != nil {
 		return err
@@ -75,16 +84,106 @@ func (s *Setup) cfgSet(path, key, value string) error {
 	}
 	out.WriteString(key + ` = "` + value + `"` + "\n")
 
+	return s.rewriteConfigInPlace(path, old, out.Bytes())
+}
+
+// The intent is durable before truncation. Its bytes prove a partial write;
+// size alone cannot distinguish a cut write from a later, shorter user config.
+type configRewriteIntent struct {
+	Length int    `json:"length"`
+	SHA256 string `json:"sha256"`
+	Text   []byte `json:"text"`
+}
+
+func recordConfigIntent(path string, text []byte) error {
+	sum := sha256.Sum256(text)
+	data, err := json.Marshal(configRewriteIntent{len(text), hex.EncodeToString(sum[:]), text})
+	if err != nil {
+		return err
+	}
+	return fsx.WriteFileAtomic(path+".bak.new", data)
+}
+
+func discardConfigBackup(path string) error {
+	for _, name := range []string{path + ".bak", path + ".bak.new"} {
+		if err := os.Remove(name); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+	return syncConfigDirectory(path)
+}
+
+// Restore only a proven interrupted replacement, preserving the live inode.
+func (s *Setup) recoverConfigInPlace(path string) error {
+	old, err := os.ReadFile(path + ".bak")
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	current, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return discardConfigBackup(path)
+	}
+	if err != nil {
+		return err
+	}
+	interrupted := len(current) == 0
+	if !interrupted {
+		data, e := os.ReadFile(path + ".bak.new")
+		var intent configRewriteIntent
+		if e == nil && json.Unmarshal(data, &intent) == nil {
+			sum := sha256.Sum256(intent.Text)
+			interrupted = intent.Length == len(intent.Text) && intent.SHA256 == hex.EncodeToString(sum[:]) &&
+				len(current) < intent.Length && bytes.HasPrefix(intent.Text, current)
+		}
+	}
+	if interrupted {
+		if err := writeInPlace(path, old); err != nil {
+			return err
+		}
+		if err := syncConfigDirectory(path); err != nil {
+			return err
+		}
+		s.Log("restored interrupted config rewrite: %s", path)
+	}
+	return discardConfigBackup(path)
+}
+
+func syncConfigDirectory(path string) error {
+	dir, err := os.Open(dirOf(path))
+	if err != nil {
+		return err
+	}
+	err = dir.Sync()
+	if cerr := dir.Close(); err == nil {
+		err = cerr
+	}
+	return err
+}
+
+// Preserve the existing inode, owner, mode and ACL, including an in-place rollback.
+func (s *Setup) rewriteConfigInPlace(path string, old, replacement []byte) error {
+	if bytes.Equal(old, replacement) {
+		return nil
+	}
 	bak := path + ".bak"
 	if err := fsx.WriteFileAtomic(bak, old); err != nil {
 		return err
 	}
-	if err := writeInPlace(path, out.Bytes()); err == nil {
-		_ = os.Remove(bak)
-		return nil
+	if err := recordConfigIntent(path, replacement); err != nil {
+		return err
+	}
+	// Both backup names must reach the directory before truncating the live inode.
+	if err := syncConfigDirectory(path); err != nil {
+		return err
+	}
+	if err := writeInPlace(path, replacement); err == nil {
+		return discardConfigBackup(path)
 	}
 	if err := writeInPlace(path, old); err == nil {
-		_ = os.Remove(bak)
+		_ = discardConfigBackup(path)
 		s.Log("writing %s failed, the old one is back", path)
 	} else {
 		if o, err := fsx.OwnerOf(dirOf(path)); err == nil {

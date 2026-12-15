@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">Limpieza rápida</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">Borrar actualizaciones antiguas</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">Borrar cachés de apps</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">Borrar archivos sobrantes</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">Borrar cachés de shaders</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">Se conservarán la actualización descargada más reciente y cualquier actualización en curso.</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">¿Eliminar las copias de seguridad y las compresiones de disco sin terminar que tengan más de un día?</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">Los juegos volverán a generar estas cachés de shaders la próxima vez que juegues.</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">Limpieza terminada.</string>
+</resources>

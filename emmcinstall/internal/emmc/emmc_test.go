@@ -244,6 +244,14 @@ func newFakeWith(t *testing.T, extra []fakePart) *fake {
 	}
 	testHooks.read = nil
 	t.Cleanup(func() { testHooks.write, testHooks.read = nil, nil })
+	f.cfg.fs = &fsOps{mount: func(c *Config, dev string, s span, fs string, rw bool, fn func(string) error) error {
+		dir := f.fsDir(dev, s)
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			return err
+		}
+		return fn(dir)
+	}}
+
 	return f
 }
 
@@ -1046,16 +1054,49 @@ func TestUpdateUboot(t *testing.T) {
 		t.Fatalf("after the update: %+v", st)
 	}
 
-	// a different idbloader on the SD card: refused, nothing written
+	// a new trust on the SD card (updates may change it): both halves are written, the second first,
+	// so a cut leaves one whole copy on consoles whose trust holds two
+	half := int64(LoaderEnd-TrustStart) / 2
+	sd, err = os.OpenFile(f.cfg.SDDev, os.O_WRONLY, 0)
+	must(t, err)
+	_, err = sd.WriteAt([]byte("BL3X-new-trust"), TrustStart*Sector)
+	must(t, err)
+	_, err = sd.WriteAt([]byte("BL3X-new-trust"), (TrustStart+half)*Sector)
+	must(t, err)
+	must(t, sd.Close())
+	f.writes = nil
+	must(t, f.cfg.UpdateUboot(f.progress()))
+	if !bytes.Equal(f.emmc(LoaderStart, LoaderEnd-LoaderStart), f.sd(LoaderStart, LoaderEnd-LoaderStart)) {
+		t.Fatal("trust not updated")
+	}
+	if len(f.writes) == 0 || f.writes[0] < (TrustStart+half)*Sector {
+		t.Fatalf("the second trust half must be written first, writes start at sector %d", f.writes[0]/Sector)
+	}
+	for _, off := range f.writes {
+		if off < TrustStart*Sector || off >= LoaderEnd*Sector {
+			t.Fatalf("only the trust changed, wrote at sector %d", off/Sector)
+		}
+	}
+
+	// a different idbloader on the SD card: what starts from the SD card starts from the eMMC, so it is
+	// written too, after everything else
 	sd, err = os.OpenFile(f.cfg.SDDev, os.O_WRONLY, 0)
 	must(t, err)
 	_, err = sd.WriteAt([]byte{1, 2, 3}, (LoaderStart+5)*Sector)
 	must(t, err)
 	must(t, sd.Close())
 	f.writes = nil
-	mustFail(t, f.cfg.UpdateUboot(f.progress()), "idbloader differs")
-	if len(f.writes) != 0 {
-		t.Fatal("wrote after refusing")
+	must(t, f.cfg.UpdateUboot(f.progress()))
+	if !bytes.Equal(f.emmc(LoaderStart, LoaderEnd-LoaderStart), f.sd(LoaderStart, LoaderEnd-LoaderStart)) {
+		t.Fatal("idbloader not updated")
+	}
+	for _, off := range f.writes {
+		if off >= UbootStart*Sector {
+			t.Fatalf("only the idbloader changed, wrote at sector %d", off/Sector)
+		}
+	}
+	if st := f.state(); st.Running != "" || st.Failed != "" || st.LoaderSHA == "" {
+		t.Fatalf("after the loader update: %+v", st)
 	}
 }
 

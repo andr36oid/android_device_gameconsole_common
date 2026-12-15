@@ -1,0 +1,11 @@
+system_internal_prop(andr36oid_pmn_request_prop)
+system_public_prop(andr36oid_pmn_status_prop)
+
+# SubsystemSetup submits the request. The init service runs the broker as shell.
+set_prop(system_app, andr36oid_pmn_request_prop)
+get_prop(system_app, andr36oid_pmn_status_prop)
+set_prop(shell, andr36oid_pmn_request_prop)
+set_prop(shell, andr36oid_pmn_status_prop)
+
+# The vendor init script initializes the state at boot.
+set_prop(vendor_init, andr36oid_pmn_status_prop)

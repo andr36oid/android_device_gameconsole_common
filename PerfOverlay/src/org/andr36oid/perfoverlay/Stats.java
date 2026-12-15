@@ -41,8 +41,18 @@ final class Stats {
 
     /** -1 or NaN where a value couldn't be read. */
     int fps = -1;
+    /** The app in front the frame rate is of, null when none (for the FPS log). */
+    String appPackage;
     /** Screen updates per second, whatever changed on screen. */
     int screenFps = -1;
+    /** Longest time between two of the app's frames in the last update, in ms. Only with
+     *  SurfaceFlinger's frame counters (newer images), like the next two. */
+    int worstFrameMs = -1;
+    /** The frame rate the app's slowest 1 % of frames of the last ~10 s ran at. */
+    int lowFps = -1;
+    /** Frames per second the app queued that never reached the screen. */
+    int droppedFps = -1;
+    int[] frameTimes;
     int cpuPercent = -1;
     int cpuMhz = -1;
     int gpuMhz = -1;
@@ -88,13 +98,17 @@ final class Stats {
         storagePercent = -1;
         fps = -1;
         screenFps = -1;
+        worstFrameMs = -1;
+        lowFps = -1;
+        droppedFps = -1;
+        frameTimes = null;
         cpuPercent = -1;
         mLastGpuBusy = -1;
         gpuPercent = -1;
     }
 
-    void sample(boolean everything) {
-        sampleFps();
+    void sample(boolean everything, boolean graph) {
+        sampleFps(graph);
         if (!everything) {
             return;
         }
@@ -110,12 +124,19 @@ final class Stats {
         sampleStorage();
     }
 
-    private void sampleFps() {
+    private void sampleFps(boolean graph) {
         sampleScreenFps();
-        final int app = mAppFrames.sample();
+        final int app = mAppFrames.sample(graph);
+        frameTimes = mAppFrames.frameTimes();
         fps = app >= 0 ? app : screenFps;
+        appPackage = app >= 0 ? mAppFrames.front() : null;
+        worstFrameMs = app >= 0 ? mAppFrames.worstFrameMs() : -1;
+        lowFps = app >= 0 ? mAppFrames.lowFps() : -1;
+        droppedFps = app >= 0 ? mAppFrames.droppedPerSecond() : -1;
         if (Log.isLoggable(TAG, Log.DEBUG)) {
-            Log.d(TAG, "fps: app " + app + " (" + mAppFrames.layer() + "), screen " + screenFps);
+            Log.d(TAG, "fps: app " + app + " (" + mAppFrames.layer() + "), screen " + screenFps
+                    + ", worst " + worstFrameMs + " ms, 1% low " + lowFps
+                    + ", dropped " + droppedFps);
         }
     }
 

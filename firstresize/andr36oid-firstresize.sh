@@ -39,15 +39,17 @@ RESIZE_F2FS=${RESIZE_F2FS:-/system/bin/resize.f2fs}
 FSCK_F2FS=${RESIZE_FSCK_F2FS:-/system/bin/fsck.f2fs}
 TMP_MNT=${RESIZE_TMP_MNT:-/mnt/andr36oid-resize-apps}
 BOOT=
+BOOT_MODE=
 
 compression_fresh_format() {
     helper=${RESIZE_COMPRESSION_HELPER:-/system/bin/andr36oid-userdata-compression}
     [ -x "$helper" ] || return 0
     [ "$(getprop ro.andr36oid.userdata_compression)" = lz4 ] || return 0
-    # Caller has checked the GPT and PARTNAME. The helper independently checks
+    # Caller has checked GPT/kernel geometry. The helper independently checks
     # the real block object and preserves every nonblank filesystem verbatim.
     out=$("$helper" format-blank "$BYNAME/userdata" 2>&1) || {
-        log "fresh compressed userdata refused: $out"; return 1;
+        log "fresh compressed userdata unavailable: $out; falling back to plain userdata formatted by Android"
+        return 0
     }
     log "$out"
 }
@@ -64,13 +66,14 @@ log() {
 }
 
 boot_mount() { # <ro|rw>
-    mkdir -p "$BOOT_MNT"
+    [ -d "$BOOT_MNT" ] || mkdir -p "$BOOT_MNT"
     mount -t vfat -o "$1,noatime" "$BYNAME/BOOT" "$BOOT_MNT" 2>/dev/null || return 1
     BOOT=$BOOT_MNT
+    BOOT_MODE=$1
 }
 boot_umount() {
     [ -n "$BOOT" ] || return 0
-    sync
+    [ "$BOOT_MODE" != rw ] || sync
     umount "$BOOT_MNT"
     BOOT=
 }
@@ -115,7 +118,9 @@ plan_userdata() {
 
 # Only on a start from the SD card. andr36oid installed on the built-in eMMC got its
 # partitions from the installer, and an andr36oid card in the slot is just a card there.
-case " $(cat "${RESIZE_CMDLINE:-/proc/cmdline}" 2>/dev/null) " in
+cmdline=
+IFS= read -r cmdline 2>/dev/null < "${RESIZE_CMDLINE:-/proc/cmdline}" || :
+case " $cmdline " in
 *" androidboot.boot_devices=ff390000.dwmmc "*) exit 0 ;;
 esac
 
@@ -162,9 +167,14 @@ wait_node() { # <number>
 
 # AUTOAPK read-only at $APPS_MNT, readable by everyone (the setup's app page is an app)
 apps_mount() {
-    audit_layout created || return 1
     [ -e "$SYS/$disk/${disk}p13" ] || return 0
+    audit_layout created || return 1
     wait_node 13 || return 0
+    # BLKPG has no PARTNAME, so ueventd cannot publish the moved AUTOAPK name.
+    # The GPT audit above already proved this same-disk p13 is AUTOAPK.
+    if [ -L "$BYNAME/AUTOAPK" ] || [ ! -e "$BYNAME/AUTOAPK" ]; then
+        ln -sf "$DEV/${disk}p13" "$BYNAME/AUTOAPK" || log "could not publish AUTOAPK by-name link"
+    fi
     mkdir -p "$APPS_MNT"
     mountpoint -q "$APPS_MNT" 2>/dev/null && return 0
     out=$(mount -t exfat -o ro,nosuid,nodev,noexec,uid=0,gid=0,fmask=0022,dmask=0022 \
@@ -240,7 +250,7 @@ prepared_layout_valid() {
     [ -f "$BOOT/andr36oid-layout.txt" ] || return 1
     [ "$(head -n 1 "$BOOT/andr36oid-layout.txt")" = prepared-1 ] || return 1
     [ ! -e "$SYS/$disk/${disk}p12" ] && [ "$(part_last 2)" = "$SYSTEM_END" ] || return 1
-    awk 'NR==1 {next} NF!=3 || $1!~/^(userdata|AUTOAPK|EASYROMS|DARKOS)$/ ||
+    awk 'NR==1 {next} NF!=3 || $1!~/^(userdata|AUTOAPK|EASYROMS|LINUX|DARKOS)$/ ||
       $2!~/^[0-9]+$/ || $3!~/^[0-9]+$/ || $2+0>$3+0 || seen[$1]++ {bad=1}
       END {exit bad || !seen["userdata"] || !seen["AUTOAPK"]}' "$BOOT/andr36oid-layout.txt" || return 1
     marker_span() { awk -v n="$1" '$1==n {print $2, $3}' "$BOOT/andr36oid-layout.txt"; }
@@ -256,7 +266,10 @@ prepared_layout_valid() {
         [ "$(part_last 6)" = "$2" ] || return 1
     fi
     planned_apps_end=$2
-    for item in '7:EASYROMS' '14:DARKOS'; do
+    # p14 was called DARKOS on older cards
+    guest=LINUX; [ -z "$(marker_span DARKOS)" ] || guest=DARKOS
+    [ "$guest" = LINUX ] || [ -z "$(marker_span LINUX)" ] || return 1
+    for item in 7:EASYROMS "14:$guest"; do
         number=${item%%:*}; label=${item#*:}; span=$(marker_span "$label")
         if [ -e "$SYS/$disk/${disk}p$number" ]; then
             set -- $span; [ "$#" = 2 ] || return 1
@@ -325,11 +338,11 @@ if [ -e "$SYS/$disk/${disk}p6" ]; then
     boot_mount ro || { apps_mount; exit 0; }
     if [ -e "$SYS/$disk/${disk}p14" ] || [ -e "$BOOT/andr36oid-layout.txt" ]; then
         if [ -e "$BOOT/resize-pending" ]; then
-            log "prepared/DARKOS layout with legacy resize-pending: refusing destructive recovery"
-            LAYOUT_DETAILS="Unexpected legacy resize-pending on a protected prepared/DARKOS layout"; layout_refuse; exit 1
+            log "prepared/LINUX layout with legacy resize-pending: refusing destructive recovery"
+            LAYOUT_DETAILS="Unexpected legacy resize-pending on a protected prepared/LINUX layout"; layout_refuse; exit 1
         fi
         if ! prepared_layout_valid; then
-            log "prepared/DARKOS layout inventory mismatch: leaving all partitions untouched"
+            log "prepared/LINUX layout inventory mismatch: leaving all partitions untouched"
             LAYOUT_DETAILS="Prepared layout inventory does not match the partition table"; layout_refuse; exit 1
         fi
     fi
@@ -345,6 +358,15 @@ if [ -e "$SYS/$disk/${disk}p6" ]; then
         exit 0
     fi
     if [ ! -e "$BOOT/resize-pending" ]; then
+        # A card the flasher laid out is not resized here, but its first start is
+        # just as long (Android formats the blank userdata): 4 gives it the same
+        # progress bar a resized card gets (BootLogScreen.cpp).
+        # (blkid must name the cache partition, or an empty answer means nothing)
+        if [ -z "$(blkid -o value -s TYPE "$BYNAME/userdata" 2>/dev/null)" ] &&
+                [ -n "$(blkid -o value -s TYPE "$BYNAME/cache" 2>/dev/null)" ]; then
+            setprop sys.andr36oid.resizing 4 2>/dev/null
+            log "first start of a prepared card"
+        fi
         compression_fresh_format || { boot_umount; exit 1; }
         boot_umount
         apps_mount
@@ -356,7 +378,7 @@ if [ -e "$SYS/$disk/${disk}p6" ]; then
     log "a resize was cut off, setting up userdata and EASYROMS again"
 else
     if [ -e "$SYS/$disk/${disk}p14" ]; then
-        LAYOUT_DETAILS="DARKOS exists without userdata: refusing legacy resize"; layout_refuse; exit 1
+        LAYOUT_DETAILS="LINUX exists without userdata: refusing legacy resize"; layout_refuse; exit 1
     fi
     # Only on the layout the image makes: system ends right before userdata, and
     # nothing after it but the image's AUTOAPK right behind system

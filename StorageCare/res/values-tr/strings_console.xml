@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">Çiftler açık</string>
+ <string name="cx_dups_off_short">Çiftler kapalı</string>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_cleanup">Yer aç</string>
+    <string name="cx_rules">Tarama kuralları</string>
+    <string name="cx_scanning">Aranıyor</string>
+    <string name="cx_scan_failed">Tarama başarısız</string>
+    <string name="cx_not_scanned">Taranmadı</string>
+    <string name="cx_dups_on">Çift dosyalar dahil</string>
+    <string name="cx_dups_off">Çift dosyalar hariç</string>
+    <plurals name="cx_states"><item quantity="one">Oyun başına %d kayıt durumu</item><item quantity="other">Oyun başına %d kayıt durumu</item></plurals>
+    <plurals name="cx_backups"><item quantity="one">Konum başına %d yedek</item><item quantity="other">Konum başına %d yedek</item></plurals>
+    <string name="cx_nothing">Silinecek dosya yok</string>
+    <string name="cx_keep_states">Kayıt durumları</string>
+</resources>

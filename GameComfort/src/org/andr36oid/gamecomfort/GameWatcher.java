@@ -33,6 +33,7 @@ final class GameWatcher {
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Games mGames;
     private final BrightnessRules mBrightness;
+    private final BatteryForecast mBatteryForecast;
     private String mForeground;
     private boolean mRunning;
 
@@ -59,10 +60,25 @@ final class GameWatcher {
             mHandler.removeCallbacks(mCheck);
             mHandler.postDelayed(mCheck, SETTLE_MS);
         }
+
+        // A game closed by force-stop (the HOME + START rescue, a crash) only removes its task: the launcher is
+        // already under it, so no stack change follows (2026-12-13, Wi-Fi off in games stayed off)
+        @Override
+        public void onTaskRemoved(int taskId) {
+            mHandler.removeCallbacks(mCheck);
+            mHandler.postDelayed(mCheck, SETTLE_MS);
+        }
+
+        @Override
+        public void onTaskMovedToFront(ActivityManager.RunningTaskInfo taskInfo) {
+            mHandler.removeCallbacks(mCheck);
+            mHandler.postDelayed(mCheck, SETTLE_MS);
+        }
     };
 
-    GameWatcher(Context context) {
+    GameWatcher(Context context, BatteryForecast batteryForecast) {
         mContext = context;
+        mBatteryForecast = batteryForecast;
         mGames = new Games(context);
         mBrightness = new BrightnessRules(context);
     }
@@ -78,6 +94,7 @@ final class GameWatcher {
             mRunning = true;
             mContext.getContentResolver().registerContentObserver(Settings.Global.getUriFor(GameMode.TURBO), false, mTuningSettings);
             mContext.getContentResolver().registerContentObserver(Settings.Global.getUriFor(GameMode.AFFINITY), false, mTuningSettings);
+            mContext.getContentResolver().registerContentObserver(Settings.Global.getUriFor(GameWifiSwitch.SETTING), false, mTuningSettings);
             mForeground = null;
             mHandler.post(mCheck);
         } catch (RemoteException e) {
@@ -107,8 +124,11 @@ final class GameWatcher {
             return;
         }
         final String pkg = foregroundPackage();
+        final boolean game = mGames.isGame(pkg);
         mBrightness.foreground(pkg);
-        GameMode.foreground(mContext, pkg, mGames.isGame(pkg));
+        GameMode.foreground(mContext, pkg, game);
+        mBatteryForecast.foreground(pkg, game);
+        if (!mContext.getPackageName().equals(pkg)) GameWifiSwitch.update(mContext, game);
         // Our own screens (Continue, Game mode) come and go on top of the game; they don't
         // count as leaving it
         if (pkg == null || pkg.equals(mForeground) || pkg.equals(mContext.getPackageName())) {
@@ -116,7 +136,6 @@ final class GameWatcher {
         }
         final boolean first = mForeground == null;
         mForeground = pkg;
-        final boolean game = mGames.isGame(pkg);
         Continue.onForeground(mContext, pkg, game);
         mHandler.removeCallbacks(mLookUp);
         if (game) {

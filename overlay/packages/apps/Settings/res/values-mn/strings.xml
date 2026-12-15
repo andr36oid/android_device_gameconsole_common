@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="about_settings" product="tablet">Консолын тухай</string>
+    <string name="about_settings" product="default">Консолын тухай</string>
+    <string name="about_settings" product="device">Консолын тухай</string>
+    <string name="wifi_hotspot_tethering_on_subtext" product="tablet">Энэ консолын интернэтийг хотспотоор хуваалцаж байна</string>
+    <string name="usb_tethering_subtext" product="tablet">Консолын интернэтийг USB-ээр хуваалцах</string>
+    <string name="bluetooth_tethering_subtext" product="tablet">Консолын интернэтийг Bluetooth-ээр хуваалцах</string>
+</resources>

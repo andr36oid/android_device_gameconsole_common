@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">Retro</string>
+    <string name="cx_orbit">Orbita</string>
+    <string name="cx_signal">Sygnał</string>
+    <string name="cx_cartridge">Kartridż</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">Animacja startowa</string>
+    <string name="cx_progress">Postęp uruchamiania</string>
+    <string name="cx_details">Szczegóły uruchamiania</string>
+    <string name="cx_log">Dziennik startu</string>
+    <string name="cx_theme">Motyw</string>
+    <string name="cx_sounds">Dźwięki interfejsu</string>
+    <string name="cx_enabled">Włączone</string>
+    <string name="cx_style">Styl dźwięków</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">Nie udało się zmienić ustawienia dziennika startu</string>
+    <string name="cx_update_current">Aktualny</string>
+    <string name="cx_update_ready">Aktualizacja gotowa</string>
+    <string name="cx_update_unchecked">Nie sprawdzono</string>
+    <string name="cx_update_open">Otwórz</string>
+</resources>

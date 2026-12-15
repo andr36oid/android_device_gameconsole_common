@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ethernet_title">Ethernet</string>
+    <string name="ethernet_summary">USB Ethernet ماسلاشتۇرغۇچ، تېلېفوننىڭ USB تور ھەمبەھرى ۋە USB مودېم</string>
+    <string name="ethernet_unavailable">بۇ قۇرۇلمىدا Ethernet يوق</string>
+    <string name="ethernet_none_title">ھېچنېمە چېتىلمىغان</string>
+    <string name="ethernet_none_summary">USB Ethernet ماسلاشتۇرغۇچ چېتىڭ ياكى USB تور ھەمبەھرى ئېچىلغان تېلېفوننى ئۇلاڭ. iPhone دا «شەخسىي قىزىق نۇقتا»نى ئېچىڭ.</string>
+    <string name="ethernet_iface_adapter">سىملىق ماسلاشتۇرغۇچ (%1$s)</string>
+    <string name="ethernet_iface_phone">تېلېفون، USB تور ھەمبەھرى (%1$s)</string>
+    <string name="ethernet_iface_modem">USB كۆچمە كەڭ بەلۋاغ مودېمى (%1$s)</string>
+    <string name="ethernet_status">ھالەت</string>
+    <string name="ethernet_status_connected">ئۇلانغان</string>
+    <string name="ethernet_status_no_internet">ئۇلانغان، ئىنتېرنېت يوق</string>
+    <string name="ethernet_status_connecting">ئۇلىنىۋاتىدۇ</string>
+    <string name="ethernet_status_unplugged">سىم چېتىلمىغان</string>
+    <string name="ethernet_status_phone_waiting">تېلېفوننى كۈتۈۋاتىدۇ</string>
+    <string name="ethernet_status_modem_waiting">كۆچمە تورنى كۈتۈۋاتىدۇ</string>
+    <string name="ethernet_ip_address">IP ئادرېسى</string>
+    <string name="ethernet_gateway">تور ئۆتكىلى</string>
+    <string name="ethernet_dns">DNS مۇلازىمېتىرلىرى</string>
+    <string name="ethernet_mac">MAC ئادرېسى</string>
+    <string name="ethernet_speed">ئۇلىنىش سۈرئىتى</string>
+    <string name="ethernet_speed_value">%1$d Mbps</string>
+    <string name="ethernet_unknown">ئىشلەتكىلى بولمايدۇ</string>
+    <string name="ethernet_not_set">تەڭشەلمىگەن</string>
+    <string name="ethernet_ip_settings">IP تەڭشەكلىرى</string>
+    <string name="ethernet_ip_dhcp">DHCP</string>
+    <string name="ethernet_ip_static">مۇقىم</string>
+    <string name="ethernet_static_ip">مۇقىم IP ئادرېسى</string>
+    <string name="ethernet_static_ip_hint">مەسىلەن 192.168.1.50/24</string>
+    <string name="ethernet_static_gateway">مۇقىم تور ئۆتكىلى</string>
+    <string name="ethernet_static_gateway_hint">مەسىلەن 192.168.1.1؛ يوق بولسا بوش قالدۇرۇڭ</string>
+    <string name="ethernet_static_dns">مۇقىم DNS مۇلازىمېتىرلىرى</string>
+    <string name="ethernet_static_dns_hint">مەسىلەن 1.1.1.1، 8.8.8.8</string>
+    <string name="ethernet_static_needs_ip">ئاۋۋال IP ئادرېسىنى تەڭشەڭ</string>
+    <string name="ethernet_invalid_ip">IPv4 ئادرېسى كىرگۈزۈڭ. خالىسىڭىز /24 كە ئوخشاش ئالدى قوشۇلما ئۇزۇنلۇقىنى قوشۇڭ</string>
+    <string name="ethernet_invalid_gateway">IPv4 ئادرېسى كىرگۈزۈڭ ياكى بوش قالدۇرۇڭ</string>
+    <string name="ethernet_invalid_dns">IP ئادرېسلىرىنى پەش بىلەن ئايرىپ كىرگۈزۈڭ</string>
+    <string name="ethernet_save_failed">IP تەڭشەكلىرى ئۆزگەرتىلمىدى</string>
+</resources>

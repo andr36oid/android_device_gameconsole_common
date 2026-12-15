@@ -38,7 +38,6 @@
     <string name="measure_summary">Findet heraus, wie viel der Akku wirklich speichert: einmal voll laden, dann spielen, bis sich die Konsole ausschaltet</string>
     <string name="measure_how">Damit findest du heraus, wie viel Ladung der Akku wirklich speichert, und die Prozentanzeige wird genauer.\n\n1. Lade, bis die Konsole „Voll“ meldet.\n2. Zieh das Ladegerät ab und benutze die Konsole ganz normal, bis sie sich von selbst ausschaltet. Ruhezustand und Neustarts sind okay, aber lade dazwischen nicht.\n3. Lade sie wieder auf und schalte sie ein. Das Ergebnis erscheint hier.\n\nEine Benachrichtigung zeigt, wie weit die Messung ist.</string>
     <string name="measure_start">Starten</string>
-    <string name="measure_limit_on">Das Ladelimit ist an, daher wird der Akku nie ganz voll. Schalte zuerst das Ladelimit aus.</string>
     <string name="measure_charge">Warten: voll laden, dann Ladegerät abziehen</string>
     <string name="measure_unplug">Voll. Ladegerät abziehen, dann geht es los</string>
     <string name="measure_running"><xliff:g id="mah">%1$d</xliff:g> mAh bisher verbraucht. Weiterspielen, bis sich die Konsole ausschaltet.</string>
@@ -74,10 +73,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Akkuschonung</string>
-    <string name="limit_setting">Ladegrenze</string>
-    <string name="limit_off">Aus, auf 100% laden</string>
-    <string name="limit_choice">Bei <xliff:g id="percent">%1$d</xliff:g>%% stoppen</string>
-    <string name="limit_summary_off">Aus. Wenn die Konsole oft am Ladegerät bleibt, hält der Akku mit einer Ladegrenze mehr Jahre durch.</string>
-    <string name="limit_summary">Stoppt das Laden bei <xliff:g id="limit">%1$d</xliff:g>%% und beginnt bei <xliff:g id="resume">%2$d</xliff:g>%% wieder. Dazwischen läuft die Konsole über das Ladegerät. Schalte die Grenze vor einer langen Reise aus, damit der Akku voll wird.</string>
-    <string name="status_limit_hold">Angeschlossen, an der Ladegrenze gehalten</string>
 </resources>

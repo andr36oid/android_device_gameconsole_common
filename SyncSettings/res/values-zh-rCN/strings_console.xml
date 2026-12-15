@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_library">游戏库</string>
+    <string name="cx_library_settings">游戏库和设置</string>
+    <string name="cx_settings">RetroArch 设置</string>
+    <string name="cx_nothing">未选择同步内容</string>
+</resources>

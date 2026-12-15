@@ -11,7 +11,7 @@
 
     <string name="save_title">Guardar informe</string>
     <string name="save_summary">Se guarda en EASYROMS, en la carpeta andr36oid-reports</string>
-    <string name="save_running">Guardando %1$s (paso %2$d de %3$d)…</string>
+    <string name="save_running">Guardando %1$s (paso %2$d de %3$d)</string>
     <string name="save_done">Guardado: %1$s</string>
     <string name="save_done_toast">Informe guardado en %1$s</string>
     <string name="save_failed">No se ha guardado. %1$s</string>
@@ -40,4 +40,30 @@
     <string name="crash_title">La consola se ha reiniciado tras un error</string>
     <string name="crash_text">Guarda ahora un informe de problemas, mientras los registros siguen ahí, y envíalo con una descripción de lo que ha pasado.</string>
     <string name="crash_action">Guardar informe</string>
+    <string name="qr_title">Mostrar como código QR</string>
+    <string name="qr_summary">Lo más importante para la cámara de un móvil: la versión, la consola y el último fallo</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">Fallos recientes</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">Registros de fallos, volcados de memoria y extractos del registro</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">No se registraron fallos recientes.</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">Este registro de fallo ya no está disponible.</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">Mostrar código QR</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">Tiempo de arranque</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">Esperando la primera medición de arranque.</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s arrancó en %2$.1f segundos.</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s arrancó en %2$.1f segundos. Mediana reciente: %3$.1f segundos.</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">Arranque lento. %1$s tardó %2$.1f segundos. Mediana reciente: %3$.1f segundos.</string>
 </resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.andr36oid.kerneltweaks"
+    android:versionCode="31"
     android:sharedUserId="android.uid.system">
 
     <!-- Restart after changing a start option (the system user has it anyway) -->
@@ -31,5 +32,7 @@
                 android:name="com.android.settings.icon"
                 android:resource="@drawable/ic_kernel_tweaks" />
         </activity>
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.kerneltweaks.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

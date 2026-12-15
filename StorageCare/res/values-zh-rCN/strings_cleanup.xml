@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">快速清理</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">清除旧更新</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">清除应用缓存</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">清除残留文件</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">清除着色器缓存</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">最新下载的更新以及正在进行的更新会保留。</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">删除超过一天的未完成备份和光盘压缩文件？</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">下次游玩时，游戏会重新生成这些着色器缓存。</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">清理完成。</string>
+</resources>

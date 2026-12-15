@@ -1,0 +1,10 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_touch">Touch controls</string>
+ <string name="cx_profile">App profile</string>
+ <string name="cx_choose_app">Choose an app</string>
+<plurals name="cx_profiles"><item quantity="one">%d profile</item><item quantity="other">%d profiles</item></plurals>
+ <string name="cx_none">None</string>
+</resources>

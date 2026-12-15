@@ -57,8 +57,6 @@
 
     <!-- FN = home -->
     <string name="tutorial_home_title">FN adalah tombol Beranda</string>
-    <string name="tutorial_home_body">Tekan FN saja untuk ke layar utama dari mana pun, bahkan dari dalam game. Layar utamanya adalah Daijishou, tempat game dan aplikasi Anda.\n\nCoba sekarang: tekan FN. Tutorial ini kembali sendiri beberapa detik kemudian.</string>
-    <string name="tutorial_home_body_simple">Tekan FN saja untuk ke layar utama dari mana pun, bahkan dari dalam game. Layar utamanya adalah Simple UI: aplikasi favorit Anda di “Disematkan”, semua aplikasi di “Aplikasi”.\n\nCoba sekarang: tekan FN. Tutorial ini kembali sendiri beberapa detik kemudian.</string>
     <string name="tutorial_home_task">Tekan FN</string>
     <string name="tutorial_home_back">Selamat datang kembali. Semudah itu.</string>
 
@@ -91,8 +89,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">Tempat game Anda</string>
-    <string name="tutorial_games_body">Masukkan kartu SD ke komputer. Selain drive BOOT yang kecil, akan muncul drive besar bernama EASYROMS: itu untuk game Anda.\n\nBeri setiap sistem foldernya sendiri, dengan nama seperti nes, snes, gba, megadrive, atau psx.\n\nLalu buka Daijishou (tekan FN), tambahkan platform dan pilih foldernya di EASYROMS. Daijishou menampilkan daftar game dan memulainya di RetroArch atau PPSSPP.</string>
-    <string name="tutorial_games_body_no_fn">Masukkan kartu SD ke komputer. Selain drive BOOT yang kecil, akan muncul drive besar bernama EASYROMS: itu untuk game Anda.\n\nBeri setiap sistem foldernya sendiri, dengan nama seperti nes, snes, gba, megadrive, atau psx.\n\nLalu buka Daijishou, tambahkan platform dan pilih foldernya di EASYROMS. Daijishou menampilkan daftar game dan memulainya di RetroArch atau PPSSPP.</string>
     <!-- Under the games text, when the EASYROMS partition was found -->
     <string name="tutorial_games_space">EASYROMS di kartu ini: <xliff:g id="free">%1$s</xliff:g> kosong dari <xliff:g id="total">%2$s</xliff:g>.</string>
 
@@ -104,4 +100,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">Tutorial</string>
     <string name="tutorial_change_fn">Ubah FN</string>
+    <string name="tutorial_home_body">Cukup tekan FN untuk kembali ke layar utama dari mana saja, bahkan saat bermain. Layar utama itu bernama Yasaburō. Game dan aplikasi Anda ada di sana.\n\nCoba sekarang: tekan FN. Panduan ini akan kembali sendiri beberapa detik kemudian.</string>
+    <string name="tutorial_games_body_ready">Masukkan kartu SD ke komputer. Selain drive kecil BOOT, akan muncul drive besar bernama ‘EASYROMS\' untuk menyimpan game Anda.\n\nMasukkan tiap game ke folder sistemnya, misalnya nes, snes, gba, megadrive, atau psx.\n\nYasaburō (tekan FN) mengenali sistem dan folder ini. Setiap kali Anda kembali, Yasaburō otomatis mencari game baru dan menampilkan sistem yang sudah berisi game.</string>
+    <string name="tutorial_games_body_ready_no_fn">Masukkan kartu SD ke komputer. Selain drive kecil BOOT, akan muncul drive besar bernama ‘EASYROMS\' untuk menyimpan game Anda.\n\nMasukkan tiap game ke folder sistemnya, misalnya nes, snes, gba, megadrive, atau psx.\n\nYasaburō, layar utama Anda, mengenali sistem dan folder ini. Setiap kali Anda kembali, Yasaburō otomatis mencari game baru dan menampilkan sistem yang sudah berisi game.</string>
 </resources>

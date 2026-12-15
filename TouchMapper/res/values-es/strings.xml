@@ -143,4 +143,5 @@
     <string name="editor_replaced_stick">Se ha eliminado la asignación conjunta de <xliff:g id="stick">%1$s</xliff:g>. Ahora cada dirección funciona por separado.</string>
     <string name="editor_replaced_stick_directions">Se han eliminado las asignaciones de cada dirección de <xliff:g id="stick">%1$s</xliff:g>. Ahora funciona como un solo control.</string>
     <string name="touch_overlay_off">Superposición táctil desactivada - gamepad restaurado</string>
+    <string name="editor_game_keeps_covering">El juego vuelve a tapar el editor una y otra vez. El editor se ha cerrado y se han perdido los cambios sin guardar.</string>
 </resources>

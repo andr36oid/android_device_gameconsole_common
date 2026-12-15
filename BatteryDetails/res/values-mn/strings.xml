@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="details_title">Батерейн дэлгэрэнгүй</string>
+    <string name="details_summary">Хүчдэл, гүйдэл, цэнэглэх хугацаа, 24 цагийн график</string>
+    <string name="percent">"<xliff:g id="percent">%1$d</xliff:g>%%"</string>
+    <string name="status_charging">Цэнэглэж байна</string>
+    <string name="status_full">Дүүрсэн</string>
+    <string name="status_discharging">Батерейгаар ажиллаж байна</string>
+    <string name="status_not_charging">Залгасан, цэнэглэхгүй байна</string>
+    <string name="time_to_full">Дүүртэл ойролцоогоор <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="time_left">Энэ хурдаар ойролцоогоор <xliff:g id="time">%1$s</xliff:g> үлдсэн</string>
+    <string name="status_and_time">"<xliff:g id="status">%1$s</xliff:g> · <xliff:g id="time">%2$s</xliff:g>"</string>
+    <string name="graph_title">Сүүлийн 24 цаг</string>
+    <string name="graph_empty">Консол ашиглах тусам график дүүрнэ. Сэрүүн үед 15 минут тутам нэг цэг нэмэгдэнэ.</string>
+    <string name="graph_ago">24 h өмнө</string>
+    <string name="graph_now">одоо</string>
+    <string name="now_title">Одоогийн төлөв</string>
+    <string name="voltage">Хүчдэл</string>
+    <string name="current">Гүйдэл</string>
+    <string name="power">Чадал</string>
+    <string name="temperature">Процессорын хэм</string>
+    <string name="charger">Цэнэглэгч</string>
+    <string name="capacity_title">Батерейн багтаамж</string>
+    <string name="capacity_setting">Багтаамж</string>
+    <string name="capacity_hint">Батерей дээр бичсэн байдаг. Утга буруу бол цэнэгийн хувь зөрнө.</string>
+    <string name="capacity_reset"><xliff:g id="mah">%1$d</xliff:g> mAh болгож сэргээх</string>
+    <string name="capacity">Цэнэг хэмжигчийн ашиглаж буй утга</string>
+    <string name="measure_title">Багтаамж хэмжих</string>
+    <string name="measure_summary">Батерейн бодит багтаамжийг хэмжинэ. Бүрэн цэнэглээд консол унтартал тоглоно.</string>
+    <string name="measure_how">Батерей бодитоор хэчнээн цэнэг барьдгийг хэмжиж, цэнэгийн хувийг илүү нарийвчлалтай болгоно.\n\n1. Консол дүүрснийг заатал цэнэглэнэ.\n2. Цэнэглэгчийг салгаад консол өөрөө унтрах хүртэл хэвийн ашиглана. Унтуулах, дахин асаах боломжтой ч дундуур нь цэнэглэж болохгүй.\n3. Цэнэглээд дахин асаана. Үр дүн энд гарна.\n\nЯвцыг мэдэгдлээс харна.</string>
+    <string name="measure_start">Эхлүүлэх</string>
+    <string name="measure_charge">Хүлээж байна: дүүртэл цэнэглээд салгана уу</string>
+    <string name="measure_unplug">Дүүрлээ. Эхлүүлэхийн тулд цэнэглэгчээ салгана уу</string>
+    <string name="measure_running">Одоогоор <xliff:g id="mah">%1$d</xliff:g> mAh зарцуулжээ. Консол унтартал хэрэглээрэй.</string>
+    <string name="measure_channel">Батерейн хэмжилт</string>
+    <string name="measure_stop_question">Хэмжилтийг зогсоох уу? Одоогийн хэмжилт устна.</string>
+    <string name="measure_stop">Зогсоох</string>
+    <string name="measure_keep_going">Үргэлжлүүлэх</string>
+    <string name="measure_done_title">Батерейг хэмжлээ</string>
+    <string name="measure_done_text">Батерей ойролцоогоор <xliff:g id="mah">%1$d</xliff:g> mAh багтаамжтай. Ашиглах бол сонгоно уу.</string>
+    <string name="measure_use_question">Батерей дүүрснээс консол унтрах хүртэл <xliff:g id="measured">%1$d</xliff:g> mAh зарцуулжээ. Багтаамжийг <xliff:g id="mah">%2$d</xliff:g> mAh болгох уу?</string>
+    <string name="measure_use">Ашиглах</string>
+    <string name="measure_discard">Хаях</string>
+    <string name="measure_failed_title">Батерейн хэмжилт зогслоо</string>
+    <string name="measure_fail_plugged">Батерей дуусаагүй байхад цэнэглэгч залгасан тул зогслоо. Дахин оролдох бол сонгоно уу.</string>
+    <string name="measure_fail_charged">Батерей дуусаагүй байхад цэнэг нэмэгдсэн тул зогслоо. Дахин оролдох бол сонгоно уу.</string>
+    <string name="measure_fail_short">Хэмжилт хэт бага гарсан тул зогслоо. Дахин оролдох бол сонгоно уу.</string>
+    <string name="limit_title">Батерейн арчилгаа</string>
+    <string name="value_voltage">"<xliff:g id="volts">%1$.2f</xliff:g> V"</string>
+    <string name="value_current_in"><xliff:g id="ma">%1$d</xliff:g> mA орж байна</string>
+    <string name="value_current_out"><xliff:g id="ma">%1$d</xliff:g> mA гарч байна</string>
+    <string name="value_power">"<xliff:g id="watts">%1$.2f</xliff:g> W"</string>
+    <string name="value_temperature">"<xliff:g id="celsius">%1$.1f</xliff:g> °C"</string>
+    <string name="value_capacity">"<xliff:g id="mah">%1$d</xliff:g> mAh"</string>
+    <string name="value_capacity_default"><xliff:g id="mah">%1$d</xliff:g> mAh (өгөгдмөл)</string>
+    <string name="charger_none">Залгаагүй</string>
+    <string name="charger_usb">USB</string>
+    <string name="charger_ac">Залгуурын цэнэглэгч</string>
+    <string name="unknown">Тодорхойгүй</string>
+    <string name="about">Цэнэгийн хувийг хэмжигч тооцоолдог. Хүчдэлийг шууд хэмждэг: 4.2 V орчимд дүүрсэн, 3.7 V орчимд талдаа, 3.4 V орчимд консол унтарна. Тоглох үед хүчдэл буурч, амраахад эргээд нэмэгддэг.\n\nЦэнэгийн хувь ба хүчдэл зөрвөл консол дүүрснийг заатал цэнэглэнэ үү. Ингэснээр хэмжигч тооцоогоо засна.\n\nХугацааг одоогийн гүйдлээр тоймлон тооцоолсон.</string>
+    <string name="duration_min">"<xliff:g id="minutes">%1$d</xliff:g> min"</string>
+    <string name="duration_h_min">"<xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min"</string>
+</resources>

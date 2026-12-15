@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">ئۈسكۈنە بىلەن قوزغات</string>
+    <string name="bg_memory">ئەسلەك چېكى</string>
+    <string name="bg_shell">بۇيرۇق قېپىنى ئاچ</string>
+    <string name="bg_remove">بۇ قاچىنى چىقىرىۋەت</string>
+    <string name="bg_stop">ھازىر توختات</string>
+    <string name="bg_hold_remove">بۇ قاچىنى چىقىرىۋېتىش ئۈچۈن بېسىپ تۇرۇڭ.</string>
+    <string name="bg_remove_confirm">%1$s ۋە تەڭشەكلىرىنى چىقىرىۋېتەمدۇق؟ ئەسلى ھۆججەت ۋە ئويۇنلار قالىدۇ.</string>
+    <string name="bg_shell_command">adb بار كومپيۇتېردا بۇ بۇيرۇقنى ئىجرا قىلىڭ:</string>
+    <string name="bg_copy">بۇيرۇقنى كۆچۈر</string>
+    <string name="bg_needs_stop">توختىتىش كېرەك</string>
+    <string name="bg_on">ئوچۇق</string>
+    <string name="bg_off">تاقاق</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s ئارقا سۇپىدا ئىجرا بولۇۋاتىدۇ</string>
+    <string name="bg_home_running_many">ئارقا سۇپىدا ئىجرا بولۇۋاتقانلار: %1$s</string>
+    <string name="bg_cpu">CPU ۋاقىت چېكى</string>
+    <string name="bg_cpu_value">بىر يادرونىڭ %1$d%% ى</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="cx_app_count_short"><item quantity="other">%d 個應用程式</item></plurals>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_cpu">CPU 頻率</string>
+    <string name="cx_gpu">GPU 頻率</string>
+    <string name="cx_ram">記憶體頻率</string>
+    <string name="cx_uv">降壓</string>
+    <string name="cx_apps">應用程式專用模式</string>
+    <string name="cx_boost">已啟用超頻</string>
+    <string name="cx_speed">超頻頻率</string>
+    <string name="cx_app_count">%1$d 個自訂配置</string>
+    <plurals name="cx_app_count"><item quantity="other">%d 個自訂配置</item></plurals>
+</resources>

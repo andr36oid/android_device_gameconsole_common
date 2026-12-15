@@ -1,6 +1,6 @@
 /* Read-only official GPT/slot audit used before firstresize can format anything.
  * A raw-written image may still have its backup header at the image's old end;
- * unlike the prepared DARKOS reader, this accepts that legitimate first boot. */
+ * unlike the prepared LINUX reader, this accepts that legitimate first boot. */
 static int layout_name(const unsigned char *e,const char *name) {
     size_t n=strlen(name);if(n>=36)return 0;
     for(size_t i=0;i<=n;++i)if(e[56+i*2]!=(i<n?(unsigned char)name[i]:0) || e[57+i*2])return 0;
@@ -13,7 +13,7 @@ static void layout_audit(const char *disk,const char *sys,int created) {
     uint64_t last=le64(h+48);require(capacity%512==0 && le64(h+24)==1 && le64(h+40)>=34 && last>=le64(h+40) && last<=capacity/512-34 && le64(h+32)<=capacity/512-1 && le64(h+32)>last,"layout GPT bounds");
     require(le32(h+80)==128 && le32(h+84)==128 && le64(h+72)>=2 && le64(h+72)<=le64(h+40)-32,"layout GPT entry geometry");
     readat(fd,entries,sizeof(entries),le64(h+72)*512);require(pcrc(entries,sizeof(entries))==le32(h+88),"layout GPT table checksum");close(fd);
-    static const char *names[]={"BOOT","system","idbloader","uboot","trust","userdata","EASYROMS","vendor","metadata","misc","cache","AUTOAPK","AUTOAPK","DARKOS"};
+    static const char *names[]={"BOOT","system","idbloader","uboot","trust","userdata","EASYROMS","vendor","metadata","misc","cache","AUTOAPK","AUTOAPK","LINUX"};
     static const uint64_t fixed[][2]={{32768,557055},{1081344,5701008},{64,16383},{16384,24575},{24576,32767},{0,0},{0,0},{557056,884735},{884736,917503},{917504,925695},{925696,1081343}};
     static const unsigned char linux_type[16]={0xaf,0x3d,0xc6,0x0f,0x83,0x84,0x72,0x47,0x8e,0x79,0x3d,0x69,0xd8,0x47,0x7d,0xe4};
     static const unsigned char basic_type[16]={0xa2,0xa0,0xd0,0xeb,0xe5,0xb9,0x33,0x44,0x87,0xc0,0x68,0xb6,0xb7,0x26,0x99,0xc7};
@@ -21,7 +21,8 @@ static void layout_audit(const char *disk,const char *sys,int created) {
     for(unsigned i=0;i<128;++i){
         const unsigned char *e=entries+i*128;for(unsigned k=0;k<16;++k)present[i]|=e[k];
         if(!present[i])continue;
-        if(i>=14 || !layout_name(e,names[i])){
+        const char *name=i<14?names[i]:"";if(i==13 && layout_name(e,"DARKOS"))name="DARKOS"; /* its name on older cards */
+        if(i>=14 || !layout_name(e,name)){
             char got[37];unsigned k;for(k=0;k<36 && (e[56+k*2] || e[57+k*2]);++k)got[k]=(e[57+k*2] || e[56+k*2]<32 || e[56+k*2]>126)?'?':e[56+k*2];got[k]=0;
             fprintf(stderr,"GPT p%u expected %s, got %s\n",i+1,i<14?names[i]:"no partition",got);require(0,"partition table changed/renumbered");
         }
@@ -38,7 +39,7 @@ static void layout_audit(const char *disk,const char *sys,int created) {
         require(snprintf(path,sizeof(path),"%s/%s/size",sys,node)<(int)sizeof(path),"layout sysfs path");ptext(path,value,sizeof(value));require(number(value)==end-first+1,"GPT/kernel size mismatch");
         require(snprintf(path,sizeof(path),"%s/%s/uevent",sys,node)<(int)sizeof(path),"layout sysfs path");ptext(path,value,sizeof(value));
         char *label=strstr(value,"PARTNAME=");if(label && label!=value && label[-1]!='\n')label=NULL;
-        if(label){label+=9;char *newline=strchr(label,'\n');if(newline)*newline=0;require(!strcmp(label,names[i]),"kernel PARTNAME mismatch");}
+        if(label){label+=9;char *newline=strchr(label,'\n');if(newline)*newline=0;require(!strcmp(label,name),"kernel PARTNAME mismatch");}
         else require(created,"kernel partition has no PARTNAME");
     }
     for(unsigned i=0;i<11;++i)if(i<5 || i>=7)require(present[i],"missing frozen partition");

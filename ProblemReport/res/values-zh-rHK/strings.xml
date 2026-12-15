@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="report_title">問題報告</string>
+    <string name="report_summary">將系統記錄儲存到 SD 記憶卡，供提交錯誤報告時附上</string>
+    <string name="intro">遇到問題？請先儲存報告，告訴我們問題時一併附上。當中有這次和上次開機的系統記錄、當機報告及掌機資料。過程約需 1 分鐘。\n\n如果進不了此頁，例如仍在初始設定，可在任何畫面同時按住 A、B、X 和 Y 10 秒。</string>
+    <string name="note_title">發生甚麼問題？</string>
+    <string name="note_hint">選填。您當時在做甚麼？發生了甚麼事？</string>
+    <string name="note_dialog">請簡述問題。這段文字會加入報告。</string>
+    <string name="save_title">儲存報告</string>
+    <string name="save_summary">儲存在 EASYROMS 的 andr36oid-reports 資料夾</string>
+    <string name="save_running">正在儲存%1$s（第 %2$d 步，共 %3$d 步）</string>
+    <string name="save_done">已儲存：%1$s</string>
+    <string name="save_done_toast">報告已儲存到 %1$s</string>
+    <string name="save_failed">未能儲存。%1$s</string>
+    <string name="error_no_storage">找不到 EASYROMS 分割區或內部儲存空間的 Download 資料夾，無法儲存。</string>
+    <string name="error_cant_write">無法寫入檔案。記憶卡是否已滿？</string>
+    <string name="error_stopped">報告尚未完成便已停止。</string>
+    <string name="error_start">無法開始建立報告。</string>
+    <string name="step_system">系統資料</string>
+    <string name="step_logcat">Android 記錄</string>
+    <string name="step_kernel">核心記錄</string>
+    <string name="step_crashes">當機報告</string>
+    <string name="step_power">電池和睡眠資料</string>
+    <string name="step_devices">裝置和連線</string>
+    <string name="step_apps">應用程式清單</string>
+    <string name="step_saving">檔案</string>
+    <string name="last_start_title">上次開機的記錄</string>
+    <string name="last_start_crash">上次開機後系統當機。當時的記錄已保留，並會加入報告。</string>
+    <string name="last_start_kept">已保留，並會加入報告。</string>
+    <string name="last_start_none">沒有記錄。掌機重新啟動時才會保留記錄，關機或電池耗盡時不會保留。</string>
+    <string name="privacy">報告會列出您的應用程式，亦可能包含 Wi-Fi 網絡及藍牙裝置的名稱。報告不會收錄您的遊戲或檔案。請先查看再公開發佈。</string>
+    <string name="channel_name">問題報告</string>
+    <string name="crash_title">掌機發生錯誤後重新啟動了</string>
+    <string name="crash_text">請趁記錄仍在時儲存問題報告，並附上問題的描述一併傳送。</string>
+    <string name="crash_action">儲存報告</string>
+    <string name="qr_title">以 QR Code 顯示</string>
+    <string name="qr_summary">手機鏡頭需要的重點資料：版本、主機和最近一次崩潰</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">最近的崩潰</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">崩潰記錄、墓碑檔案和記錄摘錄</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">最近七天沒有記錄到崩潰。</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">此崩潰記錄已不再可用。</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">顯示 QR Code</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">開機時間</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">等待第一次開機測量。</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s 用了 %2$.1f 秒開機。</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s 用了 %2$.1f 秒開機。近期中位數：%3$.1f 秒。</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">開機較慢。%1$s 用了 %2$.1f 秒。近期中位數：%3$.1f 秒。</string>
+</resources>

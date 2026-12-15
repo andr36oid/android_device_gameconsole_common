@@ -1,0 +1,15 @@
+ <resources>
+ <plurals name="cx_app_count_short"><item quantity="one">%d app</item><item quantity="other">%d apps</item></plurals>
+    <string name="cx_on">Activado</string>
+    <string name="cx_off">Desactivado</string>
+    <string name="cx_default">Predeterminado</string>
+    <string name="cx_cpu">Frecuencia de CPU</string>
+    <string name="cx_gpu">Frecuencia de GPU</string>
+    <string name="cx_ram">Frecuencia de RAM</string>
+    <string name="cx_uv">Undervolt</string>
+    <string name="cx_apps">Perfiles por app</string>
+    <string name="cx_boost">Overclock activado</string>
+    <string name="cx_speed">Frecuencia de overclock</string>
+    <string name="cx_app_count">%1$d perfiles personalizados</string>
+    <plurals name="cx_app_count"><item quantity="one">%d perfil personalizado</item><item quantity="other">%d perfiles personalizados</item></plurals>
+</resources>

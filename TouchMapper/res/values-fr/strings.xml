@@ -143,4 +143,5 @@
     <string name="editor_replaced_stick">La commande associée à <xliff:g id="stick">%1$s</xliff:g> a été supprimée. Ses directions sont maintenant utilisées séparément.</string>
     <string name="editor_replaced_stick_directions">Les commandes séparées de <xliff:g id="stick">%1$s</xliff:g> ont été supprimées. Le stick fonctionne maintenant comme une seule commande.</string>
     <string name="touch_overlay_off">Superposition tactile désactivée - manette rétablie</string>
+    <string name="editor_game_keeps_covering">Le jeu reprend sans cesse l\'écran. L\'éditeur s\'est fermé. Les modifications non enregistrées sont perdues.</string>
 </resources>

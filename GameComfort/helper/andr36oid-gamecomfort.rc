@@ -16,6 +16,8 @@ service andr36oid-game-affinity /system/bin/sh /system/etc/andr36oid-gamecomfort
     group root system
     disabled
     oneshot
+    priority 19
+    ioprio idle 7
 
 on property:sys.boot_completed=1
     start andr36oid-game-affinity
@@ -23,4 +25,6 @@ on property:sys.boot_completed=1
 on property:init.svc.andr36oid-game-affinity=stopped && property:sys.andr36oid.gameaffinity.package=com.retroarch
     start andr36oid-game-affinity
 on property:init.svc.andr36oid-game-affinity=stopped && property:sys.andr36oid.gameaffinity.package=org.ppsspp.ppsspp
+    start andr36oid-game-affinity
+on property:init.svc.andr36oid-game-affinity=stopped && property:sys.andr36oid.gameaffinity.package=com.flycast.emulator
     start andr36oid-game-affinity

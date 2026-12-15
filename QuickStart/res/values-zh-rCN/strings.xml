@@ -56,7 +56,6 @@
     <string name="games_folders">为每个系统建一个单独的文件夹，命名为 nes、snes、gb、gba、megadrive 或 psx 等。为 ArkOS 或 dArkOS 准备的卡已经使用这些名称，因此其中的游戏可以直接使用。</string>
     <string name="games_folders_ready">掌机会自动在 EASYROMS 上创建这些文件夹，并附带一个 README，列出各系统对应的文件夹。</string>
     <string name="games_wifi_transfer">手边没有电脑或读卡器？在掌机上打开 Wi-Fi transfer，用手机扫描它显示的二维码，或在同一网络中的任意浏览器里输入它显示的地址，即可把游戏直接传到 EASYROMS。</string>
-    <string name="games_library">主屏幕 Daijishou 会把这些文件夹变成游戏库：添加一个平台，然后在 EASYROMS 上选择对应的文件夹。</string>
 
     <!-- Emulators -->
     <string name="emulators_title">模拟器</string>
@@ -140,11 +139,11 @@
 
     <!-- Battery -->
     <string name="heatsink_title">散热片改装</string>
-    <string name="heatsink_intro">你知道吗？许多为 NVMe SSD 制作的简单散热片都能正好装进 R36S 风格的掌机里。如果你进行超频或使用快速充电，值得加装一个：它能让内部保持更低的温度。</string>
-    <string name="heatsink_needs">你只需要一个售价约 $2、带导热垫的散热片、一把螺丝刀，以及少量热熔胶来固定它。</string>
+    <string name="heatsink_intro">您知道吗？许多为 NVMe SSD 制作的简单散热片都能正好装进 R36S 风格的掌机里。如果您进行超频或使用快速充电，值得加装一个：它能让内部保持更低的温度。</string>
+    <string name="heatsink_needs">您只需要一个售价约 $2、带导热垫的散热片、一把螺丝刀，以及少量热熔胶来固定它。</string>
     <string name="battery_title">电池保养</string>
     <string name="battery_percent_q">电池百分比看起来不对</string>
-    <string name="battery_percent_a">电量计会估算电量，并在使用中不断学习。在电池耗尽或掌机长时间未使用后，请在开机状态下充到 100%，然后继续充电半小时。这样电量计就能重新找到正确的电量。如果在“设置 &gt; 电池 &gt; 电池详情”中设置了充电上限，请先关闭它。</string>
+    <string name="battery_percent_a">电量计会估算电量，并在使用中不断学习。在电池耗尽或掌机长时间未使用后，请在开机状态下充到 100%，然后继续充电半小时。这样电量计就能重新找到正确的电量。</string>
     <string name="battery_details">“设置 &gt; 电池 &gt; 电池详情”会显示电池电压：约 4.2 V 为充满，低于 3.5 V 时电量快要耗尽。</string>
     <string name="battery_sleep_q">休眠还是关机？</string>
     <string name="battery_sleep_a">短暂休息时用休眠（短按电源键）就可以，但仍会消耗少量电量。超过一天不用时，请从电源菜单关机。</string>
@@ -178,9 +177,6 @@
     <string name="speed_stats">电源菜单顶部显示主机状态：CPU、TEMP、BAT、RAM 和 SD。SD 表示存储卡的繁忙程度（百分比）以及读写速度：主要在读取时显示绿色向上箭头，主要在写入时显示红色向下箭头。</string>
     <string name="speed_overlay_stor">在性能悬浮窗中勾选 SD 卡读写时，STOR 表示 SD 卡的繁忙程度（百分比），而不是存储卡的占用空间。</string>
     <string name="community_free">andr36oid 是免费软件。如果您为它付了钱，请向卖家要回退款。</string>
-    <string name="games_library_ready">主屏幕 Daijishou 已为这些系统分别建立平台，并指向 EASYROMS 上对应的文件夹。首次打开时会询问是否搜索游戏：按 OK 即可。之后添加游戏，下次启动时会再次询问。开机期间添加的游戏，需要在 Daijishou 的游戏库设置中选择“全部同步”才会显示。对于其他系统，或使用 .noroms 配置的存储卡，请在 Daijishou 中添加平台并选择其文件夹。</string>
-    <string name="games_library_simple">您的主屏幕是 Simple UI，只显示应用，不显示游戏。要使用游戏库，请从“应用”打开 Daijishou：它已设置好这些文件夹，打开时会询问是否搜索游戏。也可从 RetroArch 的“加载内容”或 PPSSPP 的游戏列表直接启动游戏。</string>
-    <string name="games_library_simple_no_daijishou">您的主屏幕是 Simple UI，只显示应用，不显示游戏。请从 RetroArch 的“加载内容”或 PPSSPP 的游戏列表，在 EASYROMS 对应文件夹中选择游戏并启动。要恢复 Daijishou 游戏库，请前往设置 &gt; 应用和通知 &gt; 主屏幕。</string>
     <string name="pads_title">使用第二个控制器游玩</string>
     <string name="pads_connect">将 USB 手柄插入 OTG 接口，必要时使用转接头。蓝牙手柄请打开设置 &gt; 控制 &gt; 外接手柄 &gt; 配对蓝牙手柄，将手柄设为配对模式，在列表中选中它并按 A。该页面说明了 Xbox、PlayStation、Switch 和 8BitDo 手柄如何进入配对模式。</string>
     <string name="pads_players">在 RetroArch 中，掌机自身的按键仍控制玩家 1。外接手柄按首次按下按钮的顺序，依次控制玩家 2、3 等。</string>
@@ -211,4 +207,5 @@
     <string name="clone_black_q">屏幕一直黑屏，或按键不起作用</string>
     <string name="clone_black_a">继续尝试下一个可能适合此掌机的文件夹。如果只有开机标志黑屏，而 Android 能启动，可保留此配置。要还原，请将 Backup 文件夹或 Panels/Panel4 中的文件复制到 BOOT 根目录。</string>
     <string name="clone_emmc">部分仿制机型，如 R36 Ultra、R36 Max 和 R39 Max，会优先从内置存储启动，可能完全不读取 SD 卡。</string>
+    <string name="games_library_ready">主屏幕 Yasaburō 会把这些文件夹里的游戏整理成游戏库。它知道 EASYROMS 上各系统对应的文件夹，每次您回到主屏幕时都会自动查找新游戏。只要文件夹里有游戏，对应的系统就会显示出来。</string>
 </resources>

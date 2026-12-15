@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_library">Biblioteka gier</string>
+    <string name="cx_library_settings">Biblioteka i ustawienia</string>
+    <string name="cx_settings">Ustawienia RetroArch</string>
+    <string name="cx_nothing">Nic nie wybrano</string>
+</resources>

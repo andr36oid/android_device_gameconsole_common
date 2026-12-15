@@ -7,7 +7,7 @@
 
     <string name="diag_test_category">插入测试</string>
     <string name="diag_test_title">运行插入测试</string>
-    <string name="diag_test_summary">在你插入充电器的 15 秒内监测充电路径，然后说明哪一部分没有察觉到充电器。</string>
+    <string name="diag_test_summary">在您插入充电器的 15 秒内监测充电路径，然后说明哪一部分没有察觉到充电器。</string>
     <string name="diag_test_unplug">拔掉充电器和所有 USB 设备，然后按“开始”。</string>
     <string name="diag_test_start">开始</string>
     <string name="diag_test_plug">现在插入充电器。\n\n剩余 <xliff:g id="seconds">%1$d</xliff:g> 秒</string>

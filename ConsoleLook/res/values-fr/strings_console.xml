@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Activé</string>
+    <string name="cx_off">Désactivé</string>
+    <string name="cx_default">Par défaut</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">Rétro</string>
+    <string name="cx_orbit">Orbite</string>
+    <string name="cx_signal">Signal</string>
+    <string name="cx_cartridge">Cartouche</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">Animation de démarrage</string>
+    <string name="cx_progress">Progression au démarrage</string>
+    <string name="cx_details">Détails du démarrage</string>
+    <string name="cx_log">Journal de démarrage</string>
+    <string name="cx_theme">Thème</string>
+    <string name="cx_sounds">Sons de l\'interface</string>
+    <string name="cx_enabled">Activés</string>
+    <string name="cx_style">Style sonore</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">Impossible de régler le journal de démarrage</string>
+    <string name="cx_update_current">À jour</string>
+    <string name="cx_update_ready">Mise à jour prête</string>
+    <string name="cx_update_unchecked">Non vérifié</string>
+    <string name="cx_update_open">Ouvrir</string>
+</resources>

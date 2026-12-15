@@ -1,0 +1,17 @@
+diff --git a/Source/Core/DolphinLibretro/Boot.cpp b/Source/Core/DolphinLibretro/Boot.cpp
+index 71475ec..becb2ec 100644
+--- a/Source/Core/DolphinLibretro/Boot.cpp
++++ b/Source/Core/DolphinLibretro/Boot.cpp
+@@ -290,6 +290,12 @@ bool retro_load_game(const struct retro_game_info* game)
+   else
+     sys_dir = "dolphin-emu" DIR_SEP "Sys";
+ 
++#ifdef ANDROID
++  // andr36oid: Sys ships read-only with the system; a Sys folder in the BIOS folder still wins
++  if (!File::IsDirectory(sys_dir) && File::IsDirectory("/system/etc/gameconsole/dolphin-emu/Sys"))
++    sys_dir = "/system/etc/gameconsole/dolphin-emu/Sys";
++#endif
++
+   using namespace Libretro::Options;
+   Libretro::Options::Init();
+   Libretro::VFile::Init();

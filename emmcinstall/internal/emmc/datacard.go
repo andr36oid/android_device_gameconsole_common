@@ -358,6 +358,27 @@ func (c *Config) DatacardPrepare(p *Progress) error {
 	if d.Stage == "done" {
 		return errors.New("the data card is made already")
 	}
+	if d.Option != "C" {
+		// Once assigned, an existing data card remains /data. The old copy
+		// restart borrowed internal userdata to leave both cards unmounted;
+		// that fallback is no longer allowed. Refuse before touching slot 2.
+		e, err := r.openEmmc()
+		if err != nil {
+			return err
+		}
+		policy, err := ReadDataPolicy(e)
+		e.Close()
+		if err != nil {
+			return err
+		}
+		note, err := c.readDatacardFile()
+		if err != nil {
+			return err
+		}
+		if policy.UUID != "" || note != "" {
+			return errors.New("This install already uses a data card. Copying it needs both cards unmounted. Keep this card, or choose the new card before step 2 of a new installation. Your data was not touched.")
+		}
+	}
 	sdParts, err := c.sdParts()
 	if err != nil {
 		return err
@@ -562,7 +583,7 @@ func (c *Config) makeCard(p *Progress, st *State, sdParts, layout []Part, slot S
 				return err
 			}
 		}
-		return makeDatacardBoot(p, dir)
+		return makeDatacardBoot(p, dir, st.CID, d.UUID, "pending")
 	}); err != nil {
 		return fmt.Errorf("the new card's BOOT: %w", err)
 	}
@@ -602,7 +623,7 @@ func (c *Config) makeCard(p *Progress, st *State, sdParts, layout []Part, slot S
 
 // makeDatacardBoot renames the start scripts on a BOOT folder and puts the
 // marker there.
-func makeDatacardBoot(p *Progress, dir string) error {
+func makeDatacardBoot(p *Progress, dir string, owner ...string) error {
 	for _, f := range bootScripts {
 		from := filepath.Join(dir, f)
 		if _, err := os.Stat(from); err != nil {
@@ -616,7 +637,7 @@ func makeDatacardBoot(p *Progress, dir string) error {
 		}
 		p.Logf("BOOT: %s renamed to %s.datacard", f, f)
 	}
-	if err := writeBootFile(dir, DatacardMarker, DatacardMarkerText); err != nil {
+	if err := writeBootFile(dir, DatacardMarker, datacardMarkerText(owner...)); err != nil {
 		return err
 	}
 	return syncDir(dir)
@@ -750,6 +771,8 @@ func (c *Config) DatacardFinish(p *Progress) error {
 	if err != nil {
 		return err
 	}
+	var newCardDev string
+	var newCardBoot Part
 	switch d.Kind {
 	case "original":
 		ud, ok := Find(sdParts, "userdata")
@@ -781,7 +804,17 @@ func (c *Config) DatacardFinish(p *Progress) error {
 		if err != nil {
 			return fmt.Errorf("the new card: %w", err)
 		}
+		newCardDev = card.Path
+		parts, err := ReadGPT(card)
 		card.Close()
+		if err != nil {
+			return err
+		}
+		var ok bool
+		newCardBoot, ok = Find(parts, "BOOT")
+		if !ok {
+			return errors.New("the new data card has no BOOT")
+		}
 	}
 	boot, ok := Find(r.st.Plan, "BOOT")
 	if !ok {
@@ -790,9 +823,39 @@ func (c *Config) DatacardFinish(p *Progress) error {
 	if err := r.mark("datacard-finish"); err != nil {
 		return err
 	}
-	err = r.unlocked(func(e *Disk) error { return c.writeDatacardFile(p, boot, d.UUID) })
+	err = r.unlocked(func(e *Disk) error {
+		// Record intent before even the first GPT entry write. A torn backup
+		// with an ordinary primary must not resemble an ordinary internal start.
+		if err := c.armDataChoice(boot, r.info.CID, d.UUID); err != nil {
+			return err
+		}
+		// Commit the durable GPT marker before rewriting the live card note.
+		if err := protectDataCard(e, d.UUID, true); err != nil {
+			return err
+		}
+		if err := c.writeDatacardFile(p, boot, d.UUID); err != nil {
+			return err
+		}
+		if err := c.clearCardAttempts(boot); err != nil {
+			return err
+		}
+		name, _ := cardPartitionName(d.UUID)
+		for i := range r.st.Plan {
+			if r.st.Plan[i].Name == "userdata" || isCardPartition(r.st.Plan[i].Name) {
+				r.st.Plan[i].Name = name
+			}
+		}
+		return nil
+	})
 	if err != nil {
 		return r.stop(err)
+	}
+	if newCardDev != "" {
+		if err := c.fsops().mount(c, newCardDev, spanOf(newCardBoot), "vfat", true, func(dir string) error {
+			return writeBootFile(dir, DatacardMarker, datacardMarkerText(r.info.CID, d.UUID))
+		}); err != nil {
+			return r.stop(err)
+		}
 	}
 	err = c.withSDBoot(true, func(dir string) error {
 		for _, f := range []string{TestFile, DatacardCopy} {
@@ -801,7 +864,7 @@ func (c *Config) DatacardFinish(p *Progress) error {
 			}
 		}
 		if d.Kind == "original" {
-			return makeDatacardBoot(p, dir)
+			return makeDatacardBoot(p, dir, r.info.CID, d.UUID)
 		}
 		return nil
 	})
@@ -856,6 +919,9 @@ func (c *Config) datacardFromStep2(st *State, emmcSecs int64, sd []Part) string 
 func (c *Config) writeDatacardFile(p *Progress, boot Part, uuid string) error {
 	return c.fsops().mount(c, c.EmmcDev, spanOf(boot), "vfat", true, func(dir string) error {
 		if err := writeBootFile(dir, DatacardFile, "datacard="+uuid+"\n"); err != nil {
+			return err
+		}
+		if err := removeBootFile(dir, internalChoiceFile); err != nil {
 			return err
 		}
 		p.Logf("eMMC BOOT: %s says datacard=%s", DatacardFile, uuid)
@@ -1227,7 +1293,7 @@ func (c *Config) DatacardBack(p *Progress) (string, error) {
 		if err := emmcSwitchOn(dir); err != nil {
 			return err
 		}
-		if err := writeBootFile(dir, DatacardMarker, DatacardMarkerText); err != nil {
+		if err := writeBootFile(dir, DatacardMarker, datacardMarkerText(info.CID, uuid)); err != nil {
 			return err
 		}
 		return syncDir(dir)
@@ -1496,4 +1562,17 @@ func reviveBoot(dir string) error {
 		return err
 	}
 	return syncDir(dir)
+}
+
+func datacardMarkerText(owner ...string) string {
+	text := DatacardMarkerText
+	if len(owner) >= 2 {
+		text += "\nemmc_cid=" + owner[0] + "\ndatacard=" + owner[1] + "\n"
+		if len(owner) > 2 && owner[2] == "pending" {
+			text += "datacard_ready=0\n"
+		} else {
+			text += "datacard_ready=1\n"
+		}
+	}
+	return text
 }

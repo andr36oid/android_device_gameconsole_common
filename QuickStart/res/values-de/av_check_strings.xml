@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nEin</string>
     <string name="av_chip_off">%1$s\nAus</string>
     <string name="av_sound_title">Soundtest</string>
-    <string name="av_sound_body">Eine kurze Melodie läuft in einer Schleife. Hörst du die Musik?</string>
-    <string name="av_sound_playing">Musik wird abgespielt…</string>
-    <string name="av_sound_opt_speaker">Ja – über den Lautsprecher</string>
-    <string name="av_sound_opt_hp">Ja – über Kopfhörer (einstecken)</string>
+    <string name="av_sound_opt_speaker">Ja - über den Lautsprecher</string>
+    <string name="av_sound_opt_hp">Ja - über Kopfhörer (einstecken)</string>
     <string name="av_sound_opt_none">Kein Ton</string>
     <string name="av_sound_skip">Diesen Test überspringen</string>
     <string name="av_sound_replay_hint">Y spielt die Melodie erneut ab</string>
-    <string name="av_sound_speaker_ok">Großartig – der Ton funktioniert.</string>
+    <string name="av_sound_speaker_ok">Großartig - der Ton funktioniert.</string>
     <string name="av_sound_hp_prompt">Stecke deine Kopfhörer ein. Wähle \"Ich höre sie\", sobald die Musik über sie zu hören ist.</string>
     <string name="av_sound_hp_hear">Ich höre sie</string>
     <string name="av_sound_hp_still">Immer noch kein Ton</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Ja, ich höre sie</string>
     <string name="av_sound_hear_no">Immer noch nichts</string>
     <string name="av_sound_left_default">Den Ton auf der Standardeinstellung belassen. Du kannst ihn später unter Einstellungen › System › Kernel-Anpassungen ändern.</string>
+    <string name="av_sound_body">Eine kurze Melodie prüft Lautsprecher und Kopfhörerbuchse. Du löst den Test selbst aus.</string>
+    <string name="av_sound_playing">Die Melodie läuft. Hörst du sie?</string>
+    <string name="av_sound_ready">Bereit, wenn du es bist.</string>
+    <string name="av_sound_play">Testmelodie abspielen</string>
+    <string name="av_sound_play_again">Noch mal abspielen</string>
 </resources>

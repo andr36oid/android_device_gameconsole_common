@@ -11,11 +11,11 @@
     <string name="sync_switch_off">Nonaktif</string>
     <string name="sync_switch_on">Aktif. Sinkronisasi lewat Wi-Fi saat mengisi daya, dan selama halaman ini terbuka.</string>
     <string name="sync_status_off">Save game dan save state Anda dijaga tetap sama di setiap perangkat yang Anda tambahkan, lewat Wi-Fi, tanpa cloud. ROM tidak pernah disalin. Fitur ini memakai aplikasi Syncthing.</string>
-    <string name="sync_status_starting">Memulai Syncthing…</string>
+    <string name="sync_status_starting">Memulai Syncthing</string>
     <string name="sync_status_no_devices">Belum ada perangkat. Tambahkan di bawah.</string>
-    <string name="sync_status_scanning">Mencari save yang berubah…</string>
+    <string name="sync_status_scanning">Mencari save yang berubah</string>
     <plurals name="sync_status_syncing">
-        <item quantity="other">Menyinkronkan, %1$d file lagi…</item>
+        <item quantity="other">Menyinkronkan, %1$d file lagi</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="other">%1$d file tidak bisa disinkronkan. Buka Syncthing untuk detailnya.</item>
@@ -23,10 +23,10 @@
     <string name="sync_status_folder_error">Sebuah folder save tidak bisa disinkronkan. Apakah EASYROMS terpasang? Buka Syncthing untuk detailnya.</string>
     <string name="sync_status_waiting">Di sini sudah terbaru. Menunggu perangkat Anda online.</string>
     <string name="sync_status_done">Sudah terbaru</string>
-    <string name="sync_step_prepare">Menyiapkan Syncthing…</string>
-    <string name="sync_step_start">Memulai Syncthing. Mulai pertama bisa sampai dua menit…</string>
-    <string name="sync_step_folders">Menambahkan folder save…</string>
-    <string name="sync_step_stop">Menghentikan…</string>
+    <string name="sync_step_prepare">Menyiapkan Syncthing</string>
+    <string name="sync_step_start">Memulai Syncthing. Mulai pertama bisa sampai dua menit</string>
+    <string name="sync_step_folders">Menambahkan folder save</string>
+    <string name="sync_step_stop">Menghentikan</string>
     <string name="sync_my_id_title">ID konsol ini</string>
     <string name="sync_my_id_none">Muncul setelah Syncthing berjalan</string>
     <string name="sync_my_id_message">Di PC atau ponsel Anda, buka Syncthing, pilih Add Remote Device, lalu masukkan ID ini atau pindai kodenya. PC itu lalu muncul di bawah, di Tambah perangkat.</string>

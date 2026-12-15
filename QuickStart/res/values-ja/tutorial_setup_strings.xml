@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_home_body_setup">FNだけを押すと、ゲーム中でもどこからでもホーム画面に移動します。ホーム画面はDaijishouで、ゲームやアプリが並んでいます。\n\nこれはセットアップが完了してから使えるので、ここで試せることはまだありません。</string>
-    <string name="tutorial_home_body_setup_simple">FNだけを押すと、ゲーム中でもどこからでもホーム画面に移動します。ホーム画面はSimple UIです。お気に入りのアプリは「ピン留め」に、すべてのアプリは「アプリ」に並んでいます。\n\nこれはセットアップが完了してから使えるので、ここで試せることはまだありません。</string>
     <string name="tutorial_shade_body_setup">FNを押したままYを押すと、通知とクイック設定が開きます。Wi-FiやBluetoothなどのタイルがあります。もう一度FN + Yを押すと閉じます。\n\nこれはセットアップが完了してから使えるので、ここで試せることはまだありません。</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">‘FN\' だけを押すと、ゲーム中でもどの画面からでもホームに戻れます。ホーム画面の Yasaburō には、ゲームやアプリが並びます。\n\nこの操作はセットアップが終わってから試せます。</string>
 </resources>

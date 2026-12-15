@@ -30,14 +30,14 @@
     <string name="where_usb">pendrive</string>
 
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Uruchamianie…</string>
-    <string name="step_scan">Szukanie plików zapisu…</string>
-    <string name="step_backup">Kopiowanie pliku %1$d z %2$d…</string>
-    <string name="step_backup_plain">Tworzenie kopii…</string>
-    <string name="step_copy">Kopiowanie kopii do pozostałych miejsc…</string>
-    <string name="step_list">Odczytywanie kopii…</string>
-    <string name="step_plan">Porównywanie z zapisami na konsoli…</string>
-    <string name="step_restore">Przywracanie…</string>
+    <string name="step_start">Uruchamianie</string>
+    <string name="step_scan">Szukanie plików zapisu</string>
+    <string name="step_backup">Kopiowanie pliku %1$d z %2$d</string>
+    <string name="step_backup_plain">Tworzenie kopii</string>
+    <string name="step_copy">Kopiowanie kopii do pozostałych miejsc</string>
+    <string name="step_list">Odczytywanie kopii</string>
+    <string name="step_plan">Porównywanie z zapisami na konsoli</string>
+    <string name="step_restore">Przywracanie</string>
 
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">Skopiowano: %1$s</string>
@@ -173,4 +173,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Ustawienia</string>
+    <string name="settings_backup">Utwórz kopię ustawień</string>
+    <string name="settings_backup_sub">Launcher, zwierzaki, przyciski, wygląd, RetroArch i PPSSPP w jednym pliku na EASYROMS. Bez haseł, zegarów i ustawień ekranu.</string>
+    <string name="settings_restore">Przywróć ustawienia</string>
+    <string name="settings_restore_sub">Z pliku na EASYROMS, także z innej konsoli</string>
+    <string name="settings_restore_ask">Ustawienia tej konsoli zostaną zastąpione tymi z EASYROMS, a potem konsola uruchomi się ponownie. Zapisy gier zostaną bez zmian.</string>
+    <string name="settings_saved">Ustawienia zapisane na EASYROMS</string>
+    <string name="settings_none">Na EASYROMS nie ma kopii ustawień</string>
+    <string name="settings_failed">Nie udało się. Czy karta EASYROMS jest włożona i ma trochę wolnego miejsca?</string>
 </resources>

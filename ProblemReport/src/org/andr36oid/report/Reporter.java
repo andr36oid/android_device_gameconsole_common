@@ -23,6 +23,7 @@ final class Reporter {
     private static final File DIR = new File("/data/misc/andr36oid-report");
     private static final File NOTE = new File(DIR, "note.txt");
     private static final File STATUS = new File(DIR, "status");
+    private static final File BOOT_HISTORY = new File(DIR, "boot-history");
     static final File PSTORE = new File("/sys/fs/pstore");
 
     static final int IDLE = 0, RUNNING = 1, DONE = 2, FAILED = 3;
@@ -45,6 +46,7 @@ final class Reporter {
                 out.write((note == null ? "" : note).getBytes(StandardCharsets.UTF_8));
             }
             SystemProperties.set("ctl.start", SERVICE);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.report.launcher"), null);
             return true;
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "can't start the report", e);
@@ -121,6 +123,23 @@ final class Reporter {
             if (f.getName().startsWith("console-ramoops")) return true;
         }
         return false;
+    }
+
+    static String[] bootBudget() {
+        try (InputStream input = new FileInputStream(BOOT_HISTORY)) {
+            final byte[] data = new byte[2048];
+            final int size = input.read(data);
+            if (size <= 0) return null;
+            final String content = new String(data, 0, size, StandardCharsets.US_ASCII).trim();
+            final String[] last = content.substring(content.lastIndexOf('\n') + 1).split(" ");
+            if (last.length == 5 && ("android".equals(last[1]) || "linux".equals(last[1]))
+                    && last[2].matches("[0-9]{1,10}") && last[3].matches("[0-9]{1,10}")) {
+                return last;
+            }
+        } catch (IOException e) {
+            return null;
+        }
+        return null;
     }
 
     private static String readSmall(File f) {

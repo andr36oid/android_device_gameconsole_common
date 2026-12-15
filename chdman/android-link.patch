@@ -1,0 +1,17 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index eb85a99..6ae93fe 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -56,7 +56,11 @@ target_compile_definitions(chdman PRIVATE
+ target_link_libraries(chdman PRIVATE utils expat 7z ocore_sdl zlib flac utf8proc)
+ 
+ if(UNIX)
+-target_link_libraries(chdman PRIVATE pthread util)
++if(ANDROID)
++  target_link_libraries(chdman PRIVATE log)
++else()
++  target_link_libraries(chdman PRIVATE pthread util)
++endif()
+ elseif(WIN32)
+ target_link_libraries(chdman PRIVATE utils) #circular dependency bs Windows only.
+ target_link_libraries(chdman PRIVATE

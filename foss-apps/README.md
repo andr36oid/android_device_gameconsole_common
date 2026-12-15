@@ -1,7 +1,7 @@
 # Extra FOSS apps
 
 Free and open source apps that are useful on the console but are not
-emulators for RetroArch/Daijishou's core set: game streaming, a video player,
+emulators for RetroArch's core set: game streaming, a video player,
 stand-alone emulators. They are in every build (release too).
 
 ## AUTOAPK

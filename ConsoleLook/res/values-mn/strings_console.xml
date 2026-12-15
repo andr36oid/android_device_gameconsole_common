@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">Ретро</string>
+    <string name="cx_orbit">Orbit зураг</string>
+    <string name="cx_signal">Signal зураг</string>
+    <string name="cx_cartridge">Cartridge зураг</string>
+    <string name="cx_xp">Windows XP загвар</string>
+    <string name="cx_animation">Асаалтын хөдөлгөөнт зураг</string>
+    <string name="cx_progress">Асаалтын явц</string>
+    <string name="cx_details">Асаалтын дэлгэрэнгүй</string>
+    <string name="cx_log">Асаалтын бүртгэл</string>
+    <string name="cx_theme">Загвар</string>
+    <string name="cx_sounds">Үйлдлийн дуу</string>
+    <string name="cx_enabled">Идэвхтэй</string>
+    <string name="cx_style">Дууны хэв маяг</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">Асаалтын бүртгэлийн тохиргоог хэрэгжүүлж чадсангүй</string>
+    <string name="cx_update_current">Шинэчлэгдсэн</string>
+    <string name="cx_update_ready">Шинэчлэлт бэлэн</string>
+    <string name="cx_update_unchecked">Шалгаагүй</string>
+    <string name="cx_update_open">Нээх</string>
+</resources>

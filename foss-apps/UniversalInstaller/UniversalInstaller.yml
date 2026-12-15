@@ -1,4 +1,4 @@
-package: app.pwhs.universalinstaller
+package: org.andr36oid.installer
 version_code: 42
 author: github:pass-with-high-score
 description:

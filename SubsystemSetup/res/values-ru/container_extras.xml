@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Спрашивать при каждом запуске</string>
+    <string name="cth_android_kept">Android продолжил работу.</string>
+    <string name="cth_trigger_adb">через adb</string>
+    <string name="cth_background_stopped">Остановка</string>
+    <string name="cth_system_exit">Завершение работы системы</string>
+    <string name="ct_openwrt_web">Открыть веб-интерфейс</string>
+    <string name="ct_no_browser">Браузер не установлен.</string>
+    <string name="ct_boot_menu_failed">При последнем запуске меню не открылось. Использован сохранённый вариант.</string>
+    <string name="ct_boot_menu_setup">Сначала завершите настройку Android.</string>
+    <string name="ct_boot_menu_android_once">После обновления один раз запустите Android.</string>
+    <string name="ct_boot_menu_parental">Для проверки родительского контроля нужен запуск Android.</string>
+    <string name="ct_boot_menu_storage">При последнем запуске хранилище требовало проверки.</string>
+</resources>

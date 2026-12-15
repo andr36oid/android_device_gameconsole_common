@@ -16,6 +16,7 @@ final class Tweaks {
         final int linkTitle;
         final int linkSummary;
         final List<Tweak> tweaks = new ArrayList<>();
+        int summary;
 
         Category(int title, String linkPackage, String linkActivity, int linkTitle,
                 int linkSummary) {
@@ -34,6 +35,8 @@ final class Tweaks {
             tweaks.add(t);
             return this;
         }
+
+        Category summary(int text) {summary=text;return this;}
     }
 
     static final int[] AXIS_NAMES = {
@@ -102,6 +105,25 @@ final class Tweaks {
                 .unit(R.string.kt_unit_c)
                 .scale(1000)
                 .level(Tweak.RISKY))
+            // hwui's renderer for every app's own interface. init sets debug.hwui.renderer from
+            // the property at each start; the helper restarts the system interface on a change.
+            .add(Tweak.choice("ui_vulkan", R.string.kt_ui_vulkan,
+                    R.string.kt_ui_vulkan_what, R.string.kt_ui_vulkan_why,
+                    "persist.andr36oid.ui_vulkan")
+                .values("0", "1")
+                .labels(R.string.kt_off, R.string.kt_on)
+                .systemSetting()
+                .whenPresent("/vendor/lib64/hw/vulkan.rk3326.so")
+                .confirm(R.string.kt_ui_vulkan_confirm)
+                .level(Tweak.SAFE))
+            // How often the GPU's governor looks at the load and picks a speed. init sets
+            // 30 ms at start (andr36oid-ktweaks.rc); the kernel's own value is 100.
+            .add(Tweak.choice("gpu_poll", R.string.kt_gpu_poll,
+                    R.string.kt_gpu_poll_what, R.string.kt_gpu_poll_why,
+                    "/sys/class/devfreq/ff400000.gpu/polling_interval")
+                .values("100", "50", "30", "20")
+                .unit(R.string.kt_unit_ms)
+                .level(Tweak.SAFE))
             .add(onOff("perf_metrics_off", R.string.kt_perf_metrics_off,
                     R.string.kt_perf_metrics_off_what, R.string.kt_perf_metrics_off_why,
                     "sys.andr36oid.perf_metrics_off")
@@ -241,6 +263,12 @@ final class Tweaks {
             .add(onOff("spk_hp_force", R.string.kt_spk_hp_force,
                     R.string.kt_spk_hp_force_what, R.string.kt_spk_hp_force_why,
                     "/sys/module/snd_soc_rk817/parameters/force_spk_hp")
+                .level(Tweak.LAST_RESORT))
+            .add(Tweak.choice("spk_amp", R.string.kt_spk_amp,
+                    R.string.kt_spk_amp_what, R.string.kt_spk_amp_why,
+                    "/sys/module/snd_soc_rk817/parameters/spk_amp")
+                .values("-1", "0", "1")
+                .labels(R.string.kt_spk_amp_auto, R.string.kt_spk_amp_builtin, R.string.kt_spk_amp_external)
                 .level(Tweak.LAST_RESORT))
             .add(Tweak.choice("max_volume", R.string.kt_max_volume,
                     R.string.kt_max_volume_what, R.string.kt_max_volume_why,
@@ -401,6 +429,21 @@ final class Tweaks {
                     "/sys/module/{rk817_charger,rk817_battery,snd_soc_rk817}/parameters/dbg_level")
                 .level(Tweak.SAFE)));
 
+        list.add(new Category(R.string.kt_cat_experimental,null,null,0,0)
+            .summary(R.string.kt_experimental_summary)
+            .add(Tweak.toggle("wireless_display", R.string.kt_wireless_display,
+                    R.string.kt_wireless_display_summary, "sys.andr36oid.ktb.wireless_display")
+                .kernel510Only().atBoot().level(Tweak.LAST_RESORT))
+            .add(onOff("tether_phone_mac", R.string.kt_tether_phone_mac,
+                    R.string.kt_tether_phone_mac_what, R.string.kt_tether_phone_mac_why,
+                    "/sys/module/rndis_host/parameters/phone_mac")
+                .level(Tweak.LAST_RESORT))
+            .add(Tweak.toggle("exact_fps",R.string.kt_exact_fps,R.string.kt_exact_fps_summary,
+                    "persist.andr36oid.perf.exact_fps").level(Tweak.SAFE))
+            .add(Tweak.toggle("mem_compaction",R.string.kt_mem_compaction,R.string.kt_mem_compaction_summary,
+                    "persist.andr36oid.mem.compaction").kernel510Only().atBoot().level(Tweak.LAST_RESORT))
+            .add(Tweak.toggle("mem_freezer",R.string.kt_mem_freezer,R.string.kt_mem_freezer_summary,
+                    "persist.andr36oid.mem.freezer").kernel510Only().atBoot().level(Tweak.LAST_RESORT)));
         return list;
     }
 

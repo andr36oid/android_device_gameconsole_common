@@ -1,0 +1,15 @@
+ <resources>
+ <plurals name="cx_app_count_short"><item quantity="other">%d app</item></plurals>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_cpu">Kecepatan CPU</string>
+    <string name="cx_gpu">Kecepatan GPU</string>
+    <string name="cx_ram">Kecepatan RAM</string>
+    <string name="cx_uv">Undervolt</string>
+    <string name="cx_apps">Profil per aplikasi</string>
+    <string name="cx_boost">Overclock aktif</string>
+    <string name="cx_speed">Kecepatan overclock</string>
+    <string name="cx_app_count">%1$d profil kustom</string>
+    <plurals name="cx_app_count"><item quantity="other">%d profil kustom</item></plurals>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_settings" product="tablet">ئۈسكۈنە ھەققىدە</string>
+    <string name="about_settings" product="default">ئۈسكۈنە ھەققىدە</string>
+    <string name="about_settings" product="device">ئۈسكۈنە ھەققىدە</string>
+    <string name="wifi_hotspot_tethering_on_subtext" product="tablet">ئۈسكۈنىنىڭ ئىنتېرنېتى قىزىق نۇقتا ئارقىلىق ئورتاقلىشىۋاتىدۇ</string>
+    <string name="usb_tethering_subtext" product="tablet">ئۈسكۈنىنىڭ ئىنتېرنېتىنى USB ئارقىلىق ھەمبەھرىلەڭ</string>
+    <string name="bluetooth_tethering_subtext" product="tablet">ئۈسكۈنىنىڭ ئىنتېرنېتىنى Bluetooth ئارقىلىق ھەمبەھرىلەڭ</string>
+    <string name="wifi_hotspot_tethering_on_subtext">ئۈسكۈنىنىڭ ئىنتېرنېتى قىزىق نۇقتا ئارقىلىق ئورتاقلىشىۋاتىدۇ</string>
+    <string name="usb_tethering_subtext">ئۈسكۈنىنىڭ ئىنتېرنېتىنى USB ئارقىلىق ھەمبەھرىلەڭ</string>
+    <string name="bluetooth_tethering_subtext">ئۈسكۈنىنىڭ ئىنتېرنېتىنى Bluetooth ئارقىلىق ھەمبەھرىلەڭ</string>
+</resources>

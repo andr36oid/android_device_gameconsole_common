@@ -1,0 +1,14 @@
+<resources>
+    <string name="ct_boot_menu">Ask at every start</string>
+    <string name="cth_android_kept">Android kept running.</string>
+    <string name="cth_trigger_adb">from adb</string>
+    <string name="cth_background_stopped">Stop</string>
+    <string name="cth_system_exit">the system finished</string>
+    <string name="ct_openwrt_web">Open the web interface</string>
+    <string name="ct_no_browser">No browser is installed.</string>
+    <string name="ct_boot_menu_failed">The menu could not be shown at the last start. The saved choice was used.</string>
+    <string name="ct_boot_menu_setup">Finish Android setup first.</string>
+    <string name="ct_boot_menu_android_once">Start Android once after the update.</string>
+    <string name="ct_boot_menu_parental">Android must start to check parental controls.</string>
+    <string name="ct_boot_menu_storage">Storage needed a check at the last start.</string>
+</resources>

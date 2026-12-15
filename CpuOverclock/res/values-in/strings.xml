@@ -80,7 +80,7 @@
     <string name="tile_label">Overclock CPU</string>
     <string name="tile_off">Nonaktif</string>
     <string name="gpu_tile_label">Overclock GPU</string>
-    <string name="ram_tile_label">Overclock memori</string>
+    <string name="ram_tile_label">Clock RAM</string>
     <string name="tile_added_gpu">Tombol cepat Overclock GPU ditambahkan ke panel notifikasi</string>
     <string name="tile_added_ram">Tombol cepat Overclock memori ditambahkan ke panel notifikasi</string>
     <string name="profile_about_performance">Emulasi paling mulus. CPU tidak pernah turun di bawah <xliff:g id="cpu">%1$s</xliff:g>, grafis berjalan pada <xliff:g id="gpu">%2$d</xliff:g> MHz dan memori selalu pada kecepatan penuh. Untuk game PS1, N64, dan PSP. Baterai lebih cepat habis.</string>
@@ -101,7 +101,7 @@
     <string name="game_turbo_title">Game Turbo (clock maksimum saat bermain)</string>
     <string name="game_turbo_summary">Saat game berada di depan, pertahankan clock CPU stok (1296 MHz), GPU (520 MHz), dan memori. Menggunakan lebih banyak baterai saat bermain. Batas sebelumnya dan governor normal kembali setelahnya. Profil per aplikasi yang ditentukan secara eksplisit memiliki prioritas. Tidak mengaktifkan overclocking.</string>
     <string name="game_affinity_title">Sematkan game ke core khusus</string>
-    <string name="game_affinity_summary">Eksperimental: pertahankan RetroArch atau PPSSPP pada core 2–3 dan pekerjaan latar belakang serta interupsi perangkat tertentu pada 0–1, lalu pulihkan. Keempat core identik; manfaat apa pun berasal dari lebih sedikit perebutan sumber daya dan hasilnya tidak pasti.</string>
+    <string name="game_affinity_summary">Eksperimental: pertahankan RetroArch atau PPSSPP pada core 2-3 dan pekerjaan latar belakang serta interupsi perangkat tertentu pada 0-1, lalu pulihkan. Keempat core identik; manfaat apa pun berasal dari lebih sedikit perebutan sumber daya dan hasilnya tidak pasti.</string>
     <string name="perf_subtitle">Cara konsolmu menjalankan game</string>
     <string name="perf_hint">PS1, N64, dan PSP paling baik dimainkan dalam mode Performa.</string>
     <string name="perf_mode_saver_tag">Baterai lebih tahan lama. Cocok untuk game 8 dan 16-bit.</string>

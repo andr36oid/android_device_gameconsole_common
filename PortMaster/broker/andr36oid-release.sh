@@ -37,6 +37,23 @@ rel_state() {
   publish rel_elapsed "$(( $(clock_seconds)-REL_START ))"
 }
 rel_fail() { REL_ERROR=$1; printf '%s: %s\n' "$REL_PHASE" "$1" >> "$STATE/release-install.log"; exit 1; }
+# exFAT numbers an inode afresh each time it is read back into the cache, and a
+# release write on a 1 GB console pushes the tracked files out of it. Every
+# identity check here compares device and inode, so the worker keeps those files
+# open: an open file stays cached and keeps its number. fd 3 and 4 hold the new
+# image and record; a holder that dies with the worker keeps an old pair.
+rel_hold_same() {
+  [ "$(stat -c %d "$1")" = "$2" ] && [ "$(stat -c %i "$1")" = "$3" ]
+}
+rel_hold_old() {
+  local n=0
+  "$SUPPORT" child "${A36_SLEEP:-/system/bin/sleep}" 86400 3<"$REL_FINAL" 4<"$REL_FINAL.meta" 5>&- 6<&- 7>&- 9>&- >/dev/null 2>&1 &
+  REL_HOLDER=$!
+  while [ ! -e "/proc/$REL_HOLDER/fd/4" ]; do
+    kill -0 "$REL_HOLDER" 2>/dev/null && [ "$n" -lt 50 ] || return 1
+    n=$((n+1)); "${A36_SLEEP:-/system/bin/sleep}" 0.1
+  done
+}
 rel_card_ok() {
   local dir uuid dev opts
   while IFS="$(printf '\t')" read -r dir uuid dev opts; do
@@ -110,7 +127,14 @@ rel_transaction_cleanup() {
   if [ "$committed" = 1 ]; then
     # A property failure never invalidates the committed image. Retain the
     # journal so the next scan can retry selection/cleanup.
-    setprop "$SELECT_PROP" "$(field "$rec" source_id)" || bad=1
+    if command -v container_select_installed >/dev/null; then
+      container_select_installed "$(field "$rec" source_id)" "$(field "$rec" distribution | tr '[:upper:]' '[:lower:]')" || bad=1
+    else
+      case "$(field "$rec" distribution | tr '[:upper:]' '[:lower:]')" in
+        arkos|arkos4clone|mustardos) :;;
+        *) setprop "$SELECT_PROP" "$(field "$rec" source_id)" || bad=1;;
+      esac
+    fi
     publish rel_image "$(field "$rec" source_id)"
     if [ "$mode" != defer ]; then
       rel_clean_parts || bad=1
@@ -169,7 +193,7 @@ rel_finish() {
   if [ -n "$REL_CHILD" ] && [ -n "$REL_CHILD_START" ] && [ "$(process_start "$REL_CHILD")" = "$REL_CHILD_START" ]; then
     kill -KILL "$REL_CHILD" 2>/dev/null || :; wait "$REL_CHILD" 2>/dev/null || :
   fi
-  if [ "$REL_MOUNTED" = 1 ]; then umount "$REL_VERIFY" || pending=1; fi
+  if [ "$REL_MOUNTED" = 1 ]; then umount_keep_loop "$REL_VERIFY" || pending=1; fi
   if [ "$REL_JOURNALED" = 1 ]; then
     rel_transaction_cleanup || pending=1
     if [ "$pending" = 0 ]; then rm -f "$REL_DIR/journal"; "$SUPPORT" fsync "$REL_DIR" || pending=1; fi
@@ -246,6 +270,7 @@ EOF_CARDS
     else rel_fail invalid_request; fi
   fi
   REL_NAME=$(field "$info" name); REL_SIZE=$(field "$info" size); REL_COMPRESSED=$(field "$info" compressed); REL_HEADROOM=$(field "$info" headroom)
+  [ ! -f "$CONTROL/removals/$(field "$info" source_id)/ready" ] || rel_fail busy
   rel_paths
   rel_wake || rel_fail power_hold; REL_WAKE=1
   # Existing user files or legacy conversions are never replaced. An owned
@@ -254,6 +279,11 @@ EOF_CARDS
     local old probe
     old=$(completion_record "$REL_FINAL") || rel_fail output_exists
     [ "$(field "$old" origin)" = release ] || rel_fail output_exists
+    local old_system new_system
+    old_system=$(field "$old" distribution); old_system=${old_system:-darkosen}
+    new_system=$(field "$info" distribution); new_system=${new_system:-darkosen}
+    [ "$(printf '%s' "$old_system" | tr '[:upper:]' '[:lower:]')" = "$(printf '%s' "$new_system" | tr '[:upper:]' '[:lower:]')" ] || rel_fail output_exists
+    rel_hold_old || rel_fail io_error
     probe=$(candidate_probe "$REL_FINAL") || rel_fail output_exists
     REL_ODEV=$(field "$probe" device); REL_OINO=$(field "$probe" inode)
     REL_OMDEV=$(stat -c %d "$REL_FINAL.meta"); REL_OMINO=$(stat -c %i "$REL_FINAL.meta")
@@ -264,7 +294,9 @@ EOF_CARDS
   rel_journal || rel_fail io_error; REL_JOURNALED=1
   local identity
   identity=$("$SUPPORT" reserve "$REL_PART") || rel_fail output_exists
-  REL_DEV=$(field "$identity" device); REL_INO=$(field "$identity" inode); rel_journal || rel_fail io_error
+  REL_DEV=$(field "$identity" device); REL_INO=$(field "$identity" inode)
+  exec 3<"$REL_PART" && rel_hold_same "$REL_PART" "$REL_DEV" "$REL_INO" || rel_fail io_error
+  rel_journal || rel_fail io_error
   : > "$REL_DIR/verified"; : > "$REL_DIR/written"
   rel_state verifying
   if ! rel_child "$SUPPORT" release-unpack "$REL_REQUEST" "$REL_JOB" "$IMAGE_DIR" "$REL_PART" "$REL_DEV" "$REL_INO" "$REL_DIR/verified" "$REL_DIR/written" "${A36_UNXZ:-/system/bin/unxz}"; then
@@ -279,11 +311,13 @@ EOF_CARDS
   mount -t erofs -o ro "$REL_LOOP" "$REL_VERIFY" || rel_fail verify_failed
   REL_MOUNTED=1
   "$SUPPORT" metadata "$REL_VERIFY" >> "$STATE/release-install.log" 2>&1 || rel_fail verify_failed
-  umount "$REL_VERIFY" || rel_fail io_error; REL_MOUNTED=0
+  umount_keep_loop "$REL_VERIFY" || rel_fail io_error; REL_MOUNTED=0
   "$SUPPORT" detach-owned "$REL_LOOP" "$REL_DEV" "$REL_INO" 0 || rel_fail io_error
   REL_LOOP=; rel_journal || rel_fail io_error
   identity=$("$SUPPORT" reserve "$REL_META") || rel_fail output_exists
-  REL_MDEV=$(field "$identity" device); REL_MINO=$(field "$identity" inode); rel_journal || rel_fail io_error
+  REL_MDEV=$(field "$identity" device); REL_MINO=$(field "$identity" inode)
+  exec 4<"$REL_META" && rel_hold_same "$REL_META" "$REL_MDEV" "$REL_MINO" || rel_fail io_error
+  rel_journal || rel_fail io_error
   "$SUPPORT" release-record "$REL_REQUEST" "$REL_JOB" "$REL_UUID" "$REL_PART" > "$REL_META" || rel_fail verify_failed
   "$SUPPORT" fsync "$REL_META" || rel_fail io_error
   REL_META_SHA=$(sha256sum "$REL_META" | cut -d' ' -f1) || rel_fail io_error

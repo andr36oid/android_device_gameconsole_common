@@ -73,6 +73,7 @@ status() {
 	chown system:system "$STATUS.tmp" 2>/dev/null
 	chmod 0660 "$STATUS.tmp"
 	mv -f "$STATUS.tmp" "$STATUS"
+	case "$*" in "state=running phase=probe"*) /system/bin/content call --uri content://org.andr36oid.cardcheck.launcher --method changed >/dev/null 2>&1 || true ;; esac
 }
 
 # finish <key=value>... : final status, also kept per card as result-<action>-<uuid>

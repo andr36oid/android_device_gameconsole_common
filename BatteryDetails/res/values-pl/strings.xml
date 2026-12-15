@@ -36,7 +36,6 @@
     <string name="measure_summary">Sprawdza, ile bateria naprawdę trzyma: jedno pełne ładowanie, potem graj, aż konsola się wyłączy</string>
     <string name="measure_how">Sprawdza, ile naprawdę ładunku mieści bateria, dzięki czemu procent będzie dokładniejszy.\n\n1. Ładuj, aż konsola pokaże pełne naładowanie.\n2. Odłącz ładowarkę i używaj konsoli jak zwykle, aż wyłączy się sama. Uśpienie i restarty są w porządku, ale nie ładuj w międzyczasie.\n3. Naładuj ją i włącz ponownie. Wynik pojawi się tutaj.\n\nPowiadomienie pokazuje, na jakim etapie jest pomiar.</string>
     <string name="measure_start">Start</string>
-    <string name="measure_limit_on">Limit ładowania jest włączony, więc bateria nigdy się nie naładuje do pełna. Najpierw wyłącz limit ładowania.</string>
     <string name="measure_charge">Czekam: naładuj do pełna, potem odłącz ładowarkę</string>
     <string name="measure_unplug">Pełna. Odłącz ładowarkę, żeby zacząć</string>
     <string name="measure_running">Zużyto <xliff:g id="mah">%1$d</xliff:g> mAh. Graj dalej, aż konsola się wyłączy.</string>
@@ -72,10 +71,4 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Ochrona baterii</string>
-    <string name="limit_setting">Limit ładowania</string>
-    <string name="limit_off">Wyłączony, ładuj do 100%</string>
-    <string name="limit_choice">Zatrzymaj przy <xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="limit_summary_off">Wyłączony. Jeśli konsola jest stale podłączona do ładowarki, limit wydłuża żywotność baterii.</string>
-    <string name="limit_summary">Zatrzymuje ładowanie przy <xliff:g id="limit">%1$d</xliff:g>%% i wznawia je przy <xliff:g id="resume">%2$d</xliff:g>%%. W międzyczasie konsola korzysta z zasilania ładowarki. Wyłącz limit przed długą podróżą, aby naładować baterię do pełna.</string>
-    <string name="status_limit_hold">Podłączona, utrzymywana na limicie ładowania</string>
 </resources>

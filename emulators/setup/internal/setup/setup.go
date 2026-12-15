@@ -19,6 +19,7 @@ import (
 // Paths are every place the setup reads or writes. Defaults() has the console's; the tests
 // point them into a temporary folder.
 type Paths struct {
+	Vendor       string // /vendor; injectable driver directory for host tests
 	Base         string // /system/etc/gameconsole: what the image brings
 	State        string // /data/misc/gameconsole: our markers and log
 	LogFile      string
@@ -44,7 +45,7 @@ type Paths struct {
 	BootDev             string // the same boot disk's BOOT ("" disables firstboot publication in old tests)
 	BootMount           string // empty when BootDev is a host test directory
 	BootLock            string // shared mkdir/pid BOOT lock used by KT/DtbHint
-	SystemDev           string // by-name/system: derive same-card p14, never a global DARKOS label
+	SystemDev           string // by-name/system: derive same-card p14, never a global LINUX label
 	BlockSys            string // /sys/class/block
 	SubsystemControl    string
 	ErofsSupport        string
@@ -56,6 +57,7 @@ func Defaults() Paths {
 	base := "/system/etc/gameconsole"
 	state := "/data/misc/gameconsole"
 	return Paths{
+		Vendor:              "/vendor",
 		Base:                base,
 		State:               state,
 		LogFile:             state + "/gameconsole-emu.log",
@@ -105,6 +107,9 @@ type Setup struct {
 	FreeKB func(path string) (int64, error)
 	// SQLite is the sqlite3 program; "" picks gameconsole-sqlite3 or sqlite3
 	SQLite string
+	// DJBundled replaces djBundled's file check; nil on the console. The tests of the
+	// Daijishou jobs set it, because their temporary console has no system partition.
+	DJBundled func() bool
 
 	// what this run found out
 	appsLeft     bool   // install left an app on AUTOAPK for later

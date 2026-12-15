@@ -1,0 +1,15 @@
+// Native PortMaster runtime helpers (display state save/restore, exit watcher).
+cc_binary {
+    name: "andr36oid-pmn-kms",
+    srcs: ["pmn-kms.c"],
+    static_executable: true,
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    compile_multilib: "64",
+}
+cc_binary {
+    name: "andr36oid-pmn-guard",
+    srcs: ["pmn-guard.c"],
+    static_executable: true,
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    compile_multilib: "64",
+}

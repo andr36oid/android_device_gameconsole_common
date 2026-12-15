@@ -30,6 +30,13 @@
         android:summary="@string/game_mode_steady_memory_summary"
         android:title="@string/game_mode_steady_memory" />
 
+    <!-- Not saved here: Settings.Global andr36oid_wifi_off_in_games, read by GameWatcher -->
+    <SwitchPreference
+        android:key="wifi_off_in_games"
+        android:persistent="false"
+        android:summary="@string/wifi_off_in_games_summary"
+        android:title="@string/wifi_off_in_games" />
+
     <Preference
         android:key="about"
         android:selectable="false"

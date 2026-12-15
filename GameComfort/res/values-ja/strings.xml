@@ -95,7 +95,7 @@
     <string name="ra_repair_apply">選択した修復を適用</string>
     <string name="ra_repair_restore">バックアップを復元</string>
     <string name="ra_repair_restore_about">修復前に保存されたファイルを復元します。その後に編集されたファイルは復元できません。先に RetroArch を終了してください。</string>
-    <string name="ra_repair_wait">セットアップワーカーを待機中… RetroArch を閉じたままにしてください。</string>
+    <string name="ra_repair_wait">セットアップワーカーを待機中。 RetroArch を閉じたままにしてください。</string>
     <string name="ra_repair_ready">プレビューの準備ができました。キャンセルしても設定は変わりません。</string>
     <string name="ra_repair_applied">選択した修復を適用しました。バックアップは「バックアップを復元」から利用できます。</string>
     <string name="ra_repair_restored">バックアップを復元しました。</string>
@@ -104,4 +104,11 @@
     <string name="ra_repair_backup">バックアップはすでに存在します。別の修復を行う前に復元してください。</string>
     <string name="ra_repair_error">リクエストを完了できませんでした。RetroArch にグローバル設定があり、デフォルトの上書きディレクトリを使用し、終了していることを確認してください。復元には既存のバックアップと、変更されていない修復済みファイルも必要です。書き込みに失敗する前に作成されたバックアップは復旧用に保持されます。</string>
     <string name="ra_repair_timeout">セットアップワーカーからまだ応答がありません。リクエストはキューに残っている可能性があります。RetroArch を閉じたまま、後でもう一度確認してください。</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">あと約 %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">約 %1$s で満充電</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">ゲーム中はWi-Fiオフ</string>
+    <string name="wifi_off_in_games_summary">バッテリーを節約します。ランチャーに戻るとWi-Fiが再び有効になり、Remote Control、Cast、ホットスポットを使用中はオンのままになります。</string>
 </resources>

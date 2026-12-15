@@ -6,7 +6,7 @@
     <string name="state_no_emmc">この本体には、andr36oid で有効にできる内蔵 eMMC がありません。</string>
     <string name="state_open_tweaks">Kernel Tweaks を開く</string>
     <string name="state_off">内蔵 eMMC は無効になっています。Kernel Tweaks > 内蔵 eMMC ストレージ で有効にしてから、本体を再起動してください。</string>
-    <string name="state_reading">eMMC を読み取っています…</string>
+    <string name="state_reading">eMMC を読み取っています</string>
     <string name="state_failed">eMMC の詳細を読み取れませんでした。</string>
     <string name="state_missing">有効になっていますが、eMMC から応答がありません。この本体には eMMC がないか、別の機能がピンを使っているためカーネルが無効のままにしている可能性があります。問題レポートに詳細があります。</string>
 
@@ -28,7 +28,7 @@
     <string name="speed_category">読み取り速度</string>
     <string name="speed_title">読み取り速度をテスト</string>
     <string name="speed_summary">約 16 秒かかります。読み取りだけを行います</string>
-    <string name="speed_running">テスト中…</string>
+    <string name="speed_running">テスト中</string>
     <string name="speed_result">大きいファイル: %1$s/秒\n小さいファイル: %2$d 回/秒（%3$s/秒）</string>
     <string name="speed_failed">速度テストで eMMC を読み取れませんでした。</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">%1$s をバックアップしますか?</string>
     <string name="confirm_text">%1$s を %2$s の「eMMC backup」フォルダーに保存します。完了するまで本体はスリープしません。</string>
-    <string name="confirm_split">この保存先は FAT32 を使用しており、1 ファイルは 4 GB までです。そのためイメージは番号付きの部分（.001、.002…）に分けて保存されます。イメージを使う前に、パソコンで結合してください。</string>
+    <string name="confirm_split">この保存先は FAT32 を使用しており、1 ファイルは 4 GB までです。そのためイメージは番号付きの部分（.001、.002）に分けて保存されます。イメージを使う前に、パソコンで結合してください。</string>
     <string name="confirm_ok">バックアップ</string>
     <string name="no_space_title">空き容量が足りません</string>
     <string name="no_space_text">%1$s には %2$s の空き容量が必要ですが、空きは %3$s しかありません。</string>
 
-    <string name="progress_title">バックアップ中…</string>
+    <string name="progress_title">バックアップ中</string>
     <string name="progress_starting">開始しています。タップで停止</string>
     <string name="progress_summary">%1$s / %2$s、残り %3$s。タップで停止</string>
     <string name="stop_title">バックアップを停止しますか?</string>
@@ -79,7 +79,7 @@
     <string name="inst_cancel">キャンセル</string>
     <string name="inst_continue">続ける</string>
     <string name="inst_start">開始</string>
-    <string name="inst_working">処理中…</string>
+    <string name="inst_working">処理中</string>
     <string name="inst_details">詳細</string>
     <string name="inst_elapsed">%1$s 経過</string>
     <string name="inst_left">残り %1$s</string>
@@ -92,7 +92,7 @@
     <string name="inst_st_failed">失敗</string>
     <string name="inst_st_restart">再起動を待っています</string>
 
-    <string name="inst_checking">本体を確認しています…</string>
+    <string name="inst_checking">本体を確認しています</string>
     <string name="inst_checks">何かを書き込む前に</string>
     <string name="inst_inspect_failed">インストーラーは本体を確認できませんでした。</string>
     <string name="inst_check_again">もう一度確認</string>
@@ -165,7 +165,7 @@
     <string name="inst_finished_earlier">この前の %1$d 件はすべて確認済み</string>
     <string name="inst_log">ログ</string>
     <string name="inst_problems">中止の理由</string>
-    <string name="inst_starting">開始しています…</string>
+    <string name="inst_starting">開始しています</string>
     <string name="inst_start_summary">ステップ 0 は eMMC を読み取るだけです。まだ何も書き込みません。</string>
     <string name="inst_sectors">%1$s、セクター %2$d～%3$d</string>
     <string name="inst_op_run">%1$s / %2$s、%3$s/秒</string>
@@ -308,4 +308,9 @@
     <string name="inst_goback_stock">本体の電源を切ってください。SD カードがなければ純正システムを起動します。スロット 1 にこのカードを挿すと、アプリとデータを使って andr36oid を起動します。</string>
     <string name="inst_chk_size_datacard">データカードのインストールに十分な容量（データは SD カードに残ります）</string>
     <string name="inst_dc_where_small">この eMMC は Android のデータを保存するには小さすぎるため、データは SD カードに残ります。システムは eMMC に入り、コンソールはデータにカードを使用します。データカードはコンソールに入れたままにしてください。ないと Android は起動しません。\n\nここで選択します。データカードは、eMMC テストの開始に成功した後、最後に作成されます。</string>
+    <string name="inst_dc_relink_title">データカードを再び使う</string>
+    <string name="inst_dc_relink_body">この本体のデータカードが挿さっていますが、Android は eMMC のデータを使って起動しました。データは消えていません。カードを使い直すか、eMMC のデータを使い続けるか選べます。カードを使う間は、切り替わってから eMMC で行った変更は反映されません。両方のデータが残ります。</string>
+    <string name="inst_dc_keep_emmc">eMMC のデータを使い続ける</string>
+    <string name="inst_dc_relink_go">データカードを再び使う</string>
+    <string name="inst_dc_relink_restart">データカードを使うには再起動してください。カードを使う設定を保持するため、本体はさらに一度再起動します。カードを使う間は、切り替わってから eMMC で行った変更は反映されません。両方のデータが残ります。</string>
 </resources>

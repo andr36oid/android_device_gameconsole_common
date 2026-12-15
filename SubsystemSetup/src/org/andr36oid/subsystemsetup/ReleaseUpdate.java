@@ -1,5 +1,6 @@
 package org.andr36oid.subsystemsetup;
 
+import android.app.AppOpsManager;
 import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
@@ -35,17 +36,16 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Finds, downloads and installs the dArkOSen release the console can run as it is.
+ * Finds, downloads and installs a release from the chosen system's source.
  *
  * The app only finds the release and fetches its files. Checking, unpacking, writing
- * the DARKOS partition and the first setup are the root worker's job; this class asks
+ * the LINUX partition and the first setup are the root worker's job; this class asks
  * for them over properties and reports what the worker publishes. Everything that
  * touches the network, the download service or files runs on the caller's IO thread.
  */
 final class ReleaseUpdate {
     private static final String TAG = "ReleaseUpdate";
-    static final String REPOSITORY = "andr36oid/dArkOSen-erofs";
-    private static final String DOWNLOADS = "https://github.com/" + REPOSITORY + "/releases/download/";
+    
     private static final String P = SubsystemSetupActivity.P;
     private static final String INFO = "/data/local/tmp/portmaster/release.txt";
     private static final long HEADROOM = 64L << 20;
@@ -55,16 +55,16 @@ final class ReleaseUpdate {
 
     /** What the console runs now, from the worker's catalog. */
     static final class Installed {
-        String darkosen = "", origin = "", transport = "none", sourceId = "", partsDir = "";
+        String distribution = "darkosen", darkosen = "", origin = "", transport = "none", sourceId = "", partsDir = "", sourceName = "", partitionDistribution = "";
         long revision, capacity, partsFree;
-        boolean partition;
+        boolean partition, partitionEmpty, partitionAvailable;
         boolean release() { return "release".equals(origin) && !darkosen.isEmpty(); }
         boolean present() { return !"none".equals(transport) && !transport.isEmpty(); }
     }
 
     /** A release on offer. */
     static final class Offer {
-        String darkosen, imageName, imageSha, downloadSha, minimum;
+        String distribution, darkosen, imageName, imageSha, downloadSha, minimum;
         long revision, imageSize, downloadSize;
         final List<String[]> parts = new ArrayList<>(); // name, size, sha256, url
         JSONObject json;
@@ -75,7 +75,7 @@ final class ReleaseUpdate {
         boolean active, finished, success, cancellable, storedAsFile;
         int step;
         long done, total;
-        String error = "", version = "";
+        String error = "", version = "", distribution = "darkosen";
     }
 
     private final Context mContext;
@@ -98,10 +98,31 @@ final class ReleaseUpdate {
             return i;
         }
         if (!"1".equals(v.get("version"))) return i;
+        i.distribution = text(v, "distribution");
+        if (i.distribution.isEmpty()) i.distribution = "darkosen";
         i.darkosen = text(v, "darkosen"); i.origin = text(v, "origin"); i.transport = text(v, "transport");
-        i.sourceId = text(v, "source_id"); i.partsDir = text(v, "parts_dir");
+        i.sourceId = text(v, "source_id"); i.partsDir = publicPath(text(v, "parts_dir"));
         i.revision = number(v.get("revision")); i.capacity = number(v.get("partition_capacity"));
         i.partsFree = number(v.get("parts_free")); i.partition = "1".equals(v.get("partition"));
+        i.partitionDistribution=text(v,"partition_distribution").toLowerCase(Locale.ROOT);i.partitionEmpty="1".equals(v.get("partition_empty"));
+        i.partitionAvailable="1".equals(v.get("partition_available"));
+        return i;
+    }
+
+    static String publicPath(String path) {
+        if(path.startsWith("/mnt/media_rw/"))return "/storage/"+path.substring("/mnt/media_rw/".length());
+        if(path.startsWith("/mnt/andr36oid-direct/"))return "/storage/"+path.substring("/mnt/andr36oid-direct/".length());
+        if(path.startsWith("/data/media/0/"))return "/storage/emulated/0/"+path.substring("/data/media/0/".length());
+        return path;
+    }
+    static Installed forSource(Installed storage,ReleaseSource source,ContainerCatalog.Entry entry) {
+        Installed i=new Installed();i.distribution=source.system;i.partition=storage.partition;i.partitionEmpty=storage.partitionEmpty;
+        i.partitionAvailable=storage.partitionAvailable;
+        i.partitionDistribution=storage.partitionDistribution;i.capacity=storage.capacity;i.partsDir=storage.partsDir;i.partsFree=storage.partsFree;
+        if(entry!=null){i.distribution=entry.system;i.darkosen=entry.version;i.revision=entry.revision;i.sourceId=entry.id;
+            i.sourceName=entry.sourceName;i.origin=entry.origin;i.transport=entry.transport;
+            if("file".equals(entry.transport)&&"games".equals(entry.place)&&!entry.sourcePath.isEmpty()){
+                File parent=new File(publicPath(entry.sourcePath)).getParentFile();if(parent!=null)i.partsDir=parent.getAbsolutePath();}}
         return i;
     }
 
@@ -118,16 +139,22 @@ final class ReleaseUpdate {
     /** True when the offer should replace what is installed. An own image is never "older". */
     static boolean newer(Offer offer, Installed installed) {
         if (!installed.present()) return true;
+        if(!offer.distribution.equalsIgnoreCase(installed.distribution))return false;
         if (!installed.release()) return false;
         final String a = rank(offer.darkosen, offer.revision), b = rank(installed.darkosen, installed.revision);
         return !a.isEmpty() && !b.isEmpty() && a.compareTo(b) > 0;
     }
 
-    /** The newest full release, or null when there is none. Pre-releases are still being tested. */
-    Offer check() throws IOException {
-        final byte[] listing = fetch("https://api.github.com/repos/" + REPOSITORY + "/releases?per_page=30", 8 << 20, "application/vnd.github+json");
+    /** Public releases only: a pre-release is ours to try first and is never offered. */
+    Offer check() throws IOException { return check(ReleaseSource.DARKOS); }
+    Offer check(ReleaseSource source) throws IOException {
+        final byte[] listing = fetch("https://api.github.com/repos/" + source.repository + "/releases?per_page=30", 8 << 20, "application/vnd.github+json");
         try {
             final JSONArray releases = new JSONArray(new String(listing, StandardCharsets.UTF_8));
+            // GitHub lists releases by the date of the tagged commit, and ours all tag the same
+            // commit, so the first entry is not the newest: every release is read and the
+            // highest version wins. A pre-release is one we have not started on a console yet.
+            Offer best = null;
             for (int r = 0; r < releases.length(); r++) {
                 final JSONObject release = releases.getJSONObject(r);
                 if (release.optBoolean("draft") || release.optBoolean("prerelease")) continue;
@@ -137,25 +164,32 @@ final class ReleaseUpdate {
                     final JSONObject asset = assets.getJSONObject(a);
                     final long size = asset.optLong("size");
                     final String url = asset.optString("browser_download_url");
-                    if (!"manifest.json".equals(asset.optString("name")) || size <= 0 || size > 1 << 20 || !url.startsWith(DOWNLOADS)) continue;
+                    if (!"manifest.json".equals(asset.optString("name")) || size <= 0 || size > 1 << 20 || !url.startsWith(source.downloads)) continue;
                     final byte[] manifest = fetch(url, (int) size, null);
                     final String digest = asset.optString("digest");
                     if (manifest.length != size || (digest.startsWith("sha256:") && !digest.equals("sha256:" + sha256(manifest)))) {
                         throw new IOException("manifest changed in transit");
                     }
-                    return parse(new String(manifest, StandardCharsets.UTF_8), assets);
+                    // One repository can publish more than one system (ArkOS4Clone and
+                    // dArkOS4Clone): a release of the other system is skipped, not an error.
+                    final Offer offer = parse(new String(manifest, StandardCharsets.UTF_8), assets,source);
+                    if (offer != null && (best == null
+                            || rank(offer.darkosen, offer.revision).compareTo(rank(best.darkosen, best.revision)) > 0)) best = offer;
+                    break;
                 }
             }
+            return best;
         } catch (JSONException e) {
             throw new IOException(e);
         }
-        return null;
     }
 
-    private static Offer parse(String manifest, JSONArray assets) throws JSONException, IOException {
+    private static Offer parse(String manifest, JSONArray assets,ReleaseSource source) throws JSONException, IOException {
         final JSONObject j = new JSONObject(manifest);
-        final JSONObject image = j.getJSONObject("image"), download = j.getJSONObject("download");
         final Offer o = new Offer();
+        o.distribution = j.optString("distribution", "darkosen").toLowerCase(java.util.Locale.ROOT);
+        if (!o.distribution.equals(source.system)) return null;
+        final JSONObject image = j.getJSONObject("image"), download = j.getJSONObject("download");
         o.darkosen = j.getString("darkosen"); o.revision = j.getLong("revision"); o.minimum = j.optString("minimum_andr36oid");
         o.imageName = image.getString("name"); o.imageSize = image.getLong("size"); o.imageSha = image.getString("sha256");
         o.downloadSize = download.getLong("size"); o.downloadSha = download.getString("sha256");
@@ -182,15 +216,16 @@ final class ReleaseUpdate {
                 }
                 url = asset.optString("browser_download_url");
             }
-            if (!plain(name) || !seen.add(name) || size <= 0 || !hash(sum) || url == null || !url.startsWith(DOWNLOADS)) {
+            if (!plain(name) || !seen.add(name) || size <= 0 || !hash(sum) || url == null || !url.startsWith(source.downloads)) {
                 throw new IOException("unsupported release description");
             }
             total += size;
-            o.parts.add(new String[] {name, Long.toString(size), sum, url});
+            String local="a36-download-"+o.distribution+"-"+o.darkosen+"-r"+o.revision+"-"+p+"-"+sum.substring(0,12)+".part";
+            o.parts.add(new String[] {local, Long.toString(size), sum, url});
         }
         if (total != o.downloadSize) throw new IOException("unsupported release description");
         // The worker reads exactly these fields; nothing else from the manifest reaches it.
-        o.json = new JSONObject().put("format", 1).put("darkosen", o.darkosen).put("revision", o.revision)
+        o.json = new JSONObject().put("format", 1).put("distribution", o.distribution).put("darkosen", o.darkosen).put("revision", o.revision)
                 .put("minimum_andr36oid", o.minimum)
                 .put("image", new JSONObject().put("name", o.imageName).put("size", o.imageSize).put("sha256", o.imageSha));
         final JSONArray list = new JSONArray();
@@ -258,18 +293,60 @@ final class ReleaseUpdate {
     boolean active() { return !mPrefs.getString("phase", "").isEmpty(); }
 
     /** Starts the download. Returns "" or the reason it cannot start. */
-    String start(Offer offer, Installed installed) {
+    static boolean usePartition(Offer offer,Installed installed) {
+        return installed.partition&&offer.imageSize<=installed.capacity
+            &&(!installed.present()||"partition".equals(installed.transport))
+            &&(installed.partitionEmpty||installed.partitionAvailable||offer.distribution.equalsIgnoreCase(installed.partitionDistribution));
+    }
+    /** Another system is on the partition and this one could take its place. */
+    static boolean canReplace(Offer offer,Installed installed) {
+        return installed.partition&&offer.imageSize<=installed.capacity&&!installed.present()
+            &&!installed.partitionEmpty&&!installed.partitionAvailable&&!installed.partitionDistribution.isEmpty()
+            &&!offer.distribution.equalsIgnoreCase(installed.partitionDistribution);
+    }
+    static String outputName(Offer offer,Installed installed) {
+        if(installed.release()&&"file".equals(installed.transport)&&offer.distribution.equalsIgnoreCase(installed.distribution)
+                &&plain(installed.sourceName)&&installed.sourceName.endsWith(".img"))return installed.sourceName;
+        return offer.imageName;
+    }
+    static String requestName(String job) {
+        if(job==null||!job.matches("[0-9a-f]{16}"))throw new IllegalArgumentException("job");
+        return "a36-release-"+job+".request.json";
+    }
+    /**
+     * DownloadManager writes into the card's own folder only for an app in legacy storage mode. Android grants that
+     * mode by policy, and the policy passes over the system uid this app shares, so the app sets it for itself.
+     */
+    private void legacyStorage() {
+        try {
+            final AppOpsManager ops = mContext.getSystemService(AppOpsManager.class);
+            final int uid = android.os.Process.myUid();
+            final String pkg = mContext.getPackageName();
+            if (ops != null && ops.checkOpNoThrow(AppOpsManager.OP_LEGACY_STORAGE, uid, pkg) != AppOpsManager.MODE_ALLOWED)
+                ops.setMode(AppOpsManager.OP_LEGACY_STORAGE, uid, pkg, AppOpsManager.MODE_ALLOWED);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Cannot turn on legacy storage", e);
+        }
+    }
+
+    String start(Offer offer, Installed installed, boolean replace) {
+        replace &= canReplace(offer, installed);
         if (active()) return "busy";
         if (needsNewerSystem(offer)) return "incompatible_build";
         if (batteryTooLow()) return "battery";
         if (installed.partsDir.isEmpty()) return "card_unavailable";
         final File dir = new File(installed.partsDir);
+        String output=outputName(offer,installed);
+        final JSONObject localRequest;
+        try{localRequest=new JSONObject(offer.json.toString());localRequest.getJSONObject("image").put("name",output);}
+        catch(JSONException error){return "invalid_request";}
         if (!dir.isDirectory() && !dir.mkdirs()) return "card_unavailable";
         try {
             long have = 0;
             final StringBuilder ids = new StringBuilder();
             final DownloadManager dm = mContext.getSystemService(DownloadManager.class);
             if (dm == null) return "download";
+            legacyStorage();
             final List<String[]> wanted = new ArrayList<>();
             for (String[] part : offer.parts) {
                 final File file = new File(dir, part[0]);
@@ -281,16 +358,17 @@ final class ReleaseUpdate {
             if (dir.getUsableSpace() + have < required(offer)) return "no_space";
             for (String[] part : wanted) {
                 final DownloadManager.Request request = new DownloadManager.Request(Uri.parse(part[3]))
-                        .setTitle(mContext.getString(R.string.rel_title))
+                        .setTitle(ReleaseSource.label(offer.distribution)+" "+offer.darkosen)
                         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
                         .setDestinationUri(Uri.fromFile(new File(dir, part[0])));
                 ids.append(ids.length() == 0 ? "" : ",").append(dm.enqueue(request));
             }
             mPrefs.edit().putString("phase", "download").putString("ids", ids.toString()).putString("dir", dir.getAbsolutePath())
-                    .putString("request", offer.json.toString()).putString("image", offer.imageName)
-                    .putString("version", offer.darkosen).putLong("have", have).putLong("total", offer.downloadSize)
-                    .putBoolean("partition", installed.partition && offer.imageSize <= installed.capacity)
-                    .remove("error").remove("job").commit();
+                    .putString("request", localRequest.toString()).putString("image", output)
+                    .putString("version", offer.darkosen).putString("distribution",offer.distribution).putLong("have", have).putLong("total", offer.downloadSize)
+                    .putBoolean("partition", replace || usePartition(offer,installed))
+                    .putString("replace", replace ? installed.partitionDistribution : "")
+                    .remove("error").remove("job").remove("request_file").commit();
             return "";
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot start the download", e);
@@ -303,6 +381,7 @@ final class ReleaseUpdate {
         final State s = new State();
         final String phase = mPrefs.getString("phase", "");
         s.version = mPrefs.getString("version", "");
+        s.distribution = mPrefs.getString("distribution", "darkosen");
         if (phase.isEmpty()) return s;
         s.active = true;
         try {
@@ -342,14 +421,14 @@ final class ReleaseUpdate {
         // All files are on the card: hand them to the worker with a request it can check.
         final String job = token();
         final JSONObject request = new JSONObject(mPrefs.getString("request", "")).put("job", job);
-        final String name = mPrefs.getString("image", "") + ".request.json";
+        final String name = requestName(job);
         final File dir = new File(mPrefs.getString("dir", "")), temporary = new File(dir, name + ".tmp"), file = new File(dir, name);
         try (FileOutputStream out = new FileOutputStream(temporary)) {
             out.write((request.toString() + "\n").getBytes(StandardCharsets.UTF_8));
             out.getFD().sync();
         }
         Files.move(temporary.toPath(), file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        mPrefs.edit().putString("phase", "install").putString("job", job).remove("ids").commit();
+        mPrefs.edit().putString("phase", "install").putString("job", job).putString("request_file",name).remove("ids").commit();
         if (!SubsystemBackend.set(P + "rel_request", name) || !SubsystemBackend.set(P + "rel_request_job", job)
                 || !SubsystemBackend.set(SubsystemBackend.REQUEST, "install-release")) throw new IOException("cannot reach the worker");
         s.step = CHECKING; s.cancellable = true; s.done = 0; s.total = 0;
@@ -362,7 +441,7 @@ final class ReleaseUpdate {
         s.cancellable = !apply;
         if (mine) { s.done = number(SubsystemBackend.get(P + "rel_bytes")); s.total = number(SubsystemBackend.get(P + "rel_total")); }
         if (!job.equals(SubsystemBackend.get(P + "rel_done_job"))) return;
-        if (!apply) new File(mPrefs.getString("dir", ""), mPrefs.getString("image", "") + ".request.json").delete();
+        if (!apply) new File(mPrefs.getString("dir", ""), mPrefs.getString("request_file", mPrefs.getString("image", "") + ".request.json")).delete();
         if (!"done".equals(state)) {
             final String error = SubsystemBackend.get(P + "rel_error");
             fail(s, error.isEmpty() ? "io_error" : error, s.step);
@@ -372,14 +451,16 @@ final class ReleaseUpdate {
         if (!apply && mPrefs.getBoolean("partition", false) && hash(source)) {
             final String next = token();
             mPrefs.edit().putString("phase", "apply").putString("job", next).commit();
-            if (!SubsystemBackend.set(P + "rel_source", source) || !SubsystemBackend.set(P + "rel_request_job", next)
+            final String replace = mPrefs.getString("replace", "");
+            if (!SubsystemBackend.set(P + "rel_replace", replace.isEmpty() ? "" : next + ":" + replace)
+                    || !SubsystemBackend.set(P + "rel_source", source) || !SubsystemBackend.set(P + "rel_request_job", next)
                     || !SubsystemBackend.set(SubsystemBackend.REQUEST, "apply-release-to-partition")) throw new IOException("cannot reach the worker");
             s.step = WRITING; s.cancellable = false; s.done = 0; s.total = 0;
             return;
         }
         final boolean file = !"partition".equals(SubsystemBackend.get(P + "rel_transport"));
-        mPrefs.edit().putString("phase", "done").putBoolean("as_file", apply && file).putInt("step", FINISHING).commit();
-        s.finished = true; s.success = true; s.storedAsFile = apply && file; s.step = FINISHING;
+        mPrefs.edit().putString("phase", "done").putBoolean("as_file", file).putInt("step", FINISHING).commit();
+        s.finished = true; s.success = true; s.storedAsFile = file; s.step = FINISHING;
     }
 
     private void fail(State s, String error, int step) {

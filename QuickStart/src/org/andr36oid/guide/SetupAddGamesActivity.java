@@ -13,14 +13,14 @@ import java.util.Locale;
 
 /**
  * The setup wizard page after the tutorial (org.lineageos.setupwizard,
- * lineage_wizard_script.xml): shut down now to copy games onto EASYROMS, so Daijishou finds
- * them the first time it opens. Only with an EASYROMS partition and Daijishou as the home
+ * lineage_wizard_script.xml): shut down now to copy games onto EASYROMS, so Yasaburō finds
+ * them the first time it opens. Only with an EASYROMS partition and Yasaburō as the home
  * screen; otherwise it passes straight on.
  *
  * "Shut down now" sets SETTING_SHUTDOWN and goes on: the wizard's last page then finishes
  * the setup by itself, and the guide powers off right away (FirstStart.finish). The
  * first-start launcher stays home, so the next start goes on from there: it waits for
- * Daijishou's library, then Daijishou opens and asks to look for the games.
+ * the game systems, then Yasaburō opens and finds the games by itself.
  */
 public class SetupAddGamesActivity extends Activity {
 
@@ -35,8 +35,8 @@ public class SetupAddGamesActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (!HomeChoice.DAIJISHOU.equals(HomeChoice.chosen(this)) || !hasEasyroms(this)) {
-            // Nothing to add games to, or the other home screen: not this page
+        if (!HomeChoice.YASABURO.equals(HomeChoice.chosen(this)) || !hasEasyroms(this)) {
+            // Nothing to add games to, or another home screen: not this page
             Log.i(TAG, "Not offered");
             if (savedInstanceState == null) {
                 SetupPages.next(this);

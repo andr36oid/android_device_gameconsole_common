@@ -4,6 +4,7 @@ android_app {
     static_libs: ["andr36oid-setup-theme", "andr36oid-hint-bar"],
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
+    asset_dirs: ["assets"],
     certificate: "platform",
     platform_apis: true,
     // Android 11 DownloadManager needs legacy storage for the card's custom folder.
@@ -12,3 +13,8 @@ android_app {
         enabled: false,
     },
 }
+filegroup {
+    name: "andr36oid-leave-resource-inputs",
+    srcs: ["res/values*/*.xml"],
+}
+

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tutorial_shade_body_setup">按住 FN 再按 Y，開啟通知和「快速設定」。這裏有 Wi-Fi、藍牙等圖塊。再按一次 FN + Y 即可關閉。\n\n完成設定後便可使用，您可稍後再試。</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">無論在哪個畫面，即使在遊戲中，單按 FN 即可返回主畫面 Yasaburō。您的遊戲和應用程式都在這裏。\n\n完成設定後便可使用，您可稍後再試。</string>
+</resources>

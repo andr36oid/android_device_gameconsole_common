@@ -2,6 +2,8 @@ service vendor.bluetooth-1-1-btusb /vendor/bin/hw/android.hardware.bluetooth@1.1
     interface android.hardware.bluetooth@1.0::IBluetoothHci default
     interface android.hardware.bluetooth@1.1::IBluetoothHci default
     class hal
+    oneshot
+    disabled
     user bluetooth
     group bluetooth net_admin net_bt_admin
     capabilities NET_ADMIN

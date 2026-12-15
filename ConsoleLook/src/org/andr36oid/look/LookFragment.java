@@ -79,9 +79,11 @@ public class LookFragment extends PreferenceFragment {
             return true;
         });
         mBootLog = (SwitchPreference) findPreference("boot_log");
+        mBootLog.setEnabled(Looks.bootLogAvailable(getContext()));
         mBootLog.setOnPreferenceChangeListener((pref, value) -> {
-            Looks.setBootLog((Boolean) value);
-            return true;
+            boolean applied=Looks.setBootLog(getContext(),(Boolean)value);
+            if(!applied)android.widget.Toast.makeText(getContext(),R.string.cx_boot_failed,android.widget.Toast.LENGTH_LONG).show();
+            return applied;
         });
     }
 

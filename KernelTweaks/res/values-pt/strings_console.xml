@@ -1,0 +1,13 @@
+ <resources>
+ <plurals name="cx_saved_short"><item quantity="one">%d tweak</item><item quantity="other">%d tweaks</item></plurals>
+    <string name="cx_on">Ativado</string>
+    <string name="cx_off">Desativado</string>
+    <string name="cx_default">Predefinição</string>
+    <string name="cx_tweaks">Ajustes do kernel</string>
+    <string name="cx_profiles">Perfis do kernel</string>
+    <string name="cx_saved">%1$d ajustes guardados</string>
+    <plurals name="cx_saved"><item quantity="one">%d ajuste guardado</item><item quantity="other">%d ajustes guardados</item></plurals>
+    <string name="cx_swap_value">%1$s / 200</string>
+    <string name="cx_sdcardfs">Acesso rápido (sdcardfs)</string>
+    <string name="cx_fuse">Compatibilidade (FUSE)</string>
+</resources>

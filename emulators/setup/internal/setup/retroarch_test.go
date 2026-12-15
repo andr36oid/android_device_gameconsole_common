@@ -9,6 +9,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"andr36oid/gcsetup/internal/fsx"
 )
 
 func inode(t *testing.T, p string) uint64 {
@@ -85,31 +87,58 @@ func TestPlayers(t *testing.T) {
 }
 
 func TestHotkeys(t *testing.T) {
+	// Fast forward (owner 2026-12-13): hold SELECT + R2 in every player; the old toggle stays on SELECT + L3
 	f := newFake()
 	s, _ := newSetup(t, f)
 	cfg := s.raCfg()
 	write(t, cfg, "input_toggle_fast_forward_btn = \"106\"\n")
+	ff := func(hold, toggle, why string) {
+		t.Helper()
+		if h, g := cfgGet(cfg, "input_hold_fast_forward_btn"), cfgGet(cfg, "input_toggle_fast_forward_btn"); h != hold || g != toggle {
+			t.Fatalf("%s: hold %q toggle %q, want %q %q", why, h, g, hold, toggle)
+		}
+	}
+	s.RAHotkeys()
+	ff("105", "106", "all buttons: hold R2, toggle L3")
 	f.settings["global andr36oid_missing_buttons"] = "l3,r3"
 	s.RAHotkeys()
-	if cfgGet(cfg, "input_toggle_fast_forward_btn") != "105" {
-		t.Fatal("no L3: not R2")
-	}
+	ff("105", "nul", "no L3: hold R2, no toggle")
 	f.settings["global andr36oid_missing_buttons"] = "l3,r3,l2,r2"
 	s.RAHotkeys()
-	if cfgGet(cfg, "input_toggle_fast_forward_btn") != "22" {
-		t.Fatal("no L3, no R2: not Right")
-	}
+	ff("22", "nul", "no L3, no R2: hold Right")
+	f.settings["global andr36oid_missing_buttons"] = "r2"
+	s.RAHotkeys()
+	ff("22", "106", "no R2: hold Right, toggle L3")
 	f.settings["global andr36oid_missing_buttons"] = ""
 	s.RAHotkeys()
-	if cfgGet(cfg, "input_toggle_fast_forward_btn") != "106" {
-		t.Fatal("back to L3")
-	}
+	ff("105", "106", "back to all buttons")
 	// unset: the device tree's hint
 	delete(f.settings, "global andr36oid_missing_buttons")
 	write(t, s.DTRoot+"/odroidgo3-joypad/andr36oid,missing-buttons", "l3\x00r3\x00")
 	s.RAHotkeys()
-	if cfgGet(cfg, "input_toggle_fast_forward_btn") != "105" {
-		t.Fatal("DT hint ignored")
+	ff("105", "nul", "DT hint ignored")
+	// the player's own choice is kept
+	if err := s.cfgSet(cfg, "input_hold_fast_forward_btn", "104"); err != nil {
+		t.Fatal(err)
+	}
+	s.RAHotkeys()
+	if cfgGet(cfg, "input_hold_fast_forward_btn") != "104" {
+		t.Fatal("own hold button overwritten")
+	}
+}
+
+func TestHotkeysOldToggleOnR2(t *testing.T) {
+	// an older image moved the toggle to R2 on consoles without L3: it gives R2 to the hold now
+	f := newFake()
+	s, _ := newSetup(t, f)
+	cfg := s.raCfg()
+	write(t, cfg, "input_toggle_fast_forward_btn = \"105\"\n")
+	_ = os.MkdirAll(s.state("retroarch-managed"), 0o700)
+	write(t, s.state("retroarch-managed/input_toggle_fast_forward_btn"), "105\n")
+	f.settings["global andr36oid_missing_buttons"] = "l3,r3"
+	s.RAHotkeys()
+	if cfgGet(cfg, "input_toggle_fast_forward_btn") != "nul" || cfgGet(cfg, "input_hold_fast_forward_btn") != "105" {
+		t.Fatalf("old R2 toggle:\n%s", read(t, cfg))
 	}
 }
 
@@ -291,4 +320,54 @@ func TestProgressLiveIO(t *testing.T) {
 	p.mu.Lock()
 	p.sampleIOLocked(now.Add(time.Second))
 	p.mu.Unlock()
+}
+
+func TestSeedAzaharOverride(t *testing.T) {
+	f := newFake()
+	s, root := newSetup(t, f)
+	s.Vendor = root + "/vendor"
+	dst := s.raExt() + "/config/Azahar/Azahar.cfg"
+	write(t, s.raData()+"/installed", "")
+	write(t, s.raCfg(), "")
+
+	s.SeedAzaharOverride()
+	if sys_exists(dst) {
+		t.Fatal("override seeded without Vulkan")
+	}
+	f.props["ro.hardware.vulkan"] = "rk3326"
+	s.SeedAzaharOverride()
+	if sys_exists(dst) {
+		t.Fatal("override seeded before the HAL was present")
+	}
+	write(t, s.Vendor+"/lib64/hw/vulkan.rk3326.so", "")
+	s.SeedAzaharOverride()
+	if cfgGet(dst, "video_driver") != "vulkan" ||
+		cfgGet(dst, "savefiles_in_content_dir") != "false" ||
+		cfgGet(dst, "sort_savefiles_enable") != "false" {
+		t.Fatalf("wrong Azahar override: %q", read(t, dst))
+	}
+
+	if cfgGet(dst, "video_max_swapchain_images") != "4" {
+		t.Fatalf("no fourth swapchain image: %q", read(t, dst))
+	}
+
+	// the file an older image wrote, untouched, gets the new setting
+	old := "video_driver = \"vulkan\"\nsavefiles_in_content_dir = \"false\"\nsort_savefiles_enable = \"false\"\n"
+	write(t, dst, old)
+	must(t, s.raManifest().set(fsx.SHA1Bytes([]byte(old)), "config/Azahar/Azahar.cfg"))
+	s.SeedAzaharOverride()
+	if cfgGet(dst, "video_max_swapchain_images") != "4" {
+		t.Fatalf("older override not updated: %q", read(t, dst))
+	}
+
+	write(t, dst, "user setting")
+	s.SeedAzaharOverride()
+	if got := read(t, dst); got != "user setting" {
+		t.Fatalf("override replaced user's settings: %q", got)
+	}
+	must(t, os.Remove(dst))
+	s.SeedAzaharOverride()
+	if sys_exists(dst) {
+		t.Fatal("recreated override removed by the user")
+	}
 }

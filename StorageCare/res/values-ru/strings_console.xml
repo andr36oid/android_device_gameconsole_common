@@ -1,0 +1,28 @@
+ <resources>
+ <string name="cx_dups_on_short">Дубли: вкл</string>
+ <string name="cx_dups_off_short">Дубли: выкл</string>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_cleanup">Освободить место</string>
+    <string name="cx_rules">Правила поиска</string>
+    <string name="cx_scanning">Поиск файлов</string>
+    <string name="cx_scan_failed">Сбой поиска</string>
+    <string name="cx_not_scanned">Проверки ещё не было</string>
+    <string name="cx_dups_on">С учётом дубликатов</string>
+    <string name="cx_dups_off">Без дубликатов</string>
+    <plurals name="cx_states">
+        <item quantity="one">%d быстрое сохранение на игру</item>
+        <item quantity="few">%d быстрых сохранения на игру</item>
+        <item quantity="many">%d быстрых сохранений на игру</item>
+        <item quantity="other">%d быстрого сохранения на игру</item>
+    </plurals>
+    <plurals name="cx_backups">
+        <item quantity="one">%d копия в каждом месте</item>
+        <item quantity="few">%d копии в каждом месте</item>
+        <item quantity="many">%d копий в каждом месте</item>
+        <item quantity="other">%d копии в каждом месте</item>
+    </plurals>
+    <string name="cx_nothing">Удалять нечего</string>
+    <string name="cx_keep_states">Хранить быстрые сохранения</string>
+</resources>

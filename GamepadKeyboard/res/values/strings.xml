@@ -48,5 +48,5 @@
     <string name="pref_hints_summary">The line above the keys and the button names on keys</string>
 
     <string name="buttons_title">Buttons</string>
-    <string name="buttons_help">D-pad or left stick: move\nA: type (hold for accents: é, ü, ß…)\nB: delete (on an empty field: close)\nX: space\nY: shift (twice: caps lock)\nL1 / R1: move the text cursor\nL2: close the keyboard\nR2: big text line on or off\nStart: enter / done\nSelect: letters or symbols\nL3: switch to the Android TV keyboard\nR3: key grid or stick typing\n\nStick typing: the left stick picks a group of four, the right stick points at a letter, let it go to type it.</string>
+    <string name="buttons_help">D-pad or left stick: move\nA: type (hold for accents: é, ü, ß)\nB: delete (on an empty field: close)\nX: space\nY: shift (twice: caps lock)\nL1 / R1: move the text cursor\nL2: close the keyboard\nR2: big text line on or off\nStart: enter / done\nSelect: letters or symbols\nL3: switch to the Android TV keyboard\nR3: key grid or stick typing\n\nStick typing: the left stick picks a group of four, the right stick points at a letter, let it go to type it.</string>
 </resources>

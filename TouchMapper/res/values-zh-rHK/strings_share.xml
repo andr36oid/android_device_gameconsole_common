@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_category">SD 記憶卡</string>
+    <string name="share_export">將配置儲存到 SD 記憶卡</string>
+    <string name="share_export_summary">將所有配置複製到 EASYROMS 的 touchmap 資料夾。安裝新的映像檔後，這些配置仍會保留，也可與他人分享。</string>
+    <string name="share_import">從 SD 記憶卡載入配置</string>
+    <string name="share_import_summary">加入 EASYROMS 上 touchmap 資料夾的配置。已有配置的應用程式會保留自身配置。</string>
+    <string name="share_working">正在複製</string>
+    <string name="share_exported">已儲存配置：%1$d\n資料夾：EASYROMS/touchmap</string>
+    <string name="share_imported">新配置：%1$d\n保留自身配置的應用程式：%2$d\n無法使用的檔案：%3$d</string>
+    <string name="share_error_nocard">找不到 EASYROMS。請檢查 SD 記憶卡後再試。</string>
+    <string name="share_error_none">尚未有可儲存的配置。</string>
+    <string name="share_error_empty">找不到配置。請將 .json 檔案放進 EASYROMS 的 touchmap 資料夾，再試一次。</string>
+    <string name="share_error_failed">操作失敗。請再試一次。</string>
+</resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controllers_title">كونترول</string>
+    <string name="controllers_summary">كۇنۇپكا بەلگىلەش، تاياقچە، چاشقىنەك، كونتروللىغۇچ</string>
+    <string name="console_title">بۇ ئۈسكۈنە</string>
+    <string name="more_title">باشقا كونتروللىغۇچلار</string>
+    <string name="external_title">سىرتقى كونتروللىغۇچلار</string>
+    <string name="external_none">ئۇلانغىنى يوق</string>
+    <string name="connected_title">ئۇلانغان كونتروللىغۇچلار</string>
+    <string name="connected_none">پەقەت ئىچكى كونترول بار. كونتروللىغۇچنى OTG ئېغىزىغا چېتىڭ (كېرەك بولسا ماسلاشتۇرغۇچ ئىشلىتىڭ) ياكى Bluetooth ئارقىلىق جۈپلەڭ.</string>
+    <string name="bus_builtin">ئىچكى</string>
+    <string name="bus_usb">USB</string>
+    <string name="bus_bluetooth">Bluetooth</string>
+    <string name="bus_other">سىرتقى</string>
+    <string name="battery_percent">توكدان %1$d %%</string>
+    <string name="battery_level">توكدان %1$s</string>
+    <string name="battery_charging">توك قاچىلاۋاتىدۇ</string>
+    <string name="battery_none">توكدان ئۇچۇرى يوق</string>
+    <string name="player_builtin_1">RetroArch 1-ئويۇنچى</string>
+    <string name="player_builtin_2">RetroArch 2-ئويۇنچى</string>
+    <string name="player_external_2">RetroArch 2-ئويۇنچى ۋە ئۇنىڭدىن كېيىنكىلەر</string>
+    <string name="player_external_1">ئاۋۋال بېسىلسا RetroArch 1-ئويۇنچىسى</string>
+    <string name="summary_separator">" · ‏"</string>
+    <string name="player1_title">RetroArch تىكى 1-ئويۇنچى</string>
+    <string name="bluetooth_title">Bluetooth</string>
+    <string name="pair_title">Bluetooth كونتروللىغۇچنى جۈپلە</string>
+    <string name="pair_summary">جۈپلەش ھالىتىدىكى كونتروللىغۇچنى ئىزدە</string>
+    <string name="bluetooth_off">Bluetooth نى ئاچ</string>
+    <string name="bluetooth_off_summary">Bluetooth تاقاق</string>
+    <string name="bluetooth_turning_on">Bluetooth ئېچىلىۋاتىدۇ</string>
+    <string name="bluetooth_missing">Bluetooth يوق</string>
+    <string name="bluetooth_missing_summary">بۇ ئۈسكۈنىدە Bluetooth يوق. سىمسىز كونتروللىغۇچ ئىشلىتىش ئۈچۈن OTG ئېغىزىغا USB Bluetooth ماسلاشتۇرغۇچ چېتىڭ ياكى USB كونتروللىغۇچ ئىشلىتىڭ.</string>
+    <string name="paired_connected">جۈپلەنگەن، ئۇلانغان</string>
+    <string name="paired_not_connected">جۈپلەنگەن، ئۇلانمىغان. كونتروللىغۇچنى ئېچىڭ ياكى A نى بېسىڭ.</string>
+    <string name="paired_dialog_connect">ئۇلا</string>
+    <string name="paired_dialog_forget">ئۇنتۇ</string>
+    <string name="paired_forget_title">%1$s نى ئۇنتۇمدۇق؟</string>
+    <string name="paired_forget_message">قايتا ئىشلىتىش ئۈچۈن قايتا جۈپلەيسىز.</string>
+    <string name="pair_how_title">كونتروللىغۇچنى جۈپلەش ھالىتىگە كىرگۈزۈڭ</string>
+    <string name="pair_how">Xbox: Xbox كۇنۇپكىسى تېز لىپىلدىغۇچە ئۈستىدىكى كىچىك جۈپلەش كۇنۇپكىسىنى بېسىپ تۇرۇڭ.\nPlayStation 4 ياكى 5: چىراغ لىپىلدىغۇچە Share (Create) بىلەن PS نى بېسىپ تۇرۇڭ.\nSwitch Pro: ئۈستىدە، USB ئېغىزى يېنىدىكى كىچىك كۇنۇپكىنى بېسىپ تۇرۇڭ.\n8BitDo: ئالماشتۇرغۇچ ياكى Start + باشقا بىر كۇنۇپكا بىلەن ھالەت تاللاپ، Pair نى 3 سېكۇنت بېسىپ تۇرۇڭ.</string>
+    <string name="pair_found_title">تېپىلغان كونتروللىغۇچلار</string>
+    <string name="pair_searching">ئىزدەۋاتىدۇ</string>
+    <string name="pair_search_again">قايتا ئىزدە</string>
+    <string name="pair_search_again_summary">باشقىسى تېپىلمىدى. قايتا ئىزدەش ئۈچۈن A نى بېسىڭ.</string>
+    <string name="pair_show_all">بارلىق Bluetooth ئۈسكۈنىلىرىنى كۆرسەت</string>
+    <string name="pair_show_all_summary">ئۆزىنى كونتروللىغۇچ دەپ تونۇشتۇرمىغان ئۈسكۈنىلەرمۇ كۆرۈنىدۇ</string>
+    <string name="pair_device_summary">جۈپلەش ئۈچۈن A نى بېسىڭ</string>
+    <string name="pair_pairing">جۈپلىشىۋاتىدۇ. سوئال چىقسا «جۈپلە»نى تاللاڭ.</string>
+    <string name="pair_connecting">جۈپلەندى. ئۇلىنىۋاتىدۇ</string>
+    <string name="pair_connected">ئۇланды. ئىشلىتىشكە تەييار.</string>
+    <string name="pair_failed">جۈپلەش مەغلۇپ بولدى. كونتروللىغۇچنى قايتا جۈپلەش ھالىتىگە كىرگۈزۈپ A نى بېسىڭ.</string>
+    <string name="pair_no_name">نامسىز ئۈسكۈنە (%1$s)</string>
+    <string name="rumble_title">تىترەش</string>
+    <string name="rumble_strength_title">تىترەش كۈچى</string>
+    <string name="rumble_test_summary">ئۈسكۈنىنى بۇ كۈچتە قىسقا تىترىتىدۇ</string>
+    <string name="rumble_help">تىترەشنى قوللايدىغان ئويۇنلارغا ئىشلىتىلىدۇ. بەزى تەقلىدلىگۈچلەردە ئۆز تەڭشىكىدىنمۇ ئېچىش كېرەك، مەسىلەن PlayStation ئويۇنلىرىغا DualShock ياكى N64 كە Rumble Pak. ماتور بەك كۈچلۈك ياكى شاۋقۇنلۇق بولسا، بۇ يەردە پەسەيتىڭ.</string>
+    <string-array name="player1_entries">
+        <item>ئىچكى كونترول</item>
+        <item>سىرتقى كونتروللىغۇچ</item>
+    </string-array>
+    <string name="player1_later">ئۆزگەرتىش RetroArch قايتا قوزغالغاندا كۈچكە ئىگە. ئوچۇق بولسا ئاۋۋال چېكىنىڭ (Select + Start نى ئىككى قېتىم بېسىڭ).</string>
+    <string-array name="rumble_strength_entries">
+        <item>تاقاق</item>
+        <item>يېنىك</item>
+        <item>ئوتتۇرا</item>
+        <item>كۈچلۈك</item>
+        <item>تولۇق</item>
+    </string-array>
+    <string name="rumble_test_title">سىناپ باق</string>
+</resources>

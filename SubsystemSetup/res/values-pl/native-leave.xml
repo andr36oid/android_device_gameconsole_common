@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">Opuść %1$s</string>
+    <string name="native_leave_power_off">Wyłącz</string>
+    <string name="native_leave_countdown">Android uruchomi się za %1$d</string>
+    <string name="native_leave_controls">Góra/Dół: wybierz    (A) zatwierdź</string>
+</resources>

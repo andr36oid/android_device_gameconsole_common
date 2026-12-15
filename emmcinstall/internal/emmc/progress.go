@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
@@ -174,7 +175,7 @@ func archiveProgress(path string) {
 	if os.MkdirAll(dir, 0770) != nil {
 		return
 	}
-	name := fi.ModTime().UTC().Format("20060102-150405.000") + "-" + step + ".jsonl"
+	name := progressArchiveStamp(dir, time.Now().UTC()).Format("20060102-150405.000000000") + "-" + step + ".jsonl"
 	if os.Rename(path, filepath.Join(dir, name)) != nil {
 		return
 	}
@@ -186,4 +187,21 @@ func archiveProgress(path string) {
 	for i := 0; i < len(old)-pastRuns; i++ {
 		os.Remove(filepath.Join(dir, old[i].Name()))
 	}
+}
+
+// File mtimes can repeat within one kernel clock tick, even when displayed
+// with nanoseconds. Archive order follows the calls and survives a clock step.
+func progressArchiveStamp(dir string, now time.Time) time.Time {
+	entries, _ := os.ReadDir(dir)
+	for _, entry := range entries {
+		parts := strings.SplitN(entry.Name(), "-", 3)
+		if len(parts) < 3 {
+			continue
+		}
+		stamp, err := time.Parse("20060102-150405.999999999", parts[0]+"-"+parts[1])
+		if err == nil && !now.After(stamp) {
+			now = stamp.Add(time.Nanosecond)
+		}
+	}
+	return now
 }

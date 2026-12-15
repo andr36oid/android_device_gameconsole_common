@@ -1,0 +1,16 @@
+ <resources>
+ <string name="cx_both_short">Intern + Karte</string>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_working">Sicherung läuft</string>
+    <string name="cx_never">Noch kein Backup</string>
+    <string name="cx_backup">Spielstand-Backup</string>
+    <string name="cx_target">Backup-Ziel</string>
+    <string name="cx_both">Intern und Karte</string>
+    <string name="cx_card">Spielekarte</string>
+    <string name="cx_usb">USB-Laufwerk</string>
+    <string name="cx_internal">Interner Speicher</string>
+    <string name="cx_last_today">Zuletzt heute um %1$s</string>
+    <string name="cx_last_date">Zuletzt %1$s, %2$s</string>
+</resources>

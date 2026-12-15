@@ -366,7 +366,7 @@ Return<void> BluetoothHci::initialize_impl(
       });
 
   fd_watcher_.WatchFdForNonBlockingReads(
-          hci_fd, [h4_hci](int fd) { h4_hci->OnDataReady(fd); });
+          hci_fd, [h4_hci](int fd) { return h4_hci->OnDataReady(fd); });
   hci_handle_ = h4_hci;
 
   return Void();

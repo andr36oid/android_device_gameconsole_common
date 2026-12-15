@@ -18,8 +18,8 @@
     <string name="speed_category">速度</string>
     <string name="speed_title">速度をテスト</string>
     <string name="speed_summary">256 MB のファイルを書き込んで読み込みます。約1分かかります。</string>
-    <string name="speed_running_write">書き込み中…</string>
-    <string name="speed_running_read">読み込み中…</string>
+    <string name="speed_running_write">書き込み中</string>
+    <string name="speed_running_read">読み込み中</string>
     <string name="speed_result">書き込み %1$s、読み込み %2$s</string>
     <string name="speed_good">すべてのシステムで快適です。</string>
     <string name="speed_ok">ゲームには十分です。大きなファイルのコピーや保存は遅くなります。</string>
@@ -31,12 +31,12 @@
     <string name="full_title_stop">チェックを停止</string>
     <string name="full_summary">空き領域 (%1$s) をテストデータで埋め、すべて読み戻してから削除します。容量を実際より多く偽っている偽物のカードはここで失敗します。約 %2$s かかります。</string>
     <string name="full_summary_unknown_time">空き領域 (%1$s) をテストデータで埋め、すべて読み戻してから削除します。容量を実際より多く偽っている偽物のカードはここで失敗します。大容量のカードでは数時間かかります。より正確な見積もりのため、先に速度をテストしてください。</string>
-    <string name="full_probe">偽物のカードの兆候を探しています…</string>
+    <string name="full_probe">偽物のカードの兆候を探しています</string>
     <string name="full_writing">テストデータを書き込み中: %1$s / %2$s、残り約 %3$s</string>
     <string name="full_reading">読み戻し中: %1$s / %2$s、残り約 %3$s</string>
     <string name="full_writing_start">テストデータを書き込み中: %1$s / %2$s</string>
     <string name="full_reading_start">読み戻し中: %1$s / %2$s</string>
-    <string name="full_stopping">停止してテストデータを削除しています…</string>
+    <string name="full_stopping">停止してテストデータを削除しています</string>
 
     <string name="full_pass">合格。書き込んだ %1$s のテストデータがすべて正しく読み戻されました。このカードは本物です。</string>
     <string name="full_bad_data">不合格。約 %2$s の位置から後のテストデータ %1$s が、正しく読み戻されませんでした。カードは偽物か破損しており、実際には約 %3$s しか入りません。ゲームをカードからコピーして、別のカードを使ってください。</string>
@@ -93,7 +93,7 @@
     <string name="advice_untested">速度テストで、ゲームの読み込み速度を確認できます。</string>
     <string name="advice_good">問題は見つかりませんでした。</string>
     <string name="speed_summary_small">256 MB のファイルを書き込み・読み取りし、続いて小さな 4 KB ブロックをテストします。約 1 分かかり、1 GB の空き容量が必要です。</string>
-    <string name="speed_running_small">小さなブロックをテスト中…</string>
+    <string name="speed_running_small">小さなブロックをテスト中</string>
     <string name="speed_small">小さなブロック: 1 秒あたり読み取り %1$s 回、書き込み %2$s 回</string>
     <string name="marks_title">カードのマークの意味</string>
     <string name="marks_text">Class 10、U1、V10: 書き込み最低 10 MB/s。U3、V30: 最低 30 MB/s。A1: 小さな読み取りが毎秒最低 1500 回、書き込みが 500 回で、多くのファイルを使うゲームに役立ちます。A2 はさらに高性能ですが、この本体では A2 カードも A1 相当で使用します。</string>

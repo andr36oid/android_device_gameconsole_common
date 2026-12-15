@@ -68,7 +68,7 @@
     <string name="continue_now_app">Игра для Android</string>
     <string name="continue_on_boot">Открывать снова после перезапуска</string>
     <string name="continue_on_boot_summary">Если при выключении консоли была открыта игра, в том числе при разряде аккумулятора, она откроется снова примерно через 10 секунд после появления главного экрана</string>
-    <string name="continue_about">Продолжить возвращает последнюю игру одним нажатием: через плитку «Продолжить» в быстрых настройках, FN + A или меню питания.\n\nЕсли игра ещё открыта, вы вернётесь туда, где остановились. Иначе RetroArch и PPSSPP запустят ту же игру, RetroArch — с тем же ядром; другие игры просто откроются снова.\n\nВы продолжите с последнего сохранения самой игры. RetroArch записывает его каждые 10 секунд, если оно меняется. Состояния не загружаются и не создаются за вас: если последнее состояние новее сохранения игры, появится сообщение.</string>
+    <string name="continue_about">Продолжить возвращает последнюю игру одним нажатием: через плитку «Продолжить» в быстрых настройках, FN + A или меню питания.\n\nЕсли игра ещё открыта, вы вернётесь туда, где остановились. Иначе RetroArch и PPSSPP запустят ту же игру, RetroArch - с тем же ядром; другие игры просто откроются снова.\n\nВы продолжите с последнего сохранения самой игры. RetroArch записывает его каждые 10 секунд, если оно меняется. Состояния не загружаются и не создаются за вас: если последнее состояние новее сохранения игры, появится сообщение.</string>
     <string name="continue_nothing">Пока нет игры для продолжения</string>
     <string name="continue_game_missing">Не найден файл игры <xliff:g id="game">%1$s</xliff:g>. Вставлена ли SD-карта?</string>
     <string name="continue_core_missing">Ядро RetroArch для <xliff:g id="game">%1$s</xliff:g> больше не установлено</string>
@@ -102,7 +102,7 @@
     <string name="ra_repair_apply">Применить выбранные исправления</string>
     <string name="ra_repair_restore">Восстановить резервную копию</string>
     <string name="ra_repair_restore_about">Восстанавливает файлы, сохранённые до исправления. Восстановление запрещено, если эти файлы были изменены после этого. Сначала выйдите из RetroArch.</string>
-    <string name="ra_repair_wait">Ожидание службы настройки… Не запускайте RetroArch.</string>
+    <string name="ra_repair_wait">Ожидание службы настройки. Не запускайте RetroArch.</string>
     <string name="ra_repair_ready">Предпросмотр готов. Отмена не изменит ваши настройки.</string>
     <string name="ra_repair_applied">Выбранные исправления применены. Резервная копия доступна через «Восстановить резервную копию».</string>
     <string name="ra_repair_restored">Резервная копия восстановлена.</string>
@@ -111,4 +111,11 @@
     <string name="ra_repair_backup">Резервная копия уже существует. Восстановите её перед новым исправлением.</string>
     <string name="ra_repair_error">Не удалось выполнить запрос. Убедитесь, что RetroArch имеет глобальную конфигурацию, использует каталог переопределений по умолчанию и закрыт. Для восстановления также нужны существующая резервная копия и неизменённые исправленные файлы. Резервная копия, созданная до неудачной записи, сохраняется для восстановления.</string>
     <string name="ra_repair_timeout">Служба настройки ещё не ответила. Запрос может оставаться в очереди; не запускайте RetroArch и проверьте позже.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Осталось около %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Полный заряд примерно через %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi выключен в играх</string>
+    <string name="wifi_off_in_games_summary">Экономит заряд. Wi-Fi включается обратно в лаунчере и остаётся включённым, пока работают Remote Control, Cast или точка доступа.</string>
 </resources>

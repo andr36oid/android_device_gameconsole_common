@@ -12,20 +12,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="@string/av_sound_playing"
+        android:text="@string/av_sound_ready"
         android:textAppearance="?android:attr/textAppearanceMedium"
         android:textColor="?android:attr/colorAccent" />
 
     <Button
+        android:id="@+id/sound_play"
+        style="@style/andr36oidSetupButton.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/av_sound_play" />
+
+    <Button
         android:id="@+id/option_speaker"
-        style="@style/Andr36oidSetupButton.Secondary"
+        style="@style/andr36oidSetupButton.Secondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/av_sound_opt_speaker" />
 
     <Button
         android:id="@+id/option_hp"
-        style="@style/Andr36oidSetupButton.Secondary"
+        style="@style/andr36oidSetupButton.Secondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
@@ -33,7 +41,7 @@
 
     <Button
         android:id="@+id/option_none"
-        style="@style/Andr36oidSetupButton.Secondary"
+        style="@style/andr36oidSetupButton.Secondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"

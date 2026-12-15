@@ -1,0 +1,19 @@
+// andr36oid-smartcap: caps the GPU and memory clocks while a game runs so the heat budget
+// goes to the CPU. Only ever writes max_freq of ff400000.gpu and dmc. See README.md.
+cc_binary {
+    name: "andr36oid-smartcap",
+    vendor: true,
+    srcs: [
+        "policy.c",
+        "smartcap.c",
+    ],
+    c_std: "c11",
+    cflags: [
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    shared_libs: ["liblog"],
+    init_rc: ["andr36oid-smartcap.rc"],
+}

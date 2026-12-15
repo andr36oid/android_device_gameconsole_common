@@ -6,7 +6,7 @@
     <!-- The main page -->
     <string name="intro">Certains systèmes ont besoin d\'un fichier de la console d\'origine (un BIOS) pour lancer leurs jeux. Placez ces fichiers dans le dossier bios sur EASYROMS.</string>
     <string name="intro_internal">Certains systèmes ont besoin d\'un fichier de la console d\'origine (un BIOS) pour lancer leurs jeux. Placez ces fichiers dans le dossier bios de la mémoire de stockage interne.</string>
-    <string name="checking">Vérification…</string>
+    <string name="checking">Vérification</string>
     <string name="check_failed">La vérification n\'a pas pu s\'exécuter. Redémarrez la console et réessayez.</string>
     <string name="no_easyroms_title">EASYROMS n\'est pas disponible</string>
     <string name="no_easyroms_summary">Remettez la carte SD avec la partition EASYROMS, puis rouvrez cette page.</string>

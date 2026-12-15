@@ -20,6 +20,10 @@
 //	write-image <file>      advanced: any SD card image (.img, .img.gz, .img.xz, .zip)
 //	                        to the eMMC; sdboot:<name> for one on BOOT
 //	leave                   forget a stop or a cut-off write, write nothing
+//	datacard-detect         on an eMMC start: find this console's old data card,
+//	                        read-only; an unrelated or ambiguous card is ignored
+//	datacard-relink <uuid>  keep both copies; restore the note and request the
+//	                        native partition-name migration at the next start
 //	datacard-options        where Android's data can go: this card, the card in
 //	                        slot 2 and what each choice needs; writes nothing
 //	datacard-choose <emmc|original|new> [A|B|C] [autoapk]
@@ -69,6 +73,18 @@ func main() {
 	emmc.ProcessSetup()
 	args := os.Args[1:]
 	cfg := emmc.DefaultConfig()
+	const privateMounts = "--private-mounts"
+	if len(args) == 0 || args[0] != privateMounts {
+		if err := cfg.ExecWithPrivateBootMounts(append([]string{os.Args[0], privateMounts}, args...)); err != nil {
+			fail(err)
+		}
+	}
+	args = args[1:]
+	if cfg.BootedFrom() == "emmc" {
+		if err := cfg.LocateNativeEmmc("/sys/block", "/dev/block"); err != nil {
+			fail(err)
+		}
+	}
 	if len(args) > 0 && args[0] == "--recovery" {
 		if err := recovery(cfg.ForRecovery(), args[1:], os.Stdout); err != nil {
 			os.Exit(1)
@@ -113,6 +129,13 @@ func main() {
 		}
 		print(map[string]any{"ok": true, "result": o})
 		return
+	case "datacard-detect":
+		r, err := cfg.DatacardDetect()
+		if err != nil {
+			fail(err)
+		}
+		print(map[string]any{"ok": true, "result": r})
+		return
 	case "datacard-check":
 		r, err := cfg.DatacardCheck()
 		if err != nil {
@@ -125,7 +148,7 @@ func main() {
 	writes := map[string]bool{"backup": true, "blank-loader": true, "write-os": true,
 		"write-loader": true, "update-uboot": true, "update-emmc": true, "restore": true, "write-image": true,
 		"datacard-prepare": true, "datacard-copy": true, "datacard-finish": true, "datacard-return": true, "datacard-back": true, "datacard-keep": true,
-		"datacard-revive": true}
+		"datacard-revive": true, "datacard-relink": true, "datacard-keep-emmc": true}
 	if writes[cmd] {
 		// a stray signal must not cut a write short
 		signal.Ignore(syscall.SIGINT, syscall.SIGTERM, syscall.SIGHUP)
@@ -193,6 +216,10 @@ func main() {
 		err = cfg.DatacardPrepare(p)
 	case "datacard-copy":
 		result, err = cfg.DatacardCopy(p)
+	case "datacard-keep-emmc":
+		err = cfg.DatacardKeepInternal(arg())
+	case "datacard-relink":
+		err = cfg.DatacardRelink(p, arg())
 	case "datacard-finish":
 		err = cfg.DatacardFinish(p)
 	case "datacard-revive":

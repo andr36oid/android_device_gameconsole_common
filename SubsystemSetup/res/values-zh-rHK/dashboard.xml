@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asl_dashboard">遊戲系統總覽</string>
+    <string name="asl_install">設定遊戲系統</string>
+    <string name="asl_missing">將解壓後的遊戲系統 .img 檔案複製到 EASYROMS、內部儲存空間或 SD2 的 subsystem/darkosen 資料夾。未經測試的映像檔未必可用。其他 Linux 發行版請用「Linux 進階設定」。</string>
+    <string name="asl_setup_body">映像檔已就緒。首次設定會準備共享資料夾和系統覆蓋層。完成後會返回此頁，您可選擇何時進入 Linux。</string>
+    <string name="asl_start_setup">開始首次設定</string>
+    <string name="asl_images">選擇遊戲系統映像檔</string>
+    <string name="asl_change">更換映像檔會重設系統覆蓋層和 EmulationStation 設定。遊戲和存檔仍會留在共享儲存空間。若想切換回原映像檔時恢復設定，可保留現有覆蓋層。</string>
+    <string name="asl_keep_overlay">保留現有系統覆蓋層</string>
+    <string name="asl_storage">儲存空間用量</string>
+    <string name="asl_health">狀態及上次開機記錄</string>
+    <string name="asl_config">配置</string>
+    <string name="asl_optimize">最佳化遊戲系統</string>
+    <string name="asl_optimize_body">為所選映像檔建立壓縮的 EROFS 副本。系統會優先使用已驗證的副本，預設在驗證後刪除原始映像檔，也可選擇保留。過程可能需時幾分鐘，請保持掌機接駁電源。</string>
+    <string name="asl_keep_original">保留原始映像檔</string>
+    <string name="asl_launch_icon">在應用程式清單顯示 EmulationStation</string>
+    <string name="asl_advanced">Linux 進階設定</string>
+    <string name="asl_shared">EASYROMS 的遊戲和存檔與 Android 共享。系統變更保存在內部儲存空間。EROFS 副本和原始映像檔的大小會分開顯示。</string>
+    <string name="asl_info">映像檔：%1$s\n位置：%2$s\n原始映像檔：%3$s - EROFS：%4$s\n系統覆蓋層：%5$s\n版本：%6$s</string>
+    <string name="asl_working">正在處理。 您可離開此頁，稍後再回來查看進度。</string>
+    <string name="asl_failed">操作失敗。請開啟「狀態及上次開機記錄」查看詳細資料。</string>
+    <string name="asl_sync">與 Android 同步</string>
+    <string name="asl_mute">靜音 Linux 音效</string>
+    <string name="asl_hotkeys">離開系統的快捷鍵</string>
+    <string name="asl_confirm_a">用 A 確認（與 Android 相同）</string>
+    <!-- TODO translate: review updated eight-second Android return. -->
+  <string name="asl_hotkey_help">按住 Select + Start 可離開遊戲。如無反應，持續按住 8 秒即可返回 Android。按住 Fn + Start 兩秒也可返回 Android。</string>
+    <string name="asl_ready">就緒</string>
+    <string name="asl_scan">重新整理映像檔清單</string>
+    <string name="asl_health_body">狀態：%1$s\n映像檔檢查：%2$s\n操作：%3$s\n\n%4$s</string>
+    <string name="asl_ra">啟動 RetroArch</string>
+    <string name="asl_sync_note">兩個系統都可使用共享 ROM 資料夾。同步會合併收藏和遊玩記錄，並匯入欠缺的簡介和圖片。可選擇同步 RetroArch，按鍵對應不會同步。</string>
+    <string name="asl_native_help">原生控制需要相符的 andr36oid 客體模式核心。通用 Linux 映像檔會保留其原有的輸入 ABI。</string>
+    <string name="asl_empty">沒有可用的映像檔</string>
+    <string name="asl_launch_confirm">請先儲存 Android 裏的工作。離開 Linux 後會返回 Android。</string>
+    <string name="asl_op_progress">%1$s - 已寫入 %2$s - %3$s 秒</string>
+    <string name="asl_sync_favorite">收藏</string>
+    <string name="asl_sync_playcount">遊玩次數</string>
+    <string name="asl_sync_lastplayed">上次遊玩</string>
+    <string name="asl_sync_desc">簡介</string>
+    <string name="asl_sync_art">遊戲圖片</string>
+    <string name="asl_sync_ra">共享 RetroArch 選項</string>
+    <string name="asl_stop">返回 Android</string>
+    <string name="asl_retries">前端重新啟動嘗試次數</string>
+    <string name="asl_audio_rate">音訊取樣率（Hz）</string>
+    <string name="asl_audio_buffer">音訊緩衝區（幀）</string>
+</resources>

@@ -148,15 +148,27 @@ verify() {
 	touch "$WORK/verified/$VERIFY_KEY/$hash"
 }
 
+# Include the build inputs of cores whose recipe applies patches to the source lock.
+recipe_hash() {
+	case $1 in
+	azahar)
+		local dir=$HERE/scripts/cores
+		cat "$dir/azahar.sh" "$dir/azahar-andr36oid.patch" "$dir/azahar-a36-options.patch" "$dir/azahar-a36-audio.patch" "$dir/azahar-a36-gpu.patch" "$dir/azahar-a36-pipe.patch" "$dir/azahar-a36-pipe2.patch" "$dir/azahar-a36-speed.patch" "$dir/azahar-a36-layout.patch" "$dir/azahar.profdata.xz" |
+			sha256sum | cut -d' ' -f1
+		;;
+	esac
+}
+
 # reuse <name> <tier> <commit> ; takes the core from the current archive if it
 # was built from the same commit (checked against the sha256 in the NOTICE)
 reuse() {
 	local name=$1 tier=$2 commit=$3 so=${1}_libretro_android.so want
 	[ -z "$REBUILD" ] && [ -f "$OUT/cores-$tier.tar.gz" ] && [ -f "$OUT/NOTICE-$tier.txt" ] || return 1
-	want=$(awk -v n="$name" -v c="$commit" '
+	want=$(awk -v n="$name" -v c="$commit" -v recipe="$(recipe_hash "$name")" '
 		$1 == n && $2 ~ /^\(/ { hit = 1; next }
 		hit && $1 == "commit:" { ok = ($2 == c) }
-		hit && $1 == "sha256:" { if (ok) print $2; exit }' "$OUT/NOTICE-$tier.txt")
+		hit && $1 == "recipe-sha256:" { current = $2 }
+		hit && $1 == "sha256:" { if (ok && (!recipe || current == recipe)) print $2; exit }' "$OUT/NOTICE-$tier.txt")
 	[ -n "$want" ] || return 1
 	if [ -f "$WORK/out/$so" ] && [ "$(sha256sum "$WORK/out/$so" | cut -d' ' -f1)" = "$want" ]; then
 		return 0
@@ -210,8 +222,16 @@ notice() {
 		echo "$name  ($spdx)"
 		echo "source: $repo"
 		echo "commit: $commit"
+		local recipe
+		recipe=$(recipe_hash "$name")
+		[ -z "$recipe" ] || echo "recipe-sha256: $recipe"
 		echo "sha256: $(sha256sum "$WORK/out/${name}_libretro_android.so" | cut -d' ' -f1)"
 		echo "================================================================================"
+		local extra_notice=$HERE/scripts/cores/$name.notice
+		if [ -f "$extra_notice" ]; then
+			cat "$extra_notice"
+			echo
+		fi
 		# license: one file or several, comma separated
 		local lf
 		for lf in ${licfile//,/ }; do
@@ -236,7 +256,21 @@ for tier in "${!TIER_CORES[@]}"; do
 	read -r -a cores <<<"${TIER_CORES[$tier]}"
 	stage=$WORK/stage-$tier
 	rm -rf "$stage"; mkdir -p "$stage/cores"
-	for c in "${cores[@]}"; do cp "$WORK/out/${c}_libretro_android.so" "$stage/cores/"; done
+	for c in "${cores[@]}"; do
+		cp "$WORK/out/${c}_libretro_android.so" "$stage/cores/"
+		# scripts/cores/<name>.assets: "<folder in the core's source> <folder name next to the cores>",
+		# files the core reads at run time; the setup service puts the folder next to the cores
+		if [ -f "$HERE/scripts/cores/$c.assets" ]; then
+			read -r from to <"$HERE/scripts/cores/$c.assets"
+			cp -r "$WORK/src/$c/$from" "$stage/cores/$to" || die "$c: assets $from missing"
+		fi
+		# scripts/cores/<name>.info: RetroArch's core info for a core RetroArch ships none for (its name,
+		# systems, file types); the setup service puts it into RetroArch's info folder
+		if [ -f "$HERE/scripts/cores/$c.info" ]; then
+			mkdir -p "$stage/info"
+			cp "$HERE/scripts/cores/$c.info" "$stage/info/${c}_libretro.info"
+		fi
+	done
 	notice "$tier" "${cores[@]}" >"$OUT/NOTICE-$tier.txt"
 	cp "$OUT/NOTICE-$tier.txt" "$stage/NOTICE.txt"
 	# plain ustar, so toybox tar on the device has nothing to trip over

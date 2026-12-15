@@ -116,6 +116,7 @@ final class FnChooser {
         // Not a stand-in the window manager knows: no combo or button is taken over
         Settings.Global.putString(mContext.getContentResolver(), ButtonSettings.FN_STANDIN,
                 "recording");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
         final Set<Integer> held = new LinkedHashSet<>();
         final int[] first = {0};
         final AlertDialog dialog = new AlertDialog.Builder(mContext)
@@ -142,6 +143,7 @@ final class FnChooser {
                         // the list shows the stand-in that comes back, not "recording"
                         Settings.Global.putString(mContext.getContentResolver(),
                                 ButtonSettings.FN_STANDIN, previous);
+                        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
                         d.dismiss();
                         showMain();
                     } else {

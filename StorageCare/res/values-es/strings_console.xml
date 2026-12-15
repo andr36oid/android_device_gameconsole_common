@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">Repetidas: sí</string>
+ <string name="cx_dups_off_short">Repetidas: no</string>
+    <string name="cx_on">Activado</string>
+    <string name="cx_off">Desactivado</string>
+    <string name="cx_default">Predeterminado</string>
+    <string name="cx_cleanup">Liberar espacio</string>
+    <string name="cx_rules">Reglas de búsqueda</string>
+    <string name="cx_scanning">Buscando</string>
+    <string name="cx_scan_failed">Error de búsqueda</string>
+    <string name="cx_not_scanned">Sin buscar</string>
+    <string name="cx_dups_on">Incluye repetidas</string>
+    <string name="cx_dups_off">Omite repetidas</string>
+    <plurals name="cx_states"><item quantity="one">%d guardado rápido por juego</item><item quantity="other">%d guardados rápidos por juego</item></plurals>
+    <plurals name="cx_backups"><item quantity="one">%d copia por ubicación</item><item quantity="other">%d copias por ubicación</item></plurals>
+    <string name="cx_nothing">Nada que borrar</string>
+    <string name="cx_keep_states">Conservar guardados rápidos</string>
+</resources>

@@ -103,7 +103,7 @@
     <string name="ra_repair_apply">Aplicar reparos selecionados</string>
     <string name="ra_repair_restore">Restaurar backup</string>
     <string name="ra_repair_restore_about">Restaura os arquivos salvos antes do reparo. A restauração é recusada se esses arquivos tiverem sido editados depois. Saia do RetroArch primeiro.</string>
-    <string name="ra_repair_wait">Aguardando o serviço de configuração… Mantenha o RetroArch fechado.</string>
+    <string name="ra_repair_wait">Aguardando o serviço de configuração. Mantenha o RetroArch fechado.</string>
     <string name="ra_repair_ready">Visualização pronta. Cancelar não altera suas configurações.</string>
     <string name="ra_repair_applied">Reparos selecionados aplicados. O backup está disponível em Restaurar backup.</string>
     <string name="ra_repair_restored">Backup restaurado.</string>
@@ -112,4 +112,9 @@
     <string name="ra_repair_backup">Já existe um backup. Restaure-o antes de fazer outro reparo.</string>
     <string name="ra_repair_error">Não foi possível concluir a solicitação. Verifique se o RetroArch tem uma configuração global, usa o diretório de substituição padrão e está fechado. A restauração também exige um backup existente e arquivos reparados sem alterações. Qualquer backup feito antes de uma gravação malsucedida é mantido para recuperação.</string>
     <string name="ra_repair_timeout">O serviço de configuração ainda não respondeu. A solicitação pode estar na fila; mantenha o RetroArch fechado e verifique novamente mais tarde.</string>
+    <string name="forecast_remaining">Restam cerca de %1$s</string>
+    <string name="forecast_charging">Cheia em cerca de %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi desligado nos jogos</string>
+    <string name="wifi_off_in_games_summary">Poupa bateria. O Wi-Fi volta no lançador e fica ligado enquanto o Remote Control, o Cast ou o ponto de acesso estiverem em uso.</string>
 </resources>

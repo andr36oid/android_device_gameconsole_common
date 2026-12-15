@@ -59,8 +59,8 @@ import java.util.regex.Matcher;
  * <p>On the first start the first-start launcher is the home app (see FirstStart), so FN alone
  * is seen exactly: the launcher gets the home intent and tells us (onHome). The tutorial always
  * comes back then, since the launcher is no real home screen, and every way out goes through
- * FirstStart.finish, which gives home back to Daijishou. Opened from the guide later, going
- * home shows up as onUserLeaveHint, and leaving on a step without FN counts as leaving.
+ * FirstStart.finish, which gives home back to the home screen. Opened from the guide later,
+ * going home shows up as onUserLeaveHint, and leaving on a step without FN counts as leaving.
  */
 public class TutorialActivity extends Activity {
 
@@ -145,6 +145,11 @@ public class TutorialActivity extends Activity {
     private int mIndex;
     // Where Back goes from the last page after Skip tutorial
     private int mSkippedFrom = -1;
+    // The stick check and the sound check are shown on a first start even when the rest is
+    // skipped: they are where a wrong stick direction or silent speaker gets fixed.
+    private boolean mSkipping;
+    private boolean mSeenSticks;
+    private boolean mSeenSound;
     /**
      * The console has no FN button (the user said so, or ButtonSettings knows): the FN steps
      * teach what stands in for it instead (FnChooser), see fnText.
@@ -304,6 +309,9 @@ public class TutorialActivity extends Activity {
         } else if (savedInstanceState != null) {
             start = savedInstanceState.getInt("step", 0);
             mSkippedFrom = savedInstanceState.getInt("skipped_from", -1);
+            mSkipping = savedInstanceState.getBoolean("skipping", false);
+            mSeenSticks = savedInstanceState.getBoolean("seen_sticks", false);
+            mSeenSound = savedInstanceState.getBoolean("seen_sound", false);
             mNoFn = savedInstanceState.getBoolean("no_fn", false);
             for (int i = 0; i < mSteps.size(); i++) {
                 final boolean[] done = savedInstanceState.getBooleanArray("done" + i);
@@ -335,6 +343,9 @@ public class TutorialActivity extends Activity {
                 .putInt("steps", mSteps.size())
                 .putInt("step", mIndex)
                 .putInt("skipped_from", mSkippedFrom)
+                .putBoolean("skipping", mSkipping)
+                .putBoolean("seen_sticks", mSeenSticks)
+                .putBoolean("seen_sound", mSeenSound)
                 .putBoolean("no_fn", mNoFn);
         for (int i = 0; i < mSteps.size(); i++) {
             final StringBuilder done = new StringBuilder();
@@ -354,6 +365,9 @@ public class TutorialActivity extends Activity {
             return 0;
         }
         mSkippedFrom = prefs.getInt("skipped_from", -1);
+        mSkipping = prefs.getBoolean("skipping", false);
+        mSeenSticks = prefs.getBoolean("seen_sticks", false);
+        mSeenSound = prefs.getBoolean("seen_sound", false);
         mNoFn = prefs.getBoolean("no_fn", false);
         for (int i = 0; i < mSteps.size(); i++) {
             final String done = prefs.getString("done" + i, null);
@@ -374,6 +388,21 @@ public class TutorialActivity extends Activity {
                 .apply();
     }
 
+    // The built-in joypad's reported axes decide this, not a profile name or a DT path.
+    static boolean hasStickAxes() {
+        for (int id : InputDevice.getDeviceIds()) {
+            final InputDevice device = InputDevice.getDevice(id);
+            if (device == null || device.isVirtual() || device.isExternal()
+                    || !device.supportsSource(InputDevice.SOURCE_JOYSTICK)) continue;
+            final InputDevice.MotionRange x = device.getMotionRange(MotionEvent.AXIS_X,
+                    InputDevice.SOURCE_JOYSTICK);
+            final InputDevice.MotionRange z = device.getMotionRange(MotionEvent.AXIS_Z,
+                    InputDevice.SOURCE_JOYSTICK);
+            if ((x != null && x.getRange() > 0) || (z != null && z.getRange() > 0)) return true;
+        }
+        return false;
+    }
+
     private void buildSteps() {
         final boolean fnShortcuts = SystemProperties.getBoolean("ro.andr36oid.fn_hotkeys", false);
         final boolean mouse = hasPackage(JOYMOUSE_PACKAGE);
@@ -389,10 +418,12 @@ public class TutorialActivity extends Activity {
                         R.string.tutorial_dpad_left, R.string.tutorial_dpad_right},
                 new int[] {KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
                         KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT});
-        add(STEP_STICKS, R.string.tutorial_sticks_title, R.string.tutorial_sticks_body,
-                new int[] {R.string.tutorial_stick_left, R.string.tutorial_stick_right,
-                        R.string.tutorial_stick_click},
-                new int[] {0, 0, 0});
+        if (hasStickAxes()) {
+            add(STEP_STICKS, R.string.tutorial_sticks_title, R.string.tutorial_sticks_body,
+                    new int[] {R.string.tutorial_stick_left, R.string.tutorial_stick_right,
+                            R.string.tutorial_stick_click},
+                    new int[] {0, 0, 0});
+        }
         // A/V check (issue #5): the sound check sits right after the stick screen
         add(STEP_SOUND, R.string.av_sound_title, R.string.av_sound_body);
         add(STEP_SHOULDERS, R.string.tutorial_shoulder_title, R.string.tutorial_shoulder_body,
@@ -400,14 +431,10 @@ public class TutorialActivity extends Activity {
                         R.string.tutorial_press_l2, R.string.tutorial_press_r2},
                 new int[] {KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1,
                         KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2});
-        final boolean simpleUi = HomeChoice.isSimpleUi(this);
         if (mInSetup) {
-            add(STEP_HOME, R.string.tutorial_home_title, simpleUi
-                    ? R.string.tutorial_home_body_setup_simple
-                    : R.string.tutorial_home_body_setup);
+            add(STEP_HOME, R.string.tutorial_home_title, R.string.tutorial_home_body_setup);
         } else {
-            add(STEP_HOME, R.string.tutorial_home_title, simpleUi
-                            ? R.string.tutorial_home_body_simple : R.string.tutorial_home_body,
+            add(STEP_HOME, R.string.tutorial_home_title, R.string.tutorial_home_body,
                     new int[] {R.string.tutorial_home_task}, new int[] {0});
         }
         if (fnShortcuts) {
@@ -434,7 +461,7 @@ public class TutorialActivity extends Activity {
         add(STEP_POWER, R.string.tutorial_power_title, R.string.tutorial_power_body,
                 new int[] {R.string.tutorial_power_sleep, R.string.tutorial_power_menu},
                 new int[] {0, 0});
-        add(STEP_GAMES, R.string.tutorial_games_title, R.string.tutorial_games_body);
+        add(STEP_GAMES, R.string.tutorial_games_title, R.string.tutorial_games_body_ready);
         final boolean fnHelp = fnShortcuts
                 && SystemProperties.getBoolean("ro.andr36oid.fn_help", false);
         add(STEP_DONE, R.string.tutorial_done_title,
@@ -458,6 +485,9 @@ public class TutorialActivity extends Activity {
         super.onSaveInstanceState(outState);
         outState.putInt("step", mIndex);
         outState.putInt("skipped_from", mSkippedFrom);
+        outState.putBoolean("skipping", mSkipping);
+        outState.putBoolean("seen_sticks", mSeenSticks);
+        outState.putBoolean("seen_sound", mSeenSound);
         outState.putBoolean("no_fn", mNoFn);
         for (int i = 0; i < mSteps.size(); i++) {
             outState.putBooleanArray("done" + i, mSteps.get(i).done);
@@ -540,24 +570,10 @@ public class TutorialActivity extends Activity {
         mProgress.setProgress(index);
         mFnLabel = mNoFn ? standinLabel() : null;
         mTitle.setText(fnText(getText(step.title)));
-        int bodyRes = step.body;
-        // Simple UI shows apps, not games: Daijishou (if it's still there) is one of them
-        final boolean simpleUiGames = step.id == STEP_GAMES && HomeChoice.isSimpleUi(this);
-        if (simpleUiGames) {
-            bodyRes = HomeChoice.keepsDaijishou(this)
-                    ? R.string.tutorial_games_body_simple
-                    : R.string.tutorial_games_body_simple_no_daijishou;
-        }
-        CharSequence body = getText(bodyRes);
+        CharSequence body = getText(step.body);
         if (step.id == STEP_GAMES) {
             final CharSequence space = describeEasyroms();
             if (space != null) {
-                // Daijishou gets its platforms and folders on the first start (only on a
-                // card with EASYROMS, see emulators/setup)
-                if (!simpleUiGames && SystemProperties.getBoolean(
-                        "ro.andr36oid.daijishou_platforms", false)) {
-                    body = getText(R.string.tutorial_games_body_ready);
-                }
                 body = TextUtils.concat(body, "\n\n", space);
             }
         }
@@ -604,9 +620,17 @@ public class TutorialActivity extends Activity {
                 ? View.VISIBLE : View.GONE);
         mSecondary.setText(step.id == STEP_DONE
                 ? R.string.tutorial_open_guide : R.string.tutorial_skip_all);
+        if (step.id == STEP_STICKS) {
+            mSeenSticks = true;
+        } else if (step.id == STEP_SOUND) {
+            mSeenSound = true;
+        }
+        // The sound check wants one of its three answers on a first start
+        mSecondary.setVisibility(step.id == STEP_SOUND && mustAnswer()
+                ? View.GONE : View.VISIBLE);
         startDetectors();
         updateState();
-        final View soundFirst = step.id == STEP_SOUND ? mExtra.findViewById(R.id.option_speaker)
+        final View soundFirst = step.id == STEP_SOUND ? mExtra.findViewById(R.id.sound_play)
                 : null;
         if (soundFirst != null) {
             soundFirst.requestFocus();
@@ -644,6 +668,41 @@ public class TutorialActivity extends Activity {
             next = R.string.tutorial_skip_step;
         }
         mNext.setText(next);
+        mNext.setVisibility(step.id == STEP_SOUND && mustAnswer() ? View.GONE : View.VISIBLE);
+    }
+
+    /** On a first start the two checks cannot be passed by: they are shown and answered. */
+    private boolean mustAnswer() {
+        return mInSetup || mFirstStart;
+    }
+
+    /**
+     * Where skipping the tutorial goes from here: the next check not shown yet on a first
+     * start, else the last page. Index into the steps.
+     */
+    static int skipTarget(boolean firstStart, boolean seenSticks, boolean seenSound,
+            int sticksIndex, int soundIndex, int lastIndex) {
+        if (firstStart && !seenSticks && sticksIndex >= 0) {
+            return sticksIndex;
+        }
+        if (firstStart && !seenSound && soundIndex >= 0) {
+            return soundIndex;
+        }
+        return lastIndex;
+    }
+
+    private int indexOf(int id) {
+        for (int i = 0; i < mSteps.size(); i++) {
+            if (mSteps.get(i).id == id) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private int skipTarget() {
+        return skipTarget(mustAnswer(), mSeenSticks, mSeenSound, indexOf(STEP_STICKS),
+                indexOf(STEP_SOUND), mSteps.size() - 1);
     }
 
     private void markDone(int task) {
@@ -667,6 +726,9 @@ public class TutorialActivity extends Activity {
     private void goNext() {
         if (current().id == STEP_DONE) {
             finishTutorial();
+        } else if (mSkipping) {
+            // The rest was skipped: only the checks still to show, then the last page
+            showStep(skipTarget());
         } else if (mIndex < mSteps.size() - 1) {
             int next = mIndex + 1;
             showStep(skipForward(next));
@@ -677,6 +739,7 @@ public class TutorialActivity extends Activity {
         if (current().id == STEP_DONE && mSkippedFrom >= 0) {
             final int from = mSkippedFrom;
             mSkippedFrom = -1;
+            mSkipping = false;
             showStep(from);
         } else if (mIndex > 0) {
             int previous = mIndex - 1;
@@ -772,8 +835,11 @@ public class TutorialActivity extends Activity {
 
     /** Straight to the last page, which says where the guide is. */
     private void skipTutorial() {
-        mSkippedFrom = mIndex;
-        showStep(mSteps.size() - 1);
+        if (!mSkipping) {
+            mSkippedFrom = mIndex;
+        }
+        mSkipping = true;
+        showStep(skipTarget());
     }
 
     private void finishTutorial() {
@@ -783,7 +849,7 @@ public class TutorialActivity extends Activity {
             return;
         }
         if (mFirstStart) {
-            // Home goes back to Daijishou, then the launcher is uninstalled
+            // Home goes back to the home screen, then the launcher is uninstalled
             FirstStart.finish(this, false);
         } else {
             FirstBootReceiver.markShown(this);
@@ -800,7 +866,7 @@ public class TutorialActivity extends Activity {
             return;
         }
         if (mFirstStart) {
-            // Opens the guide once home is Daijishou again
+            // Opens the guide once the home screen is home again
             FirstStart.finish(this, true);
             finish();
             return;
@@ -1033,14 +1099,29 @@ public class TutorialActivity extends Activity {
         return sb.toString();
     }
 
-    /** Sound step: starts the looping tune and wires the three answers. */
+    /** Sound step: a button that starts the looping tune, and the three answers. */
     private void buildSoundCheck() {
         final View sound = getLayoutInflater().inflate(R.layout.tutorial_sound, mExtra, false);
         mExtra.addView(sound);
         sound.findViewById(R.id.option_speaker).setOnClickListener(v -> onHeardSpeaker());
         sound.findViewById(R.id.option_hp).setOnClickListener(v -> onHeardHeadphones());
         sound.findViewById(R.id.option_none).setOnClickListener(v -> onNoSound());
-        startSound();
+        // Nothing plays until the user asks for it: no tune out of the blue in a quiet room
+        final Button play = sound.findViewById(R.id.sound_play);
+        final TextView status = sound.findViewById(R.id.sound_status);
+        final int[] answers = {R.id.option_speaker, R.id.option_hp, R.id.option_none};
+        for (int id : answers) {
+            sound.findViewById(id).setEnabled(false);
+        }
+        play.setOnClickListener(v -> {
+            replaySound();
+            status.setText(R.string.av_sound_playing);
+            play.setText(R.string.av_sound_play_again);
+            for (int id : answers) {
+                sound.findViewById(id).setEnabled(true);
+            }
+            sound.findViewById(R.id.option_speaker).requestFocus();
+        });
     }
 
     /** Heard from the speaker: nothing to change. */

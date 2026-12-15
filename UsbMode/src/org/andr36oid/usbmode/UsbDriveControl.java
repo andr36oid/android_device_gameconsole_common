@@ -22,7 +22,9 @@ final class UsbDriveControl {
     static String detail() { return SystemProperties.get(PREFIX + "detail", ""); }
     static String stage() { return SystemProperties.get(PREFIX + "stage", ""); }
 
-    static void stop() { SystemProperties.set(PREFIX + "request", "stop"); }
+    static void stop() { SystemProperties.set(PREFIX + "request", "stop");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
+ }
 
     static String virtual(String key) { return SystemProperties.get(PREFIX + "v" + key, ""); }
 
@@ -42,13 +44,21 @@ final class UsbDriveControl {
     static void start(Context context, UsbDrive.Offer offer, boolean ro, boolean cdrom) {
         final boolean image = offer.kind == UsbDrive.Kind.IMAGE;
         SystemProperties.set(PREFIX + "target", image ? "file" : offer.node);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "image", image ? offer.node : "");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "stamp", image ? offer.stamp : "");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "cdrom", image && cdrom ? "1" : "0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "cid", offer.cid);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "ro", ro || offer.forcedRo || image && cdrom ? "1" : "0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "owner", Integer.toString(Process.myPid()));
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "request", "start");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         context.startForegroundService(new Intent(context, UsbModeService.class));
     }
 

@@ -38,7 +38,7 @@
     <string name="pair_summary">Procurar um comando em modo de sincronização</string>
     <string name="bluetooth_off">Ativar o Bluetooth</string>
     <string name="bluetooth_off_summary">O Bluetooth está desativado</string>
-    <string name="bluetooth_turning_on">A ativar o Bluetooth…</string>
+    <string name="bluetooth_turning_on">A ativar o Bluetooth</string>
     <string name="bluetooth_missing">Sem Bluetooth</string>
     <string name="bluetooth_missing_summary">Esta consola não tem Bluetooth. Ligue um adaptador Bluetooth USB à porta OTG para usar comandos sem fios, ou use um comando USB.</string>
     <string name="paired_connected">Sincronizado, ligado</string>
@@ -51,14 +51,14 @@
     <string name="pair_how_title">Ponha o comando em modo de sincronização</string>
     <string name="pair_how">Xbox: mantenha premido o pequeno botão de sincronização em cima até o botão Xbox piscar depressa.\nPlayStation 4 ou 5: mantenha premidos Share (Create) e PS até a luz piscar.\nSwitch Pro: mantenha premido o pequeno botão em cima, ao lado da porta USB.\n8BitDo: escolha o modo no interruptor ou com Start + um botão, depois mantenha Pair premido 3 segundos.</string>
     <string name="pair_found_title">Comandos encontrados</string>
-    <string name="pair_searching">A procurar…</string>
+    <string name="pair_searching">A procurar</string>
     <string name="pair_search_again">Procurar novamente</string>
     <string name="pair_search_again_summary">Nada mais encontrado. Prima A para procurar novamente.</string>
     <string name="pair_show_all">Mostrar todos os dispositivos Bluetooth</string>
     <string name="pair_show_all_summary">Incluindo os que não dizem ser comandos</string>
     <string name="pair_device_summary">Prima A para sincronizar</string>
-    <string name="pair_pairing">A sincronizar… Se aparecer uma pergunta, escolha Sincronizar.</string>
-    <string name="pair_connecting">Sincronizado. A ligar…</string>
+    <string name="pair_pairing">A sincronizar. Se aparecer uma pergunta, escolha Sincronizar.</string>
+    <string name="pair_connecting">Sincronizado. A ligar</string>
     <string name="pair_connected">Ligado. Pronto a usar.</string>
     <string name="pair_failed">A sincronização falhou. Ponha o comando novamente em modo de sincronização e prima A.</string>
     <string name="pair_no_name">Dispositivo sem nome (%1$s)</string>

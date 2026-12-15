@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">Pokazuj EmulationStation na liście aplikacji</string>
   <string name="asl_advanced">Zaawansowane ustawienia Linux</string>
   <string name="asl_shared">Gry i zapisy na EASYROMS są współdzielone z Androidem. Zmiany systemu są w pamięci wewnętrznej. Rozmiary oryginału i EROFS są pokazane osobno.</string>
-  <string name="asl_info">Obraz: %1$s\nLokalizacja: %2$s\nOryginał: %3$s · EROFS: %4$s\nZmiany systemu: %5$s\nWersja: %6$s</string>
-  <string name="asl_working">W toku… Możesz opuścić stronę i wrócić, aby sprawdzić postęp.</string>
+  <string name="asl_info">Obraz: %1$s\nLokalizacja: %2$s\nOryginał: %3$s - EROFS: %4$s\nZmiany systemu: %5$s\nWersja: %6$s</string>
+  <string name="asl_working">W toku. Możesz opuścić stronę i wrócić, aby sprawdzić postęp.</string>
   <string name="asl_failed">Operacja nie powiodła się. Sprawdź stan i dziennik ostatniego uruchomienia.</string>
   <string name="asl_sync">Synchronizuj z Androidem</string>
   <string name="asl_mute">Wycisz Linux</string>
   <string name="asl_hotkeys">Skróty wyjścia</string>
+  <string name="asl_confirm_a">Zatwierdzanie przyciskiem A, jak w Androidzie</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">Przytrzymaj Select + Start, aby wyjść z gry. Przytrzymaj przez osiem sekund, aby wrócić do Androida po zawieszeniu. Przytrzymaj Fn + Start przez dwie sekundy, aby wrócić do Androida.</string>
   <string name="asl_ready">Gotowe</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">Natywne sterowanie wymaga zgodnego jądra andr36oid z trybem gościa. Inne obrazy Linux zachowują zwykły interfejs wejścia.</string>
   <string name="asl_empty">Brak dostępnego obrazu</string>
   <string name="asl_launch_confirm">Zapisz pracę w Androidzie. Linux przejmie ekran; wyjście przywróci Androida.</string>
-  <string name="asl_op_progress">%1$s · zapisano %2$s · %3$s sekund</string>
+  <string name="asl_op_progress">%1$s - zapisano %2$s - %3$s sekund</string>
   <string name="asl_sync_favorite">Ulubione</string>
   <string name="asl_sync_playcount">Liczba rozgrywek</string>
   <string name="asl_sync_lastplayed">Ostatnia rozgrywka</string>

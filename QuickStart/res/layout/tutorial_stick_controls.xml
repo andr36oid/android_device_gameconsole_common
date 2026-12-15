@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The stick step's right-hand area: the live stick drawing on top, then a short hint and a
-     chip per stick fix (issue #5). The activity adds the StickView into stick_holder and only
+     row of chips, one per stick fix (issue #5). The drawing keeps a minimum height: with the
+     chips stacked it was squeezed to nothing on 640x480. The activity adds the StickView into stick_holder and only
      shows the chips whose kernel knob this console has. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -11,7 +12,8 @@
         android:id="@+id/stick_holder"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:minHeight="104dp" />
 
     <TextView
         android:id="@+id/stick_fix_hint"
@@ -27,24 +29,40 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:orientation="vertical">
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/chip_invert_x"
-            style="@style/Andr36oidSetupButton.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            style="@style/andr36oidSetupButton.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/chip_invert_y"
-            style="@style/Andr36oidSetupButton.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            style="@style/andr36oidSetupButton.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/chip_swap"
-            style="@style/Andr36oidSetupButton.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            style="@style/andr36oidSetupButton.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

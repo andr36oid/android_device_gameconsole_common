@@ -7,7 +7,7 @@
     <string name="intro">Some systems need a file from the original console (a BIOS) before their games start. Put these files in the bios folder on EASYROMS.</string>
     <!-- The same, for a card set up without EASYROMS (.noroms) -->
     <string name="intro_internal">Some systems need a file from the original console (a BIOS) before their games start. Put these files in the bios folder on the internal storage.</string>
-    <string name="checking">Checking…</string>
+    <string name="checking">Checking</string>
     <string name="check_failed">The check couldn\'t run. Restart the console and try again.</string>
     <string name="no_easyroms_title">EASYROMS isn\'t available right now</string>
     <string name="no_easyroms_summary">Put the SD card with the EASYROMS partition back in, then open this page again.</string>

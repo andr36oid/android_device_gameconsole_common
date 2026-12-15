@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="preparing_title">Deine Spiele werden vorbereitet…</string>
-    <string name="preparing_body">Daijishou, dein Startbildschirm, öffnet sich von selbst, sobald deine Spielsysteme eingerichtet sind. Beim ersten Start dauert das ein paar Minuten.\n\nHol dir einen Kaffee – auf langsameren Karten kann das 10 Minuten dauern.</string>
+    <string name="preparing_title">Deine Spiele werden vorbereitet</string>
 
-    <string name="preparing_starting">Alles wird vorbereitet…</string>
-    <string name="preparing_apps">Deine ausgewählten Apps werden installiert…</string>
-    <string name="preparing_controls">Steuerung wird eingerichtet…</string>
-    <string name="preparing_cores">Emulatoren werden vorbereitet…</string>
-    <string name="preparing_cores_count">Emulatoren werden vorbereitet (<xliff:g id="current">%1$d</xliff:g> von <xliff:g id="total">%2$d</xliff:g>)…</string>
-    <string name="preparing_storage">Warten auf das Spielelaufwerk…</string>
-    <string name="preparing_folders">Deine Spieleordner werden erstellt…</string>
-    <string name="preparing_games">Mitgelieferte Spiele werden kopiert…</string>
-    <string name="preparing_appsettings">App-Einstellungen werden übernommen…</string>
-    <string name="preparing_library">Deine Spielebibliothek wird erstellt…</string>
-    <string name="preparing_cheats">Cheats werden vorbereitet…</string>
-    <string name="preparing_installing"><xliff:g id="value">%1$s</xliff:g> wird installiert…</string>
+    <string name="preparing_starting">Alles wird vorbereitet</string>
+    <string name="preparing_apps">Deine ausgewählten Apps werden installiert</string>
+    <string name="preparing_controls">Steuerung wird eingerichtet</string>
+    <string name="preparing_cores">Emulatoren werden vorbereitet</string>
+    <string name="preparing_cores_count">Emulatoren werden vorbereitet (<xliff:g id="current">%1$d</xliff:g> von <xliff:g id="total">%2$d</xliff:g>)</string>
+    <string name="preparing_storage">Warten auf das Spielelaufwerk</string>
+    <string name="preparing_folders">Deine Spieleordner werden erstellt</string>
+    <string name="preparing_games">Mitgelieferte Spiele werden kopiert</string>
+    <string name="preparing_appsettings">App-Einstellungen werden übernommen</string>
+    <string name="preparing_library">Deine Spielebibliothek wird erstellt</string>
+    <string name="preparing_cheats">Cheats werden vorbereitet</string>
+    <string name="preparing_installing"><xliff:g id="value">%1$s</xliff:g> wird installiert</string>
 
     <!-- The steps of the first setup, ticked off as they are done -->
     <string name="step_apps">Apps</string>
@@ -25,5 +24,6 @@
     <string name="step_cheats">Cheats</string>
     <!-- The time left, e.g. "About 3:05 left" -->
     <string name="preparing_eta">Noch etwa <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="preparing_eta_unknown">Restzeit wird berechnet…</string>
+    <string name="preparing_eta_unknown">Restzeit wird berechnet</string>
+    <string name="preparing_body">Yasaburō, dein Startbildschirm, öffnet sich von selbst, sobald deine Spielsysteme eingerichtet sind. Beim ersten Start dauert das ein paar Minuten.\n\nHol dir einen Kaffee - auf langsameren Karten kann das 10 Minuten dauern.</string>
 </resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="cal_title">校準搖桿</string>
+    <string name="cal_summary">適用於漂移或無法推到盡頭的搖桿</string>
+    <string name="cal_left">左搖桿</string>
+    <string name="cal_right">右搖桿</string>
+    <string name="cal_status_factory">使用原廠設定</string>
+    <string name="cal_status_calibrated">已校準</string>
+    <string name="cal_status_unsupported">此系統的搖桿驅動程式不支援校準</string>
+    <!-- %1$d is a percentage of the stick's travel -->
+    <string name="cal_deadzone">死區：<xliff:g id="percent">%1$d</xliff:g> %%</string>
+    <string name="cal_hint_idle">A  校準     X  原廠設定     ◀ ▶  死區     B  返回</string>
+    <string name="cal_hint_idle_factory">A  校準     B  返回</string>
+    <string name="cal_hint_back">B  返回</string>
+    <string name="cal_hint_capture">A  完成     B  取消</string>
+    <string name="cal_step_circles">慢慢將兩支搖桿推到最外圍，沿邊各轉三圈。</string>
+    <string name="cal_step_release">然後放開兩支搖桿，再按 A。</string>
+    <!-- %1$d directions reached so far, out of 4 -->
+    <string name="cal_directions">已推盡 <xliff:g id="done">%1$d</xliff:g>/4 個方向</string>
+    <string name="cal_directions_done">所有方向均已推盡</string>
+    <string name="cal_measuring">正在量度中心位置，請勿碰搖桿</string>
+    <string name="cal_saved">已儲存。遊戲和應用程式現已採用新的校準。</string>
+    <string name="cal_not_applied">已儲存，但驅動程式未採用新的校準。請重新啟動掌機再檢查。</string>
+    <string name="cal_left_short">左搖桿未在每個方向推盡。請繼續沿邊轉動，再放開搖桿並按 A。</string>
+    <string name="cal_right_short">右搖桿未在每個方向推盡。請繼續沿邊轉動，再放開搖桿並按 A。</string>
+    <string name="cal_not_still">量度中心位置時有搖桿移動。請放開兩支搖桿，再按 A。</string>
+    <string name="cal_reset_confirm">再按一次 X 恢復原廠設定</string>
+    <string name="cal_reset_done">已恢復原廠設定</string>
+    <string name="cal_deadzone_needs_cal">請先校準，再調整死區</string>
+</resources>

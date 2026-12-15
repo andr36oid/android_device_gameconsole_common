@@ -16,7 +16,8 @@
 
 #include "common.h"
 #include "linux_ioctl.h"
-#include "driver_nl80211.h"
+// Match the core supplicant ABI; the old local snapshot has different offsets.
+#include "drivers/driver_nl80211.h"
 #include "wpa_supplicant_i.h"
 #include "config.h"
 #ifdef ANDROID
@@ -78,13 +79,13 @@ int wpa_driver_nl80211_driver_cmd(void *priv, char *cmd, char *buf,
 		struct wpa_supplicant *wpa_s = (struct wpa_supplicant *)(drv->ctx);
 
 		wpa_printf(MSG_DEBUG, "Re-routing DRIVER cmd to parent iface");
-		if (wpa_s && wpa_s->parent) {
-			/* Update the nl80211 pointers corresponding to parent iface */
-			bss = wpa_s->parent->drv_priv;
-			drv = bss->drv;
-			wpa_printf(MSG_DEBUG, "Re-routing command to iface: %s"
-					      " cmd (%s)", bss->ifname, cmd);
-		}
+		if (!wpa_s || !wpa_s->parent || !wpa_s->parent->drv_priv)
+			return -ENODEV;
+		/* Update the nl80211 pointers corresponding to parent iface */
+		bss = wpa_s->parent->drv_priv;
+		drv = bss->drv;
+		wpa_printf(MSG_DEBUG, "Re-routing command to iface: %s"
+			      " cmd (%s)", bss->ifname, cmd);
 	}
 
 	if (os_strncasecmp(cmd, "BTCOEXMODE", 10) == 0 ||

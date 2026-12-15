@@ -15,7 +15,7 @@
     <string name="ethernet_status">Stan</string>
     <string name="ethernet_status_connected">Połączono</string>
     <string name="ethernet_status_no_internet">Połączono, brak internetu</string>
-    <string name="ethernet_status_connecting">Łączenie…</string>
+    <string name="ethernet_status_connecting">Łączenie</string>
     <string name="ethernet_status_unplugged">Kabel odłączony</string>
     <string name="ethernet_status_phone_waiting">Czekam na telefon</string>
     <string name="ethernet_status_modem_waiting">Czekam na sieć komórkową</string>

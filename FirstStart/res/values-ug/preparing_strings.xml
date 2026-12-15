@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="preparing_title">ئويۇنلىرىڭىز تەييارلىنىۋاتىدۇ</string>
+    <string name="preparing_body">ئويۇن سىستېمىلىرى تەييار بولغاندا باش ئېكرانىڭىز Yasaburō ئۆزى ئېچىلىدۇ. تۇنجى قوزغىلىشتا بۇنىڭغا بىر نەچچە مىنۇت كېتىدۇ.\n\nبىر ئىستاكان قەھۋە ئىچىۋېلىڭ - ئاستا كارتىدا 10 مىنۇت كېتىشى مۇمكىن.</string>
+    <string name="preparing_starting">تەييارلىنىۋاتىدۇ</string>
+    <string name="preparing_apps">تاللىغان ئەپلىرىڭىز ئورنىتىلىۋاتىدۇ</string>
+    <string name="preparing_controls">كونترول تەڭشىلىۋاتىدۇ</string>
+    <string name="preparing_cores">تەقلىدلىگۈچلەر تەييارلىنىۋاتىدۇ</string>
+    <string name="preparing_cores_count">تەقلىدلىگۈچلەر تەييارلىنىۋاتىدۇ (<xliff:g id="total">%2$d</xliff:g> نىڭ <xliff:g id="current">%1$d</xliff:g>-سى)</string>
+    <string name="preparing_storage">ئويۇن ساقلىغۇچى كۈتۈلۈۋاتىدۇ</string>
+    <string name="preparing_folders">ئويۇن قىسقۇچلىرى قۇرۇلۇۋاتىدۇ</string>
+    <string name="preparing_games">قوشۇپ بېرىلگەن ئويۇنلار كۆچۈرۈلۈۋاتىدۇ</string>
+    <string name="preparing_appsettings">ئەپ تەڭشەكلىرى قوللىنىلىۋاتىدۇ</string>
+    <string name="preparing_library">ئويۇن ئامبىرى قۇرۇلۇۋاتىدۇ</string>
+    <string name="preparing_cheats">ئويۇن ھىيلە كودلىرى تەييارلىنىۋاتىدۇ</string>
+    <string name="preparing_installing"><xliff:g id="value">%1$s</xliff:g> ئورنىتىلىۋاتىدۇ</string>
+    <string name="step_apps">ئەپلەر</string>
+    <string name="step_emulators">كونترول ۋە تەقلىدلىگۈچلەر</string>
+    <string name="step_folders">ئويۇن قىسقۇچلىرى</string>
+    <string name="step_appsettings">ئەپ تەڭشەكلىرى</string>
+    <string name="step_library">ئويۇن ئامبىرى</string>
+    <string name="step_cheats">ھىيلە كودلىرى</string>
+    <string name="preparing_eta">تەخمىنەن <xliff:g id="time">%1$s</xliff:g> قالدى</string>
+    <string name="preparing_eta_unknown">قالغان ۋاقىت ھېسابلىنىۋاتىدۇ</string>
+</resources>

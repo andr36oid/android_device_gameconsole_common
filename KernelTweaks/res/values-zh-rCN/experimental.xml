@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">实验性功能</string>
+    <string name="kt_experimental_summary">供测试使用，默认关闭。欢迎反馈使用情况。</string>
+    <string name="kt_exact_fps">精确帧率统计</string>
+    <string name="kt_exact_fps_summary">性能浮窗逐帧统计游戏实际显示的画面，给出准确的帧率。</string>
+    <string name="kt_mem_compaction">压缩后台应用内存</string>
+    <string name="kt_mem_compaction_summary">为当前游戏腾出内存。需要 5.10 内核。</string>
+    <string name="kt_mem_freezer">冻结后台应用</string>
+    <string name="kt_mem_freezer_summary">后台应用会暂停运行，直到您切回该应用。需要 5.10 内核。</string>
+    <string name="kt_tether_phone_mac">某些手机的 USB 网络共享修复</string>
+    <string name="kt_tether_phone_mac_what">使用手机为掌机选择的网络地址，而不是随机地址。</string>
+    <string name="kt_tether_phone_mac_why">适用于 USB 网络共享能连接但打不开网页的手机。如果网络共享正常，请保持关闭。更改后，拔下手机再重新插入。</string>
+    <string name="kt_wireless_display">无线显示</string>
+    <string name="kt_wireless_display_summary">通过 Wi-Fi Direct 投射掌机屏幕。会占用更多内存，重启后生效。</string>
+    <string name="kt_wireless_display_unsupported">此 Wi-Fi 网卡未报告支持 Wi-Fi Direct。</string>
+</resources>

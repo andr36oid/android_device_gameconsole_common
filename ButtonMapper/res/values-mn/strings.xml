@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="button_mapping_title">Товч оноох (туршилтын)</string>
+    <string name="button_mapping_summary">Консолын товчийн үүргийг өөрчлөх</string>
+    <string name="button_dpad_up">Чиглэлийн товч: дээш</string>
+    <string name="button_dpad_down">Чиглэлийн товч: доош</string>
+    <string name="button_dpad_left">Чиглэлийн товч: зүүн</string>
+    <string name="button_dpad_right">Чиглэлийн товч: баруун</string>
+    <string name="button_a">A товч</string>
+    <string name="button_b">B товч</string>
+    <string name="button_x">X товч</string>
+    <string name="button_y">Y товч</string>
+    <string name="button_l1">L1 товч</string>
+    <string name="button_r1">R1 товч</string>
+    <string name="button_l2">L2 товч</string>
+    <string name="button_r2">R2 товч</string>
+    <string name="button_l3">Зүүн стикийг дарах (L3)</string>
+    <string name="button_r3">Баруун стикийг дарах (R3)</string>
+    <string name="button_select">Select товч</string>
+    <string name="button_start">Start товч</string>
+    <string name="button_function">FN товч</string>
+    <string name="button_volume_down">Дуу намсгах товч</string>
+    <string name="button_volume_up">Дуу чангалах товч</string>
+    <string name="button_power">Асаах товч</string>
+    <string name="button_extra">Нэмэлт товч <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="section_extra_buttons">Нэмэлт товч</string>
+    <string name="section_game">Тоглоомын товч</string>
+    <string name="section_menu">Цэсийн удирдлага</string>
+    <string name="section_system">Систем</string>
+    <string name="section_media">Хөгжим ба видео</string>
+    <string name="section_off">Унтраах</string>
+    <string name="action_button_a">A товч</string>
+    <string name="action_button_b">B товч</string>
+    <string name="action_button_x">X товч</string>
+    <string name="action_button_y">Y товч</string>
+    <string name="action_button_l1">L1 товч</string>
+    <string name="action_button_r1">R1 товч</string>
+    <string name="action_button_l2">L2 товч</string>
+    <string name="action_button_r2">R2 товч</string>
+    <string name="action_button_l3">Зүүн стикийг дарах (L3)</string>
+    <string name="action_button_r3">Баруун стикийг дарах (R3)</string>
+    <string name="action_button_select">Select товч</string>
+    <string name="action_button_start">Start товч</string>
+    <string name="action_up">Дээш</string>
+    <string name="action_down">Доош</string>
+    <string name="action_left">Зүүн</string>
+    <string name="action_right">Баруун</string>
+    <string name="action_ok">ОК</string>
+    <string name="action_back">Буцах</string>
+    <string name="action_home">Нүүр дэлгэц</string>
+    <string name="action_menu">Аппын цэс</string>
+    <string name="action_fn">Fn (дарж нүүр дэлгэц, удаан дарж товчлол нээх)</string>
+    <string name="action_screenshot">Дэлгэцийн зураг авах</string>
+    <string name="action_power">Тэжээл (унтах ба тэжээлийн цэс)</string>
+    <string name="action_volume_up">Дуу чангалах</string>
+    <string name="action_volume_down">Дуу намсгах</string>
+    <string name="action_mute">Дуу хаах</string>
+    <string name="action_brightness_up">Гэрэлтүүлэг нэмэх</string>
+    <string name="action_brightness_down">Гэрэлтүүлэг бууруулах</string>
+    <string name="action_play_pause">Тоглуулах / түр зогсоох</string>
+    <string name="action_next">Дараагийн дуу</string>
+    <string name="action_previous">Өмнөх дуу</string>
+    <string name="action_button_number">Тоглоомын товч <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="action_nothing">Үүрэггүй (товч унтарсан)</string>
+    <string name="action_original">Анхны үүрэг: <xliff:g id="action">%1$s</xliff:g></string>
+    <string name="choose_title"><xliff:g id="button">%1$s</xliff:g>: ямар үүрэгтэй байх вэ?</string>
+    <string name="status_default">Үүрэг: <xliff:g id="action">%1$s</xliff:g></string>
+    <string name="status_changed">Үүрэг: <xliff:g id="action">%1$s</xliff:g> (анх <xliff:g id="default_action">%2$s</xliff:g>)</string>
+    <string name="status_locked">Үүрэг: <xliff:g id="action">%1$s</xliff:g>. Үүнийг өөрчлөх боломжгүй.</string>
+    <string name="screen_hint">Чиглэлийн товчоор сонгох эсвэл тухайн товчийг дарна уу.\n\nДараа нь <xliff:g id="button">%1$s</xliff:g>-ийг дарж өөрчилнө.</string>
+    <string name="screen_hint_no_ok">Товчийг дарж сонгоно уу.\n\nДахин дарж өөрчилнө.</string>
+    <string name="rescue_tip">Товчийн үүрэг солигдчихов уу? Дууны хоёр товчийг зэрэг 5 секунд дарж сэргээнэ үү.</string>
+    <string name="fn_set"><xliff:g id="button">%1$s</xliff:g> одоо Fn боллоо. Дангаар нь дарвал нүүр дэлгэц нээнэ. Дарж байгаад өөр товч дарвал товчлол ажиллана.</string>
+    <string name="fn_replaced_button"><xliff:g id="button">%1$s</xliff:g> одоо Fn боллоо. Зөвхөн нэг товч Fn байж болох тул <xliff:g id="old_button">%2$s</xliff:g> өмнөх үүрэгтээ буцлаа.</string>
+    <string name="fn_replaced_volume"><xliff:g id="button">%1$s</xliff:g> одоо Fn-ийн товчны хослолыг орлоно.</string>
+    <string name="fn_cleared"><xliff:g id="button">%1$s</xliff:g> Fn байхаа болилоо.</string>
+    <string name="power_locked_title">Асаах товч хэвээр үлдэнэ</string>
+    <string name="power_locked_message">Консолыг зөвхөн энэ товч сэрээж чаддаг тул үргэлж асаах товчийн үүргээ гүйцэтгэнэ.</string>
+    <string name="function_up">Дээш</string>
+    <string name="function_down">Доош</string>
+    <string name="function_left">Зүүн</string>
+    <string name="function_right">Баруун</string>
+    <string name="function_select">ОК</string>
+    <string name="function_back">Буцах</string>
+    <string name="function_home">Нүүр дэлгэц</string>
+    <string name="function_power">Тэжээл</string>
+    <string name="blocked_title">Ингэвэл удирдах боломжгүй болно</string>
+    <string name="blocked_message">Дараах үүрэг товчгүй болно: <xliff:g id="functions">%1$s</xliff:g>.\n\nЭхлээд өөр товчид онооно уу.</string>
+    <string name="swap_title"><xliff:g id="other_button">%1$s</xliff:g>-тай солих уу?</string>
+    <string name="swap_message"><xliff:g id="other_button">%1$s</xliff:g> одоо энэ үүрэгтэй. Хоёр товчийн үүргийг солих уу, эсвэл зөвхөн <xliff:g id="button">%2$s</xliff:g>-ийг өөрчлөх үү?</string>
+    <string name="swap_needed_message"><xliff:g id="other_button">%1$s</xliff:g> одоо энэ үүрэгтэй. Зөвхөн <xliff:g id="button">%2$s</xliff:g>-ийг өөрчилбөл дараах үүрэг товчгүй болно: <xliff:g id="functions">%3$s</xliff:g>.\n\nХоёр товчийн үүргийг солих уу?</string>
+    <string name="swap_confirm">Солих</string>
+    <string name="swap_only_this">Зөвхөн үүнийг</string>
+    <string name="problem_title">Зарим үүрэг товчгүй</string>
+    <string name="problem_message">Дараах үүргийг товчид оноогоогүй: <xliff:g id="functions">%1$s</xliff:g>.\n\nЗасахын тулд стандарт тохиргоонд шилжих үү?</string>
+    <string name="problem_fix">Стандарт ашиглах</string>
+    <string name="problem_later">Одоо биш</string>
+    <string name="profile_standard">Стандарт</string>
+    <string name="profile_default_name">Профайл %d</string>
+    <string name="profile_button">Профайл: <xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="profiles_title">Товчийн профайл</string>
+    <string name="profile_new">Шинэ профайл</string>
+    <string name="profiles_close">Хаах</string>
+    <string name="profile_rename">Нэр өөрчлөх</string>
+    <string name="profile_rename_title">Профайлын нэр өөрчлөх</string>
+    <string name="profile_rename_save">Хадгалах</string>
+    <string name="profile_delete">Устгах</string>
+    <string name="profile_delete_title">\u201c<xliff:g id="profile">%1$s</xliff:g>\u201d профайлыг устгах уу?</string>
+    <string name="profile_delete_message">Товчийн өөрчлөлт устаж, стандарт тохиргоонд буцна.</string>
+    <string name="profile_delete_message_inactive">Энэ профайлын өөрчлөлт устна. Одоо ашиглаж буй товчийн тохиргоо хэвээрээ.</string>
+    <string name="profile_delete_choose">Профайл устгах</string>
+    <string name="profile_delete_choose_title">Аль профайлыг устгах вэ?</string>
+    <string name="profile_created">Шинэ профайл \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d. Товчийн өөрчлөлт үүнд хадгалагдана.</string>
+    <string name="profile_forked">Стандарт товч хэвээрээ. Таны өөрчлөлт шинэ \u201c<xliff:g id="profile">%1$s</xliff:g>\u201d профайлд хадгалагдлаа.</string>
+    <string name="profile_blocked_message">\u201c<xliff:g id="profile">%1$s</xliff:g>\u201d профайлд дараах үүрэг товчгүй болно: <xliff:g id="functions">%2$s</xliff:g>.</string>
+    <string name="tile_label">Товчийн профайл</string>
+    <string name="confirm_title">Шинэ тохиргоог үлдээх үү?</string>
+    <plurals name="confirm_message">
+        <item quantity="one"><xliff:g id="button">%1$s</xliff:g> ашиглан «Үлдээх»-ийг дарна уу. Тэгэхгүй бол <xliff:g id="seconds">%2$d</xliff:g> секундийн дараа хуучин тохиргоонд буцна.</item>
+        <item quantity="other"><xliff:g id="button">%1$s</xliff:g> ашиглан «Үлдээх»-ийг дарна уу. Тэгэхгүй бол <xliff:g id="seconds">%2$d</xliff:g> секундийн дараа хуучин тохиргоонд буцна.</item>
+    </plurals>
+    <plurals name="confirm_message_generic">
+        <item quantity="one">«Үлдээх»-ийг дарна уу. Тэгэхгүй бол <xliff:g id="seconds">%d</xliff:g> секундийн дараа хуучин тохиргоонд буцна.</item>
+        <item quantity="other">«Үлдээх»-ийг дарна уу. Тэгэхгүй бол <xliff:g id="seconds">%d</xliff:g> секундийн дараа хуучин тохиргоонд буцна.</item>
+    </plurals>
+    <string name="confirm_keep">Үлдээх</string>
+    <string name="confirm_undo">Буцаах</string>
+    <string name="profile_import">Профайл импортлох</string>
+    <string name="profile_export">Нэртэй профайлыг экспортлох</string>
+    <string name="profile_imported">Профайлуудыг импортоллоо. Ашиглах профайлаа сонгоно уу. Fn ба сэргээх товчийн тохиргоо энэ консолд үлдэнэ.</string>
+    <string name="profile_exported">Нэртэй профайлыг экспортоллоо. Fn ба сэргээх товчийн тохиргоо консолд хамаардаг тул багтаагүй.</string>
+    <string name="profile_document_failed">Профайлыг хадгалж эсвэл ачаалж чадсангүй. Файл, дэмждэг товч, цэсийн удирдлага, 20 профайлын хязгаарыг шалгана уу.</string>
+</resources>

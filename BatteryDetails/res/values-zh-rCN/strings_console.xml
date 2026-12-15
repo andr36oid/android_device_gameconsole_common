@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_current">充电电流</string>
+    <string name="cx_deep">深度睡眠</string>
+    <string name="cx_capacity">电池容量测试</string>
+    <string name="cx_health">电池健康度</string>
+    <string name="cx_not_measured">未测量</string>
+    <string name="cx_measuring">测量中</string>
+    <string name="cx_waiting">请先充电</string>
+    <string name="cx_failed">测量中断</string>
+    <string name="cx_health_worn">%1$d %% - 已老化，请尽快更换</string>
+</resources>

@@ -143,4 +143,14 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">ARM</string>
+    <string name="show_frame_times">Gráfico do tempo de imagem</string>
+    <string name="show_frame_times_summary">Mostra o tempo entre as últimas 20 imagens apresentadas.</string>
+    <string name="frame_scene_title">Etiqueta da cena</string>
+    <string name="frame_scene_off">Sem etiqueta</string>
+    <string name="frame_scene_gameplay">Jogo</string>
+    <string name="frame_scene_menu">Menu</string>
+    <string name="frame_scene_cutscene">Cena</string>
+    <string name="frame_time_peak">%d ms de pico</string>
+    <string name="overlay_fps_log">Registar FPS num ficheiro</string>
+    <string name="overlay_fps_log_summary">Para testadores: enquanto a sobreposição estiver visível, é criado um ficheiro por jogo e por dia em Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
 </resources>

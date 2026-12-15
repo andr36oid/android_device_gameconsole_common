@@ -16,6 +16,9 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
+    <!-- The andr36oid boot animation includes an optional startup sound. -->
+    <bool name="has_boot_sounds">true</bool>
+
     <!-- Dashboard number of columns -->
     <integer name="dashboard_num_columns">2</integer>
 

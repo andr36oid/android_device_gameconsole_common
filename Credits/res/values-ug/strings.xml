@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credits_title">تۆھپىكارلار</string>
+    <string name="credits_tagline">RK3326 ئۈچۈن Android 11</string>
+    <string name="credits_team">گۇرۇپپا</string>
+    <string name="credits_role_port">تۇنجى ماسلاشتۇرۇش</string>
+    <string name="credits_role_ux">ئىشلەتكۈچى تەجرىبىسى &amp; ئۈسكۈنە قوللىشى</string>
+    <string name="credits_role_clones">كۆچۈرۈلمە ئۈسكۈنىلەرنى قوللاش</string>
+    <string name="credits_role_legend">تەكشۈرۈش، پىكىر ۋە قالتىس ياردەم</string>
+    <string name="credits_role_beta">سىناق نەشرىگە پىكىر</string>
+    <string name="credits_on_youtube">YouTube دا</string>
+    <string name="credits_based_on">تۆۋەندىكىلەرنىڭ ئىلگىرىكى ئىشلىرىغا تاياندى</string>
+    <string name="credits_djparentx">dArkOSen دىكى Linux 5.10 يادروسى</string>
+    <string name="credits_lineageos">ئەركىن، ئوچۇق مەنبەلىك Android ROM</string>
+    <string name="credits_android">Google ئىشلىگەن</string>
+    <string name="credits_bfi">قارا رامكا قىستۇرۇش، PakoVM</string>
+    <string name="credits_r36tuner">GPU ۋە ئەسلەك چاستوتىسىنى ئۆستۈرۈش، zenmode-adri</string>
+    <string name="credits_dpadplayer">Music ئەپى، jbriones95</string>
+    <string name="credits_yabasanshiro">Saturn تەقلىدلىگۈچى، pirry ۋە devMiyax</string>
+    <string name="credits_azahar">3DS تەقلىدلىگۈچى، Azahar گۇرۇپپىسى، Citra نىڭ داۋامى</string>
+    <string name="credits_pocketnative">3DS ئويۇنلىرىنى ئويۇن ماشىنىسى ئۈچۈن قايتا تەرجىمە قىلىپ بىۋاسىتە ئىجرا قىلىدۇ، whovian64</string>
+    <string name="credits_deadstation">PPSSPP ئاساسىدىكى PSP تەقلىدلىگۈچى، tyrannotorus</string>
+    <string name="credits_deadcast">Flycast ئاساسىدىكى Dreamcast تەقلىدلىگۈچى، tyrannotorus</string>
+    <string name="credits_gammaos">پىكىر ۋە ئىلھام، TheGammaSqueeze</string>
+    <string name="credits_fpsmeter">ئېكراندىكى ئىقتىدار كۆرسەتكۈچىنىڭ ئويۇن FPS نى ئۆلچەش ئۇسۇلى، rdevz-ph</string>
+    <string name="credits_example_music">ئۈلگە مۇزىكا ئىگىسى</string>
+    <string name="credits_now_playing">قويۇلۇۋاتقىنى: %2$s - %1$s</string>
+</resources>

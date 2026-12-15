@@ -44,7 +44,7 @@
             android:name=".InstallActivity"
             android:exported="false"
             android:label="@string/inst_title"
-            android:theme="@style/Andr36oidSetupTheme" />
+            android:theme="@style/andr36oidSetupTheme" />
 
         <!-- Injected into Settings > System (under Advanced). Off until BootReceiver finds
              the eMMC switched on and andr36oid started from the SD card, or from the eMMC
@@ -78,6 +78,12 @@
             <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".EntryRefreshReceiver" android:exported="true"
+            android:directBootAware="true" android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="org.andr36oid.gamecomfort.REFRESH_ENTRIES" />
             </intent-filter>
         </receiver>
     </application>

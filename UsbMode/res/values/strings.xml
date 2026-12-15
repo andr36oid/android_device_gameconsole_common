@@ -9,8 +9,8 @@
     <string name="flipper_missing">Install the R36S Flipper emulator build to use this entry</string>
 
     <string name="usb_mode_switch">Connect to a computer</string>
-    <string name="usb_mode_switch_on">The OTG port acts as a device for a computer</string>
-    <string name="usb_mode_switch_off">The OTG port powers accessories like pads, drives and network adapters</string>
+    <string name="usb_mode_switch_on">On: a computer plugged into the OTG port sees the console. Pads and drives don\'t work there now</string>
+    <string name="usb_mode_switch_off">Off: pads, drives and network adapters work on the OTG port. Turn on to plug in a computer</string>
 
     <string name="usb_mode_about">Turn this on to reach the console from a computer through the OTG port: file transfer (MTP) or photo transfer (PTP), and adb once USB debugging is on in Developer options.\n\nWhile it is on, accessories plugged into the OTG port don\'t work. The console always starts with it off, a restart switches the port back to accessories.\n\nSome consoles don\'t wire the port for this. If the computer sees nothing with a good data cable, the console can\'t do it.\n\nNever turn this on if your console has Wi-Fi built in, such as the R36XX. Those consoles use this same USB port for their Wi-Fi.\n\nNever use this while the console is charging from its other port. Unplug the charger first. If a charger is plugged in while this is on, the port switches back to accessories right away.</string>
 
@@ -25,7 +25,7 @@
     <string name="charging_refused">The console is charging. Never use this while the console is charging from its other port. Unplug the charger first.</string>
     <string name="usb_charging_title">Unplug the charger</string>
     <string name="usb_charging_body">The console can\'t charge and act as a USB device at the same time. A plugged-in charger forces the USB port back to accessories, so this won\'t start.\n\nUnplug the charger to continue. The console runs on its battery during the session.</string>
-    <string name="usb_charging_wait">Waiting for the charger to be unplugged…</string>
+    <string name="usb_charging_wait">Waiting for the charger to be unplugged</string>
     <string name="charging_toast">DO NOT DO THIS! Never charge and use USB client at the same time.</string>
     <string name="channel_on">USB Device Emulator</string>
     <string name="channel_alert">USB Device Emulator alerts</string>
@@ -49,7 +49,7 @@
     <string name="usb_mode_failed">Couldn\'t switch the USB port</string>
 
     <!-- Quick Settings tile -->
-    <string name="tile_label">USB mode (beta)</string>
+    <string name="tile_label">USB mode</string>
     <string name="tile_host">Accessories</string>
     <string name="tile_device">Computer</string>
 
@@ -82,7 +82,7 @@
     <string name="usb_drive_sharing">Sharing: %1$s with the computer</string>
     <string name="usb_drive_eject">Eject the drive on your computer before holding Start + Select to stop.</string>
     <string name="usb_drive_stop">Stop and give it back to Android</string>
-    <string name="usb_drive_working">Giving storage to the computer or back to Android…</string>
+    <string name="usb_drive_working">Giving storage to the computer or back to Android</string>
     <string name="usb_drive_failed">Couldn\'t share this storage. It may be busy or have been removed.</string>
     <string name="usb_drive_empty">No storage to share is present.</string>
     <string name="usb_drive_android_card">This card contains Android partitions.</string>
@@ -94,7 +94,7 @@
     <string name="usb_drive_image_empty">Put .iso or .img files in the isos folder at the top of EASYROMS.</string>
     <string name="usb_drive_image_unsupported">These disk images are in a format the console can\'t share directly. Convert them to a plain .img first: <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_drive_image_unavailable">EASYROMS must be mounted in Android to share a disc image.</string>
-    <string name="usb_drive_image_names">Use simple file names (A–Z, a–z, 0–9, spaces, dots, hyphens and underscores), up to 91 characters. Start with a letter or number and avoid two dots in a row.</string>
+    <string name="usb_drive_image_names">Use simple file names (A-Z, a-z, 0-9, spaces, dots, hyphens and underscores), up to 91 characters. Start with a letter or number and avoid two dots in a row.</string>
     <string name="usb_drive_image_cd">As CD/DVD</string>
     <string name="usb_drive_image_usb">As USB stick</string>
     <string name="usb_drive_image_cd_ro">CD/DVD is always read-only.</string>
@@ -115,11 +115,11 @@
     <string name="controller_about">Use the console as a USB gamepad for a computer.</string>
     <string name="controller_battery">The console runs on its battery during USB emulation. Unplug the other-port charger first.</string>
     <string name="controller_busy">Stop the current USB Device Emulator session first.</string>
-    <string name="controller_active">USB Device Emulator — %1$s</string>
+    <string name="controller_active">USB Device Emulator - %1$s</string>
     <string name="controller_exit">Hold Select + Start for 2 seconds to stop. Power also stops. Fn, or Select + L1, is Guide.</string>
     <string name="controller_connected">Connected</string>
     <string name="controller_disconnected">Not connected - plug in a USB data cable.</string>
-    <string name="controller_preparing">Preparing controller…</string>
+    <string name="controller_preparing">Preparing controller</string>
     <string name="controller_stopped">Controller stopped. Controls are back in Android.</string>
     <string name="controller_failed">USB Device Emulator could not start. Return to the emulator and try again.</string>
     <string name="controller_stop">Stop USB Device Emulator</string>
@@ -164,15 +164,15 @@
     <string name="usb_device_policy_unavailable">USB function validation is unavailable. Try again after restarting Settings.</string>
     <string name="usb_device_boot_hint">Restart the PC and press its boot-menu key (often F12, F11, Esc or F8) on the keyboard here.</string>
     <string name="usb_device_failed">USB Device Emulator could not start. The reason is shown below.</string>
-    <string name="usb_device_preparing">Preparing USB Device Emulator…</string>
-    <string name="usb_stage_validate">Checking the setup…</string>
-    <string name="usb_stage_save">Saving the current state…</string>
-    <string name="usb_stage_gate">Pausing Android\'s own USB…</string>
-    <string name="usb_stage_unbind">Releasing the USB port…</string>
-    <string name="usb_stage_configure">Building the USB device…</string>
-    <string name="usb_stage_controller">Starting the controller…</string>
-    <string name="usb_stage_role">Switching the port to device mode…</string>
-    <string name="usb_stage_bind">Connecting to the computer…</string>
+    <string name="usb_device_preparing">Preparing USB Device Emulator</string>
+    <string name="usb_stage_validate">Checking the setup</string>
+    <string name="usb_stage_save">Saving the current state</string>
+    <string name="usb_stage_gate">Pausing Android\'s own USB</string>
+    <string name="usb_stage_unbind">Releasing the USB port</string>
+    <string name="usb_stage_configure">Building the USB device</string>
+    <string name="usb_stage_controller">Starting the controller</string>
+    <string name="usb_stage_role">Switching the port to device mode</string>
+    <string name="usb_stage_bind">Connecting to the computer</string>
     <string name="usb_drive_iso_hint">Pick an ISO to boot or install from. Only optical images show here; plain USB drives live under the Drive use case.</string>
     <string name="usb_hint_next">Next</string>
     <string name="usb_hint_start">Start</string>
@@ -184,13 +184,13 @@
     <string name="usb_device_stop">Stop</string>
     <string name="usb_device_exit">Hold Select + Start for 2 seconds to stop. Power also stops while the display is on.</string>
     <string name="usb_device_dark">Turn off display</string>
-    <string name="usb_device_dark_hint">Turning the display off… Press Start + Select to cancel.</string>
+    <string name="usb_device_dark_hint">Turning the display off. Press Start + Select to cancel.</string>
     <string name="usb_device_wake">Press Start + Select to turn the display back on</string>
     <string name="usb_device_dark_shortcut">Select + R1: turn off display. Power also wakes it.</string>
     <string name="usb_device_route_keyboard">Keyboard screen · Select + L1: gamepad passthrough</string>
     <string name="usb_device_route_gamepad">Gamepad passthrough · Select + L1: keyboard screen</string>
     <string name="usb_device_battery">Battery: %1$d%%</string>
-    <string name="usb_device_low_battery">Battery: %1$d%% — low. The console runs on battery during this session.</string>
+    <string name="usb_device_low_battery">Battery: %1$d%% - low. The console runs on battery during this session.</string>
     <string name="usb_device_cd">CD: %1$s</string>
     <string name="usb_device_disk">Drive: %1$s</string>
     <string name="usb_device_controller_type">Controller type</string>
@@ -272,7 +272,7 @@
     <string name="usb_macro_duplicate">Duplicate</string>
     <string name="usb_macro_delete">Delete (keep at least one profile)</string>
     <string name="usb_macro_name">Profile name</string>
-    <string name="usb_macro_bad_name">Enter 1–60 characters without control characters.</string>
+    <string name="usb_macro_bad_name">Enter 1-60 characters without control characters.</string>
     <string name="usb_macro_streaming">Streaming</string>
     <string name="usb_macro_editing">Editing</string>
     <string name="usb_macro_media">Play/pause|Next track|Previous track|Volume up|Volume down|Mute</string>
@@ -284,7 +284,7 @@
     <string name="usb_link_guide">Trade and battle in Game Boy games over the wired network.\n\n1. On the first console choose this preset and Start. It is the USB device and network host, 192.168.36.1. Keep the second in Accessories/USB host mode; use a data cable and an OTG adapter on that side if needed. The second receives 192.168.36.2.\n\n2. Start RetroArch on both, with matching core versions and compatible games. Back up each save and use separate saves. For GB/GBC, the bundled Gambatte supports its own network link: Quick Menu → Core Options → GB Link, show link settings, choose Network Server on .1 and Network Client on .2; set the client server IP digits to 192.168.36.1 and use the same port. Restart content after changing options. Leave ordinary RetroArch netplay off for this core.\n\n3. For GBA, bundled gpSP uses RetroArch packet netplay. Set Core Options → Link Cable Connectivity to the appropriate cable mode (e.g. trading in Pokemon games) or wireless adapter mode on both; close and reload content. On .1 choose Netplay → Start Netplay Host; on .2 choose Connect to Netplay Host, 192.168.36.1, port 55435. Public announcement and relay are unnecessary.\n\nSameBoy and TGB Dual are not bundled; their local dual-game modes do not automatically link two separate saves over ordinary netplay. Bundled mGBA does not provide this path. Core/game compatibility varies. Choose the core and content in RetroArch; this page does not replace saves or edit its configuration.</string>
     <string name="usb_link_open">Open RetroArch</string>
     <string name="usb_stream_title">Moonlight over the cable</string>
-    <string name="usb_stream_guide">Stream PC games over the USB network instead of Wi-Fi. Moonlight is bundled with this ROM.\n\n1. Install and configure Sunshine on the PC (sunshine-stream.org), add your games and allow its streaming ports on this local network in the PC firewall.\n\n2. Start Network link here, then connect the PC as USB host. The console is 192.168.36.1; DHCP gives the PC 192.168.36.2 with no gateway or internet sharing. Use NCM on current systems, or Advanced → RNDIS on older Windows.\n\n3. Open Moonlight, add the host manually as 192.168.36.2 and pair using the PIN in Sunshine. If the PC uses another address, enter that address instead. Select a game; Moonlight sends the console’s own buttons to the PC. No USB controller function is needed.\n\nStart at 640×480, 60 fps, H.264 and 5–10 Mbps. Enable hardware decoding if available and reduce bitrate or frame rate if decoding lags. Turn Wi-Fi off for the first test to confirm the cable route. Keep the display on for streaming. Use the USB session notification to return here, or hold Select+Start to stop the link.</string>
+    <string name="usb_stream_guide">Stream PC games over the USB network instead of Wi-Fi. Moonlight is bundled with this ROM.\n\n1. Install and configure Sunshine on the PC (sunshine-stream.org), add your games and allow its streaming ports on this local network in the PC firewall.\n\n2. Start Network link here, then connect the PC as USB host. The console is 192.168.36.1; DHCP gives the PC 192.168.36.2 with no gateway or internet sharing. Use NCM on current systems, or Advanced → RNDIS on older Windows.\n\n3. Open Moonlight, add the host manually as 192.168.36.2 and pair using the PIN in Sunshine. If the PC uses another address, enter that address instead. Select a game; Moonlight sends the console’s own buttons to the PC. No USB controller function is needed.\n\nStart at 640×480, 60 fps, H.264 and 5-10 Mbps. Enable hardware decoding if available and reduce bitrate or frame rate if decoding lags. Turn Wi-Fi off for the first test to confirm the cable route. Keep the display on for streaming. Use the USB session notification to return here, or hold Select+Start to stop the link.</string>
     <string name="usb_stream_open">Open Moonlight</string>
     <string name="usb_device_connect_only">Connect only</string>
     <string name="usb_device_connect_only_summary">Start the wired network without opening an app.</string>
@@ -326,16 +326,16 @@
     <string name="usb_virtual_ext4">ext4: native Linux storage; Windows and most TVs cannot open it.</string>
     <string name="usb_virtual_allocation">On FAT or exFAT, space is written out instead of reserved instantly. Large images take longer; keep the console powered.</string>
     <string name="usb_virtual_bad_name">Start with a letter or number. Use only English letters, numbers, spaces, dots, hyphens or underscores, up to 87 characters. No consecutive dots or trailing space or dot.</string>
-    <string name="usb_virtual_bad_label">Use English letters, numbers, spaces, hyphens or underscores. FAT32 needs 1–11 characters and cannot start with a space; exFAT allows 15, NTFS 32 and ext4 16 characters.</string>
+    <string name="usb_virtual_bad_label">Use English letters, numbers, spaces, hyphens or underscores. FAT32 needs 1-11 characters and cannot start with a space; exFAT allows 15, NTFS 32 and ext4 16 characters.</string>
     <string name="usb_virtual_bad_size">Choose a whole number from 1 to 1024 GB that leaves at least 1 GB free on EASYROMS. Free space may have changed; refresh and try again.</string>
     <string name="usb_virtual_fat_limit">EASYROMS is formatted as FAT32, which cannot hold a single image of 4 GB or larger. Choose a smaller image or use an exFAT card.</string>
     <string name="usb_virtual_exists">That image name already exists. Choose another name.</string>
     <string name="usb_virtual_unavailable">Mount a writable EASYROMS card before creating, repairing or deleting images.</string>
     <string name="usb_virtual_working">Creating the disk image</string>
-    <string name="usb_virtual_allocate">Allocating space…</string>
-    <string name="usb_virtual_partition">Writing the partition table…</string>
-    <string name="usb_virtual_format">Formatting…</string>
-    <string name="usb_virtual_flush">Saving the disk image…</string>
+    <string name="usb_virtual_allocate">Allocating space</string>
+    <string name="usb_virtual_partition">Writing the partition table</string>
+    <string name="usb_virtual_format">Formatting</string>
+    <string name="usb_virtual_flush">Saving the disk image</string>
     <string name="usb_virtual_validate">Checking the image and free space</string>
     <string name="usb_virtual_done">Image operation completed</string>
     <string name="usb_virtual_cancelled">Image operation cancelled</string>
@@ -378,8 +378,8 @@
     <string name="usb_role_custom_summary">Pick USB functions and controller yourself.</string>
     <string name="usb_wizard_functions">USB functions</string>
     <string name="usb_wizard_controller_summary">Choose how your console appears as a game controller.</string>
-    <string name="usb_wizard_conflict">%1$s cannot combine with %2$s — pick one.</string>
-    <string name="usb_wizard_requires">%1$s requires %2$s — enable it first.</string>
+    <string name="usb_wizard_conflict">%1$s cannot combine with %2$s - pick one.</string>
+    <string name="usb_wizard_requires">%1$s requires %2$s - enable it first.</string>
     <string name="usb_wizard_review">Review and start</string>
     <string name="usb_wizard_review_summary">Your console will appear as: %1$s</string>
     <string name="usb_wizard_filesystem">Filesystem</string>
@@ -388,14 +388,14 @@
     <string name="usb_wizard_writable">Read and write</string>
     <string name="usb_wizard_unknown_filesystem">Unknown filesystem</string>
     <string name="usb_emulator_wifi_info">Wi-Fi on this USB port (%1$s) will disconnect during emulation. Reconnect the adapter or restart the console if needed afterward.</string>
-    <string name="usb_emulator_checking">Checking available options…</string>
+    <string name="usb_emulator_checking">Checking available options</string>
     <string name="usb_emulator_controller_hint">Your PC will see a gamepad. Open a game or controller settings to use it.</string>
     <string name="usb_emulator_input_hint">The console acts as a keyboard and mouse for your PC.</string>
     <string name="usb_emulator_keyboard_hint">The console acts as a keyboard for your PC.</string>
     <string name="usb_emulator_mouse_hint">The console acts as a mouse for your PC.</string>
     <string name="usb_emulator_drive_hint">Appears as a USB drive on the PC. Open it in your file manager.</string>
     <string name="usb_emulator_cd_hint">Your PC will see a read-only CD/DVD drive.</string>
-    <string name="usb_emulator_preparing_storage">Preparing the selected drive… Apps using it may need time to close.</string>
+    <string name="usb_emulator_preparing_storage">Preparing the selected drive. Apps using it may need time to close.</string>
     <string name="usb_emulator_session_hint">Select + R1 turns the display off. Press Start + Select to wake it; hold for 2 seconds to stop. Power also wakes the display.</string>
     <string name="usb_emulator_cable_prompt">Plug the USB-C cable into the computer now.</string>
     <string name="usb_emulator_cable_hint">If the computer doesn\'t detect it, flip the USB-C plug the other way round. If it keeps failing, reboot the console and try again.</string>
@@ -403,11 +403,11 @@
     <string name="usb_image_change_label">Change volume label</string>
     <string name="usb_image_create_only">Create the file without connecting to the computer.</string>
     <string name="usb_image_create_use">Create and use</string>
-    <string name="usb_image_finding">Finding the new disk image…</string>
+    <string name="usb_image_finding">Finding the new disk image</string>
     <string name="usb_image_size_clamped">Size adjusted to the available space: %1$s GB.</string>
     <string name="usb_emulator_start_app">Start the USB network link and open the app.</string>
-    <string name="usb_emulator_preparing_easyroms">Preparing EASYROMS… Apps using it may need time to close.</string>
-    <string name="usb_emulator_stopping">Stopping USB Device Emulator…</string>
+    <string name="usb_emulator_preparing_easyroms">Preparing EASYROMS. Apps using it may need time to close.</string>
+    <string name="usb_emulator_stopping">Stopping USB Device Emulator</string>
     <string name="usb_emulator_stop_wait">Waiting for storage to finish closing and return to Android.</string>
     <!-- TODO translate -->
     <string name="usb_functions_title">USB functions</string>

@@ -80,7 +80,7 @@
     <string name="tile_label">Overclock da CPU</string>
     <string name="tile_off">Desativado</string>
     <string name="gpu_tile_label">Overclock da GPU</string>
-    <string name="ram_tile_label">Overclock da memória</string>
+    <string name="ram_tile_label">Clock da RAM</string>
     <string name="tile_added_gpu">Bloco rápido de overclock da GPU adicionado à aba de notificações</string>
     <string name="tile_added_ram">Bloco rápido de overclock da memória adicionado à aba de notificações</string>
     <string name="profile_about_performance">Emulação mais fluida. A CPU nunca fica abaixo de <xliff:g id="cpu">%1$s</xliff:g>, os gráficos funcionam a <xliff:g id="gpu">%2$d</xliff:g> MHz e a memória está sempre na velocidade máxima. Para jogos PS1, N64 e PSP. A bateria acaba mais rápido.</string>
@@ -102,7 +102,7 @@
     <string name="game_turbo_title">Game Turbo (clocks máximos durante os jogos)</string>
     <string name="game_turbo_summary">Enquanto um jogo estiver em primeiro plano, mantém os clocks padrão da CPU (1296 MHz), GPU (520 MHz) e memória. Usa mais bateria durante os jogos. Depois restaura os limites anteriores e os governadores normais. Os perfis específicos de cada app têm prioridade. Não ativa overclock.</string>
     <string name="game_affinity_title">Fixar o jogo em núcleos dedicados</string>
-    <string name="game_affinity_summary">Experimental: mantém o RetroArch ou PPSSPP nos núcleos 2–3 e o trabalho em segundo plano e algumas interrupções do dispositivo em 0–1, restaurando tudo depois. Os quatro núcleos são idênticos; qualquer ganho vem da menor disputa e é incerto.</string>
+    <string name="game_affinity_summary">Experimental: mantém o RetroArch ou PPSSPP nos núcleos 2-3 e o trabalho em segundo plano e algumas interrupções do dispositivo em 0-1, restaurando tudo depois. Os quatro núcleos são idênticos; qualquer ganho vem da menor disputa e é incerto.</string>
     <string name="perf_subtitle">Como o console executa os jogos</string>
     <string name="perf_hint">PS1, N64 e PSP funcionam melhor em Desempenho.</string>
     <string name="perf_mode_saver_tag">Bateria mais duradoura. Ótimo para jogos de 8 e 16 bits.</string>

@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions">已到达 <xliff:g id="done">%1$d</xliff:g>/4 个方向</string>
     <string name="cal_directions_done">所有方向都已到达</string>
-    <string name="cal_measuring">正在测量中心位置，请勿触碰摇杆…</string>
+    <string name="cal_measuring">正在测量中心位置，请勿触碰摇杆</string>
     <string name="cal_saved">已保存。游戏和应用现在使用新的校准。</string>
     <string name="cal_not_applied">已保存，但驱动未采用。请重启掌机后再检查。</string>
     <string name="cal_left_short">左摇杆没有在每个方向都推到边缘。请继续转圈，然后松开并按 A。</string>

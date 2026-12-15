@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_apps_title">ئورنىتىلىدىغان ئەپلەر</string>
+    <string name="setup_apps_body">بۇ ئەپلەر andr36oid بىلەن بىللە كېلىدۇ ۋە بىۋاسىتە كارتىدىن ئورنىتىلىدۇ. تور كېرەك ئەمەس. كېرەكسىزلىرىنىڭ بەلگىسىنى ئېلىۋېتىڭ.</string>
+    <string name="setup_apps_all">ھەممىسى / ھېچقايسىسى</string>
+    <string name="setup_apps_next">ئورنات</string>
+    <string name="setup_apps_space">بۇ ئەپلەر ھازىر SD كارتىڭىزدا 2 GB ئورۇن ئىگىلەيدۇ. ئورنىتىپ بولغاندىن كېيىن، كېيىنكى قوزغىلىشتا بۇ بوشلۇق Android قا قايتۇرۇلىدۇ ۋە تاللانمىغان ئەپلەر كارتىدىن ئۆچۈرۈلىدۇ. شۇڭا كېرەكلىكلىرىنى ھازىر تاللاڭ.</string>
+    <string name="setup_apps_by">ئىشلىگۈچى: %1$s</string>
+</resources>

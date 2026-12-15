@@ -2,9 +2,30 @@
 
 on post-fs-data
     mkdir /data/misc/andr36oid-ktprofiles 0770 system system
+    # The GPU's governor looks at the load every 30 ms instead of the kernel's 100, so the
+    # graphics chip reaches full speed sooner when a scene turns busy. Written before the
+    # helper notes the defaults, so this is the default of Kernel Tweaks' "Graphics speed
+    # check".
+    write /sys/class/devfreq/ff400000.gpu/polling_interval 30
 
-# note the defaults and apply the saved tweaks as soon as they are loaded
-on property:ro.persistent_properties.ready=true
+# This event runs after persistent properties load and before zygote-start.
+# Set fail-safe values first; a missing/hung helper leaves both switches OFF.
+# Settle only boot protection and the two framework flags synchronously, then
+# do the slow kernel/BOOT-file work asynchronously.
+# A persist property is written to the card with a flush on every setprop, changed or not
+# (0.09 to 0.17 s each on the Ultra): reset the two only when they are not already off.
+# Unset (first start) reads as off in the framework, and the helper below writes it once.
+on load_persist_props_action && property:persist.andr36oid.mem.compaction=true
+    setprop persist.andr36oid.mem.compaction false
+
+on load_persist_props_action && property:persist.andr36oid.mem.freezer=true
+    setprop persist.andr36oid.mem.freezer false
+
+on load_persist_props_action
+    setprop sys.andr36oid.ktb.mem_compaction false
+    setprop sys.andr36oid.ktb.mem_freezer false
+    setprop sys.andr36oid.kt.framework_gated 1
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 2 -- /system/bin/sh /system/etc/andr36oid-ktweaks.sh framework-gate
     start andr36oid-ktweaks-boot
 
 # Wi-Fi HAL loads RK915 after persistent properties, and may reload it later.
@@ -12,8 +33,19 @@ on property:ro.persistent_properties.ready=true
 on property:wlan.driver.status=ok && property:sys.andr36oid.kt.ready=1
     start andr36oid-ktweaks
 
+# Kernel Tweaks > Draw the interface with Vulkan. init runs this between loading the
+# saved properties and starting zygote, so every app of this start draws the chosen way.
+# Only on images that have the Vulkan driver (ro.hardware.vulkan is theirs alone).
+on load_bpf_programs && property:persist.andr36oid.ui_vulkan=1 && property:ro.hardware.vulkan=rk3326
+    setprop debug.hwui.renderer skiavk
+
+# Two starts in a row didn't finish (see the boot protection in andr36oid-ktweaks.sh,
+# which then pauses the tweaks and switches this one off): draw with OpenGL already now.
+on load_bpf_programs && property:persist.andr36oid.kt.paused=crash
+    setprop debug.hwui.renderer skiagl
+
 # the start finished: the boot protection starts counting again
-on property:sys.boot_completed=1
+on property:sys.andr36oid.boot_success=1
     setprop persist.andr36oid.kt.tries 0
 
 service andr36oid-ktweaks-boot /system/bin/sh /system/etc/andr36oid-ktweaks.sh boot
@@ -21,6 +53,8 @@ service andr36oid-ktweaks-boot /system/bin/sh /system/etc/andr36oid-ktweaks.sh b
     group root system
     disabled
     oneshot
+    priority 10
+    ioprio be 7
 
 # started by the app with ctl.start after a change
 service andr36oid-ktweaks /system/bin/sh /system/etc/andr36oid-ktweaks.sh apply
@@ -28,6 +62,8 @@ service andr36oid-ktweaks /system/bin/sh /system/etc/andr36oid-ktweaks.sh apply
     group root system
     disabled
     oneshot
+    priority 10
+    ioprio be 7
 
 # Copies profile files between the app and BOOT, EASYROMS or Download.
 service andr36oid-ktprofiles /system/bin/sh /system/etc/andr36oid-ktweaks.sh profiles

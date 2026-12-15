@@ -11,7 +11,7 @@
 
     <string name="save_title">Raporu kaydet</string>
     <string name="save_summary">EASYROMS\'ta andr36oid-reports klasörüne kaydedilir</string>
-    <string name="save_running">%1$s kaydediliyor (adım %2$d / %3$d)…</string>
+    <string name="save_running">%1$s kaydediliyor (adım %2$d / %3$d)</string>
     <string name="save_done">Kaydedildi: %1$s</string>
     <string name="save_done_toast">Rapor kaydedildi: %1$s</string>
     <string name="save_failed">Kaydedilmedi. %1$s</string>
@@ -40,4 +40,30 @@
     <string name="crash_title">Konsol bir hatadan sonra yeniden başladı</string>
     <string name="crash_text">Günlükler hâlâ duruyorken şimdi bir sorun raporu kaydedin ve ne olduğunu anlatan bir açıklamayla gönderin.</string>
     <string name="crash_action">Raporu kaydet</string>
+    <string name="qr_title">QR kod olarak göster</string>
+    <string name="qr_summary">Telefon kamerası için en önemli bilgiler: sürüm, konsol ve son çökme</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">Son çökmeler</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">Çökme kayıtları, dökümler ve günlük parçaları</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">Son yedi günde kayıtlı çökme yok.</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">Bu çökme kaydı artık mevcut değil.</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">QR kodu göster</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">Açılış süresi</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">İlk açılış ölçümü bekleniyor.</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s, %2$.1f saniyede açıldı.</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s, %2$.1f saniyede açıldı. Son medyan: %3$.1f saniye.</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">Yavaş açılış. %1$s, %2$.1f saniye sürdü. Son medyan: %3$.1f saniye.</string>
 </resources>

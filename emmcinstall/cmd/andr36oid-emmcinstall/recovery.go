@@ -22,6 +22,12 @@ func recovery(cfg *emmc.Config, args []string, out io.Writer) error {
 		switch args[0] {
 		case "inspect":
 			result, err = cfg.InspectRecovery(args[1:])
+		case "retry-datacard":
+			if len(args) != 2 {
+				err = syscall.EINVAL
+				break
+			}
+			err = cfg.RetryDataCard(args[1])
 		case "restore":
 			if len(args) != 3 {
 				err = syscall.EINVAL

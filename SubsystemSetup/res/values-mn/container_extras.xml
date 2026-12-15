@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Асаах бүрд асуух</string>
+    <string name="cth_android_kept">Android үргэлжлүүлэн ажилласан.</string>
+    <string name="cth_trigger_adb">adb-ээр</string>
+    <string name="cth_background_stopped">Зогсоох</string>
+    <string name="cth_system_exit">систем дууссан</string>
+    <string name="ct_openwrt_web">Веб интерфэйсийг нээх</string>
+    <string name="ct_no_browser">Хөтөч суулгаагүй байна.</string>
+    <string name="ct_boot_menu_failed">Өмнөх асаалтаар цэс гарсангүй. Хадгалсан сонголтыг ашигласан.</string>
+    <string name="ct_boot_menu_setup">Эхлээд Android-ын тохиргоог дуусгана уу.</string>
+    <string name="ct_boot_menu_android_once">Шинэчилсний дараа Android-ыг нэг удаа асаана уу.</string>
+    <string name="ct_boot_menu_parental">Эцэг эхийн хяналтыг шалгахын тулд Android асах ёстой.</string>
+    <string name="ct_boot_menu_storage">Өмнөх асаалтаар хадгалах санг шалгах шаардлагатай байсан.</string>
+</resources>

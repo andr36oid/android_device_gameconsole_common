@@ -1,0 +1,51 @@
+# Copy this new file to system/etc/init only during source-owner integration.
+service andr36oid-background /system/bin/sh /system/bin/andr36oid-container-init.sh serve
+    class core
+    user root
+    group root system mount inet net_raw
+    seclabel u:r:shell:s0
+    disabled
+    restart_period 5
+
+service andr36oid-background-net /system/bin/sh /system/bin/andr36oid-container-init.sh net-refresh
+    class core
+    user root
+    group root system mount inet net_raw
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+    priority 10
+    ioprio be 7
+
+on post-fs-data
+    mkdir /data/misc/andr36oid-containers 0755 root root
+    mkdir /data/misc/andr36oid-subsystem/container-leases 0700 root root
+    rm /data/misc/andr36oid-containers/draining
+    start andr36oid-background
+
+on property:init.svc.netd=running
+    start andr36oid-background-net
+
+on shutdown
+    exec - root root system mount inet net_raw -- /system/bin/andr36oid-guest --bounded-exec 30 -- /system/bin/sh /system/bin/andr36oid-container-init.sh drain
+    stop andr36oid-background
+
+service andr36oid-background-catalog /system/bin/sh /system/etc/andr36oid-subsystem.sh background-boot
+    class core
+    user root
+    group root system mount inet net_raw
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+    priority 19
+    ioprio idle 7
+
+on property:sys.boot_completed=1
+    start andr36oid-background-catalog
+
+on property:sys.andr36oid.easyroms.ready=1 && property:sys.boot_completed=1
+    start andr36oid-background-catalog
+
+# A permanent unsupported layout is disabled, not retried every five seconds.
+on property:sys.andr36oid.containers.unavailable=1
+    stop andr36oid-background

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">Experimentell</string>
+    <string name="kt_experimental_summary">Zum Testen. Standardmäßig aus. Sag uns, was dir auffällt.</string>
+    <string name="kt_exact_fps">Exakter Bildzähler</string>
+    <string name="kt_exact_fps_summary">Das Leistungs-Overlay zählt jedes angezeigte Bild des Spiels, statt die Bildrate zu schätzen.</string>
+    <string name="kt_mem_compaction">Speicher von Hintergrund-Apps komprimieren</string>
+    <string name="kt_mem_compaction_summary">Schafft Speicher fürs laufende Spiel. Braucht den 5.10-Kernel.</string>
+    <string name="kt_mem_freezer">Hintergrund-Apps einfrieren</string>
+    <string name="kt_mem_freezer_summary">Hintergrund-Apps bekommen erst wieder Rechenzeit, wenn du zu ihnen wechselst. Braucht den 5.10-Kernel.</string>
+    <string name="kt_tether_phone_mac">USB-Tethering für manche Handys reparieren</string>
+    <string name="kt_tether_phone_mac_what">Nutzt die Netzwerkadresse, die das Handy für die Konsole auswählt, statt einer zufälligen.</string>
+    <string name="kt_tether_phone_mac_why">Für Handys, bei denen USB-Tethering zwar verbindet, aber keine Seite lädt. Lass es aus, wenn Tethering funktioniert. Zieh das Handy nach der Änderung ab und steck es wieder an.</string>
+    <string name="kt_wireless_display">Drahtloses Display</string>
+    <string name="kt_wireless_display_summary">Überträgt den Konsolenbildschirm per Wi-Fi Direct. Braucht mehr Speicher und wirkt erst nach einem Neustart.</string>
+    <string name="kt_wireless_display_unsupported">Dieser WLAN-Adapter meldet keine Unterstützung für Wi-Fi Direct.</string>
+</resources>

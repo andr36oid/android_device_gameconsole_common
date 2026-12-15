@@ -1,14 +1,16 @@
-# D-PAD Player, a music player made for phones with a D-pad, from the project's own GitHub
-# release (signed by the project; F-Droid doesn't have it). sha256 from the release's
-# asset digest. Takes the place of LineageOS's Eleven (Android.mk).
+# D-PAD Player, a music player made for phones with a D-pad: our own build from
+# github.com/andr36oid/D-PAD-Player (branch andr36oid, upstream v0.9.6 plus opening music
+# files from a file manager, and the andr36oid look: system accent on true black, the button
+# hints, a landscape player for 640x480). Not downloaded: build the release from the fork and copy the
+# APK here. Takes the place of LineageOS's Eleven (Android.mk).
 name=DPadPlayer
-package=com.example.dpadplayer
-version_code=15
-version_name=0.9.6
+package=org.andr36oid.dpadplayer
+version_code=16
+version_name=0.9.6-andr36oid.2
 spdx=MIT
-sha256=6c337f3aa71ed64803f91915452777de1893349deff8075e139cc18c1f1eff71
-apk_url=https://github.com/jbriones95/D-PAD-Player/releases/download/v0.9.6/dpadmp3.apk
-source_url=https://github.com/jbriones95/D-PAD-Player/tree/v0.9.6
+sha256=67d1fa07432b36fa0538b2f8b54b108d30b9919e77c318cd59d5928e0ec1fe5b
+apk_url=https://github.com/andr36oid/D-PAD-Player
+source_url=https://github.com/andr36oid/D-PAD-Player/tree/andr36oid
 license_url=https://raw.githubusercontent.com/jbriones95/D-PAD-Player/v0.9.6/LICENSE
-published_by=its developer (GitHub release v0.9.6)
-modified=the app is named Music instead of DPAD Music and DPad Player (rename.py on github.com/andr36oid/android_device_gameconsole_common, foss-apps/DPadPlayer), and signed with the ROM's key
+published_by=andr36oid, from the D-PAD Player project's source
+modified=built from our fork so that it opens music files from a file manager (audio/* and the common file endings) and plays them; the app is named Music instead of DPAD Music and DPad Player (rename.py on github.com/andr36oid/android_device_gameconsole_common, foss-apps/DPadPlayer), and signed with the ROM's key

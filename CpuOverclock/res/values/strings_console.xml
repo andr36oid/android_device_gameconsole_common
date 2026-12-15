@@ -1,0 +1,15 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_cpu">CPU clock</string>
+ <string name="cx_gpu">GPU clock</string>
+ <string name="cx_ram">RAM clock</string>
+ <string name="cx_uv">Undervolt</string>
+ <string name="cx_apps">App profiles</string>
+ <string name="cx_boost">Overclock enabled</string>
+ <string name="cx_speed">Overclock speed</string>
+ <string name="cx_app_count">%1$d custom profiles</string>
+<plurals name="cx_app_count"><item quantity="one">%d custom profile</item><item quantity="other">%d custom profiles</item></plurals>
+ <plurals name="cx_app_count_short"><item quantity="one">%d app</item><item quantity="other">%d apps</item></plurals>
+</resources>

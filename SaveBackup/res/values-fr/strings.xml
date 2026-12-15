@@ -26,15 +26,15 @@
     <string name="where_usb">clé USB</string>
 
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Démarrage…</string>
-    <string name="step_scan">Recherche des fichiers de sauvegarde…</string>
+    <string name="step_start">Démarrage</string>
+    <string name="step_scan">Recherche des fichiers de sauvegarde</string>
     <!-- %1$d: file number, %2$d: all files -->
-    <string name="step_backup">Copie du fichier %1$d sur %2$d…</string>
-    <string name="step_backup_plain">Copie…</string>
-    <string name="step_copy">Copie vers les autres emplacements…</string>
-    <string name="step_list">Lecture des copies…</string>
-    <string name="step_plan">Comparaison avec les sauvegardes de la console…</string>
-    <string name="step_restore">Restauration…</string>
+    <string name="step_backup">Copie du fichier %1$d sur %2$d</string>
+    <string name="step_backup_plain">Copie</string>
+    <string name="step_copy">Copie vers les autres emplacements</string>
+    <string name="step_list">Lecture des copies</string>
+    <string name="step_plan">Comparaison avec les sauvegardes de la console</string>
+    <string name="step_restore">Restauration</string>
 
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">Copié : %1$s</string>
@@ -152,4 +152,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Réglages</string>
+    <string name="settings_backup">Sauvegarder les réglages</string>
+    <string name="settings_backup_sub">Lanceur, animaux, boutons, apparence, RetroArch et PPSSPP, dans un seul fichier sur EASYROMS. Sans mots de passe, horloges ni réglages d\'écran.</string>
+    <string name="settings_restore">Restaurer les réglages</string>
+    <string name="settings_restore_sub">Depuis le fichier sur EASYROMS, ou depuis un fichier venant d\'une autre console</string>
+    <string name="settings_restore_ask">Les réglages de cette console seront remplacés par ceux d\'EASYROMS, puis elle redémarrera. Les sauvegardes de jeux restent telles quelles.</string>
+    <string name="settings_saved">Réglages sauvegardés sur EASYROMS</string>
+    <string name="settings_none">Aucune sauvegarde des réglages sur EASYROMS</string>
+    <string name="settings_failed">Échec. EASYROMS est-il bien là, avec un peu de place libre ?</string>
 </resources>

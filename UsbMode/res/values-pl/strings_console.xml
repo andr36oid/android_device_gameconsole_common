@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_mode">Tryb USB</string>
+    <string name="cx_device">Komputer</string>
+    <string name="cx_host">Akcesoria</string>
+    <string name="cx_drive">Dysk wirtualny</string>
+    <string name="cx_pad">Kontroler USB</string>
+    <string name="cx_input">Klawiatura i mysz</string>
+    <string name="cx_sharing">Udostępnianie trwa</string>
+    <string name="cx_not_sharing">Brak udostępniania</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Pytaj przy każdym starcie</string>
+    <string name="cth_android_kept">Android działał dalej.</string>
+    <string name="cth_trigger_adb">z adb</string>
+    <string name="cth_background_stopped">zatrzymanie</string>
+    <string name="cth_system_exit">zakończenie pracy systemu</string>
+    <string name="ct_openwrt_web">Otwórz interfejs WWW</string>
+    <string name="ct_no_browser">Nie ma zainstalowanej przeglądarki.</string>
+    <string name="ct_boot_menu_failed">Przy ostatnim starcie nie udało się pokazać menu. Użyto zapisanego wyboru.</string>
+    <string name="ct_boot_menu_setup">Najpierw dokończ konfigurację Androida.</string>
+    <string name="ct_boot_menu_android_once">Po aktualizacji uruchom Androida przynajmniej raz.</string>
+    <string name="ct_boot_menu_parental">Android musi się uruchomić, aby sprawdzić kontrolę rodzicielską.</string>
+    <string name="ct_boot_menu_storage">Przy ostatnim starcie pamięć wymagała sprawdzenia.</string>
+</resources>

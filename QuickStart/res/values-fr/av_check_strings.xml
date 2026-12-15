@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nActivé</string>
     <string name="av_chip_off">%1$s\nDésactivé</string>
     <string name="av_sound_title">Test audio</string>
-    <string name="av_sound_body">Une courte mélodie est jouée en boucle. Entends-tu la musique ?</string>
-    <string name="av_sound_playing">La musique est en cours de lecture…</string>
-    <string name="av_sound_opt_speaker">Oui – par le haut-parleur</string>
-    <string name="av_sound_opt_hp">Oui – dans le casque (branche-le)</string>
+    <string name="av_sound_opt_speaker">Oui - par le haut-parleur</string>
+    <string name="av_sound_opt_hp">Oui - dans le casque (branche-le)</string>
     <string name="av_sound_opt_none">Aucun son</string>
     <string name="av_sound_skip">Ignorer ce test</string>
     <string name="av_sound_replay_hint">Y rejoue la mélodie</string>
-    <string name="av_sound_speaker_ok">Super – le son fonctionne.</string>
+    <string name="av_sound_speaker_ok">Super - le son fonctionne.</string>
     <string name="av_sound_hp_prompt">Branche ton casque. Choisis \"Je l\'entends\" dès que la musique passe dans le casque.</string>
     <string name="av_sound_hp_hear">Je l\'entends</string>
     <string name="av_sound_hp_still">Toujours aucun son</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Oui, je l\'entends</string>
     <string name="av_sound_hear_no">Toujours rien</string>
     <string name="av_sound_left_default">Son conservé avec ses paramètres par défaut. Tu peux le modifier plus tard dans Paramètres › Système › Ajustements du noyau.</string>
+    <string name="av_sound_body">Une courte mélodie permet de tester le haut-parleur et la prise casque. À vous de lancer la lecture.</string>
+    <string name="av_sound_playing">Mélodie en cours. Vous l\'entendez ?</string>
+    <string name="av_sound_ready">Tout est prêt.</string>
+    <string name="av_sound_play">Lancer la mélodie</string>
+    <string name="av_sound_play_again">Rejouer la mélodie</string>
 </resources>

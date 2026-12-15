@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="andr36oid_hint_select">Сонгох</string>
+    <string name="andr36oid_hint_back">Буцах</string>
+    <string name="andr36oid_hint_close">Хаах</string>
+    <string name="andr36oid_hint_scroll">Гүйлгэх</string>
+</resources>

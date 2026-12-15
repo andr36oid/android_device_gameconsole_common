@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="action_labels">
+        <item>ئادەتتىكى كۇنۇپكا</item>
+        <item>ھېچ ئىش</item>
+        <item>سول چېكىش</item>
+        <item>ئوڭ چېكىش</item>
+        <item>ئوتتۇرا چېكىش</item>
+        <item>قايت</item>
+        <item>ئالدىغا</item>
+        <item>كۆرسەتكۈچ كۆرۈنسە سول چېكىدۇ، بولمىسا ئادەتتىكى كۇنۇپكا</item>
+        <item>ئىنچىكە كونترول: بېسىپ تۇرغاندا كۆرسەتكۈچ ئاستىلايدۇ</item>
+        <item>سىيرىش: بېسىپ تۇرغاندا كۆرسەتكۈچ تاياقچىسى بەتنى سىيرىيدۇ</item>
+    </string-array>
+    <string-array name="toggle_ms_labels">
+        <item>0.5 سېكۇنت</item>
+        <item>0.75 سېكۇنت</item>
+        <item>1 سېكۇنت</item>
+        <item>1.5 سېكۇنت</item>
+        <item>2 سېكۇنت</item>
+        <item>3 سېكۇنت</item>
+        <item>5 سېكۇنت</item>
+        <item>10 سېكۇنت</item>
+    </string-array>
+    <string-array name="speed_labels">
+        <item>25%</item>
+        <item>40%</item>
+        <item>60%</item>
+        <item>80%</item>
+        <item>100% (كۆڭۈلدىكى)</item>
+        <item>125%</item>
+        <item>150%</item>
+        <item>200%</item>
+        <item>250%</item>
+        <item>300%</item>
+    </string-array>
+    <string-array name="curve_labels">
+        <item>تاقاق (سىزىقلىق)</item>
+        <item>تۆۋەن</item>
+        <item>ئوتتۇرا (كۆڭۈلدىكى)</item>
+        <item>يۇقىرى</item>
+        <item>بەك يۇقىرى</item>
+    </string-array>
+    <string-array name="deadzone_labels">
+        <item>4%</item>
+        <item>6%</item>
+        <item>8%</item>
+        <item>10% (كۆڭۈلدىكى)</item>
+        <item>12%</item>
+        <item>15%</item>
+        <item>20%</item>
+        <item>25%</item>
+    </string-array>
+    <string-array name="precision_labels">
+        <item>15%</item>
+        <item>25%</item>
+        <item>35% (كۆڭۈلدىكى)</item>
+        <item>50%</item>
+        <item>70%</item>
+    </string-array>
+    <string-array name="scroll_speed_labels">
+        <item>25%</item>
+        <item>50%</item>
+        <item>75%</item>
+        <item>100% (كۆڭۈلدىكى)</item>
+        <item>150%</item>
+        <item>200%</item>
+        <item>300%</item>
+    </string-array>
+</resources>

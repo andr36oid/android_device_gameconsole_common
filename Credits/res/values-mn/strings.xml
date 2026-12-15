@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="credits_title">Хувь нэмэр оруулсан хүмүүс</string>
+    <string name="credits_tagline">RK3326-д зориулсан Android 11</string>
+    <string name="credits_team">Баг</string>
+    <string name="credits_role_port">Анх зөөж тохируулсан</string>
+    <string name="credits_role_ux">Хэрэглэгчийн туршлага &amp; төхөөрөмжийн дэмжлэг</string>
+    <string name="credits_role_clones">Хуулбар консолын дэмжлэг</string>
+    <string name="credits_role_legend">Тойм, санал хүсэлт, жинхэнэ домог</string>
+    <string name="credits_role_beta">Туршилтын хувилбарын санал хүсэлт</string>
+    <string name="credits_on_youtube">YouTube дээр</string>
+    <string name="credits_based_on">Өмнөх ажлыг ашигласан</string>
+    <string name="credits_djparentx">dArkOSen-ийн Linux 5.10 цөм</string>
+    <string name="credits_lineageos">Чөлөөт, нээлттэй эхтэй Android ROM</string>
+    <string name="credits_android">Google бүтээсэн</string>
+    <string name="credits_bfi">Хар кадр оруулах, PakoVM</string>
+    <string name="credits_r36tuner">GPU, санах ойн давтамж нэмэх, zenmode-adri</string>
+    <string name="credits_dpadplayer">Music апп, jbriones95</string>
+    <string name="credits_yabasanshiro">Saturn эмулятор, pirry ба devMiyax</string>
+    <string name="credits_azahar">3DS эмулятор, Azahar баг, Citra-гийн залгамжлагч</string>
+    <string name="credits_pocketnative">3DS тоглоомыг консолд зориулан дахин хөрвүүлж шууд ажиллуулдаг, whovian64</string>
+    <string name="credits_deadstation">PPSSPP дээр суурилсан PSP эмулятор, tyrannotorus</string>
+    <string name="credits_deadcast">Flycast дээр суурилсан Dreamcast эмулятор, tyrannotorus</string>
+    <string name="credits_gammaos">Санаа, урам зориг, TheGammaSqueeze</string>
+    <string name="credits_fpsmeter">Дэлгэц дээрх үзүүлэлтэд тоглоомын FPS тооцох арга, rdevz-ph</string>
+    <string name="credits_example_music">Жишээ хөгжим</string>
+    <string name="credits_now_playing">Тоглож байна: %1$s, %2$s</string>
+</resources>

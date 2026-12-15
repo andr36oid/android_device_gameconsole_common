@@ -80,7 +80,7 @@ func samePlan(got, want []Part) bool {
 	}
 	for i := range got {
 		g, w := got[i], want[i]
-		if g.Num != w.Num || g.Name != w.Name || g.Type != w.Type || g.First != w.First || g.Last != w.Last {
+		if g.Num != w.Num || !(g.Name == w.Name || (isCardPartition(g.Name) && isCardPartition(w.Name)) || (isCardPartition(g.Name) && w.Name == "userdata") || (g.Name == "userdata" && isCardPartition(w.Name))) || g.Type != w.Type || g.First != w.First || g.Last != w.Last {
 			return false
 		}
 	}

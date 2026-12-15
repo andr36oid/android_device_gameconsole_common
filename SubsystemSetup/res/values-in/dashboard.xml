@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">Tampilkan EmulationStation di daftar aplikasi</string>
   <string name="asl_advanced">Pengaturan Linux lanjutan</string>
   <string name="asl_shared">Gim dan simpanan di EASYROMS dibagikan dengan Android. Perubahan sistem disimpan secara internal. Ukuran berkas asli dan EROFS ditampilkan terpisah.</string>
-  <string name="asl_info">Citra: %1$s\nLokasi: %2$s\nAsli: %3$s · EROFS: %4$s\nPerubahan sistem: %5$s\nVersi: %6$s</string>
-  <string name="asl_working">Memproses… Anda dapat meninggalkan halaman ini dan kembali untuk melihat kemajuan.</string>
+  <string name="asl_info">Citra: %1$s\nLokasi: %2$s\nAsli: %3$s - EROFS: %4$s\nPerubahan sistem: %5$s\nVersi: %6$s</string>
+  <string name="asl_working">Memproses. Anda dapat meninggalkan halaman ini dan kembali untuk melihat kemajuan.</string>
   <string name="asl_failed">Operasi gagal. Buka Status dan log boot terakhir untuk detailnya.</string>
   <string name="asl_sync">Sinkronkan dengan Android</string>
   <string name="asl_mute">Bisukan audio Linux</string>
   <string name="asl_hotkeys">Pintasan keluar sistem</string>
+  <string name="asl_confirm_a">Konfirmasi dengan A, seperti di Android</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">Tahan Select + Start untuk keluar dari gim. Terus tahan selama delapan detik untuk kembali ke Android jika macet. Tahan Fn + Start selama dua detik untuk kembali ke Android.</string>
   <string name="asl_ready">Siap</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">Kontrol bawaan memerlukan kernel andr36oid dengan mode tamu yang sesuai. Citra Linux umum mempertahankan antarmuka input normalnya.</string>
   <string name="asl_empty">Tidak ada citra yang tersedia</string>
   <string name="asl_launch_confirm">Simpan pekerjaan Android Anda. Linux akan mengambil alih layar; keluar dari Linux akan kembali ke Android.</string>
-  <string name="asl_op_progress">%1$s · %2$s ditulis · %3$s detik</string>
+  <string name="asl_op_progress">%1$s - %2$s ditulis - %3$s detik</string>
   <string name="asl_sync_favorite">Favorit</string>
   <string name="asl_sync_playcount">Jumlah bermain</string>
   <string name="asl_sync_lastplayed">Terakhir dimainkan</string>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="usb_check_title">USB төхөөрөмж</string>
+    <string name="usb_check_summary">Юу залгаатай, ажиллаж байгаа эсэх</string>
+    <string name="usb_check_link_summary">OTG портод юу залгаатай, ажиллаж байгаа эсэхийг харах</string>
+    <string name="usb_check_plugged_in">Одоо залгаатай</string>
+    <string name="usb_check_none">Юу ч залгаагүй</string>
+    <string name="usb_check_none_summary">Төхөөрөмжийг OTG портод адаптер эсвэл салаалагчаар залгана уу. Энэ хуудас өөрөө шинэчлэгдэнэ.</string>
+    <string name="usb_check_port_device">OTG порт компьютерт холбох USB горимтой байна. Буцааж солих хүртэл дагалдах төхөөрөмж ажиллахгүй.</string>
+    <string name="usb_check_works">Ажиллаж байна</string>
+    <string name="usb_check_wifi_off">Дэмждэг. Ашиглахын тулд Wi-Fi асаана уу.</string>
+    <string name="usb_check_not_started">Дэмждэг ч драйвер эхэлсэнгүй. Салгаад дахин залгана уу.</string>
+    <string name="usb_check_no_power">Таньсан ч эхэлсэнгүй. Портын өгдгөөс илүү тэжээл хэрэгтэй байж магадгүй. Өөрийн тэжээлтэй салаалагч туршина уу.</string>
+    <string name="usb_check_cd_mode">Драйверын CD горимтой. Консол хэдэн секундийн дараа өөрөө солино. Хэвээр бол салгаад дахин залгана уу.</string>
+    <string name="usb_check_cd_unknown">Драйверын CD горимтой. Консол яаж солихыг мэдэхгүй байна (чип <xliff:g id="chip_id" example="0bda:1a2b">%1$s</xliff:g>).</string>
+    <string name="usb_check_not_supported">Дэмждэггүй (чип <xliff:g id="chip_id" example="0bda:885a">%1$s</xliff:g>)</string>
+    <string name="usb_check_not_supported_named">Дэмждэггүй: <xliff:g id="chip_name" example="Realtek RTL8852AU">%1$s</xliff:g> (чип <xliff:g id="chip_id" example="0bda:885a">%2$s</xliff:g>)</string>
+    <string name="usb_check_bt_only">Bluetooth ажиллана. Wi-Fi-г дэмждэггүй (чип <xliff:g id="chip" example="0bda:d723">%1$s</xliff:g>).</string>
+    <string name="usb_check_wifi_hint">RTL8188, RTL8811CU/8821CU, RTL8812BU эсвэл MT7601U чиптэй адаптер ажиллана.</string>
+    <string name="usb_check_kind_wifi">Wi-Fi адаптер</string>
+    <string name="usb_check_kind_bluetooth">Bluetooth адаптер</string>
+    <string name="usb_check_kind_network">Сүлжээний адаптер эсвэл модем</string>
+    <string name="usb_check_kind_audio">Дууны карт эсвэл микрофонтой чихэвч</string>
+    <string name="usb_check_kind_gamepad">Тоглоомын удирдлага</string>
+    <string name="usb_check_kind_keyboard">Гар</string>
+    <string name="usb_check_kind_mouse">Хулгана</string>
+    <string name="usb_check_kind_input">Удирдлага, гар эсвэл хулгана</string>
+    <string name="usb_check_kind_storage">USB диск эсвэл карт уншигч</string>
+    <string name="usb_check_kind_serial">Цуваа адаптер</string>
+    <string name="usb_check_kind_video">Камер эсвэл ТВ тааруулагч</string>
+    <string name="usb_check_kind_hub">USB салаалагч</string>
+    <string name="usb_check_kind_other">USB төхөөрөмж</string>
+    <string name="usb_check_tree">USB холболтын мод</string>
+    <string name="usb_check_tree_summary">Салаалагч, порт бүрд юу залгаатай, хурд, шаардах тэжээлийг харуулна</string>
+    <string name="usb_check_copy">Дэлгэрэнгүйг хуулах</string>
+    <string name="usb_check_copy_summary">Нийгэмлэгийн чатад асуухад хэрэгтэй. Алдааны тайланд бас орно.</string>
+    <string name="usb_check_copied">Мэдээллийг хууллаа</string>
+    <string name="usb_check_about">Чип гэдэг нь төхөөрөмжийн ID (үйлдвэрлэгч:загвар). Тусламж хүсэхдээ чипийг хэлээрэй. Төхөөрөмж дээр A дарж консолд байгаа бүх мэдээллийг харна.</string>
+</resources>

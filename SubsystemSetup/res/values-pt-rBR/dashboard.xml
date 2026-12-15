@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">Mostrar EmulationStation na lista de aplicativos</string>
   <string name="asl_advanced">Configurações avançadas do Linux</string>
   <string name="asl_shared">Jogos e saves são compartilhados com o Android em EASYROMS. As alterações do sistema ficam no armazenamento interno. Os tamanhos do original e do EROFS são exibidos separadamente.</string>
-  <string name="asl_info">Imagem: %1$s\nLocal: %2$s\nOriginal: %3$s · EROFS: %4$s\nAlterações do sistema: %5$s\nVersão: %6$s</string>
-  <string name="asl_working">Processando… Você pode sair e voltar para acompanhar o progresso.</string>
+  <string name="asl_info">Imagem: %1$s\nLocal: %2$s\nOriginal: %3$s - EROFS: %4$s\nAlterações do sistema: %5$s\nVersão: %6$s</string>
+  <string name="asl_working">Processando. Você pode sair e voltar para acompanhar o progresso.</string>
   <string name="asl_failed">A operação falhou. Consulte Estado e registro da última inicialização.</string>
   <string name="asl_sync">Sincronizar com Android</string>
   <string name="asl_mute">Silenciar áudio do Linux</string>
   <string name="asl_hotkeys">Atalhos para sair</string>
+  <string name="asl_confirm_a">Confirmar com A, como no Android</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">Segure Select + Start para sair de um jogo. Continue segurando por oito segundos para voltar ao Android se travar. Segure Fn + Start por dois segundos para voltar ao Android.</string>
   <string name="asl_ready">Pronto</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">Os controles nativos exigem o kernel andr36oid compatível com modo convidado. Imagens Linux genéricas mantêm sua interface de entrada normal.</string>
   <string name="asl_empty">Nenhuma imagem disponível</string>
   <string name="asl_launch_confirm">Salve seu trabalho no Android. O Linux assumirá a tela; ao sair, você voltará ao Android.</string>
-  <string name="asl_op_progress">%1$s · %2$s gravados · %3$s segundos</string>
+  <string name="asl_op_progress">%1$s - %2$s gravados - %3$s segundos</string>
   <string name="asl_sync_favorite">Favoritos</string>
   <string name="asl_sync_playcount">Número de partidas</string>
   <string name="asl_sync_lastplayed">Última partida</string>

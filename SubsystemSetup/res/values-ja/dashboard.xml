@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">アプリ一覧に EmulationStation を表示</string>
   <string name="asl_advanced">Linux 詳細設定</string>
   <string name="asl_shared">EASYROMS のゲームとセーブは Android と共有します。システムの変更は内部ストレージに保存します。元のイメージと EROFS のサイズは別々に表示します。</string>
-  <string name="asl_info">イメージ：%1$s\n場所：%2$s\n元のイメージ：%3$s · EROFS：%4$s\nシステム変更：%5$s\nバージョン：%6$s</string>
-  <string name="asl_working">処理中… このページを離れ、後で進行状況を確認できます。</string>
+  <string name="asl_info">イメージ：%1$s\n場所：%2$s\n元のイメージ：%3$s - EROFS：%4$s\nシステム変更：%5$s\nバージョン：%6$s</string>
+  <string name="asl_working">処理中。 このページを離れ、後で進行状況を確認できます。</string>
   <string name="asl_failed">操作に失敗しました。状態と前回の起動ログを確認してください。</string>
   <string name="asl_sync">Android と同期</string>
   <string name="asl_mute">Linux の音声をミュート</string>
   <string name="asl_hotkeys">システム終了ショートカット</string>
+  <string name="asl_confirm_a">Aボタンで決定（Androidと同じ）</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">Select + Start を長押しするとゲームを終了します。動かなくなった場合は八秒間押し続けると Android に戻ります。Fn + Start を二秒間押しても Android に戻ります。</string>
   <string name="asl_ready">準備完了</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">標準操作には対応する andr36oid ゲストモードカーネルが必要です。汎用 Linux イメージは通常の入力インターフェースを維持します。</string>
   <string name="asl_empty">利用できるイメージがありません</string>
   <string name="asl_launch_confirm">Android での作業を保存してください。Linux が画面を使用し、終了すると Android に戻ります。</string>
-  <string name="asl_op_progress">%1$s · %2$s 書き込み済み · %3$s 秒</string>
+  <string name="asl_op_progress">%1$s - %2$s 書き込み済み - %3$s 秒</string>
   <string name="asl_sync_favorite">お気に入り</string>
   <string name="asl_sync_playcount">プレイ回数</string>
   <string name="asl_sync_lastplayed">最終プレイ</string>

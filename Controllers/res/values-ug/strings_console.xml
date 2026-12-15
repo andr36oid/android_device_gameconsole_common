@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_builtin">ئىچكى كونتروللىغۇچ</string>
+    <string name="cx_external">سىرتقى كونتروللىغۇچ</string>
+</resources>

@@ -1,0 +1,56 @@
+# andr36oid native PortMaster runtime - init glue.
+#
+#   sys.andr36oid.pmn.port     = <port name> | "PM"
+#   sys.andr36oid.pmn.gpu      = "panvk" for the next run
+#   sys.andr36oid.pmn.request  = "run" | "stop"     (trigger; the broker clears it)
+#   sys.andr36oid.pmn.state    = idle | starting | running | returning   (output)
+#   sys.andr36oid.pmn.error    = panvk_device | panvk_files               (output)
+#   persist.andr36oid.pmn.mode = auto (default) | freeze | down
+#   persist.andr36oid.pmn.power = exit (default) | ignore
+# Same pattern as andr36oid-subsystem: a system app sets the properties, init
+# starts the root service. Logs: /data/local/tmp/portmaster-native/.
+
+service andr36oid-pmn /system/bin/sh /system/etc/andr36oid-pmn/andr36oid-pmn.sh launch-prop
+    class late_start
+    user root
+    group root system mount inet audio input graphics
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+# Separate service so a stop or a restore works while the main one is running.
+service andr36oid-pmn-stop /system/bin/sh /system/etc/andr36oid-pmn/andr36oid-pmn.sh stop
+    class late_start
+    user root
+    group root system mount
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+service andr36oid-pmn-restore /system/bin/sh /system/etc/andr36oid-pmn/andr36oid-pmn.sh restore-orphaned
+    class late_start
+    user root
+    group root system mount
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.andr36oid.pmn.request=run
+    start andr36oid-pmn
+
+on property:sys.andr36oid.pmn.request=stop
+    start andr36oid-pmn-stop
+
+# The broker died without restoring (it should not; the guardian covers a
+# plain crash). init sees the service stop while a session is still marked.
+on property:init.svc.andr36oid-pmn=stopped && property:sys.andr36oid.pmn.state=starting
+    start andr36oid-pmn-restore
+
+on property:init.svc.andr36oid-pmn=stopped && property:sys.andr36oid.pmn.state=running
+    start andr36oid-pmn-restore
+
+on property:init.svc.andr36oid-pmn=stopped && property:sys.andr36oid.pmn.state=returning
+    start andr36oid-pmn-restore
+
+on property:sys.boot_completed=1
+    setprop sys.andr36oid.pmn.state idle

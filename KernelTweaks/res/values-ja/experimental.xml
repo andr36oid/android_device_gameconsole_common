@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">実験的機能</string>
+    <string name="kt_experimental_summary">テスト用で、初期状態ではオフです。試した結果をお知らせください。</string>
+    <string name="kt_exact_fps">フレーム数を正確に計測</string>
+    <string name="kt_exact_fps_summary">性能オーバーレイで推定値の代わりに、ゲームが表示したフレームを一つずつ数えます。</string>
+    <string name="kt_mem_compaction">バックグラウンドアプリのメモリを圧縮</string>
+    <string name="kt_mem_compaction_summary">プレイ中のゲームに使えるメモリを増やします。カーネル 5.10 が必要です。</string>
+    <string name="kt_mem_freezer">バックグラウンドアプリを一時停止</string>
+    <string name="kt_mem_freezer_summary">アプリに戻るまで、バックグラウンドでは CPU を使いません。カーネル 5.10 が必要です。</string>
+    <string name="kt_tether_phone_mac">一部のスマホ向けUSBテザリング修正</string>
+    <string name="kt_tether_phone_mac_what">スマホがコンソール用に選んだネットワークアドレスを、ランダムなアドレスの代わりに使います。</string>
+    <string name="kt_tether_phone_mac_why">USBテザリングはつながるのにページが開かないスマホ向けです。テザリングが動くならオフのままにしてください。変更後はスマホを抜いて、もう一度つないでください。</string>
+    <string name="kt_wireless_display">ワイヤレスディスプレイ</string>
+    <string name="kt_wireless_display_summary">Wi-Fi Directでコンソールの画面を映します。メモリを多く使い、再起動後に有効になります。</string>
+    <string name="kt_wireless_display_unsupported">このWi-FiアダプターはWi-Fi Directに対応していると報告していません。</string>
+</resources>

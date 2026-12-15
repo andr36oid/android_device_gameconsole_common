@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">Hızlı temizlik</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">Eski güncellemeleri temizle</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">Uygulama önbelleklerini temizle</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">Artık dosyaları temizle</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">Shader önbelleklerini temizle</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">En yeni indirilen güncelleme ve devam eden her güncelleme korunacak.</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">Bir günden eski, tamamlanmamış yedekleme ve disk sıkıştırma dosyaları silinsin mi?</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">Oyunlar, bir sonraki oynayışta bu shader önbelleklerini yeniden oluşturacak.</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">Temizlik tamamlandı.</string>
+</resources>

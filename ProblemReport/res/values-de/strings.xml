@@ -11,7 +11,7 @@
 
     <string name="save_title">Bericht speichern</string>
     <string name="save_summary">Wird auf EASYROMS im Ordner andr36oid-reports gespeichert</string>
-    <string name="save_running">Wird gespeichert: %1$s (Schritt %2$d von %3$d)…</string>
+    <string name="save_running">Wird gespeichert: %1$s (Schritt %2$d von %3$d)</string>
     <string name="save_done">Gespeichert: %1$s</string>
     <string name="save_done_toast">Bericht gespeichert unter %1$s</string>
     <string name="save_failed">Nicht gespeichert. %1$s</string>
@@ -40,4 +40,30 @@
     <string name="crash_title">Die Konsole wurde nach einem Fehler neu gestartet</string>
     <string name="crash_text">Speichere jetzt einen Fehlerbericht, solange die Logs noch da sind, und schick ihn uns mit einer Beschreibung, was passiert ist.</string>
     <string name="crash_action">Bericht speichern</string>
+    <string name="qr_title">Als QR-Code anzeigen</string>
+    <string name="qr_summary">Das Wichtigste für die Handykamera: Version, Konsole und letzter Absturz</string>
+    <!-- Row and dialog title for Android's retained crash and freeze records. -->
+    <string name="recent_crashes_title">Letzte Abstürze</string>
+    <!-- Explains what opens when the Recent crashes row is selected. -->
+    <string name="recent_crashes_summary">Absturzberichte, Speicherabbilder und Logauszüge</string>
+    <!-- Shown when Android has no retained crashes for the last seven days. -->
+    <string name="recent_crashes_empty">In den letzten sieben Tagen gab es keine Abstürze.</string>
+    <!-- Android may reclaim its crash files between listing and opening an entry. -->
+    <string name="recent_crash_expired">Dieser Absturzbericht ist nicht mehr verfügbar.</string>
+    <!-- Opens a phone-readable QR code containing the selected crash summary. -->
+    <string name="recent_crash_qr">QR-Code anzeigen</string>
+    <!-- Row title for the elapsed time between a kernel boot and a usable screen. -->
+    <string name="boot_budget_title">Startzeit</string>
+    <!-- Displayed until the system has captured a successful boot timing. -->
+    <string name="boot_budget_empty">Warte auf die erste Messung der Startzeit.</string>
+    <!-- Boot mode label used in the startup time summary. -->
+    <string name="boot_budget_android">Android</string>
+    <!-- Boot mode label for a console that started directly into its Linux subsystem. -->
+    <string name="boot_budget_linux">Linux</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed startup time in seconds. -->
+    <string name="boot_budget_first">%1$s ist in %2$.1f Sekunden gestartet.</string>
+    <!-- %1$s is the boot mode, %2$.1f is the elapsed time, %3$.1f is the recent median in seconds. -->
+    <string name="boot_budget_sample">%1$s ist in %2$.1f Sekunden gestartet. Letzter Median: %3$.1f Sekunden.</string>
+    <!-- Warning for a slow startup. The arguments are boot mode, elapsed seconds, and recent median seconds. -->
+    <string name="boot_budget_slow">Langsamer Start. %1$s brauchte %2$.1f Sekunden. Letzter Median: %3$.1f Sekunden.</string>
 </resources>

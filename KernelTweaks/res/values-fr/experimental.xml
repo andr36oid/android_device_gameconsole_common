@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">Expérimental</string>
+    <string name="kt_experimental_summary">Pour les testeurs. Inactif par défaut. Faites-nous part de vos essais.</string>
+    <string name="kt_exact_fps">Compteur exact des FPS</string>
+    <string name="kt_exact_fps_summary">L\'affichage des performances compte toutes les images que le jeu affiche, sans estimation.</string>
+    <string name="kt_mem_compaction">Compresser la mémoire des applis en arrière-plan</string>
+    <string name="kt_mem_compaction_summary">Libère de la mémoire pour le jeu au premier plan. Nécessite le noyau 5.10.</string>
+    <string name="kt_mem_freezer">Suspendre les applis en arrière-plan</string>
+    <string name="kt_mem_freezer_summary">Ces applis n\'utilisent plus le processeur tant que vous n\'y revenez pas. Nécessite le noyau 5.10.</string>
+    <string name="kt_tether_phone_mac">Correction du partage USB pour certains téléphones</string>
+    <string name="kt_tether_phone_mac_what">Utilise l\'adresse réseau choisie par le téléphone pour la console, au lieu d\'une adresse aléatoire.</string>
+    <string name="kt_tether_phone_mac_why">Pour les téléphones où le partage USB se connecte mais où aucune page ne se charge. Laissez désactivé si le partage fonctionne. Après l\'avoir changé, débranchez le téléphone puis rebranchez-le.</string>
+    <string name="kt_wireless_display">Écran sans fil</string>
+    <string name="kt_wireless_display_summary">Diffuse l\'écran de la console via Wi-Fi Direct. Utilise plus de mémoire et prend effet après un redémarrage.</string>
+    <string name="kt_wireless_display_unsupported">Cet adaptateur Wi-Fi n\'indique pas prendre en charge Wi-Fi Direct.</string>
+</resources>

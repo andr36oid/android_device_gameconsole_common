@@ -8,7 +8,7 @@
     <string name="install">Yükle</string>
     <string name="not_now">Şimdi değil</string>
     <string name="installing_title">Uygulamalar yükleniyor</string>
-    <string name="installing">%3$s yükleniyor (%1$d / %2$d)…</string>
+    <string name="installing">%3$s yükleniyor (%1$d / %2$d)</string>
     <string name="done_title">Bitti</string>
     <plurals name="installed">
         <item quantity="one">%d uygulama yüklendi.</item>

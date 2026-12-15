@@ -143,4 +143,22 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">DYSK</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">Wykres czasu klatek</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Pokazuje czas między ostatnimi 20 wyświetlonymi klatkami.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Nazwa sceny</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">Bez nazwy</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Rozgrywka</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Menu</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Przerywnik</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">Szczyt %d ms</string>
+    <string name="overlay_fps_log">Zapisuj FPS do pliku</string>
+    <string name="overlay_fps_log_summary">Dla testerów: gdy nakładka jest widoczna, zapisywany jest plik dla każdej gry i dnia w Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
 </resources>

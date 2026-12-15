@@ -7,7 +7,7 @@
     <string name="intro">Beberapa sistem butuh file dari konsol aslinya (BIOS) sebelum game-nya bisa jalan. Taruh file ini di folder bios di EASYROMS.</string>
     <!-- The same, for a card set up without EASYROMS (.noroms) -->
     <string name="intro_internal">Beberapa sistem butuh file dari konsol aslinya (BIOS) sebelum game-nya bisa jalan. Taruh file ini di folder bios di penyimpanan internal.</string>
-    <string name="checking">Memeriksa…</string>
+    <string name="checking">Memeriksa</string>
     <string name="check_failed">Pemeriksaan tidak bisa dijalankan. Mulai ulang konsol dan coba lagi.</string>
     <string name="no_easyroms_title">EASYROMS sedang tidak tersedia</string>
     <string name="no_easyroms_summary">Masukkan lagi kartu SD dengan partisi EASYROMS, lalu buka halaman ini lagi.</string>

@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -100,11 +101,26 @@ func (s *Setup) djMarker(rel string) (string, error) {
 // the broker resolves it under /roms/tools via the TOOL: namespace. Nested dirs
 // are ignored like djPorts; PortMaster.sh is skipped since PM already covers it.
 func (s *Setup) djTools(root, tree string) ([]djPort, error) {
-	if err := s.djPortMaster(); err != nil {
-		return nil, err
-	}
-	tools := []djPort{{"PortMaster", s.djPortMasterURI(), tree, fmt.Sprintf("%x", md5.Sum(nil))}}
 	dir := filepath.Join(root, "tools")
+	hasPortMaster := true
+	if content, managed := s.defaultContainerContent(); managed {
+		if content == "" {
+			return nil, nil
+		}
+		dir = filepath.Join(content, "roms/tools")
+		resolved, err := filepath.EvalSymlinks(dir)
+		if err != nil || resolved != dir {
+			return nil, nil
+		}
+		hasPortMaster = sys.IsFile(dir+"/PortMaster.sh") || sys.IsFile(dir+"/PortMaster/PortMaster.sh")
+	}
+	var tools []djPort
+	if hasPortMaster {
+		if err := s.djPortMaster(); err != nil {
+			return nil, err
+		}
+		tools = append(tools, djPort{"PortMaster", s.djPortMasterURI(), tree, fmt.Sprintf("%x", md5.Sum(nil))})
+	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -145,7 +161,7 @@ func (s *Setup) ReconcilePorts() {
 	if root == "" {
 		root = s.easyromsMounted()
 	}
-	if s.noroms || root == "" || !sys.IsFile(s.djDB()) {
+	if !s.djBundled() || s.noroms || root == "" || !sys.IsFile(s.djDB()) {
 		return
 	}
 	s.djMigratePorts(root)
@@ -314,6 +330,8 @@ func djURIEncode(v string) string {
 // excluded as well.
 func (s *Setup) djPorts(root string, trees []string) (ports []djPort, scanned []string, err error) {
 	uuid := baseOf(root)
+	owned, allowed := s.nativePortOwnership()
+	privateContent, managedContent := s.defaultContainerContent()
 	prefix := djTreeURI(uuid, "")
 	for _, tree := range trees {
 		if !strings.HasPrefix(tree, prefix) {
@@ -354,6 +372,9 @@ func (s *Setup) djPorts(root string, trees []string) (ports []djPort, scanned []
 			// djTools already emits the PortMaster row from the PM marker; a
 			// top-level ports/PortMaster.sh (the standard PortMaster layout)
 			// would otherwise add a second, SAF-launched "PortMaster" entry.
+			if owned[d.Name()] {
+				return nil
+			}
 			if d.Name() == "PortMaster.sh" || d.Name() == "PortMaster.SH" {
 				return nil
 			}
@@ -386,6 +407,23 @@ func (s *Setup) djPorts(root string, trees []string) (ports []djPort, scanned []
 			// its rows this pass.
 			s.Log("skipping a Ports sync folder that could not be scanned %q: %v", tree, werr)
 			continue
+		}
+		if managedContent && privateContent != "" && strings.TrimSuffix(folder, "/") == "ports" {
+			names := make([]string, 0, len(allowed))
+			for name := range allowed {
+				if strings.HasSuffix(strings.ToLower(name), ".sh") && name != "PortMaster.sh" {
+					names = append(names, name)
+				}
+			}
+			sort.Strings(names)
+			for _, name := range names {
+				marker, e := s.djMarker("ports/" + name)
+				if e != nil {
+					return nil, nil, e
+				}
+				uri := (&url.URL{Scheme: "file", Path: marker}).String()
+				treePorts = append(treePorts, djPort{strings.TrimSuffix(strings.TrimSuffix(name, ".sh"), ".SH"), uri, tree, fmt.Sprintf("%x", md5.Sum(nil))})
+			}
 		}
 		ports = append(ports, treePorts...)
 		scanned = append(scanned, tree)

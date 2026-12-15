@@ -190,10 +190,10 @@ public class OverclockFragment extends PreferenceFragment
         // Off (the stock top), then the overclock speeds, lowest first
         final CharSequence[] entries = new CharSequence[ram.length + 1];
         final CharSequence[] values = new CharSequence[ram.length + 1];
-        entries[0] = getString(R.string.ram_oc_off, ramStockMhz());
+        entries[0] = getString(R.string.ram_oc_off, mGpuRam.ramStockMhz());
         values[0] = "0";
         for (int i = 0; i < ram.length; i++) {
-            entries[i + 1] = ramLabel(ram[i]);
+            entries[i + 1] = mGpuRam.ramLabel(ram[i]);
             values[i + 1] = String.valueOf(ram[i]);
         }
         mRamOc.setEntries(entries);
@@ -201,20 +201,8 @@ public class OverclockFragment extends PreferenceFragment
         mRamOc.setOnPreferenceChangeListener(this);
     }
 
-    private String ramLabel(int hz) {
-        final String mhz = getString(R.string.speed_mhz, GpuRamOverclock.realMhz(hz));
-        return GpuRamOverclock.isExperimental(hz)
-                ? getString(R.string.ram_oc_experimental, mhz) : mhz;
-    }
-
-    private String ramStockMhz() {
-        return getString(R.string.speed_mhz, GpuRamOverclock.getStockMax(GpuRamOverclock.DMC,
-                PerformanceProfiles.readAvailable(GpuRamOverclock.DMC)) / 1000000);
-    }
-
     private void setGpuRam(String dev, int hz) {
-        mGpuRam.setChosen(dev, hz);
-        if (!mProfiles.apply()) {
+        if (!mGpuRam.applyChoice(dev, hz, mProfiles)) {
             Toast.makeText(getActivity(), R.string.gpu_ram_failed, Toast.LENGTH_SHORT).show();
         }
         update();
@@ -237,8 +225,8 @@ public class OverclockFragment extends PreferenceFragment
         if (mRamOc != null && mRamOc.isEnabled()) {
             final int hz = mGpuRam.getChosen(GpuRamOverclock.DMC);
             mRamOc.setValue(String.valueOf(hz));
-            mRamOc.setSummary(hz == 0 ? getString(R.string.ram_oc_off, ramStockMhz())
-                    : ramLabel(hz));
+            mRamOc.setSummary(hz == 0 ? getString(R.string.ram_oc_off, mGpuRam.ramStockMhz())
+                    : mGpuRam.ramLabel(hz));
         }
     }
 

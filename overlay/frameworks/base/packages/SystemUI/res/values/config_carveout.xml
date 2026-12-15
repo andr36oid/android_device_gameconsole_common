@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The stock list without components that do nothing on a console. Replaces
+         idle-ram S1 (same file): S1 removed GarbageMonitor, LatencyTester and
+         InstantAppNotifier; this list also removes
+         - PipUI: picture-in-picture is declared unavailable;
+         - AuthController and FODCircleViewImpl: no fingerprint, face or iris;
+         - SizeCompatModeActivityController: a touch-only restart button;
+         - ScreenDecorations: no rounded corners or cutout on these panels.
+         KeyboardUI stays listed so persist.andr36oid.ram.sysui_keyboard keeps
+         working. Keep in step with frameworks/base/packages/SystemUI/res/values/config.xml. -->
+    <string-array name="config_systemUIServiceComponents" translatable="false">
+        <item>com.android.systemui.util.NotificationChannels</item>
+        <item>com.android.systemui.keyguard.KeyguardViewMediator</item>
+        <item>com.android.systemui.recents.Recents</item>
+        <item>com.android.systemui.volume.VolumeUI</item>
+        <item>com.android.systemui.stackdivider.Divider</item>
+        <item>com.android.systemui.statusbar.phone.StatusBar</item>
+        <item>com.android.systemui.usb.StorageNotification</item>
+        <item>com.android.systemui.power.PowerUI</item>
+        <item>com.android.systemui.media.RingtonePlayer</item>
+        <item>com.android.systemui.keyboard.KeyboardUI</item>
+        <item>com.android.systemui.shortcut.ShortcutKeyDispatcher</item>
+        <item>@string/config_systemUIVendorServiceComponent</item>
+        <item>com.android.systemui.globalactions.GlobalActionsComponent</item>
+        <item>com.android.systemui.SliceBroadcastRelayHandler</item>
+        <item>com.android.systemui.theme.ThemeOverlayController</item>
+        <item>com.android.systemui.accessibility.WindowMagnification</item>
+        <item>com.android.systemui.accessibility.SystemActions</item>
+        <item>com.android.systemui.toast.ToastUI</item>
+    </string-array>
+</resources>

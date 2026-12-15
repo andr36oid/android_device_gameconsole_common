@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netplay_title">雙人連線遊玩</string>
+    <string name="netplay_intro">兩部掌機可透過 Wi-Fi 一起玩同一款遊戲。附近沒有路由器也可以：一部掌機開啟 Wi-Fi 熱點，另一部連線。兩部都需要 Wi-Fi（內置或使用 USB Wi-Fi 轉接器），並須有同一款遊戲。</string>
+    <string name="netplay_hotspot_q">1. 在第一部掌機開啟熱點</string>
+    <string name="netplay_hotspot_a">插入 Wi-Fi 轉接器，到「設定」&gt;「Wi-Fi 和藍牙」&gt;「熱點和網絡共享」&gt;「Wi-Fi 熱點」，然後開啟。熱點名稱和密碼都在此頁。用第二部掌機到「設定」&gt;「Wi-Fi 和藍牙」&gt;「Wi-Fi」連接熱點。即使顯示無法上網，也可繼續。</string>
+    <string name="netplay_hotspot_fail">無法開啟熱點？部分轉接器不支援這項功能。可以對調兩部掌機的轉接器，或讓兩部掌機連接同一個家用 Wi-Fi 或手機熱點。</string>
+    <string name="netplay_game_q">2. 兩部掌機開啟同一款遊戲</string>
+    <string name="netplay_game_a">兩部掌機須使用相同的遊戲檔案（同一版本及地區）和模擬器，否則可能無法連線或無法同步遊戲。</string>
+    <string name="netplay_host_q">3. 在第一部掌機主持遊戲</string>
+    <string name="netplay_menu">開啟 RetroArch 選單</string>
+    <string name="netplay_host_a">按 B 返回主選單，開啟「連線遊玩」，再選擇「啟動連線主機」。關閉選單並等候。</string>
+    <string name="netplay_join_q">4. 用第二部掌機加入</string>
+    <string name="netplay_join_a">以相同方式開啟選單，進入「連線遊玩」，選擇「重新整理區域網絡連線清單」，再選第一部掌機。兩部掌機會重新開始遊戲，第二部掌機會成為玩家 2。</string>
+    <string name="netplay_join_ip">清單上沒有出現？用第二部掌機到「設定」&gt;「Wi-Fi 和藍牙」&gt;「Wi-Fi」，選擇熱點，再到「進階」&gt;「閘道」查看第一部掌機的位址。在「連線遊玩」選擇「連線至遊戲主機」，再輸入該位址。</string>
+    <string name="netplay_games_q">哪些遊戲最暢順？</string>
+    <string name="netplay_games_a">NES、Master System、Mega Drive 和 PC Engine 遊戲運作暢順。SNES 也可連線，但按鍵反應會稍慢。Game Boy 和 GBA 遊戲沒有單機雙人模式，無法共玩。連線玩 PlayStation 遊戲超出此掌機的效能。</string>
+    <string name="netplay_tips">請將兩部掌機放近一點。熱點會增加耗電量，玩完請關閉。連線時顯示的是裝置名稱，可到 RetroArch 的「設定」&gt;「使用者」&gt;「使用者名稱」變更。</string>
+</resources>

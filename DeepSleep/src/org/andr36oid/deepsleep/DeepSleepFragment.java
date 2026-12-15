@@ -26,13 +26,13 @@ import java.io.IOException;
 public class DeepSleepFragment extends PreferenceFragment {
 
     private static final String PARAMS = "/sys/module/rockchip_pm_config/parameters/";
-    private static final String MODE_PROP = "persist.andr36oid.sleep_mode";
-    private static final String WAKEUP_PROP = "persist.andr36oid.sleep_wakeup";
+    static final String MODE_PROP = "persist.andr36oid.sleep_mode";
+    static final String WAKEUP_PROP = "persist.andr36oid.sleep_wakeup";
     /** init writes the property to the kernel a moment after it is set */
     private static final long REFRESH_DELAY_MS = 500;
 
     /** bit, title, summary: include/dt-bindings/suspend/rockchip-px30.h */
-    private static final int[][] MODE_STEPS = {
+    static final int[][] MODE_STEPS = {
         {1, R.string.step_armoff, R.string.step_armoff_summary},
         {3, R.string.step_logoff, R.string.step_logoff_summary},
         {2, R.string.step_ddrpd, R.string.step_ddrpd_summary},
@@ -44,9 +44,9 @@ public class DeepSleepFragment extends PreferenceFragment {
     };
     private static final int USB_WAKEUP_BIT = 7;
 
-    private static final String IDLE = "/sys/devices/system/cpu/cpu0/cpuidle/state";
+    static final String IDLE = "/sys/devices/system/cpu/cpu0/cpuidle/state";
     /** cpuidle state, property, title, summary: state1 cpu-sleep, state2 cluster-sleep */
-    private static final Object[][] IDLE_STATES = {
+    static final Object[][] IDLE_STATES = {
         {1, "persist.andr36oid.idle_core_off", R.string.idle_core, R.string.idle_core_summary},
         {2, "persist.andr36oid.idle_cluster_off", R.string.idle_cluster,
                 R.string.idle_cluster_summary},
@@ -76,8 +76,11 @@ public class DeepSleepFragment extends PreferenceFragment {
         mState.setTitle(R.string.deep_sleep_reset);
         mState.setOnPreferenceClickListener(p -> {
             SystemProperties.set(MODE_PROP, "default");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.deepsleep.launcher"), null);
             SystemProperties.set(WAKEUP_PROP, "default");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.deepsleep.launcher"), null);
             for (Object[] state : IDLE_STATES) SystemProperties.set((String) state[1], "0");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.deepsleep.launcher"), null);
             refreshSoon();
             return true;
         });
@@ -124,6 +127,7 @@ public class DeepSleepFragment extends PreferenceFragment {
             sw.setSummary((Integer) IDLE_STATES[i][3]);
             sw.setOnPreferenceChangeListener((p, value) -> {
                 SystemProperties.set(prop, (Boolean) value ? "0" : "1");
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.deepsleep.launcher"), null);
                 refreshSoon();
                 return true;
             });
@@ -145,11 +149,16 @@ public class DeepSleepFragment extends PreferenceFragment {
     }
 
     private void change(String prop, long[] value, int bit, boolean on) {
+        saveBit(prop,value,bit,on);
+        refreshSoon();
+    }
+
+    static void saveBit(String prop, long[] value, int bit, boolean on) {
         if (value == null) return;
         final long v = on ? value[0] | (1L << bit) : value[0] & ~(1L << bit);
         value[0] = v;
         SystemProperties.set(prop, "0x" + Long.toHexString(v));
-        refreshSoon();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.deepsleep.launcher"), null);
     }
 
     private void refreshSoon() {
@@ -189,7 +198,7 @@ public class DeepSleepFragment extends PreferenceFragment {
     }
 
     /** "0x20102 default 0x20702" from the kernel, as {current, default} */
-    private static long[] read(String name) {
+    static long[] read(String name) {
         final String line = readLine(PARAMS + name);
         if (line == null) return null;
         try {
@@ -201,7 +210,7 @@ public class DeepSleepFragment extends PreferenceFragment {
         }
     }
 
-    private static String readLine(String path) {
+    static String readLine(String path) {
         try (BufferedReader r = new BufferedReader(new FileReader(path))) {
             final String line = r.readLine();
             return line == null ? null : line.trim();

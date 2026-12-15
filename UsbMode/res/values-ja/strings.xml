@@ -10,14 +10,14 @@
     <string name="notification_on_title">USB ポート: パソコンに接続中</string>
     <string name="tile_device">パソコン</string>
     <string name="tile_host">アクセサリー</string>
-    <string name="tile_label">USB モード（ベータ）</string>
+    <string name="tile_label">USB モード</string>
     <string name="usb_mode_about">これをオンにすると、OTG ポート経由でパソコンから本体にアクセスできます。ファイル転送（MTP）または写真転送（PTP）、そして開発者向けオプションで USB デバッグがオンのときは adb が使えます。\n\nオンの間は、OTG ポートに接続したアクセサリーは動きません。本体は起動時に必ずオフになり、再起動するとポートはアクセサリー用に戻ります。\n\n機種によっては、このための配線がされていません。良好なデータケーブルを使ってもパソコンが何も認識しない場合、その本体では使えません。\n\nR36XX のように Wi-Fi を内蔵した本体では、絶対にオンにしないでください。その本体は同じ USB ポートを Wi-Fi に使っています。\n\nもう一方のポートで充電している間は、絶対に使用しないでください。先に充電器を抜いてください。オンの間に充電器を接続すると、ポートはすぐにアクセサリー用に戻ります。</string>
     <string name="usb_mode_failed">USB ポートを切り替えられませんでした</string>
     <string name="usb_mode_functions">USB の用途</string>
     <string name="usb_mode_summary">OTG ポートをアクセサリー用に使うか、パソコンに接続します</string>
     <string name="usb_mode_switch">パソコンに接続</string>
-    <string name="usb_mode_switch_off">OTG ポートは、パッド、ドライブ、ネットワークアダプターなどのアクセサリーに電源を供給します</string>
-    <string name="usb_mode_switch_on">OTG ポートがパソコンから見て機器として動作します</string>
+    <string name="usb_mode_switch_off">オフ: OTG ポートでパッド、ドライブ、ネットワークアダプターが使えます。パソコンにつなぐときはオンにします</string>
+    <string name="usb_mode_switch_on">オン: OTG ポートにつないだパソコンが本体を認識します。そのポートではパッドやドライブは使えません</string>
     <string name="usb_mode_title">USB モード（ベータ）</string>
     <string name="usb_mode_unsupported">この本体は USB ポートを切り替えられません。</string>
     <string name="warning_confirm">接続</string>
@@ -53,7 +53,7 @@
     <string name="usb_drive_sharing">パソコンと %1$s を共有中</string>
     <string name="usb_drive_eject">まずパソコン側で取り出してから、ここで停止してください。</string>
     <string name="usb_drive_stop">停止して Android に戻す</string>
-    <string name="usb_drive_working">ストレージをパソコンに渡すか、Android に戻しています…</string>
+    <string name="usb_drive_working">ストレージをパソコンに渡すか、Android に戻しています</string>
     <string name="usb_drive_failed">このストレージを共有できませんでした。使用中か、取り外された可能性があります。</string>
     <string name="usb_drive_empty">共有できるストレージがありません。</string>
     <string name="usb_drive_android_card">このカードには Android のパーティションが含まれています。</string>
@@ -64,7 +64,7 @@
     <string name="usb_drive_image_hint">EASYROMS/isos の .iso または .img ファイルを1つ共有します。EASYROMS は Android で引き続き使えます。</string>
     <string name="usb_drive_image_empty">EASYROMS 直下の isos フォルダに .iso または .img ファイルを入れてください。</string>
     <string name="usb_drive_image_unavailable">ディスクイメージを共有するには、EASYROMS が Android にマウントされている必要があります。</string>
-    <string name="usb_drive_image_names">ファイル名は半角英数字（A–Z、a–z、0–9）、スペース、ピリオド、ハイフン、アンダースコアのみで、91文字以内にしてください。先頭は英数字にし、ピリオドを2つ続けないでください。</string>
+    <string name="usb_drive_image_names">ファイル名は半角英数字（A-Z、a-z、0-9）、スペース、ピリオド、ハイフン、アンダースコアのみで、91文字以内にしてください。先頭は英数字にし、ピリオドを2つ続けないでください。</string>
     <string name="usb_drive_image_cd">CD/DVD として</string>
     <string name="usb_drive_image_usb">USB メモリとして</string>
     <string name="usb_drive_image_cd_ro">CD/DVD は常に読み取り専用です。</string>
@@ -135,7 +135,7 @@
     <string name="controller_exit">停止するには Select + Start を 2 秒間長押しします。Power でも停止します。Fn、または Select + L1 が Guide です。</string>
     <string name="controller_connected">接続済み</string>
     <string name="controller_disconnected">未接続です。USB データケーブルを接続してください。</string>
-    <string name="controller_preparing">コントローラーを準備しています…</string>
+    <string name="controller_preparing">コントローラーを準備しています</string>
     <string name="controller_stopped">コントローラーを停止しました。操作は Android に戻ります。</string>
     <string name="controller_failed">コントローラーモードに失敗しました。USB モードに戻って再試行してください。</string>
     <string name="controller_stop">コントローラーモードを停止</string>
@@ -178,7 +178,7 @@
     <string name="usb_device_policy_unavailable">USB 機能の検証を利用できません。設定を再起動してから再試行してください。</string>
     <string name="usb_device_boot_hint">PC を再起動し、ここに接続したキーボードでブートメニューキー（通常は F12、F11、Esc、F8）を押してください。</string>
     <string name="usb_device_failed">USB デバイスセッションに失敗しました。停止して、ケーブルとストレージを確認してから再試行してください。</string>
-    <string name="usb_device_preparing">USB デバイスを準備しています…</string>
+    <string name="usb_device_preparing">USB デバイスを準備しています</string>
     <string name="usb_device_stop">停止</string>
     <string name="usb_device_exit">停止するには Select + Start を 2 秒間長押しします。画面がオンの間は Power でも停止します。</string>
     <string name="usb_device_dark">画面をオフにする</string>
@@ -187,7 +187,7 @@
     <string name="usb_device_route_keyboard">キーボード画面 · Select + L1：ゲームパッドパススルー</string>
     <string name="usb_device_route_gamepad">ゲームパッドパススルー · Select + L1：キーボード画面</string>
     <string name="usb_device_battery">バッテリー：%1$d%%</string>
-    <string name="usb_device_low_battery">バッテリー：%1$d%% — 低残量。セッション中はコンソールがバッテリーで動作します。</string>
+    <string name="usb_device_low_battery">バッテリー：%1$d%% - 低残量。セッション中はコンソールがバッテリーで動作します。</string>
     <string name="usb_device_cd">CD：%1$s</string>
     <string name="usb_device_disk">ドライブ：%1$s</string>
     <string name="usb_device_controller_type">コントローラーの種類</string>
@@ -294,7 +294,7 @@
     <string name="usb_virtual_recovery">中断された操作を安全に片付けられませんでした。書き込み可能な EASYROMS カードを挿し直してから更新してください。共有を停止し、イメージを使っているアプリを閉じてください。</string>
     <string name="usb_charging_title">充電器を抜いてください</string>
     <string name="usb_charging_body">充電と USB デバイスとしての動作は同時にできません。充電器がつながっていると USB ポートが周辺機器用に戻るため、この機能を開始できません。\n\n続けるには充電器を抜いてください。使用中はバッテリーで動作します。</string>
-    <string name="usb_charging_wait">充電器が抜かれるのを待っています…</string>
+    <string name="usb_charging_wait">充電器が抜かれるのを待っています</string>
     <string-array name="usb_mode_functions_entries" translatable="false">
         <item>ファイル転送</item>
         <item>写真転送（PTP）</item>
@@ -309,14 +309,14 @@
     <string name="usb_drive_image_warning">共有を停止するまで、Android でこのファイルを編集、置換、削除しないでください。</string>
     <string name="keyboard_legend_keys">十字キー: 選択 · A: キーを押し続ける · B: 削除 · X: スペース · Y / Start: Enter\n音量: 明るさ</string>
     <string name="usb_device_title_setting">USB デバイスエミュレーター（アルファ版 / 実験的機能）</string>
-    <string name="usb_stage_validate">設定を確認中…</string>
-    <string name="usb_stage_save">現在の状態を保存中…</string>
-    <string name="usb_stage_gate">Android 標準の USB を一時停止中…</string>
-    <string name="usb_stage_unbind">USB ポートを解放中…</string>
-    <string name="usb_stage_configure">USB デバイスを構成中…</string>
-    <string name="usb_stage_controller">コントローラーを起動中…</string>
-    <string name="usb_stage_role">ポートをデバイスモードに切り替え中…</string>
-    <string name="usb_stage_bind">PC に接続中…</string>
+    <string name="usb_stage_validate">設定を確認中</string>
+    <string name="usb_stage_save">現在の状態を保存中</string>
+    <string name="usb_stage_gate">Android 標準の USB を一時停止中</string>
+    <string name="usb_stage_unbind">USB ポートを解放中</string>
+    <string name="usb_stage_configure">USB デバイスを構成中</string>
+    <string name="usb_stage_controller">コントローラーを起動中</string>
+    <string name="usb_stage_role">ポートをデバイスモードに切り替え中</string>
+    <string name="usb_stage_bind">PC に接続中</string>
     <string name="usb_drive_iso_hint">起動やインストールに使う ISO を選んでください。ここには光ディスクのイメージだけが表示されます。通常の USB ドライブは「ドライブ」用途にあります。</string>
     <string name="usb_hint_next">次へ</string>
     <string name="usb_hint_start">開始</string>
@@ -325,7 +325,7 @@
     <string name="usb_hint_wake">画面オン / 停止</string>
     <string name="usb_hint_keys_screen_off">Select + R1</string>
     <string name="usb_hint_keys_wake">Start + Select</string>
-    <string name="usb_device_dark_hint">画面をオフにしています… Start + Select でキャンセルできます。</string>
+    <string name="usb_device_dark_hint">画面をオフにしています。 Start + Select でキャンセルできます。</string>
     <string name="usb_device_dac">USB オーディオ DAC</string>
     <string name="usb_device_connect_only">接続のみ</string>
     <string name="usb_device_connect_only_summary">アプリを開かずに有線ネットワークを開始します。</string>
@@ -366,14 +366,14 @@
     <string name="usb_wizard_writable">読み書き可能</string>
     <string name="usb_wizard_unknown_filesystem">不明なファイルシステム</string>
     <string name="usb_emulator_wifi_info">この USB ポート（%1$s）の Wi-Fi はエミュレーション中に切断されます。終了後、必要に応じてアダプターを挿し直すか本体を再起動してください。</string>
-    <string name="usb_emulator_checking">利用できるオプションを確認中…</string>
+    <string name="usb_emulator_checking">利用できるオプションを確認中</string>
     <string name="usb_emulator_controller_hint">PC にはゲームパッドとして認識されます。ゲームやコントローラー設定を開いて使用してください。</string>
     <string name="usb_emulator_input_hint">本体は PC 用のキーボードとマウスとして動作します。</string>
     <string name="usb_emulator_keyboard_hint">本体は PC 用のキーボードとして動作します。</string>
     <string name="usb_emulator_mouse_hint">本体は PC 用のマウスとして動作します。</string>
     <string name="usb_emulator_drive_hint">PC に USB ドライブとして表示されます。ファイルマネージャーで開いてください。</string>
     <string name="usb_emulator_cd_hint">PC には読み取り専用の CD/DVD ドライブとして認識されます。</string>
-    <string name="usb_emulator_preparing_storage">選択したドライブを準備中… 使用中のアプリが閉じるまで時間がかかる場合があります。</string>
+    <string name="usb_emulator_preparing_storage">選択したドライブを準備中。 使用中のアプリが閉じるまで時間がかかる場合があります。</string>
     <string name="usb_emulator_session_hint">Select + R1 で画面をオフにします。Start + Select で画面をオンにし、2 秒長押しで停止します。Power でも画面をオンにできます。</string>
     <string name="usb_emulator_cable_prompt">USB-C ケーブルを今すぐ PC に接続してください。</string>
     <string name="usb_emulator_cable_hint">PC が認識しない場合は、USB-C プラグの向きを裏返してください。それでも失敗する場合は、本体を再起動してもう一度お試しください。</string>
@@ -381,11 +381,11 @@
     <string name="usb_image_change_label">ボリュームラベルを変更</string>
     <string name="usb_image_create_only">PC に接続せずにファイルを作成します。</string>
     <string name="usb_image_create_use">作成して使用</string>
-    <string name="usb_image_finding">新しいディスクイメージを検索中…</string>
+    <string name="usb_image_finding">新しいディスクイメージを検索中</string>
     <string name="usb_image_size_clamped">空き容量に合わせてサイズを調整しました: %1$s GB。</string>
     <string name="usb_emulator_start_app">USB ネットワーク接続を開始し、アプリを開きます。</string>
-    <string name="usb_emulator_preparing_easyroms">EASYROMS を準備中… 使用中のアプリが閉じるまで時間がかかる場合があります。</string>
-    <string name="usb_emulator_stopping">USB デバイスエミュレーターを停止中…</string>
+    <string name="usb_emulator_preparing_easyroms">EASYROMS を準備中。 使用中のアプリが閉じるまで時間がかかる場合があります。</string>
+    <string name="usb_emulator_stopping">USB デバイスエミュレーターを停止中</string>
     <string name="usb_emulator_stop_wait">ストレージの終了処理が完了し、Android に戻るのを待っています。</string>
     <string name="usb_drive_image_unsupported">これらのディスクイメージは本体が直接共有できない形式です。まず通常の .img に変換してください: <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_audioin_title">音声入力</string>

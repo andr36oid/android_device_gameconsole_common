@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="overlay_title">ئىقتىدار كۆرسەتكۈچى</string>
+    <string name="overlay_summary">ئويۇن ئۈستىدە FPS، CPU، تېمپېراتۇرا ۋە توكداننى كۆرسەت</string>
+    <string name="overlay_switch">ئىقتىدار كۆرسەتكۈچىنى ئاچ</string>
+    <string name="overlay_blocked">Kernel Tweaks تا تاقالغان («ئىقتىدار ئۆلچەملىرىنى يىغما»)</string>
+    <string name="overlay_position">ئورنى</string>
+    <string name="overlay_shows">كۆرسىتىدىغانلىرى</string>
+    <string name="show_fps">رامكا نىسبىتى (FPS)</string>
+    <string name="show_fps_summary">پەقەت بۇ بەلگىلەنسە، \"60 FPS\" دېگەندەكلا كۆرۈنىدۇ</string>
+    <string name="show_cpu">CPU يۈكى</string>
+    <string name="show_gpu">GPU يۈكى</string>
+    <string name="show_speeds">CPU، GPU ۋە ئەسلەك سۈرئىتى</string>
+    <string name="show_temp">تېمپېراتۇرا</string>
+    <string name="show_battery">توكدان دەرىجىسى</string>
+    <string name="show_power">توكدان قۇۋۋەت سەرپىياتى</string>
+    <string name="show_ram">RAM ئىشلىتىلىشى</string>
+    <string name="show_storage">SD كارتا پائالىيىتى</string>
+    <string name="show_time">سائەت</string>
+    <string name="overlay_layout_group">ئورۇنلاشتۇرۇش</string>
+    <string name="overlay_layout">تىزىلىش شەكلى</string>
+    <string name="overlay_label_color">بەلگە رەڭگى</string>
+    <string name="overlay_value_color">سان رەڭگى</string>
+    <string name="overlay_warning_colors_summary">تۆۋەن رامكا نىسبىتى، ئىسسىقلىق ۋە ئاز توكقا يېشىل، سېرىق ياكى قىزىل</string>
+    <string name="overlay_background">تەگلىك</string>
+    <string name="overlay_interval">يېڭىلىنىش</string>
+    <string name="overlay_reset_summary">FPS، CPU، تېمپېراتۇرا ۋە توكداننى سول ئۈستىدە ئالاھىدە رەڭدە كۆرسىتىشكە قايتۇر</string>
+    <string name="overlay_about">FPS ئېكراننىڭ ئالدىنقى سېكۇنتتا قانچە رامكا كۆرسەتكەنلىكىدۇر. ئېكراندا ھەرىكەت بولمىسا 0 گە چۈشىدۇ، بۇ نورمال.\n\nسانلار سېكۇنتىغا بىر قېتىم يېڭىلىنىدۇ («يېڭىلىنىش»قا قاراڭ)، سەرپىياتى ناھايىتى ئاز. كۆرسەتكۈچ ئويۇننى ئاستىلاتسا، ئۇنى تاقاڭ ياكى پەقەت رامكا نىسبىتىنى كۆرسىتىڭ.\n\nبۇ كۆرسەتكۈچنى ئىشلەتكەندىن كېيىن تېز تەڭشەكلەردە ئۇنىڭ كاتەكچىسى كۆرۈنىدۇ.</string>
+    <string name="channel_name">ئىقتىدار كۆرسەتكۈچى</string>
+    <string name="notification_title">ئىقتىدار كۆرسەتكۈچى ئوچۇق</string>
+    <string name="notification_text">كۆرسىتىدىغان تۈرلەرنى ئۆزگەرتىش ئۈچۈن بېسىڭ</string>
+    <string name="notification_turn_off">تاقا</string>
+    <string name="tile_label">ئىقتىدار كۆرسەتكۈچى</string>
+    <string name="tile_on">ئوچۇق</string>
+    <string name="tile_off">تاقاق</string>
+    <string name="tile_blocked">Kernel Tweaks تا تاقاق</string>
+    <string name="hud_fps">FPS</string>
+    <string name="hud_cpu">CPU</string>
+    <string name="hud_gpu">GPU</string>
+    <string name="hud_temp">ھارارەت</string>
+    <string name="hud_bat">توكدان</string>
+    <string name="hud_ram">RAM</string>
+    <string name="hud_storage">ساقلىغۇچ</string>
+    <string-array name="layout_entries">
+        <item>بىر قۇر</item>
+        <item>ئىككى قۇر</item>
+        <item>ھەر قۇردا بىر ئۆلچەم</item>
+    </string-array>
+    <string-array name="position_entries">
+        <item>سول ئۈستى</item>
+        <item>ئۈستى ئوتتۇرا</item>
+        <item>ئوڭ ئۈستى</item>
+        <item>سول ئاستى</item>
+        <item>ئاستى ئوتتۇرا</item>
+        <item>ئوڭ ئاستى</item>
+    </string-array>
+    <string name="overlay_size">تېكىست چوڭلۇقى</string>
+    <string-array name="size_entries">
+        <item>كىچىك</item>
+        <item>ئادەتتىكى</item>
+        <item>چوڭ</item>
+        <item>بەك چوڭ</item>
+    </string-array>
+    <string name="overlay_colors_group">رەڭلەر</string>
+    <string-array name="color_entries">
+        <item>ئالاھىدە رەڭ</item>
+        <item>ئاق</item>
+        <item>كۈلرەڭ</item>
+        <item>كۆكۈچ يېشىل</item>
+        <item>كۆك</item>
+        <item>يېشىل</item>
+        <item>سېرىق</item>
+        <item>قىزغۇچ سېرىق</item>
+        <item>قىزىل</item>
+        <item>ھالرەڭ</item>
+        <item>بىنەپشە</item>
+    </string-array>
+    <string name="overlay_warning_colors">ئاگاھلاندۇرۇش رەڭلىرى</string>
+    <string-array name="background_entries">
+        <item>يوق</item>
+        <item>سۈزۈك</item>
+        <item>قاراڭغۇ</item>
+        <item>پۈتۈنلەي قارا</item>
+    </string-array>
+    <string name="overlay_more_group">تېخىمۇ كۆپ</string>
+    <string-array name="interval_entries">
+        <item>سېكۇنتىغا ئىككى قېتىم</item>
+        <item>ھەر سېكۇنتتا</item>
+        <item>ھەر 2 سېكۇنتتا</item>
+    </string-array>
+    <string name="overlay_reset">كۆڭۈلدىكىگە قايتۇر</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">كادىر ۋاقتى گرافىكى</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">ئاخىرقى 20 كادىرنىڭ ئارىلىقىنى كۆرسىتىدۇ.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">سەھنە بەلگىسى</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">بەلگىسىز</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">ئويۇن جەريانى</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">تىزىم</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">كىنو پارچىسى</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">ئەڭ يۇقىرى %d ms</string>
+    <string name="overlay_fps_log">FPS نى ھۆججەتكە خاتىرىلەش</string>
+    <string name="overlay_fps_log_summary">سىناقچىلار ئۈچۈن: overlay كۆرۈنۈپ تۇرغاندا ھەر بىر ئويۇن ۋە كۈن ئۈچۈن Android/data/org.andr36oid.perfoverlay/files/fps-log ئىچىدە بىر ھۆججەت</string>
+</resources>

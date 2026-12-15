@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">Түргэн цэвэрлэгээ</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">Хуучин шинэчлэлтийг устгах</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">Аппын кэшийг цэвэрлэх</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">Үлдсэн файлуудыг цэвэрлэх</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">Шэйдер кэшийг цэвэрлэх</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">Хамгийн сүүлд татсан шинэчлэлт болон явагдаж буй шинэчлэлтийг үлдээнэ.</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">Нэг хоногоос дээш хугацааны, дутуу үлдсэн нөөцлөлт болон дискний шахалтын түр файлуудыг устгах уу?</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">Тоглоомыг дараагийн удаа тоглоход шэйдер кэшийг дахин үүсгэнэ.</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">Цэвэрлэгээ дууслаа.</string>
+</resources>

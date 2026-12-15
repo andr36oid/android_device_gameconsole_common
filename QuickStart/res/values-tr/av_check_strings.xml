@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nAçık</string>
     <string name="av_chip_off">%1$s\nKapalı</string>
     <string name="av_sound_title">Ses kontrolü</string>
-    <string name="av_sound_body">Kısa bir melodi döngü halinde çalıyor. Müziği duyuyor musun?</string>
-    <string name="av_sound_playing">Müzik çalıyor…</string>
-    <string name="av_sound_opt_speaker">Evet – hoparlörden</string>
-    <string name="av_sound_opt_hp">Evet – kulaklıktan (tak)</string>
+    <string name="av_sound_opt_speaker">Evet - hoparlörden</string>
+    <string name="av_sound_opt_hp">Evet - kulaklıktan (tak)</string>
     <string name="av_sound_opt_none">Hiç ses yok</string>
     <string name="av_sound_skip">Bu kontrolü atla</string>
     <string name="av_sound_replay_hint">Y melodiyi yeniden çalar</string>
-    <string name="av_sound_speaker_ok">Harika – ses çalışıyor.</string>
+    <string name="av_sound_speaker_ok">Harika - ses çalışıyor.</string>
     <string name="av_sound_hp_prompt">Kulaklığını tak. Müzik kulaklıktan gelince \"Duyuyorum\" seçeneğini belirle.</string>
     <string name="av_sound_hp_hear">Duyuyorum</string>
     <string name="av_sound_hp_still">Hâlâ ses yok</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Evet, duyuyorum</string>
     <string name="av_sound_hear_no">Hâlâ hiçbir şey yok</string>
     <string name="av_sound_left_default">Ses varsayılan ayarında bırakıldı. Daha sonra Ayarlar › Sistem › Çekirdek Düzenlemeleri bölümünden değiştirebilirsin.</string>
+    <string name="av_sound_body">Hoparlörü ve kulaklık girişini denemek için kısa bir melodi çalar. Siz başlatana kadar ses çıkmaz.</string>
+    <string name="av_sound_playing">Melodi çalıyor. Duyuyor musunuz?</string>
+    <string name="av_sound_ready">Hazırsanız başlayın.</string>
+    <string name="av_sound_play">Test melodisini çal</string>
+    <string name="av_sound_play_again">Yeniden çal</string>
 </resources>

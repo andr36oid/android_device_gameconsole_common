@@ -1,0 +1,7 @@
+sys.andr36oid.pmn.gpu      u:object_r:andr36oid_pmn_request_prop:s0 exact string
+sys.andr36oid.pmn.port     u:object_r:andr36oid_pmn_request_prop:s0 exact string
+sys.andr36oid.pmn.request  u:object_r:andr36oid_pmn_request_prop:s0 exact string
+sys.andr36oid.pmn.error    u:object_r:andr36oid_pmn_status_prop:s0 exact string
+sys.andr36oid.pmn.state    u:object_r:andr36oid_pmn_status_prop:s0 exact string
+sys.andr36oid.cores.request u:object_r:andr36oid_cores_request_prop:s0 exact string
+sys.andr36oid.cores         u:object_r:andr36oid_cores_status_prop:s0 exact string

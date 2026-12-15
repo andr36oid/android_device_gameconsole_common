@@ -69,7 +69,7 @@ last_good() {
 }
 
 stamp() {
-    mkdir -p "$DIR"
+    [ -d "$DIR" ] || mkdir -p "$DIR"
     touch "$STAMP"
 }
 
@@ -77,42 +77,49 @@ to_rtc() {
     hwclock -u -w -f "$RTC" || say "could not write the RTC"
 }
 
-# The time to set the clock to, or nothing if it looks fine.
-# $1 now, $2 build date, $3 last good time (0 = unknown)
-restore_target() {
+# $1 now, $2 build date
+before_build() {
     case "$2" in
-        ''|*[!0-9]*|0) return ;;
+        ''|*[!0-9]*|0) return 1 ;;
     esac
-    gt "$2" "$1" || return
-    if gt "$3" "$(cap "$2")"; then
-        cap "$2"
-    elif gt "$3" "$2"; then
-        echo "$3"
-    else
+    gt "$2" "$1"
+}
+
+# $1 build date, $2 last good time (0 = unknown)
+restore_target() {
+    limit=$(cap "$1")
+    if gt "$2" "$limit"; then
+        echo "$limit"
+    elif gt "$2" "$1"; then
         echo "$2"
+    else
+        echo "$1"
     fi
 }
 
 case "$1" in
     boot)
         now=$(date +%s)
-        build=$(getprop ro.build.date.utc)
-        last=$(last_good)
-        target=$(restore_target "$now" "$build" "$last")
-        if [ -n "$target" ]; then
-            if date "@$target" > /dev/null; then
-                to_rtc
-                setprop sys.andr36oid.clock_restored 1
-                say "clock was reset ($(date -u -d "@$now" 2>/dev/null)), set to $(date -u)"
-            else
-                say "clock was reset but could not be set"
+        build=${2-$(getprop ro.build.date.utc)}
+        if before_build "$now" "$build"; then
+            target=$(restore_target "$build" "$(last_good)")
+            if [ -n "$target" ]; then
+                if date "@$target" > /dev/null; then
+                    to_rtc
+                    setprop sys.andr36oid.clock_restored 1
+                    say "clock was reset ($(date -u -d "@$now" 2>/dev/null)), set to $(date -u)"
+                else
+                    say "clock was reset but could not be set"
+                fi
             fi
+            # Keep the last good stamp if the attempt left the clock wrong.
+            now=$(date +%s)
+            before_build "$now" "$build" && exit 0
         fi
-        # Never stamp a clock that is still wrong: that would lose the last good time
-        [ -n "$(restore_target "$(date +%s)" "$build" 0)" ] || stamp
+        stamp
         ;;
     shutdown)
-        [ -n "$(restore_target "$(date +%s)" "$(getprop ro.build.date.utc)" 0)" ] || stamp
+        before_build "$(date +%s)" "$(getprop ro.build.date.utc)" || stamp
         to_rtc
         ;;
     *)

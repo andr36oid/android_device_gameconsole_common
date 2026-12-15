@@ -264,7 +264,7 @@ public class CardFragment extends PreferenceFragment {
     }
 
     private void showDetails(Context c, Card card, Snapshot snap, Map<String, String> speed) {
-        final String size = Formatter.formatShortFileSize(c, card.diskBytes);
+        final String size = Texts.labelSize(c, card.diskBytes, !card.sd);
         mDetails.setTitle(c.getString(card.sd ? R.string.details_title
                 : R.string.details_title_usb, card.name, size));
         final StringBuilder sb = new StringBuilder();

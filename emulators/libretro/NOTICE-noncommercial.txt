@@ -8,9 +8,9 @@ Do not sell devices or images that contain them.
 
 ================================================================================
 snes9x2010  (LicenseRef-snes9x)
-source: https://github.com/libretro/snes9x2010.git
-commit: fe690dd321fa5a46b5234a2bde089d2518c62b0e
-sha256: b3d40db3a3b90b7a89d988177bbf0c7fed27d09b85bc82e3f25038db4fa58b85
+source: https://github.com/andr36oid/snes9x2010.git
+commit: 689b712b27736075d791e080c996b17e0fb5c819
+sha256: 374b566f1ad4ec932a82baed845c97d3a417519aac5c02657d9d7b101eaa015d
 ================================================================================
   Snes9x - Portable Super Nintendo Entertainment System (TM) emulator.
   (c) Copyright 1996 - 2002  Gary Henderson (gary.henderson@ntlworld.com),
@@ -3356,9 +3356,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
 picodrive  (LicenseRef-picodrive)
-source: https://github.com/libretro/picodrive.git
-commit: ab021146b70eef7ec0ac2afe06a94e9b4c16ef74
-sha256: 56eb54ef00c4f6b240baebe22afd8d293fa82cece499f916c070196c3105c721
+source: https://github.com/andr36oid/picodrive.git
+commit: 30a0da5edd0906303d96bda503908ff0dd09e71b
+sha256: 34528f0104a5fd8008f44d038186daa2648413d4cfeeb0f3c07eace839e160f8
 ================================================================================
 
  Redistribution and use of this code or any derivative works are permitted

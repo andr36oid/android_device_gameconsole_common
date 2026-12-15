@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# Prepared-card DARKOS transport; source after the image/release libraries.
+# Prepared-card LINUX transport (the partition is called DARKOS on older cards); source after the image/release libraries.
 PREPARED_DIR="$CONTROL/prepared"
 SOURCE_TRANSPORT=${SOURCE_TRANSPORT:-file}
 prepared_boot_unlock() {
@@ -10,7 +10,7 @@ prepared_pin_manifest() (
   while ! mkdir "$lock" 2>/dev/null; do
     pid=$(cat "$lock/pid" 2>/dev/null)
     if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then rm -rf "$lock"; continue; fi
-    n=$((n+1)); [ "$n" -le 150 ] || exit 4; sleep 0.2
+    n=$((n+1)); [ "$n" -le "${A36_PREPARED_LOCK_TRIES:-150}" ] || exit 4; sleep 0.2
   done
   printf '%s\n' "$$" > "$lock/pid"
   trap 'umount "$mountpoint" 2>/dev/null || :; prepared_boot_unlock' EXIT
@@ -20,7 +20,7 @@ prepared_pin_manifest() (
   mkdir -p "$mountpoint" || exit 1
   mount -t vfat -o ro,nosuid,nodev,noexec,noatime "$PREPARED_BOOTDEV" "$mountpoint" || exit 2
   if [ ! -e "$mountpoint/andr36oid-darkosen.json" ]; then
-    if awk '$1=="DARKOS" {found=1} END {exit !found}' "$mountpoint/andr36oid-layout.txt" 2>/dev/null; then exit 1; fi
+    if awk '$1=="LINUX" || $1=="DARKOS" {found=1} END {exit !found}' "$mountpoint/andr36oid-layout.txt" 2>/dev/null; then exit 5; fi
     exit 3
   fi
   "$SUPPORT" partition-pin "$mountpoint/andr36oid-darkosen.json" "$PREPARED_DIR/manifest.json"
@@ -39,6 +39,33 @@ prepared_devices() {
   PREPARED_DISK=${sysdev%p2}; PREPARED_PART="${PREPARED_DISK}p14"; PREPARED_BOOTDEV="${PREPARED_DISK}p1"
   [ "$sysdev" = "${PREPARED_DISK}p2" ] && [ "$bootdev" = "$PREPARED_BOOTDEV" ]
 }
+# The geometry probe must already have proved this is the reserved LINUX
+# partition. A missing BOOT record is usable only when every byte is zero.
+prepared_slot_info() (
+  local pin_rc=0 info distribution
+  prepared_pin_manifest || pin_rc=$?
+  case "$pin_rc" in
+    0)
+      info=$("$SUPPORT" partition-describe "$PREPARED_DIR/manifest.json") || exit 1
+      distribution=$(field "$info" distribution | tr '[:upper:]' '[:lower:]')
+      local target id generation
+      target=$("$SUPPORT" partition-target "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}") || exit 1
+      id=$(field "$target" source_id); generation=$(field "$info" generation)
+      if [ -f "$CONTROL/removals/$id/ready" ]; then printf 'empty=0\nunavailable=removal_pending\n'; exit 0; fi
+      if command -v container_is_removed >/dev/null && container_is_removed "$id" "$generation" && [ ! -f "$CONTROL/removals/$id/ready" ]; then
+        printf 'distribution=%s\nempty=0\navailable=1\n' "${distribution:-darkosen}"
+        exit 0
+      fi
+      printf 'distribution=%s\nempty=0\n' "${distribution:-darkosen}" ;;
+    3|5)
+      info=$("$SUPPORT" partition-empty "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}") || exit 1
+      printf '%s\n' "$info"
+      if [ "$(field "$info" empty)" != 1 ]; then
+        if [ "$pin_rc" = 3 ]; then printf 'unavailable=no_partition\n'; else printf 'unavailable=unknown_contents\n'; fi
+      fi ;;
+    *) exit 1 ;;
+  esac
+)
 prepared_invalid() { publish prepared_error "$1"; publish prepared_state invalid; return 1; }
 prepared_native_error() {
   if grep -q 'newer Android\|minimum build syntax' "$PREPARED_DIR/error.tmp"; then prepared_invalid incompatible_build
@@ -54,7 +81,7 @@ prepared_probe() {
   mkdir -p "$PREPARED_DIR/cache" "$STATE"; chmod 0700 "$PREPARED_DIR" "$PREPARED_DIR/cache"
   prepared_pin_manifest 2> "$PREPARED_DIR/error.tmp" || pin_rc=$?
   cat "$PREPARED_DIR/error.tmp" >> "$STATE/prepared.log"
-  if [ "$pin_rc" = 3 ] && grep -q '^PARTNAME=DARKOS$' "${A36_BLOCK_SYS:-/sys/class/block}/${PREPARED_PART##*/}/uevent" 2>/dev/null; then pin_rc=1; fi
+  if [ "$pin_rc" = 3 ] && grep -qE '^PARTNAME=(LINUX|DARKOS)$' "${A36_BLOCK_SYS:-/sys/class/block}/${PREPARED_PART##*/}/uevent" 2>/dev/null; then pin_rc=1; fi
   if [ "$pin_rc" = 3 ]; then
     publish prepared 0; publish prepared_error ""; publish prepared_state ""; publish prepared_id ""; publish prepared_generation ""; return 1
   fi
@@ -95,6 +122,12 @@ prepared_probe() {
   else return 1
   fi
   PREPARED_INFO=$info
+  # These three never become the default by themselves. On a console without any game
+  # system data (new card, factory reset) the one on the partition was chosen in the flasher.
+  set -- "$CONTROL"/containers/*.conf
+  if [ ! -e "$1" ] && [ -z "$(getprop "$SELECT_PROP")" ] && [ ! -e "$CONTROL/removed/$(field "$info" source_id)" ]; then
+    case "$(container_system "$info" "")" in arkos|arkos4clone|mustardos) setprop "$SELECT_PROP" "$(field "$info" source_id)";; esac
+  fi
   publish prepared_error ""; publish prepared_state ready; publish prepared_bytes "$(field "$info" size)"
   publish prepared_id "$(field "$info" source_id)"; publish prepared_generation "$(field "$info" generation)"
   return 0
@@ -113,7 +146,11 @@ resolve_partition() {
   # wait for hashing an unused partition (including an outgrown old release).
   [ -n "$selected" ] || mode=verify
   prepared_probe "$mode" || return 1
+  if command -v container_is_removed >/dev/null && container_is_removed "$(field "$PREPARED_INFO" source_id)" "$(field "$PREPARED_INFO" generation)"; then return 1; fi
   [ -z "$selected" ] || [ "$selected" = "$(field "$PREPARED_INFO" source_id)" ] || return 1
+  if [ -z "$selected" ]; then
+    case "$(container_system "$PREPARED_INFO" "")" in arkos|arkos4clone|mustardos) [ "$(getprop "$SELECT_PROP")" = "$(field "$PREPARED_INFO" source_id)" ] || return 1;; esac
+  fi
   use_partition "$selected"
 }
 attach_partition_lower() {
@@ -132,3 +169,15 @@ partition_lower_valid() {
   [ "$(field "$PREPARED_INFO" source_id)" = "$FAMILY" ] && [ "$(field "$PREPARED_INFO" generation)" = "$GENERATION" ] || return 1
   awk -v p="$LOWER" -v d="$PREPARED_PART" '$1==d && $2==p && $3=="erofs" && $4 ~ /(^|,)ro(,|$)/ {ok=1} END {exit !ok}' /proc/mounts
 }
+
+# Menu discovery reads the checked manifest/partition geometry only. It neither
+# hashes the root nor changes the default and never waits on the BOOT lock.
+prepared_boot_menu_info() (
+  local description target
+  prepared_devices || exit 1
+  mkdir -p "$PREPARED_DIR" && chmod 0700 "$PREPARED_DIR" || exit 1
+  A36_PREPARED_LOCK_TRIES=0 prepared_pin_manifest || exit 1
+  description=$("$SUPPORT" partition-describe "$PREPARED_DIR/manifest.json") || exit 1
+  target=$("$SUPPORT" partition-target "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}") || exit 1
+  printf '%s\n%s\n' "$description" "$target"
+)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">سىناق ئىقتىدارلىرى</string>
+    <string name="kt_experimental_summary">سىناق قىلغۇچىلارغا. كۆڭۈلدىكىدە تاقاق. كۆرگەنلىرىڭىزنى بىزگە ئېيتىڭ.</string>
+    <string name="kt_exact_fps">رامكىنى دەل سانا</string>
+    <string name="kt_exact_fps_summary">ئىقتىدار كۆرسەتكۈچى تەخمىن قىلماي، ئويۇن كۆرسەتكەن ھەر رامكىنى سانايدۇ.</string>
+    <string name="kt_mem_compaction">ئارقا ئەپلەرنىڭ ئەسلىكىنى پىرىسلا</string>
+    <string name="kt_mem_compaction_summary">ئالدىدىكى ئويۇنغا ئەسلەك بوشىتىدۇ. 5.10 يادروسى كېرەك.</string>
+    <string name="kt_mem_freezer">ئارقا ئەپلەرنى توڭلات</string>
+    <string name="kt_mem_freezer_summary">ئارقا ئەپلەرگە قايتقۇچە CPU ۋاقتى بېرىلمەيدۇ. 5.10 يادروسى كېرەك.</string>
+    <string name="kt_tether_phone_mac">بەزى تېلېفونلار ئۈچۈن USB تور تارقىتىش تۈزىتىشى</string>
+    <string name="kt_tether_phone_mac_what">تېلېفوننىڭ كونترول سۇپىسى ئۈچۈن تاللىغان تور ئادرېسىنى ئىشلىتىدۇ، تاسادىپىي ئادرېسنى ئەمەس.</string>
+    <string name="kt_tether_phone_mac_why">USB تور تارقىتىشى ئۇلانغان، ئەمما ھېچقانداق بەت ئېچىلمىغان تېلېفونلار ئۈچۈن. تور تارقىتىش ئىشلىسە تاقاق قوي. ئۆزگەرتكەندىن كېيىن تېلېفوننى چىقىرىپ قايتا چېتىڭ.</string>
+    <string name="kt_wireless_display">سىمسىز ئېكران</string>
+    <string name="kt_wireless_display_summary">كونترول سۇپىسىنىڭ ئېكرانىنى Wi-Fi Direct ئارقىلىق كۆرسىتىدۇ. كۆپرەك ئەسلەك ئىشلىتىدۇ، قايتا قوزغالغاندىن كېيىن كۈچكە ئىگە بولىدۇ.</string>
+    <string name="kt_wireless_display_unsupported">بۇ Wi-Fi ماسلاشتۇرغۇچ Wi-Fi Direct نى قوللايدىغانلىقىنى بىلدۈرمىدى.</string>
+</resources>

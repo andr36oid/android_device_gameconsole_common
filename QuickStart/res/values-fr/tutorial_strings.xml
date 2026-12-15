@@ -57,8 +57,6 @@
 
     <!-- FN = home -->
     <string name="tutorial_home_title">FN est le bouton Accueil</string>
-    <string name="tutorial_home_body">Appuyez sur FN seul pour revenir à l\'écran d\'accueil de n\'importe où, même depuis un jeu. L\'écran d\'accueil, c\'est Daijishou, où se trouvent vos jeux et vos applis.\n\nEssayez maintenant : appuyez sur FN. Ce tutoriel revient tout seul quelques secondes plus tard.</string>
-    <string name="tutorial_home_body_simple">Appuyez sur FN seul pour revenir à l\'écran d\'accueil de n\'importe où, même depuis un jeu. L\'écran d\'accueil, c\'est Simple UI : vos applis préférées sous « Épinglés », toutes les applis sous « Applications ».\n\nEssayez maintenant : appuyez sur FN. Ce tutoriel revient tout seul quelques secondes plus tard.</string>
     <string name="tutorial_home_task">Appuyez sur FN</string>
     <string name="tutorial_home_back">Vous revoilà. Ce n\'est pas plus compliqué que ça.</string>
 
@@ -91,8 +89,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">Où mettre vos jeux</string>
-    <string name="tutorial_games_body">Mettez la carte SD dans un ordinateur. En plus d\'un petit lecteur BOOT, elle affiche un grand lecteur nommé EASYROMS : c\'est pour vos jeux.\n\nDonnez à chaque système son propre dossier, nommé par exemple nes, snes, gba, megadrive ou psx.\n\nOuvrez ensuite Daijishou (appuyez sur FN), ajoutez une plate-forme et choisissez son dossier sur EASYROMS. Daijishou liste les jeux et les lance dans RetroArch ou PPSSPP.</string>
-    <string name="tutorial_games_body_no_fn">Mettez la carte SD dans un ordinateur. En plus d\'un petit lecteur BOOT, elle affiche un grand lecteur nommé EASYROMS : c\'est pour vos jeux.\n\nDonnez à chaque système son propre dossier, nommé par exemple nes, snes, gba, megadrive ou psx.\n\nOuvrez ensuite Daijishou, ajoutez une plate-forme et choisissez son dossier sur EASYROMS. Daijishou liste les jeux et les lance dans RetroArch ou PPSSPP.</string>
     <!-- Under the games text, when the EASYROMS partition was found -->
     <string name="tutorial_games_space">EASYROMS sur cette carte : <xliff:g id="free">%1$s</xliff:g> libres sur <xliff:g id="total">%2$s</xliff:g>.</string>
 
@@ -104,4 +100,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">Tutoriel</string>
     <string name="tutorial_change_fn">Changer FN</string>
+    <string name="tutorial_home_body">Appuyez sur FN seul pour revenir à l\'écran d\'accueil depuis n\'importe où, même en jeu. C\'est là, dans Yasaburō, que se trouvent vos jeux et vos applis.\n\nEssayez maintenant : appuyez sur FN. Le tutoriel revient tout seul au bout de quelques secondes.</string>
+    <string name="tutorial_games_body_ready">Insérez la carte SD dans un ordinateur. À côté du petit lecteur BOOT, vous verrez un grand lecteur nommé EASYROMS : c\'est là que vont vos jeux.\n\nPlacez chaque jeu dans le dossier de son système, par exemple nes, snes, gba, megadrive ou psx.\n\nYasaburō (appuyez sur FN) reconnaît ces systèmes et leurs dossiers. Il cherche les nouveaux jeux chaque fois que vous y revenez et affiche les systèmes qui ont des jeux.</string>
+    <string name="tutorial_games_body_ready_no_fn">Insérez la carte SD dans un ordinateur. À côté du petit lecteur BOOT, vous verrez un grand lecteur nommé EASYROMS : c\'est là que vont vos jeux.\n\nPlacez chaque jeu dans le dossier de son système, par exemple nes, snes, gba, megadrive ou psx.\n\nYasaburō, l\'écran d\'accueil, reconnaît ces systèmes et leurs dossiers. Il cherche les nouveaux jeux chaque fois que vous y revenez et affiche les systèmes qui ont des jeux.</string>
 </resources>

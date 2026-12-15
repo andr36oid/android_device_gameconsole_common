@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_play">Өнөөдөр тоглосон хугацаа</string>
+    <string name="cx_breaks">Завсарлах сануулга</string>
+    <string name="cx_parental">Эцэг эхийн хяналт</string>
+    <string name="cx_pin">PIN шаардлагатай</string>
+    <plurals name="cx_minutes">
+        <item quantity="one">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+</resources>

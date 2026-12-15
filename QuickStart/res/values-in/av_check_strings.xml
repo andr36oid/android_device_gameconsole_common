@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nAktif</string>
     <string name="av_chip_off">%1$s\nNonaktif</string>
     <string name="av_sound_title">Pemeriksaan suara</string>
-    <string name="av_sound_body">Melodi singkat diputar berulang. Apakah kamu mendengar musiknya?</string>
-    <string name="av_sound_playing">Musik sedang diputar…</string>
-    <string name="av_sound_opt_speaker">Ya – dari speaker</string>
-    <string name="av_sound_opt_hp">Ya – dari headphone (colokkan)</string>
+    <string name="av_sound_opt_speaker">Ya - dari speaker</string>
+    <string name="av_sound_opt_hp">Ya - dari headphone (colokkan)</string>
     <string name="av_sound_opt_none">Tidak ada suara sama sekali</string>
     <string name="av_sound_skip">Lewati pemeriksaan ini</string>
     <string name="av_sound_replay_hint">Y memutar ulang melodinya</string>
-    <string name="av_sound_speaker_ok">Bagus – suara berfungsi.</string>
+    <string name="av_sound_speaker_ok">Bagus - suara berfungsi.</string>
     <string name="av_sound_hp_prompt">Colokkan headphone kamu. Pilih \"Saya mendengarnya\" setelah musik terdengar melaluinya.</string>
     <string name="av_sound_hp_hear">Saya mendengarnya</string>
     <string name="av_sound_hp_still">Masih tidak ada suara</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Ya, saya mendengarnya</string>
     <string name="av_sound_hear_no">Masih tidak ada apa-apa</string>
     <string name="av_sound_left_default">Suara dibiarkan pada setelan default. Kamu dapat mengubahnya nanti di Setelan › Sistem › Penyesuaian Kernel.</string>
+    <string name="av_sound_body">Tes ini memutar melodi singkat untuk memeriksa speaker dan jack headphone. Musik baru terdengar setelah Anda memulai tes.</string>
+    <string name="av_sound_playing">Musik diputar. Terdengar?</string>
+    <string name="av_sound_ready">Siap diputar.</string>
+    <string name="av_sound_play">Putar melodi uji</string>
+    <string name="av_sound_play_again">Putar lagi</string>
 </resources>

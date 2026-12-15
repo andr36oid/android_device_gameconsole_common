@@ -3,6 +3,9 @@
 on post-fs-data
     mkdir /data/misc/andr36oid-emmcinstall 0770 system system
 
+on early-init
+    setprop sys.andr36oid.emmc_confirm_started 0
+
 # started by Settings with ctl.start after writing the request file
 service andr36oid-emmcinstall /system/bin/andr36oid-emmcinstall request
     user root
@@ -12,7 +15,8 @@ service andr36oid-emmcinstall /system/bin/andr36oid-emmcinstall request
 
 # andr36oid started from the eMMC: if this is the installer's test start, tell
 # the SD card it came up
-on property:sys.boot_completed=1 && property:ro.boot.boot_devices=ff390000.dwmmc
+on property:sys.andr36oid.boot_success=1 && property:ro.boot.boot_devices=ff390000.dwmmc && property:sys.andr36oid.emmc_confirm_started=0
+    setprop sys.andr36oid.emmc_confirm_started 1
     start andr36oid-emmcinstall-confirm
 
 service andr36oid-emmcinstall-confirm /system/bin/andr36oid-emmcinstall confirm

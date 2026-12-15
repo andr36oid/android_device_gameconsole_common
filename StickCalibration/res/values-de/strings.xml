@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> von 4 Richtungen</string>
     <string name="cal_directions_done">Alle Richtungen erreicht</string>
-    <string name="cal_measuring">Die Mitte wird gemessen, Sticks nicht berühren…</string>
+    <string name="cal_measuring">Die Mitte wird gemessen, Sticks nicht berühren</string>
     <string name="cal_saved">Gespeichert. Spiele und Apps nutzen jetzt die neue Kalibrierung.</string>
     <string name="cal_not_applied">Gespeichert, aber der Treiber hat sie nicht übernommen. Starte die Konsole neu und prüfe es noch einmal.</string>
     <string name="cal_left_short">Der linke Stick hat nicht in jeder Richtung den Rand erreicht. Kreise weiter, lass dann los und drück A.</string>

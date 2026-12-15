@@ -81,7 +81,7 @@
     <string name="tile_label">CPU-Übertaktung</string>
     <string name="tile_off">Aus</string>
     <string name="gpu_tile_label">GPU-Übertaktung</string>
-    <string name="ram_tile_label">Speicher-Übertaktung</string>
+    <string name="ram_tile_label">RAM-Takt</string>
     <string name="tile_added_gpu">Kachel „GPU-Übertaktung“ zu den Schnelleinstellungen hinzugefügt</string>
     <string name="tile_added_ram">Kachel „Speicher-Übertaktung“ zu den Schnelleinstellungen hinzugefügt</string>
     <string name="profile_about_performance">Flüssigste Emulation. Die CPU fällt nie unter <xliff:g id="cpu">%1$s</xliff:g>, die Grafik läuft immer mit <xliff:g id="gpu">%2$d</xliff:g> MHz und der Speicher mit voller Geschwindigkeit. Für PS1-, N64- und PSP-Spiele. Der Akku wird schneller leer.</string>
@@ -103,7 +103,7 @@
     <string name="game_turbo_title">Game Turbo (maximale Taktraten beim Spielen)</string>
     <string name="game_turbo_summary">Solange ein Spiel im Vordergrund ist, hält diese Funktion CPU (1296 MHz), GPU (520 MHz) und Speichertakt auf den Standardwerten. Beim Spielen wird mehr Akku verbraucht. Danach werden die vorherigen Limits und normalen Governor wiederhergestellt. Explizite App-Profile haben Vorrang. Übertaktung wird nicht aktiviert.</string>
     <string name="game_affinity_title">Spiel an bestimmte Kerne binden</string>
-    <string name="game_affinity_summary">Experimentell: RetroArch oder PPSSPP bleibt auf den Kernen 2–3, während Hintergrundaufgaben und ausgewählte Geräteinterrupts auf 0–1 laufen, danach wird alles wiederhergestellt. Alle vier Kerne sind identisch; ein möglicher Vorteil entsteht durch weniger Konkurrenz und ist unsicher.</string>
+    <string name="game_affinity_summary">Experimentell: RetroArch oder PPSSPP bleibt auf den Kernen 2-3, während Hintergrundaufgaben und ausgewählte Geräteinterrupts auf 0-1 laufen, danach wird alles wiederhergestellt. Alle vier Kerne sind identisch; ein möglicher Vorteil entsteht durch weniger Konkurrenz und ist unsicher.</string>
     <string name="perf_subtitle">So läuft deine Konsole beim Spielen</string>
     <string name="perf_hint">PS1, N64 und PSP laufen am besten mit Leistung.</string>
     <string name="perf_mode_saver_tag">Längere Akkulaufzeit. Ideal für 8- und 16-Bit-Spiele.</string>

@@ -34,8 +34,11 @@ af_identity() {
 # in the heaviest stretch.
 af_target() {
     case "$1" in
-        EmuThread) AF_WANT=8 ;;
-        VulkanRenderMan) AF_WANT=4 ;;
+        # Flycast: the SH4 thread, its sound-chip worker and the render thread each get a core
+        # of their own away from cpu0, which takes every device interrupt.
+        EmuThread|Flycast-emu) AF_WANT=8 ;;
+        VulkanRenderMan|Flycast-aica) AF_WANT=4 ;;
+        Flycast-rend) AF_WANT=2 ;;
         mali-cmar-backe|SAS|AudioTrack) AF_WANT=3 ;;
         *) AF_WANT= ;;
     esac
@@ -64,6 +67,8 @@ af_thread() {
     af_setmask "$tid" "$AF_WANT" || { af_identity "$pid" "$tid" "$stamp" || return 0; return 1; }
     return 0
 }
+# Not called. As written it would widen background from cpu0 (init.rk30board.rc) to 0-1 and
+# narrow system-background, which holds the composer HAL, from 0-2 to 0-1.
 af_background() {
     local path old file inode tasks task game
     for path in /dev/cpuset/background/cpus /dev/cpuset/system-background/cpus; do
@@ -91,6 +96,8 @@ af_irqs() {
       }'
 }
 af_irq_name() { af_read /proc/interrupts | awk -v id="$1:" '$1==id {print;exit}' | sed 's/^[^:]*:[[:space:]]*[0-9[:space:]]*//'; }
+# Not called. The GIC-400 sends an interrupt to the first online CPU of its mask, so mask 3
+# leaves it on cpu0, where all device interrupts already are.
 af_irq() {
     local irq=$1 old name file="$AF_STATE/irq-$1"
     [ ! -e "$file" ] || return 0
@@ -174,7 +181,7 @@ af_main() {
     local pkg pid tid path irq stamp
     while :; do
         pkg=$(getprop "$AF_PROP"); AF_SESSION_PACKAGE=$pkg
-        case "$pkg" in com.retroarch|org.ppsspp.ppsspp) ;; *) return 0 ;; esac
+        case "$pkg" in com.retroarch|org.ppsspp.ppsspp|com.flycast.emulator) ;; *) return 0 ;; esac
         [ "$(af_read /sys/devices/system/cpu/online)" = 0-3 ] && af_live "$pkg" || break
         pid=$(af_pid "$pkg") || break
         AF_PID=$pid

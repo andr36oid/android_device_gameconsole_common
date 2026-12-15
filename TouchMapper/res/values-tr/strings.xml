@@ -143,4 +143,5 @@
     <string name="editor_replaced_stick"><xliff:g id="stick">%1$s</xliff:g> için tek bir kontrol atanmıştı. O kontrol kaldırıldı; yönler artık ayrı ayrı çalışıyor.</string>
     <string name="editor_replaced_stick_directions"><xliff:g id="stick">%1$s</xliff:g> için ayrı yön kontrolleri kaldırıldı. Artık tek bir kontrol olarak çalışıyor.</string>
     <string name="touch_overlay_off">Dokunmatik katman devre dışı - gamepad geri yüklendi</string>
+    <string name="editor_game_keeps_covering">Oyun sürekli öne geçtiği için düzenleyici kapandı. Kaydedilmeyen değişiklikler kayboldu.</string>
 </resources>

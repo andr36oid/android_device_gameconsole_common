@@ -1,0 +1,127 @@
+Programs from Alpine Linux, unchanged except for their library path. Sources: https://gitlab.alpinelinux.org/alpine/aports at the commits below.
+powerline-go: https://github.com/justjanne/powerline-go, GPL-3.0
+
+acl-libs 2.3.2-r1, LGPL-2.1-or-later AND GPL-2.0-or-later, 8bac74716d06
+bash 5.3.9-r2, GPL-3.0-or-later, 052899da729d
+bash-completion 2.18.0-r0, GPL-2.0-or-later, b35e13ac3502
+brotli-libs 1.2.1-r0, MIT, e3aa9d35acbc
+btop 1.4.8-r0, Apache-2.0, 5f5f60be1d30
+busybox 1.38.0-r9, GPL-2.0-only, 670c4c332e98
+byobu 6.12-r0, GPL-3.0-or-later
+busybox-binsh 1.38.0-r9, GPL-2.0-only, 670c4c332e98
+c-ares 1.34.9-r0, MIT, 863067b6a039
+ca-certificates-bundle 20261020-r0, MPL-2.0 AND MIT, 1c5642bff0a8
+coreutils 9.11-r3, GPL-3.0-or-later, 82170bb6a1bb
+coreutils-env 9.11-r3, GPL-3.0-or-later, 82170bb6a1bb
+coreutils-fmt 9.11-r3, GPL-3.0-or-later, 82170bb6a1bb
+coreutils-sha512sum 9.11-r3, GPL-3.0-or-later, 82170bb6a1bb
+curl 8.23.0-r0, curl, b92ab102bb2a
+diffutils 3.12-r0, GPL-3.0-or-later, 75d3777e6a0e
+file 5.48-r0, BSD-2-Clause, 34a8c4327460
+findutils 4.11.0-r2, GPL-3.0-or-later, 8e6e18f4a505
+fzf 0.75.0-r0, MIT, 4f92195a389d
+fzf-bash-plugin 0.75.0-r0, MIT, 4f92195a389d
+gawk 5.3.2-r2, GPL-3.0-or-later, 730f2f5bdc97
+grep 3.12-r0, GPL-3.0-or-later, 4cbb86a7e576
+htop 3.5.3-r0, GPL-2.0-or-later, 1990f80f3b72
+iftop 1.0_pre4-r0, GPL-2.0-or-later, 69e1af3009a4
+iperf3 3.22.1-r0, BSD-3-Clause-LBNL, c3f5359bea75
+jq 1.8.2-r0, MIT, 62e45d02acc0
+less 710-r0, GPL-3.0-or-later OR BSD-2-Clause, d1f50baf95a5
+libattr 2.5.2-r2, LGPL-2.1-or-later, 40760f1909b6
+libbz2 1.0.8-r6, bzip2-1.0.6, 33283848034c
+libcrypto3 3.5.10-r0, Apache-2.0, 50ad5d792191
+libcurl 8.23.0-r0, curl, b92ab102bb2a
+libdw 0.195-r0, GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later ), 8f1329420688
+libelf 0.195-r0, GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later ), 8f1329420688
+libevent 2.1.13-r0, BSD-3-Clause, a84430aef244
+libgcc 15.2.0-r9, GPL-2.0-or-later AND LGPL-2.1-or-later, 21530a8b7b00
+libidn2 2.3.8-r0, GPL-2.0-or-later OR LGPL-3.0-or-later, 8240e09aa2fd
+libintl 1.0-r0, LGPL-2.1-or-later, a0b12dbf67fb
+libmagic 5.48-r0, BSD-2-Clause, 34a8c4327460
+libncursesw 6.6_p20261114-r0, X11, ab3642382454
+libpcap 1.11.1-r0, BSD-3-Clause, 6034c0c3d564
+libproc2 4.0.7-r2, GPL-2.0-or-later AND LGPL-2.1-or-later, 2355dadf700a
+libpsl 0.21.5-r3, MIT, 6bd45b53fb31
+libssh2 1.11.1-r4, BSD-3-Clause, 315a222d1f21
+libssl3 3.5.10-r0, Apache-2.0, 50ad5d792191
+libstdc++ 15.2.0-r9, GPL-2.0-or-later AND LGPL-2.1-or-later, 21530a8b7b00
+libunistring 1.4.2-r0, GPL-2.0-or-later OR LGPL-3.0-or-later, 30d9f1934038
+libxxhash 0.8.3-r1, BSD-2-Clause, 3b2e469e223a
+lsof 4.99.7-r0, custom, 4fd324540e57
+lua5.4-libs 5.4.9-r0, MIT, afbfdee5c8d5
+lz4-libs 1.10.0-r1, BSD-2-Clause AND GPL-2.0-or-later, 1f16962f3423
+musl 1.2.6-r7, MIT, 68e3a21a1aa6
+musl-fts 1.2.7-r7, BSD-3-Clause, 4e8cdf57b4b8
+nano 9.3-r0, GPL-3.0-or-later, 15da593a9e00
+ncdu 1.22-r2, MIT, c5fd10d5b488
+ncurses 6.6_p20261114-r0, X11, ab3642382454
+ncurses-terminfo-base 6.6_p20261114-r0, X11, ab3642382454
+nethogs 0.8.8-r0, GPL-2.0-or-later, dd0ccda35966
+nghttp2-libs 1.71.0-r0, MIT, f1de02360edd
+nmap 7.992-r0, custom, 78f0c68453f3
+oniguruma 6.9.10-r0, BSD-2-Clause, 31082e89063d
+openssh-keygen 10.6_p2-r0, SSH-OpenSSH, d482fb5012fb
+openssh-server 10.6_p2-r0, SSH-OpenSSH, d482fb5012fb
+openssh-server-common 10.6_p2-r0, SSH-OpenSSH, d482fb5012fb
+openssh-sftp-server 10.6_p2-r0, SSH-OpenSSH, d482fb5012fb
+pcre2 10.49-r0, BSD-3-Clause, da48785f59e5
+perl 5.44.0-r0, Artistic-1.0-Perl OR GPL-1.0-or-later, 2219bf1e27e7
+popt 1.19-r4, MIT, d3abe30d4352
+procps-ng 4.0.7-r2, GPL-2.0-or-later AND LGPL-2.1-or-later, 2355dadf700a
+readline 8.3.3-r1, GPL-3.0-or-later, a854c03acdac
+rsync 3.5.2-r1, GPL-3.0-or-later, 257a12f67853
+sed 4.10-r0, GPL-3.0-or-later, b1d5c5891f86
+skalibs-libs 2.16.0.0-r0, ISC, b37afefa12a6
+ssl_client 1.38.0-r9, GPL-2.0-only, 670c4c332e98
+strace 7.2-r0, BSD-3-Clause, 4d6057d427d7
+tar 1.35-r5, GPL-3.0-or-later, a9e2a2dc46f3
+tcpdump 4.99.7-r0, BSD-3-Clause, f04ce41523ce
+tmux 3.8-r0, ISC, a2edc3c929f7
+tree 2.3.2-r0, GPL-2.0-or-later, 429bf8299b27
+unzip 6.0-r16, custom, b7410ac718d5
+utmps-libs 0.1.3.4-r1, ISC, 70e2e5769c11
+xz-libs 5.8.5-r0, GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later, 9d880e4d52b4
+zip 3.0-r13, Info-ZIP, 14226268fa7d
+zlib 1.4-r0, Zlib, b2950bb0ed4b
+zstd 1.6.0-r1, BSD-3-Clause OR GPL-2.0-or-later, feb6f46f38c5
+zstd-libs 1.6.0-r1, BSD-3-Clause OR GPL-2.0-or-later, feb6f46f38c5
+acl 2.3.2-r1, LGPL-2.1-or-later AND GPL-2.0-or-later, 8bac74716d06
+avahi-libs 0.9_rc5-r1, LGPL-2.1-or-later, fdb628568057
+cups-libs 2.4.20-r1, Apache-2.0, 805a29bd03a7
+dbus-libs 1.16.4-r1, AFL-2.1 OR GPL-2.0-or-later, 02f88147bc3b
+gdbm 1.26-r0, GPL-3.0-or-later, 1ea03990396d
+gmp 6.3.0-r4, LGPL-3.0-or-later OR GPL-2.0-or-later, 206e7b39f788
+gnutls 3.8.14-r0, LGPL-2.1-or-later, a155eabe6565
+icu-data-en 78.3-r0, ICU, 272562d96b1c
+icu-libs 78.3-r0, ICU, 272562d96b1c
+jansson 2.15.1-r0, MIT, 71e8557e8e44
+ldb 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+libauth-samba 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+libcap2 2.78-r1, BSD-3-Clause OR GPL-2.0-only, 7daca2f1f748
+libffi 3.8.2-r1, MIT, aa6e8637fb04
+libldap 2.6.15-r0, OLDAP-2.8, 6ad358ae099e
+libsasl 2.1.28-r9, BSD-3-Clause-Attribution AND BSD-4-Clause, fac808c0fddf
+libtasn1 4.21.0-r0, LGPL-2.1-or-later, 771f180774aa
+liburing 2.15-r0, LGPL-2.1-or-later OR MIT, 7344d017446e
+libwbclient 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+linux-pam 1.7.3-r0, BSD-3-Clause, bb820a40fff5
+lmdb 0.9.36-r0, OLDAP-2.8, 481fa09ef85e
+nettle 3.10.2-r0, GPL-2.0-or-later OR LGPL-3.0-or-later, bf898e6d067c
+p11-kit 0.26.2-r1, BSD-3-Clause, ee64d9bdc216
+samba-client-libs 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+samba-common 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+samba-common-server-libs 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+samba-libs 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+samba-server 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+samba-util-libs 4.23.10-r0, GPL-3.0-or-later AND LGPL-3.0-or-later, 6b9580d1dcbd
+talloc 2.4.4-r1, LGPL-3.0-or-later, d8fab7ed2b8c
+tdb-libs 1.4.15-r1, LGPL-3.0-or-later, 138cce73b696
+tevent 0.17.1-r1, LGPL-3.0-or-later, d903585f7ff1
+e2fsprogs-libs 1.47.4-r0, GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT, 8683a6972cb2
+glib 2.90.2-r0, LGPL-2.1-or-later, fa4232ca1f91
+gpm-libs 1.20.7-r6, GPL-2.0-or-later, e3d2af729b6f
+mc 4.8.33-r3, GPL-3.0-or-later, c5fd10d5b488
+slang 2.3.3-r3, GPL-2.0-or-later, 37d693b12294
+fastfetch 2.72.0-r0, MIT, 91e280a0236f
+apk-tools-static 3.0.11-r0, GPL-2.0-only

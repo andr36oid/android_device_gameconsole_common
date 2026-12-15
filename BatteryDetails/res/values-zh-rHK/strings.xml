@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="details_title">電池詳細資料</string>
+    <string name="details_summary">電壓、電流、充放電時間及 24 小時圖表</string>
+    <!-- Header -->
+    <string name="percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="status_charging">正在充電</string>
+    <string name="status_full">已充滿</string>
+    <string name="status_discharging">由電池供電</string>
+    <string name="status_not_charging">已接駁電源，未充電</string>
+    <string name="time_to_full">約 <xliff:g id="time">%1$s</xliff:g> 後充滿</string>
+    <string name="time_left">按目前耗電速度，約可再用 <xliff:g id="time">%1$s</xliff:g></string>
+    <!-- Joins status and time, e.g. "Charging · about 1 h 10 min until full" -->
+    <string name="status_and_time"><xliff:g id="status">%1$s</xliff:g> · <xliff:g id="time">%2$s</xliff:g></string>
+    <string name="graph_title">過去 24 小時</string>
+    <string name="graph_empty">使用掌機時，圖表會逐步更新。掌機在喚醒狀態下，每 15 分鐘記錄一次。</string>
+    <string name="graph_ago">24 小時前</string>
+    <string name="graph_now">現在</string>
+    <string name="now_title">目前狀態</string>
+    <string name="voltage">電壓</string>
+    <string name="current">電流</string>
+    <string name="power">功率</string>
+    <!-- The RK817 has no battery temperature sensor (the driver reports a fixed 18.8 °C), so this is the processor's -->
+    <string name="temperature">處理器温度</string>
+    <string name="charger">充電器</string>
+    <!-- Battery capacity setting -->
+    <string name="capacity_title">電池容量</string>
+    <string name="capacity_setting">容量</string>
+    <string name="capacity_hint">電池上印有容量。輸入的數值有誤，電量百分比便會不準確。</string>
+    <string name="capacity_reset">重設為 <xliff:g id="mah">%1$d</xliff:g> mAh</string>
+    <string name="capacity">電量計採用的容量</string>
+    <string name="measure_title">量度電池容量</string>
+    <string name="measure_summary">量度電池實際容量：充滿電，再玩到掌機自動關機</string>
+    <string name="measure_how">量度電池的實際容量，有助提高電量百分比的準確度。\n\n1. 充電至掌機顯示「已充滿」。\n2. 拔除充電器，照常使用掌機，直至它自動關機。可以睡眠或重新啟動，期間請勿充電。\n3. 再充電並開機，結果會在此顯示。\n\n通知會顯示量度進度。</string>
+    <string name="measure_start">開始</string>
+    <string name="measure_charge">等待充滿電，充滿後請拔除充電器</string>
+    <string name="measure_unplug">已充滿。拔除充電器後便會開始</string>
+    <string name="measure_running">已用 <xliff:g id="mah">%1$d</xliff:g> mAh。請繼續使用掌機，直至自動關機。</string>
+    <string name="measure_channel">電池容量量度</string>
+    <string name="measure_stop_question">要停止量度？已量度的資料將會遺失。</string>
+    <string name="measure_stop">停止</string>
+    <string name="measure_keep_going">繼續</string>
+    <string name="measure_done_title">已量度電池容量</string>
+    <string name="measure_done_text">電池容量約為 <xliff:g id="mah">%1$d</xliff:g> mAh。按一下即可採用。</string>
+    <string name="measure_use_question">由充滿電至掌機關機，電池共供應了 <xliff:g id="measured">%1$d</xliff:g> mAh。要將容量設為 <xliff:g id="mah">%2$d</xliff:g> mAh？</string>
+    <string name="measure_use">採用</string>
+    <string name="measure_discard">捨棄</string>
+    <string name="measure_failed_title">已停止量度電池容量</string>
+    <string name="measure_fail_plugged">已停止：電池耗盡前已接駁充電器。按一下再試。</string>
+    <string name="measure_fail_charged">已停止：電池耗盡前已為掌機充電。按一下再試。</string>
+    <string name="measure_fail_short">已停止：量度所得的容量過低。按一下再試。</string>
+    <string name="value_voltage"><xliff:g id="volts">%1$.2f</xliff:g> V</string>
+    <string name="value_current_in">流入 <xliff:g id="ma">%1$d</xliff:g> mA</string>
+    <string name="value_current_out">流出 <xliff:g id="ma">%1$d</xliff:g> mA</string>
+    <string name="value_power"><xliff:g id="watts">%1$.2f</xliff:g> W</string>
+    <string name="value_temperature"><xliff:g id="celsius">%1$.1f</xliff:g> °C</string>
+    <string name="value_capacity"><xliff:g id="mah">%1$d</xliff:g> mAh</string>
+    <string name="value_capacity_default"><xliff:g id="mah">%1$d</xliff:g> mAh（預設）</string>
+    <string name="charger_none">未接駁電源</string>
+    <string name="charger_usb">USB</string>
+    <string name="charger_ac">插座充電器</string>
+    <string name="unknown">未知</string>
+    <string name="about">電量百分比由電量計估算，電壓則是直接量度。約 4.2 V 為充滿，約 3.7 V 為半滿，接近 3.4 V 時掌機會關機。遊戲運行時電壓會下降，停止運行後會回升。\n\n如果電量百分比與電壓不符，請充電至掌機顯示「已充滿」，讓電量計自行校正。\n\n顯示的時間是按目前電流粗略估算的。</string>
+    <!-- Durations -->
+    <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
+    <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
+    <string name="limit_title">電池保養</string>
+</resources>

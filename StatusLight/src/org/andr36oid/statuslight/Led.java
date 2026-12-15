@@ -84,6 +84,7 @@ final class Led {
 
     static void save(String file, String value) {
         SystemProperties.set(PROP + file, value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.statuslight.launcher"), null);
     }
 
     static void resetAll() {

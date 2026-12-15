@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Charging speed setting -->
+    <string name="speed_setting">充電速度</string>
+    <string name="speed_default">預設（<xliff:g id="ma">%1$d</xliff:g> mA，約 <xliff:g id="watts">%2$s</xliff:g> W）</string>
+    <string name="speed_choice"><xliff:g id="ma">%1$d</xliff:g> mA，約 <xliff:g id="watts">%2$s</xliff:g> W</string>
+    <string name="speed_summary_default">掌機的預設值：以 <xliff:g id="ma">%1$d</xliff:g> mA（約 <xliff:g id="watts">%2$s</xliff:g> W）為電池充電。</string>
+    <string name="speed_summary_slower"><xliff:g id="ma">%1$d</xliff:g> mA，約 <xliff:g id="watts">%2$s</xliff:g> W。比預設慢，發熱較少，也較不傷電池。</string>
+    <string name="speed_summary_faster"><xliff:g id="ma">%1$d</xliff:g> mA，約 <xliff:g id="watts">%2$s</xliff:g> W。比預設快，充電器至少要能提供 <xliff:g id="amps">%3$s</xliff:g> A（<xliff:g id="charger_watts">%4$s</xliff:g> W）。</string>
+    <string name="speed_warning_title">要加快充電嗎？</string>
+    <string name="speed_warning">以 <xliff:g id="ma">%1$d</xliff:g> mA（約 <xliff:g id="watts">%2$s</xliff:g> W）為電池充電，會讓電池和掌機更熱，也會加快電池老化。充電器至少要能提供 <xliff:g id="amps">%3$s</xliff:g> A（<xliff:g id="charger_watts">%4$s</xliff:g> W）。用輸出不足的充電器、電腦 USB 連接埠或較細的線，可能會充充停停，掌機也可能沒電。若使用最高幾檔，建議替電源晶片（RK817）加裝散熱片。請搭配品質良好的充電器，掌機很熱時請勿使用。</string>
+    <string name="speed_warning_ok">加快充電</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_play">Waktu bermain hari ini</string>
+    <string name="cx_breaks">Pengingat istirahat</string>
+    <string name="cx_parental">Kontrol orang tua</string>
+    <string name="cx_pin">Perlu PIN</string>
+    <plurals name="cx_minutes"><item quantity="other">%d menit</item></plurals>
+</resources>

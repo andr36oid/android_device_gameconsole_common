@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_report">Алдааны тайлан</string>
+    <string name="cx_collecting">Мэдээлэл цуглуулж байна</string>
+    <string name="cx_saved">Тайлан хадгалсан</string>
+    <string name="cx_failed">Сүүлийн тайлан амжилтгүй</string>
+    <string name="cx_none">Одоогоор алга</string>
+    <string name="cx_last_saved">Сүүлд хадгалсан: %1$s</string>
+    <string name="cx_last_saved_short">Хадгалсан %1$s</string>
+    <string name="cx_failed_short">Амжилтгүй</string>
+</resources>

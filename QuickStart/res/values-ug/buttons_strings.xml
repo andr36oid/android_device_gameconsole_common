@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buttons_all">بارلىق كۇنۇپكىلار</string>
+    <string name="buttons_missing_first">%1$s يوق</string>
+    <string name="buttons_missing_more">، %1$s مۇ يوق</string>
+    <string name="buttons_missing_volume">ئاۋاز كۇنۇپكىلىرى</string>
+    <string name="buttons_not_checked">تېخى تەكشۈرۈلمىگەن</string>
+    <string name="buttons_hint">%1$s (بۇ مودېلدا بار، تېخى تەكشۈرۈلمىگەن)</string>
+    <string name="button_select">Select</string>
+    <string name="button_start">Start</string>
+    <string name="button_up">ئۈستى</string>
+    <string name="button_down">ئاستى</string>
+    <string name="button_left">سول</string>
+    <string name="button_right">ئوڭ</string>
+    <string name="button_extra">%1$d-قوشۇمچە كۇنۇپكا</string>
+    <string name="button_other">%1$d-كۇنۇپكا</string>
+    <string name="fn_standin_row">Fn تېزلەتمىلىرى</string>
+    <string name="fn_standin_title">Fn نىڭ ئورنىغا قايسىسى ئىشلەيدۇ؟</string>
+    <string name="fn_standin_fn">Fn كۇنۇپكىسى</string>
+    <string name="fn_standin_fn_after_all">Fn كۇنۇپكىسى (بۇ ئۈسكۈنىدە بار ئىكەن)</string>
+    <string name="fn_standin_start_vol_down_recommended">Start + Vol− نى بېسىپ تۇرۇڭ (تەۋسىيە)</string>
+    <string name="fn_standin_start_vol_up">Start + Vol+ نى بېسىپ تۇرۇڭ</string>
+    <string name="fn_standin_l2_r2">L2 + R2 نى بىللە بېسىڭ</string>
+    <string name="fn_standin_own_combo">ئۆزىڭىز تاللىغان كۇنۇپكا جۈپى</string>
+    <string name="fn_standin_combo">%1$s + %2$s</string>
+    <string name="fn_combo_press_now">بىر كۇنۇپكىنى بېسىپ تۇرۇپ ئىككىنچىسىنى بېسىڭ. بىرىنچىسى ئويۇنلاردىمۇ ئادەتتىكىدەك ئىشلەيدۇ، ئىككىنچىسى Fn نى ئاچىدۇ. يالغۇز B باسسىڭىز ۋاز كېچىدۇ.</string>
+    <string name="fn_combo_refused_single">بىرلا كۇنۇپكا بېسىلدى. ئۇنى بېسىپ تۇرۇپ ئىككىنچىسىنى بېسىڭ. بىرلا كۇنۇپكا ئىشلەتمەكچى بولسىڭىز \"باشقا كۇنۇپكىنى Fn قىلىپ ئىشلەت\"نى تاللاڭ. يالغۇز B ۋاز كەچۈرىدۇ.</string>
+    <string name="fn_combo_refused_power">توك كۇنۇپكىسى بۇ جۈپكە كىرمەيدۇ. باشقا ئىككى كۇنۇپكىنى سىناڭ ياكى ۋاز كېچىش ئۈچۈن يالغۇز B نى بېسىڭ.</string>
+    <string name="fn_combo_refused_fn">Fn كۇنۇپكىسى ئەسلىدىنلا Fn. باشقا ئىككى كۇنۇپكىنى سىناڭ ياكى ۋاز كېچىش ئۈچۈن يالغۇز B نى بېسىڭ.</string>
+    <string name="fn_combo_refused_reset">%1$s + %2$s نى بىللە بېسىپ تۇرغاندا كۇنۇپكا تەقسىماتى ئەسلىگە كېلىدۇ. باشقا ئىككى كۇنۇپكىنى سىناڭ ياكى ۋاز كېچىش ئۈچۈن يالغۇز B نى بېسىڭ.</string>
+    <string name="fn_combo_refused_mouse">%1$s + %2$s چاشقىنەك ھالىتىنى ئالماشتۇرىدۇ. باشقا ئىككى كۇنۇپكىنى سىناڭ ياكى ۋاز كېچىش ئۈچۈن يالغۇز B نى بېسىڭ.</string>
+    <string name="fn_combo_confirm_title">Fn ئۈچۈن %1$s + %2$s نى ئىشلىتەمدۇق؟</string>
+    <string name="fn_combo_confirm">Fn تېزلەتمىلىرىنى ئېچىش ئۈچۈن %1$s نى بېسىپ تۇرۇپ %2$s نى بېسىڭ (ئەكسىچە بولسىمۇ بولىدۇ). بىرىنچى كۇنۇپكا ئويۇنلاردىمۇ بۇرۇنقىدەك ئىشلەيدۇ. ئىككىنچىسى پەقەت بىرىنچىسى بېسىلىپ تۇرغاندىلا Fn نى ئاچىدۇ. «تەڭشەكلەر &gt; كونترول &gt; Fn تېزلەتمىلىرى»دىن ئۆزگەرتەلەيسىز.</string>
+    <string name="fn_standin_other">باشقا كۇنۇپكىنى Fn قىلىپ ئىشلەت</string>
+    <string name="fn_standin_button">%1$s نىڭ رولى Fn</string>
+    <string name="fn_standin_press">ھازىر كۇنۇپكىنى بېسىڭ</string>
+    <string name="fn_standin_press_now">Fn نىڭ رولىنى ئوينايدىغان كۇنۇپكىنى بېسىڭ. قوشۇمچە كۇنۇپكا بولسىمۇ بولىدۇ. B ۋاز كەچۈرىدۇ.</string>
+    <string name="fn_standin_refused">%1$s نى Fn قىلغىلى بولمايدۇ. ئۇ تىزىملىك يۆتكەشكە ياكى ئاۋاز تەڭشەشكە كېرەك. باشقا كۇنۇپكا بېسىڭ ياكى B بىلەن ۋاز كېچىڭ.</string>
+    <string name="fn_standin_confirm_title">%1$s نى Fn قىلىپ ئىشلىتەمدۇق؟</string>
+    <string name="fn_standin_confirm">%1$s ئەمدى Fn نىڭ رولىنى ئوينايدۇ: يالغۇز باسسىڭىز باش ئېكرانغا قايتىدۇ، بېسىپ تۇرۇپ باشقا كۇنۇپكا باسسىڭىز تېزلەتمە ئېچىلىدۇ. ئۇنىڭ ئەسلى رولى ئويۇنلاردىمۇ قالمايدۇ. «تەڭشەكلەر &gt; كونترول &gt; Fn تېزلەتمىلىرى»دىن ئۆزگەرتەلەيسىز.</string>
+    <string name="fn_standin_confirm_ok">Fn قىلىپ ئىشلەت</string>
+    <string name="tutorial_standin_intro">بۇ ئۈسكۈنىدە FN يوق، شۇڭا ئۇنىڭ رولىنى %1$s ئوينايدۇ. «تەڭشەكلەر &gt; كونترول &gt; Fn تېزلەتمىلىرى»دىن ئۆزگەرتەلەيسىز.</string>
+    <string name="tutorial_check_buttons">بەزى كۇنۇپكىلار يوقمۇ؟</string>
+</resources>

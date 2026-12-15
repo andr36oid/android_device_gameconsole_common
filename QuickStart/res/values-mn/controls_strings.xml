@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controls_topic_console">Консол</string>
+    <string name="controls_topic_system">Систем</string>
+    <string name="controls_topic_retroarch">Тоглоом дотор (RetroArch)</string>
+    <string name="controls_topic_emulators">Бусад эмулятор</string>
+    <string name="controls_topic_mouse">Хулганы горим</string>
+    <string name="controls_console_top">Консолын эргэн тойронд зурсан товч нь ирмэг дээр байрлана. Арын товчнууд ард, асаах товч зүүн, дууны товч баруун хажууд бий.</string>
+    <string name="controls_console_labels">Товчийг консол дээр бичсэнээр нэрлэсэн. Зарим хуулбар консолд байрлал нь өөр.</string>
+    <string name="controls_start">A-тай адил батална</string>
+    <string name="controls_dpad">Цэс, жагсаалтаар шилжих</string>
+    <string name="controls_console_swap">Soy Sauce-ийн зарим хуулбар (253x цуврал) дээр FN, SELECT хоёр солигдсон байдаг. FN нь SELECT шиг ажиллавал SD картанд 253x файл хэрэгтэй. BOOT дискний Experimental/README.txt файлыг үзнэ үү.</string>
+    <string name="controls_continue">Сүүлд тоглосноо үргэлжлүүлэх</string>
+    <string name="controls_fn_hold">Дангаар нь удаан дарах: FN товчлол</string>
+    <string name="controls_heading_power">Асаах ба дууны товч</string>
+    <string name="controls_power_off">10 секунд орчим дарах: гацсан консолыг унтраана</string>
+    <string name="controls_remap_reset">Хоёуланг нь 5 секунд дарах: товчийг хэвийн болгоно</string>
+    <string name="controls_screen_record">Дэлгэцийн бичлэг эхлүүлэх / зогсоох, Movies хавтаст хадгална</string>
+    <string name="controls_ra_intro">Select-ийг дарж байгаад хоёр дахь товчийг дарна уу. Эдгээрийг RetroArch-ыг анх тохируулахад онооно. Өөрөө сольсон товчлол хэвээр үлдэнэ.</string>
+    <string name="controls_quit_twice">Тоглоомоос гарах (Start-ыг хоёр дарна)</string>
+    <string name="controls_save_state">Төлөв хадгалах</string>
+    <string name="controls_load_state">Төлөв ачаалах</string>
+    <string name="controls_slot">Өмнөх / дараагийн хадгалах үүр</string>
+    <string name="controls_menu">Эмуляторын цэс</string>
+    <string name="controls_pause">Түр зогсоох / үргэлжлүүлэх</string>
+    <string name="controls_reset_twice">Тоглоомыг дахин эхлүүлэх (B-г хоёр дарна)</string>
+    <string name="controls_reset">Тоглоомыг дахин эхлүүлэх</string>
+    <string name="controls_screenshot">Дэлгэцийн зураг</string>
+    <string name="controls_ff_toggle">Хурдасгахыг асаах / унтраах</string>
+    <string name="controls_ff_hold">Дарж байх зуур хурдасгах</string>
+    <string name="controls_ra_fn">FN нүүр дэлгэц нээж, тоглоомыг түр зогсооно. Эхлээд хадгалаарай. Санах ой хүрэлцэхгүй бол Android тоглоомыг хааж магадгүй.</string>
+    <string name="controls_emulators_intro">Дэмждэг аппад товч RetroArch-тай адил ажиллана. Select-ийг дарж байгаад хоёр дахь товчийг дарна уу.</string>
+    <string name="controls_quit_ask">Гарах (хадгалаагүй бол эхлээд асууна)</string>
+    <string name="controls_quit">Тоглоомоос гарах</string>
+    <string name="controls_ppsspp_passthrough">Тоглоом Select болон хоёр дахь даралтыг бас хүлээж авна.</string>
+    <string name="controls_flycast_note">Flycast-д дахин эхлүүлэх товч байхгүй. Аркад тоглоомд Select зоос оруулна.</string>
+    <string name="controls_menu_n64">Цэс: хадгалах, ачаалах, дахин эхлүүлэх, гарах</string>
+    <string name="controls_menu_easyrpg">«Exit Game» сонголттой цэс</string>
+    <string name="controls_emulators_changed">Апп бүрийг анх нээхэд эдгээр товчийг онооно. Апп дотроо өөрчилсөн товч хэвээр үлдэнэ.</string>
+    <string name="controls_mouse_intro">Хулганы горим мэдрэгчтэй дэлгэцэд зориулсан аппад хэрэглэх заагч гаргана.</string>
+    <string name="controls_mouse_precision">Удаан дарах: жижиг бай сонгоход заагч удааширна</string>
+    <string name="controls_mouse_scroll">Удаан дарах: заагчийн стик гүйлгэнэ</string>
+</resources>

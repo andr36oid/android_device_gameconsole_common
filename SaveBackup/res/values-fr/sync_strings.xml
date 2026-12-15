@@ -12,12 +12,12 @@
     <string name="sync_switch_off">Désactivée</string>
     <string name="sync_switch_on">Activée. Synchronise en Wi-Fi pendant la charge, et tant que cette page est ouverte.</string>
     <string name="sync_status_off">Vos sauvegardes de jeu et états de sauvegarde restent identiques sur chaque appareil que vous ajoutez, via le Wi-Fi, sans cloud. Les ROM ne sont jamais copiées. Utilise l\'appli Syncthing.</string>
-    <string name="sync_status_starting">Démarrage de Syncthing…</string>
+    <string name="sync_status_starting">Démarrage de Syncthing</string>
     <string name="sync_status_no_devices">Aucun appareil pour l\'instant. Ajoutez-en un ci-dessous.</string>
-    <string name="sync_status_scanning">Recherche des sauvegardes modifiées…</string>
+    <string name="sync_status_scanning">Recherche des sauvegardes modifiées</string>
     <plurals name="sync_status_syncing">
-        <item quantity="one">Synchronisation, encore %1$d fichier…</item>
-        <item quantity="other">Synchronisation, encore %1$d fichiers…</item>
+        <item quantity="one">Synchronisation, encore %1$d fichier</item>
+        <item quantity="other">Synchronisation, encore %1$d fichiers</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="one">%1$d fichier n\'a pas pu être synchronisé. Ouvrez Syncthing pour en savoir plus.</item>
@@ -26,10 +26,10 @@
     <string name="sync_status_folder_error">Un dossier de sauvegardes ne peut pas être synchronisé. EASYROMS est-il monté ? Ouvrez Syncthing pour en savoir plus.</string>
     <string name="sync_status_waiting">À jour ici. En attente de la connexion de vos appareils.</string>
     <string name="sync_status_done">À jour</string>
-    <string name="sync_step_prepare">Configuration de Syncthing…</string>
-    <string name="sync_step_start">Démarrage de Syncthing. Le premier démarrage prend jusqu\'à deux minutes…</string>
-    <string name="sync_step_folders">Ajout des dossiers de sauvegardes…</string>
-    <string name="sync_step_stop">Arrêt…</string>
+    <string name="sync_step_prepare">Configuration de Syncthing</string>
+    <string name="sync_step_start">Démarrage de Syncthing. Le premier démarrage prend jusqu\'à deux minutes</string>
+    <string name="sync_step_folders">Ajout des dossiers de sauvegardes</string>
+    <string name="sync_step_stop">Arrêt</string>
     <string name="sync_my_id_title">ID de cette console</string>
     <string name="sync_my_id_none">Affiché une fois Syncthing lancé</string>
     <string name="sync_my_id_message">Sur votre PC ou téléphone, ouvrez Syncthing, choisissez Ajouter un appareil (Add Remote Device) et saisissez cet ID ou scannez le code. Le PC apparaît alors ci-dessous sous Ajouter un appareil.</string>

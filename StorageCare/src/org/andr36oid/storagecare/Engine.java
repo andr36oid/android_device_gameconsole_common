@@ -78,6 +78,10 @@ public final class Engine {
                 e.scan();
             } else if ("delete".equals(action)) {
                 e.delete();
+            } else if ("clear-leftovers".equals(action)) {
+                e.clearLeftovers();
+            } else if ("clear-shaders".equals(action)) {
+                e.clearShaders();
             } else {
                 e.status("error request");
             }
@@ -85,6 +89,53 @@ public final class Engine {
             ex.printStackTrace();
             e.status("error " + ex.getClass().getSimpleName());
         }
+    }
+
+    private void clearLeftovers() throws IOException {
+        status("running cleanup");
+        long before = System.currentTimeMillis() - 24 * 60 * 60 * 1000L;
+        long removed = 0;
+        for (File folder : backupDirs()) {
+            File root = inside(mMedia, folder) ? mMedia : mEasyroms;
+            removed += GeneratedFiles.remove(root, folder,
+                    name -> name.endsWith(".tmp")
+                            && Rules.BACKUP.matcher(name.substring(0, name.length() - 4)).matches(),
+                    before);
+        }
+        if (mEasyroms != null) {
+            removed += GeneratedFiles.remove(mEasyroms, new File(mEasyroms, "psp"),
+                    ".andr36oid-shrink.part"::equals, before);
+        }
+        status("done cleanup " + removed);
+    }
+
+    private void clearShaders() throws IOException {
+        status("running cleanup");
+        long removed = 0;
+        for (String folder : new String[] {"PSP/SYSTEM/CACHE",
+                "Android/data/org.ppsspp.ppsspp/files/PSP/SYSTEM/CACHE",
+                "RetroArch/saves/Deadstation/cache"}) {
+            removed += GeneratedFiles.remove(mMedia, new File(mMedia, folder),
+                    name -> name.endsWith(".vkshadercache"), Long.MAX_VALUE);
+        }
+        List<File> systemDirs = new ArrayList<>();
+        systemDirs.add(new File(mMedia, "RetroArch/system"));
+        for (File config : raConfigs()) {
+            File system = lower(cfgValue(config, "system_directory"));
+            if (system != null) systemDirs.add(system);
+            File saves = lower(cfgValue(config, "savefile_directory"));
+            if (saves != null) {
+                File root = inside(mMedia, saves) || mMedia.equals(saves) ? mMedia : mEasyroms;
+                removed += GeneratedFiles.remove(root, new File(saves, "Deadstation/cache"),
+                        name -> name.endsWith(".vkshadercache"), Long.MAX_VALUE);
+            }
+        }
+        for (File system : systemDirs) {
+            File root = inside(mMedia, system) || mMedia.equals(system) ? mMedia : mEasyroms;
+            removed += GeneratedFiles.remove(root, new File(system, "dc"),
+                    "vulkan_pipeline.cache"::equals, Long.MAX_VALUE);
+        }
+        status("done cleanup " + removed);
     }
 
     // ---- scan ------------------------------------------------------------------------
@@ -152,6 +203,11 @@ public final class Engine {
             }
         }
 
+        // Games whose file is not whole
+        for (File f : mWhole) {
+            if (Broken.is(f)) addFile(s, seen, Scan.BROKEN, f, null);
+        }
+
         // Biggest folders on EASYROMS
         final List<Map.Entry<String, long[]>> list = new ArrayList<>(folders.entrySet());
         list.sort((a, b) -> Long.compare(b.getValue()[0], a.getValue()[0]));
@@ -210,12 +266,18 @@ public final class Engine {
                     && Rules.romCandidate(name, c.length())) {
                 romFiles.add(c);
             }
+            if (romFiles != null && top != null && Broken.candidate(topName(c), name)) {
+                mWhole.add(c);
+            }
         }
         for (String n : Rules.oldStates(entries, keepStates,
                 Rules.isPpssppStateFolder(dir.getName()))) {
             addFile(s, seen, Scan.STATES, new File(dir, n), null);
         }
     }
+
+    /** Games the scan looks into, to see if the file is whole. */
+    private final List<File> mWhole = new ArrayList<>();
 
     /** The top-level folder of a file on EASYROMS. */
     private String topName(File f) {
@@ -421,6 +483,15 @@ public final class Engine {
         final String result = "deleted=" + deleted + "\nbytes=" + bytes + "\nfailed=" + failed
                 + "\nrefused=" + refused + "\n";
         write(new File(mDir, "result"), result);
+        // The apps' storage view keeps a file deleted behind it, and its space, until the kernel
+        // drops the names it remembers
+        if (deleted > 0 && mMedia.getPath().startsWith("/data/")) {
+            try (FileOutputStream names = new FileOutputStream("/proc/sys/vm/drop_caches")) {
+                names.write('2');
+            } catch (IOException e) {
+                // the space comes back later then
+            }
+        }
         status("done delete " + deleted + " " + bytes + " " + failed + " " + refused);
     }
 
@@ -470,6 +541,9 @@ public final class Engine {
                                             && mEasyroms.equals(f.getParentFile()))) ? f : null;
                 case Scan.DUPS:
                     return file && sameCopyStays(f, keep) ? f : null;
+                case Scan.BROKEN:
+                    return file && mEasyroms != null && inside(mEasyroms, f)
+                            && Broken.candidate(topName(f), name) && Broken.is(f) ? f : null;
                 default:
                     return null;
             }

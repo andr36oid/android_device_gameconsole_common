@@ -76,9 +76,13 @@ final class RgbLights {
         }
     }
 
-    /** Set the keros preset directly (0..9); init writes it to the brightness node. */
+    /** Only the Keros controller supports a selectable sleep policy. */
+    static boolean hasSleepControl() { return new File(KEROS_NODE).exists(); }
+
+    /** Save a preset (0..9); init applies it to the supported controller. */
     static void setPreset(int index) {
         SystemProperties.set(PROP_PRESET, Integer.toString(index));
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.rgblights.launcher"), null);
     }
 
     /** Read the saved preset back; returns {@code fallback} if unset/unreadable. */
@@ -98,6 +102,7 @@ final class RgbLights {
     /** Set the sleep behaviour ("screen" | "deepsleep" | "never"). */
     static void setSleep(String value) {
         SystemProperties.set(PROP_SLEEP, value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.rgblights.launcher"), null);
     }
 
     /** Read the saved sleep behaviour; returns {@code fallback} if unset. */
@@ -109,11 +114,29 @@ final class RgbLights {
     /** Shows the Settings entry only where the lights exist. */
     static void updateEntry(Context context) {
         final ComponentName entry = new ComponentName(context, RgbLightsActivity.class);
-        final int state = isPresent() ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        final int state = (isPresent() || shownByUser(context, entry)) ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
         final PackageManager pm = context.getPackageManager();
         if (pm.getComponentEnabledSetting(entry) != state) {
             pm.setComponentEnabledSetting(entry, state, PackageManager.DONT_KILL_APP);
+        }
+    }
+
+    // The recovery list is authoritative even when this app's legacy checker runs.
+    private static boolean shownByUser(Context context, ComponentName entry) {
+        try {
+            final String raw = android.provider.Settings.Global.getString(
+                    context.getContentResolver(), "andr36oid_shown_entries");
+            if (raw == null) return false;
+            for (String value : raw.split(",")) {
+                final String name = value.trim();
+                if (name.equals(entry.flattenToString())
+                        || name.equals(entry.flattenToShortString())) return true;
+            }
+            return false;
+        } catch (RuntimeException e) {
+            android.util.Log.w("ShownSettingsEntries", "Cannot read entry override", e);
+            return true; // Never undo an override while the store is unavailable.
         }
     }
 }

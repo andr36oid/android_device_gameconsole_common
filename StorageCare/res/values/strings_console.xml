@@ -1,0 +1,18 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_cleanup">Clean-up</string>
+ <string name="cx_rules">Scan rules</string>
+ <string name="cx_scanning">Scanning</string>
+ <string name="cx_scan_failed">Scan failed</string>
+ <string name="cx_not_scanned">Not scanned</string>
+ <string name="cx_dups_on">Duplicates included</string>
+ <string name="cx_dups_off">Duplicates excluded</string>
+<plurals name="cx_states"><item quantity="one">%d state per game</item><item quantity="other">%d states per game</item></plurals>
+<plurals name="cx_backups"><item quantity="one">%d backup per place</item><item quantity="other">%d backups per place</item></plurals>
+<string name="cx_nothing">Nothing to clear</string>
+<string name="cx_keep_states">Keep states</string>
+ <string name="cx_dups_on_short">Duplicates on</string>
+ <string name="cx_dups_off_short">Duplicates off</string>
+</resources>

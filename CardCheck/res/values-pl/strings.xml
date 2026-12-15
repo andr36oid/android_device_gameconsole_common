@@ -22,8 +22,8 @@
     <string name="speed_category">Szybkość</string>
     <string name="speed_title">Sprawdź szybkość</string>
     <string name="speed_summary">Zapisuje i odczytuje plik 256 MB. Trwa około minuty.</string>
-    <string name="speed_running_write">Zapisywanie…</string>
-    <string name="speed_running_read">Odczytywanie…</string>
+    <string name="speed_running_write">Zapisywanie</string>
+    <string name="speed_running_read">Odczytywanie</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Zapis %1$s, odczyt %2$s</string>
     <string name="speed_good">Dobra dla każdego systemu.</string>
@@ -37,13 +37,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Zapełnia wolne miejsce (%1$s) danymi testowymi, odczytuje je z powrotem, a potem usuwa. Podrobiona karta, która podaje więcej miejsca, niż ma, nie przejdzie testu. Trwa około %2$s.</string>
     <string name="full_summary_unknown_time">Zapełnia wolne miejsce (%1$s) danymi testowymi, odczytuje je z powrotem, a potem usuwa. Podrobiona karta, która podaje więcej miejsca, niż ma, nie przejdzie testu. Na dużej karcie trwa godzinami; najpierw sprawdź szybkość, aby uzyskać lepsze oszacowanie.</string>
-    <string name="full_probe">Szukanie oznak podrobionej karty…</string>
+    <string name="full_probe">Szukanie oznak podrobionej karty</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Zapisywanie danych testowych: %1$s z %2$s, zostało około %3$s</string>
     <string name="full_reading">Odczytywanie: %1$s z %2$s, zostało około %3$s</string>
     <string name="full_writing_start">Zapisywanie danych testowych: %1$s z %2$s</string>
     <string name="full_reading_start">Odczytywanie: %1$s z %2$s</string>
-    <string name="full_stopping">Zatrzymywanie i usuwanie danych testowych…</string>
+    <string name="full_stopping">Zatrzymywanie i usuwanie danych testowych</string>
 
     <string name="full_pass">Test zaliczony. Wszystkie dane testowe (%1$s) wróciły takie, jak zostały zapisane. Ta karta jest prawdziwa.</string>
     <string name="full_bad_data">Test niezaliczony. %1$s danych testowych wróciło z błędami, począwszy od około %2$s. Karta jest podrobiona lub uszkodzona i naprawdę mieści tylko około %3$s. Skopiuj z niej gry i użyj innej karty.</string>
@@ -101,7 +101,7 @@
     <string name="advice_untested">Przetestuj szybkość, aby sprawdzić, jak szybko będą się wczytywać gry.</string>
     <string name="advice_good">Nie znaleziono problemów.</string>
     <string name="speed_summary_small">Zapisuje i odczytuje plik 256 MB, a następnie małe bloki 4 KB. Trwa około minuty i wymaga 1 GB wolnego miejsca.</string>
-    <string name="speed_running_small">Testowanie małych bloków…</string>
+    <string name="speed_running_small">Testowanie małych bloków</string>
     <string name="speed_small">Małe bloki: %1$s odczytów i %2$s zapisów na sekundę</string>
     <string name="marks_title">Co oznaczają symbole na karcie</string>
     <string name="marks_text">Class 10, U1 i V10: zapis co najmniej 10 MB/s. U3 i V30: co najmniej 30 MB/s. A1: co najmniej 1500 małych odczytów i 500 małych zapisów na sekundę, co pomaga grom z wieloma plikami. A2 obiecuje więcej, ale ta konsola używa kart A2 jak kart A1.</string>

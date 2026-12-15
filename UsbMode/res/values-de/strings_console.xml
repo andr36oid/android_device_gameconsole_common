@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_mode">USB-Modus</string>
+    <string name="cx_device">Computer</string>
+    <string name="cx_host">Zubehör</string>
+    <string name="cx_drive">Virtuelles Laufwerk</string>
+    <string name="cx_pad">USB-Controller</string>
+    <string name="cx_input">Tastatur und Maus</string>
+    <string name="cx_sharing">Freigegeben</string>
+    <string name="cx_not_sharing">Nicht freigegeben</string>
+</resources>

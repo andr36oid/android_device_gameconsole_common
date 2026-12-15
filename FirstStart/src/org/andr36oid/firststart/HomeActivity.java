@@ -25,11 +25,12 @@ import java.util.Locale;
  * comes to the front (the setup wizard ended, FN was pressed, the console started) it tells the
  * quick start guide, and the guide shows its tutorial again. Its own page only shows for a
  * moment, or if the tutorial doesn't come back: then A goes back to the tutorial and Skip
- * tutorial ends it, which gives the home screen back to Daijishou.
+ * tutorial ends it, which gives the home screen back to Yasaburō.
  *
- * Daijishou only becomes home once its library is written (the guide waits for
- * SETTING_DAIJISHOU_READY from gameconsole-setup). Until then this page says the games are being
- * prepared, and tells the guide again the moment they are, in case the guide was stopped.
+ * Yasaburō only becomes home once the game systems are set up (the guide waits for
+ * SETTING_DAIJISHOU_READY from gameconsole-setup, an old name). Until then this page says the
+ * games are being prepared, and tells the guide again the moment they are, in case the guide was
+ * stopped.
  */
 public class HomeActivity extends Activity {
 
@@ -43,7 +44,7 @@ public class HomeActivity extends Activity {
     private static final String ACTION_OPEN = GUIDE_PACKAGE + ".action.FIRST_START_OPEN";
     /** The user wants to skip the tutorial and go to the real home screen. */
     private static final String ACTION_SKIP = GUIDE_PACKAGE + ".action.FIRST_START_SKIP";
-    /** Settings.Global, set by gameconsole-setup once Daijishou's library is written. */
+    /** Settings.Global, set by gameconsole-setup once the game systems are set up. */
     private static final String SETTING_DAIJISHOU_READY = "andr36oid_daijishou_ready";
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private boolean mResumed;
@@ -118,9 +119,9 @@ public class HomeActivity extends Activity {
         getContentResolver().unregisterContentObserver(mReadyObserver);
     }
 
-    /** The page for now: "preparing" while Daijishou isn't ready. Returns whether it is. */
+    /** The page for now: "preparing" until the game systems are ready. Returns whether they are. */
     private boolean showState() {
-        // Both home screens need the installed apps, emulator cores and game folders.
+        // The home screen needs the installed apps, emulator cores and game folders.
         final boolean ready = Settings.Global.getInt(getContentResolver(),
                 SETTING_DAIJISHOU_READY, 0) == 1;
         ((TextView) findViewById(R.id.title)).setText(

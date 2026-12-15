@@ -17,15 +17,18 @@
     <string name="credits_djparentx">Jądro Linux 5.10 z dArkOSen</string>
     <string name="credits_lineageos">Wolny i otwarty ROM z Androidem</string>
     <string name="credits_android">od Google</string>
-    <string name="credits_sprout">Ekran główny Simple UI, autorstwa Indiegesindel</string>
     <string name="credits_bfi">Wstawianie czarnej klatki, autorstwa PakoVM</string>
     <string name="credits_r36tuner">Podkręcanie GPU i pamięci, autorstwa zenmode-adri</string>
     <string name="credits_dpadplayer">Aplikacja Music, autorstwa jbriones95</string>
     <string name="credits_yabasanshiro">Emulator Saturn, autorstwa pirry i devMiyax</string>
+    <string name="credits_azahar">Emulator 3DS, autorstwa zespołu Azahar, następca Citry</string>
+    <string name="credits_pocketnative">Uruchamia gry z 3DS natywnie, skompilowane od nowa dla konsoli, autor whovian64</string>
+    <string name="credits_deadstation">Emulator PSP oparty na PPSSPP, autorstwa tyrannotorus</string>
+    <string name="credits_deadcast">Emulator Dreamcast oparty na Flycast, autorstwa tyrannotorus</string>
     <string name="credits_gammaos">Pomysły i inspiracja, autorstwa TheGammaSqueeze</string>
     <string name="credits_fpsmeter">Sposób, w jaki nakładka wydajności mierzy FPS w grach, od rdevz-ph</string>
 
     <string name="credits_example_music">Przykładowa muzyka</string>
-    <string name="credits_now_playing">Teraz gra: %1$s – %2$s</string>
+    <string name="credits_now_playing">Teraz gra: %1$s - %2$s</string>
     <string name="credits_watching" translatable="false">obserwuję</string>
 </resources>

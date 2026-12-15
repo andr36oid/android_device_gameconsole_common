@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Demander à chaque démarrage</string>
+    <string name="cth_android_kept">Android est resté actif.</string>
+    <string name="cth_trigger_adb">via adb</string>
+    <string name="cth_background_stopped">Arrêt demandé</string>
+    <string name="cth_system_exit">Arrêt du système</string>
+    <string name="ct_openwrt_web">Ouvrir l\'interface Web</string>
+    <string name="ct_no_browser">Aucun navigateur installé.</string>
+    <string name="ct_boot_menu_failed">Le menu ne s\'est pas affiché au dernier démarrage. Le choix enregistré a été utilisé.</string>
+    <string name="ct_boot_menu_setup">Terminez d\'abord la configuration d\'Android.</string>
+    <string name="ct_boot_menu_android_once">Démarrez Android une fois après la mise à jour.</string>
+    <string name="ct_boot_menu_parental">Android doit démarrer pour vérifier le contrôle parental.</string>
+    <string name="ct_boot_menu_storage">Le stockage devait être vérifié au dernier démarrage.</string>
+</resources>

@@ -6,7 +6,7 @@
 # settings. This looks at how EASYROMS is mounted and what the kernel said about it, then
 # runs the engine (Java, in the app's own APK) as root with app_process.
 #
-# The app writes $DIR/request (action=scan|delete|health) and, for a delete, $DIR/delete,
+# The app writes $DIR/request (action=scan|delete|health|discs|shrink) and, for a delete, $DIR/delete,
 # and starts us with ctl.start. We write $DIR/health; the engine writes $DIR/scan or
 # $DIR/result, and $DIR/status ("running …", "done …", "error CODE").
 #
@@ -43,6 +43,7 @@ testing() {
 status() {
 	echo "$*" >"$DIR/status.tmp"
 	mv -f "$DIR/status.tmp" "$DIR/status"
+	if [ "$*" = "running start" ]; then testing || /system/bin/content call --uri content://org.andr36oid.storagecare.launcher --method changed >/dev/null 2>&1 || true; fi
 }
 
 # "STATE UUID" of EASYROMS as vold sees it (mounted, unmountable, checking, removed, …)
@@ -138,6 +139,46 @@ engine() {
 	fi
 }
 
+# The storage view of the apps keeps a file deleted behind it, and its space, until the
+# kernel drops the names it remembers
+release() {
+	testing || echo 2 >/proc/sys/vm/drop_caches
+	return 0
+}
+
+# PSP disc images that could be smaller: "SIZE<tab>NAME" per line
+discs() {
+	local f
+	for f in "$1"/psp/*.[iI][sS][oO]; do
+		[ -f "$f" ] && [ ! -e "${f%.*}.cso" ] && printf '%s\t%s\n' "$(stat -c %s "$f")" "${f##*/}"
+	done
+	return 0
+}
+
+# One of them as CSO. The copy is unpacked and compared with the image byte by byte before
+# it takes its place; only then does the image go. A power loss leaves the image, or both.
+shrink() {
+	local f="$1/psp/$2" out part old new p step
+	out="${f%.*}.cso"
+	part="$1/psp/.andr36oid-shrink.part"
+	case $2 in ''|*/*) status "error shrink_gone"; return ;; esac
+	[ -f "$f" ] && [ ! -e "$out" ] || { status "error shrink_gone"; return; }
+	rm -f "$part"
+	old=$(stat -c %s "$f")
+	set -o pipefail
+	for step in pack check; do
+		"${STORAGECARE_CSO:-/system/bin/andr36oid-cso}" "$step" "$f" "$part" 2>/dev/null \
+			| while read -r p; do status "running shrink_$step $p"; done \
+			|| { rm -f "$part"; status "error shrink_$step"; return; }
+	done
+	new=$(stat -c %s "$part")
+	if [ "$((new / 1024 * 100))" -gt "$((old / 1024 * 95))" ]; then
+		rm -f "$part"; status "error shrink_small"; return
+	fi
+	touch -r "$f" "$part"
+	mv "$part" "$out" && sync && rm -f "$f" && sync && release && status "done shrink $old $new" || status "error shrink_move"
+}
+
 umask 022
 mkdir -p "$DIR"
 status "running start"
@@ -150,19 +191,46 @@ case $ACTION in
 health)
 	status "done health"
 	;;
-scan|delete)
+clear-updates)
+	if /system/bin/andr36oid-ota clear-old-downloads; then
+		status "done cleanup"
+	else
+		status "error cleanup_updates"
+	fi
+	;;
+scan|delete|clear-leftovers|clear-shaders)
+	if [ "$ACTION" = clear-leftovers ] && [ "$(getprop init.svc.andr36oid-savebackup)" = running ]; then
+		status "error cleanup_busy"
+	else
+		VOL=$(easyroms_volume)
+		EASYROMS=$(easyroms_path "${VOL#* }")
+		set -- --dir "$DIR" --media "$MEDIA" --ra-data "$RA_DATA"
+		[ -n "$EASYROMS" ] && set -- "$@" --easyroms "$EASYROMS"
+		engine "$@"
+	fi
+	;;
+discs|shrink)
 	VOL=$(easyroms_volume)
 	EASYROMS=$(easyroms_path "${VOL#* }")
-	set -- --dir "$DIR" --media "$MEDIA" --ra-data "$RA_DATA"
-	[ -n "$EASYROMS" ] && set -- "$@" --easyroms "$EASYROMS"
-	engine "$@"
+	if [ -z "$EASYROMS" ]; then
+		status "error no_easyroms"
+	elif [ "$ACTION" = discs ]; then
+		discs "$EASYROMS" >"$DIR/discs"
+		status "done discs"
+	else
+		shrink "$EASYROMS" "$(sed -n 's/^name=//p' "$DIR/request" | head -n 1)"
+	fi
 	;;
 *)
 	status "error request"
 	;;
 esac
 
-testing || { sync; chown system:system "$DIR"/* 2>/dev/null; }
+case $ACTION in
+clear-updates|clear-leftovers|clear-shaders) ;;
+*) testing || sync ;;
+esac
+testing || chown system:system "$DIR"/* 2>/dev/null
 
 # the engine always ends with done or error; anything else means it didn't run
 case $(cat "$DIR/status" 2>/dev/null) in
@@ -170,4 +238,6 @@ done*|error*) ;;
 *) status "error crashed" ;;
 esac
 log "end: $(cat "$DIR/status" 2>/dev/null)"
+testing || /system/bin/content call --uri content://org.andr36oid.storagecare.launcher --method changed >/dev/null 2>&1 || true
 exit 0
+

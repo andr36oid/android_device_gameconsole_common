@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">實驗功能</string>
+    <string name="kt_experimental_summary">供測試使用，預設關閉。歡迎告訴我們測試結果。</string>
+    <string name="kt_exact_fps">精確幀率計數</string>
+    <string name="kt_exact_fps_summary">效能浮窗會逐幀點算遊戲顯示的畫面，以取得實際幀率。</string>
+    <string name="kt_mem_compaction">壓縮背景應用程式的記憶體</string>
+    <string name="kt_mem_compaction_summary">為前景遊戲騰出記憶體。需要 5.10 核心。</string>
+    <string name="kt_mem_freezer">凍結背景應用程式</string>
+    <string name="kt_mem_freezer_summary">背景應用程式會暫停使用處理器，直至您返回該程式。需要 5.10 核心。</string>
+    <string name="kt_tether_phone_mac">部分手機的 USB 網絡共享修正</string>
+    <string name="kt_tether_phone_mac_what">使用手機為掌機選擇的網絡地址，而非隨機地址。</string>
+    <string name="kt_tether_phone_mac_why">適用於 USB 網絡共享已連接但無法載入網頁的手機。如果網絡共享正常，請保持關閉。變更後，拔出手機再重新插入。</string>
+    <string name="kt_wireless_display">無線顯示</string>
+    <string name="kt_wireless_display_summary">透過 Wi-Fi Direct 投射掌機畫面。會使用較多記憶體，重新啟動後生效。</string>
+    <string name="kt_wireless_display_unsupported">此 Wi-Fi 轉接器未回報支援 Wi-Fi Direct。</string>
+</resources>

@@ -47,6 +47,7 @@ testing() {
 status() {
 	echo "$*" >"$DIR/status.tmp"
 	mv -f "$DIR/status.tmp" "$DIR/status"
+	if [ "$*" = "running start" ]; then testing || /system/bin/content call --uri content://org.andr36oid.savebackup.launcher --method changed >/dev/null 2>&1 || true; fi
 }
 
 # "easyroms <path>" and "usb <path>" for every mounted drive
@@ -158,6 +159,18 @@ $VOLS
 EOF
 
 log "start: $(tr '\n' ' ' <"$DIR/request" 2>/dev/null)"
+case $ACTION in
+settings_backup|settings_restore)
+	. "${SAVEBACKUP_SETTINGS:-/system/etc/andr36oid-settings-copy.sh}"
+	CARD=$(echo "$VOLS" | sed -n 's/^easyroms //p' | head -n 1)
+	if [ -z "$CARD" ]; then status "error settings_card"
+	elif $ACTION "$CARD"; then status "done $ACTION"
+	elif [ "$ACTION" = settings_restore ] && [ ! -f "$CARD/andr36oid-settings.tar.gz" ]; then status "error settings_none"
+	else status "error settings_failed"; fi
+	testing || { sync; chown system:system "$DIR"/* 2>/dev/null; }
+	log "end: $(cat "$DIR/status" 2>/dev/null)"
+	exit 0 ;;
+esac
 [ "$ACTION" = sync_prefs ] && sync_before "$(sed -n 's/^on=//p' "$DIR/request" | head -n 1)"
 engine "$@"
 [ "$ACTION" = sync_prefs ] && sync_after
@@ -170,4 +183,5 @@ done*|error*) ;;
 *) status "error crashed" ;;
 esac
 log "end: $(cat "$DIR/status" 2>/dev/null)"
+testing || /system/bin/content call --uri content://org.andr36oid.savebackup.launcher --method changed >/dev/null 2>&1 || true
 exit 0

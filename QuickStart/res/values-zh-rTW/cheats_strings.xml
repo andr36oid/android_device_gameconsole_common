@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emulators_cheats">掌機已內建許多遊戲的金手指，離線也能用。在 RetroArch 遊戲中按 Select + X 開啟選單，選擇「快捷選單 &gt; 金手指 &gt; 載入金手指 (取代)」。先選系統，再選遊戲。開啟要使用的金手指後，選擇「套用變更」。</string>
+</resources>

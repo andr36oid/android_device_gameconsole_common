@@ -1,0 +1,16 @@
+ <resources>
+ <string name="cx_both_short">Interno + cartão</string>
+    <string name="cx_on">Ativado</string>
+    <string name="cx_off">Desativado</string>
+    <string name="cx_default">Predefinição</string>
+    <string name="cx_working">A fazer a cópia</string>
+    <string name="cx_never">Ainda sem cópias</string>
+    <string name="cx_backup">Cópia de saves</string>
+    <string name="cx_target">Destino da cópia</string>
+    <string name="cx_both">Interno e cartão</string>
+    <string name="cx_card">Cartão de jogos</string>
+    <string name="cx_usb">Unidade USB</string>
+    <string name="cx_internal">Armazenamento interno</string>
+    <string name="cx_last_today">Última: hoje, %1$s</string>
+    <string name="cx_last_date">Última: %1$s, %2$s</string>
+</resources>

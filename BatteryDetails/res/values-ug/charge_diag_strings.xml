@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="diag_category">مەسىلە ھەل قىلىش</string>
+    <string name="diag_title">توك قاچىلاش تەكشۈرۈشى</string>
+    <string name="diag_summary">توكلىغۇچ چېتىلغاندا ئۈسكۈنە نېمىنى بايقىغانلىقىنى كۆرسىتىدۇ. توك قاچىلانمىغاندا ياردىمى تېگىدۇ.</string>
+    <string name="diag_test_category">چېتىش سىنىقى</string>
+    <string name="diag_test_title">چېتىشنى سىنا</string>
+    <string name="diag_test_summary">توكلىغۇچنى چاتقىنىڭىزدا، توك يولىنى 15 سېكۇنت كۆزىتىپ، قايسى بۆلەك بايقىمىغانلىقىنى كۆرسىتىدۇ.</string>
+    <string name="diag_test_unplug">توكلىغۇچ ۋە بارلىق USB ئۈسكۈنىلىرىنى چىقىرىپ، «باشلا»نى بېسىڭ.</string>
+    <string name="diag_test_start">باشلا</string>
+    <string name="diag_test_plug">ھازىر توكلىغۇچنى چېتىڭ.\n\n<xliff:g id="seconds">%1$d</xliff:g> s قالدى</string>
+    <string name="diag_test_result">چېتىش سىناق نەتىجىسى</string>
+    <string name="diag_test_last">ئاخىرقى نەتىجە</string>
+    <string name="diag_verdict_charging">توك قاچىلىنىۋاتىدۇ: توكدانغا <xliff:g id="ma">%1$d</xliff:g> mA غىچە توك كىردى.</string>
+    <string name="diag_verdict_no_current">ئۈسكۈنە توكلىغۇچنى بايقىدى، ئەمما توكدانغا توك كىرمەيۋاتىدۇ. توكلىغۇچ ھالىتى: <xliff:g id="state">%1$s</xliff:g>.</string>
+    <string name="diag_verdict_driver_missed">توك ئۆزىكى (RK817) توك كىرىۋاتقانلىقىنى بايقىدى، لېكىن توكلىغۇچ قوزغاتقۇچى تونۇمىدى. Kernel Tweaks تا باشقا توكلىغۇچ بايقاش تەڭشىكىنى سىناڭ.</string>
+    <string name="diag_verdict_pin_only">توكلىغۇچ بايقاش پۇتى ئۆزگەردى، لېكىن توك ئۆزىكىگە (RK817) توك يېتىپ بارمىدى.</string>
+    <string name="diag_verdict_nothing">ئۈسكۈنە توكلىغۇچنى بايقىمىدى: توك ئۆزىكىگە (RK817) توك يېتىپ بارمايۋاتىدۇ. باشقا سىم ۋە توكلىغۇچ سىناڭ. ئۈسكۈنە ئۆچۈرۈلگەندە توك قاچىلانسا، andr36oid تا توك ئېغىزىنى تۈزىتىش كېرەك.</string>
+    <string name="diag_verdict_boost">ھېچنېمە چېتىلمىغاندا USB ئۈسكۈنىلىرىنىڭ 5 V كۈچەيتكۈچى ئوچۇق ئىدى. شۇڭا ئېغىز توك ئېلىشنىڭ ئورنىغا توك بېرىۋاتقان بولۇشى مۇمكىن.</string>
+    <string name="diag_verdict_report">بۇ ئۇچۇرنى andr36oid گۇرۇپپىسىغا يوللاش ئۈچۈن مەسىلە دوكلاتى قۇرۇڭ (A+B+X+Y نى 10 سېكۇنت بېسىپ تۇرۇڭ). بۇ ئۆلچەملەر دوكلاتقا كىرىدۇ.</string>
+    <string name="diag_verdict_seen">بايقاش پۇتى ئۆزگەردى: <xliff:g id="pin">%1$s</xliff:g>\nتوك ئۆزىكى توكنى بەيقىدى: <xliff:g id="pmic">%2$s</xliff:g>\nقوزغاتقۇچ توكلىغۇچنى بايقىدى: <xliff:g id="driver">%3$s</xliff:g>\nتوكدانغا كىرگەن ئەڭ يۇقىرى توك ئېقىمى: <xliff:g id="ma">%4$s</xliff:g> mA</string>
+    <string name="diag_yes">ھەئە</string>
+    <string name="diag_no">ياق</string>
+    <string name="diag_now_category">ھازىرقى ھالەت</string>
+    <string name="diag_android">Android بايقىغىنى</string>
+    <string name="diag_driver">توكلىغۇچ قوزغاتقۇچى</string>
+    <string name="diag_driver_dc">DC توكلىغۇچ چېتىلغان</string>
+    <string name="diag_driver_usb">USB توكلىغۇچ چېتىلغان</string>
+    <string name="diag_driver_none">توكلىغۇچ يوق</string>
+    <string name="diag_pmic">توك ئۆزىكىگە كىرىش (RK817)</string>
+    <string name="diag_pmic_yes">توك كىرىۋاتىدۇ</string>
+    <string name="diag_pmic_no">توك كىرمەيۋاتىدۇ</string>
+    <string name="diag_pin">توكلىغۇچ بايقاش پۇتى</string>
+    <string name="diag_pin_value"><xliff:g id="level">%1$d</xliff:g> (بايقاش: <xliff:g id="mode">%2$s</xliff:g>)</string>
+    <string name="diag_pin_none">بۇ ئۈسكۈنىدە يوق</string>
+    <string name="diag_state">توكلىغۇچ ھالىتى</string>
+    <string name="diag_state_off">توك قاچىلانمايۋاتىدۇ</string>
+    <string name="diag_state_dead">قۇرۇق توكدان ئويغىتىلىۋاتىدۇ</string>
+    <string name="diag_state_trickle">ئاجىز ئېقىمدا قاچىلاۋاتىدۇ</string>
+    <string name="diag_state_charging">توك قاچىلاۋاتىدۇ</string>
+    <string name="diag_state_done">تامام</string>
+    <string name="diag_state_over_voltage">توكلىغۇچ بېسىمى بەك يۇقىرى</string>
+    <string name="diag_state_temperature">توكدان تېمپېراتۇرىسى خاتالىقى</string>
+    <string name="diag_state_timer">توختىدى، توك قاچىلاش بەك ئۇزاققا سوزۇلدى</string>
+    <string name="diag_otg">USB ئۈسكۈنىلىرى ئۈچۈن توك</string>
+    <string name="diag_otg_on">ئوچۇق</string>
+    <string name="diag_otg_off">تاقاق</string>
+    <string name="diag_otg_boost_only">تاقاق، ئەمما 5 V كۈچەيتكۈچ ئوچۇق</string>
+    <string name="diag_irqs">قوزغالغاندىن بۇيانقى چېتىش سىگناللىرى</string>
+    <string name="diag_irqs_value">چېتىش <xliff:g id="in">%1$d</xliff:g>، چىقىرىش <xliff:g id="out">%2$d</xliff:g>، بايقاش پۇتى <xliff:g id="pin">%3$d</xliff:g></string>
+    <string name="diag_limits">توك قاچىلاش چەكلىرى</string>
+    <string name="diag_limits_value">توكدانغا <xliff:g id="charge">%1$d</xliff:g> mA، توكلىغۇچتىن <xliff:g id="input">%2$d</xliff:g> mA</string>
+    <string name="diag_regs">توكلىغۇچ رېگىستىرلىرى</string>
+    <string name="dia_port">USB-C ئېغىزى</string>
+    <string name="dia_boost">5 V كۈچەيتكۈچ</string>
+    <string name="dia_pin">بايقاش پۇتى</string>
+    <string name="dia_pmic">توك ئۆزىكى</string>
+    <string name="dia_vbus">USB 5 V بايقاش</string>
+    <string name="dia_driver">قوزغاتقۇچ</string>
+    <string name="dia_android">Android</string>
+    <string name="dia_battery">توكدان</string>
+    <string name="dia_power">توك بار</string>
+    <string name="dia_nothing">ھېچنېمە يوق</string>
+    <string name="dia_no_pin">پۇت يوق</string>
+    <string name="dia_gives_5v">5 V بېرىدۇ</string>
+    <string name="dia_on">ئوچۇق</string>
+    <string name="dia_off">تاقاق</string>
+    <string name="dia_caption">يورۇغان بۆلەكلەر توكلىغۇچنى بايقىدى. قىزىل: USB ئۈسكۈنىسى چېتىلمىغاندا 5 V كۈچەيتكۈچ ئوچۇق. توكلىغۇچ ئۈسكۈنىنى توك مەنبەسى دەپ قاراپ، ئۆزىنىڭ 5 V چىقىرىشىنى ئاچماسلىقى مۇمكىن.</string>
+</resources>

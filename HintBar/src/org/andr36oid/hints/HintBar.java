@@ -2,10 +2,16 @@ package org.andr36oid.hints;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.InputDevice;
+import android.view.KeyCharacterMap;
+import android.view.KeyEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -128,9 +134,61 @@ public class HintBar extends LinearLayout {
 
     /** One more hint at the end. */
     public void add(CharSequence key, CharSequence label) {
-        mKeys.addView(key(getContext(), key));
+        final TextView badge = key(getContext(), key);
         final TextView text = label(getContext(), label);
+        final int code = keyCode(key.toString());
+        if (code != 0) {
+            press(badge, code);
+            press(text, code);
+        }
+        mKeys.addView(badge);
         mKeys.addView(text);
+    }
+
+    /** The button a hint names; 0 for one that is not a single button. */
+    private static int keyCode(String key) {
+        switch (key) {
+            case "A": return KeyEvent.KEYCODE_BUTTON_A;
+            case "B": return KeyEvent.KEYCODE_BUTTON_B;
+            case "X": return KeyEvent.KEYCODE_BUTTON_X;
+            case "Y": return KeyEvent.KEYCODE_BUTTON_Y;
+            case "L1": return KeyEvent.KEYCODE_BUTTON_L1;
+            case "R1": return KeyEvent.KEYCODE_BUTTON_R1;
+            case "L2": return KeyEvent.KEYCODE_BUTTON_L2;
+            case "R2": return KeyEvent.KEYCODE_BUTTON_R2;
+            case "STA": case "START": case "Start": return KeyEvent.KEYCODE_BUTTON_START;
+            case "SEL": case "SELECT": case "Select": return KeyEvent.KEYCODE_BUTTON_SELECT;
+            default: return 0;
+        }
+    }
+
+    /** A finger or the mouse on a hint presses its button. */
+    private void press(TextView view, int code) {
+        view.setSoundEffectsEnabled(false);
+        view.setOnClickListener(v -> {
+            Context c = getContext();
+            while (c instanceof ContextWrapper && !(c instanceof Activity)) {
+                c = ((ContextWrapper) c).getBaseContext();
+            }
+            if (!(c instanceof Activity)) {
+                return;
+            }
+            final Activity activity = (Activity) c;
+            final View focused = activity.getCurrentFocus();
+            final long now = SystemClock.uptimeMillis();
+            boolean taken = false;
+            for (int action : new int[] {KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) {
+                taken |= activity.dispatchKeyEvent(new KeyEvent(now, now, action, code, 0, 0,
+                        KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, InputDevice.SOURCE_GAMEPAD));
+            }
+            // What the system makes of these two when an app leaves them alone
+            if (!taken && code == KeyEvent.KEYCODE_BUTTON_B) {
+                activity.onBackPressed();
+            } else if (!taken && code == KeyEvent.KEYCODE_BUTTON_A && focused != null) {
+                focused.performClick();
+            }
+        });
+        view.setFocusable(false);
     }
 
     /** Text on the left, such as the name of what is selected; null for none. */

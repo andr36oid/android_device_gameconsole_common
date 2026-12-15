@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_games_title">現在要新增遊戲嗎？</string>
+    <string name="add_games_shut_down">立即關機</string>
+    <string name="add_games_later">以後再說</string>
+    <string name="add_games_body">請把遊戲放到這張 SD 卡的 EASYROMS 磁碟機。現在新增的遊戲，Yasaburō 第一次開啟時就找得到：\n\n1. 選擇「立即關機」。\n2. 將 SD 卡插入電腦，把遊戲複製到 EASYROMS 中對應的系統資料夾，例如 nes、snes、gba 或 psx。\n3. 如果有 BIOS 檔案（PlayStation、Sega CD 等系統需要），請複製到 EASYROMS 的 bios 資料夾。\n4. 如果有 Android 應用程式（.apk 檔案），請複製到 EASYROMS 的 apk 資料夾。掌機開機時會問你要不要安裝。\n5. 插回 SD 卡，再開啟掌機。Yasaburō 開啟後就會顯示你的遊戲。\n\n你也可以先繼續，稍後再新增遊戲。</string>
+</resources>

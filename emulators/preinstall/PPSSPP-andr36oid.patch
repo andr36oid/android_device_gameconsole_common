@@ -1,8 +1,143 @@
+diff --git a/Core/HLE/sceCtrl.cpp b/Core/HLE/sceCtrl.cpp
+index 634e3c0..0ff640c 100644
+--- a/Core/HLE/sceCtrl.cpp
++++ b/Core/HLE/sceCtrl.cpp
+@@ -26,6 +26,11 @@
+ #include "Core/HLE/ErrorCodes.h"
+ #include "Core/HLE/FunctionWrappers.h"
+ #include "Core/HLE/sceCtrl.h"
++#include <cstdio>
++#include <cstring>
++#include <vector>
++#include "Common/File/FileUtil.h"
++#include "Core/System.h"
+ #include "Core/HLE/sceKernel.h"
+ #include "Core/HLE/sceKernelThread.h"
+ #include "Core/HLE/sceKernelInterrupt.h"
+@@ -110,6 +115,82 @@ static u32 emuRapidFireInterval = 5;
+ // These buttons are not affected by rapid fire (neither is analog.)
+ const u32 CTRL_EMU_RAPIDFIRE_MASK = CTRL_UP | CTRL_DOWN | CTRL_LEFT | CTRL_RIGHT;
+ 
++// andr36oid benchmark input: when PSP/SYSTEM/a36-bench-input.txt exists, its lines
++// "<seconds> <buttons hex> <stick x> <stick y> [loop]" are pressed for the game, timed in
++// emulated time from the last save state load (or game start). Unlike a replay through
++// the host's input devices this does not drift when the game runs below full speed, so
++// every run walks the same path. No file, no effect.
++struct A36BenchEvent { double t; u32 buttons; u8 x, y; };
++static std::vector<A36BenchEvent> a36Bench;
++static double a36BenchLoop;
++static u64 a36BenchBase;
++// Recording: with PSP/SYSTEM/a36-bench-record present, what the player presses goes to
++// a36-bench-recorded.txt in the same format, restarted at every save state load.
++static FILE *a36Rec;
++static u32 a36RecButtons;
++static u8 a36RecX, a36RecY;
++
++static void A36BenchLoad() {
++	a36Bench.clear();
++	a36BenchLoop = 0.0;
++	a36BenchBase = 0;
++	if (a36Rec) {
++		fclose(a36Rec);
++		a36Rec = nullptr;
++	}
++	if (File::Exists(GetSysDirectory(DIRECTORY_SYSTEM) / "a36-bench-record")) {
++		a36Rec = File::OpenCFile(GetSysDirectory(DIRECTORY_SYSTEM) / "a36-bench-recorded.txt", "w");
++		a36RecButtons = 0xFFFFFFFF;
++		return;
++	}
++	FILE *f = File::OpenCFile(GetSysDirectory(DIRECTORY_SYSTEM) / "a36-bench-input.txt", "r");
++	if (!f)
++		return;
++	char line[128];
++	while (fgets(line, sizeof(line), f)) {
++		double t; unsigned int b = 0, x = 128, y = 128; char word[16] = "";
++		int n = sscanf(line, "%lf %x %u %u %15s", &t, &b, &x, &y, word);
++		if (n < 4)
++			continue;
++		a36Bench.push_back({ t, (u32)b, (u8)x, (u8)y });
++		if (n == 5 && !strcmp(word, "loop"))
++			a36BenchLoop = t;
++	}
++	fclose(f);
++}
++
++static void A36BenchApply(u32 &buttons, u8 analog[2][2], u64 t) {
++	if (a36Rec) {
++		if (a36BenchBase == 0 || t < a36BenchBase)
++			a36BenchBase = t;
++		// the stick jitters by a step or two: only note real moves
++		int dx = (int)analog[0][0] - (int)a36RecX, dy = (int)analog[0][1] - (int)a36RecY;
++		if (buttons != a36RecButtons || dx > 6 || dx < -6 || dy > 6 || dy < -6) {
++			a36RecButtons = buttons; a36RecX = analog[0][0]; a36RecY = analog[0][1];
++			fprintf(a36Rec, "%.4f %x %u %u\n", (double)(t - a36BenchBase) / 1000000.0, buttons, a36RecX, a36RecY);
++			fflush(a36Rec);
++		}
++		return;
++	}
++	if (a36Bench.empty())
++		return;
++	if (a36BenchBase == 0 || t < a36BenchBase)
++		a36BenchBase = t;
++	double s = (double)(t - a36BenchBase) / 1000000.0;
++	if (a36BenchLoop > 0.0)
++		s = fmod(s, a36BenchLoop);
++	const A36BenchEvent *ev = nullptr;
++	for (const auto &e : a36Bench) {
++		if (e.t <= s)
++			ev = &e;
++	}
++	if (!ev)
++		return;
++	buttons |= ev->buttons;
++	analog[0][0] = ev->x;
++	analog[0][1] = ev->y;
++}
++
+ static void __CtrlUpdateLatch()
+ {
+ 	std::lock_guard<std::mutex> guard(ctrlMutex);
+@@ -123,6 +204,7 @@ static void __CtrlUpdateLatch()
+ 
+ 	// Copy in the current data to the current buffer.
+ 	ctrlBufs[ctrlBuf] = ctrlCurrent;
++	A36BenchApply(buttons, ctrlBufs[ctrlBuf].analog, t);
+ 
+ 	if (PSP_CoreParameter().compat.flags().DaxterRotatedAnalogStick) {
+ 		// For some reason, Daxter rotates the analog input. See #17015
+@@ -360,6 +442,7 @@ void __CtrlInit()
+ {
+ 	ctrlTimer = CoreTiming::RegisterEvent("CtrlSampleTimer", __CtrlTimerUpdate);
+ 	__DisplayListenVblank(__CtrlVblank);
++	A36BenchLoad();
+ 
+ 	ctrlIdleReset = -1;
+ 	ctrlIdleBack = -1;
+@@ -392,6 +475,8 @@ void __CtrlDoState(PointerWrap &p)
+ 	auto s = p.Section("sceCtrl", 1, 3);
+ 	if (!s)
+ 		return;
++	if (p.mode == PointerWrap::MODE_READ)
++		A36BenchLoad();
+ 
+ 	Do(p, analogEnabled);
+ 	Do(p, ctrlLatchBufs);
 diff --git a/Core/HLE/sceDisplay.cpp b/Core/HLE/sceDisplay.cpp
-index fe64364..ceda08d 100644
+index fe64364..ed71c66 100644
 --- a/Core/HLE/sceDisplay.cpp
 +++ b/Core/HLE/sceDisplay.cpp
-@@ -428,7 +428,9 @@ static void DoFrameTiming(bool throttle, bool *skipFrame, float scaledTimestep,
+@@ -413,7 +413,9 @@ static void DoFrameTiming(bool throttle, bool *skipFrame, float scaledTimestep,
+ 	} else {
+ 		// Advance lastFrameTime by a constant amount each frame,
+ 		// but don't let it get too far behind as things can get very jumpy.
+-		const double maxFallBehindFrames = 5.5;
++		// andr36oid: 1 instead of 5.5. Time lost in a heavy scene is not made up afterwards by
++		// skipping a run of frames or by running the game at 110-120 %; it is simply gone.
++		const double maxFallBehindFrames = 1.0;
+ 
+ 		nextFrameTime = std::max(lastFrameTime + scaledTimestep, time_now_d() - maxFallBehindFrames * scaledTimestep);
+ 	}
+@@ -428,7 +430,9 @@ static void DoFrameTiming(bool throttle, bool *skipFrame, float scaledTimestep,
  	if (g_Config.bAutoFrameSkip && !g_Config.bSkipBufferEffects) {
  		// autoframeskip
  		// Argh, we are falling behind! Let's skip a frame and see if we catch up.
@@ -162,3 +297,190 @@ index 2c16336..68a7339 100644
  #ifdef _DEBUG
  	apiName += ", debug build ";
  	// Add some emoji for testing.
+--- a/GPU/Vulkan/PipelineManagerVulkan.cpp
++++ b/GPU/Vulkan/PipelineManagerVulkan.cpp
+@@ -14,6 +14,21 @@
+ #include "Common/GPU/thin3d.h"
+ #include "Common/GPU/Vulkan/VulkanRenderManager.h"
+ #include "Common/GPU/Vulkan/VulkanQueueRunner.h"
++#include "ext/xxhash.h"
++#include <algorithm>
++
++// andr36oid: our header in front of the driver's pipeline cache data in the shader cache file.
++static const uint32_t A36_RAW_CACHE_MAGIC = 0x50363341;  // "A36P"
++static const uint32_t A36_RAW_CACHE_MAX = 64 * 1024 * 1024;
++struct A36RawCacheHeader {
++	uint32_t magic;
++	uint32_t size;
++	uint64_t hash;
++	uint32_t vendorID;
++	uint32_t deviceID;
++	uint32_t driverVersion;
++	uint8_t uuid[VK_UUID_SIZE];
++};
+ 
+ using namespace PPSSPP_VK;
+ 
+@@ -642,20 +657,29 @@
+ 	uint32_t size;
+ 
+ 	if (saveRawPipelineCache) {
+-		// WARNING: See comment in LoadCache before using this path.
+-		VkResult result = vkGetPipelineCacheData(vulkan_->GetDevice(), pipelineCache_, &dataSize, nullptr);
+-		uint32_t size = (uint32_t)dataSize;
+-		if (result != VK_SUCCESS) {
+-			size = 0;
+-			fwrite(&size, sizeof(size), 1, file);
+-			return;
++		// andr36oid: the driver's own pipeline cache, so pipelines come back without compiling at the next
++		// start. Behind our header (size, XXH3 of the data, device and driver IDs) so a torn write or a
++		// different GPU or driver never reaches the driver (see LoadPipelineCache).
++		A36RawCacheHeader h{};
++		h.magic = A36_RAW_CACHE_MAGIC;
++		const VkPhysicalDeviceProperties &props = vulkan_->GetPhysicalDeviceProperties().properties;
++		h.vendorID = props.vendorID;
++		h.deviceID = props.deviceID;
++		h.driverVersion = props.driverVersion;
++		memcpy(h.uuid, props.pipelineCacheUUID, VK_UUID_SIZE);
++		std::unique_ptr<uint8_t[]> buffer;
++		if (pipelineCache_ && vkGetPipelineCacheData(vulkan_->GetDevice(), pipelineCache_, &dataSize, nullptr) == VK_SUCCESS &&
++				dataSize >= sizeof(VkPipelineCacheHeaderVersionOne) && dataSize <= A36_RAW_CACHE_MAX) {
++			buffer = std::make_unique<uint8_t[]>(dataSize);
++			if (vkGetPipelineCacheData(vulkan_->GetDevice(), pipelineCache_, &dataSize, buffer.get()) == VK_SUCCESS) {
++				h.size = (uint32_t)dataSize;
++				h.hash = XXH3_64bits(buffer.get(), dataSize);
++			}
+ 		}
+-		auto buffer = std::make_unique<uint8_t[]>(dataSize);
+-		vkGetPipelineCacheData(vulkan_->GetDevice(), pipelineCache_, &dataSize, buffer.get());
+-		size = (uint32_t)dataSize;
+-		fwrite(&size, sizeof(size), 1, file);
+-		fwrite(buffer.get(), 1, size, file);
+-		NOTICE_LOG(Log::G3D, "Saved Vulkan pipeline cache (%d bytes).", (int)size);
++		fwrite(&h, sizeof(h), 1, file);
++		if (h.size)
++			fwrite(buffer.get(), 1, h.size, file);
++		NOTICE_LOG(Log::G3D, "Saved Vulkan driver pipeline cache (%d bytes).", (int)h.size);
+ 	}
+ 
+ 	size_t seekPosOnFailure = ftell(file);
+@@ -730,44 +754,53 @@
+ 
+ 	uint32_t size = 0;
+ 	if (loadRawPipelineCache) {
+-		NOTICE_LOG(Log::G3D, "WARNING: Using the badly tested raw pipeline cache path!!!!");
+-		// WARNING: Do not use this path until after reading and implementing https://zeux.io/2019/07/17/serializing-pipeline-cache/ !
+-		bool success = fread(&size, sizeof(size), 1, file) == 1;
+-		if (!size || !success) {
+-			WARN_LOG(Log::G3D, "Zero-sized Vulkan pipeline cache.");
+-			return true;
+-		}
+-		auto buffer = std::make_unique<uint8_t[]>(size);
+-		success = fread(buffer.get(), 1, size, file) == size;
+-		// Verify header.
+-		VkPipelineCacheHeader *header = (VkPipelineCacheHeader *)buffer.get();
+-		if (!success || header->version != VK_PIPELINE_CACHE_HEADER_VERSION_ONE) {
+-			// Bad header, don't do anything.
+-			WARN_LOG(Log::G3D, "Bad Vulkan pipeline cache header - ignoring");
+-			return false;
+-		}
+-		if (0 != memcmp(header->uuid, vulkan_->GetPhysicalDeviceProperties().properties.pipelineCacheUUID, VK_UUID_SIZE)) {
+-			// Wrong hardware/driver/etc.
+-			WARN_LOG(Log::G3D, "Bad Vulkan pipeline cache UUID - ignoring");
++		// andr36oid: see SavePipelineCache. Data that doesn't match this device and driver, or whose
++		// checksum is wrong, is skipped; the pipeline list below still loads and compiles as before.
++		A36RawCacheHeader h{};
++		if (fread(&h, sizeof(h), 1, file) != 1 || h.magic != A36_RAW_CACHE_MAGIC || h.size > A36_RAW_CACHE_MAX) {
++			WARN_LOG(Log::G3D, "No usable driver pipeline cache header");
+ 			return false;
+ 		}
+-
+-		VkPipelineCacheCreateInfo pc{ VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO };
+-		pc.pInitialData = buffer.get();
+-		pc.initialDataSize = size;
+-		pc.flags = 0;
+-		VkPipelineCache cache;
+-		VkResult res = vkCreatePipelineCache(vulkan_->GetDevice(), &pc, nullptr, &cache);
+-		if (res != VK_SUCCESS) {
+-			return false;
++		if (h.size) {
++			auto buffer = std::make_unique<uint8_t[]>(h.size);
++			if (fread(buffer.get(), 1, h.size, file) != h.size) {
++				WARN_LOG(Log::G3D, "Driver pipeline cache cut short");
++				return false;
++			}
++			const VkPhysicalDeviceProperties &props = vulkan_->GetPhysicalDeviceProperties().properties;
++			VkPipelineCacheHeaderVersionOne vh{};
++			memcpy(&vh, buffer.get(), std::min((size_t)h.size, sizeof(vh)));
++			const bool match = h.size >= sizeof(vh) && XXH3_64bits(buffer.get(), h.size) == h.hash &&
++				h.vendorID == props.vendorID && h.deviceID == props.deviceID && h.driverVersion == props.driverVersion &&
++				!memcmp(h.uuid, props.pipelineCacheUUID, VK_UUID_SIZE) &&
++				vh.headerVersion == VK_PIPELINE_CACHE_HEADER_VERSION_ONE && vh.headerSize >= sizeof(vh) && vh.headerSize <= h.size &&
++				vh.vendorID == props.vendorID && vh.deviceID == props.deviceID &&
++				!memcmp(vh.pipelineCacheUUID, props.pipelineCacheUUID, VK_UUID_SIZE);
++			if (!match) {
++				WARN_LOG(Log::G3D, "Driver pipeline cache is from another device or driver, or damaged - ignoring it");
++			} else {
++				VkPipelineCacheCreateInfo pc{ VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO };
++				pc.pInitialData = buffer.get();
++				pc.initialDataSize = h.size;
++				VkPipelineCache cache = VK_NULL_HANDLE;
++				if (vkCreatePipelineCache(vulkan_->GetDevice(), &pc, nullptr, &cache) == VK_SUCCESS) {
++					if (!pipelineCache_) {
++						pipelineCache_ = cache;
++					} else {
++						vkMergePipelineCaches(vulkan_->GetDevice(), pipelineCache_, 1, &cache);
++						vkDestroyPipelineCache(vulkan_->GetDevice(), cache, nullptr);
++					}
++					NOTICE_LOG(Log::G3D, "Loaded Vulkan driver pipeline cache (%d bytes).", (int)h.size);
++				}
++			}
+ 		}
+ 		if (!pipelineCache_) {
+-			pipelineCache_ = cache;
+-		} else {
+-			vkMergePipelineCaches(vulkan_->GetDevice(), pipelineCache_, 1, &cache);
++			VkPipelineCacheCreateInfo pc{ VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO };
++			if (vkCreatePipelineCache(vulkan_->GetDevice(), &pc, nullptr, &pipelineCache_) != VK_SUCCESS) {
++				WARN_LOG(Log::G3D, "vkCreatePipelineCache failed, highly unexpected");
++				return false;
++			}
+ 		}
+-		NOTICE_LOG(Log::G3D, "Loaded Vulkan binary pipeline cache (%d bytes).", (int)size);
+-		// Note that after loading the cache, it's still a good idea to pre-create the various pipelines.
+ 	} else {
+ 		if (!pipelineCache_) {
+ 			VkPipelineCacheCreateInfo pc{ VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO };
+--- a/GPU/Vulkan/GPU_Vulkan.cpp
++++ b/GPU/Vulkan/GPU_Vulkan.cpp
+@@ -129,8 +129,8 @@
+ 		}
+ 	}
+ 	if (result) {
+-		// WARNING: See comment in LoadPipelineCache if you are tempted to flip the second parameter to true.
+-		result = pipelineManager_->LoadPipelineCache(f, false, shaderManagerVulkan_, draw_, drawEngine_.GetPipelineLayout(), msaaLevel_);
++		// andr36oid: the driver pipeline cache is on, behind our own checks (PipelineManagerVulkan.cpp).
++		result = pipelineManager_->LoadPipelineCache(f, true, shaderManagerVulkan_, draw_, drawEngine_.GetPipelineLayout(), msaaLevel_);
+ 	}
+ 	fclose(f);
+ 
+@@ -168,7 +168,7 @@
+ 		return;
+ 	shaderManagerVulkan_->SaveCache(f, &drawEngine_);
+ 	// WARNING: See comment in LoadCache if you are tempted to flip the second parameter to true.
+-	pipelineManager_->SavePipelineCache(f, false, shaderManagerVulkan_, draw_);
++	pipelineManager_->SavePipelineCache(f, true, shaderManagerVulkan_, draw_);
+ 	INFO_LOG(Log::G3D, "Saved Vulkan pipeline cache");
+ 	fclose(f);
+ }
+--- a/GPU/Vulkan/ShaderManagerVulkan.cpp
++++ b/GPU/Vulkan/ShaderManagerVulkan.cpp
+@@ -492,7 +492,7 @@
+ };
+ 
+ #define CACHE_HEADER_MAGIC 0xff51f420 
+-#define CACHE_VERSION 53
++#define CACHE_VERSION 54  // andr36oid: +1 for the driver pipeline cache block
+ 
+ struct VulkanCacheHeader {
+ 	uint32_t magic;

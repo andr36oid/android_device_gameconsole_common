@@ -13,6 +13,7 @@ import (
 // init waits for it, and nothing else runs that early.
 func (s *Setup) Early() {
 	_ = os.MkdirAll(s.State, 0o700)
+	s.RecoverYasaburoSync()
 	s.DaijishouGrants()
 }
 
@@ -93,9 +94,12 @@ func (s *Setup) Main() {
 	s.Progress.Stage("controls")
 	s.SeedPPSSPP()
 	s.SeedRetroArch()
+	s.SeedAzaharOverride()
 	s.SeedCoreOptions()
 	s.Progress.Stage("cores")
 	s.SeedCores()
+	// Yasaburo's players follow the cores that are there now
+	s.WriteAvailable()
 	s.SeedGameOptions()
 	s.SeedLook()
 	s.poll()

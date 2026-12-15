@@ -4,12 +4,20 @@
 // has file system errors. Runs as the system user like the other console apps; the file
 // work is done by the Engine class of this APK, run as root by the andr36oid-storagecare
 // init service (Android.mk) with app_process.
+cc_binary {
+    name: "andr36oid-cso",
+    srcs: ["cso/cso.c"],
+    cflags: ["-O2", "-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["libz"],
+}
+
 android_app {
     name: "StorageCare",
     static_libs: ["andr36oid-hint-bar"],
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
     certificate: "platform",
+    required: ["andr36oid-cso"],
     platform_apis: true,
     optimize: {
         enabled: false,

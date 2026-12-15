@@ -3,7 +3,7 @@
 # Before zygote: nothing running yet has looked at the wall clock in a way that matters.
 on post-fs-data
     mkdir /data/misc/andr36oid-clock 0700 root root
-    exec - root root -- /system/bin/sh /system/etc/andr36oid-clock.sh boot
+    exec - root root -- /system/bin/sh /system/etc/andr36oid-clock.sh boot ${ro.build.date.utc:-0}
 
 # Also a clean shutdown at 0 % battery. The last time the clock was known to be right, and
 # the clock chip gets the system time (in case Android couldn't write it this boot).

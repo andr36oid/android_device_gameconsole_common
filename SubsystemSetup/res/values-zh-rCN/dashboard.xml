@@ -3,7 +3,7 @@
   <string name="asl_dashboard">dArkOSen 控制面板</string>
   <string name="asl_install">设置 dArkOSen</string>
   <string name="asl_missing">将解压后的 dArkOSen 10152026 .img 文件复制到 EASYROMS、内部存储或 SD2 的 subsystem/darkosen 文件夹。更新的镜像可能可用，但尚未测试。其他 Linux 发行版请使用高级设置。</string>
-  <string name="asl_setup_body">首次设置将准备共享文件夹和系统修改层。完成后将返回此处，由你选择何时进入 Linux。</string>
+  <string name="asl_setup_body">首次设置将准备共享文件夹和系统修改层。完成后将返回此处，由您选择何时进入 Linux。</string>
   <string name="asl_start_setup">开始首次设置</string>
   <string name="asl_images">选择 dArkOSen 镜像</string>
   <string name="asl_change">更换镜像将重置系统修改层和 EmulationStation 设置。游戏和存档仍保留在共享存储中。保留现有修改层可在切回原镜像时恢复其设置。</string>
@@ -17,12 +17,13 @@
   <string name="asl_launch_icon">在应用列表中显示 EmulationStation</string>
   <string name="asl_advanced">Linux 高级设置</string>
   <string name="asl_shared">EASYROMS 上的游戏和存档与 Android 共享。系统修改保存在内部存储中。原镜像和 EROFS 的大小分别显示。</string>
-  <string name="asl_info">镜像：%1$s\n位置：%2$s\n原镜像：%3$s · EROFS：%4$s\n系统修改层：%5$s\n版本：%6$s</string>
-  <string name="asl_working">正在处理… 你可以离开此页面，稍后返回查看进度。</string>
+  <string name="asl_info">镜像：%1$s\n位置：%2$s\n原镜像：%3$s - EROFS：%4$s\n系统修改层：%5$s\n版本：%6$s</string>
+  <string name="asl_working">正在处理。 您可以离开此页面，稍后返回查看进度。</string>
   <string name="asl_failed">操作失败。请打开状态与上次启动日志查看详情。</string>
   <string name="asl_sync">与 Android 同步</string>
   <string name="asl_mute">将 Linux 静音</string>
   <string name="asl_hotkeys">系统退出快捷键</string>
+  <string name="asl_confirm_a">用 A 键确认（与 Android 相同）</string>
   <!-- TODO translate: review updated eight-second Android return. -->
   <string name="asl_hotkey_help">按住 Select + Start 退出游戏。如果卡住，持续按住八秒可返回 Android。按住 Fn + Start 两秒也可返回 Android。</string>
   <string name="asl_ready">就绪</string>
@@ -33,7 +34,7 @@
   <string name="asl_native_help">原生控制需要匹配的 andr36oid 访客模式内核。通用 Linux 镜像保持其正常输入接口。</string>
   <string name="asl_empty">没有可用镜像</string>
   <string name="asl_launch_confirm">请先保存 Android 中的工作。Linux 将接管屏幕；退出 Linux 后会返回 Android。</string>
-  <string name="asl_op_progress">%1$s · 已写入 %2$s · %3$s 秒</string>
+  <string name="asl_op_progress">%1$s - 已写入 %2$s - %3$s 秒</string>
   <string name="asl_sync_favorite">收藏</string>
   <string name="asl_sync_playcount">游玩次数</string>
   <string name="asl_sync_lastplayed">上次游玩</string>

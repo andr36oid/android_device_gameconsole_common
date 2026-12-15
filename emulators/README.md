@@ -27,7 +27,7 @@ yabasanshiro is pirry's Yaba Sanshiro for the R36S
 ([pirrypirrypirry/yabasanshiro-pirry](https://github.com/pirrypirrypirry/yabasanshiro-pirry),
 made for ArkOS, based on devMiyax's Yaba Sanshiro), built as a libretro core from our fork
 [andr36oid/yabasanshiro-pirry](https://github.com/andr36oid/yabasanshiro-pirry), branch
-`andr36oid`: pirry's 1.6.3 plus the fixes its libretro build needed (bundled libchdr for
+`andr36oid`: pirry's 1.6.4 plus the fixes its libretro build needed (bundled libchdr for
 CHD, GLES 3.1 constants, glue for pirry's core changes). The SH-2 dynarec (devMiyax's
 AArch64 one) is the default. It needs a real Saturn BIOS (`saturn_bios.bin`,
 `sega_101.bin` or `mpr-17933.bin` in the bios folder); without one it won't start a game.
@@ -56,7 +56,13 @@ the `gameconsole-emu` service (`seed/`) runs once `sys.boot_completed=1`:
 3. Unpack `libretro/cores-*.tar.gz` into `/data/user/0/com.retroarch/cores`, which is
    RetroArch's default core dir and what Daijishou's `com.retroarch` player templates
    point at. Cores the user replaced (online updater etc.) are left alone; clearing
-   RetroArch's data re-seeds.
+   RetroArch's data re-seeds. A package's `info/*.info` (RetroArch's core info for our own
+   cores, from `scripts/cores/<core>.info`) goes into RetroArch's `info` folder, on every
+   start, unless a file of that name there isn't ours. Then the installed cores and what
+   their info files say go to `/data/misc/gameconsole/yasaburo/available.json`, where
+   Yasaburo hides players whose core is missing and adds one for each core it has none
+   for. Yasaburo asks again after RetroArch ran (`sys.andr36oid.cores.request`, job
+   `available-cores`, answered in `sys.andr36oid.cores`).
 4. Make the usual ROM folders (`seed/rom-folders.txt`, ArkOS/dArkOS names) plus a
    `README-andr36oid.txt` on the EASYROMS partition (selected by [init](../easyroms/README.md)). Once per card, and
    only on a card that has none of these folders yet, so existing layouts stay untouched.
@@ -70,9 +76,10 @@ the `gameconsole-emu` service (`seed/`) runs once `sys.boot_completed=1`:
    folder on EASYROMS, `/storage/<uuid>/bios`, like ArkOS's `/roms/bios` (on a `.noroms`
    card: `/storage/emulated/0/bios`). See
    [BIOS folder](#bios-folder) below.
-6. Give Daijishou (the home screen) one platform per system in the ROM folders, with the
-   folder on EASYROMS as its sync folder and our core or PPSSPP as its player, before
-   Daijishou's first start. See [Daijishou platforms](#daijishou-platforms) below.
+6. Only for a Daijishou the image ships (it no longer does; Yasaburō is the home screen):
+   give it one platform per system in the ROM folders, with the folder on EASYROMS as its
+   sync folder and our core or PPSSPP as its player, before Daijishou's first start. See
+   [Daijishou platforms](#daijishou-platforms) below.
 7. Keep the built-in pad player 1 in RetroArch and let every controller open the menu
    and quit, see [Controllers and players](#controllers-and-players) below.
 8. PPSSPP: the PSP face buttons by position on the built-in pad, once PPSSPP has made its
@@ -423,6 +430,10 @@ so on an Xbox or PlayStation pad the face buttons are then turned by one positio
 in PPSSPP (Settings > Controls > Control mapping) if that pad is the main one.
 
 ## Daijishou platforms
+
+The image no longer ships Daijishou. Everything in this section only runs for a Daijishou
+on the system partition (`djBundled`); one installed by hand is left alone. The seed below
+stays: Yasaburō's built-in systems are made from it.
 
 Without this a new user has to add every platform in Daijishou by hand (its "Download
 platforms" list comes from GitHub, so offline there is nothing to pick) and pick each ROM

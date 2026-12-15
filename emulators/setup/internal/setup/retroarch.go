@@ -93,12 +93,13 @@ func (s *Setup) seedOwned(src, dest string) {
 
 // SeedRetroArch: the pad profiles, and on a fresh install the settings from
 // Base/retroarch/retroarch.cfg (ArkOS hotkeys, saves next to the game). A retroarch.cfg
-// that exists is never touched.
+// that exists keeps user choices, except an unavailable Vulkan renderer is repaired.
 func (s *Setup) SeedRetroArch() {
 	data := s.raData()
 	if !sys.IsDir(data) {
 		return
 	}
+	s.ensureRetroArchGraphics()
 	owner, err := fsx.OwnerOf(data)
 	if err != nil {
 		return
@@ -159,12 +160,73 @@ func (s *Setup) SeedRetroArch() {
 	if err := s.cfgSet(cfg, "netplay_nickname", s.netplayName()); err != nil {
 		s.Log("setting the netplay name failed")
 	}
+	if s.hasVulkan() {
+		// The seed asks for OpenGL, which every image has. With a Vulkan driver
+		// RetroArch draws with Vulkan; a core that needs OpenGL still gets it,
+		// because driver_switch_enable stays on in the seed.
+		if err := s.cfgSet(cfg, "video_driver", "vulkan"); err != nil {
+			s.Log("setting RetroArch to Vulkan failed")
+		} else {
+			s.Log("RetroArch draws with Vulkan")
+		}
+	}
 	_ = fsx.SetOwnerMode(cfg, extOwner(owner), 0o660)
 	s.restorecon(true, dirOf(ext))
 	s.fixupAppDir(raExtPublic)
 	// this install gets our picture settings too, see SeedLook
 	_ = fsx.WriteLine(own+"/look", "new")
 	s.Log("seeded retroarch.cfg")
+}
+
+// SeedAzaharOverride sets Azahar's renderer, save location, and audio defaults.
+func (s *Setup) SeedAzaharOverride() {
+	const name = "config/Azahar/Azahar.cfg"
+	if !s.hasVulkan() || !sys.IsFile(s.raCfg()) {
+		return
+	}
+	dest := filepath.Join(s.raExt(), name)
+	m := s.raManifest()
+	// Azahar appends its own subdirectory to the save path it gets from RetroArch. A fourth
+	// swapchain image lets the core draw the next frame while one waits for the panel: Super
+	// Mario 3D Land 30 -> 37 fps on the RK3326, 51 with the core's frame thread (2026-12-09).
+	const original = "video_driver = \"vulkan\"\nsavefiles_in_content_dir = \"false\"\nsort_savefiles_enable = \"false\"\n"
+	const withSwapchain = original + "video_max_swapchain_images = \"4\"\n"
+	// Six OpenSL blocks and a 3% rate adjustment reduced underruns in World 1-1 on BigNug.
+	content := []byte(withSwapchain + "audio_latency = \"128\"\naudio_rate_control_delta = \"0.03\"\n")
+	// Upgrade only recognized seed versions whose manifest still matches.
+	if sys.Exists(dest) {
+		b, err := os.ReadFile(dest)
+		if err != nil || (string(b) != original && string(b) != withSwapchain) ||
+			!m.has(fsx.SHA1Bytes(b), name) {
+			return
+		}
+	} else if m.hasKey(name) {
+		return
+	}
+	owner, err := fsx.OwnerOf(s.raData())
+	if err != nil {
+		return
+	}
+	if err := fsx.MkdirAs(s.raOwn(), owner, 0o700); err != nil {
+		s.Log("making %s failed", s.raOwn())
+		return
+	}
+	dir := filepath.Dir(dest)
+	if err := fsx.MkdirAllAs(dir, extOwner(owner), extDirMode); err != nil {
+		s.Log("making %s failed", dir)
+		return
+	}
+	s.restorecon(false, filepath.Dir(dir), dir)
+
+	if err := fsx.WriteFileAtomic(dest, content); err != nil {
+		s.Log("writing %s failed", dest)
+		return
+	}
+	_ = fsx.SetOwnerMode(dest, extOwner(owner), 0o660)
+	s.restorecon(false, dest)
+	m.touch()
+	_ = m.set(fsx.SHA1Bytes(content), name)
+	_ = fsx.Chown(m.path, owner)
 }
 
 // SeedCoreOptions: core option defaults tuned for the Cortex-A35, next to retroarch.cfg.
@@ -268,7 +330,11 @@ func (s *Setup) SeedCores() {
 		_ = os.Chmod(so, 0o600)
 	}
 	s.restorecon(true, cores, own)
+	s.seedCoreInfo(data, own, m)
 }
+
+// replaceForeignCore: cores whose foreign copies give way to ours (the user's file is kept).
+var replaceForeignCore = map[string]bool{"yabasanshiro_libretro_android.so": true}
 
 func (s *Setup) unpackCores(archive, sum, cores, own string, m manifest) {
 	tmp := own + "/tmp"
@@ -293,8 +359,19 @@ func (s *Setup) unpackCores(archive, sum, cores, own string, m manifest) {
 		if sys.Exists(dest) {
 			cur, _ := fsx.SHA1(dest)
 			if !m.has(cur, f) {
-				s.Log("keeping user provided %s", f)
-				continue
+				if !replaceForeignCore[f] {
+					s.Log("keeping user provided %s", f)
+					continue
+				}
+				// owner, 2026-12-12: the image replaces Saturn cores older than ours. The only other
+				// source is RetroArch's core downloader, whose build has no save states; keep the file.
+				kept := own + "/replaced/" + f + "." + cur[:12]
+				_ = os.MkdirAll(own+"/replaced", 0o700)
+				if err := fsx.CopyAtomic(dest, kept); err != nil {
+					s.Log("keeping user provided %s (no room to keep a copy)", f)
+					continue
+				}
+				s.Log("replaced a Saturn core we didn't put there: %s, the old one is %s", f, kept)
 			}
 		}
 		if err := os.Rename(so, dest); err != nil {
@@ -310,7 +387,114 @@ func (s *Setup) unpackCores(archive, sum, cores, own string, m manifest) {
 		_ = m.set(h, f)
 		s.Log("seeded %s", f)
 	}
+	s.unpackCoreAssets(tmp+"/cores", cores)
+	s.unpackCoreInfo(tmp+"/info", own+"/info/"+baseOf(archive))
 	_ = fsx.WriteLine(own+"/"+baseOf(archive)+".sha1", sum)
+}
+
+// unpackCoreInfo keeps the info files a cores package carries (info/<core>_libretro.info, for cores
+// RetroArch ships none for) in our own folder, one folder per package; seedCoreInfo puts them into
+// RetroArch's info folder on every start.
+func (s *Setup) unpackCoreInfo(from, keep string) {
+	_ = os.RemoveAll(keep)
+	infos, _ := filepath.Glob(from + "/*.info")
+	if len(infos) == 0 {
+		return
+	}
+	if err := os.MkdirAll(keep, 0o700); err != nil {
+		return
+	}
+	for _, f := range infos {
+		if sys.IsFile(f) {
+			_ = os.Rename(f, keep+"/"+baseOf(f))
+		}
+	}
+}
+
+// seedCoreInfo copies our info files into RetroArch's info folder, where RetroArch names the core
+// and WriteAvailable reads it. Updated while unchanged, put back when gone (RetroArch's info updater
+// replaces the folder); a file we did not write there stays the user's.
+func (s *Setup) seedCoreInfo(data, own string, m manifest) {
+	srcs, _ := filepath.Glob(own + "/info/*/*.info")
+	sort.Strings(srcs)
+	if len(srcs) == 0 {
+		return
+	}
+	owner, err := fsx.OwnerOf(data)
+	if err != nil {
+		return
+	}
+	info := data + "/info"
+	if err := fsx.MkdirAs(info, owner, 0o700); err != nil {
+		s.Log("making %s failed", info)
+		return
+	}
+	wrote := false
+	for _, src := range srcs {
+		f := baseOf(src)
+		key := "info/" + f
+		dest := info + "/" + f
+		if sys.Exists(dest) {
+			if fsx.SameContent(dest, src) {
+				continue
+			}
+			cur, _ := fsx.SHA1(dest)
+			if !m.has(cur, key) {
+				// said once per file the user has there
+				if !m.has(cur, "user/"+key) {
+					s.Log("keeping user provided %s", key)
+					_ = m.set(cur, "user/"+key)
+				}
+				continue
+			}
+		}
+		if err := fsx.CopyAtomic(src, dest); err != nil {
+			s.Log("copying %s failed", key)
+			continue
+		}
+		_ = fsx.SetOwnerMode(dest, owner, 0o600)
+		sum, _ := fsx.SHA1(dest)
+		_ = m.set(sum, key)
+		s.Log("seeded %s", key)
+		wrote = true
+	}
+	_ = fsx.Chown(m.path, owner)
+	if wrote {
+		s.restorecon(true, info)
+	}
+}
+
+// coreAssetsMark marks a folder next to the cores as one we put there.
+const coreAssetsMark = ".andr36oid-core-assets"
+
+// unpackCoreAssets moves the folders a cores package carries beside its cores (a core's own
+// files, e.g. Deadstation's PSP fonts in cores/deadstation) next to the cores. A folder of ours
+// from an older package is replaced as a whole; a folder the user made is kept.
+func (s *Setup) unpackCoreAssets(from, cores string) {
+	entries, _ := os.ReadDir(from)
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
+		name := e.Name()
+		dest := cores + "/" + name
+		if sys.Exists(dest) {
+			if !sys.IsFile(dest + "/" + coreAssetsMark) {
+				s.Log("keeping user provided %s", name)
+				continue
+			}
+			if err := os.RemoveAll(dest); err != nil {
+				s.Log("replacing %s failed", name)
+				continue
+			}
+		}
+		if err := os.Rename(from+"/"+name, dest); err != nil {
+			s.Log("moving %s failed", name)
+			continue
+		}
+		_ = fsx.WriteLine(dest+"/"+coreAssetsMark, "")
+		s.Log("seeded %s", name)
+	}
 }
 
 // coresEstimate is the size of the core archives never unpacked for this RetroArch
@@ -729,26 +913,25 @@ func (s *Setup) missingButtons() string {
 	return strings.ToLower(m)
 }
 
-// RAHotkeys: the seeded fast forward hotkey is Select + L3. On a console without L3 it
-// moves to Select + R2, or Select + Right without R2 as well, and back to L3 once the
-// console has it again. Only while the hotkey is still what the seed or this wrote.
+// RAHotkeys: fast forward is held with Select + R2 (owner 2026-12-13, the same in every player), or
+// Select + Right on a console without R2. The older toggle stays on Select + L3 where there is an L3;
+// without one it is off (an older image moved it to R2, which the hold has now). Only while each
+// key is still what the seed or this wrote.
 func (s *Setup) RAHotkeys() {
 	cfg := s.raCfg()
 	if !sys.IsFile(cfg) {
 		return
 	}
 	missing := "," + s.missingButtons() + ","
-	want := "106"
-	if strings.Contains(missing, ",l3,") {
-		want = "105"
-		if strings.Contains(missing, ",r2,") {
-			want = "22"
-		}
-	} else if !sys.IsFile(s.state("retroarch-managed/input_toggle_fast_forward_btn")) {
-		// never moved on this console: nothing to do
-		return
+	hold, toggle := "105", "106"
+	if strings.Contains(missing, ",r2,") {
+		hold = "22"
 	}
-	s.managed(cfg, "input_toggle_fast_forward_btn", want, false, "106")
+	if strings.Contains(missing, ",l3,") {
+		toggle = "nul"
+	}
+	s.managed(cfg, "input_hold_fast_forward_btn", hold, false, "nul")
+	s.managed(cfg, "input_toggle_fast_forward_btn", toggle, false, "106")
 }
 
 // retroArchRunning: RetroArch writes all its settings back when it quits.

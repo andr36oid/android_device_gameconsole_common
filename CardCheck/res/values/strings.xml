@@ -22,8 +22,8 @@
     <string name="speed_category">Speed</string>
     <string name="speed_title">Test the speed</string>
     <string name="speed_summary">Writes and reads a 256 MB file. Takes about a minute.</string>
-    <string name="speed_running_write">Writing…</string>
-    <string name="speed_running_read">Reading…</string>
+    <string name="speed_running_write">Writing</string>
+    <string name="speed_running_read">Reading</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Write %1$s, read %2$s</string>
     <string name="speed_good">Good for every system.</string>
@@ -37,13 +37,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Fills the free space (%1$s) with test data, reads it all back and then deletes it. A fake card that claims more space than it has fails this. Takes about %2$s.</string>
     <string name="full_summary_unknown_time">Fills the free space (%1$s) with test data, reads it all back and then deletes it. A fake card that claims more space than it has fails this. Takes hours on a big card; test the speed first for a better estimate.</string>
-    <string name="full_probe">Looking for signs of a fake card…</string>
+    <string name="full_probe">Looking for signs of a fake card</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Writing test data: %1$s of %2$s, about %3$s left</string>
     <string name="full_reading">Reading it back: %1$s of %2$s, about %3$s left</string>
     <string name="full_writing_start">Writing test data: %1$s of %2$s</string>
     <string name="full_reading_start">Reading it back: %1$s of %2$s</string>
-    <string name="full_stopping">Stopping and deleting the test data…</string>
+    <string name="full_stopping">Stopping and deleting the test data</string>
 
     <string name="full_pass">Passed. All %1$s of test data came back as written. This card is real.</string>
     <string name="full_bad_data">Failed. %1$s of test data came back wrong, starting after about %2$s. The card is fake or damaged and only really holds about %3$s. Copy your games off it and use a different card.</string>
@@ -111,7 +111,7 @@
     <string name="advice_good">No problems found.</string>
 
     <string name="speed_summary_small">Writes and reads a 256 MB file, then small 4 KB blocks. Takes about a minute and needs 1 GB of free space.</string>
-    <string name="speed_running_small">Testing small blocks…</string>
+    <string name="speed_running_small">Testing small blocks</string>
     <!-- %1$s and %2$s whole numbers, e.g. 1,850 and 410 -->
     <string name="speed_small">Small blocks: %1$s reads and %2$s writes a second</string>
     <string name="marks_title">What the marks on a card mean</string>

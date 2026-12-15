@@ -61,8 +61,8 @@
     <string name="kt_restart_later">Później</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · zmienione, normalnie <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - zmienione, normalnie <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Niedostępne na tej konsoli</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Nie udało się ustawić, wciąż <xliff:g id="value">%1$s</xliff:g></string>
@@ -83,7 +83,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Ustawienie systemowe: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Opcja startowa: <xliff:g id="option">%1$s</xliff:g> (działa po ponownym uruchomieniu)</string>
-    <string name="kt_working">Stosowanie…</string>
+    <string name="kt_working">Stosowanie</string>
 
     <!-- Values -->
     <string name="kt_on">Włączone</string>
@@ -407,7 +407,25 @@
     <string name="kt_no_radios">Wyłącz moduły radiowe przy starcie</string>
     <string name="kt_no_radios_what">Włączone blokuje ładowanie sterowników Wi-Fi i Bluetooth po ponownym uruchomieniu, także dla adapterów USB. Domyślnie wyłączone.</string>
     <string name="kt_no_radios_why">Pozwala nie używać modułów radiowych lub zwolnić współdzielony port USB. Gdy opcja jest włączona, Wi-Fi i Bluetooth są niedostępne. Zmiana wymaga ponownego uruchomienia.</string>
+    <string name="kt_ui_vulkan">Rysuj interfejs przez Vulkan</string>
+    <string name="kt_ui_vulkan_what">Menu, pasek stanu i ekrany aplikacji są rysowane przez Vulkan zamiast OpenGL. Gier i emulatorów to nie zmienia, same wybierają.</string>
+    <string name="kt_ui_vulkan_why">Przewijanie i animacje mogą być płynniejsze. Zużywa to więcej pamięci, więc na konsoli z małą pamięcią aplikacje w tle mogą być zamykane wcześniej. Wyłącz, jeśli interfejs migocze albo aplikacje zamykają się częściej.</string>
+    <string name="kt_ui_vulkan_confirm">Interfejs systemu uruchomi się teraz ponownie: ekran na chwilę zrobi się czarny i wróci. Otwarte aplikacje rysują po staremu, dopóki nie uruchomisz ich ponownie, a po ponownym uruchomieniu konsoli wszystko używa nowego sposobu.\n\nRysowanie przez Vulkan zużywa więcej pamięci.</string>
     <string name="kt_app_compile">Przyspiesz aplikacje podczas ładowania</string>
     <string name="kt_app_compile_what">Gdy konsola jest bezczynna i podłączona do ładowarki, przygotowuje używane aplikacje, aby otwierały się szybciej. Trwa to kilka minut, mniej więcej raz dziennie.</string>
     <string name="kt_app_compile_why">Aplikacje otwierają się nawet o jedną trzecią szybciej. Wyłącz, jeśli konsola przy ładowarce jest zajęta lub robi się ciepła.</string>
+    <string name="kt_gpu_poll">Sprawdzanie szybkości grafiki</string>
+    <string name="kt_gpu_poll_what">Jak często układ graficzny sprawdza obciążenie i wybiera wyższą albo niższą szybkość.</string>
+    <string name="kt_gpu_poll_why">Krótszy czas sprawia, że układ graficzny szybciej osiąga pełną szybkość, gdy spokojna scena robi się pełna akcji, więc w tym momencie jest mniej wolnych klatek. Kosztuje odrobinę czasu procesora. Nic nie zmienia, gdy profil wydajności utrzymuje układ graficzny na pełnej szybkości.</string>
+    <string name="kt_boot_ram_oc">Szybsza pamięć przy uruchamianiu</string>
+    <string name="kt_boot_ram_oc_summary">Pamięć działa z częstotliwością 928 MHz do uruchomienia Androida, dzięki czemu jest gotowy około 3 sekundy wcześniej. Działa od następnego uruchomienia.</string>
+    <string name="kt_boot_ram_oc_failed">Wyłączone, bo uruchamianie z tym ustawieniem się nie skończyło. Możesz spróbować ponownie tutaj.</string>
+    <string name="kt_boot_ram_oc_warning">Nie każda konsola obsłuży tak szybką pamięć: może zawiesić się przy uruchamianiu i uszkodzić dane. Jeśli uruchamianie się nie skończy, konsola sama to wyłączy.</string>
+    <string name="kt_spk_amp">Wzmacniacz głośnika</string>
+    <string name="kt_spk_amp_auto">Zgodnie z plikami konsoli</string>
+    <string name="kt_spk_amp_builtin">Wbudowany</string>
+    <string name="kt_spk_amp_external">Zewnętrzny</string>
+    <string name="kt_spk_amp_what">Który wzmacniacz napędza głośnik: ten w układzie dźwiękowym czy osobny na płytce.</string>
+    <string name="kt_spk_amp_why">Bliźniacze płytki klonów mogą się tu różnić. Jeśli słuchawki działają, ale głośnik milczy, a żadne z dwóch ustawień słuchawek powyżej nie pomaga, spróbuj drugiego wzmacniacza. Działa od następnego dźwięku.</string>
+    <string name="kt_axis_flipped">Odwrócona</string>
 </resources>

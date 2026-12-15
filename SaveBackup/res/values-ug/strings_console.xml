@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_working">زاپاسلىنىۋاتىدۇ</string>
+    <string name="cx_never">تېخى يوق</string>
+    <string name="cx_backup">ئويۇن ساقلانمىسىنى زاپاسلاش</string>
+    <string name="cx_target">زاپاسلاش ئورنى</string>
+    <string name="cx_both">ئىچكى ساقلىغۇچ ۋە كارتا</string>
+    <string name="cx_card">ئويۇن كارتىسى</string>
+    <string name="cx_usb">USB دىسكا</string>
+    <string name="cx_internal">ئىچكى ساقلىغۇچ</string>
+    <string name="cx_last_today">ئاخىرقى بۈگۈن %1$s</string>
+    <string name="cx_last_date">ئاخىرقى %1$s %2$s</string>
+    <string name="cx_both_short">ئىچكى + كارتا</string>
+</resources>

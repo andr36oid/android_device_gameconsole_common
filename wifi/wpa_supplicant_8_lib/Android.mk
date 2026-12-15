@@ -55,6 +55,12 @@ endif
 ifdef CONFIG_P2P
 L_CFLAGS += -DCONFIG_P2P
 endif
+
+# driver_cmd_nl80211.c follows wpa_supplicant pointers for P2P devices without a netdev.
+# Match the fields that the main supplicant adds to wpa_supplicant_i.h.
+ifdef CONFIG_CTRL_IFACE_HIDL
+L_CFLAGS += -DCONFIG_HIDL -DCONFIG_CTRL_IFACE_HIDL
+endif
 ########################
 
 include $(CLEAR_VARS)

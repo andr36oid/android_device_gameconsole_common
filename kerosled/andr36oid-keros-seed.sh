@@ -1,33 +1,29 @@
 #!/system/bin/sh
-#
-# Seed a visible default for the R36 Ultra stick-ring "keros" LED, but only on a
-# fresh unit that has never chosen one. Runs once at boot, after persisted props
-# have loaded.
-#
-# Rules (must hold across reboots):
-#   - Only acts when the keros LED actually exists (Ultra-class hardware); on any
-#     other console it exits without touching the shared stickled property, so
-#     the gpio joypad LED default elsewhere is left alone.
-#   - Only seeds when persist.andr36oid.stickled.preset is UNSET. If the user has
-#     chosen anything - including preset 0 ("off") - the saved value is kept and
-#     never overridden here, so a user who disabled the lights stays dark every
-#     boot.
-
-KEROS=/sys/class/leds/keros::ambient/brightness
-
-# No keros hardware: nothing to do.
-[ -e "$KEROS" ] || exit 0
-
-# Already chosen (by the user or a previous boot's seed): never override. Note an
-# explicit "0" (off) is a real choice and is non-empty, so it is kept.
-cur=$(getprop persist.andr36oid.stickled.preset)
-[ -z "$cur" ] || exit 0
-
-# Fresh unit: show a nice default. The property trigger in init.rk30board.rc
-# writes this value straight to the keros brightness node; 9 is the rainbow preset.
-setprop persist.andr36oid.stickled.preset 9
-
-# Sleep behaviour default: "deepsleep" (rings stay on with the screen off, off when
-# the SoC suspends). Only seeded when unset, so a user's choice is never overridden.
-sleep=$(getprop persist.andr36oid.stickled.sleep)
+# Keros Ultra keeps its existing fresh-unit rainbow. Untested GPIO rings start
+# off; any explicit saved choice, including 0, always wins.
+keros=/sys/class/leds/keros::ambient/brightness
+initial=9
+if [ ! -e "$keros" ]; then
+    supported=0
+    for dir in /sys/devices/platform/odroidgo3-joypad /sys/devices/platform/odroidgo3_joypad; do
+        [ -r "$dir/led_mode" ] || continue
+        read -r mode < "$dir/led_mode"
+        [ -n "$mode" ] && [ "$mode" != unsupported ] && supported=1
+    done
+    [ "$supported" = 1 ] || exit 0
+    initial=0
+fi
+cur=${1:-unset}
+[ "$cur" != unset ] || cur=$(getprop persist.andr36oid.stickled.preset)
+if [ -z "$cur" ]; then
+    cur=$initial
+    setprop persist.andr36oid.stickled.preset "$cur"
+fi
+sleep=${2:-unset}
+[ "$sleep" != unset ] || sleep=$(getprop persist.andr36oid.stickled.sleep)
 [ -z "$sleep" ] && setprop persist.andr36oid.stickled.sleep deepsleep
+# Apply even if the preset predated this kernel; a retained choice need not
+# produce another property change event when a driver appears after boot.
+/system/bin/sh /system/etc/andr36oid-stickled-preset.sh "$cur" || exit 1
+
+exit 0

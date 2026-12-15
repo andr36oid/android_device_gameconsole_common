@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> de 4 direções</string>
     <string name="cal_directions_done">Todas as direções alcançadas</string>
-    <string name="cal_measuring">Medindo o centro, não toque nos analógicos…</string>
+    <string name="cal_measuring">Medindo o centro, não toque nos analógicos</string>
     <string name="cal_saved">Salvo. Jogos e apps já usam a nova calibração.</string>
     <string name="cal_not_applied">Salvo, mas o driver não aceitou. Reinicie o console e confira de novo.</string>
     <string name="cal_left_short">O analógico esquerdo não chegou até a borda em todas as direções. Continue girando, depois solte e aperte A.</string>

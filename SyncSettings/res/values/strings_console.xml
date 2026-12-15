@@ -1,0 +1,9 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_library">Game library</string>
+ <string name="cx_library_settings">Library and settings</string>
+ <string name="cx_settings">RetroArch settings</string>
+ <string name="cx_nothing">Nothing selected</string>
+</resources>

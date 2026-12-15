@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_library">Pustaka game</string>
+    <string name="cx_library_settings">Pustaka dan setelan</string>
+    <string name="cx_settings">Setelan RetroArch</string>
+    <string name="cx_nothing">Belum ada pilihan</string>
+</resources>

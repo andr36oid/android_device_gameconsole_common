@@ -33,15 +33,16 @@ static struct partition_root pdiscover(const char *disk,const char *part,const c
     require(p.diskbytes%512==0 && le64(h+24)==1 && le64(h+32)==p.diskbytes/512-1 && le64(h+40)>=34 && le64(h+48)==p.diskbytes/512-34,"GPT card bounds");
     require(le32(h+80)==128 && le32(h+84)==128 && le64(h+72)>=2 && le64(h+72)<=le64(h+40)-32,"GPT entry geometry");
     unsigned char entries[16384];readat(p.diskfd,entries,sizeof(entries),le64(h+72)*512);require(pcrc(entries,sizeof(entries))==le32(h+88),"GPT entries checksum");
-    plabel(entries,"BOOT");plabel(entries+128,"system");const unsigned char *e=entries+13*128;plabel(e,"DARKOS");
+    plabel(entries,"BOOT");plabel(entries+128,"system");const unsigned char *e=entries+13*128;
+    if(e[56]=='D')plabel(e,"DARKOS");else plabel(e,"LINUX"); /* DARKOS: cards from before the name was generic */
     static const unsigned char linux_type[16]={0xaf,0x3d,0xc6,0x0f,0x83,0x84,0x72,0x47,0x8e,0x79,0x3d,0x69,0xd8,0x47,0x7d,0xe4};
-    require(!memcmp(e,linux_type,16),"DARKOS GPT type");p.first=le64(e+32);p.last=le64(e+40);
-    require(p.first>=le64(h+40) && p.first%2048==0 && p.last==le64(h+48) && p.first<=p.last && (p.last-p.first+1)*512==p.capacity,"DARKOS geometry");
+    require(!memcmp(e,linux_type,16),"LINUX GPT type");p.first=le64(e+32);p.last=le64(e+40);
+    require(p.first>=le64(h+40) && p.first%2048==0 && p.last==le64(h+48) && p.first<=p.last && (p.last-p.first+1)*512==p.capacity,"LINUX geometry");
     require(snprintf(path,sizeof(path),"%s/%s/start",sys,name+1)<(int)sizeof(path),"partition start path");ptext(path,data,sizeof(data));require(number(data)==p.first,"GPT/kernel partition start");
     require(snprintf(path,sizeof(path),"%s/%s/size",sys,name+1)<(int)sizeof(path),"partition size path");ptext(path,data,sizeof(data));require(number(data)==p.capacity/512,"GPT/kernel partition size");
     for(unsigned i=0;i<128;++i)if(i!=13){
         const unsigned char *other=entries+i*128;unsigned nonzero=0;for(unsigned k=0;k<16;++k)nonzero|=other[k];
-        if(nonzero)require(le64(other+32)<=le64(other+40) && le64(other+40)<p.first,"DARKOS overlaps another partition");
+        if(nonzero)require(le64(other+32)<=le64(other+40) && le64(other+40)<p.first,"LINUX overlaps another partition");
     }
     tohex(h+56,16,p.diskid);tohex(e+16,16,p.partid);require(strspn(p.diskid,"0")!=32 && strspn(p.partid,"0")!=32,"GPT unique identity");
     char family[128];int n=snprintf(family,sizeof(family),"a36-partition-v1:%s:%s",p.diskid,p.partid);sha(family,(size_t)n,p.family);
@@ -53,7 +54,7 @@ static void psuper(struct partition_root *p,uint64_t length) {
     require(le32(b+36) && (uint64_t)le32(b+36)*4096<=length,"partition EROFS bounds");tohex(b+48,16,p->uuid);
 }
 static char *precord(struct partition_root *p,struct release *r,const char *manifest_hash) {
-    char *s=NULL;int n=asprintf(&s,"version=2\norigin=release\ntransport=partition\nsource_id=%s\ngeneration=%s\ndisk_uuid=%s\npart_uuid=%s\nfirst=%" PRIu64 "\ncapacity=%" PRIu64 "\ndarkosen=%s\nrevision=%" PRIu64 "\nimage_sha256=%s\nmanifest_sha256=%s\noutput_size=%" PRIu64 "\noutput_uuid=%s\n",p->family,r->generation,p->diskid,p->partid,p->first,p->capacity,r->darkosen,r->revision,r->hash,manifest_hash,r->size,p->uuid);
+    char *s=NULL;int n=asprintf(&s,"version=2\norigin=release\ntransport=partition\nsource_id=%s\ngeneration=%s\ndisk_uuid=%s\npart_uuid=%s\nfirst=%" PRIu64 "\ncapacity=%" PRIu64 "\ndarkosen=%s\nrevision=%" PRIu64 "\nimage_sha256=%s\nmanifest_sha256=%s\noutput_size=%" PRIu64 "\noutput_uuid=%s\ndistribution=%s\n",p->family,r->generation,p->diskid,p->partid,p->first,p->capacity,r->darkosen,r->revision,r->hash,manifest_hash,r->size,p->uuid,r->distribution);
     require(n>0 && n<4096 && s,"partition completion record");return s;
 }
 static int pcached(const char *file,const char *expected) {
@@ -83,8 +84,9 @@ static void partition_info(const char *manifest,const char *disk,const char *par
     printf("%sformat=erofs\nsize=%" PRIu64 "\nsource_path=%s\nsource_name=%s\nsource_size=0\ncache_hit=%d\n",rec,r.size,part,r.name,hit);
     free(rec);close(p.diskfd);close(p.partfd);
 }
+
 static int partition_command(int argc,char **argv) {
-    if(!strcmp(argv[1],"partition-describe") && argc==3){struct release r=rload_kind(argv[2],"",1);printf("size=%" PRIu64 "\ngeneration=%s\nimage_sha256=%s\n",r.size,r.generation,r.hash);return 1;}
+    if(!strcmp(argv[1],"partition-describe") && argc==3){struct release r=rload_kind(argv[2],"",1);printf("size=%" PRIu64 "\ngeneration=%s\nimage_sha256=%s\ndistribution=%s\n",r.size,r.generation,r.hash,r.distribution);return 1;}
     if(!strcmp(argv[1],"partition-pin") && argc==4){
         (void)rload_kind(argv[2],"",1);struct stat st;int fd=regular(argv[2],&st);require(st.st_size>0 && st.st_size<=REL_JSON,"partition manifest size");
         char data[REL_JSON+1];readat(fd,data,(size_t)st.st_size,0);data[st.st_size]=0;close(fd);

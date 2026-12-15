@@ -1,0 +1,13 @@
+ <resources>
+ <string name="cx_last_saved_short">Sauvé %1$s</string>
+ <string name="cx_failed_short">Échec</string>
+    <string name="cx_on">Activé</string>
+    <string name="cx_off">Désactivé</string>
+    <string name="cx_default">Par défaut</string>
+    <string name="cx_report">Rapport de problème</string>
+    <string name="cx_collecting">Collecte en cours</string>
+    <string name="cx_saved">Rapport enregistré</string>
+    <string name="cx_failed">Échec du dernier rapport</string>
+    <string name="cx_none">Aucun pour le moment</string>
+    <string name="cx_last_saved">Dernier rapport : %1$s</string>
+</resources>

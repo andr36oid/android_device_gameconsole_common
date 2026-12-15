@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="speed_setting">توك قاچىلاش سۈرئىتى</string>
+    <string name="speed_default">كۆڭۈلدىكى (<xliff:g id="ma">%1$d</xliff:g> mA، تەخمىنەن <xliff:g id="watts">%2$s</xliff:g> W)</string>
+    <string name="speed_choice"><xliff:g id="ma">%1$d</xliff:g> mA، تەخمىنەن <xliff:g id="watts">%2$s</xliff:g> W</string>
+    <string name="speed_summary_default">ئۈسكۈنىنىڭ كۆڭۈلدىكى قىممىتى: توكدانغا <xliff:g id="ma">%1$d</xliff:g> mA، تەخمىنەن <xliff:g id="watts">%2$s</xliff:g> W.</string>
+    <string name="speed_summary_slower"><xliff:g id="ma">%1$d</xliff:g> mA، تەخمىنەن <xliff:g id="watts">%2$s</xliff:g> W. ئادەتتىكىدىن ئاستا، ئازراق قىزىيدۇ ۋە توكداننى ئاسرايدۇ.</string>
+    <string name="speed_summary_faster"><xliff:g id="ma">%1$d</xliff:g> mA، تەخمىنەن <xliff:g id="watts">%2$s</xliff:g> W. ئادەتتىكىدىن تېز: كەم دېگەندە <xliff:g id="amps">%3$s</xliff:g> A (<xliff:g id="charger_watts">%4$s</xliff:g> W) بېرىدىغان توكلىغۇچ كېرەك.</string>
+    <string name="speed_warning_title">توك ئادەتتىكىدىن تېز قاچىلانسۇنمۇ؟</string>
+    <string name="speed_warning"><xliff:g id="ma">%1$d</xliff:g> mA (توكدانغا تەخمىنەن <xliff:g id="watts">%2$s</xliff:g> W) بىلەن قاچىلىغاندا، توكدان ۋە ئۈسكۈنە تېخىمۇ قىزىيدۇ، توكداننىڭ ئۆمرى قىسقىرايدۇ. توكلىغۇچ كەم دېگەندە <xliff:g id="amps">%3$s</xliff:g> A (<xliff:g id="charger_watts">%4$s</xliff:g> W) بېرىشى كېرەك. ئاجىز توكلىغۇچ، كومپيۇتېرنىڭ USB ئېغىزى ياكى نېپىز سىم بىلەن توك قاچىلاش ئۈزۈلۈپ-ئۇلىنىشى ياكى ئۈسكۈنىنىڭ توكى تۈگەپ قېلىشى مۇمكىن. ئەڭ يۇقىرى سۈرئەتتە توك ئۆزىكىگە (RK817) سوۋۇتقۇچ ئورنىتىش ياخشى. سۈپەتلىك توكلىغۇچ ئىشلىتىڭ، ئۈسكۈنە قىزىغاندا بۇ سۈرئەتنى ئىشلەتمەڭ.</string>
+    <string name="speed_warning_ok">تېز قاچىلا</string>
+</resources>

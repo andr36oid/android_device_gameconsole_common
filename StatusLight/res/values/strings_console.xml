@@ -1,0 +1,12 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_light">Status light</string>
+ <string name="cx_hardware">Hardware</string>
+ <string name="cx_follow">Follow battery</string>
+ <string name="cx_keep">Same as awake</string>
+ <string name="cx_custom">Custom</string>
+ <string name="cx_battery">Battery colours</string>
+ <string name="cx_charge_full">Charge / full</string>
+</resources>

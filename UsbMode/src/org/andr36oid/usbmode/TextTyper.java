@@ -32,7 +32,7 @@ final class TextTyper {
                 names.append(String.format("U+%04X",point));
                 if (!Character.isISOControl(point)) names.append(" (").appendCodePoint(point).append(")");
             }
-            unsupported = names.length() == 0 ? "—" : names.toString();
+            unsupported = names.length() == 0 ? "-" : names.toString();
         }
     }
     private Plan mPlan;

@@ -1,0 +1,10 @@
+cc_prebuilt_binary {
+    name: "andr36oid-direct",
+    arch: { arm64: { srcs: ["prebuilt/andr36oid-direct"] } },
+    compile_multilib: "64",
+    static_executable: true,
+    stl: "none",
+    system_shared_libs: [],
+    strip: { none: true },
+    check_elf_files: false,
+}

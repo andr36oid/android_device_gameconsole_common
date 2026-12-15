@@ -61,5 +61,8 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+        <provider android:name=".LauncherFactsProvider"
+            android:authorities="org.andr36oid.cardcheck.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

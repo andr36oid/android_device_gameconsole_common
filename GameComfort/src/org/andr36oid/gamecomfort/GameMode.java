@@ -108,6 +108,7 @@ final class GameMode {
         if (on == isActive(context)) {
             if (on && !automatic) {
                 prefs.edit().putBoolean(KEY_BY_AUTOMATIC, false).apply();
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
             }
             return;
         }
@@ -129,6 +130,7 @@ final class GameMode {
             if (headsUp != Settings.Global.HEADS_UP_OFF) {
                 Settings.Global.putInt(resolver, Settings.Global.HEADS_UP_NOTIFICATIONS_ENABLED,
                         Settings.Global.HEADS_UP_OFF);
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
                 edit.putInt(KEY_SAVED_HEADS_UP, headsUp);
             } else {
                 edit.putInt(KEY_SAVED_HEADS_UP, -1);
@@ -155,6 +157,7 @@ final class GameMode {
                     == Settings.Global.HEADS_UP_OFF) {
                 Settings.Global.putInt(resolver, Settings.Global.HEADS_UP_NOTIFICATIONS_ENABLED,
                         savedHeadsUp);
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
             }
             // Does nothing if game mode didn't change the profile or hold the memory clock
             context.sendBroadcast(new Intent(ACTION_RESTORE_PROFILE).setPackage(PROFILES_PACKAGE));
@@ -162,6 +165,7 @@ final class GameMode {
                     .putBoolean(KEY_BY_AUTOMATIC, false);
         }
         edit.putBoolean(KEY_ACTIVE, on).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
         updateTile(context);
     }
 

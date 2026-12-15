@@ -84,6 +84,7 @@ func TestMainTwice(t *testing.T) {
 		"both apps installed":    installed["org.extra"] == "1" && installed["com.retroarch"] == "10",
 		"retroarch.cfg seeded":   sys_exists(cfg),
 		"core unpacked":          read(t, s.raData()+"/cores/nestopia_libretro_android.so") == "core",
+		"cores listed":           strings.Contains(read(t, s.State+"/yasaburo/available.json"), `"cores":["nestopia"]`),
 		"cheats unpacked":        sys_exists(s.raExt() + "/cheats/Nintendo - NES/Game.cht"),
 		"cheat path set":         cfgGet(cfg, "cheat_database_path") == raExtPublic+"/cheats",
 		"bios path set":          cfgGet(cfg, "system_directory") == "/storage/ABCD-1234/bios",

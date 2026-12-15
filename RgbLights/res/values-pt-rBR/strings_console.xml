@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Ligadas</string>
+    <string name="cx_off">Desligadas</string>
+    <string name="cx_default">Padrão</string>
+    <string name="cx_lights">Luzes dos analógicos</string>
+</resources>

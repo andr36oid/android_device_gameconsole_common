@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Uruchamiaj z konsolą</string>
+    <string name="bg_memory">Limit pamięci</string>
+    <string name="bg_shell">Otwórz powłokę</string>
+    <string name="bg_remove">Usuń ten kontener</string>
+    <string name="bg_stop">Zatrzymaj teraz</string>
+    <string name="bg_hold_remove">Przytrzymaj, żeby usunąć kontener.</string>
+    <string name="bg_remove_confirm">Usunąć %1$s i jego ustawienia? Oryginalny plik i gry zostaną.</string>
+    <string name="bg_shell_command">Uruchom to polecenie na komputerze z adb:</string>
+    <string name="bg_copy">Skopiuj polecenie</string>
+    <string name="bg_needs_stop">Wymaga zatrzymania</string>
+    <string name="bg_on">Wł.</string>
+    <string name="bg_off">Wył.</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s działa w tle</string>
+    <string name="bg_home_running_many">%1$s działają w tle</string>
+    <string name="bg_cpu">Limit czasu CPU</string>
+    <string name="bg_cpu_value">%1$d%% czasu jednego rdzenia</string>
+</resources>

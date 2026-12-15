@@ -108,6 +108,7 @@ final class ButtonSettings {
         }
         Settings.Global.putString(context.getContentResolver(), MISSING,
                 String.join(",", ordered));
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
     }
 
     /** Adds one button to the missing list, keeping the others (and the hint's, if unsaved) */
@@ -149,7 +150,9 @@ final class ButtonSettings {
     static void reset(Context context) {
         Log.i(TAG, "buttons reset to the defaults");
         Settings.Global.putString(context.getContentResolver(), MISSING, null);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
         Settings.Global.putString(context.getContentResolver(), FN_STANDIN, null);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
     }
 
     /** True when the check or the Fn stand-in saved something */
@@ -162,6 +165,7 @@ final class ButtonSettings {
     static void setFnStandin(Context context, String value) {
         Log.i(TAG, "Fn stand-in: " + value);
         Settings.Global.putString(context.getContentResolver(), FN_STANDIN, value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
     }
 
     /** The two scan codes of a "combo:<a>+<b>" stand-in, or null. */

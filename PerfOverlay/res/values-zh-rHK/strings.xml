@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="overlay_title">效能浮窗</string>
+    <string name="overlay_summary">在遊戲畫面上顯示 FPS、CPU、温度和電量</string>
+    <string name="overlay_switch">顯示浮窗</string>
+    <string name="overlay_blocked">已在 Kernel Tweaks 停用（停止收集效能指標）</string>
+    <string name="overlay_position">位置</string>
+    <string-array name="position_entries">
+        <item>左上角</item>
+        <item>上方中央</item>
+        <item>右上角</item>
+        <item>左下角</item>
+        <item>下方中央</item>
+        <item>右下角</item>
+    </string-array>
+
+    <string name="overlay_about">FPS 是螢幕在上一秒顯示的幀數。畫面靜止時降至 0 是正常的。\n\n數值每秒更新一次（見「更新頻率」），幾乎不佔用資源。如果遊戲變慢，可以關閉浮窗或只顯示幀率。\n\n使用浮窗後，「快速設定」會加入「效能浮窗」圖塊。</string>
+    <!-- Foreground service notification -->
+    <string name="channel_name">效能浮窗</string>
+    <string name="notification_title">效能浮窗已開啟</string>
+    <string name="notification_text">按一下變更顯示內容</string>
+    <string name="notification_turn_off">關閉</string>
+    <!-- Quick Settings tile -->
+    <string name="tile_label">效能浮窗</string>
+    <string name="tile_on">開啟</string>
+    <string name="tile_off">關閉</string>
+    <string name="tile_blocked">已在 Kernel Tweaks 停用</string>
+    <!-- Overlay labels. Kept short, the screen is 640 pixels wide. -->
+    <string name="hud_fps">FPS</string>
+    <string name="hud_cpu">CPU</string>
+    <string name="hud_gpu">GPU</string>
+    <string name="hud_temp">温度</string>
+    <string name="hud_bat">電量</string>
+    <string name="hud_ram">RAM</string>
+    <string name="overlay_shows">顯示項目</string>
+    <string name="show_fps">幀率（FPS）</string>
+    <string name="show_fps_summary">只勾選此項時，浮窗只顯示「60 FPS」</string>
+    <string name="show_cpu">CPU 負載</string>
+    <string name="show_gpu">GPU 負載</string>
+    <string name="show_speeds">CPU、GPU 和記憶體頻率</string>
+    <string name="show_temp">温度</string>
+    <string name="show_battery">電量</string>
+    <string name="show_power">電池耗電功率</string>
+    <string name="show_ram">記憶體用量</string>
+    <string name="show_storage">SD 記憶卡讀寫</string>
+    <string name="show_time">時鐘</string>
+    <string name="overlay_layout_group">版面配置</string>
+    <string name="overlay_layout">排列方式</string>
+    <string name="overlay_size">文字大小</string>
+    <string name="overlay_colors_group">顏色</string>
+    <string name="overlay_label_color">標籤顏色</string>
+    <string name="overlay_value_color">數字顏色</string>
+    <string name="overlay_warning_colors">警告顏色</string>
+    <string name="overlay_warning_colors_summary">以綠色、黃色或紅色標示幀率低、過熱和低電量</string>
+    <string name="overlay_background">背景</string>
+    <string name="overlay_more_group">更多</string>
+    <string name="overlay_interval">更新頻率</string>
+    <string name="overlay_reset">恢復預設</string>
+    <string name="overlay_reset_summary">在左上角以輔助色顯示 FPS、CPU、温度和電量</string>
+    <string-array name="layout_entries">
+        <item>一行</item>
+        <item>兩行</item>
+        <item>每項一行</item>
+    </string-array>
+    <string-array name="size_entries">
+        <item>小</item>
+        <item>標準</item>
+        <item>大</item>
+        <item>特大</item>
+    </string-array>
+    <string-array name="color_entries">
+        <item>輔助色</item>
+        <item>白色</item>
+        <item>灰色</item>
+        <item>藍綠色</item>
+        <item>藍色</item>
+        <item>綠色</item>
+        <item>黃色</item>
+        <item>橙色</item>
+        <item>紅色</item>
+        <item>粉紅色</item>
+        <item>紫色</item>
+    </string-array>
+    <string-array name="background_entries">
+        <item>無</item>
+        <item>半透明</item>
+        <item>深色</item>
+        <item>純黑</item>
+    </string-array>
+    <string-array name="interval_entries">
+        <item>每秒兩次</item>
+        <item>每秒一次</item>
+        <item>每兩秒一次</item>
+    </string-array>
+    <string name="hud_storage">STOR</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">幀時間圖</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">顯示最近 20 幀之間的呈現時間。</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">場景標籤</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">無標籤</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">遊戲中</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">選單</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">過場動畫</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">峰值 %d 毫秒</string>
+    <string name="overlay_fps_log">將 FPS 記錄到檔案</string>
+    <string name="overlay_fps_log_summary">供測試人員使用：顯示浮層時，每款遊戲每日在 Android/data/org.andr36oid.perfoverlay/files/fps-log 內建立一個檔案</string>
+</resources>

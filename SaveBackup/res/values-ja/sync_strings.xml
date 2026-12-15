@@ -9,11 +9,11 @@
     <string name="sync_switch_off">オフ</string>
     <string name="sync_switch_on">オン。Wi-Fi 接続中に充電しているとき、またはこのページを開いている間に同期します。</string>
     <string name="sync_status_off">セーブデータとセーブステートを、追加した各デバイスと Wi-Fi 経由で同じ状態に保ちます。クラウドは使いません。ROM はコピーされません。Syncthing アプリを使用します。</string>
-    <string name="sync_status_starting">Syncthing を起動しています…</string>
+    <string name="sync_status_starting">Syncthing を起動しています</string>
     <string name="sync_status_no_devices">デバイスがまだありません。下から追加してください。</string>
-    <string name="sync_status_scanning">変更されたセーブを探しています…</string>
+    <string name="sync_status_scanning">変更されたセーブを探しています</string>
     <plurals name="sync_status_syncing">
-        <item quantity="other">同期中、残り %1$d ファイル…</item>
+        <item quantity="other">同期中、残り %1$d ファイル</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="other">%1$d 件のファイルを同期できませんでした。詳細は Syncthing を開いてください。</item>
@@ -21,10 +21,10 @@
     <string name="sync_status_folder_error">セーブのフォルダーを同期できません。EASYROMS はマウントされていますか？ 詳細は Syncthing を開いてください。</string>
     <string name="sync_status_waiting">この本体は最新です。デバイスがオンラインになるのを待っています。</string>
     <string name="sync_status_done">最新の状態です</string>
-    <string name="sync_step_prepare">Syncthing を準備しています…</string>
-    <string name="sync_step_start">Syncthing を起動しています。初回起動には最大2分かかります…</string>
-    <string name="sync_step_folders">セーブのフォルダーを追加しています…</string>
-    <string name="sync_step_stop">停止しています…</string>
+    <string name="sync_step_prepare">Syncthing を準備しています</string>
+    <string name="sync_step_start">Syncthing を起動しています。初回起動には最大2分かかります</string>
+    <string name="sync_step_folders">セーブのフォルダーを追加しています</string>
+    <string name="sync_step_stop">停止しています</string>
 
     <string name="sync_my_id_title">この本体の ID</string>
     <string name="sync_my_id_none">Syncthing の起動後に表示されます</string>

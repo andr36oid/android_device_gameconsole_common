@@ -60,6 +60,24 @@ final class GpuRamOverclock {
         return mhz;
     }
 
+    String ramLabel(int hz) {
+        final String mhz = mContext.getString(R.string.speed_mhz, realMhz(hz));
+        return isExperimental(hz) ? mContext.getString(R.string.ram_oc_experimental, mhz) : mhz;
+    }
+
+    String ramStockMhz() {
+        final int hz = getStockMax(DMC, PerformanceProfiles.readAvailable(DMC));
+        return mContext.getString(R.string.speed_mhz, hz / 1000000);
+    }
+
+    boolean applyChoice(String dev, int hz, PerformanceProfiles profiles) {
+        if (hz != 0 && Arrays.stream(getSpeeds(dev)).noneMatch(speed -> speed == hz)) {
+            return false;
+        }
+        setChosen(dev, hz);
+        return profiles.apply();
+    }
+
     /** The overclock speed chosen for this boot in Hz, 0 for none. */
     int getChosen(String dev) {
         final SharedPreferences prefs = prefs();
@@ -77,10 +95,12 @@ final class GpuRamOverclock {
             edit.clear().putInt(PREF_BOOT, bootCount());
         }
         edit.putInt(dev, hz).apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         final Class<?> tile = GPU.equals(dev) ? GpuTileService.class : RamTileService.class;
         if (hz > 0) {
             mContext.getSharedPreferences(LAST_PREFS, Context.MODE_PRIVATE).edit()
                     .putInt(dev, hz).apply();
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
             Overclock.showTile(mContext, tile, GPU.equals(dev)
                     ? R.string.tile_added_gpu : R.string.tile_added_ram);
         }

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="sl_title">狀態燈</string>
+    <string name="sl_summary">設定電量、充電與通知的燈號</string>
+    <string name="sl_intro">這是掌機中央、Fn 下方的燈。你可以設定電量低、充電中和收到通知時的燈號。掌機睡眠時，狀態燈仍會亮，但不會閃爍。</string>
+    <string name="sl_missing">這台掌機的狀態燈暫不支援控制。</string>
+    <!-- What the light shows right now -->
+    <string name="sl_now">目前燈號</string>
+    <!-- e.g. "Red, battery at 8 %" -->
+    <string name="sl_now_battery"><xliff:g id="color">%1$s</xliff:g>，電量 <xliff:g id="level">%2$s</xliff:g> %%</string>
+    <!-- e.g. "Red, charging" -->
+    <string name="sl_now_charging"><xliff:g id="color">%1$s</xliff:g>，正在充電</string>
+    <string name="sl_now_full"><xliff:g id="color">%1$s</xliff:g>，已充滿</string>
+    <!-- e.g. "Blue, for a notification" -->
+    <string name="sl_now_notify"><xliff:g id="color">%1$s</xliff:g>，有通知</string>
+    <string name="sl_now_check">正在測試顏色</string>
+    <!-- Battery -->
+    <string name="sl_cat_battery">電量</string>
+    <string name="sl_style">燈號顯示</string>
+    <!-- e.g. "Red at 10 % or less" -->
+    <string name="sl_style_red_low">電量 <xliff:g id="level">%1$s</xliff:g> %% 以下亮紅燈</string>
+    <string name="sl_style_color_red_low"><xliff:g id="color">%1$s</xliff:g>，電量 <xliff:g id="level">%2$s</xliff:g> %% 以下亮紅燈</string>
+    <!-- e.g. "Blue, purple below 30 %, red at 10 %" -->
+    <string name="sl_style_three"><xliff:g id="high">%1$s</xliff:g>，低於 30 %% 時亮 <xliff:g id="middle">%2$s</xliff:g>，降至 10 %% 時亮紅燈</string>
+    <!-- e.g. "Purple below 30 %, red at 10 %" -->
+    <string name="sl_style_two">電量低於 30 %% 時亮 <xliff:g id="middle">%1$s</xliff:g>，降至 10 %% 時亮紅燈</string>
+    <!-- e.g. "Always blue" -->
+    <string name="sl_style_always">固定亮 <xliff:g id="color">%1$s</xliff:g></string>
+    <!-- e.g. "Your own: blue · red below 11 %" -->
+    <string name="sl_style_custom">自訂：<xliff:g id="rules">%1$s</xliff:g></string>
+    <!-- e.g. "red below 11 %" -->
+    <string name="sl_below">電量低於 <xliff:g id="level">%2$s</xliff:g> %% 時亮 <xliff:g id="color">%1$s</xliff:g></string>
+    <string name="sl_blink_low">電量低時閃爍</string>
+    <string name="sl_blink_low_summary">電量低時讓燈號閃爍，比較容易留意到</string>
+    <!-- e.g. "Red, blinking" -->
+    <string name="sl_blinking"><xliff:g id="color">%1$s</xliff:g>，閃爍</string>
+    <string name="sl_hardware">由硬體控制</string>
+    <!-- Charger -->
+    <string name="sl_cat_charger">充電器</string>
+    <string name="sl_charging">充電時</string>
+    <string name="sl_full">充滿後</string>
+    <string name="sl_follow_battery">比照未接充電器時的電量燈號</string>
+    <string name="sl_follow_charging">跟充電時一樣</string>
+    <string name="sl_sleep">睡眠時的燈號</string>
+    <string name="sl_sleep_automatic">自動</string>
+    <string name="sl_sleep_automatic_summary">掌機支援關燈時就熄燈</string>
+    <string name="sl_sleep_keep">比照喚醒時</string>
+    <!-- Notifications -->
+    <string name="sl_cat_notifications">通知</string>
+    <string name="sl_notify">有通知時閃爍</string>
+    <string name="sl_notify_summary">螢幕關閉時，若有待查看的通知，狀態燈會閃爍。掌機睡眠時，狀態燈會持續亮起。</string>
+    <string name="sl_notify_colors">依應用程式設定顏色</string>
+    <string name="sl_notify_colors_summary">替每個應用程式選一種顏色。狀態燈會顯示能呈現的最接近顏色。</string>
+    <!-- Tools -->
+    <string name="sl_cat_tools">工具</string>
+    <string name="sl_check">測試燈色</string>
+    <string name="sl_check_summary">燈號沒有顯示你選的顏色嗎？看看這台掌機的狀態燈支援哪些顏色。</string>
+    <string name="sl_reset">還原預設值</string>
+    <string name="sl_reset_summary">還原本頁的所有設定，包括燈色測試結果</string>
+    <!-- %1$d is how many steps, e.g. 9 -->
+    <string name="sl_check_intro">狀態燈會依序切換 <xliff:g id="count">%1$d</xliff:g> 種設定，每次請選出你看到的燈色。相容機型的接線各不相同，測試後就能知道這台掌機支援哪些顏色。</string>
+    <string name="sl_check_go">開始</string>
+    <!-- e.g. "What does the light show? (3 of 9)" -->
+    <string name="sl_check_step">燈亮什麼顏色？（<xliff:g id="step">%1$d</xliff:g>/<xliff:g id="count">%2$d</xliff:g>）</string>
+    <string name="sl_check_other">其他顏色</string>
+    <!-- e.g. "Your light can show: off, blue, red, purple." -->
+    <string name="sl_check_result">你的狀態燈支援：<xliff:g id="colors">%1$s</xliff:g>。</string>
+    <string name="sl_check_no_off">狀態燈只能變色，無法關閉。有些電路板的狀態燈直接接在電源晶片上，軟體無法將它熄滅。</string>
+    <string name="sl_check_use">使用這些顏色</string>
+    <string name="sl_check_keep">保留原本的顏色</string>
+    <!-- Colours -->
+    <string name="color_off">關閉</string>
+    <string name="color_red">紅色</string>
+    <string name="color_green">綠色</string>
+    <string name="color_blue">藍色</string>
+    <string name="color_purple">紫色</string>
+    <string name="color_pink">粉紅色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_white">白色</string>
+</resources>

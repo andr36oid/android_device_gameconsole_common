@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="check_title">SD 記憶卡檢查</string>
+    <string name="check_summary">測試速度，檢查記憶卡是否偽冒</string>
+    <string name="card_title">記憶卡或 USB 儲存裝置</string>
+    <string name="no_card">尚未有可用的 SD 記憶卡或 USB 儲存裝置。請插入裝置，或等候它在「儲存空間」顯示。</string>
+    <!-- details: %1$s name (EASYROMS), %2$s size of the whole card -->
+    <string name="details_title">%1$s，%2$s 記憶卡</string>
+    <string name="details_title_usb">%1$s，%2$s 的 USB 儲存裝置</string>
+    <!-- %1$s maker, %2$s product name, %3$s date made -->
+    <string name="details_card">%1$s %2$s，製造日期 %3$s</string>
+    <string name="details_free">可用空間：%1$s</string>
+    <string name="maker_unknown">製造商不明（ID %1$s）</string>
+    <!-- %1$s the maker and model the card reports, e.g. "SanDisk SR256, made 2025-03" -->
+    <string name="details_model">型號：%1$s</string>
+    <!-- when the card reports no model name -->
+    <string name="details_no_name">（沒有型號名稱）</string>
+    <string name="details_compare">請與記憶卡標籤比較。如果這裏沒有顯示卡上印的品牌，這張卡很可能是假卡。</string>
+    <string name="speed_category">速度</string>
+    <string name="speed_title">測試速度</string>
+    <string name="speed_summary">寫入並讀取 256 MB 的檔案，約需 1 分鐘。</string>
+    <string name="speed_running_write">正在寫入</string>
+    <string name="speed_running_read">正在讀取</string>
+    <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
+    <string name="speed_result">寫入 %1$s，讀取 %2$s</string>
+    <string name="speed_good">適合所有系統。</string>
+    <string name="speed_ok">可正常遊玩，複製和儲存大型檔案會較慢。</string>
+    <string name="speed_slow">速度較慢，載入遊戲需時較長，尤其是 PSP、Dreamcast 和 N64 遊戲。</string>
+    <string name="mb_per_s">%1$.1f MB/s</string>
+    <string name="full_category">實際容量</string>
+    <string name="full_title">檢查實際容量</string>
+    <string name="full_title_stop">停止檢查</string>
+    <!-- %1$s free space, %2$s how long -->
+    <string name="full_summary">以測試資料填滿可用空間（%1$s），讀取所有測試資料後再刪除。虛報容量的假卡無法通過此檢查。約需 %2$s。</string>
+    <string name="full_summary_unknown_time">以測試資料填滿可用空間（%1$s），讀取所有測試資料後再刪除。虛報容量的假卡無法通過此檢查。大容量記憶卡需時數小時。先測試速度可更準確估算時間。</string>
+    <string name="full_probe">正在檢查有否假卡跡象</string>
+    <!-- %1$s done, %2$s total, %3$s time left -->
+    <string name="full_writing">正在寫入測試資料：%1$s / %2$s，約尚餘 %3$s</string>
+    <string name="full_reading">正在讀取測試資料：%1$s / %2$s，約尚餘 %3$s</string>
+    <string name="full_writing_start">正在寫入測試資料：%1$s / %2$s</string>
+    <string name="full_reading_start">正在讀取測試資料：%1$s / %2$s</string>
+    <string name="full_stopping">正在停止檢查並刪除測試資料</string>
+    <string name="full_pass">通過檢查。讀回的 %1$s 測試資料全數與寫入時相同。這張卡是真卡。</string>
+    <string name="full_bad_data">檢查失敗。由約 %2$s 的位置起，共有 %1$s 的測試資料讀取有誤。這張卡是偽冒品或已損壞，實際容量約為 %3$s。請複製遊戲，再換另一張卡。</string>
+    <string name="full_wraps">檢查失敗。這是假卡：寫入約 %1$s 後便會從頭覆寫，實際只能儲存這麼多。請不要讓遊戲總大小超過此容量，最好換另一張卡。</string>
+    <string name="full_wraps_restored">寫入時發現問題，已還原記憶卡最前面的資料。</string>
+    <string name="full_wraps_not_restored">寫入時發現問題，未能還原記憶卡最前面的資料。掌機可能無法再用此卡開機，請備份遊戲。</string>
+    <string name="full_write_error">檢查失敗。寫入 %1$s 測試資料後，記憶卡回報錯誤。此卡可能已損壞或是假卡。</string>
+    <string name="full_stopped">已停止檢查及刪除測試資料。</string>
+    <string name="error_prefix">未完成。%1$s</string>
+    <string name="error_no_space">可用空間不足，無法測試。</string>
+    <string name="error_not_mounted">記憶卡尚未就緒。</string>
+    <string name="error_write">記憶卡回報寫入錯誤。</string>
+    <string name="error_read">記憶卡回報讀取錯誤。</string>
+    <string name="error_other">無法執行檢查。</string>
+    <string name="confirm_title">要檢查實際容量？</string>
+    <!-- %1$s card name, %2$s how long -->
+    <string name="confirm_text">此檢查會佔滿 %1$s 的可用空間，約需 %2$s，完成前遊戲無法在此存檔。過程中掌機會保持喚醒，請接駁充電器。可隨時停止。原有遊戲和檔案會保留。</string>
+    <string name="confirm_time_unknown">數小時</string>
+    <string name="confirm_start">開始</string>
+    <string name="busy">正在進行另一項檢查。</string>
+    <string name="about">掌機經常隨附假卡或已老化的記憶卡。假卡會虛報較大的容量，複製到實際容量以外的遊戲會損壞。此檢查只寫入可用空間。</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="minutes">%1$d min</string>
+    <string name="channel_name">SD 記憶卡檢查</string>
+    <string name="done_title">SD 記憶卡檢查已完成</string>
+    <string name="userdata_name">內部儲存空間</string>
+    <string name="details_userdata">此卡沒有 EASYROMS 分割區，因此會測試卡上的內部儲存空間。實際容量檢查會為 Android 保留 1 GB 可用空間。</string>
+    <string name="details_marks">標示為 %1$s</string>
+    <string name="details_bus_fast">採用高速模式（UHS-I %1$s）</string>
+    <string name="details_bus_normal">採用一般模式（最高 %1$d MB/s）</string>
+    <string name="details_bus_slow">採用低速模式（最高 %1$d MB/s）</string>
+    <string name="advice_category">結果解讀</string>
+    <string name="advice_paused">實際容量檢查已暫停。測試資料佔滿記憶卡，遊戲可能無法存檔。請繼續檢查，或在下方刪除測試資料。</string>
+    <string name="advice_fake">此卡是假卡或已損壞（見下方的實際容量檢查）。請盡快將遊戲和存檔複製到另一張卡。</string>
+    <string name="advice_write_error">記憶卡回報寫入錯誤。此卡可能已老化或是假卡。請備份存檔。</string>
+    <string name="advice_signs">記憶卡的 ID 有異常：%1$s。這是假卡的常見情況。請檢查實際容量以確認。</string>
+    <string name="advice_signs_but_real">記憶卡的 ID 有異常（%1$s），但已通過實際容量檢查，顯示的容量屬實。</string>
+    <string name="sign_no_maker">沒有有效的製造商 ID</string>
+    <string name="sign_brand_mismatch">製造商 ID 和 OEM ID 屬於不同品牌</string>
+    <string name="sign_size_mismatch">回報了兩種不同的容量</string>
+    <string name="sign_spec_too_old">回報的 SD 規格版本較舊，不支援標示的容量</string>
+    <string name="sign_bad_date">製造日期（%1$s）無效</string>
+    <string name="sign_too_old">標示製造年份為 %1$d 年，但當年未有此容量的記憶卡</string>
+    <string name="advice_claim_write">記憶卡標示的寫入速度至少為 %1$d MB/s，實測只有 %2$s。此卡可能是假卡或已老化。</string>
+    <string name="advice_claim_small">記憶卡標有 A%1$d，但處理細小資料區塊的速度遠低於標準。此卡可能是假卡或已老化。</string>
+    <string name="advice_bus_slow">掌機以低於此卡所支援的速度運行（最高 %1$d MB/s）。可試試重新啟動。如情況持續，記憶卡或插槽可能有污垢或已磨損。</string>
+    <string name="advice_slow">記憶卡速度較慢，載入遊戲可能需時較長。標有 A1 或 U3 的卡會較快。</string>
+    <string name="advice_untested">測試速度，了解遊戲的載入速度。</string>
+    <string name="advice_good">未發現問題。</string>
+    <string name="speed_summary_small">寫入並讀取 256 MB 的檔案，再測試 4 KB 的資料區塊。需 1 GB 可用空間，約需 1 分鐘。</string>
+    <string name="speed_running_small">正在測試細小資料區塊</string>
+    <string name="speed_small">細小資料區塊：每秒讀取 %1$s 次、寫入 %2$s 次</string>
+    <string name="marks_title">記憶卡標誌的意思</string>
+    <string name="marks_text">Class 10、U1 和 V10：寫入至少 10 MB/s。U3 和 V30：至少 30 MB/s。A1：每秒至少讀取細小區塊 1500 次及寫入 500 次，有助載入由大量檔案組成的遊戲。A2 要求更高，但此掌機會將 A2 卡當作 A1 卡使用。</string>
+    <string name="error_paused">此卡的實際容量檢查已暫停。請先繼續檢查，或刪除測試資料。</string>
+    <string name="full_title_continue">繼續檢查</string>
+    <string name="full_paused_write">寫入已暫停，已完成 %1$s，共 %2$s。測試資料會留在卡上，直至繼續檢查或刪除資料。在此期間遊戲可能無法存檔。</string>
+    <string name="full_paused_verify">讀取驗證已暫停，已完成 %1$s，共 %2$s。測試資料會留在卡上，直至繼續檢查或刪除資料。在此期間遊戲可能無法存檔。</string>
+    <string name="full_delete_title">刪除測試資料</string>
+    <string name="full_delete_summary">騰出 %1$s。下次檢查會從頭開始。</string>
+    <string name="stop_title">要停止檢查？</string>
+    <string name="stop_text">暫停會保留記憶卡上的測試資料，方便稍後繼續。期間遊戲可能無法存檔。停止會刪除測試資料。</string>
+    <string name="stop_pause">暫停</string>
+    <string name="stop_delete">停止</string>
+    <string name="confirm_text_pause">此檢查會佔滿 %1$s 的可用空間，約需 %2$s，完成前遊戲無法在此存檔。過程中掌機會保持喚醒，請接駁充電器。您可暫停後繼續，亦可隨時停止。原有遊戲和檔案會保留。</string>
+    <string name="paused_channel">已暫停的 SD 記憶卡檢查</string>
+    <string name="paused_title">SD 記憶卡檢查已暫停</string>
+    <string name="paused_text">%1$s 的測試資料佔滿了記憶卡。繼續檢查或刪除測試資料後，遊戲便可再次存檔。</string>
+</resources>

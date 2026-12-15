@@ -53,7 +53,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Desligar a consola após <xliff:g id="time">%1$s</xliff:g> sem o PIN</string>
     <string name="parental_shutdown_never">Manter a página de tempo esgotado ligada</string>
-    <string name="parental_refill_custom">Personalizado…</string>
+    <string name="parental_refill_custom">Personalizado</string>
     <string name="parental_refill_custom_title">Horas de descanso</string>
     <string name="parental_allowed">Apps permitidas</string>
     <string name="parental_allowed_none">Nenhuma. As apps escolhidas aqui não gastam tempo de jogo e continuam a abrir quando o tempo acaba, como as de estudo.</string>

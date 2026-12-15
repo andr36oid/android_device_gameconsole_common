@@ -85,9 +85,11 @@ final class Continue {
                     || !prefs.getBoolean(KEY_GAME_OPEN, false)) {
                 prefs.edit().putString(KEY_LAST_PACKAGE, pkg).putBoolean(KEY_GAME_OPEN, true)
                         .commit();
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
             }
         } else if (prefs.getBoolean(KEY_GAME_OPEN, false)) {
             prefs.edit().putBoolean(KEY_GAME_OPEN, false).commit();
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
         }
     }
 
@@ -129,9 +131,12 @@ final class Continue {
         }
         prefs(context).edit().putString(KEY_TARGET, target != null ? target.serialize() : "")
                 .apply();
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
         final ContentResolver resolver = context.getContentResolver();
         Settings.Global.putString(resolver, SETTING_LABEL, target != null ? target.label : "");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
         Settings.Global.putString(resolver, SETTING_PACKAGE, target != null ? target.pkg : "");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
         TileService.requestListeningState(context,
                 new ComponentName(context, ContinueTileService.class));
     }

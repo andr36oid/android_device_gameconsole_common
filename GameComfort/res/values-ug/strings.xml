@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">ئويۇن راھەتلىكى</string>
+    <plurals name="close_apps_done">
+        <item quantity="one">ئارقا سۇپىدىكى <xliff:g id="count" example="1">%d</xliff:g> ئەپ تاقالدى</item>
+        <item quantity="other">ئارقا سۇپىدىكى <xliff:g id="count" example="3">%d</xliff:g> ئەپ تاقالدى</item>
+    </plurals>
+    <string name="warning_title">توكدان ئازلىق ئاگاھى</string>
+    <string name="warning_summary">ۋاقتىدا ساقلىيالىشىڭىز ئۈچۈن ئويۇن ئۈستىدە ئاگاھلاندۇرىدۇ</string>
+    <string name="warning_when">ئاگاھلاندۇرۇش چېكى</string>
+    <string name="warning_last">ئاخىرقى ئاگاھ 3 % تا</string>
+    <string name="warning_last_summary">ئاگاھلاندۇرۇش ئوچۇقلا بولسا بۇمۇ ئوچۇق. ئۈسكۈنە ئۇزاق ئۆتمەي ئۆزى ئۆچكەچكە، بۇ ئېكراندا ئۇزاقراق تۇرىدۇ.</string>
+    <string name="warning_about">تولۇق ئېكراندا ئوينىغاندا Android نىڭ توكدان ئاگاھىنى كۆرمەي قېلىش ئاسان. بۇ ئېكران ئۈستىدە قىسقا ئاگاھ كۆرسىتىدۇ. ئۈسكۈنە توكداندا ئىشلەۋاتقاندا ھەر دەرىجىدە بىر قېتىم كۆرۈنىدۇ. كۇنۇپكىلار ئويۇندا داۋاملىق ئىشلەيدۇ.\n\nتوك تۈگىسە ئۈسكۈنە ئۆزى ئۆچىدۇ، ساقلانمىغان ئىشلار يوقىلىدۇ.</string>
+    <string name="banner_charge_text">توكدان <xliff:g id="percent">%1$d</xliff:g> %% - تېزرەك توكقا چېتىڭ</string>
+    <string name="banner_text">توكدان <xliff:g id="percent">%1$d</xliff:g> %% - ئويۇننى ھازىر ساقلاڭ</string>
+    <string name="banner_last_text">توكدان <xliff:g id="percent">%1$d</xliff:g> %% - ئويۇننى ھازىر ساقلاڭ. ئۈسكۈنە ئۇزاق ئۆتمەي ئۆچىدۇ.</string>
+    <string name="game_mode_title">ئويۇن ھالىتى</string>
+    <string name="game_mode_summary">ئوينىغاندا «دەخلى قىلما» ئېچىلىپ، ئۇقتۇرۇش قاڭقىپ چىقمايدۇ</string>
+    <string name="game_mode_now">ئويۇن ھالىتى</string>
+    <string name="game_mode_now_summary">«دەخلى قىلما»نى ئاچىدۇ (پەقەت مۇھىملىرى)، ئۇقتۇرۇش ئويۇن ئۈستىگە چىقمايدۇ</string>
+    <string name="game_mode_automatic">ئاپتوماتىك ئاچ</string>
+    <string name="game_mode_automatic_summary">ئويۇن ياكى تەقلىدلىگۈچ ئوچۇق چاغدا ئېچىلىدۇ، چېكىنسىڭىز تاقىلىدۇ</string>
+    <string name="game_mode_profile">ئوينىغاندىكى ئىقتىدار سەپلىمىسى</string>
+    <string name="game_mode_steady_memory_summary">ئوينىغاندا ئەسلەكنى تولۇق سۈرئەتتە تۇتىدۇ، شۇڭا ئويۇن جەريانىدا سۈرئەت ئۆزگەرمەيدۇ. ئازراق كۆپرەك توك سەرپ قىلىدۇ.</string>
+    <string name="game_mode_about">ئويۇن ھالىتى ئاخىرلاشسا، «دەخلى قىلما» ۋە قاڭقىپ چىقىدىغان ئۇقتۇرۇشلار ئەسلىگە كېلىدۇ. بۇ جەرياندا «دەخلى قىلما»نى ئۆزىڭىز ئۆزگەرتسىڭىز، ئۆزگەرتىشىڭىز ساقلىنىدۇ.\n\nئۆزىنى ئويۇن دەپ تونۇشتۇرغان ئەپ ياكى RetroArch ۋە PPSSPP دەك كۆپ ئىشلىتىلىدىغان تەقلىدلىگۈچ ئويۇن ھېسابلىنىدۇ.\n\nئويۇندا باشقا ئىقتىدار سەپلىمىسى تاللىمىسىڭىز، بۇرۇنقى سەپلىمە ئەسلىگە كېلىدۇ.\n\n«دەخلى قىلما»نىڭ قايسى ئۇقتۇرۇشقا يول قويۇشىنى «تەڭشەكلەر &gt; ئاۋاز &gt; دەخلى قىلما»دا تەڭشەڭ.</string>
+    <string name="tile_on">ئوچۇق</string>
+    <string name="tile_off">تاقاق</string>
+    <string name="tile_automatic">ئاپتوماتىك</string>
+    <string name="continue_title">داۋاملاشتۇر</string>
+    <string name="continue_tile_none">تېخى ئويۇن يوق</string>
+    <string name="continue_category">ئويناشنى داۋاملاشتۇر</string>
+    <string name="continue_now">داۋاملاشتۇر: <xliff:g id="game">%1$s</xliff:g></string>
+    <string name="continue_now_none">تېخى ئويۇن ئوينالمىغان</string>
+    <string name="continue_now_retroarch">RetroArch، <xliff:g id="core">%1$s</xliff:g></string>
+    <string name="continue_now_ppsspp">PPSSPP</string>
+    <string name="continue_now_app">Android ئويۇنى</string>
+    <string name="continue_on_boot">قايتا قوزغالغاندا ئويۇننى ئاچ</string>
+    <string name="continue_on_boot_summary">ئۈسكۈنە ئۆچكەندە (توكى تۈگىگەن بولسىمۇ) ئويۇن ئوچۇق بولسا، باش ئېكران ئېچىلىپ تەخمىنەن 10 سېكۇنتتىن كېيىن ئويۇن قايتا ئېچىلىدۇ</string>
+    <string name="continue_about">«داۋاملاشتۇر» ئاخىرقى ئويۇننى بىر بېسىپ قايتۇرىدۇ: تېز تەڭشەكتىكى «داۋاملاشتۇر» كاتەكچىسى، FN + A ياكى توك تىزىملىكى.\n\nتېخى ئوچۇق ئويۇن قالدۇرغان يېرىڭىزگە قايتىدۇ. بولمىسا RetroArch ۋە PPSSPP شۇ ئويۇننى قايتا قوزغىتىدۇ، RetroArch تا شۇ يادرو ئىشلىتىلىدۇ. باشقا ئويۇنلار ئادەتتىكىدەك ئېچىلىدۇ.\n\nئويۇننىڭ ئۆزىنىڭ ئاخىرقى ساقلانمىسىدىن داۋاملىشىسىز. RetroArch ئۆزگىرىش بولسا ھەر 10 سېكۇنتتا ساقلايدۇ. ساقلانغان ئويۇن ھالىتى ئاپتوماتىك يۈكلەنمەيدۇ ياكى يېزىلمايدۇ. ئەڭ يېڭى ساقلانغان ھالەت ئويۇننىڭ ئۆز ساقلانمىسىدىن يېڭى بولسا، ئۇچۇر چىقىدۇ.</string>
+    <string name="continue_nothing">داۋاملاشتۇرىدىغان ئويۇن يوق</string>
+    <string name="continue_game_missing"><xliff:g id="game">%1$s</xliff:g> نىڭ ئويۇن ھۆججىتى تېپىلمىدى. SD كارتا سېلىنغانمۇ؟</string>
+    <string name="continue_core_missing"><xliff:g id="game">%1$s</xliff:g> ئۈچۈن RetroArch يادروسى ئەمدى ئورنىتىلمىغان</string>
+    <string name="continue_failed"><xliff:g id="game">%1$s</xliff:g> نى قوزغاتقىلى بولمىدى</string>
+    <string name="continue_starting"><xliff:g id="game">%1$s</xliff:g> داۋاملىشىۋاتىدۇ</string>
+    <string name="continue_state_hint"><xliff:g id="game">%1$s</xliff:g> داۋاملىشىۋاتىدۇ. ئەڭ يېڭى ساقلانغان ھالىتىڭىز (<xliff:g id="slot">%2$s</xliff:g>) ئويۇننىڭ ئۆز ساقلانمىسىدىن يېڭى. ئىشلىتىش ئۈچۈن RetroArch تىزىملىكىدە (Select + X) يۈكلەڭ.</string>
+    <string name="continue_slot"><xliff:g id="slot">%1$d</xliff:g>-ئورۇن</string>
+    <string name="continue_slot_auto">ئاپتوماتىك ئورۇن</string>
+    <string name="app_brightness_title">ئەپ يورۇقلۇقى</string>
+    <string name="app_brightness_summary">ھەر ئەپنىڭ قولدا تاللانغان يورۇقلۇقىنى ئەستە تۇت</string>
+    <string name="app_brightness_enabled">ئەپ يورۇقلۇقىنى ئىشلەت</string>
+    <string name="app_brightness_about">تۆۋەندە ئەپلەرنى تاللاڭ. ئۇلارنىڭ يورۇقلۇقى پەقەت قولدا تەڭشەش ھالىتىدە ئىشلىتىلىدۇ. يورۇقلۇق بالدىقىنى ئۆزىڭىز ئۆزگەرتمىسىڭىز، ئەپتىن چىققاندا ئالدىنقى يورۇقلۇق قايتىدۇ. بالداقنى ئۆزگەرتسىڭىز، تەڭشەلگەن ئەپلەردىن چىققۇچە قائىدىلەر توختايدۇ.\n\nكۆزنىكىنىڭ يورۇقلۇقىنى ئۆزى باشقۇرىدىغان ئەپلەردىن ئاتلايدۇ. تەكشۈرۈش ۋەزىپە ئالماشقاندا ئىجرا بولىدۇ؛ كېيىن پەقەت كۆزنەك ئۆزگەرسە، كېيىنكى ۋەزىپە ئالماشتۇرۇشتا بايقىلىشى مۇمكىن. كۆزنەك يورۇقلۇقىنى تەكشۈرگىلى بولمىسا، قائىدە قوللىنىلمايدۇ. تارماق سىستېما قوزغىتىش ئېكرانىدا ۋە مېھمان سىستېما ئاكتىپ چاغدا قائىدىلەر توختايدۇ.</string>
+    <string name="ra_repair_summary">تۈزەتمە تاللاڭ، ئۆزگەرتىشنى ئالدىن كۆرۈپ زاپاسلاڭ</string>
+    <string name="ra_repair_about">تۆۋەندە قوللىنىدىغان تۈزەتمىلەرنى تاللاڭ. دەسلەپ ھەممىسى تاللانغان، ئۆز پېتى قالدۇرىدىغانلىرىنى تاقاڭ. ساقلانما، كۇنۇپكا باغلىنىشى ۋە ئامبار تۈرلىرى ساقلىنىدۇ. ئويۇنغا خاس تەڭشەكلەر ساقلىنىدۇ، شۇڭا بۇ ئىقتىدارلارنى يەنىلا قوزغىتىشى مۇمكىن. FPS نىڭ ئېشىشىغا كاپالەت يوق. داۋاملاشتۇرۇشتىن بۇرۇن RetroArch تىن چېكىنىڭ.</string>
+    <string name="ra_repair_shader">ئومۇمىي شېيدېرلارنى تاقا</string>
+    <string name="ra_repair_shader_about">گىرافىك يۈكىنى يېنىكلىتىش ئۈچۈن ئاساسىي تەڭشەكتىن سىكانىر سىزىقىدەك ئېكران ئۈنۈملىرىنى ئېلىۋېتىدۇ. خاس تەڭشەك ئاچمىسا، ئويۇنلاردا بۇ ئۈنۈملەر چىقمايدۇ.</string>
+    <string name="ra_repair_preemptive">ئومۇمىي Preemptive Frames نى تاقا</string>
+    <string name="ra_repair_preemptive_about">بىر تەرەپ قىلغۇچ يۈكىنى يېنىكلىتىش ئۈچۈن ئاساسىي تەڭشەكتىكى قوشۇمچە رامكا بىر تەرەپ قىلىشنى توختىتىدۇ. كىرگۈزۈش كېچىكىشىنى ئازايتىدىغان بۇ ئىقتىدار تاقالغاچقا، كونترول ئىنكاسى سەل ئاستىلىشى مۇمكىن.</string>
+    <string name="ra_repair_gambatte">Gambatte يادروسىنىڭ خاس تەڭشىكىنى تۈزەت</string>
+    <string name="ra_repair_gambatte_about">بار بولغان Game Boy / Game Boy Color يادرو تەڭشىكىدە شېيدېرلار ۋە Preemptive Frames نى تاقايدۇ. گىرافىك ۋە بىر تەرەپ قىلغۇچ يۈكى يېنىكلەيدۇ، ئېكران ئۈنۈملىرى ۋە كىرگۈزۈش كېچىكىشىنى ئازايتىش تاقىلىدۇ. خاس تەڭشەك يوق بولسا قۇرۇلمايدۇ.</string>
+    <string name="ra_repair_nestopia">Nestopia يادروسىنىڭ خاس تەڭشىكىنى تۈزەت</string>
+    <string name="ra_repair_nestopia_about">بار بولغان Nestopia NES يادرو تەڭشىكىدە شېيدېرلار ۋە Preemptive Frames نى تاقايدۇ. گىرافىك ۋە بىر تەرەپ قىلغۇچ يۈكى يېنىكلەيدۇ، ئېكران ئۈنۈملىرى ۋە كىرگۈزۈش كېچىكىشىنى ئازايتىش تاقىلىدۇ. خاس تەڭشەك يوق بولسا قۇرۇلمايدۇ.</string>
+    <string name="ra_repair_fceumm">FCEUmm يادروسىنىڭ خاس تەڭشىكىنى تۈزەت</string>
+    <string name="ra_repair_fceumm_about">بار بولغان FCEUmm NES يادرو تەڭشىكىدە شېيدېرلار ۋە Preemptive Frames نى تاقايدۇ. گىرافىك ۋە بىر تەرەپ قىلغۇچ يۈكى يېنىكلەيدۇ، ئېكران ئۈنۈملىرى ۋە كىرگۈزۈش كېچىكىشىنى ئازايتىش تاقىلىدۇ. خاس تەڭشەك يوق بولسا قۇرۇلمايدۇ.</string>
+    <string name="ra_repair_preview_selected">تاللانغان تۈزەتمىلەرنى ئالدىن كۆر</string>
+    <string name="ra_repair_preview">ئۆزگەرتىشنى ئالدىن كۆر</string>
+    <string name="ra_repair_preview_body">%1$d تەڭشەك ھۆججىتى ئۆزگىرىدۇ.\n\nتاللانغان تۈزەتمىلەر:\n%2$s\n\nپەقەت بۇ تۈزەتمىلەر قوللىنىلىدۇ. يادروغا خاس تەڭشەك ئومۇمىي تەڭشەكتىن ئۈستۈن بولۇشى مۇمكىن. قوللىنىشتىن بۇرۇن ئۆزگىرىدىغان ھۆججەتلەر زاپاسلىنىدۇ. ھەر ئويۇننىڭ خاس تەڭشىكى ساقلىنىدۇ. خاس تەڭشەكنى باشقا قىسقۇچتا ساقلاش قوللانمايدۇ.</string>
+    <string name="ra_repair_apply">تاللانغان تۈزەتمىلەرنى قوللان</string>
+    <string name="ra_repair_restore">زاپاستىن ئەسلىگە كەلتۈر</string>
+    <string name="ra_repair_restore_about">تۈزىتىشتىن بۇرۇن زاپاسلانغان ھۆججەتلەرنى ئەسلىگە كەلتۈرىدۇ. تۈزىتىشتىن كېيىن تەھرىرلەنگەن ھۆججەت ئەسلىگە كەلتۈرۈلمەيدۇ. ئاۋۋال RetroArch تىن چېكىنىڭ.</string>
+    <string name="ra_repair_wait">تەڭشەش جەريانىنى كۈتۈۋاتىدۇ. RetroArch نى ئاچماڭ.</string>
+    <string name="ra_repair_ready">ئالدىن كۆرۈش تەييار. ۋاز كەچسىڭىز تەڭشەكلەر ساقلىنىدۇ.</string>
+    <string name="ra_repair_applied">تاللانغان تۈزەتمىلەر قوللىنىلدى. زاپاسنى «زاپاستىن ئەسلىگە كەلتۈر»دىن ئىشلىتىڭ.</string>
+    <string name="ra_repair_restored">زاپاستىن ئەسلىگە كەلتۈرۈلدى.</string>
+    <string name="ra_repair_unchanged">تاللانغان تۈزەتمىلەرگە ئۆزگەرتىش كېرەك ئەمەس. بار زاپاس ساقلىنىدۇ.</string>
+    <string name="ra_repair_busy">RetroArch ئىجرا بولۇۋاتىدۇ. ئادەتتىكىدەك چېكىنىپ قايتا سىناڭ.</string>
+    <string name="ra_repair_backup">زاپاس بار. يەنە تۈزىتىشتىن بۇرۇن ئۇنى ئەسلىگە كەلتۈرۈڭ.</string>
+    <string name="ra_repair_error">تەلەپ تاماملانمىدى. RetroArch تاقاق، ئومۇمىي تەڭشىكى بار ۋە خاس تەڭشەككە كۆڭۈلدىكى قىسقۇچنى ئىشلىتىۋاتقان بولسۇن. ئەسلىگە كەلتۈرۈشكە زاپاس بار، تۈزىتىلگەن ھۆججەتلەر ئۆزگەرمىگەن بولۇشى كېرەك. يېزىش مەغلۇپ بولۇشتىن بۇرۇن قۇرۇلغان زاپاس ئەسلىگە كەلتۈرۈشكە ساقلىنىدۇ.</string>
+    <string name="ra_repair_timeout">تەڭشەش جەريانى تېخى جاۋاب بەرمىدى. تەلەپ ئۆچىرەتتە بولۇشى مۇمكىن. RetroArch نى ئاچماي، كېيىن قايتا تەكشۈرۈڭ.</string>
+    <string-array name="warning_entries">
+        <item>تاقاق</item>
+        <item>30 %، 20 %، 15 % ۋە 5 %</item>
+        <item>15 % ۋە 5 %</item>
+        <item>پەقەت 5 %</item>
+    </string-array>
+    <string name="warning_preview">سىناق ئاگاھىنى كۆرسەت</string>
+    <string-array name="game_mode_profile_entries">
+        <item>ئۆزگەرتمە</item>
+        <item>ئىقتىدار</item>
+        <item>تەڭپۇڭ</item>
+        <item>توك تېجەش</item>
+    </string-array>
+    <string name="game_mode_steady_memory">ئەسلەك سۈرئىتىنى مۇقىم تۇت</string>
+    <string-array name="app_brightness_entries">
+        <item>ھازىرقى يورۇقلۇقنى ئىشلەت</item>
+        <item>10 %</item>
+        <item>25 %</item>
+        <item>50 %</item>
+        <item>75 %</item>
+        <item>100 %</item>
+    </string-array>
+    <string name="ra_repair_title">RetroArch ئىقتىدار تەڭشەكلىرى</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">تەخمىنەن %1$s قالدى</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">تەخمىنەن %1$s دە تولىدۇ</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">ئويۇن ۋاقتىدا Wi-Fi ئۆچۈرۈلىدۇ</string>
+    <string name="wifi_off_in_games_summary">توك تېجەيدۇ. قوزغاتقۇچقا قايتقاندا Wi-Fi قايتا ياندۇرۇلىدۇ، Remote Control، Cast ياكى تور نۇقتىسىنى ئىشلەتكەندە ئوچۇق تۇرىدۇ.</string>
+</resources>

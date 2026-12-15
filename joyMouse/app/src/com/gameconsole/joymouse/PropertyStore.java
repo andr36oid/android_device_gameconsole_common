@@ -164,6 +164,7 @@ final class PropertyStore implements PreferenceDataStore {
     private static void set(String key, String value) {
         try {
             SystemProperties.set(propertyFor(key), value);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://com.gameconsole.joymouse.launcher"), null);
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot store " + key, e);
         }

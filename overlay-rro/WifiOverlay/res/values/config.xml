@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The hotspot uses the console's own MAC: see Android.mk -->
+    <bool name="config_wifi_ap_mac_randomization_supported">false</bool>
+</resources>

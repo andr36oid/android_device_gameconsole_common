@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">%1$s-аас гарах</string>
+    <string name="native_leave_power_off">Унтраах</string>
+    <string name="native_leave_countdown">%1$d-ын дараа Android асна</string>
+    <string name="native_leave_controls">Дээш/доош сонгох    (A) батлах</string>
+</resources>

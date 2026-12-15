@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK суулгагч</string>
+    <plurals name="ask_title">
+        <item quantity="one">EASYROMS-оос %d апп суулгах уу?</item>
+        <item quantity="other">EASYROMS-оос %d апп суулгах уу?</item>
+    </plurals>
+    <string name="install">Суулгах</string>
+    <string name="not_now">Одоо биш</string>
+    <string name="installing_title">Апп суулгаж байна</string>
+    <string name="installing">%3$s-г суулгаж байна (%1$d/%2$d)</string>
+    <string name="done_title">Дууслаа</string>
+    <plurals name="installed">
+        <item quantity="one">%d апп суулгалаа.</item>
+        <item quantity="other">%d апп суулгалаа.</item>
+    </plurals>
+    <string name="failed">Суулгаж чадаагүй:</string>
+</resources>

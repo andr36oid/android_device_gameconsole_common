@@ -6,7 +6,7 @@
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
-LOCAL_PACKAGE_NAME := Andr36oidWallpapers
+LOCAL_PACKAGE_NAME := andr36oidWallpapers
 LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/res
 LOCAL_USE_AAPT2 := true
 LOCAL_PRODUCT_MODULE := true

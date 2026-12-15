@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="av_stick_hint">Стик эсрэг чиглэлд хөдөлбөл энд солино уу:</string>
+    <string name="av_chip_invert_x">Зүүн, барууныг солих</string>
+    <string name="av_chip_invert_y">Дээш, доошийг солих</string>
+    <string name="av_chip_swap">Хоёр стикийг солих</string>
+    <string name="av_chip_on">%1$s\nАсаалттай</string>
+    <string name="av_chip_off">%1$s\nУнтраалттай</string>
+    <string name="av_sound_title">Дуу шалгах</string>
+    <string name="av_sound_body">Чанга яригч, чихэвчийн оролтыг шалгахын тулд богино ая тоглуулна. Таныг эхлүүлэх хүртэл ая гарахгүй.</string>
+    <string name="av_sound_playing">Ая тоглож байна. Сонсогдож байна уу?</string>
+    <string name="av_sound_ready">Бэлэн бол эхлээрэй.</string>
+    <string name="av_sound_play">Шалгах ая тоглуулах</string>
+    <string name="av_sound_play_again">Дахин тоглуулах</string>
+    <string name="av_sound_opt_speaker">Тийм - чанга яригчаас</string>
+    <string name="av_sound_opt_hp">Тийм - чихэвчээс (залгана уу)</string>
+    <string name="av_sound_opt_none">Огт дуу алга</string>
+    <string name="av_sound_skip">Энэ шалгалтыг алгасах</string>
+    <string name="av_sound_replay_hint">Y дарж аяыг давтана</string>
+    <string name="av_sound_speaker_ok">Сайн байна - дуу ажиллаж байна.</string>
+    <string name="av_sound_hp_prompt">Чихэвчээ залгана уу. Ая чихэвчээр сонсогдвол \"Сонсогдож байна\"-г сонгоно уу.</string>
+    <string name="av_sound_hp_hear">Сонсогдож байна</string>
+    <string name="av_sound_hp_still">Дуу гарахгүй хэвээр</string>
+    <string name="av_sound_hp_fixed">Чихэвч таних аргыг солилоо. Дахин сонсоно уу.</string>
+    <string name="av_sound_hp_no_fix">Энэ консолын чихэвчид энд турших засвар алга.</string>
+    <string name="av_sound_force_applied">Чанга яригч, чихэвчийг зэрэг асаалаа. Одоо ая сонсогдож байна уу?</string>
+    <string name="av_sound_no_knob">Энэ консолд энд турших дууны засвар алга. Одоо ая сонсогдож байна уу?</string>
+    <string name="av_sound_hear_yes">Тийм, сонсогдож байна</string>
+    <string name="av_sound_hear_no">Юу ч сонсогдохгүй</string>
+    <string name="av_sound_left_default">Дууны өгөгдмөл тохиргоог үлдээлээ. Дараа нь «Тохиргоо › Систем › Цөмийн тохиргоо» хэсгээс өөрчилж болно.</string>
+</resources>

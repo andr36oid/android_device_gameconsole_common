@@ -173,9 +173,11 @@ void AsyncFdWatcher::ThreadRoutine() {
     {
       // Hold the mutex to make sure that the callbacks are still valid.
       std::unique_lock<std::mutex> guard(internal_mutex_);
-      for (auto& it : watched_fds_) {
-        if (FD_ISSET(it.first, &read_fds)) {
-        it.second(it.first);
+      for (auto it = watched_fds_.begin(); it != watched_fds_.end();) {
+        if (FD_ISSET(it->first, &read_fds) && !it->second(it->first)) {
+          it = watched_fds_.erase(it);
+        } else {
+          ++it;
         }
       }
     }

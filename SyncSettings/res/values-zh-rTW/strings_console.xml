@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_library">遊戲庫</string>
+    <string name="cx_library_settings">遊戲庫與設定</string>
+    <string name="cx_settings">RetroArch 設定</string>
+    <string name="cx_nothing">未選取項目</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تۇنجى قوزغىلىش</string>
+    <string name="home_title">باش ئېكران</string>
+    <string name="home_body">ئۆگىتىش تاماملانغاندا باش ئېكرانىڭىز Yasaburō بۇ يەردە ئېچىلىدۇ.\n\nئۆگىتىش سەلدىن كېيىن قايتىدۇ.</string>
+    <string name="home_back">ئۆگىتىشكە قايت</string>
+    <string name="home_skip">ئۆگىتىشتىن ئاتلا</string>
+</resources>

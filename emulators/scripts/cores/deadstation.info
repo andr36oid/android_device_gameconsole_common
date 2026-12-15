@@ -1,0 +1,37 @@
+# Software Information
+display_name = "Sony - PlayStation Portable (Deadstation, experimental)"
+authors = "tyrannotorus|PPSSPP Team"
+supported_extensions = "iso|cso|chd|pbp|elf|prx"
+corename = "Deadstation (experimental)"
+categories = "Emulator"
+license = "GPLv2+"
+permissions = ""
+display_version = "1.3.2"
+
+# Hardware Information
+manufacturer = "Sony"
+systemname = "PlayStation Portable"
+systemid = "playstation_portable"
+
+# Libretro Features
+database = "Sony - PlayStation Portable"
+supports_no_game = "false"
+savestate = "true"
+savestate_features = "basic"
+cheats = "false"
+input_descriptors = "true"
+memory_descriptors = "false"
+libretro_saves = "false"
+core_options = "true"
+core_options_version = "2.0"
+load_subsystem = "false"
+hw_render = "true"
+required_hw_api = "Vulkan >= 1.1"
+needs_fullpath = "true"
+disk_control = "false"
+is_experimental = "true"
+
+firmware_count = 0
+notes = "(!) Vulkan only: set the video driver to vulkan.|Deadstation Portable's PPSSPP fork for the TrimUI Brick, as a libretro core. Its assets come with the core (cores/deadstation)."
+
+description = "Deadstation Portable is tyrannotorus's fork of PPSSPP v1.20.4, tuned for small ARM64 handhelds: the GE runs on a thread of its own, vertex decoding is hand-written ARM64 and the Vulkan pipeline cache is kept per game. This is an experimental libretro build of it. It draws with Vulkan only."

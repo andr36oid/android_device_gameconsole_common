@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bfi_title">插入黑畫面（測試版，可能降低效能）</string>
+    <string name="bfi_summary">在畫格間插入黑畫面，讓動態更清楚</string>
+    <string name="bfi_switch">插入黑畫面</string>
+    <string name="bfi_switch_on">已開啟。螢幕會變暗，可能會閃爍。</string>
+    <string name="bfi_switch_off">關閉</string>
+    <string name="bfi_about">在一般畫格之間插入黑畫面，類似舊式 CRT 螢幕。動態會更清楚，但螢幕會變暗，也可能閃爍。螢幕重新整理頻率須達 100 Hz，低於這個值或重新啟動後就會關閉。螢幕關閉時會暫停。</string>
+    <string name="bfi_normal_frames">連續一般畫格數</string>
+    <string name="bfi_black_frames">連續黑畫格數</string>
+    <string name="bfi_pattern_hint">目前測試過的組合是 1 格一般畫面加 1 格黑畫面。黑畫格越多，畫面越暗，閃爍也越明顯。</string>
+    <string name="bfi_fps_hint">建議：60 fps 的遊戲搭配 120 Hz，以 1 格一般畫面和 1 格黑畫面交替顯示，遊戲每格畫面就能剛好對上 1 格一般畫面。</string>
+    <string name="bfi_warning_title">閃爍畫面</string>
+    <string name="bfi_warning">插入黑畫面會讓整個螢幕每秒閃爍多次。如果閃光可能引起癲癇發作或頭痛，請勿使用。若感到不適，請立即停止。\n\n這項功能也會讓螢幕變暗，部分面板可能出現閃爍或殘影。遊戲也可能變慢。</string>
+    <string name="bfi_warning_ok">開啟</string>
+    <string name="bfi_low_rate">需要 100 Hz 以上。請先到「螢幕」調高「最高螢幕更新頻率」。</string>
+    <string name="bfi_credit">以 PakoVM 的 BFI（github.com/pakovm-git/BFI）為基礎，採用 MIT License</string>
+</resources>

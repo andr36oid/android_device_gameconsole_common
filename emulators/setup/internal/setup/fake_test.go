@@ -160,6 +160,9 @@ func newSetup(t *testing.T, f *fake) (*Setup, string) {
 		Now:      time.Now,
 		Sleep:    func(time.Duration) {},
 		SQLite:   "sqlite3",
+		// the Daijishou jobs run as on an image that still ships it; tests of the new
+		// image set this to false
+		DJBundled: func() bool { return true },
 	}
 	s.Progress = NewProgress(s)
 	return s, root

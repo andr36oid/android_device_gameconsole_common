@@ -19,11 +19,14 @@ GAMECONSOLE_EMU_NONCOMMERCIAL_CORES ?= false
 
 PRODUCT_PACKAGES += \
     gameconsole-emu \
+    3dsdec \
     sqlite3 \
     gameconsole-sqlite3 \
     RetroArch-preinstall \
     PPSSPP-preinstall \
+    PPSSPP2-preinstall \
     libretro-cores-foss \
+    gameconsole-dolphin-sys \
     gameconsole-retroarch-cheats
 
 ifeq ($(GAMECONSOLE_EMU_NONCOMMERCIAL_CORES),true)
@@ -41,17 +44,14 @@ PRODUCT_COPY_FILES += \
 # config/<core>/<ROM name>.opt next to a fresh retroarch.cfg (game-compat)
 PRODUCT_COPY_FILES += \
     device/gameconsole/common/emulators/seed/retroarch/game-options.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/retroarch/game-options.txt \
+    device/gameconsole/common/emulators/seed/retroarch/runahead.tsv:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/retroarch/runahead.tsv \
+    device/gameconsole/common/emulators/seed/retroarch/rewind.tsv:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/retroarch/rewind.tsv \
     device/gameconsole/common/emulators/seed/game-tips.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/game-tips.txt
 
 # The gameconsole-emu service makes the usual ROM folders on a fresh EASYROMS partition.
 # Tells the quick start guide.
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.andr36oid.rom_folders=true
-
-# The gameconsole-emu service gives Daijishou a platform per ROM folder on the first start
-# (needs sqlite3 to write its library). Tells the quick start guide.
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.andr36oid.daijishou_platforms=true
 
 # RetroArch pad profiles for external controllers, seeded into RetroArch's autoconfig
 # folder by gameconsole-emu next to the built-in pad's: ours (andr36oid_*.cfg, for the
@@ -67,11 +67,11 @@ PRODUCT_COPY_FILES += \
         $(GAMECONSOLE_EMU_AUTOCONFIG)/upstream/$(f):$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/retroarch/autoconfig/$(f)) \
     $(GAMECONSOLE_EMU_AUTOCONFIG)/upstream/COPYING:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/retroarch/autoconfig/COPYING.retroarch-joypad-autoconfig
 
-# Daijishou's systems get a wallpaper and thumbnail on the first start: the COLORFUL
-# pack, Daijishou's own default (by viking, from LaunchBox's "Colorful resources",
-# edited by iShade, indexed by TapiocaFox), shrunk for the screen by
+# Pictures of the game systems for the home screen, which shows the files it finds in any
+# "art" folder under /system/etc/gameconsole: the COLORFUL pack (by viking, from LaunchBox's
+# "Colorful resources", edited by iShade, indexed by TapiocaFox), shrunk for the screen by
 # scripts/fetch-daijishou-art.py. See daijishou/art/README.
 PRODUCT_COPY_FILES += \
     $(foreach f,$(notdir $(wildcard device/gameconsole/common/emulators/daijishou/art/*.jpg)),\
-        device/gameconsole/common/emulators/daijishou/art/$(f):$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/daijishou/art/$(f)) \
-    device/gameconsole/common/emulators/daijishou/art/README:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/daijishou/art/README
+        device/gameconsole/common/emulators/daijishou/art/$(f):$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/yasaburo/art/$(f)) \
+    device/gameconsole/common/emulators/daijishou/art/README:$(TARGET_COPY_OUT_SYSTEM)/etc/gameconsole/yasaburo/art/README

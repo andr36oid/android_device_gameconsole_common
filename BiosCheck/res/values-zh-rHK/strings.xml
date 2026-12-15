@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_title">模擬器檔案</string>
+    <string name="app_summary">遊戲無法啟動？檢查系統所需的 BIOS 檔案</string>
+    <!-- The main page -->
+    <string name="intro">部分系統需要原主機的 BIOS 檔案才能啟動遊戲。請將檔案放入 EASYROMS 的 bios 資料夾。</string>
+    <!-- The same, for a card set up without EASYROMS (.noroms) -->
+    <string name="intro_internal">部分系統需要原主機的 BIOS 檔案才能啟動遊戲。請將檔案放入內部儲存空間的 bios 資料夾。</string>
+    <string name="checking">正在檢查</string>
+    <string name="check_failed">無法執行檢查。請重新啟動掌機後再試。</string>
+    <string name="no_easyroms_title">暫時無法存取 EASYROMS</string>
+    <string name="no_easyroms_summary">請重新插入有 EASYROMS 分割區的 SD 記憶卡，再開啟此頁。</string>
+    <string name="systems_category">系統</string>
+    <string name="fix_title">修正檔案名稱</string>
+    <!-- %1$d: number of files -->
+    <plurals name="fix_summary">
+        <item quantity="other">模擬器找不到 %1$d 個名稱有誤的檔案</item>
+    </plurals>
+    <string name="fix_dialog_title">要重新命名這些檔案？</string>
+    <!-- %1$s: one line per file, made of fix_line -->
+    <string name="fix_dialog_message">EASYROMS 的 bios 資料夾：\n\n%1$s</string>
+    <string name="fix_dialog_message_internal">內部儲存空間的 bios 資料夾：\n\n%1$s</string>
+    <!-- %1$s: the file\'s name now, %2$s: the right name -->
+    <string name="fix_line">%1$s → %2$s\n</string>
+    <string name="fix_button">重新命名</string>
+    <plurals name="fix_done">
+        <item quantity="other">已重新命名 %1$d 個檔案。</item>
+    </plurals>
+    <plurals name="fix_failed">
+        <item quantity="other">無法重新命名 %1$d 個檔案。</item>
+    </plurals>
+    <!-- A system\'s summary. %1$s: file names -->
+    <string name="level_ready">已就緒</string>
+    <string name="level_not_needed">選用：遊戲無需此檔案</string>
+    <string name="level_missing">缺少：%1$s</string>
+    <string name="level_missing_one_of">缺少：%1$s 或同類檔案</string>
+    <string name="level_wrong_version">版本不符：%1$s。遊戲可能無法啟動</string>
+    <string name="level_wrong_name">檔案名稱有誤。請選擇「修正檔案名稱」</string>
+    <!-- A file on the system page -->
+    <string name="state_found">已找到</string>
+    <string name="state_missing_needed">缺少必需檔案</string>
+    <string name="state_missing_one_of">缺少檔案。其中一個便可</string>
+    <string name="state_missing_optional">缺少選用檔案</string>
+    <string name="state_wrong_version">版本不符：遊戲可能無法啟動</string>
+    <!-- %1$s: what the file really is -->
+    <string name="state_wrong_version_is">檔案不符：這是 %1$s。請選擇「修正檔案名稱」</string>
+    <!-- %1$s: its name now, maybe with a subfolder -->
+    <string name="state_wrong_name">找到檔案 %1$s。請選擇「修正檔案名稱」</string>
+    <!-- A file\'s details (A on a file) -->
+    <string name="details_what">用途：%1$s</string>
+    <string name="details_cores">供以下項目使用：%1$s</string>
+    <string name="details_md5">正確檔案的 MD5：%1$s</string>
+    <string name="details_md5_any">同名檔案均可使用</string>
+    <!-- %1$s: path, %2$s: its MD5 -->
+    <string name="details_file">您的檔案：%1$s\nMD5：%2$s</string>
+    <string name="details_file_big">您的檔案：%1$s\n檔案太大，與所需檔案不符</string>
+    <string name="close">關閉</string>
+    <string name="path_easyroms">EASYROMS</string>
+    <string name="path_internal">內部儲存空間</string>
+    <string name="details_folder">同名資料夾，內含模擬器完整下載套件的所有檔案</string>
+    <string name="details_folder_found">您的資料夾：%1$s</string>
+</resources>

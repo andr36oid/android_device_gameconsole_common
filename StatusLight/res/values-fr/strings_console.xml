@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Activé</string>
+    <string name="cx_off">Désactivé</string>
+    <string name="cx_default">Par défaut</string>
+    <string name="cx_light">Voyant d\'état</string>
+    <string name="cx_hardware">Géré par le matériel</string>
+    <string name="cx_follow">Selon la batterie</string>
+    <string name="cx_keep">Comme hors veille</string>
+    <string name="cx_custom">Personnalisé</string>
+    <string name="cx_battery">Couleurs de batterie</string>
+    <string name="cx_charge_full">En charge / chargée</string>
+</resources>

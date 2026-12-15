@@ -6,7 +6,7 @@
     <string name="state_no_emmc">Cette console n\'a pas d\'eMMC intégrée qu\'andr36oid peut activer.</string>
     <string name="state_open_tweaks">Ouvrir Kernel Tweaks</string>
     <string name="state_off">L\'eMMC intégrée est désactivée. Activez Kernel Tweaks > Stockage eMMC intégré, puis redémarrez la console.</string>
-    <string name="state_reading">Lecture de l\'eMMC…</string>
+    <string name="state_reading">Lecture de l\'eMMC</string>
     <string name="state_failed">Impossible de lire les informations de l\'eMMC.</string>
     <string name="state_missing">Activée, mais aucune eMMC n\'a répondu. Cette console n\'en a peut-être pas, ou le noyau l\'a laissée éteinte parce qu\'autre chose utilise ses broches. Un rapport de problème contient les détails.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, firmware %2$s</string>
     <string name="unknown">Inconnu</string>
     <string name="wear_title">Usure</string>
-    <string name="wear_used">%1$d–%2$d%% de sa durée de vie nominale utilisée</string>
+    <string name="wear_used">%1$d-%2$d%% de sa durée de vie nominale utilisée</string>
     <string name="wear_worn_out">Usée : durée de vie nominale dépassée</string>
     <string name="wear_unknown">La puce ne l\'indique pas</string>
     <string name="wear_spare_low">Les blocs de réserve s\'épuisent</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Vitesse de lecture</string>
     <string name="speed_title">Tester la vitesse de lecture</string>
     <string name="speed_summary">Dure environ 16 secondes et ne fait que lire</string>
-    <string name="speed_running">Test en cours…</string>
+    <string name="speed_running">Test en cours</string>
     <string name="speed_result">Gros fichiers : %1$s/s\nPetits fichiers : %2$d lectures/s (%3$s/s)</string>
     <string name="speed_failed">Le test de vitesse n\'a pas pu lire l\'eMMC.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">Sauvegarder %1$s ?</string>
     <string name="confirm_text">La sauvegarde de %1$s ira dans le dossier \"eMMC backup\" sur %2$s. La console reste éveillée jusqu\'à la fin.</string>
-    <string name="confirm_split">Ce stockage utilise FAT32, qui n\'accepte que des fichiers de 4 Go maximum : l\'image est donc découpée en morceaux numérotés (.001, .002…). Recollez-les sur un ordinateur avant d\'utiliser l\'image.</string>
+    <string name="confirm_split">Ce stockage utilise FAT32, qui n\'accepte que des fichiers de 4 Go maximum : l\'image est donc découpée en morceaux numérotés (.001, .002). Recollez-les sur un ordinateur avant d\'utiliser l\'image.</string>
     <string name="confirm_ok">Sauvegarder</string>
     <string name="no_space_title">Espace insuffisant</string>
     <string name="no_space_text">Espace libre insuffisant : %1$s demande %2$s, il reste %3$s.</string>
 
-    <string name="progress_title">Sauvegarde en cours…</string>
+    <string name="progress_title">Sauvegarde en cours</string>
     <string name="progress_starting">Démarrage. Touchez pour arrêter.</string>
     <string name="progress_summary">%1$s sur %2$s, %3$s restant. Touchez pour arrêter.</string>
     <string name="stop_title">Arrêter la sauvegarde ?</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">Annuler</string>
     <string name="inst_continue">Continuer</string>
     <string name="inst_start">Démarrer</string>
-    <string name="inst_working">Traitement en cours…</string>
+    <string name="inst_working">Traitement en cours</string>
     <string name="inst_details">Détails</string>
     <string name="inst_elapsed">En cours depuis %1$s</string>
     <string name="inst_left">%1$s restant</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">Échec</string>
     <string name="inst_st_restart">En attente d\'un redémarrage</string>
 
-    <string name="inst_checking">Vérification de la console…</string>
+    <string name="inst_checking">Vérification de la console</string>
     <string name="inst_checks">Avant toute écriture</string>
     <string name="inst_inspect_failed">L\'installateur n\'a pas pu examiner la console.</string>
     <string name="inst_check_again">Vérifier à nouveau</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">Terminé jusqu\'ici</string>
     <string name="inst_log">Journal</string>
     <string name="inst_problems">Ce qui bloque</string>
-    <string name="inst_starting">Démarrage…</string>
+    <string name="inst_starting">Démarrage</string>
     <string name="inst_start_summary">L\'étape 0 lit seulement l\'eMMC. Rien n\'est encore écrit dessus.</string>
     <string name="inst_sectors">%1$s, secteurs %2$d-%3$d</string>
     <string name="inst_op_run">%1$s sur %2$s, %3$s/s</string>
@@ -310,4 +310,9 @@ Tout le contenu de l\'eMMC est remplacé par cette image.</string>
     <string name="inst_goback_stock">Éteins la console. Sans carte SD, elle démarre le système d\'origine. Avec cette carte dans le logement 1, elle démarre andr36oid, avec tes applis et tes données.</string>
     <string name="inst_chk_size_datacard">Assez grande pour une installation avec carte de données (les données restent sur la carte SD)</string>
     <string name="inst_dc_where_small">Cet eMMC est trop petit pour contenir les données d’Android, qui restent donc sur une carte SD. Le système est installé sur l’eMMC et la console utilise la carte pour ses données. La carte de données doit rester dans la console : sans elle, Android ne démarre pas.\n\nTu choisis maintenant. La carte de données est créée en dernier, une fois le démarrage du test eMMC réussi.</string>
+    <string name="inst_dc_relink_title">Réutiliser la carte de données</string>
+    <string name="inst_dc_relink_body">La carte de données de cette console est insérée, mais Android a démarré avec les données de l\'eMMC. Rien n\'a été effacé. Vous pouvez réutiliser la carte ou garder les données de l\'eMMC. Les modifications faites sur l\'eMMC depuis ce démarrage seront indisponibles tant que vous utiliserez la carte. Les deux copies seront conservées.</string>
+    <string name="inst_dc_keep_emmc">Garder les données de l\'eMMC</string>
+    <string name="inst_dc_relink_go">Réutiliser la carte de données</string>
+    <string name="inst_dc_relink_restart">Redémarrez pour utiliser votre carte de données. La console redémarrera une seconde fois pour enregistrer ce choix de façon sûre. Les modifications faites sur l\'eMMC depuis le démarrage seront indisponibles tant que vous utiliserez la carte. Les deux copies seront conservées.</string>
 </resources>

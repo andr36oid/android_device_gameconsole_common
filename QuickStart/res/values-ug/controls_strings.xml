@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controls_topic_console">ئۈسكۈنە</string>
+    <string name="controls_topic_system">سىستېما</string>
+    <string name="controls_topic_retroarch">ئويۇن ئىچىدە (RetroArch)</string>
+    <string name="controls_topic_emulators">باشقا تەقلىدلىگۈچلەر</string>
+    <string name="controls_topic_mouse">چاشقىنەك ھالىتى</string>
+    <string name="controls_console_top">ئۈسكۈنە ئەتراپىدا سىزىلغان كۇنۇپكىلار گىرۋەكتە: مۈرە كۇنۇپكىلىرى ئارقىدا، توك سولدا، ئاۋاز ئوڭدا.</string>
+    <string name="controls_console_labels">كۇنۇپكا نامى ئۈسكۈنىدىكى خەتكە ماس. بەزى كۆچۈرۈلمە ئۈسكۈنىلەردە ئورنى باشقىچە.</string>
+    <string name="controls_start">A غا ئوخشاش جەزملەيدۇ</string>
+    <string name="controls_dpad">تىزىملىكلەردە يۆتكىلىش</string>
+    <string name="controls_console_swap">بەزى Soy Sauce كۆچۈرۈلمىلىرىدە (253x تۈركۈمى) FN بىلەن SELECT نىڭ ئورنى ئالماشقان. FN نىڭ رولى SELECT بولۇپ قالسا، SD كارتىغا 253x ھۆججەتلىرى كېرەك: BOOT دىسكىسىدىكى Experimental/README.txt نى كۆرۈڭ.</string>
+    <string name="controls_continue">ئاخىرقى ئويۇننى داۋاملاشتۇر</string>
+    <string name="controls_fn_hold">يالغۇز بېسىپ تۇرۇڭ: FN تېزلەتمىلىرىنى كۆرسىتىدۇ</string>
+    <string name="controls_heading_power">توك ۋە ئاۋاز</string>
+    <string name="controls_power_off">تەخمىنەن 10 سېكۇنت بېسىپ تۇرۇڭ: قېتىپ قالغان ئۈسكۈنىنى ئۆچۈرىدۇ</string>
+    <string name="controls_remap_reset">ئىككىسىنى 5 سېكۇنت بېسىپ تۇرۇڭ: كۇنۇپكىلار ئەسلىگە قايتىدۇ</string>
+    <string name="controls_screen_record">ئېكران خاتىرىلەشنى باشلا / توختات، Movies قا ساقلىنىدۇ</string>
+    <string name="controls_ra_intro">Select نى بېسىپ تۇرۇپ ئىككىنچى كۇنۇپكىنى بېسىڭ. بۇ تېزلەتمىلەر RetroArch نىڭ تۇنجى تەڭشىكىدە قوشۇلىدۇ. ئۆزىڭىز ئۆزگەرتكەنلىرى ساقلىنىدۇ.</string>
+    <string name="controls_quit_twice">ئويۇندىن چېكىن (Start نى ئىككى قېتىم بېسىڭ)</string>
+    <string name="controls_save_state">ئويۇن ھالىتىنى ساقلا</string>
+    <string name="controls_load_state">ئويۇن ھالىتىنى يۈكلە</string>
+    <string name="controls_slot">ئالدىنقى / كېيىنكى ساقلاش ئورنى</string>
+    <string name="controls_menu">تەقلىدلىگۈچ تىزىملىكى</string>
+    <string name="controls_pause">ۋاقىتلىق توختات / داۋاملاشتۇر</string>
+    <string name="controls_reset_twice">ئويۇننى قايتا باشلا (B نى ئىككى قېتىم بېسىڭ)</string>
+    <string name="controls_reset">ئويۇننى قايتا باشلا</string>
+    <string name="controls_screenshot">ئېكران سۈرىتى</string>
+    <string name="controls_ff_toggle">تېز ئىلگىرىلىتىشنى ئاچ / تاقا</string>
+    <string name="controls_ff_hold">بېسىپ تۇرغاندا تېز ئىلگىرىلەيدۇ</string>
+    <string name="controls_ra_fn">FN باش ئېكرانغا قايتۇرۇپ، ئويۇننى ۋاقىتلىق توختىتىدۇ. ئاۋۋال ساقلاڭ: ئەسلەك ئاز قالسا Android توختىتىلغان ئويۇننى تاقىۋېتىشى مۇمكىن.</string>
+    <string name="controls_emulators_intro">ئەپ قوللىسا، كۇنۇپكىلار RetroArch تىكىدەك: Select نى بېسىپ تۇرۇپ ئىككىنچى كۇنۇپكىنى بېسىڭ.</string>
+    <string name="controls_quit_ask">چېكىن (ئويۇن ساقلانمىسا ئاۋۋال سورايدۇ)</string>
+    <string name="controls_quit">ئويۇندىن چېكىن</string>
+    <string name="controls_ppsspp_passthrough">ئويۇنمۇ Select بىلەن ئىككىنچى كۇنۇپكىنى تونۇيدۇ.</string>
+    <string name="controls_flycast_note">Flycast تا قايتا باشلاش كۇنۇپكىسى يوق. كوچا ئويۇنلىرىدا Select تەڭگە سېلىش كۇنۇپكىسىمۇ بولىدۇ.</string>
+    <string name="controls_menu_n64">تىزىملىك: ساقلا، يۈكلە، قايتا باشلا، چېكىن</string>
+    <string name="controls_menu_easyrpg">تىزىملىك، Exit Game بار</string>
+    <string name="controls_emulators_changed">بۇ كۇنۇپكىلار ھەر ئەپ تۇنجى ئېچىلغاندا تەڭشىلىدۇ. ئەپتە ئۆزىڭىز ئۆزگەرتكەن كۇنۇپكا تەڭشىكى ساقلىنىدۇ.</string>
+    <string name="controls_mouse_intro">چاشقىنەك ھالىتى سېزىمچان ئېكرانلىق ئەپلەرنى ئىشلىتىش ئۈچۈن كۆرسەتكۈچ چىقىرىدۇ.</string>
+    <string name="controls_mouse_precision">بېسىپ تۇرۇڭ: كىچىك نىشان ئۈچۈن كۆرسەتكۈچ ئاستىلايدۇ</string>
+    <string name="controls_mouse_scroll">بېسىپ تۇرۇڭ: كۆرسەتكۈچ تاياقچىسى بەتنى سىيرىيدۇ</string>
+</resources>

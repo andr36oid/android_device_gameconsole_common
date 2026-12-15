@@ -24,10 +24,10 @@
     <string name="scan_title">削除できるファイルを探す</string>
     <string name="scan_summary">選んで確定するまで何も削除されません。いっぱいのカードでは最大1分かかります。</string>
     <string name="scan_again_summary">もう一度探す</string>
-    <string name="scan_running">探しています…</string>
-    <string name="scan_running_files">%1$s 個のファイルを確認しました…</string>
-    <string name="scan_running_dups">同じサイズの ROM を比較しています…</string>
-    <string name="delete_running">%2$s 中 %1$s を削除しています…</string>
+    <string name="scan_running">探しています</string>
+    <string name="scan_running_files">%1$s 個のファイルを確認しました</string>
+    <string name="scan_running_dups">同じサイズの ROM を比較しています</string>
+    <string name="delete_running">%2$s 中 %1$s を削除しています</string>
     <string name="busy">ほかの処理を実行中です。少し待ってからお試しください</string>
     <string name="failed">うまくいきませんでした（%1$s）</string>
 
@@ -64,7 +64,6 @@
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">%1$s と同じ</string>
 
-    <string name="cat_folders">EASYROMS の大きいフォルダー</string>
     <string name="folder_summary">%1$s、ファイル %2$d 件</string>
 
     <string name="confirm_title">完全に削除しますか？</string>
@@ -102,4 +101,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">PSP ゲームを小さくする</string>
+    <string name="shrink_summary">ディスクイメージを圧縮します (ISO から CSO へ)。セーブデータはそのままです。</string>
+    <string name="shrink_none">EASYROMS に、小さくできる PSP のディスクイメージはありません</string>
+    <string name="shrink_confirm">数分かかり、小さいコピーを作るための空き容量が必要です。元のファイルは、コピーを展開して完全に同じだと確認できてから削除されます。本体は充電器につないだままにして、その間はプレイしないでください。</string>
+    <string name="shrink_start">小さくする</string>
+    <string name="shrink_packing">圧縮中 %1$s %%</string>
+    <string name="shrink_checking">元のファイルと比較中 %1$s %%</string>
+    <string name="shrink_done">前は %1$s、今は %2$s</string>
+    <string name="shrink_failed_pack">空き容量が足りないか、カードに問題があります。ゲームはそのまま残しました。</string>
+    <string name="shrink_failed_check">コピーが元のファイルと同じではありませんでした。ゲームはそのまま残しました。</string>
+    <string name="shrink_failed_small">このゲームはほとんど小さくなりません。そのまま残しました。</string>
+    <string name="group_broken">壊れたゲーム</string>
+    <string name="about_broken">これらのファイルは途中で切れている、空である、または一部が欠けています。コピーやダウンロードが途中で止まったときによく起こります。カードにもう一度コピーするか、削除してください。</string>
+    <string name="cat_folders">EASYROMS内のシステム別の容量</string>
 </resources>

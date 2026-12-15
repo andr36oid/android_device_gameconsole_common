@@ -22,6 +22,7 @@ final class Texts {
             case Scan.SHOTS: return c.getString(R.string.group_shots);
             case Scan.APKS: return c.getString(R.string.group_apks);
             case Scan.DUPS: return c.getString(R.string.group_dups);
+            case Scan.BROKEN: return c.getString(R.string.group_broken);
             default: return group;
         }
     }
@@ -38,6 +39,7 @@ final class Texts {
             case Scan.SHOTS: return c.getString(R.string.about_shots);
             case Scan.APKS: return c.getString(R.string.about_apks);
             case Scan.DUPS: return c.getString(R.string.about_dups);
+            case Scan.BROKEN: return c.getString(R.string.about_broken);
             default: return "";
         }
     }

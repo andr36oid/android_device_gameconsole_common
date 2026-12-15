@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Parts of Android's apps that have nothing to do on a console. The permission controller
+     started at every boot and once a day to remind of apps that use the location, and it took
+     permissions back from apps that were not opened for months, emulators among them. Asking
+     for permissions and their pages in Settings are not touched. -->
+<config>
+    <component-override package="com.android.permissioncontroller">
+        <component class="com.android.permissioncontroller.permission.service.LocationAccessCheck$SetupPeriodicBackgroundLocationAccessCheck" enabled="false" />
+        <component class="com.android.permissioncontroller.permission.service.LocationAccessCheck$PackageResetHandler" enabled="false" />
+        <component class="com.android.permissioncontroller.permission.service.LocationAccessCheck$LocationAccessCheckJobService" enabled="false" />
+        <component class="com.android.permissioncontroller.permission.service.AutoRevokeOnBootReceiver" enabled="false" />
+        <component class="com.android.permissioncontroller.permission.service.AutoRevokeService" enabled="false" />
+    </component-override>
+</config>

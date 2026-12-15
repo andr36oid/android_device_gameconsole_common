@@ -1,0 +1,34 @@
+on post-fs-data
+    mkdir /data/misc/andr36oid-smbd 0770 system system
+    mkdir /data/misc/andr36oid-netfolder 0770 system system
+
+service andr36oid-netfolder /system/bin/sh /system/etc/andr36oid-netfolder.sh
+    user root
+    group root system media_rw inet
+    disabled
+    oneshot
+    seclabel u:r:su:s0
+
+# Only with "Connect at every start" on
+service andr36oid-netfolder-boot /system/bin/sh /system/etc/andr36oid-netfolder.sh boot
+    user root
+    group root system media_rw inet
+    disabled
+    oneshot
+    seclabel u:r:su:s0
+
+on property:sys.boot_completed=1 && property:persist.andr36oid.netfolder=1
+    start andr36oid-netfolder-boot
+
+# This console as a network drive: off unless switched on
+service andr36oid-smbd /system/bin/sh /system/etc/andr36oid-smbd.sh
+    user root
+    group root
+    disabled
+    seclabel u:r:su:s0
+
+on property:persist.andr36oid.smbd=1 && property:sys.boot_completed=1
+    start andr36oid-smbd
+
+on property:persist.andr36oid.smbd=0
+    stop andr36oid-smbd

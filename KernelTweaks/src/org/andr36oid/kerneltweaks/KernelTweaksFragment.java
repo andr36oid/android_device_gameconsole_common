@@ -50,6 +50,9 @@ public class KernelTweaksFragment extends PreferenceFragment {
 
     private static final String SERVICE = "andr36oid-ktweaks";
     private static final String PAUSED_PROP = "persist.andr36oid.kt.paused";
+    private static final String BOOT_RAM_PROP = "persist.andr36oid.kt.boot_ram_oc";
+    private static final String BOOT_RAM_SUPPORTED = "sys.andr36oid.kt.boot_ram_supported";
+    private static final String BOOT_RAM_FAILURE = "persist.andr36oid.boot_ram_oc.off";
     private static final String REQUEST_PROP = "sys.andr36oid.kt.request";
     private static final String DONE_PROP = "sys.andr36oid.kt.done";
     private static final String FAILED_PROP = "sys.andr36oid.kt.failed";
@@ -70,6 +73,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
     private final List<Tweak> mTweaks = new ArrayList<>();
     private SharedPreferences mPrefs;
     private SwitchPreference mUse;
+    private SwitchPreference mBootRam;
     private SwitchPreference mDocs;
     private Preference mReset;
     private Preference mExport;
@@ -100,6 +104,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
         mUse.setTitle(R.string.kt_use);
         mUse.setOnPreferenceChangeListener((p, value) -> {
             SystemProperties.set(PAUSED_PROP, (Boolean) value ? "0" : "1");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
             mChanged = true;
             apply();
             return true;
@@ -113,6 +118,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
         mDocs.setChecked(mPrefs.getBoolean(PREF_DOCS, false));
         mDocs.setOnPreferenceChangeListener((p, value) -> {
             mPrefs.edit().putBoolean(PREF_DOCS, (Boolean) value).apply();
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
             mHandler.post(this::refresh);
             return true;
         });
@@ -126,6 +132,8 @@ public class KernelTweaksFragment extends PreferenceFragment {
                 .setMessage(R.string.kt_reset_confirm)
                 .setPositiveButton(R.string.kt_reset, (d, w) -> {
                     for (Tweak t : mTweaks) SystemProperties.set(t.prop(), "");
+                    SystemProperties.set(BOOT_RAM_PROP, "");
+                    android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
                     mChanged = true;
                     apply();
                 })
@@ -171,6 +179,11 @@ public class KernelTweaksFragment extends PreferenceFragment {
             final PreferenceCategory group = new PreferenceCategory(c);
             group.setTitle(cat.title);
             screen.addPreference(group);
+            if(cat.summary!=0) {
+                Preference subtitle=new Preference(c);
+                subtitle.setSummary(cat.summary);subtitle.setSelectable(false);
+                group.addPreference(subtitle);
+            }
             if (cat.linkPackage != null) {
                 final Intent intent = new Intent().setComponent(
                         new ComponentName(cat.linkPackage, cat.linkActivity));
@@ -185,10 +198,15 @@ public class KernelTweaksFragment extends PreferenceFragment {
                 }
             }
             for (Tweak t : cat.tweaks) {
-                final Preference row = new Preference(c);
+                if (!t.availableOnKernel(System.getProperty("os.version", ""))) continue;
+                final Preference row = t.kind==Tweak.SWITCH?new SwitchPreference(c):new Preference(c);
                 row.setTitle(t.title);
                 row.setIcon(levelDot(c, t.level));
-                row.setOnPreferenceClickListener(p -> {
+                if(t.kind==Tweak.SWITCH) {
+                    SwitchPreference toggle=(SwitchPreference)row;
+                    toggle.setPersistent(false);
+                    toggle.setOnPreferenceChangeListener((p,value)->{save(t,(Boolean)value?"true":"false");return true;});
+                } else row.setOnPreferenceClickListener(p -> {
                     if (t.kind == Tweak.AXES) showAxes(t);
                     else if (t.kind == Tweak.STICKS) showSticks(t);
                     else showChoice(t);
@@ -199,14 +217,56 @@ public class KernelTweaksFragment extends PreferenceFragment {
                 mGroups.put(t, group);
                 mTweaks.add(t);
                 if ("storage".equals(t.key)) mStorage = t;
+                if ("boot_boost".equals(t.key) && "1".equals(get(BOOT_RAM_SUPPORTED))) {
+                    addBootRamSwitch(c, group);
+                }
             }
         }
+    }
+
+    private void addBootRamSwitch(Context context, PreferenceCategory group) {
+        mBootRam = new SwitchPreference(context);
+        mBootRam.setPersistent(false);
+        mBootRam.setTitle(R.string.kt_boot_ram_oc);
+        mBootRam.setIcon(levelDot(context, Tweak.RISKY));
+        mBootRam.setOnPreferenceChangeListener((p, value) -> {
+            if (!(Boolean) value) {
+                SystemProperties.set(BOOT_RAM_PROP, "0");
+                refresh();
+                return false;
+            }
+            new AlertDialog.Builder(context)
+                    .setTitle(R.string.kt_boot_ram_oc)
+                    .setMessage(R.string.kt_boot_ram_oc_warning)
+                    .setPositiveButton(android.R.string.ok, (d, w) -> {
+                        SystemProperties.set(BOOT_RAM_PROP, "1");
+                        refresh();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return false;
+        });
+        group.addPreference(mBootRam);
     }
 
     @Override
     public void onResume() {
         super.onResume();
         refresh();
+    }
+
+    private boolean mConsoleOpened;
+    @Override public void onActivityCreated(Bundle state) {
+        super.onActivityCreated(state);
+        String key=getActivity().getIntent().getStringExtra("console_control");
+        if(key!=null&&!mConsoleOpened){mConsoleOpened=true;mHandler.post(()->{
+            for(Tweak tweak:mTweaks)if(tweak.key.equals(key)){
+                if(tweak.kind==Tweak.AXES)showAxes(tweak);
+                else if(tweak.kind==Tweak.STICKS)showSticks(tweak);
+                else if(tweak.kind!=Tweak.SWITCH)showChoice(tweak);
+                return;
+            }
+        });}
     }
 
     @Override
@@ -227,6 +287,10 @@ public class KernelTweaksFragment extends PreferenceFragment {
 
     /** what the kernel has now: the helper's last report, else the boot default */
     private static String cur(Tweak t) {
+        if(t.kind==Tweak.SWITCH&&t.atBoot) {
+            String started=get("sys.andr36oid.ktb."+t.key);
+            return started.isEmpty()?"false":started;
+        }
         final String v = get(t.currentProp());
         return v.isEmpty() ? def(t) : v;
     }
@@ -242,6 +306,13 @@ public class KernelTweaksFragment extends PreferenceFragment {
         if (c == null) return;
         final boolean docs = mDocs.isChecked();
         final boolean paused = paused();
+        if (mBootRam != null) {
+            final boolean enabled = "1".equals(get(BOOT_RAM_PROP));
+            mBootRam.setChecked(enabled);
+            mBootRam.setEnabled(!paused);
+            mBootRam.setSummary(!enabled && !get(BOOT_RAM_FAILURE).isEmpty()
+                    ? R.string.kt_boot_ram_oc_failed : R.string.kt_boot_ram_oc_summary);
+        }
         final List<String> failed = Arrays.asList(get(FAILED_PROP).split("\\s+"));
         int changed = 0;
         int saved = 0;
@@ -285,7 +356,18 @@ public class KernelTweaksFragment extends PreferenceFragment {
                     summary = getString(R.string.kt_fuse_needed) + "\n" + summary;
                 }
             }
-            if (docs) summary = summary + "\n" + getString(t.why);
+            if(t.kind==Tweak.SWITCH) {
+                ((SwitchPreference)row).setChecked("true".equals(t.atBoot?next:cur));
+                String description=getString(t.what);
+                if(t.atBoot&&!next.equals(cur))summary=description+"\n"+getString(R.string.kt_after_restart,label(t,next),label(t,cur));
+                else if(paused&&!want.isEmpty())summary=description+"\n"+getString(R.string.kt_paused_value,label(t,want));
+                else if(failed.contains(t.key))summary=description+"\n"+getString(R.string.kt_failed,label(t,cur));
+                else summary=description;
+            } else if (docs) summary = summary + "\n" + getString(t.why);
+            if ("wireless_display".equals(t.key)
+                    && "unsupported".equals(get("sys.andr36oid.kt.wfd_adapter"))) {
+                summary = getString(R.string.kt_wireless_display_unsupported) + "\n" + summary;
+            }
             row.setSummary(summary);
         }
 
@@ -341,6 +423,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
     /** save one tweak; the default is saved as "" so it follows the kernel */
     private void save(Tweak t, String value) {
         SystemProperties.set(t.prop(), value.equals(def(t)) ? "" : value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
         mChanged = true;
         apply(t.key);
     }
@@ -353,16 +436,48 @@ public class KernelTweaksFragment extends PreferenceFragment {
     private static long sRequestSerial;
 
     private void apply(String changedKey) {
-        final String pending = get(REQUEST_PROP);
-        final String done = get(DONE_PROP);
-        mWaitingFor = SystemClock.elapsedRealtime() + "-" + (++sRequestSerial);
+        mWaitingFor = requestChange(changedKey);
         mWaitUntil = SystemClock.uptimeMillis() + WAIT_MS;
-        SystemProperties.set("sys.andr36oid.kt.changed", RequestHints.singleKey(changedKey, pending, done));
-        SystemProperties.set("sys.andr36oid.kt.changed_for", mWaitingFor);
-        SystemProperties.set(REQUEST_PROP, mWaitingFor);
-        SystemProperties.set("ctl.start", SERVICE);
         mHandler.removeCallbacksAndMessages(null);
         mHandler.postDelayed(this::waitForHelper, POLL_MS);
+    }
+
+    static synchronized void saveFromLauncher(Tweak tweak,String value) {
+        requireSingleRequest(tweak.key);
+        SystemProperties.set(tweak.prop(),value.equals(def(tweak))?"":value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
+        requestSingleChange(tweak.key);
+    }
+    static boolean singleHelperAvailable() {
+        try (java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.FileReader("/system/etc/andr36oid-ktweaks.sh"))) {
+            String line;while((line=reader.readLine())!=null)if(line.equals("KT_SINGLE_REQUESTS=1"))return true;
+        } catch(java.io.IOException|SecurityException ignored) { }
+        return false;
+    }
+    static synchronized String requestSingleChange(String key) {
+        requireSingleRequest(key);
+        return requestChange(key,true);
+    }
+    private static void requireSingleRequest(String key) {
+        if (!singleHelperAvailable() || !key.equals(RequestHints.singleKey(key,get(REQUEST_PROP),get(DONE_PROP)))
+                || get("sys.andr36oid.ktd."+key).isEmpty()
+                || "1".equals(get("persist.andr36oid.kt.paused"))
+                || "crash".equals(get("persist.andr36oid.kt.paused"))) {
+            throw new IllegalStateException("Kernel tweaks are busy or unavailable");
+        }
+    }
+    static synchronized String requestChange(String changedKey) {
+        return requestChange(changedKey,false);
+    }
+    private static String requestChange(String changedKey,boolean single) {
+        final String pending = get(REQUEST_PROP);
+        final String done = get(DONE_PROP);
+        String token = SystemClock.elapsedRealtime() + "-" + (++sRequestSerial) + (single?"-only-"+changedKey:"");
+        SystemProperties.set("sys.andr36oid.kt.changed", RequestHints.singleKey(changedKey, pending, done));
+        SystemProperties.set("sys.andr36oid.kt.changed_for", token);
+        SystemProperties.set(REQUEST_PROP, token);
+        SystemProperties.set("ctl.start", SERVICE);
+        return token;
     }
 
     private void waitForHelper() {
@@ -536,6 +651,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
                 if (!result.valid || result.values.isEmpty()) { update.run(); return; }
                 for (Map.Entry<Tweak, String> change : result.values.entrySet()) {
                     SystemProperties.set(change.getKey().prop(), change.getValue());
+                    android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
                     if (change.getKey().atBoot) mProfileRestart.add(change.getKey());
                 }
                 apply();
@@ -578,7 +694,17 @@ public class KernelTweaksFragment extends PreferenceFragment {
             .setTitle(t.title)
             .setSingleChoiceItems(labels, checked, (d, which) -> {
                 d.dismiss();
-                save(t, values.get(which));
+                final String picked = values.get(which);
+                if (t.confirm != 0 && !picked.equals(cur)) {
+                    new AlertDialog.Builder(getActivity())
+                        .setTitle(t.title)
+                        .setMessage(t.confirm)
+                        .setPositiveButton(android.R.string.ok, (c, w) -> save(t, picked))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                } else {
+                    save(t, picked);
+                }
             })
             .setNeutralButton(R.string.kt_explain, (d, w) -> showDoc(t))
             .setNegativeButton(android.R.string.cancel, null)

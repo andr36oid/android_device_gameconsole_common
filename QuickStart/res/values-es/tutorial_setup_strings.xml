@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_home_body_setup">Pulsa FN solo para ir a la pantalla de inicio desde cualquier sitio, incluso desde un juego. La pantalla de inicio es Daijishou, donde están tus juegos y apps.\n\nFunciona cuando termine la configuración, así que aquí todavía no hay nada que probar.</string>
-    <string name="tutorial_home_body_setup_simple">Pulsa FN solo para ir a la pantalla de inicio desde cualquier sitio, incluso desde un juego. La pantalla de inicio es Simple UI: tus apps favoritas en «Fijados» y todas en «Aplicaciones».\n\nFunciona cuando termine la configuración, así que aquí todavía no hay nada que probar.</string>
     <string name="tutorial_shade_body_setup">Mantén FN y pulsa Y para abrir las notificaciones y los Ajustes rápidos, con iconos para cosas como el Wi-Fi y el Bluetooth. Con FN + Y otra vez se cierran.\n\nFunciona cuando termine la configuración, así que aquí todavía no hay nada que probar.</string>
+    <!-- The tutorial as the setup wizard's last page: Home and the shade are off until
+         the setup is done, so these two steps only describe them -->
+    <string name="tutorial_home_body_setup">Pulsa solo \u0027FN\' para ir a la pantalla de inicio desde cualquier sitio, incluso desde un juego. Esa pantalla es Yasaburō y ahí tienes tus juegos y apps.\n\nPodrás probarlo cuando termines la configuración.</string>
 </resources>

@@ -22,8 +22,8 @@
     <string name="speed_category">Velocidad</string>
     <string name="speed_title">Medir la velocidad</string>
     <string name="speed_summary">Escribe y lee un archivo de 256 MB. Tarda alrededor de un minuto.</string>
-    <string name="speed_running_write">Escribiendo…</string>
-    <string name="speed_running_read">Leyendo…</string>
+    <string name="speed_running_write">Escribiendo</string>
+    <string name="speed_running_read">Leyendo</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Escritura %1$s, lectura %2$s</string>
     <string name="speed_good">Buena para todos los sistemas.</string>
@@ -37,13 +37,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Llena el espacio libre (%1$s) con datos de prueba, los vuelve a leer todos y después los borra. Una tarjeta falsa que dice tener más espacio del que tiene no pasa esta prueba. Tarda unos %2$s.</string>
     <string name="full_summary_unknown_time">Llena el espacio libre (%1$s) con datos de prueba, los vuelve a leer todos y después los borra. Una tarjeta falsa que dice tener más espacio del que tiene no pasa esta prueba. En una tarjeta grande tarda horas; mide antes la velocidad para tener una estimación mejor.</string>
-    <string name="full_probe">Buscando indicios de tarjeta falsa…</string>
+    <string name="full_probe">Buscando indicios de tarjeta falsa</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Escribiendo datos de prueba: %1$s de %2$s, quedan unos %3$s</string>
     <string name="full_reading">Leyéndolos de nuevo: %1$s de %2$s, quedan unos %3$s</string>
     <string name="full_writing_start">Escribiendo datos de prueba: %1$s de %2$s</string>
     <string name="full_reading_start">Leyéndolos de nuevo: %1$s de %2$s</string>
-    <string name="full_stopping">Deteniendo y borrando los datos de prueba…</string>
+    <string name="full_stopping">Deteniendo y borrando los datos de prueba</string>
 
     <string name="full_pass">Superada. Los %1$s de datos de prueba se han leído tal como se escribieron. Esta tarjeta es auténtica.</string>
     <string name="full_bad_data">No superada. %1$s de datos de prueba se han leído mal, a partir de unos %2$s. La tarjeta es falsa o está dañada y en realidad solo tiene unos %3$s. Copia tus juegos a otro sitio y usa otra tarjeta.</string>
@@ -101,7 +101,7 @@
     <string name="advice_untested">Prueba la velocidad para saber lo rápido que cargarán los juegos.</string>
     <string name="advice_good">No se encontraron problemas.</string>
     <string name="speed_summary_small">Escribe y lee un archivo de 256 MB, y después bloques pequeños de 4 KB. Tarda alrededor de un minuto y necesita 1 GB libre.</string>
-    <string name="speed_running_small">Probando bloques pequeños…</string>
+    <string name="speed_running_small">Probando bloques pequeños</string>
     <string name="speed_small">Bloques pequeños: %1$s lecturas y %2$s escrituras por segundo</string>
     <string name="marks_title">Qué significan las marcas de una tarjeta</string>
     <string name="marks_text">Clase 10, U1 y V10: al menos 10 MB/s de escritura. U3 y V30: al menos 30 MB/s. A1: al menos 1500 lecturas y 500 escrituras pequeñas por segundo, útil para juegos con muchos archivos. A2 promete más, pero esta consola usa las tarjetas A2 como si fueran A1.</string>

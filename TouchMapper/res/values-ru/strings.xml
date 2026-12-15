@@ -54,12 +54,12 @@
     <string name="editor_deleted">Удалено</string>
     <string name="editor_cancelled">Отменено</string>
     <string name="editor_no_shift">Кнопка Shift не задана: Select, затем «Кнопка Shift»</string>
-    <string name="editor_is_shift"><xliff:g id="button">%1$s</xliff:g> — кнопка Shift. Нажмите другую.</string>
+    <string name="editor_is_shift"><xliff:g id="button">%1$s</xliff:g> - кнопка Shift. Нажмите другую.</string>
     <string name="editor_replaced"><xliff:g id="input">%1$s</xliff:g>: раньше использовалось для другого элемента, он удалён.</string>
     <string name="editor_replaced_dpad">Джойстик на крестовине удалён: кнопки крестовины теперь работают по отдельности.</string>
     <string name="editor_replaced_stick"><xliff:g id="stick">%1$s</xliff:g> раньше был одним элементом. Этот элемент удалён: теперь его направления работают по отдельности.</string>
     <string name="editor_replaced_stick_directions">Отдельные направления элемента «<xliff:g id="stick">%1$s</xliff:g>» удалены: теперь это один элемент.</string>
-    <string name="editor_replaced_dpad_buttons">Отдельные кнопки крестовины удалены: теперь крестовина — джойстик.</string>
+    <string name="editor_replaced_dpad_buttons">Отдельные кнопки крестовины удалены: теперь крестовина - джойстик.</string>
     <string name="editor_unsaved_title">Сохранить изменения?</string>
     <string name="editor_unsaved_message">Раскладка изменена, но не сохранена.</string>
     <string name="editor_save">Сохранить</string>
@@ -147,4 +147,5 @@
     <string name="help_title">Справка по редактору</string>
     <string name="help_text">Прицел двигается левым стиком или крестовиной.\n\nA на пустом месте добавляет туда элемент: выберите тип, затем нажмите его кнопку или наклоните его стик. A на элементе изменяет его: переместить, назначить другую кнопку или удалить.\n\nТипы:\n• Нажатие: короткое касание\n• Удержание: касание, пока кнопка удерживается\n• Джойстик: стик или крестовина водит пальцем вокруг точки, для экранных стиков\n• Обзор: стик проводит пальцем по области, для камеры и прицеливания\n• Свайп: быстрый свайп в одном направлении\n\nL1 и R1 или правый стик уменьшают или увеличивают выбранный элемент. L2 и R2 переключают между элементами. X удаляет.\n\nКнопка Shift (Select, затем «Кнопка Shift»): пока она удерживается, действует второй набор элементов. Y переключает между наборами.\n\nStart сохраняет и закрывает. B закрывает. FN выходит без сохранения.\n\nКнопки без элемента работают как обычно. FN и все сочетания с FN работают всегда.</string>
     <string name="touch_overlay_off">Сенсорный оверлей отключён - геймпад восстановлен</string>
+    <string name="editor_game_keeps_covering">Игра снова перехватила экран, поэтому редактор закрылся. Несохранённые изменения потеряны.</string>
 </resources>

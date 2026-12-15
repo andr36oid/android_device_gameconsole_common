@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="play_time_title">ئويۇن ۋاقتى</string>
+    <string name="play_time_summary">ئوينىغان ۋاقتىڭىز، كۆپ ئوينىغان ئويۇنلار ۋە دەم ئېلىش ئەسكەرتمىسى</string>
+    <string name="today">بۈگۈن: <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="this_week">ئاخىرقى 7 كۈن: <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="most_played">ئاخىرقى 7 كۈندە كۆپ ئوينالغانلار</string>
+    <string name="nothing_played">تېخى ئويۇن يوق. بىرەر ئويۇن ئويناڭ!</string>
+    <string name="app_time"><xliff:g id="time">%1$s</xliff:g> · ⁦<xliff:g id="percent">%2$d</xliff:g>%%⁩</string>
+    <string name="breaks">دەم ئېلىش</string>
+    <string name="break_reminder">دەم ئېلىشنى ئەسكەرت</string>
+    <string name="duration_min">⁦<xliff:g id="minutes">%1$d</xliff:g> min⁩</string>
+    <string name="duration_h">⁦<xliff:g id="hours">%1$d</xliff:g> h⁩</string>
+    <string name="duration_h_min">⁦<xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min⁩</string>
+    <string name="channel_name">دەم ئېلىش ئەسكەرتمىسى</string>
+    <string name="break_title"><xliff:g id="time">%1$s</xliff:g> ئوينىدىڭىز</string>
+    <string name="break_text">ئازراق دەم ئالامسىز؟ كۆزىڭىزنى ئارام ئالدۇرۇپ، كېرىلىۋېلىڭ. ئويۇن سىزنى كۈتىدۇ.</string>
+    <string name="break_text_battery">ئازراق دەم ئالامسىز؟ كۆزىڭىزنى ئارام ئالدۇرۇپ، كېرىلىۋېلىڭ. توكداندا <xliff:g id="percent">%1$d</xliff:g>%% قالدى.</string>
+    <string name="parental_title">ئاتا-ئانا كونتروللۇقى</string>
+    <string name="parental_off_summary">تاقاق. PIN بىلەن ئويناش ۋاقتىنى چەكلىگىلى بولىدۇ.</string>
+    <string name="parental_on_summary">ئوچۇق · <xliff:g id="time">%1$s</xliff:g> قالدى</string>
+    <string name="parental_switch_summary">ئويۇن ۋاقتىنى چەكلەيدۇ. داۋاملاشتۇرۇش ئۈچۈن PIN كېرەك</string>
+    <string name="parental_limit">رۇخسەتلىك ئويۇن ۋاقتى</string>
+    <string name="parental_refill">ۋاقىت قايتىدىغان ئارام مۇددىتى</string>
+    <plurals name="parental_refill_hours">
+        <item quantity="one"><xliff:g id="hours">%1$d</xliff:g> سائەت ئارام</item>
+        <item quantity="other"><xliff:g id="hours">%1$d</xliff:g> سائەت ئارام</item>
+    </plurals>
+    <string name="parental_refill_pin">پەقەت PIN بىلەن</string>
+    <string name="parental_shutdown">ۋاقىت توشقاندا</string>
+    <string name="parental_shutdown_after">PIN كىرگۈزۈلمىسە، <xliff:g id="time">%1$s</xliff:g> دىن كېيىن ئۈسكۈنىنى ئۆچۈر</string>
+    <string name="parental_shutdown_never">ۋاقىت توشتى دېگەن بەتتە قال</string>
+    <string name="parental_refill_custom">خاس</string>
+    <string name="parental_refill_custom_title">ئارام سائىتى</string>
+    <string name="parental_allowed">رۇخسەتلىك ئەپلەر</string>
+    <string name="parental_allowed_none">يوق. بۇ يەردە تاللانغان ئەپلەر، مەسىلەن ئۆگىنىش ئەپلىرى، ئويۇن ۋاقتىنى سەرپ قىلمايدۇ ۋە ۋاقىت توشقاندىمۇ ئېچىلىدۇ.</string>
+    <string name="parental_blocked_apps">چەكلەنگەن ئەپلەر</string>
+    <string name="parental_blocked_none">يوق. بۇ يەردە تاللانغان ئەپلەر ئاتا-ئانا كونتروللۇقى ئوچۇق چاغدا ئېچىلمايدۇ.</string>
+    <string name="parental_blocked">ئاتا-ئانا كونتروللۇقى <xliff:g id="app">%1$s</xliff:g> نى چەكلىدى</string>
+    <string name="parental_still_open">بۇلارنى يەنىلا ئىشلەتكىلى بولىدۇ:</string>
+    <string name="parental_left_title">قالغان ۋاقىت</string>
+    <string name="parental_left_summary"><xliff:g id="allowed">%2$s</xliff:g> دىن <xliff:g id="left">%1$s</xliff:g> قالدى. ۋاقىت قوشۇش ئۈچۈن تاللاڭ.</string>
+    <string name="parental_change_pin">PIN نى ئۆزگەرت</string>
+    <string name="parental_about">رۇخسەتلىك ئەپلەردىن باشقىلىرىدا ئېكران ئوچۇق تۇرغان ۋاقىت ھېسابلىنىدۇ. ئۈسكۈنىدە سائەتنىڭ توكدانى يوق، شۇڭا بۇ سائەتتىكى ۋاقىتقا قارىمايدۇ: ئېكران ئۆچۈرۈلگەن ياكى ئۈسكۈنە ئۇخلىغان ھالەتتە يېتەرلىك ئارام ئالغاندىن كېيىن ئويۇن ۋاقتى قايتىدۇ. ئۈسكۈنە ئۆچۈرۈلسە قانچىلىك ئۆچۈك تۇرغانلىقىنى بىلەلمەيدۇ، شۇڭا ئارام ھېسابلانمايدۇ. كېچىدە توك كۇنۇپكىسى بىلەن ئۇيقۇغا كىرگۈزۈڭ.\n\nۋاقىت توشۇشتىن 10 ۋە 2 مىنۇت بۇرۇن ئاگاھلاندۇرىدۇ. ئاندىن PIN كىرگۈزۈلگۈچە بىر بەت ئېكراننى قاپلايدۇ. PIN كىرگۈزۈلمىسە، يۇقىرىدىكى تەڭشەك بويىچە ئۈسكۈنە ئۆچىدۇ. قايتا قوزغىتىلسىمۇ ۋاقىت توشقان پېتى قالىدۇ.\n\nPIN ئېسىڭىزدىن چىقتىمۇ؟ ئۇنى پەقەت كارتىنى قايتا تەڭشەپلا ئۆچۈرەلەيسىز.</string>
+    <string name="parental_left">قالغان ئويۇن ۋاقتى: <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="parental_warning_channel">ئويۇن ۋاقتى ئاگاھلاندۇرۇشى</string>
+    <string name="parental_warning">ئويۇن ۋاقتى <xliff:g id="time">%1$s</xliff:g> دىن كېيىن توشىدۇ. ئويۇننى ساقلاڭ!</string>
+    <string name="parental_up_title">ئويۇن ۋاقتى توشتى</string>
+    <plurals name="parental_up_text_rest">
+        <item quantity="one">دەم ئېلىش ۋاقتى! ئۈسكۈنە <xliff:g id="hours">%1$d</xliff:g> سائەت ئۇخلىسا ئويۇن ۋاقتى قايتىدۇ، ياكى ئاتا-ئانا PIN بىلەن ۋاقىت قوشالايدۇ.</item>
+        <item quantity="other">دەم ئېلىش ۋاقتى! ئۈسكۈنە <xliff:g id="hours">%1$d</xliff:g> سائەت ئۇخلىسا ئويۇن ۋاقتى قايتىدۇ، ياكى ئاتا-ئانا PIN بىلەن ۋاقىت قوشالايدۇ.</item>
+    </plurals>
+    <string name="parental_up_text_pin">دەم ئېلىش ۋاقتى! ئاتا-ئانا PIN بىلەن ۋاقىت قوشالايدۇ.</string>
+    <string name="parental_shutdown_in">ئۈسكۈنە <xliff:g id="time">%1$s</xliff:g> دىن كېيىن ئۆچىدۇ.</string>
+    <string name="parental_more_time">ئويۇن ۋاقتىنى ئۇزارت</string>
+    <string name="parental_add"><xliff:g id="time">%1$s</xliff:g> قوش</string>
+    <string name="parental_start_over">باشتىن باشلا (<xliff:g id="time">%1$s</xliff:g>)</string>
+    <string name="pin_hint">A: باس · B: ئۆچۈر · Start: جەزملە</string>
+    <string name="pin_check_title">PIN نى كىرگۈزۈڭ</string>
+    <string name="pin_check_text">ئاتا-ئانا كونتروللۇقى PIN بىلەن قوغدىلىدۇ.</string>
+    <string name="pin_new_title">PIN تاللاڭ</string>
+    <string name="pin_new_text">4 خانە. بۇ تەڭشەكلەرنى ئۆزگەرتىش ۋە ۋاقىت قوشۇشقا ئىشلىتىلىدۇ. پەقەت ئاتا-ئانا بىلسۇن.</string>
+    <string name="pin_again_title">قايتا كىرگۈزۈڭ</string>
+    <string name="pin_mismatch">ئىككىسى ماس كەلمىدى. قايتا تاللاڭ.</string>
+    <string name="pin_wrong">PIN خاتا</string>
+    <string name="pin_wait">بەك كۆپ سىنىدىڭىز. <xliff:g id="seconds">%1$d</xliff:g> s ساقلاڭ.</string>
+    <string-array name="break_entries">
+        <item>ھەرگىز</item>
+        <item>30 مىنۇتتىن كېيىن</item>
+        <item>45 مىنۇتتىن كېيىن</item>
+        <item>1 سائەتتىن كېيىن</item>
+        <item>1 سائەت 30 مىنۇتتىن كېيىن</item>
+        <item>2 سائەتتىن كېيىن</item>
+    </string-array>
+    <string name="about">ئويۇن ۋاقتى بىر ئەپنىڭ ئېكراندا ئوچۇق تۇرغان ۋاقتىنى ھېسابلايدۇ. باش ئېكران، تەڭشەكلەر ۋە ئېكران ئۆچۈرۈلگەن ۋاقىت ھېسابلانمايدۇ.\n\nدەم ئېلىش ئەسكەرتمىسى ئېكراننىڭ قانچىلىك ئوچۇق تۇرغىنىنى ھېسابلايدۇ. 2 مىنۇت ياكى ئۇزاقراق توختىسىڭىز، قايتا باشتىن سانايدۇ.</string>
+</resources>

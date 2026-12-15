@@ -29,6 +29,18 @@
 #   andr36oid-subsystem.sh stop            # force teardown + restore Android
 
 set -u
+# Only explicit UI scans may reuse a complete catalog snapshot. Native code
+# checks storage/operation locks, source metadata and the completed boot choice.
+# Mount/start callers still run the full resolver and admission checks below.
+case "${1:-}" in scan|scan-prop)
+  if [ -z "${A36_IMAGE:-}" ] && [ -z "${A36_ONCE_ID:-}" ] &&
+     [ -d /dev/__properties__ ] && [ -x /system/bin/andr36oid-direct ] &&
+     timeout -k 1 2 /system/bin/andr36oid-direct catalog-cache check >/dev/null 2>&1; then exit 0; fi ;;
+esac
+# A disappearing live-log reader must not abort restoration or leave the
+# lifetime/storage locks held. A caught handler resets to default on exec, so
+# guest programs retain normal SIGPIPE behavior.
+trap ':' PIPE
 IFS=' ' read -r BROKER_ENTER_UPTIME BROKER_IDLE_SECONDS < /proc/uptime
 umask 022
 
@@ -65,7 +77,10 @@ log() {
   line="${seconds%.*}s $*"
   if [ -n "${KSH_VERSION:-}" ]; then print -r -- "$line" >> "$LOG"
   else printf '%s\n' "$line" >> "$LOG"; fi
-  [ "${LIVE_LOG:-0}" = 1 ] && printf '%s\n' "$line"
+  if [ "${LIVE_LOG:-0}" = 1 ]; then
+    if [ -n "${KSH_VERSION:-}" ]; then print -r -- "$line"
+    else printf '%s\n' "$line"; fi
+  fi
   return 0
 }
 [ "$(id -u)" = 0 ] || { echo "subsystem: must run as root" >&2; exit 1; }
@@ -75,7 +90,8 @@ log() {
 # reuse one image's overlay for another. Keep the extracted-directory fallback
 # for developer use, but an explicit IMAGE always takes precedence over it.
 LOWER="$STATE/lower"; UPPER="$STATE/upper"; WORK="$STATE/work"; LOOPDEV=""
-BOUND=""; DID_HANDOFF=0; SESSION_OWNED=0
+BOUND=""; DID_HANDOFF=0; SESSION_OWNED=0; SESSION_USER_EXIT=0
+DIRECT_EXIT_POWER=
 track_mount() {
   BOUND="$1
 $BOUND"
@@ -90,11 +106,44 @@ forget_mount() {
 }
 bind_mount() { mount -o bind "$1" "$2" && track_mount "$2"; }
 
+release_recorded_session_mounts() {
+  [ -f "$STATE/session.mounts" ] || return 0
+  local b remaining rc=0
+  # Keep the original journal until the whole batch has been reconciled. A
+  # crash merely leaves already-detached paths for the next recovery to ignore.
+  while IFS= read -r b; do
+    [ -n "$b" ] || continue
+    if ! umount "$b" 2>/dev/null; then
+      # Scan only on failure, not once after every successful syscall. Preserve
+      # stacked journal entries: each row removes one layer in newest-first order.
+      if awk -v p="$b" '{gsub(/\\040/," ",$2);gsub(/\\011/,"\t",$2)} $2==p {f=1} END{exit !f}' /proc/mounts; then
+        if umount -l "$b" 2>/dev/null; then
+          [ "${A36_DIRECT_BOOT:-0}" != 1 ] || direct_dirty session_mount_busy
+        else rc=1; log "mount still busy: $b"; fi
+      fi
+    fi
+  done < "$STATE/session.mounts"
+  # One mount-table read and one atomic journal rewrite, rather than two shell
+  # processes and a full mount-table scan per detached path.
+  remaining=$(mktemp "$STATE/.remaining-mounts.XXXXXX") || return 1
+  if ! awk 'FILENAME==ARGV[1] {paths[++n]=$0;next}
+    {gsub(/\\040/," ",$2);gsub(/\\011/,"\t",$2);mounted[$2]=1}
+    END{for(i=1;i<=n;i++)if(mounted[paths[i]])print paths[i]}' \
+      "$STATE/session.mounts" /proc/mounts > "$remaining" ||
+     ! mv -f "$remaining" "$STATE/session.mounts"; then
+    rm -f "$remaining"; return 1
+  fi
+  BOUND=$(cat "$STATE/session.mounts") || return 1
+  [ ! -s "$STATE/session.mounts" ] || rc=1
+  return "$rc"
+}
+
+
 # True if the top mount at a path carries noexec in /proc/mounts. Mount points
 # here are space-free under $ROOT, so a plain field match is safe; the last
 # matching line wins (the topmost mount after a remount,exec,bind).
 mount_is_noexec() {
-  awk -v mp="$1" '$2==mp{o=$4} END{exit (o ~ /(^|,)noexec(,|$)/)?0:1}' /proc/mounts
+  "${GUEST:-/system/bin/andr36oid-guest}" --is-noexec "$1"
 }
 # Wait (at most $1 seconds) until Android has mounted the games card that
 # andr36oid-easyroms resolved. Returns at once when there is no such card.
@@ -115,12 +164,9 @@ wait_games_card_mount() {
 # EINVAL on the 5.10 kernel (it worked on 4.19), so fall back to the guest
 # helper, which issues the plain MS_BIND|MS_REMOUNT syscall.
 remount_exec() {
-  local err
-  err=$(mount -o remount,exec,bind "$1" 2>&1)
-  mount_is_noexec "$1" || return 0
-  "${GUEST:-/system/bin/andr36oid-guest}" --remount-exec "$1" 2>&1 && ! mount_is_noexec "$1" && return 0
-  [ -z "$err" ] || printf '%s\n' "$err"
-  return 1
+  # The native helper checks this mount's flags directly; no scan of the
+  # thousands of temporary hotfix mounts and no redundant remount syscall.
+  "${GUEST:-/system/bin/andr36oid-guest}" --remount-exec "$1"
 }
 detect_image() {
   [ -n "$IMAGE" ] && return 0
@@ -315,6 +361,15 @@ mount_storage() {
   mkdir -p "$ROOT/roms"
   : > "$STATE/roms-map" || return 1
   local n=0 src dst id ready easy
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+    if [ -n "$(getprop sys.andr36oid.easyroms.id)" ]; then src=$(direct_card_path) || return 1
+    else src=/data/media/0; [ -d "$src" ] || return 1; fi
+    bind_mount "$src" "$ROOT/roms" && remount_exec "$ROOT/roms" || return 1
+    ROMS_SOURCE=$src
+    printf '%s\t/roms\n' "$src" > "$STATE/roms-map"
+    log "storage: direct owned $src -> /roms"
+    return 0
+  fi
   ready=$(getprop sys.andr36oid.easyroms.ready)
   id=$(getprop sys.andr36oid.easyroms.id)
   if [ -z "$id" ] && [ "$ready" != 1 ] && [ -e /sys/block/mmcblk0/mmcblk0p7 ]; then
@@ -377,9 +432,72 @@ mount_tools_menu() {
   return 0
 }
 
-provision_darkos() {
-  [ -f "$ROOT/roms.tar" ] || return 0
-  local key stamp
+write_roms_merge_script() {
+  cat > "$ROOT/run/andr36oid-roms-merge" <<'ROMS_MERGE'
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin
+export PATH
+case "${1:-}" in ''|*[!0-9]*) exit 2 ;; esac
+linux_stage=/var/tmp/.andr36oid-roms-stage-$1
+card_stage=/roms/.andr36oid-darkosen-stage-$1
+if [ "${2:-prepare}" = prepare ]; then
+  [ -d /var/tmp ] && [ ! -L /var/tmp ] || exit 1
+  available=$(df -Pk /var/tmp | awk 'NR==2 {print $4}')
+  archive=$(stat -c %s /roms.tar)
+  themes=0
+  [ ! -d /tempthemes ] || themes=$(du -sk /tempthemes | awk '{print $1}')
+  awk -v available="$available" -v archive="$archive" -v themes="$themes" \
+    'BEGIN {exit !(available*1024 >= (archive+themes*1024)*2+67108864)}' || {
+    echo 'Not enough space to prepare game folders.'
+    exit 1
+  }
+  rm -rf -- "$linux_stage" "$card_stage"
+  trap 'rm -rf -- "$linux_stage" "$card_stage"' EXIT HUP INT TERM
+  umask 077
+  mkdir -- "$linux_stage"
+  # Read native files as root: some images ship themes unreadable by media_rw.
+  /usr/bin/tar --no-same-owner --no-same-permissions --warning=no-timestamp \
+    -xf /roms.tar -C "$linux_stage"
+  [ -d "$linux_stage/roms" ] || exit 1
+  if [ -d /tempthemes ]; then
+    rm -rf -- "$linux_stage/roms/themes"
+    mkdir -p -- "$linux_stage/roms/themes"
+    cp -R --no-preserve=mode,ownership /tempthemes/. "$linux_stage/roms/themes/"
+  fi
+  if find "$linux_stage/roms" ! -type d ! -type f -print | grep .; then exit 1; fi
+  # exFAT/sdcardfs cannot restore arbitrary native directory permissions.
+  /usr/bin/tar -C "$linux_stage" --mode=a+rwX -cf "$linux_stage/.card.tar" roms
+  chown -R 1023:1023 "$linux_stage"
+  /usr/bin/setpriv --reuid=1023 --regid=1023 --clear-groups \
+    /bin/sh "$0" "$1" merge
+  exit $?
+fi
+[ "$2" = merge ] || exit 2
+umask 002
+mkdir -- "$card_stage"
+/usr/bin/tar --no-same-owner --no-same-permissions --no-overwrite-dir \
+  --warning=no-timestamp -xf "$linux_stage/.card.tar" -C "$card_stage"
+find "$card_stage/roms" -type d -exec /bin/sh -c '
+  stage=$1; shift
+  for src do
+    [ "$src" = "$stage/roms" ] && continue
+    mkdir -p -- "/roms/${src#"$stage/roms"/}" || exit 1
+  done
+' sh "$card_stage" {} +
+find "$card_stage/roms" -type f -exec /bin/sh -c '
+  stage=$1; shift
+  for src do
+    dst=/roms/${src#"$stage/roms"/}
+    /usr/bin/mv --update=none -T --no-copy -- "$src" "$dst" || exit 1
+  done
+' sh "$card_stage" {} +
+rm -rf -- "$card_stage"
+ROMS_MERGE
+  chmod 0755 "$ROOT/run/andr36oid-roms-merge"
+}
+
+prepare_native_game_paths() {
   # Daijishou's PICO-8 platform scans pico-8 recursively. ES otherwise starts
   # at carts/, missing games placed directly in the shared platform folder.
   if [ -f "$ROOT/etc/emulationstation/es_systems.cfg" ] &&
@@ -389,6 +507,13 @@ provision_darkos() {
       "$ROOT/etc/emulationstation/es_systems.cfg" > "$ROOT/etc/emulationstation/es_systems.cfg.a36" || return 1
     mv "$ROOT/etc/emulationstation/es_systems.cfg.a36" "$ROOT/etc/emulationstation/es_systems.cfg" || return 1
   fi
+}
+
+provision_darkos() {
+  [ -f "$ROOT/roms.tar" ] || return 0
+  prepare_native_game_paths || return 1
+  if [ -z "$IMAGE" ] && command -v provision_container >/dev/null; then provision_container; return $?; fi
+  local key stamp
   # The "already merged" stamp must track the dArkOSen RELEASE, not the image file.
   # IMAGE_ID is cksum(stat of the .img), but the .img lives on a FAT card whose
   # synthesised inode changes on every remount -- so the key, and the whole ~8 min
@@ -427,55 +552,15 @@ provision_darkos() {
   # Best effort - provisioning still runs without it.
   if [ "${SOURCE_TRANSPORT:-file}" != partition ] || [ "${cmd:-}" != setup ]; then
     /system/bin/am start -n org.andr36oid.subsystemsetup/.SubsystemSetupActivity \
-      --activity-single-top >/dev/null 2>&1 || true
+      --activity-single-top </dev/null >/dev/null 2>&1 || true
   fi
-  log "Setting up dArkOSen... merging /roms.tar into $ROMS_SOURCE"
-  "$GUEST" "$ROOT" generic quiet -- /usr/bin/setpriv --reuid=1023 --regid=1023 --clear-groups /bin/sh -c '
-    PATH=/usr/bin:/bin; export PATH
-    umask 002
-    stage=/roms/.andr36oid-darkosen-stage-$1
-    rm -rf -- "$stage" || exit 1
-    mkdir -- "$stage" || exit 1
-    /usr/bin/tar --no-same-owner --no-same-permissions --no-overwrite-dir \
-      --warning=no-timestamp -xvf /roms.tar -C "$stage" || exit 1
-    [ -d "$stage/roms" ] || exit 1
-    if [ -d /tempthemes ]; then
-      echo "Installing default themes..."
-      rm -rf "$stage/roms/themes" || exit 1
-      # The sdcardfs games volume rejects any chmod whose mode is not its synthetic
-      # 0775 (so cp -R, and tar restoring a "." root to its stored 07xx mode, fail
-      # with EPERM). Archive with a NAMED top dir (themes), never ".", so tar
-      # creates it fresh (mkdir 0775, accepted) and chmods every dir to the umask
-      # 0775 - a no-op match - exactly like the roms.tar entries that already work.
-      /usr/bin/tar -C / --transform 's,^tempthemes,themes,' \
-        -cf "$stage/.themes.tar" tempthemes || exit 1
-      /usr/bin/tar --no-same-owner --no-same-permissions \
-        --warning=no-timestamp -xf "$stage/.themes.tar" -C "$stage/roms" || exit 1
-      rm -f "$stage/.themes.tar" || exit 1
-    fi
-    # Create directories first, then rename each completed file without replacing
-    # an existing entry. --no-copy forbids a non-atomic cross-mount fallback.
-    find "$stage/roms" -type d -exec /bin/sh -c '\''
-      stage=$1; shift
-      for src do
-        [ "$src" = "$stage/roms" ] && continue
-        mkdir -p -- "/roms/${src#"$stage/roms"/}" || exit 1
-      done
-    '\'' sh "$stage" {} + || exit 1
-    find "$stage/roms" ! -type d ! -type f -print | grep . && exit 1
-    find "$stage/roms" -type f -exec /bin/sh -c '\''
-      stage=$1; shift
-      for src do
-        dst=/roms/${src#"$stage/roms"/}
-        /usr/bin/mv -n -T --no-copy -- "$src" "$dst" || exit 1
-      done
-    '\'' sh "$stage" {} + || exit 1
-    rm -rf -- "$stage" || exit 1
-  ' sh "$key" || { log "dArkOSen setup failed; it will be retried on the next launch"; return 1; }
-  sync || { log "could not sync dArkOSen setup"; return 1; }
-  (umask 002; : > "$stamp") || { log "cannot record dArkOSen setup completion"; return 1; }
-  sync || { rm -f "$stamp"; log "could not sync dArkOSen setup completion"; return 1; }
-  log "dArkOSen setup complete"
+  log "Setting up game folders from this system..."
+  write_roms_merge_script || return 1
+  "$GUEST" "$ROOT" generic quiet -- /bin/sh /run/andr36oid-roms-merge "$key" || { log "Game folder setup failed; it will be retried on the next launch"; return 1; }
+  sync || { log "could not save game folder setup"; return 1; }
+  (umask 002; : > "$stamp") || { log "cannot record game folder setup completion"; return 1; }
+  sync || { rm -f "$stamp"; log "could not save game folder setup completion"; return 1; }
+  log "Game folder setup is complete"
   setprop sys.andr36oid.subsystem.provisioning "" 2>/dev/null
 }
 
@@ -560,6 +645,9 @@ case "$verb" in
       reboot)
         : > /run/.a36-session-reboot || exit 1 ;;
       *)
+        # Only an explicit guest power request may shut the host down. Audio
+        # safety guards also end sessions, and must always return to Android.
+        printf '%s pid=%s parent=%s\n' "$verb" "$$" "$PPID" > /run/.a36-session-poweroff || exit 1
         : > /run/.a36-session-exit || exit 1 ;;
     esac
     stop_unit emulationstation
@@ -571,7 +659,8 @@ rc=0
 for unit do
   case "$unit" in
     emulationstation|emulationstation.service) unit=emulationstation ;;
-    ogage|ogage.service) unit=ogage ;;
+    # ArkOS names the same controller daemon unit oga_events.
+    ogage|ogage.service|oga_events|oga_events.service) unit=ogage ;;
     *) echo "systemctl: unsupported unit $unit" >&2; rc=4; continue ;;
   esac
   case "$verb" in
@@ -720,6 +809,25 @@ bind_core() {
   track_mount "$ROOT/run" || return 1
   mount -t tmpfs -o mode=1777,nosuid,nodev tmpfs "$ROOT/tmp" || return 1
   track_mount "$ROOT/tmp" || return 1
+  guest_speed_nodes
+}
+
+# /sys is read-only in the guest, Android keeps the clocks. dArkOS ends every game by
+# writing three governors; when that fails EmulationStation takes the game for crashed
+# and counts neither the play nor the time. The guest gets files of its own there.
+guest_speed_nodes() {
+  local n file i=0 sys=${A36_SYSFS:-/sys}
+  mkdir -p -m 0755 "$ROOT/dev/.andr36oid-speed" || return 0
+  for n in devices/system/cpu/cpufreq/policy0/scaling_governor \
+      devices/platform/ff400000.gpu/devfreq/ff400000.gpu/governor \
+      devices/platform/dmc/devfreq/dmc/governor; do
+    i=$((i + 1)); file=$ROOT/dev/.andr36oid-speed/$i
+    [ -f "$ROOT/sys/$n" ] || continue
+    if ! { cat "$sys/$n" > "$file" && chmod 0666 "$file" && bind_mount "$file" "$ROOT/sys/$n"; } 2>/dev/null; then
+      log "speed setting $n stays read-only in the guest"
+    fi
+  done
+  return 0
 }
 
 # Kill everything running inside the subsystem (EmulationStation and whatever it
@@ -738,6 +846,16 @@ kill_subsystem() {
     log "guest processes did not exit: ${survivors:-no process details}"
     return 1
   fi
+}
+
+# Called with the broker's storage/operation locks held, before guest userspace
+# starts or once the runner and all guest processes have stopped.
+settle_session_gamelists() {
+  [ "${OPERATION_LOCKED:-0}" = 1 ] && [ -s "$STATE/roms-map" ] && mounted_at "$ROOT" || return 0
+  local helper=${DIRECT_HELPER:-/system/bin/andr36oid-direct}
+  [ -x "$helper" ] || return 0
+  timeout -k 1 8 "$helper" gamelist-settle "$STATE" "$CONTROL" "$ROOT" "$1" ||
+    log "game list and collection settle deferred"
 }
 
 # --- teardown (idempotent) ----------------------------------------------------
@@ -784,6 +902,7 @@ run_session_worker() {
 }
 stop_session_workers() {
   local role pid stamp boot extra survivors failed=0
+  stop_direct_network || failed=1
   for role in runner console; do
     [ -f "$STATE/session.$role" ] || continue
     if ! read -r pid stamp boot extra < "$STATE/session.$role" || [ -n "$extra" ]; then
@@ -802,23 +921,25 @@ stop_session_workers() {
   return "$failed"
 }
 
-# Explicit ctl.stop zygote skips init's onrestart netd/wificond commands. Bare
-# `start` does nothing to an already-running daemon: netd would retain the old
-# system_server's netIds/routes while the new ConnectivityService reuses them.
-# Reset all Android Wi-Fi owners before starting the new framework, including
-# supplicant/HAL interface state. DHCP/IpClient is recreated by system_server;
-# supplicant is disabled/oneshot and must be started on demand by that framework.
-# A successful reset is journaled so repeated recovery cannot drop live Wi-Fi.
+# New ConnectivityService instances reuse netIds, so reset netd's bookkeeping.
+# Runtime fullscreen sessions may keep Android's own healthy Wi-Fi services.
+# A cold direct boot must retire its native supplicant before the framework's
+# HAL resets the adapter; adopting its old driver fds can strand association.
 restore_android_network() {
   [ ! -f "$STATE/session.network-restored" ] || return 0
-  local service state
-  for service in wpa_supplicant vendor.wifi_hal_legacy wificond netd; do
+  local service state services keep_link=0
+  if [ "${A36_DIRECT_BOOT:-0}" != 1 ] &&
+     [ "$(cat /sys/class/net/wlan0/carrier 2>/dev/null)" = 1 ] &&
+     ip -4 addr show dev wlan0 | grep -q 'inet '; then keep_link=1; fi
+  services='wpa_supplicant vendor.wifi_hal_legacy wificond netd'
+  [ "$keep_link" != 1 ] || services=netd
+  if [ "$keep_link" = 1 ] && [ -x "${BG_INIT:-/system/bin/andr36oid-container-init.sh}" ]; then
+    timeout -k 1 2 /system/bin/sh "${BG_INIT:-/system/bin/andr36oid-container-init.sh}" net-save >/dev/null 2>&1 || :
+  fi
+  for service in $services; do
     state=$(getprop "init.svc.$service")
     if [ -z "$state" ]; then
-      case "$service" in
-        netd|wificond) log "missing required network service: $service"; return 1 ;;
-        *) continue ;;
-      esac
+      case "$service" in netd|wificond) log "missing required network service: $service"; return 1;; *) continue;; esac
     fi
     setprop ctl.stop "$service" 2>/dev/null || return 1
     wait_service_stopped "$service" || return 1
@@ -826,17 +947,23 @@ restore_android_network() {
   for service in netd wificond vendor.wifi_hal_legacy; do
     state=$(getprop "init.svc.$service")
     [ -n "$state" ] || continue
+    [ "$state" != running ] || continue
     setprop ctl.start "$service" 2>/dev/null || return 1
     wait_service_running "$service" || return 1
   done
+  # netd Init flushes all non-local policy rules. Repair our guests now, without
+  # waiting for system_server or boot_completed; the manager also retries.
+  if [ -x "${BG_INIT:-/system/bin/andr36oid-container-init.sh}" ]; then
+    timeout -k 1 4 /system/bin/sh "${BG_INIT:-/system/bin/andr36oid-container-init.sh}" net-refresh >/dev/null 2>&1 || :
+  fi
   : > "$STATE/session.network-restored" || return 1
-  log "network: reset Android netd/Wi-Fi owners; framework will restore saved connection and DHCP"
+  log "network: reset netd; retained Wi-Fi link=$keep_link; background routing reconciled"
 }
 
 enable_hardware_master() {
-  # 235 maps to attenuation 20, the R36S headphone default. tinymix's
-  # boolean controls take numeric values, and the broker runs on Android.
-  if /system/bin/tinymix -D 0 "Master Playback Volume" 235 >/dev/null 2>&1; then
+  # Direct boot has no Android stream to seed. 235 is its existing default.
+  local level=${1:-235}
+  if /system/bin/tinymix -D 0 "Master Playback Volume" "$level" >/dev/null 2>&1; then
     # Record intent before enabling, so interrupted sessions are recoverable.
     if : > "$STATE/session.hw-master"; then
       if /system/bin/tinymix -D 0 "Playback Hardware Master Switch" 1 >/dev/null 2>&1; then
@@ -872,14 +999,57 @@ audio_route_target() {
   esac
 }
 audio_route_once() {
-  local target current
+  local target current volume
   target=$(audio_route_target) || return 1
+  if [ -s "$STATE/levels.music.seed" ]; then
+    volume=$(tinymix -D 0 -v "Master Playback Volume" 2>/dev/null) || return 1
+    [ "$volume" != '0 0' ] || target=OFF
+  fi
   current=$(tinymix -D 0 -v "Playback Path" 2>/dev/null) || return 1
   if [ "$current" != "$target" ]; then
     tinymix -D 0 "Playback Path" "$target" >/dev/null 2>&1 || return 1
   fi
   current=$(tinymix -D 0 -v "Playback Path" 2>/dev/null) || return 1
   [ "$current" = "$target" ]
+}
+
+seed_guest_music() {
+  local level max ceiling spk hp force route base raw
+  if [ ! -s "$STATE/levels.music.plan" ]; then
+    enable_hardware_master
+    return
+  fi
+  read -r level max ceiling spk hp force < "$STATE/levels.music.plan" || return 1
+  route=$(audio_route_target) || return 1
+  base=$spk
+  if [ "$route" != SPK ]; then
+    base=$hp
+    [ "$level" -le "$ceiling" ] || level=$ceiling
+  fi
+  raw=$(/system/bin/andr36oid-pmn-guard --codec-level "$level" "$max" "$base" "$route") || return 1
+  tinymix -D 0 "Playback Path" OFF >/dev/null 2>&1 || return 1
+  enable_hardware_master "$raw"
+  [ "$(tinymix -D 0 -v "Master Playback Volume")" = "$raw $raw" ] || return 1
+  case "$(tinymix -D 0 -v "Playback Hardware Master Switch")" in
+    On|1) ;;
+    *) return 1 ;;
+  esac
+  printf '%s %s %s %s\n' "$raw" "$max" "$base" "$route" > "$STATE/levels.music.seed" || return 1
+  log "levels: guest music index=$level/$max codec=$raw route=$route"
+}
+
+capture_guest_levels() {
+  local seed max base route raw right music
+  [ -s "$STATE/levels.music.seed" ] || return 0
+  read -r seed max base route < "$STATE/levels.music.seed" || return 1
+  raw=$(tinymix -D 0 -v "Master Playback Volume") || return 1
+  read -r raw right <<EOF
+$raw
+EOF
+  [ "$raw" = "$right" ] || return 1
+  [ "$raw" != "$seed" ] || return 0
+  music=$(/system/bin/andr36oid-pmn-guard --music-index "$raw" "$max" "$base" "$route") || return 1
+  printf '%s\n' "$music" > "$STATE/levels.music.return"
 }
 audio_route_owned() {
   [ "$(cat "$STATE/audio-route.owner" 2>/dev/null)" = "$owner" ] &&
@@ -921,8 +1091,7 @@ start_audio_route_guard() {
       sleep 0.1
     done
     audio_route_owned || exit 1
-    enable_hardware_master
-    if ! audio_route_once; then : > "$STATE/audio-route.failed"; exit 1; fi
+    if ! seed_guest_music || ! audio_route_once; then : > "$STATE/audio-route.failed"; exit 1; fi
     audio_route_owned || exit 1
     printf '%s\n' "$identity" > "$STATE/audio-route.ready" || exit 1
     tries=0
@@ -933,6 +1102,7 @@ start_audio_route_guard() {
       if [ "$tries" -ge 3 ]; then
         log "audio route enforcement failed; ending session"
         : > "$STATE/audio-route.failed"
+        : > "$ROOT/run/.a36-session-failed"
         : > "$ROOT/run/.a36-session-exit"
         kill_subsystem_payload
         exit 1
@@ -968,6 +1138,11 @@ prepare_retroarch_sync() {
   rm -f "$STATE/retroarch-sync-dir"
   [ "$(getprop persist.andr36oid.subsystem_autosync)" != 0 ] || return 0
   [ "$(getprop persist.andr36oid.sync.retroarch)" = 1 ] || return 0
+  if valid_id "${FAMILY:-}"; then
+    local descriptor
+    descriptor=$(container_descriptor "$FAMILY") || return 0
+    [ "$(field "$descriptor" retroarch_sync)" = 1 ] || return 0
+  fi
   local dir="$ROOT/home/ark/.config/retroarch" file tmp
   [ -d "$dir" ] && [ "$(readlink -f "$dir")" = "$dir" ] || return 0
   if [ "${MOUNTED:-0}" = 1 ]; then
@@ -1001,7 +1176,7 @@ cpu_transition_begin() {
   local governor boot saved phase node="${A36_CPU_GOVERNOR:-/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor}"
   [ "$HANDOFF" = 1 ] || return 0
   [ "$(getprop ro.boot.andr36oid_boot_boost)" != 0 ] || return 0
-  IFS= read -r boot < /proc/sys/kernel/random/boot_id || return 0
+  boot=$(cat /proc/sys/kernel/random/boot_id) || return 0
   if { IFS=' ' read -r saved phase < "$STATE/session.cpu"; } 2>/dev/null && [ "$saved" = "$boot" ]; then
     :
   else
@@ -1024,7 +1199,7 @@ cpu_transition_begin() {
 cpu_transition_end() {
   local saved governor boot current node="${A36_CPU_GOVERNOR:-/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor}"
   [ -f "$STATE/session.cpu-boost" ] || return 0
-  IFS= read -r boot < /proc/sys/kernel/random/boot_id || return 0
+  boot=$(cat /proc/sys/kernel/random/boot_id) || return 0
   if ! { IFS=' ' read -r saved governor < "$STATE/session.cpu"; } 2>/dev/null; then
     log "cpu: original governor journal unreadable; retaining transition ownership"; return 1
   fi
@@ -1061,16 +1236,28 @@ begin_android_power_return() {
   cpu_transition_begin return
   local now
   now=$(session_uptime_seconds)
+  power_return_limit=$((now+120))
   power_deadline=$((now+75))
   # Convert the existing lock in place. The kernel timer also protects an
   # interrupted restore and expires independently if recovery itself dies.
-  if { printf 'andr36oid-subsystem 90000000000\n' > "${A36_POWER_DIR:-/sys/power}/wake_lock"; } 2>/dev/null; then
+  if { printf 'andr36oid-subsystem 135000000000\n' > "${A36_POWER_DIR:-/sys/power}/wake_lock"; } 2>/dev/null; then
     power_timed=1
   else
     log "teardown: could not arm the session wake lock timeout"
   fi
-  printf '%s\n' "$((now+90))" > "$STATE/session.lock/power-return-deadline" ||
+  printf '%s\n' "$((now+135))" > "$STATE/session.lock/power-return-deadline" ||
     log "teardown: could not journal the Android power return deadline"
+}
+
+
+arm_android_framework_return() {
+  local now
+  now=$(session_uptime_seconds)
+  # Storage/display teardown has its own bounded budget. Give the actual
+  # framework boot 75 seconds, capped by a 120-second total return budget.
+  power_deadline=$((now+75))
+  [ "$power_deadline" -le "$power_return_limit" ] || power_deadline=$power_return_limit
+  log "teardown: framework readiness deadline=$power_deadline total_limit=$power_return_limit"
 }
 
 android_power_return_in_progress() {
@@ -1079,7 +1266,7 @@ android_power_return_in_progress() {
   case "$deadline" in ''|*[!0-9]*) return 1 ;; esac
   [ "${#deadline}" -le 12 ] || return 1
   now=$(session_uptime_seconds)
-  [ "$deadline" -gt "$now" ] && [ "$deadline" -le "$((now+90))" ]
+  [ "$deadline" -gt "$now" ] && [ "$deadline" -le "$((now+135))" ]
 }
 
 finish_android_power_return() {
@@ -1090,7 +1277,14 @@ finish_android_power_return() {
     # Binder is published before systemReady(). Ask the live service for its
     # own boot phase, which also updates power policy and user activity.
     while [ "$(session_uptime_seconds)" -lt "$power_deadline" ]; do
+      # Never ask the power service before the window manager has ended the
+      # boot animation (service.bootanim.exit goes back to 1, after
+      # systemReady). A dump that lands while system_server is still in
+      # startBootstrapServices holds the power lock and waits for the activity
+      # manager, whose holder waits for the power lock: system_server hangs
+      # until its watchdog kills it, about 95 s (R36 Ultra, 2026-12-03).
       if [ "$(getprop init.svc.zygote)" = running ] &&
+         [ "$(getprop service.bootanim.exit)" = 1 ] &&
          dump=$(timeout -k 1 2 dumpsys -t 1 power 2>/dev/null) &&
          printf '%s\n' "$dump" | awk '
            /^ *mSystemReady=true$/ {ready=1}
@@ -1120,11 +1314,18 @@ restore_android() {
     log "teardown: hardware restore already complete; finishing journal only"
     return 0
   fi
-  local codec_unsafe=0 power_deadline=0 power_timed=0 framework_started=0 network_ready=0 network_failed=0
+  local levels_left codec_unsafe=0 power_deadline=0 power_timed=0 framework_started=0 power_return_limit=0 network_ready=0 network_failed=0
+  local settle_pending=0 network_pending=0
   PARKED_STAGE=0
   case "$(getprop sys.powerctl)" in reboot|reboot,*|shutdown|shutdown,*) FORCE_SHUTDOWN=1;; esac
   if [ "${FORCE_SHUTDOWN:-0}" = 1 ]; then DID_HANDOFF=0; FORCE_UNSTAGE=1; fi
   [ "$DID_HANDOFF" != 1 ] || begin_android_power_return
+  if [ "$DID_HANDOFF" = 1 ] && [ ! -f "$STATE/levels.sampled" ]; then
+    levels_capture_brightness || log "levels: could not read guest brightness"
+    if [ -s "$STATE/levels.brightness.return" ]; then
+      awk '{print $1, $2}' "$STATE/levels.brightness.return" > "$STATE/session.live-brightness"
+    fi
+  fi
   [ "$DID_HANDOFF" != 1 ] || start_return_splash
   # Stop live backlight repair before teardown starts restoring Android's state.
   rm -f "$ROOT/run/.a36-handoff"
@@ -1138,6 +1339,17 @@ restore_android() {
   stop_session_workers || { CLEANUP_FAILED=1; codec_unsafe=1; }
   phase return-guest kill_subsystem || { CLEANUP_FAILED=1; codec_unsafe=1; }
   log "teardown: guest root checked"
+  if [ "$CLEANUP_FAILED" = 0 ]; then
+    if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+      phase return-gamelists settle_session_gamelists return
+    else
+      settle_pending=1
+    fi
+  fi
+  if [ "$DID_HANDOFF" = 1 ] && [ "$codec_unsafe" = 0 ] && [ ! -f "$STATE/levels.sampled" ]; then
+    capture_guest_levels || log "levels: could not read guest music level"
+    : > "$STATE/levels.sampled"
+  fi
   # The native parent normally reclaims these. Its durable ownership journal
   # also covers SIGKILL/guardian recovery; never detach by loop number alone.
   if [ -f "$STATE/session.guest-loops" ]; then
@@ -1147,7 +1359,16 @@ restore_android() {
     log "teardown: guest loop cleanup checked"
   fi
   if [ "$DID_HANDOFF" = 1 ] && [ "$codec_unsafe" = 0 ] && [ "$CLEANUP_FAILED" = 0 ]; then
-    if phase return-network restore_android_network; then network_ready=1; else network_failed=1; fi
+    if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+      if phase return-network restore_android_network; then network_ready=1; else network_failed=1; fi
+    else
+      network_pending=1
+    fi
+  fi
+  if [ -f "$STATE/session.gamma" ] && grep -qx pending "$STATE/session.handoff" 2>/dev/null; then
+    # Admission failed before a guest could change gamma. Do not retry the
+    # failed DRM acquisition during Android rollback just to replay a snapshot.
+    rm -f "$STATE/session.gamma" || CLEANUP_FAILED=1
   fi
   if [ "$CLEANUP_FAILED" = 0 ] && [ "$DID_HANDOFF" = 1 ] && [ -f "$STATE/session.gamma" ]; then
     # Recovery can run after Android has reacquired DRM. Re-establish exclusive
@@ -1161,7 +1382,6 @@ restore_android() {
     finish_return_splash
     show_splash return || :
   fi
-  [ "$network_failed" = 0 ] || CLEANUP_FAILED=1
   if [ "$DID_HANDOFF" = 1 ]; then
     # Bring the display back before potentially slow mount/loop cleanup and
     # framework startup. bootanimation waits for SF's Binder service itself.
@@ -1174,13 +1394,16 @@ restore_android() {
     local up
     up=$(cut -d. -f1 /proc/uptime 2>/dev/null)
     case "$up" in ''|*[!0-9]*) ;; *) setprop sys.andr36oid.subsystem.returning "$up" 2>/dev/null ;; esac
-    # Optional attended SPEED2 experiment. Only this return animation can skip
-    # mandatory outro frames after WMS requests exit; normal boot stays intact.
-    if [ "$(getprop persist.andr36oid.subsystem.fast_return)" = 1 ]; then
-      setprop sys.andr36oid.subsystem.return_animation 1 2>/dev/null
-    else setprop sys.andr36oid.subsystem.return_animation 0 2>/dev/null; fi
+    # The return cover ends as soon as WMS has drawn Android. Never add the
+    # cold-boot artwork's mandatory outro or pause to a framework restart.
+    setprop sys.andr36oid.subsystem.return_animation 1 2>/dev/null
     setprop ctl.start "$HWC" 2>/dev/null || CLEANUP_FAILED=1
-    sleep 1
+    # Wait only until init has actually started the compositor helper. A fixed
+    # one-second pause delayed every return even when HWC was already running.
+    local hwc_tries=0
+    while [ "$(getprop "init.svc.$HWC")" != running ] && [ "$hwc_tries" -lt 20 ]; do
+      sleep 0.05; hwc_tries=$((hwc_tries+1))
+    done
     if [ "$sf_state" != running ]; then
       setprop service.bootanim.exit 0 2>/dev/null || CLEANUP_FAILED=1
     fi
@@ -1194,6 +1417,55 @@ restore_android() {
     # bootFinished too. A repeated recovery with live SF must not clear that
     # exit request and cover an already restored Android with a new animation.
   fi
+  # SurfaceFlinger and the return animation can initialize while netd is reset
+  # and the quiet guest's lists are merged. Keep the storage locks until the
+  # bounded merge finishes. Neither card unmount nor zygote can start earlier.
+  local settle_pid=
+  if [ "$settle_pending" = 1 ]; then
+    if [ "$network_pending" = 1 ]; then
+      phase return-gamelists settle_session_gamelists return &
+      settle_pid=$!
+    else
+      phase return-gamelists settle_session_gamelists return
+    fi
+  fi
+  if [ "$network_pending" = 1 ]; then
+    if phase return-network restore_android_network; then network_ready=1; else network_failed=1; fi
+  fi
+  [ -z "$settle_pid" ] || wait "$settle_pid"
+  [ "$network_failed" = 0 ] || CLEANUP_FAILED=1
+  prepare_retroarch_sync
+  # A framework restart resets vold's volumes. Release card-backed resident
+  # mounts before that reset; the ordinary post-return job rebuilds the cache.
+  if [ "$DID_HANDOFF" != 1 ] && [ "$CLEANUP_FAILED" = 0 ] && command -v prestage_park >/dev/null && prestage_park; then
+    :
+  else
+  phase return-mounts release_recorded_session_mounts || CLEANUP_FAILED=1
+  phase return-rootfs-loop release_session_loop || { CLEANUP_FAILED=1; log "could not release owned session loop"; }
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+    [ "${FORCE_SHUTDOWN:-0}" = 1 ] || direct_open_android
+    direct_release_card || { CLEANUP_FAILED=1; direct_dirty games_volume_release; }
+  fi
+  [ "$CLEANUP_FAILED" != 0 ] || prestage_forget || CLEANUP_FAILED=1
+
+  fi
+
+  if [ "$CLEANUP_FAILED" = 0 ] && [ -n "$RA_SYNC_DIR" ]; then
+    printf '%s\n' "$RA_SYNC_DIR" > "$STATE/retroarch-sync-dir.tmp" &&
+      mv -f "$STATE/retroarch-sync-dir.tmp" "$STATE/retroarch-sync-dir"
+  fi
+  # vold must be able to finish reset before Android's power service is ready.
+  # All payloads, codec ownership and card mounts have been released here. Keep
+  # the operation/session locks until final bookkeeping so no new launch races it.
+  if [ "$DID_HANDOFF" = 1 ] && [ "$CLEANUP_FAILED" = 0 ]; then
+    if setprop sys.andr36oid.subsystem.session ended; then
+      log "teardown: guest storage released before Android framework restart"
+      # A clean stop/start skips init's zygote=restarting crash trigger.
+      # Arm the same delayed check for unmountable volumes on zygote=running.
+      setprop sys.andr36oid.cardremount_pending 1 2>/dev/null ||
+        log "teardown: could not schedule the card remount check"
+    else CLEANUP_FAILED=1; fi
+  fi
   if [ "$DID_HANDOFF" = 1 ]; then
     # handoff() stopped joyMouse alongside the framework, but the bare `start`
     # below only revives netd/surfaceflinger/zygote/zygote_secondary. joyMouse is
@@ -1204,7 +1476,18 @@ restore_android() {
     setprop ctl.start joyMouse 2>/dev/null || CLEANUP_FAILED=1
     if [ "$codec_unsafe" = 0 ] && [ "$CLEANUP_FAILED" = 0 ] && [ ! -f "$STATE/session.mixer" ]; then
       if [ "$network_ready" = 1 ]; then
-        if phase return-framework-start start 2>/dev/null; then framework_started=1; else CLEANUP_FAILED=1; fi
+        if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then direct_open_android || CLEANUP_FAILED=1; fi
+        # The power poll waits for this to come back to 1 (performEnableScreen).
+        setprop service.bootanim.exit 0 2>/dev/null
+        if [ "${A36_DIRECT_BOOT:-0}" != 1 ] &&
+           ! phase return-display-ready wait_android_display &&
+           ! phase return-display-recovery recover_android_display; then
+          log "Android display did not respond after restart; retaining recovery journal"
+          CLEANUP_FAILED=1
+        elif phase return-framework-start start 2>/dev/null; then
+          framework_started=1
+          arm_android_framework_return
+        else CLEANUP_FAILED=1; fi
       else
         CLEANUP_FAILED=1
         log "network reset failed; retaining journal and withholding framework restart until recovery"
@@ -1215,40 +1498,19 @@ restore_android() {
       log "display recovery requested; audio/framework restart withheld until cleanup succeeds"
     fi
   fi
-  prepare_retroarch_sync
-  if [ "$CLEANUP_FAILED" = 0 ] && command -v prestage_park >/dev/null && prestage_park; then
-    :
-  else
-  local b tries
-  # Newest first. Atomic journal replacement preserves this reader's inode.
-  if [ -f "$STATE/session.mounts" ]; then
-    BOUND=$(cat "$STATE/session.mounts")
-    while IFS= read -r b; do
-      [ -n "$b" ] || continue
-      if ! umount "$b" 2>/dev/null; then
-        # Still listed? A frozen or exiting payload (e.g. ogage holding an open
-        # fd under darkfull/dev) can pin it. Detach lazily so the return to
-        # Android is immediate; the kernel frees it once the last fd closes.
-        # This replaces a 3x1s retry that added seconds of black screen per mount.
-        if awk -v p="$b" '{gsub(/\\040/," ",$2); gsub(/\\011/,"\t",$2)} $2==p {f=1} END {exit !f}' /proc/mounts; then
-          umount -l "$b" 2>/dev/null || { CLEANUP_FAILED=1; log "mount still busy: $b"; }
-        fi
-      fi
-      if ! awk -v p="$b" '{gsub(/\\040/," ",$2); gsub(/\\011/,"\t",$2)} $2==p {f=1} END {exit !f}' /proc/mounts; then
-        forget_mount "$b" || CLEANUP_FAILED=1
-      fi
-    done < "$STATE/session.mounts"
-  fi
-  release_session_loop || { CLEANUP_FAILED=1; log "could not release owned session loop"; }
-
-  fi
-
-  if [ "$CLEANUP_FAILED" = 0 ] && [ -n "$RA_SYNC_DIR" ]; then
-    printf '%s\n' "$RA_SYNC_DIR" > "$STATE/retroarch-sync-dir.tmp" &&
-      mv -f "$STATE/retroarch-sync-dir.tmp" "$STATE/retroarch-sync-dir"
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ] && [ "${FORCE_SHUTDOWN:-0}" != 1 ]; then
+    direct_open_android
+    [ "$CLEANUP_FAILED" = 0 ] || direct_dirty session_cleanup
   fi
   if [ "$DID_HANDOFF" = 1 ]; then
-    finish_android_power_return
+    phase return-power-ready finish_android_power_return
+    if [ "$framework_started" = 1 ]; then
+      # Android answers slowly right after its start (R36XX: 10 s were not enough)
+      levels_left=$((power_return_limit + 10 - $(session_uptime_seconds)))
+      [ "$levels_left" -le 30 ] || levels_left=30
+      [ "$levels_left" -ge 10 ] || levels_left=10
+      levels_wait_apply "$levels_left" || log "levels: Android level update timed out"
+    fi
     cpu_transition_finish_return
     setprop sys.andr36oid.subsystem.return_animation 0 2>/dev/null
   else
@@ -1283,18 +1545,19 @@ recover_session_locked() {
   if [ "$(cat "$STATE/session.lock/boot_id" 2>/dev/null)" != "$(cat /proc/sys/kernel/random/boot_id)" ]; then
     # /data survives reboot, mounts and PIDs do not. Never detach a loop or kill
     # a recycled PID from a previous boot based on its old metadata.
-    if ! rm -f "$STATE/session.guest-loops" "$STATE/session.guest-loops.tmp" "$STATE/session.mixer" "$STATE/session.gamma" "$STATE/session.brightness" "$STATE/session.network-restored" "$STATE/session.runner" "$STATE/session.runner.tmp" "$STATE/session.console" "$STATE/session.console.tmp" "$STATE/session.handoff" "$STATE/session.fifo" "$STATE/session.hw-master" "$MUTE_PIDFILE" "$STATE/mute-guard.owner" "$STATE/audio-route.owner" "$STATE/audio-route.pid" "$STATE/audio-route.pid.tmp" "$STATE/audio-route.ready" "$STATE/audio-route.failed" "$STATE/session.lock/pid" "$STATE/session.lock/boot_id" "$STATE/session.lock/start_time" "$STATE/session.lock/power-return-deadline" ||
+    if ! rm -f "$STATE/session.guest-loops" "$STATE/session.guest-loops.tmp" "$STATE/session.mixer" "$STATE/session.gamma" "$STATE/session.brightness" "$STATE/session.network-restored" "$STATE/session.runner" "$STATE/session.runner.tmp" "$STATE/session.console" "$STATE/session.console.tmp" "$STATE/session.direct-network" "$STATE/session.direct-network.tmp" "$STATE/session.handoff" "$STATE/session.fifo" "$STATE/session.hw-master" "$MUTE_PIDFILE" "$STATE/mute-guard.owner" "$STATE/audio-route.owner" "$STATE/audio-route.pid" "$STATE/audio-route.pid.tmp" "$STATE/audio-route.ready" "$STATE/audio-route.failed" "$STATE/session.lock/pid" "$STATE/session.lock/boot_id" "$STATE/session.lock/start_time" "$STATE/session.lock/power-return-deadline" ||
        ! rmdir "$STATE/session.lock" 2>/dev/null; then
       setprop sys.andr36oid.subsystem.session cleanup_failed 2>/dev/null
       return 1
     fi
     rm -f "$STATE/session.loop" "$STATE/session.mounts" "$STATE/prestage.ready" "$STATE/prestage.boot" "$STATE/session.restore-complete" "$STATE/session.cpu" "$STATE/session.cpu.tmp" "$STATE/session.cpu-boost"
+    levels_reset
     setprop sys.andr36oid.subsystem.session ended 2>/dev/null
     return 0
   fi
   log "teardown: recovering journal for broker $(cat "$STATE/session.lock/pid" 2>/dev/null)"
   SESSION_OWNED=1
-  [ -f "$STATE/session.handoff" ] && DID_HANDOFF=1
+  [ -f "$STATE/session.handoff" ] && { DID_HANDOFF=1; ATTEMPT_HANDED_OFF=1; }
   LOOPDEV=$(awk '{print $1; exit}' "$STATE/session.loop" 2>/dev/null)
   STAGE_COMPLETE=0
   restore_android
@@ -1303,7 +1566,7 @@ recover_session_locked() {
     rm -f "$STATE/session.loop" "$STATE/session.mounts"
   fi
   if [ "$CLEANUP_FAILED" = 0 ]; then
-    if ! rm -f "$STATE/session.network-restored" "$STATE/session.runner" "$STATE/session.runner.tmp" "$STATE/session.console" "$STATE/session.console.tmp" "$STATE/session.handoff" "$STATE/session.fifo" "$STATE/session.lock/pid" "$STATE/session.lock/boot_id" "$STATE/session.lock/start_time" "$STATE/session.lock/power-return-deadline" ||
+    if ! rm -f "$STATE/session.network-restored" "$STATE/session.runner" "$STATE/session.runner.tmp" "$STATE/session.console" "$STATE/session.console.tmp" "$STATE/session.direct-network" "$STATE/session.direct-network.tmp" "$STATE/session.handoff" "$STATE/session.fifo" "$STATE/session.lock/pid" "$STATE/session.lock/boot_id" "$STATE/session.lock/start_time" "$STATE/session.lock/power-return-deadline" ||
        ! rmdir "$STATE/session.lock" 2>/dev/null; then CLEANUP_FAILED=1; fi
   fi
   if [ "$CLEANUP_FAILED" = 0 ]; then
@@ -1395,6 +1658,15 @@ history_archive() {
 
 history_begin() {
   ROTATE_LOGS=0; HISTORY_RECORD=0
+  local helper=${DIRECT_HELPER:-/system/bin/andr36oid-direct}
+  if [ -x "$helper" ]; then
+    if HISTORY_START=$(timeout -k 1 2 "$helper" history-begin "$STATE" 2>/dev/null); then
+      ROTATE_LOGS=1; HISTORY_RECORD=1
+    else
+      log 'history snapshot unavailable; preserving active logs in append mode'
+    fi
+    return 0
+  fi
   if history_archive 2>/dev/null; then
     ROTATE_LOGS=1
     HISTORY_START=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
@@ -1435,10 +1707,42 @@ start_live_log() {
   LIVE_LOG=1
 }
 
+direct_complete_power_request() {
+  local request=$1
+  case "$request" in shutdown|reboot) :;; *) return 0;; esac
+  rm -f "$STATE/direct.power"
+  if [ "$CLEANUP_FAILED" = 0 ] && setprop sys.powerctl "$request"; then return 0; fi
+  # An explicit choice does not authorize a dark console if cleanup or init's
+  # final request failed. Keep the journal for repair and open Android anyway.
+  FORCE_SHUTDOWN=0
+  DIRECT_EXIT_POWER=
+  direct_dirty session_cleanup
+  boot_exit_destination android
+  # restore_android already tried this via stop_session_workers, even on a
+  # Power off path. Retry failures before releasing the framework gate so it
+  # cannot adopt the direct worker's supplicant/DHCP handles.
+  stop_direct_network || log 'power return: native Wi-Fi cleanup incomplete'
+  restore_android_network || log 'power return: Android network reset incomplete'
+  start_return_splash || :
+  direct_open_android
+  # Amend the same attempt, after opening Android, rather than leaving its
+  # earlier planned Power off destination in What happened.
+  attempt_call note cleanup_incomplete
+  attempt_call end completed android fallback boot.log
+}
+
 finish_session() {
   local rc="$1"
   trap - EXIT INT TERM HUP
-  command -v boot_autostart_end >/dev/null && boot_autostart_end
+  local direct_power=
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+    # A stale file or failed menu must never turn a recovery into power-off.
+    # Only this live broker's explicit confirmed action authorizes it.
+    direct_power=${DIRECT_EXIT_POWER:-}
+    case "$direct_power" in shutdown|reboot) FORCE_SHUTDOWN=1 ;; *) direct_power= ;; esac
+  fi
+  attempt_finish "$rc"
+  command -v boot_autostart_end >/dev/null && boot_autostart_end "$rc"
   setprop sys.andr36oid.subsystem.provisioning "" 2>/dev/null
   restore_android
   if [ "$CLEANUP_FAILED" = 0 ]; then : > "$STATE/session.restore-complete"; fi
@@ -1480,12 +1784,13 @@ finish_session() {
   # am waits for an ordered receiver. Bound this cosmetic Settings refresh so
   # it cannot retain a completed session while Android is busy drawing home.
   phase return-settings update_settings_entry org.andr36oid.syncsettings
+  [ "${BOOT_WARNING_CLEARED:-0}" != 1 ] || boot_notify_state || :
   log "teardown: settings refresh submitted"
   if [ "$CLEANUP_FAILED" = 0 ] && [ "${PARKED_STAGE:-0}" != 1 ]; then
     rm -f "$STATE/session.loop" "$STATE/session.mounts"
   fi
   if [ "$CLEANUP_FAILED" = 0 ]; then
-    if ! rm -f "$STATE/session.network-restored" "$STATE/session.runner" "$STATE/session.runner.tmp" "$STATE/session.console" "$STATE/session.console.tmp" "$STATE/session.handoff" "$STATE/session.fifo" "$STATE/session.lock/pid" "$STATE/session.lock/boot_id" "$STATE/session.lock/start_time" "$STATE/session.lock/power-return-deadline" ||
+    if ! rm -f "$STATE/session.network-restored" "$STATE/session.runner" "$STATE/session.runner.tmp" "$STATE/session.console" "$STATE/session.console.tmp" "$STATE/session.direct-network" "$STATE/session.direct-network.tmp" "$STATE/session.handoff" "$STATE/session.fifo" "$STATE/session.lock/pid" "$STATE/session.lock/boot_id" "$STATE/session.lock/start_time" "$STATE/session.lock/power-return-deadline" ||
        ! rmdir "$STATE/session.lock" 2>/dev/null; then log "teardown: retained lock entries: $(ls -A "$STATE/session.lock" 2>/dev/null)"; CLEANUP_FAILED=1; rc=1; fi
   fi
   if [ "$CLEANUP_FAILED" = 0 ]; then
@@ -1498,6 +1803,8 @@ finish_session() {
   history_finish "$rc" 2>/dev/null || :
   operation_done "$rc"
   release_operation
+  container_session_release
+  [ -z "$direct_power" ] || direct_complete_power_request "$direct_power"
   exit "$rc"
 }
 
@@ -1527,7 +1834,14 @@ scanout_splash_enabled() {
 show_splash() {
   [ "${1:-}" != return ] || [ "${RETURN_SPLASH_OK:-0}" != 1 ] || return 0
   [ -f "$SPLASH" ] && [ -c "$FB" ] || return 0
-  local rotation rc
+  local rotation rc brightness_file label descriptor
+  label='Starting Android'
+  if [ "${1:-}" != return ] && [ "${A36_RETURN_SPLASH:-0}" != 1 ]; then
+    descriptor=$(container_descriptor "${FAMILY:-}") || descriptor=
+    label="Starting $(boot_container_label "$descriptor")"
+  fi
+  brightness_file="$STATE/session.live-brightness"
+  [ -s "$brightness_file" ] || brightness_file="$STATE/session.brightness"
   rotation=$(getprop ro.surface_flinger.primary_display_orientation)
   case "$rotation" in
     ORIENTATION_90) rotation=90;; ORIENTATION_180) rotation=180;; ORIENTATION_270) rotation=270;;
@@ -1535,15 +1849,20 @@ show_splash() {
   esac
   if scanout_splash_enabled; then
     if [ "${1:-}" = wait ]; then
-      exec "$GUEST" --splash-scanout "$SPLASH" "$FB" "$rotation" /dev/dri/card0 "${2:-0}" "$STATE/session.brightness"
+      export A36_LOADING_LABEL="$label"
+      exec "$GUEST" --bounded-exec 11 --isolated "$GUEST" --splash-scanout \
+        "$SPLASH" "$FB" "$rotation" /dev/dri/card0 "${2:-0}" "$brightness_file"
     fi
-    "$GUEST" --splash-scanout "$SPLASH" "$FB" "$rotation" /dev/dri/card0 "${2:-0}" "$STATE/session.brightness" >> "$LOG" 2>&1
+    A36_LOADING_LABEL="$label" display_exec 3 "$GUEST" --splash-scanout "$SPLASH" "$FB" "$rotation" /dev/dri/card0 "${2:-0}" "$brightness_file" >> "$LOG" 2>&1
     rc=$?
     [ "$rc" = 0 ] || log "splash: KMS scanout not verified (busy owner or unavailable fbdev restore)"
     return "$rc"
   fi
-  "$GUEST" --splash "$SPLASH" "$FB" "$rotation" >> "$LOG" 2>&1 || log "splash: framebuffer memory rendering unavailable"
-  return 0
+  if A36_LOADING_LABEL="$label" display_exec 3 "$GUEST" --splash "$SPLASH" "$FB" "$rotation" >> "$LOG" 2>&1; then
+    return 0
+  else rc=$?; fi
+  log "splash: framebuffer memory rendering unavailable"
+  [ "$rc" != 124 ] || return "$rc"
 }
 start_return_splash() {
   RETURN_SPLASH_PID=; RETURN_SPLASH_OK=0
@@ -1551,8 +1870,8 @@ start_return_splash() {
   # Arm before audio/worker/loop/network cleanup. Activate as soon as ES drops
   # master, rather than leaving an empty CRTC until the later bootanim frame.
   ( trap - EXIT HUP INT TERM
-    exec </dev/null >> "$LOG" 2>&1 3>&- 4>&- 7>&- 9>&-
-    show_splash wait 10000
+    exec </dev/null >> "$LOG" 2>&1 3>&- 4>&- 6<&- 7>&- 9>&-
+    A36_RETURN_SPLASH=1 show_splash wait 10000
   ) &
   RETURN_SPLASH_PID=$!
   log "splash: return gap armed pid=$RETURN_SPLASH_PID"
@@ -1592,29 +1911,85 @@ wait_service_running() {
     sleep 0.1; tries=$((tries+1))
   done
 }
-stop_android_display() {
+display_exec() {
+  local seconds=$1
+  shift
+  # A killed task in a DRM ioctl can remain in D state. The monitor returns
+  # without reaping it, and the task must not retain the broker storage locks.
+  "$GUEST" --bounded-exec "$seconds" --isolated "$@" 6<&- 7>&- 9>&-
+}
+
+stop_android_graphics() {
   stop surfaceflinger || return 1
   wait_service_stopped surfaceflinger || return 1
   setprop ctl.stop "$HWC" || return 1
   wait_service_stopped "$HWC" || return 1
+}
+
+stop_android_display() {
+  stop_android_graphics || return 1
   # SET_MASTER succeeds only when the old DRM owner has released card0. The
   # probe closes its descriptor before the guest or gamma restore opens card0.
   # SurfaceFlinger/hwcomposer can report "stopped" to init a moment before the
   # kernel actually drops their card0 master handle, especially on a second
   # handoff after a prior session. A single immediate check then races and the
   # handoff is wrongly refused (back to Android at once). Poll briefly instead.
-  local tries=0
-  until "$GUEST" --check-drm; do
+  local tries=0 rc
+  while :; do
+    if display_exec 1 "$GUEST" --check-drm; then return 0; else rc=$?; fi
+    case "$rc" in
+      1) : ;;
+      *) log "DRM probe could not finish (rc=$rc); refusing display admission"; return 1 ;;
+    esac
     tries=$((tries+1))
     [ "$tries" -lt 30 ] || { log "DRM master still held after 3s; refusing display admission"; return 1; }
     sleep 0.1
   done
 }
 
+wait_android_display() {
+  local tries=0 probe="$STATE/android-display.probe"
+  # Init's "running" only means the process was spawned. The full SF dump
+  # includes a main-thread request and emits Offscreen Layers only afterwards.
+  while [ "$(getprop init.svc.surfaceflinger)" != running ]; do
+    [ "$tries" -lt 25 ] || return 1
+    tries=$((tries+1))
+    sleep 0.1
+  done
+  tries=0
+  while [ "$tries" -lt 3 ]; do
+    if [ "$(getprop init.svc.surfaceflinger)" = running ] &&
+       display_exec 3 dumpsys -t 2 SurfaceFlinger > "$probe" 2>/dev/null &&
+       grep -qx 'Offscreen Layers:' "$probe"; then
+      rm -f "$probe"
+      return 0
+    fi
+    tries=$((tries+1))
+    sleep 0.2
+  done
+  rm -f "$probe"
+  return 1
+}
+
+recover_android_display() {
+  # A repeated recovery must leave an already-running WindowManager in charge.
+  [ "$(getprop init.svc.zygote)" = stopped ] || return 1
+  log "Android display stalled; restarting SurfaceFlinger and composer"
+  stop_android_graphics || return 1
+  setprop ctl.start "$HWC" && setprop ctl.start surfaceflinger &&
+    setprop ctl.start bootanim && wait_android_display
+}
+
 # --- the handoff --------------------------------------------------------------
 handoff() {
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+    # Direct mode never takes display/audio/input away from a running framework.
+    # The active-display admission already proved a kernel scanout exists.
+    [ "$(prop direct_cover_drawn)" = 1 ] || show_splash
+    return $?
+  fi
   cpu_transition_begin entry
-  : > "$STATE/session.handoff" || return 1
+  printf 'pending\n' > "$STATE/session.handoff" || return 1
   local service state
   # Wi-Fi/adbd must remain reachable throughout the guest session. The guest
   # shares Android's namespace and needs no exclusive network ownership: keep
@@ -1630,7 +2005,7 @@ handoff() {
     rm -f "$STATE/session.handoff"
     return 1
   fi
-  DID_HANDOFF=1
+  DID_HANDOFF=1; ATTEMPT_HANDED_OFF=1
   log "stop framework (keep Android Wi-Fi, netd/wificond and adbd)"
   for service in zygote zygote_secondary audioserver iorapd joyMouse; do
     state=$(getprop "init.svc.$service")
@@ -1645,57 +2020,57 @@ handoff() {
   setprop service.bootanim.exit 1 || return 1
   setprop ctl.stop bootanim || return 1
   wait_service_stopped bootanim optional || return 1
-  show_splash
+  local splash_rc=0
+  show_splash || splash_rc=$?
+  if [ "$splash_rc" = 124 ]; then
+    log "handoff splash stalled; returning to Android"
+    return 1
+  fi
   case "$(getprop ro.andr36oid.channel)" in release|'') : ;; *) start adbd 2>/dev/null ;; esac
   return 0
 }
 
 
 prepare_network() {
+  local dns="" p snapshot d unit path helper
+  helper=${GUEST:-/system/bin/andr36oid-guest}
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+    # DHCP updates this same inode asynchronously; the guest sees DNS become
+    # available without waiting for association during its startup.
+    mkdir -p "$DIRECT_STATE" || return 1
+    [ -f "$DIRECT_STATE/resolv.conf" ] || : > "$DIRECT_STATE/resolv.conf"
+    chmod 0644 "$DIRECT_STATE/resolv.conf" || return 1
+    local direct_resolv
+    direct_resolv=$(root_path "$ROOT" /etc/resolv.conf) || return 1
+    mkdir -p "${direct_resolv%/*}" && touch "$direct_resolv" || return 1
+    bind_mount "$DIRECT_STATE/resolv.conf" "$direct_resolv" || return 1
+    # Continue below only for native network-unit masks, with no Binder query.
+  else
   # The chroot shares Android's network namespace, interfaces and policy routes.
   # Keep Android's existing routes at entry and the guest network managers off.
   # glibc cannot use bionic's netd resolver, so snapshot Android's default-link
   # DNS into a real resolv.conf, replacing systemd-resolved's dangling stub link.
   # Overlay unit masks and temporary init-script binds keep the existing Android
   # connection in charge, including when booting a generic rootfs's own init.
-  local dns="" p snapshot d unit path helper="${GUEST:-/system/bin/andr36oid-guest}"
-  snapshot=$(timeout -k 1 1 dumpsys -t 1 connectivity --short 2>/dev/null) || snapshot=
-  dns=$({ if [ -n "${KSH_VERSION:-}" ]; then print -r -- "$snapshot"
-          else printf '%s\n' "$snapshot"; fi; } | awk '
-    { line[NR]=$0 }
-    !seen && /Active default network:/ { n=$NF; seen=1 }
-    END { if (n!="") for (i=1;i<=NR;i++) {
-      $0=line[i]
-      if (index($0,"network{" n "}") && /DnsAddresses: *\[/) {
-        sub(/.*DnsAddresses: *\[/,""); sub(/\].*/,""); gsub(/[,\/]/," "); print; exit
-      }
-    }}')
-  if [ -z "$dns" ]; then
-    for p in net.dns1 net.dns2 net.dns3 net.dns4; do dns="$dns $(getprop "$p")"; done
-  fi
-  : > "$STATE/resolv.conf"
-  for d in $dns; do
-    case "$d" in ''|127.*|::1|*[!0-9a-fA-F.:]*) continue ;; esac
-    printf 'nameserver %s\n' "$d" >> "$STATE/resolv.conf"
-  done
-  if [ ! -s "$STATE/resolv.conf" ]; then
+  if [ -x "${DIRECT_HELPER:-/system/bin/andr36oid-direct}" ]; then
+    timeout -k 1 2 "${DIRECT_HELPER:-/system/bin/andr36oid-direct}" dns-snapshot > "$STATE/resolv.conf" || return 1
+  else
+    # Legacy environments can still use an existing host snapshot.
+    : > "$STATE/resolv.conf"
     for p in /etc/resolv.conf /system/etc/resolv.conf; do
       [ -f "$p" ] || continue
       awk '$1=="nameserver" && $2 !~ /^(127\.|::1$)/ {print "nameserver " $2}' "$p" > "$STATE/resolv.conf"
       [ -s "$STATE/resolv.conf" ] && break
     done
+    printf 'options timeout:2 attempts:2\n' >> "$STATE/resolv.conf"
   fi
-  if [ ! -s "$STATE/resolv.conf" ]; then
-    log "Android has no published DNS; using fallback resolvers (requires an Android connection)"
-    printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > "$STATE/resolv.conf"
-  fi
-  printf 'options timeout:2 attempts:2\n' >> "$STATE/resolv.conf"
   chmod 0644 "$STATE/resolv.conf"
   [ "${WARM_STAGE:-0}" != 1 ] || { log "network: warm DNS refreshed"; return 0; }
   mkdir -p "$ROOT/etc"
   [ -L "$ROOT/etc/resolv.conf" ] && rm -f "$ROOT/etc/resolv.conf"
   : > "$ROOT/etc/resolv.conf"
   bind_mount "$STATE/resolv.conf" "$ROOT/etc/resolv.conf" || return 1
+  fi
   [ -L "$ROOT/etc/hosts" ] && rm -f "$ROOT/etc/hosts"
   touch "$ROOT/etc/hosts"
   if ! awk '$1=="127.0.0.1" {f=1} END {exit !f}' "$ROOT/etc/hosts"; then
@@ -1719,7 +2094,8 @@ prepare_network() {
   for path in /etc/init.d/networking /etc/init.d/network /etc/init.d/NetworkManager /etc/init.d/dhcpcd /etc/init.d/wpa_supplicant /etc/init.d/connman; do
     [ -f "$ROOT$path" ] && bind_mount "$STATE/network-disabled" "$ROOT$path"
   done
-  log "network: Android interfaces/routes retained; DNS $(cat "$STATE/resolv.conf")"
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then log 'network: native Wi-Fi/DNS worker runs independently of guest startup'
+  else log "network: Android interfaces/routes retained; DNS $(cat "$STATE/resolv.conf")"; fi
 }
 
 # dArkOSen's EmulationStation is started by systemd as the "ark" user with a prepared
@@ -1753,6 +2129,61 @@ grant_storage_groups() {
   done
 }
 
+prepare_guest_audio() {
+  local audio_rate audio_buffer audio_home audio_system audio_user audio_backup audio_tmp
+  audio_home=$(root_path "$ROOT" /home/ark) || return 1
+  [ -d "$audio_home" ] || return 0
+  audio_user=$(root_path "$ROOT" /home/ark/.asoundrc) || return 1
+  audio_system=$(root_path "$ROOT" /etc/asound.conf) || return 1
+  audio_backup=$(root_path "$ROOT" /home/ark/.asoundrc.andr36oid-original) || return 1
+  mkdir -p "${audio_system%/*}" "${audio_user%/*}" "${audio_backup%/*}" || return 1
+  # Resolve absolute links inside the guest, and save the original before
+  # writing: the system and user paths can point to the very same file.
+  if [ -f "$audio_user" ] && [ ! -e "$audio_backup" ]; then
+    cp -p "$audio_user" "$audio_backup" || return 1
+  fi
+  audio_rate=$(getprop persist.andr36oid.subsystem.rate)
+  audio_buffer=$(getprop persist.andr36oid.subsystem.buffer)
+  case "$audio_rate" in 44100|48000) ;; *) audio_rate=44100;; esac
+  case "$audio_buffer" in 2048|4096|8192) ;; *) audio_buffer=4096;; esac
+  audio_tmp=$(mktemp "${audio_system%/*}/.a36-asound.XXXXXX") || return 1
+  if ! cat > "$audio_tmp" <<EOF
+pcm.!default {
+    type plug
+    slave.pcm "dmixer"
+}
+pcm.dmixer {
+    type dmix
+    ipc_key 1024
+    ipc_perm 0666
+    slave { pcm "hw:0,0" period_time 0 period_size 1024 buffer_size $audio_buffer rate $audio_rate }
+    bindings { 0 0 1 1 }
+}
+ctl.!default { type hw card 0 }
+EOF
+  then rm -f "$audio_tmp"; return 1; fi
+  chmod 0644 "$audio_tmp" && mv -f "$audio_tmp" "$audio_system" || { rm -f "$audio_tmp"; return 1; }
+  if [ "$audio_system" != "$audio_user" ] && [ ! "$audio_system" -ef "$audio_user" ]; then
+    cp "$audio_system" "$audio_user" || return 1
+  fi
+  chmod 0644 "$audio_system" "$audio_user"
+}
+# ArkOS and ArkOS4Clone carry two Mali GLES builds: the r13p0 one in
+# /usr/local/lib/aarch64-linux-gnu, which talks to this kernel's Mali driver and
+# wins through ld.so.conf, and an old r6p0 one that /usr/lib's libEGL/libGLESv2/
+# libmali links point at. r6p0 speaks the pre-r10 driver interface this kernel
+# does not have, so anything that reaches it directly (LD_LIBRARY_PATH, a full
+# path) fails. Put the guest's own r13p0 file over it for the session. Images
+# without the r6p0 file (the dArkOS family) are left alone.
+bind_guest_mali() {
+  case "$(container_system "${RECORD:-}" "${SOURCE##*/}")" in arkos|arkos4clone) :;; *) return 0;; esac
+  local old="$ROOT/usr/lib/aarch64-linux-gnu/libmali-bifrost-g31-rxp0-wayland-gbm.so"
+  local new="$ROOT/usr/local/lib/aarch64-linux-gnu/libmali-bifrost-g31-rxp0-gbm.so"
+  [ -f "$old" ] && [ ! -L "$old" ] && [ -f "$new" ] && [ ! -L "$new" ] || return 0
+  bind_mount "$new" "$old" || { log "could not bind the r13p0 Mali library over r6p0"; return 1; }
+  log "bound the guest's r13p0 Mali library over its r6p0 copy"
+}
+
 prep_darkos_env() {
   local n
   # The native supervisor snapshots existing Android/APEX/rootfs loops and
@@ -1767,6 +2198,7 @@ prep_darkos_env() {
   # uinput device above, but Kodi and some ports open /dev/input/event* themselves).
   for n in "$ROOT"/dev/input/event* "$ROOT"/dev/input/js*; do [ ! -e "$n" ] || set -- "$@" "$n"; done
   [ "$#" = 0 ] || chmod 0666 "$@" 2>/dev/null
+  bind_guest_mali || return 1
   grant_storage_groups
   mkdir -p "$ROOT/run/user/0" "$ROOT/run/user/1000" 2>/dev/null
   chmod 0700 "$ROOT/run/user/0" "$ROOT/run/user/1000" 2>/dev/null
@@ -1797,35 +2229,7 @@ prep_darkos_env() {
     done
   fi
   # Mix playback streams in dmix and expose the codec's hardware controls.
-  if [ -d "$ROOT/home/ark" ]; then
-    mkdir -p "$ROOT/etc" || return 1
-    local audio_rate audio_buffer
-    audio_rate=$(getprop persist.andr36oid.subsystem.rate)
-    audio_buffer=$(getprop persist.andr36oid.subsystem.buffer)
-    case "$audio_rate" in 44100|48000) ;; *) audio_rate=44100;; esac
-    case "$audio_buffer" in 2048|4096|8192) ;; *) audio_buffer=4096;; esac
-    cat > "$ROOT/etc/asound.conf" <<EOF
-pcm.!default {
-    type plug
-    slave.pcm "dmixer"
-}
-pcm.dmixer {
-    type dmix
-    ipc_key 1024
-    ipc_perm 0666
-    slave { pcm "hw:0,0" period_time 0 period_size 1024 buffer_size $audio_buffer rate $audio_rate }
-    bindings { 0 0 1 1 }
-}
-ctl.!default { type hw card 0 }
-EOF
-    # ALSA loads ~/.asoundrc after /etc/asound.conf. Preserve the image's
-    # original once and install the same configuration for its ark user.
-    if [ -e "$ROOT/home/ark/.asoundrc" ] && [ ! -e "$ROOT/home/ark/.asoundrc.andr36oid-original" ]; then
-      cp -p "$ROOT/home/ark/.asoundrc" "$ROOT/home/ark/.asoundrc.andr36oid-original" || return 1
-    fi
-    cp "$ROOT/etc/asound.conf" "$ROOT/home/ark/.asoundrc" || return 1
-    chmod 0644 "$ROOT/etc/asound.conf" "$ROOT/home/ark/.asoundrc" || return 1
-  fi
+  prepare_guest_audio || return 1
   if [ "$HANDOFF" = 1 ]; then
     [ -e "$ROOT/dev/tty1" ] || ln -sf tty0 "$ROOT/dev/tty1" 2>/dev/null
   fi
@@ -1859,29 +2263,48 @@ audiopath.service audiostate.service ogage.service emulationstation.service"
 # themselves only write a sysfs value or start a daemon and need none of that ordering.
 # We re-add just the one ordering that matters - ogage after ES - and boot this target
 # directly, so the allowlisted units are the only thing that runs.
+session_unit_exists() {
+  local unit="$1" path resolved
+  for path in /etc/systemd/system /usr/lib/systemd/system /lib/systemd/system; do
+    resolved=$(root_path "$ROOT" "$path/$unit") || return 1
+    [ ! -f "$resolved" ] || return 0
+  done
+  return 1
+}
 install_session_units() {
-  local d u source
+  local d u source units="$SESSION_UNITS" controller=ogage.service
+  case "$(container_system "${RECORD:-}" "${SOURCE:-}")" in arkos|arkos4clone)
+    if session_unit_exists oga_events.service && ! session_unit_exists ogage.service; then
+      units="${units%ogage.service*}oga_events.service${units#*ogage.service}"
+      controller=oga_events.service
+    fi;;
+  esac
   mkdir -p "$ROOT/etc/systemd/system"
   { echo "[Unit]"; echo "Description=andr36oid subsystem session"
-    echo "DefaultDependencies=no"; echo "Wants=$SESSION_UNITS"; } \
+    echo "DefaultDependencies=no"; echo "Wants=$units"; } \
     > "$ROOT/etc/systemd/system/andr36oid-session.target"
-  for u in $SESSION_UNITS; do
+  for u in $units; do
     d="$ROOT/etc/systemd/system/$u.d"; mkdir -p "$d"
     printf '[Unit]\nDefaultDependencies=no\nAfter=\nBefore=\nRequires=\nRequisite=\nWants=\nBindsTo=\nPartOf=\nConflicts=\nRequiresMountsFor=\n' > "$d/00-detach.conf"
   done
-  printf '[Unit]\nAfter=emulationstation.service\n' \
-    > "$ROOT/etc/systemd/system/ogage.service.d/10-order.conf"
-  for u in audiopath.service audiostate.service ogage.service; do
+  # ArkOS calls the same controller daemon oga_events.service.
+  for u in "$controller"; do
+    printf '[Unit]\nAfter=emulationstation.service\n' > "$ROOT/etc/systemd/system/$u.d/10-order.conf"
+  done
+  for u in audiopath.service audiostate.service "$controller"; do
     printf '[Unit]\nConditionPathExists=/run/.a36-handoff\nConditionPathExists=!/run/.a36-muted\n' \
       > "$ROOT/etc/systemd/system/$u.d/20-audio-policy.conf"
   done
   for u in audiopath.service audiostate.service; do
     printf 'ConditionPathExists=!/run/.a36-host-audio\n' >> "$ROOT/etc/systemd/system/$u.d/20-audio-policy.conf"
   done
-  printf '[Service]\nEnvironment=PATH=/run/andr36oid-audio-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n' \
-    > "$ROOT/etc/systemd/system/ogage.service.d/30-host-route.conf"
+  for u in "$controller"; do
+    printf '[Service]\nEnvironment=PATH=/run/andr36oid-audio-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n' \
+      > "$ROOT/etc/systemd/system/$u.d/30-host-route.conf"
+  done
   # 351mp also restores Playback Path, alongside unrelated LED/brightness work.
-  # Replay its original commands, gating only fixvolume (including its args).
+  # Keep the LED commands and suppress the standalone brightness/route resets
+  # when this handoff has supplied Android's levels.
   mkdir -p "$ROOT/usr/local/libexec" || return 1
   cat > "$ROOT/usr/local/libexec/a36-session-fixvolume" <<'AUDIO' || return 1
 #!/bin/sh
@@ -1889,7 +2312,17 @@ install_session_units() {
 [ ! -f /run/.a36-host-audio ] || exit 0
 exec /usr/local/bin/fixvolume.sh "$@"
 AUDIO
-  chmod 0755 "$ROOT/usr/local/libexec/a36-session-fixvolume" || return 1
+  cat > "$ROOT/usr/local/libexec/a36-session-checkbright" <<'LIGHT' || return 1
+#!/bin/sh
+[ ! -f /run/.a36-host-levels ] || exit 0
+exec /usr/local/bin/checkbrightonboot "$@"
+LIGHT
+  chmod 0755 "$ROOT/usr/local/libexec/a36-session-fixvolume" "$ROOT/usr/local/libexec/a36-session-checkbright" || return 1
+  for u in boot_volume.service alsa-restore.service; do
+    mkdir -p "$ROOT/etc/systemd/system/$u.d" || return 1
+    printf '[Unit]\nConditionPathExists=!/run/.a36-host-levels\n' \
+      > "$ROOT/etc/systemd/system/$u.d/20-host-levels.conf" || return 1
+  done
   for u in /etc/systemd/system/351mp.service /usr/lib/systemd/system/351mp.service /lib/systemd/system/351mp.service; do
     source=$(root_path "$ROOT" "$u") || return 1
     [ -f "$source" ] || continue
@@ -1897,6 +2330,8 @@ AUDIO
       awk '/^ExecStart=/ {
         sub(/^ExecStart=\/usr\/local\/bin\/fixvolume[.]sh([[:space:]]|$)/,
             "ExecStart=/usr/local/libexec/a36-session-fixvolume ")
+        sub(/^ExecStart=\/usr\/local\/bin\/checkbrightonboot([[:space:]]|$)/,
+            "ExecStart=/usr/local/libexec/a36-session-checkbright ")
         print
       }' "$source"
     } > "$ROOT/etc/systemd/system/351mp.service.d/20-audio-policy.conf" || return 1
@@ -1936,6 +2371,10 @@ boot_subsystem_session() {
   # The rootfs runs in a container: it has no block devices to mount, so an empty
   # fstab keeps init's "mount -a" from erroring on a missing/stale fstab.
   : > "$ROOT/etc/fstab" 2>/dev/null || true
+  # MustardOS (R36S port) boots its own BusyBox init; adapt it to this kernel.
+  if command -v mustardos_prepare >/dev/null; then
+    mustardos_prepare || { log "MustardOS: cannot prepare the session"; return 1; }
+  fi
   cpu_transition_end "guest init owns governor" || return 1
   log "boot rootfs init $INIT (PID namespace; console -> $STATE/boot.log)"
   SESSION_MODE=systemd
@@ -1992,7 +2431,7 @@ process_start_time() {
 }
 recorded_process_alive() {
   local boot stat
-  { IFS= read -r boot < /proc/sys/kernel/random/boot_id; } 2>/dev/null || return 1
+  { boot=$(cat /proc/sys/kernel/random/boot_id); } 2>/dev/null || return 1
   [ "$3" = "$boot" ] || return 1
   case "$1:$2" in *[!0-9:]*|:*|*:) return 1 ;; esac
   [ "$(process_start_time "$1")" = "$2" ] && kill -0 "$1" 2>/dev/null || return 1
@@ -2142,6 +2581,7 @@ start_mute_guard() {
       if [ "$tries" -ge 3 ]; then
         log "NIGHT MUTE: enforcement failed three times; ending session"
         : > "$STATE/mute-guard.failed"
+        : > "$ROOT/run/.a36-session-failed"
         : > "$ROOT/run/.a36-session-exit"
         kill_subsystem_payload
         exit 1
@@ -2176,7 +2616,7 @@ start_mute_guard() {
 prepare_session_policy() {
   prepare_storage_tools || return 1
   rm -f "$ROOT/run/.a36-handoff" "$ROOT/run/.a36-muted" \
-    "$ROOT/run/.a36-session-exit" "$ROOT/run/.a36-session-reboot" "$ROOT/run/.a36-session-sleep" "$ROOT/run/.a36-sleeping" \
+    "$ROOT/run/.a36-session-exit" "$ROOT/run/.a36-session-failed" "$ROOT/run/.a36-session-poweroff" "$ROOT/run/.a36-session-reboot" "$ROOT/run/.a36-session-sleep" "$ROOT/run/.a36-sleeping" \
     "$ROOT/run/.a36-es-stopped" "$ROOT/run/.a36-es-start" "$ROOT/run/.a36-es-restart"
   rm -f "$ROOT/run/.a36-host-audio"
   if [ "$HANDOFF" = 1 ] && ! subsystem_muted; then
@@ -2206,6 +2646,55 @@ AUDIO_ROUTE
 }
 
 # Repair native blanking without enabling host suspend or touching DRM/DPMS.
+capture_live_backlight() {
+  local source node value current snapshot='' old temporary
+  source="$STATE/session.live-brightness"
+  [ -r "$source" ] || source="$STATE/session.brightness"
+  [ -r "$source" ] || return 1
+  while read -r node value; do
+    case "$node" in /sys/devices/*/brightness) ;; *) return 1 ;; esac
+    current=$(cat "$node" 2>/dev/null) || return 1
+    case "$current" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$current" -le 0 ] || value=$current
+    case "$value" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$value" -gt 0 ] || return 1
+    snapshot="${snapshot}${snapshot:+
+}$node $value"
+  done < "$source"
+  old=$(cat "$STATE/session.live-brightness" 2>/dev/null) || old=
+  if [ -r "$STATE/session.live-brightness" ] && [ "$snapshot" = "$old" ]; then return 0; fi
+  temporary=$(mktemp "$STATE/.live-brightness.XXXXXX") || return 1
+  if { [ -z "$snapshot" ] || printf '%s\n' "$snapshot"; } > "$temporary" && chmod 0600 "$temporary" &&
+     mv -f "$temporary" "$STATE/session.live-brightness"; then return 0; fi
+  rm -f "$temporary"
+  return 1
+}
+prepare_live_backlight() {
+  local n=0
+  rm -f "$STATE/session.live-brightness" || return 1
+  capture_live_backlight && return 0
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+    local node value maximum
+    while read -r node value; do
+      maximum=$(cat "${node%/brightness}/max_brightness" 2>/dev/null) || return 1
+      case "$maximum" in ''|*[!0-9]*) return 1 ;; esac
+      [ "$maximum" -gt 0 ] || return 1
+      value=$((maximum/3)); [ "$value" -gt 0 ] || value=1
+      printf '%s\n' "$value" > "$node" || return 1
+    done < "$STATE/session.brightness"
+    capture_live_backlight
+    return $?
+  fi
+  # A launch from a sleeping Android screen must establish a visible guest
+  # level before framework handoff. Keep the Android restore snapshot intact.
+  timeout -k 1 2 /system/bin/input keyevent 224 </dev/null >/dev/null 2>&1 || :
+  while [ "$n" -lt 20 ]; do
+    capture_live_backlight && return 0
+    sleep 0.1; n=$((n+1))
+  done
+  log "backlight: could not turn on the screen before handoff"
+  return 1
+}
 live_backlight_allowed() {
   [ "${A36_BACKLIGHT_GUARD:-1}" = 1 ] &&
     [ "$HANDOFF" = 1 ] && [ "$DID_HANDOFF" = 1 ] &&
@@ -2216,7 +2705,7 @@ restore_live_backlight() {
   live_backlight_allowed || return 0
   # While the sleep handler holds the panel dark for a real suspend, leave it be.
   [ ! -f "$ROOT/run/.a36-sleeping" ] || return 0
-  [ -r "$STATE/session.brightness" ] || return 0
+  capture_live_backlight || return 1
   local node value current
   while read -r node value; do
     case "$node" in /sys/devices/*/brightness) ;; *) continue ;; esac
@@ -2225,30 +2714,35 @@ restore_live_backlight() {
     current=$(cat "$node" 2>/dev/null) || continue
     [ "$current" = 0 ] || continue
     live_backlight_allowed || return 0
-    # Native sleep can blank this writable bind while /sys/power/state stays
-    # read-only. Repair only zero, using the already captured Android value;
-    # leave nonzero brightness changes and the teardown snapshot untouched.
+    # Repair only zero, using the latest positive guest value. The separate
+    # Android restore snapshot can legitimately contain zero from screen-off.
     if printf '%s\n' "$value" > "$node"; then
       log "backlight guardian: restored $node from 0 to $value"
     else
       log "backlight guardian: could not restore $node"
     fi
-  done < "$STATE/session.brightness"
+  done < "$STATE/session.live-brightness"
 }
-# level 0 = blank every captured backlight node; level 1 = restore each node to
-# the Android value snapshotted at handoff.
+# Keep the last positive guest level before blanking, then restore that level
+# after sleep. Never use the Android screen-off snapshot for a visible wake.
 blank_session_backlight() {
-  local want=$1 node value
-  [ -r "$STATE/session.brightness" ] || return 0
+  local want=$1 node value current failed=0
+  if [ "$want" = 0 ]; then capture_live_backlight || return 1; fi
+  [ -r "$STATE/session.live-brightness" ] || return 1
   while read -r node value; do
     case "$node" in /sys/devices/*/brightness) ;; *) continue ;; esac
     if [ "$want" = 0 ]; then
       printf '0\n' > "$node" 2>/dev/null || :
     else
-      case "$value" in ''|*[!0-9]*) continue ;; esac
-      printf '%s\n' "$value" > "$node" 2>/dev/null || :
+      case "$value" in ''|*[!0-9]*) failed=1; continue ;; esac
+      [ "$value" -gt 0 ] || { failed=1; continue; }
+      if printf '%s\n' "$value" > "$node" 2>/dev/null &&
+         current=$(cat "$node" 2>/dev/null) && [ "$current" = "$value" ]; then
+        log "sleep: restored screen brightness to $value"
+      else failed=1; fi
     fi
-  done < "$STATE/session.brightness"
+  done < "$STATE/session.live-brightness"
+  [ "$failed" = 0 ]
 }
 capture_session_wake_sources() {
   local phase=$1
@@ -2263,8 +2757,9 @@ capture_session_wake_sources() {
 session_wifi_owns_link() {
   [ "$DID_HANDOFF" = 1 ] && [ -f "$STATE/session.handoff" ] &&
     [ ! -e "$ROOT/run/.a36-session-exit" ] && [ ! -e "$ROOT/run/.a36-session-reboot" ] &&
-    [ "$(getprop init.svc.zygote)" = stopped ] &&
     [ "$(getprop init.svc.wpa_supplicant)" = running ] || return 1
+  [ "${A36_DIRECT_BOOT:-0}" != 1 ] || return 0
+  [ "$(getprop init.svc.zygote)" = stopped ] || return 1
   case "$(getprop init.svc.zygote_secondary)" in ''|stopped) return 0 ;; esac
   return 1
 }
@@ -2471,12 +2966,15 @@ do_session_sleep() {
         fi
       fi
       rm -f "$ROOT/run/.a36-sleeping"
-      blank_session_backlight 1
+      if ! blank_session_backlight 1; then
+        rc=1
+        log "sleep: could not restore the screen brightness"
+      fi
       if [ "$rc" = 0 ] && [ "$mem_ok" = 1 ]; then resume_session_wifi; fi
       exit "$rc"
     ' EXIT
     trap 'exit 1' HUP INT TERM
-    blank_session_backlight 0
+    blank_session_backlight 0 || { log "sleep: could not save the screen brightness; refusing suspend"; exit 1; }
     for supply in /sys/class/power_supply/ac /sys/class/power_supply/usb; do
       if [ "$(cat "$supply/online" 2>/dev/null)" = 1 ] ||
          grep -q '^POWER_SUPPLY_ONLINE=1$' "$supply/uevent" 2>/dev/null; then
@@ -2554,7 +3052,7 @@ do_session_sleep() {
 # A marker must interrupt the foreground payload, including a standalone port or
 # the wrapper's infinite RetroArch boot loop. Keep this watcher outside the chroot.
 watch_session_markers() {
-  local payload="$1" maintenance="${2:-0}" stamp boot backlight_ticks=0 sleep_cooldown=0
+  local payload="$1" maintenance="${2:-0}" stamp boot backlight_ticks=0 sleep_cooldown=0 input_ticks=0 leave_watch=
   exec </dev/null >/dev/null 2>&1 3>&- 4>&-
   stamp=$(process_start_time "$payload") || return 0
   boot=$(cat /proc/sys/kernel/random/boot_id)
@@ -2590,6 +3088,16 @@ watch_session_markers() {
       backlight_ticks=10
     fi
     backlight_ticks=$((backlight_ticks-1))
+    # Systems whose own udev cannot run here (MustardOS) get nodes for input
+    # devices that appear during the session.
+    if [ "$input_ticks" = 0 ]; then
+      if [ -f "$ROOT/run/.a36-input-follow" ]; then
+        mustardos_input_tick
+        [ -n "$leave_watch" ] || { mustardos_leave_watch "$payload" & leave_watch=$!; }
+      fi
+      input_ticks=3
+    fi
+    input_ticks=$((input_ticks-1))
     sleep 0.1
   done
 }
@@ -2608,6 +3116,53 @@ run_session_payload() {
   return "$rc"
 }
 
+
+direct_leave_choice() {
+  local descriptor name rotation locale brightness choice
+  DIRECT_EXIT_POWER=
+  # Cancel the automatic watcher before retiring the guest's display/input
+  # processes. The final destination is published only after the choice.
+  if ! boot_user_exit choosing; then
+    log 'leave choice: cancellation unavailable; returning to Android'
+    boot_exit_destination android
+    return 0
+  fi
+  descriptor=$(container_descriptor "${FAMILY:-}") || descriptor=
+  name=$(boot_container_label "$descriptor")
+  rotation=$(getprop ro.surface_flinger.primary_display_orientation)
+  case "$rotation" in
+    ORIENTATION_90) rotation=90;; ORIENTATION_180) rotation=180;; ORIENTATION_270) rotation=270;;
+    ORIENTATION_0) rotation=0;; *) rotation=$(getprop ro.sf.hwrotation);;
+  esac
+  case "$rotation" in 0|90|180|270) :;; *) rotation=0;; esac
+  locale=$(getprop persist.sys.locale)
+  brightness="$STATE/session.live-brightness"
+  [ -s "$brightness" ] || brightness="$STATE/session.brightness"
+  choice=android
+  if timeout -k 1 3 "$GUEST" --stop-guest-root "$ROOT" >> "$LOG" 2>&1; then
+    if ! choice=$(timeout -k 1 33 "$GUEST" --leave-menu "$name" "$rotation" "$locale" "$brightness" 2>> "$LOG"); then
+      choice=android
+      log 'leave choice: display/input unavailable or timed out; returning to Android'
+      attempt_call note screen_unavailable
+    fi
+  else
+    log 'leave choice: guest display did not retire; returning to Android'
+  fi
+  # Only the native helper's exact successful explicit choice can power off.
+  case "$choice" in
+    shutdown)
+      if printf 'shutdown\n' > "$STATE/direct.power"; then
+        DIRECT_EXIT_POWER=shutdown
+        boot_exit_destination power_off
+        log 'leave choice: Power off confirmed'
+        return 0
+      fi ;;
+  esac
+  rm -f "$STATE/direct.power"
+  DIRECT_EXIT_POWER=
+  boot_exit_destination android
+  log 'leave choice: Android selected or safe default'
+}
 
 run_es_wrapper() {
   find_es "$ROOT" || { log "rootfs has no EmulationStation target"; return 1; }
@@ -2637,9 +3192,33 @@ run_es_wrapper() {
       sleep 0.1
     done
     if [ -f "$ROOT/run/.a36-session-exit" ]; then
+      if [ -f "$ROOT/run/.a36-session-failed" ]; then
+        attempt_call step 6 end failed
+        attempt_call fail audio_input_failed
+        log 'audio safety guard ended the session; returning to Android'
+        return 1
+      fi
+      if [ "${A36_DIRECT_BOOT:-0}" = 1 ] && [ -s "$ROOT/run/.a36-session-poweroff" ]; then
+        log "guest power request: $(cat "$ROOT/run/.a36-session-poweroff")"
+        direct_leave_choice
+        break
+      fi
+      boot_user_exit || :
       rm -f "$ROOT/run/.a36-session-exit"; log "power off from subsystem; returning to Android"; break
     fi
     if [ -f "$ROOT/run/.a36-session-reboot" ]; then
+      if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+        boot_user_exit reboot || :
+        if printf 'reboot\n' > "$STATE/direct.power"; then
+          DIRECT_EXIT_POWER=reboot
+          log 'reboot from direct container; clean init reboot requested'
+        else
+          DIRECT_EXIT_POWER=
+          boot_exit_destination android
+          log 'reboot choice could not be recorded; returning to Android'
+        fi
+        break
+      fi
       kill_subsystem_payload
       rm -f "$ROOT/run/.a36-session-reboot" "$ROOT/run/.a36-es-stopped" "$ROOT/run/.a36-es-start" "$ROOT/run/.a36-es-restart"
       log "restart from subsystem; relaunching EmulationStation"
@@ -2650,7 +3229,7 @@ run_es_wrapper() {
     if [ -f "$ROOT/run/.a36-es-start" ] || [ -f "$ROOT/run/.a36-es-restart" ]; then
       rm -f "$ROOT/run/.a36-es-start" "$ROOT/run/.a36-es-restart"; continue
     fi
-    [ "${rc:-1}" = 0 ] && { log "EmulationStation exited cleanly; returning to Android"; break; }
+    [ "${rc:-1}" = 0 ] && { boot_user_exit || :; log "EmulationStation exited cleanly; returning to Android"; break; }
     now=$(date +%s 2>/dev/null) || now=0
     [ $((now - window)) -gt 60 ] && { tries=0; window=$now; }
     tries=$((tries+1))
@@ -2663,6 +3242,9 @@ run_es_wrapper() {
 # Boot receivers also run after a scan or session, so Settings need not wait
 # for another reboot. A stopped Android framework will refresh them at boot.
 update_settings_entry() {
+  # No Binder activity service exists during direct startup. Android's boot
+  # receiver refreshes these rows when the framework is eventually started.
+  [ "${A36_DIRECT_BOOT:-0}" != 1 ] || return 0
   timeout -k 1 2 /system/bin/cmd activity broadcast --user 0 -a "$1.UPDATE_SETTINGS" -n "$1/.BootReceiver" \
     >/dev/null 2>&1 || true
 }
@@ -2694,7 +3276,7 @@ read_retroarch_request() {
     retroarch_error "Invalid RetroArch request."; return 1;
   }
   [ "$(getprop persist.andr36oid.subsystem.daijishou_cores)" = 1 ] || {
-    retroarch_error "Enable Daijishou dArkOSen cores in subsystem settings first."; return 1;
+    retroarch_error "Enable Daijishou game system cores in subsystem settings first."; return 1;
   }
 }
 map_retroarch_rom() {
@@ -2724,10 +3306,11 @@ map_retroarch_rom() {
 resolve_retroarch_target() {
   local dir resolved
   [ "$(getprop persist.andr36oid.subsystem.daijishou_cores)" = 1 ] || {
-    retroarch_error "Enable Daijishou dArkOSen cores in subsystem settings first."; return 1;
+    retroarch_error "Enable Daijishou game system cores in subsystem settings first."; return 1;
   }
   root_file "$ROOT" "$arg" || {
-    retroarch_error "dArkOSen RetroArch is missing. Choose the Android RetroArch player."; return 1;
+    command -v attempt_call >/dev/null && attempt_call fail core_missing
+    retroarch_error "The game system's RetroArch is missing. Choose the Android RetroArch player."; return 1;
   }
   RA_LIBRARY=
   # Verified reference location first; also support images installing under /opt.
@@ -2738,11 +3321,13 @@ resolve_retroarch_target() {
   done
   [ -n "$RA_LIBRARY" ] || {
     log "requested Linux core not found: $RA_CORE"
-    retroarch_error "dArkOSen core is missing. Choose the Android RetroArch player."; return 1;
+    command -v attempt_call >/dev/null && attempt_call fail core_missing
+    retroarch_error "The game system's core is missing. Choose the Android RetroArch player."; return 1;
   }
   map_retroarch_rom || {
     log "ROM is not on a shared games volume or is missing: $RA_ROM"
-    retroarch_error "ROM is missing or not shared with dArkOSen. Choose the Android player."; return 1;
+    command -v attempt_call >/dev/null && attempt_call fail rom_missing
+    retroarch_error "ROM is missing or not shared with the game system. Choose the Android player."; return 1;
   }
 }
 
@@ -2750,24 +3335,83 @@ resolve_run_target() {
   local c resolved
   if [ -n "${RA_REQUEST:-}" ]; then resolve_retroarch_target; return $?; fi
   if [ "${IS_PM:-0}" = 1 ]; then
-    for c in /roms/tools/PortMaster.sh /roms/tools/PortMaster/PortMaster.sh /usr/bin/portmaster; do
+    # A fresh system has only dArkOS's offline installer (no network needed); running
+    # it installs PortMaster, the next start opens PortMaster itself.
+    for c in /roms/tools/PortMaster.sh /roms/tools/PortMaster/PortMaster.sh /usr/bin/portmaster \
+        /roms/tools/Install.PortMaster.sh; do
       root_file "$ROOT" "$c" && { arg="$c"; break; }
     done
+    root_file "$ROOT" "$arg" || {
+      log "launch target missing: PortMaster (no PortMaster or Install.PortMaster.sh in /roms/tools)"
+      command -v attempt_call >/dev/null && attempt_call fail portmaster_missing
+      setprop sys.andr36oid.subsystem.launch_error "PortMaster is not installed in this game system." 2>/dev/null
+      return 1
+    }
   elif [ "${IS_TOOL:-0}" != 1 ]; then
     # Daijishou strips the .sh from port names; resolve it after binding the card.
     # Tools (TOOL: namespace) and PortMaster carry their exact target already and
     # are resolved only where they live - never falling back to /roms/ports.
     if ! root_file "$ROOT" "$arg" && root_file "$ROOT" "$arg.sh"; then arg="$arg.sh"; fi
   fi
-  root_file "$ROOT" "$arg" || { log "launch target missing: $arg"; return 1; }
+  root_file "$ROOT" "$arg" || {
+    log "launch target missing: $arg"
+    # The first cause wins: name what is missing instead of the generic "stopped while starting".
+    if command -v attempt_call >/dev/null; then
+      case "${IS_TOOL:-0}:${CONFINE:-}" in
+        1:*|*:/roms/tools) attempt_call fail tool_missing ;;
+        *:/roms/ports) attempt_call fail port_missing ;;
+        *) attempt_call fail missing_frontend ;;
+      esac
+    fi
+    return 1
+  }
   # Confine card-sourced targets to their directory even after symlink/.. resolution,
   # mirroring the RetroArch ROM/core guard: a value from a property plus the
   # user-writable games card must not resolve out of /roms/tools or /roms/ports.
   if [ -n "${CONFINE:-}" ]; then
     resolved=$(root_path "$ROOT" "$arg") || { log "cannot resolve launch target: $arg"; return 1; }
-    case "$resolved" in "$ROOT$CONFINE"/*) ;; *) log "launch target escapes $CONFINE: $arg"; return 1 ;; esac
+    case "$resolved" in
+      "$ROOT$CONFINE"/*) ;;
+      "$ROOT/run/andr36oid-shared-roms/ports/"*) [ "$CONFINE" = /roms/ports ] || return 1 ;;
+      *) log "launch target escapes $CONFINE: $arg"; return 1 ;;
+    esac
   fi
 }
+
+# BEGIN general-purpose Linux (desktop) role
+# An image that marks itself with role=desktop in /etc/andr36oid-linux is a
+# normal Linux system. Full screen runs its fixed desktop entry under the same
+# supervisor and handoff as a port; its own init (systemd) runs only when the
+# container is set to the background kind. Images without the marker are
+# unchanged.
+DESKTOP_SESSION=/usr/libexec/andr36oid-desktop/session
+desktop_role() {
+  local marker
+  root_file "$1" /etc/andr36oid-linux || return 1
+  marker=$(root_path "$1" /etc/andr36oid-linux) || return 1
+  grep -qx 'role=desktop' "$marker"
+}
+prepare_desktop_session() {
+  local rotation
+  if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then log 'The Debian desktop opens from Android only.'; return 2; fi
+  if [ "$cmd" != start ] || [ -n "${RA_REQUEST:-}" ]; then
+    log 'This container opens its desktop only, not ports, tools or RetroArch.'; return 2
+  fi
+  [ "$HANDOFF" = 1 ] || { log 'The desktop needs the screen; a no-handoff start is refused.'; return 2; }
+  root_file "$ROOT" "$DESKTOP_SESSION" || { log "desktop entry missing: $DESKTOP_SESSION"; return 1; }
+  cmd=run; arg=$DESKTOP_SESSION; CONFINE=; IS_PM=0; IS_TOOL=0
+  # Same panel rotation rule as the leave menu.
+  rotation=$(getprop ro.surface_flinger.primary_display_orientation)
+  case "$rotation" in
+    ORIENTATION_90) rotation=90;; ORIENTATION_180) rotation=180;; ORIENTATION_270) rotation=270;;
+    ORIENTATION_0) rotation=0;; *) rotation=$(getprop ro.sf.hwrotation);;
+  esac
+  case "$rotation" in 0|90|180|270) :;; *) rotation=0;; esac
+  A36_DISPLAY_ROTATION=$rotation
+  export A36_DISPLAY_ROTATION
+  log "desktop: $arg (rotation $rotation)"
+}
+# END general-purpose Linux (desktop) role
 
 # Freeze the validated game-exit policy for the next guest invocation. Values
 # stay below the independent four-second return and never affect Fn emergency.
@@ -2775,6 +3419,28 @@ prepare_exit_hold_policy() {
   A36_EXIT_HOLD_MS=$(getprop persist.andr36oid.subsystem.exit_hold_ms)
   case "$A36_EXIT_HOLD_MS" in 1200|2000|3000|4000|5000|6000) ;; *) A36_EXIT_HOLD_MS=1200 ;; esac
   export A36_EXIT_HOLD_MS
+}
+
+write_shared_retroarch_saves() {
+  # These are the Android RetroArch defaults, applied only to the Linux player
+  # selected from the launcher. Both sides see the ROM's existing card folder.
+  # Write into the session tmpfs, leaving the guest's own configuration intact.
+  local tmp path="$ROOT/run/.andr36oid-retroarch-saves.cfg"
+  tmp=$(mktemp "$ROOT/run/.andr36oid-retroarch-saves.XXXXXX") || return 1
+  if cat > "$tmp" <<'EOF'
+savefiles_in_content_dir = "true"
+savestates_in_content_dir = "true"
+sort_savefiles_enable = "false"
+sort_savestates_enable = "false"
+sort_savefiles_by_content_enable = "false"
+sort_savestates_by_content_enable = "false"
+config_save_on_exit = "false"
+EOF
+  then
+    chmod 0644 "$tmp" && mv -f "$tmp" "$path" && return 0
+  fi
+  rm -f "$tmp"
+  return 1
 }
 
 run_session() {
@@ -2798,8 +3464,10 @@ run_session() {
       fi ;;
     run)
       if [ -n "${RA_REQUEST:-}" ]; then
+        write_shared_retroarch_saves || { log "could not prepare shared RetroArch saves"; return 1; }
         log "launch RetroArch core=$RA_LIBRARY ROM=$RA_ROM (log -> $SESSION_OUT)"
-        run_session_payload run_in_subsystem "$arg" -L "$RA_LIBRARY" "$RA_ROM"
+        run_session_payload run_in_subsystem "$arg" -L "$RA_LIBRARY" \
+          --appendconfig /run/.andr36oid-retroarch-saves.cfg "$RA_ROM"
         return $?
       fi
       PORTS_MAYBE_CHANGED=1
@@ -2814,30 +3482,38 @@ run_session() {
 # The session is busy during preparation too. Record the first boot only after
 # setup succeeds and the frontend binary is running inside this rootfs.
 mark_frontend_booted() {
-  if [ ! -f "$STATE/session.cpu-boost" ]; then
-    [ "$cmd" = start ] || return 0
-    [ "$(getprop persist.andr36oid.subsystem.booted)" != 1 ] || return 0
+  FRONTEND_CONFIRMED=0
+  if [ ! -f "$STATE/levels.brightness.ready" ] && [ ! -f "$STATE/session.cpu-boost" ] &&
+     [ -z "${AUTO_BOOT_TOKEN:-}" ]; then
+    if [ -z "$(getprop "$BOOT_ERROR_PROP")" ]; then
+      [ "$cmd" = start ] || return 0
+      [ "$(getprop persist.andr36oid.subsystem.booted)" != 1 ] || return 0
+    fi
   fi
-  local p root exe stamp boot deadline
+  local stamp boot deadline
   stamp=$(process_start_time "$SESSION_PID") || { cpu_transition_end "worker exited"; return $?; }
   boot=$(cat /proc/sys/kernel/random/boot_id)
   deadline=$(( $(session_uptime_seconds) + 60 ))
   while recorded_process_alive "$SESSION_PID" "$stamp" "$boot"; do
-    for p in /proc/[0-9]*; do
-      root=$(readlink "$p/root" 2>/dev/null) || continue
-      [ "$root" = "$ROOT" ] || continue
-      exe=$(readlink "$p/exe" 2>/dev/null) || continue
-      case "$exe" in
-        */emulationstation|*/EmulationStation)
-          [ "$cmd" != start ] || setprop persist.andr36oid.subsystem.booted 1
-          cpu_transition_end frontend || return 1
-          return 0 ;;
-        */init|*/systemd) continue ;;
-        *) if [ "$cmd" = run ]; then cpu_transition_end payload || return 1; return 0; fi ;;
-      esac
-    done
+    # Native /proc traversal avoids hundreds of shell forks per readiness pass.
+    # It checks the process's actual root and executable, as the old loop did.
+    if "$SUPPORT" frontend-pid "$ROOT" "$cmd" >/dev/null; then
+      [ "$cmd" != start ] || setprop persist.andr36oid.subsystem.booted 1
+      if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+        # A live process alone is not a visible, usable guest. The baseline was
+        # sampled after the cover and before spawning any guest process.
+        "$GUEST" --bounded-exec 65 -- "$GUEST" --wait-guest-frame "$DIRECT_FRAME_BASELINE" 60000 || return 1
+        recorded_process_alive "$SESSION_PID" "$stamp" "$boot" || return 1
+        publish direct_frame 1 || return 1
+      fi
+      FRONTEND_CONFIRMED=1
+      cpu_transition_end frontend || return 1
+      levels_frontend_visible || log "levels: no visible brightness sample, keeping Android brightness"
+      return 0
+    fi
     if [ "$(session_uptime_seconds)" -ge "$deadline" ]; then
       cpu_transition_end "frontend readiness timeout" || return 1
+      [ -z "${AUTO_BOOT_TOKEN:-}" ] || return 1
       return 0
     fi
     sleep 1
@@ -2853,16 +3529,49 @@ mark_frontend_booted() {
 . "${A36_PREPARED_LIB:-/system/etc/andr36oid-prepared.sh}"
 # shellcheck source=andr36oid-guest.sh
 . "${A36_GUEST_LIB:-/system/etc/andr36oid-guest.sh}"
+. "${A36_LEVELS_LIB:-/system/etc/andr36oid-levels.sh}"
 # shellcheck source=andr36oid-update.sh
 . "${A36_UPDATE_LIB:-/system/etc/andr36oid-update.sh}"
 . "${A36_BOOT_LIB:-/system/etc/andr36oid-boot.sh}"
+. "${A36_CONTAINERS_LIB:-/system/etc/andr36oid-containers.sh}"
+. "${A36_BACKGROUND_LIB:-/system/etc/andr36oid-container-catalog.sh}"
+if [ -r "${A36_CONTAINER_REMOVE_LIB:-/system/etc/andr36oid-container-remove.sh}" ]; then
+  . "${A36_CONTAINER_REMOVE_LIB:-/system/etc/andr36oid-container-remove.sh}"
+fi
+. "${A36_DIRECT_LIB:-/system/etc/andr36oid-direct.sh}"
+. "${A36_ATTEMPTS_LIB:-/system/etc/andr36oid-attempts.sh}"
+if [ -r "${A36_MUSTARDOS_LIB:-/system/etc/andr36oid-mustardos.sh}" ]; then
+  . "${A36_MUSTARDOS_LIB:-/system/etc/andr36oid-mustardos.sh}"
+fi
+A36_DIRECT_BOOT=$(prop direct)
+[ "$A36_DIRECT_BOOT" = 1 ] || A36_DIRECT_BOOT=0
+export A36_DIRECT_BOOT
 
 cmd=${1:-start}; arg=${2:-}
 case "$cmd" in
+  native-root)
+    native_root; exit $? ;;
+  background-import) background_import_cli "$arg" "${3:-other}" "${4:-}" "${5:-${arg##*/}}"; exit $? ;;
+  background-set) background_set_cli "$arg" "${3:-}" "${4:-}"; exit $? ;;
+  background-boot) background_boot; exit $? ;;
+  background-start) A36_HISTORY_TRIGGER=adb background_start "$arg"; exit $? ;;
+  background-status) background_raw_status "$arg"; exit $? ;;
+  background-stop) background_exec stop "$arg"; exit $? ;;
+  background-shell) valid_id "$arg" || exit 2; background_exec shell "$arg"; exit $? ;;
+  direct-prepare) direct_prepare; exit $? ;;
+  container-seed-worker) container_seed_worker "$arg" "${3:-}"; exit $? ;;
+  container-inventory-worker) container_inventory_worker "$arg" "${3:-}"; exit $? ;;
   cancel-release-prop) cancel_release "$(prop rel_cancel_dispatch_job)"; exit 0 ;;
   select-prop)
     publish request ""
-    select_image || { publish select_error failed; operation_done failed; exit 1; }; exit 0 ;;
+    edit_token=$(prop container_edit)
+    publish container_edit ""
+    if [ -n "$edit_token" ]; then
+      container_edit_request "$edit_token" || { publish select_error failed; operation_done failed; exit 1; }
+    else
+      select_image || { publish select_error failed; operation_done failed; exit 1; }
+    fi
+    exit 0 ;;
   install-release-prop)
     job=$(prop rel_dispatch_job); request=$(prop rel_dispatch_request)
     valid_job "$job" || exit 2
@@ -2919,8 +3628,15 @@ case "$cmd" in
   boot-decision) boot_decision; exit 0 ;;
   boot-watch) boot_watch; exit $? ;;
   scan-prop)
+    if [ "$(getprop sys.boot_completed)" = 1 ] &&
+       { [ ! -d "$BOOT_GUARD" ] ||
+         { [ "$(prop direct_exec_failed)" = 1 ] && [ ! -d "$BOOT_GUARD/exec-failure-recorded" ]; }; }; then
+      boot_decision
+    elif [ "$(getprop sys.boot_completed)" = 1 ]; then boot_scan_refresh
+    else scan_images; fi
+    # The UI may dispatch a start as soon as this clears. All scan/storage
+    # locks are released first; never erase a newer request.
     [ "$(prop request)" != scan ] || publish request ""
-    if [ "$(getprop sys.boot_completed)" = 1 ]; then boot_decision; else scan_images; fi
     exit 0 ;;
   scan) scan_images; exit 0 ;;
   stop-prop)
@@ -2928,9 +3644,12 @@ case "$cmd" in
     rc=0; stop_session || rc=$?; operation_done "$rc"; exit "$rc" ;;
   stop) stop_session; exit $? ;;
   recover) recover_session "$arg"; exit $? ;;
+  esthemes-prop) es_themes_request; exit $? ;;
+  esthemes-worker) es_themes_worker "$arg" "${3:-}" "${4:-}" "${5:-}"; exit $? ;;
   launch-prop)
     req=$(getprop sys.andr36oid.subsystem.request)
     [ "$req" = run ] || exit 0
+    container_launch_selection || { publish request ""; exit 2; }
     boot_autostart_capture
     want=$(getprop sys.andr36oid.subsystem.port)
     IMAGE=$(getprop sys.andr36oid.subsystem.rootfs)
@@ -2958,12 +3677,13 @@ case "$cmd" in
         cmd=run; arg="/roms/ports/$want"; CONFINE=/roms/ports ;;
     esac ;;
   prestage|unstage) prestage_command "$cmd"; exit $? ;;
-  shutdown) FORCE_SHUTDOWN=1; FORCE_UNSTAGE=1; stop_session; exit $? ;;
+  shutdown) background_shutdown || exit 1; FORCE_SHUTDOWN=1; FORCE_UNSTAGE=1; stop_session; exit $? ;;
   start|run|setup) : ;;
   *) echo "usage: $0 start | run <port.sh> | stop | scan | boot-decision" >&2; exit 2 ;;
 esac
 
-acquire_operation run || { log "another storage operation is running"; exit 1; }
+attempt_session_begin
+acquire_run || { log "another storage operation is running"; attempt_call fail storage_busy; attempt_finish 1; exit 1; }
 if ! mkdir "$STATE/session.lock" 2>/dev/null; then
   if session_active || [ ! -f "$STATE/session.lock/pid" ]; then
     # These exits are before the EXIT trap is installed, so clear the operation
@@ -2977,11 +3697,12 @@ printf '%s\n' "$$" > "$STATE/session.lock/pid"
 cat /proc/sys/kernel/random/boot_id > "$STATE/session.lock/boot_id"
 process_start_time "$$" > "$STATE/session.lock/start_time"
 SESSION_OWNED=1
-rm -f "$STATE/session.restore-complete"
+rm -f "$STATE/session.restore-complete" "$STATE/direct.power"
 trap 'finish_session $?' EXIT
-trap 'exit 130' INT
-trap 'exit 143' TERM
+trap 'SESSION_USER_EXIT=1; boot_user_exit; exit 130' INT
+trap 'SESSION_USER_EXIT=1; boot_user_exit; exit 143' TERM
 trap 'exit 129' HUP
+levels_reset || exit 1
 ENTRY_HISTORY_BEFORE=$(phase_clock)
 history_begin
 ENTRY_HISTORY_AFTER=$(phase_clock)
@@ -3000,8 +3721,13 @@ case "$IMAGE" in ''|/*) : ;; *) log "rootfs image path must be absolute"; exit 2
 SESSION_MUTED=$(getprop persist.andr36oid.subsystem.mute 2>/dev/null)
 [ "$SESSION_MUTED" = 1 ] || SESSION_MUTED=0
 arm_guardian
+direct_begin_session || { attempt_call fail screen_unavailable; exit 1; }
 phase stage stage_mounts || { log "cannot prepare eligible rootfs"; exit 1; }
 [ "$cmd" != setup ] || exit 0
+if desktop_role "$ROOT"; then prepare_desktop_session || exit $?; fi
+# A direct RetroArch core launch does not start EmulationStation or consult its
+# lists. Merge the quiet guest's lists on return, under the same storage lock.
+[ -n "${RA_REQUEST:-}" ] || phase entry-gamelists settle_session_gamelists entry
 eligible_rootfs "$ROOT" || { log "rootfs has no init or launch target"; exit 1; }
 [ "$cmd" != run ] || resolve_run_target || exit 1
 if [ "${WARM_STAGE:-0}" = 1 ]; then
@@ -3014,15 +3740,28 @@ if [ -z "$IMAGE" ] && ! phase native-probe "$GUEST" --probe; then
   log "native input ABI unavailable: install the matching andr36oid kernel"; exit 1
 fi
 phase hardware-snapshot prepare_guest_hardware || exit 1
+if [ "$cmd" = start ] && [ "$HANDOFF" = 1 ] && [ -s "$STATE/levels.backlight" ]; then
+  : > "$STATE/levels.brightness.ready" || exit 1
+fi
 if [ "$HANDOFF" = 1 ]; then phase handoff handoff || exit 1; else log "no handoff: Android stays up; display devices hidden"; fi
+levels_restore_backlight || { log "levels: could not seed guest backlight"; exit 1; }
 # Each policy owns its codec writes in a recoverable worker.
 phase audio-admission start_audio_route_guard || exit 1
 phase mute-admission start_mute_guard || exit 1
 # Wait on a child so TERM interrupts wait immediately, including while init runs.
 prepare_exit_hold_policy
+attempt_call step 5 begin starting
+if [ "${A36_DIRECT_BOOT:-0}" = 1 ]; then
+  publish direct_frame 0 || exit 1
+  DIRECT_FRAME_BASELINE=$("$GUEST" --bounded-exec 5 -- "$GUEST" --frame-baseline) || { attempt_call fail screen_unavailable; exit 1; }
+elif [ "$DID_HANDOFF" = 1 ]; then
+  : > "$STATE/session.handoff" || exit 1
+fi
 run_session_worker & SESSION_PID=$!
 record_session_worker runner "$SESSION_PID" || exit 1
+mark_frontend_booted || { attempt_call fail picture_timeout; exit 1; }
+attempt_call step 5 end ok
+attempt_call running
 boot_autostart_running || exit 1
-mark_frontend_booted || exit 1
 wait "$SESSION_PID"; session_rc=$?
 exit "$session_rc"

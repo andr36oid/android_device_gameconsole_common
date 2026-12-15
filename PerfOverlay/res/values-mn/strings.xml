@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="overlay_title">Дэлгэц дээрх гүйцэтгэл</string>
+    <string name="overlay_summary">Тоглоом дээгүүр FPS, CPU, хэм, цэнэг харуулах</string>
+    <string name="overlay_switch">Үзүүлэлтийг харуулах</string>
+    <string name="overlay_blocked">«Цөмийн тохиргоо» хэсэгт унтраасан (Гүйцэтгэлийн хэмжилтийг идэвхгүй болгох)</string>
+    <string name="overlay_position">Байрлал</string>
+    <string name="overlay_shows">Харуулах зүйл</string>
+    <string name="show_fps">Кадрын хурд (FPS)</string>
+    <string name="show_fps_summary">Зөвхөн үүнийг сонговол \"60 FPS\" гэж л харагдана</string>
+    <string name="show_cpu">CPU ачаалал</string>
+    <string name="show_gpu">GPU ачаалал</string>
+    <string name="show_speeds">CPU, GPU, санах ойн хурд</string>
+    <string name="show_temp">Температур</string>
+    <string name="show_battery">Цэнэгийн түвшин</string>
+    <string name="show_power">Батерейн чадлын зарцуулалт</string>
+    <string name="show_ram">RAM ашиглалт</string>
+    <string name="show_storage">SD картын ажиллагаа</string>
+    <string name="show_time">Цаг</string>
+    <string name="overlay_layout_group">Байрлалын тохиргоо</string>
+    <string name="overlay_layout">Өрөлт</string>
+    <string name="overlay_label_color">Нэрийн өнгө</string>
+    <string name="overlay_value_color">Тооны өнгө</string>
+    <string name="overlay_warning_colors_summary">Кадрын хурд, халалт, батерейн цэнэгийг ногоон, шар, улаанаар заана</string>
+    <string name="overlay_background">Дэвсгэр</string>
+    <string name="overlay_interval">Шинэчлэх давтамж</string>
+    <string name="overlay_reset_summary">Зүүн дээд буланд FPS, CPU, хэм, цэнэгийг тодотгох өнгөөр харуулахад буцна</string>
+    <string name="overlay_about">FPS бол өнгөрсөн секундэд дэлгэц харуулсан кадрын тоо. Дэлгэцэд хөдөлгөөнгүй бол 0 болно. Энэ нь хэвийн.\n\nТоо секунд тутам шинэчлэгдэж («Шинэчлэх давтамж»-ийг үзнэ үү), бараг ачаалал өгөхгүй. Үзүүлэлт асаахад тоглоом удааширвал унтраах эсвэл зөвхөн кадрын хурдыг харуулна уу.\n\nҮзүүлэлтийг ашигласны дараа шуурхай тохиргоонд «Дэлгэц дээрх гүйцэтгэл» товч нэмэгдэнэ.</string>
+    <string name="channel_name">Дэлгэц дээрх гүйцэтгэл</string>
+    <string name="notification_title">Дэлгэц дээрх гүйцэтгэл асаалттай</string>
+    <string name="notification_text">Харуулах зүйлийг өөрчлөх бол сонгоно уу</string>
+    <string name="notification_turn_off">Унтраах</string>
+    <string name="tile_label">Гүйцэтгэл дэлгэцэд</string>
+    <string name="tile_on">Асаалттай</string>
+    <string name="tile_off">Унтраалттай</string>
+    <string name="tile_blocked">Цөмийн тохиргоонд унтраасан</string>
+    <string name="hud_fps">FPS</string>
+    <string name="hud_cpu">CPU</string>
+    <string name="hud_gpu">GPU</string>
+    <string name="hud_temp">ХЭМ</string>
+    <string name="hud_bat">ЦЭНЭГ</string>
+    <string name="hud_ram">RAM</string>
+    <string name="hud_storage">САН</string>
+    <string-array name="layout_entries">
+        <item>Нэг мөр</item>
+        <item>Хоёр мөр</item>
+        <item>Үзүүлэлт бүр нэг мөрөнд</item>
+    </string-array>
+    <string-array name="position_entries">
+        <item>Зүүн дээд</item>
+        <item>Дээд голд</item>
+        <item>Баруун дээд</item>
+        <item>Зүүн доод</item>
+        <item>Доод голд</item>
+        <item>Баруун доод</item>
+    </string-array>
+    <string name="overlay_size">Бичвэрийн хэмжээ</string>
+    <string-array name="size_entries">
+        <item>Жижиг</item>
+        <item>Хэвийн</item>
+        <item>Том</item>
+        <item>Маш том</item>
+    </string-array>
+    <string name="overlay_colors_group">Өнгө</string>
+    <string-array name="color_entries">
+        <item>Тодотгох өнгө</item>
+        <item>Цагаан</item>
+        <item>Саарал</item>
+        <item>Хөх ногоон</item>
+        <item>Цэнхэр</item>
+        <item>Ногоон</item>
+        <item>Шар</item>
+        <item>Улбар шар</item>
+        <item>Улаан</item>
+        <item>Ягаан</item>
+        <item>Нил ягаан</item>
+    </string-array>
+    <string name="overlay_warning_colors">Анхааруулах өнгө</string>
+    <string-array name="background_entries">
+        <item>Байхгүй</item>
+        <item>Хагас тунгалаг</item>
+        <item>Бараан</item>
+        <item>Битүү хар</item>
+    </string-array>
+    <string name="overlay_more_group">Бусад</string>
+    <string-array name="interval_entries">
+        <item>Секундэд хоёр удаа</item>
+        <item>Секунд тутам</item>
+        <item>2 секунд тутам</item>
+    </string-array>
+    <string name="overlay_reset">Өгөгдмөлд сэргээх</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">Фреймийн хугацааны график</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Сүүлийн 20 фреймийн хоорондох хугацааг харуулна.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Үзэгдлийн шошго</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">Шошгогүй</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Тоглолт</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Цэс</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Кино хэсэг</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">Дээд %d ms</string>
+    <string name="overlay_fps_log">FPS-ийг файл руу бичих</string>
+    <string name="overlay_fps_log_summary">Туршигчдад зориулсан: overlay харагдаж байх үед тоглоом болгон, өдөр болгон нэг файл Android/data/org.andr36oid.perfoverlay/files/fps-log дотор бичигдэнэ</string>
+</resources>

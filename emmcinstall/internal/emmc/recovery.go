@@ -11,17 +11,19 @@ import (
 func (c *Config) ForRecovery() *Config {
 	r := *c
 	r.StateDir = "/tmp/andr36oid-emmcinstall"
-	r.BootMnt = filepath.Join(r.StateDir, "boot")
+	// Keep BOOT in the shared helpers' abandoned-mount cleanup namespace.
+	r.BootMnt = "/mnt/andr36oid-emmcinstall"
 	return &r
 }
 
 // RecoveryInfo is the small read-only inspection recovery needs. Finding a
 // backup checks its CID and file sizes; Restore checks its hashes before writing.
 type RecoveryInfo struct {
-	Emmc       *EmmcInfo `json:"emmc"`
-	BootedFrom string    `json:"booted_from"`
-	Backup     string    `json:"backup"`
-	Problem    string    `json:"problem,omitempty"`
+	Datacard   *DataRepairRecovery `json:"datacard,omitempty"`
+	Emmc       *EmmcInfo           `json:"emmc"`
+	BootedFrom string              `json:"booted_from"`
+	Backup     string              `json:"backup"`
+	Problem    string              `json:"problem,omitempty"`
 }
 
 func (c *Config) InspectRecovery(roots []string) (*RecoveryInfo, error) {
@@ -30,6 +32,14 @@ func (c *Config) InspectRecovery(roots []string) (*RecoveryInfo, error) {
 		return nil, err
 	}
 	in := &RecoveryInfo{Emmc: info, BootedFrom: c.BootedFrom()}
+	if c.BootedFrom() == "emmc" {
+		status, err := c.DataRepairStatus()
+		if err == nil {
+			in.Datacard = &status
+		} else {
+			in.Datacard = &DataRepairRecovery{Pending: true, Message: "Start from the andr36oid SD card and open eMMC Installation. Your data was not touched."}
+		}
+	}
 	if err := c.needSD(); err != nil {
 		in.Problem = err.Error()
 	} else if err := c.emmcUnused(); err != nil {

@@ -52,7 +52,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Matikan konsol setelah <xliff:g id="time">%1$s</xliff:g> tanpa PIN</string>
     <string name="parental_shutdown_never">Biarkan halaman waktu habis tetap aktif</string>
-    <string name="parental_refill_custom">Kustom…</string>
+    <string name="parental_refill_custom">Kustom</string>
     <string name="parental_refill_custom_title">Jam istirahat</string>
     <string name="parental_allowed">Aplikasi yang diizinkan</string>
     <string name="parental_allowed_none">Tidak ada. Aplikasi yang dipilih di sini tidak memakan waktu bermain dan tetap bisa dibuka saat waktu habis, seperti aplikasi belajar.</string>

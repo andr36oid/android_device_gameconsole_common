@@ -27,15 +27,15 @@
     <string name="where_easyroms">EASYROMS</string>
     <string name="where_usb">USB-накопитель</string>
     <!-- Progress, on the page and in the notification -->
-    <string name="step_start">Запуск…</string>
-    <string name="step_scan">Поиск файлов сохранений…</string>
+    <string name="step_start">Запуск</string>
+    <string name="step_scan">Поиск файлов сохранений</string>
     <!-- %1$d: file number, %2$d: all files -->
-    <string name="step_backup">Копирование файла %1$d из %2$d…</string>
-    <string name="step_backup_plain">Создание копии…</string>
-    <string name="step_copy">Копирование в другие места…</string>
-    <string name="step_list">Чтение копий…</string>
-    <string name="step_plan">Сравнение с сохранениями на консоли…</string>
-    <string name="step_restore">Восстановление…</string>
+    <string name="step_backup">Копирование файла %1$d из %2$d</string>
+    <string name="step_backup_plain">Создание копии</string>
+    <string name="step_copy">Копирование в другие места</string>
+    <string name="step_list">Чтение копий</string>
+    <string name="step_plan">Сравнение с сохранениями на консоли</string>
+    <string name="step_restore">Восстановление</string>
     <!-- %1$s: e.g. 123 files -->
     <string name="backup_done">Скопировано: %1$s</string>
     <string name="backup_unchanged">С последней копии ничего не изменилось</string>
@@ -168,4 +168,13 @@
         <item>20</item>
         <item>30</item>
     </string-array>
+    <string name="settings_category">Настройки</string>
+    <string name="settings_backup">Сохранить настройки</string>
+    <string name="settings_backup_sub">Лаунчер, питомцы, кнопки, оформление, RetroArch и PPSSPP одним файлом на EASYROMS. Без паролей, часов и настроек экрана.</string>
+    <string name="settings_restore">Восстановить настройки</string>
+    <string name="settings_restore_sub">Из файла на EASYROMS, в том числе с другой консоли</string>
+    <string name="settings_restore_ask">Настройки этой консоли заменятся на настройки с EASYROMS, затем она перезапустится. Сохранения игр останутся как есть.</string>
+    <string name="settings_saved">Настройки сохранены на EASYROMS</string>
+    <string name="settings_none">На EASYROMS нет резервной копии настроек</string>
+    <string name="settings_failed">Не получилось. Карта EASYROMS вставлена и на ней есть свободное место?</string>
 </resources>

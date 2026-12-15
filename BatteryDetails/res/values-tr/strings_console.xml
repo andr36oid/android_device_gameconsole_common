@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_current">Şarj akımı</string>
+    <string name="cx_deep">Derin uyku</string>
+    <string name="cx_capacity">Kapasite testi</string>
+    <string name="cx_health">Pil sağlığı</string>
+    <string name="cx_not_measured">Ölçülmedi</string>
+    <string name="cx_measuring">Ölçülüyor</string>
+    <string name="cx_waiting">Önce şarj edin</string>
+    <string name="cx_failed">Yarıda kaldı</string>
+    <string name="cx_health_worn">%1$d %% - aşınmış, yakında değiştir</string>
+</resources>

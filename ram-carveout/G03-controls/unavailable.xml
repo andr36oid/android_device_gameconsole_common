@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- Device controls (smart home tiles in the power menu): no such
+         apps, no touchscreen. SystemUI then skips the controls component. -->
+    <unavailable-feature name="android.software.controls" />
+</permissions>

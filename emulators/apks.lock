@@ -10,5 +10,5 @@ RetroArch    com.retroarch        1597175267   1.22.2       GPL-3.0-only       7
 
 # PPSSPP is not in this list any more: preinstall/PPSSPP.apk is our own build of 1.19.3
 # for the RK3326 (changes: preinstall/PPSSPP-andr36oid.patch, signed with our key,
-# versionCode 119030100). fetch-apks.sh leaves it alone. A console that already has
+# versionCode 119030200). fetch-apks.sh leaves it alone. A console that already has
 # F-Droid's PPSSPP keeps it: the signatures differ, so ours does not install over it.

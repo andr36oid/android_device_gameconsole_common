@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_cpu">CPU давтамж</string>
+    <string name="cx_gpu">GPU давтамж</string>
+    <string name="cx_ram">RAM давтамж</string>
+    <string name="cx_uv">Хүчдэл бууруулах</string>
+    <string name="cx_apps">Аппын профайл</string>
+    <string name="cx_boost">Давтамж нэмсэн</string>
+    <string name="cx_speed">Нэмсэн хурд</string>
+    <string name="cx_app_count">%1$d өөрийн профайл</string>
+    <plurals name="cx_app_count">
+        <item quantity="one">%d өөрийн профайл</item>
+        <item quantity="other">%d өөрийн профайл</item>
+    </plurals>
+    <plurals name="cx_app_count_short">
+        <item quantity="one">%d апп</item>
+        <item quantity="other">%d апп</item>
+    </plurals>
+</resources>

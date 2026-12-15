@@ -299,7 +299,7 @@ layout() {
 		done
 	done <"$MOUNTS"
 	suffix=$(getprop ro.boot.fstab_suffix)
-	case $suffix in ''|rk30board) suffix=rk30board ;; emmc|emmcsd) ;; *) return 1 ;; esac
+	case $suffix in ''|rk30board) suffix=rk30board ;; emmc|emmcsd|emmcguard) ;; *) return 1 ;; esac
 	[ -r "$FSTABS/fstab.$suffix" ] || return 1
 	while read -r source point rest; do
 		case $source in "$DEV"/*) ;; *) continue ;; esac

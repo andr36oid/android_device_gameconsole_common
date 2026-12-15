@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_light">Durum ışığı</string>
+    <string name="cx_hardware">Donanıma bırak</string>
+    <string name="cx_follow">Pile göre</string>
+    <string name="cx_keep">Uyanıkkenki gibi</string>
+    <string name="cx_custom">Özel</string>
+    <string name="cx_battery">Pil renkleri</string>
+    <string name="cx_charge_full">Şarj / dolu</string>
+</resources>

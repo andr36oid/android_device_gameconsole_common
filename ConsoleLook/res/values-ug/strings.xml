@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_title">خاسلاشتۇرۇش</string>
+    <string name="look_summary">ئالاھىدە رەڭ، ئاۋاز، قوزغىلىش ھەرىكىتى</string>
+    <string name="accent_title">ئالاھىدە رەڭ</string>
+    <string name="accent_default">LineageOS كۆكۈچ يېشىل (كۆڭۈلدىكى)</string>
+    <string name="sounds_title">كۆرۈنمە يۈز ئاۋازى</string>
+    <string name="sounds_android">Android (كۆڭۈلدىكى)</string>
+    <string name="sounds_retro">كونا ئۇسلۇب</string>
+    <string name="sounds_summary">%1$s. «ئاۋاز &gt; ئالىي»دا «چېكىش ئاۋازى» ئوچۇق بولسا ئاڭلىنىدۇ.</string>
+    <string name="bootanim_title">قوزغىلىش ھەرىكىتى</string>
+    <string name="bootanim_lineage">LineageOS (كۆڭۈلدىكى)</string>
+    <string name="bootanim_retro">andr36oid كونا ئۇسلۇبى</string>
+    <string name="bootanim_summary">%1$s. كېيىنكى قوزغىلىشتىن باشلاپ كۆرۈنىدۇ.</string>
+    <string name="bootanim_orbit">andr36oid Orbit ھەرىكىتى</string>
+    <string name="bootanim_signal">andr36oid Signal ھەرىكىتى</string>
+    <string name="bootanim_cartridge">andr36oid Cartridge ھەرىكىتى</string>
+    <string name="boot_progress_title">قوزغىلىش بالدىقى</string>
+    <string name="boot_progress_summary">ئۈسكۈنە قوزغالغاندا تۇغ ئاستىدىكى نېپىز بالداق ئىلگىرىلەيدۇ. كېيىنكى قوزغىلىشتىن باشلاپ كۆرۈنىدۇ.</string>
+    <string name="boot_details_title">قوزغىلىش تەپسىلاتىنى كۆرسەت</string>
+    <string name="boot_log_title">ھەمىشە قوزغىلىش خاتىرىسىنى كۆرسەت</string>
+    <string name="boot_log_summary">ھەر قوزغالغاندا تۇغ ۋە ھەرىكەتنىڭ ئورنىغا ئۈسكۈنە قىلىۋاتقان ئىشلارنىڭ تېكىستى يۆتكىلىپ كۆرسىتىلىدۇ. كېيىنكى قوزغىلىشتىن باشلاپ كۈچكە ئىگە.</string>
+    <string name="boot_details_summary">تۇغ ئاستىدىكى بىر قۇردا ئۈسكۈنە قىلىۋاتقان ئىش كۆرسىتىلىدۇ، مەسىلەن \"رايونلار باغلىنىۋاتىدۇ\". كېيىنكى قوزغىلىشتىن باشلاپ كۆرۈنىدۇ.</string>
+</resources>

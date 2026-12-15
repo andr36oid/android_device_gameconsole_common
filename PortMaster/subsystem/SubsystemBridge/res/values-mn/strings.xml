@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_label">andr36oid дэд систем</string>
+    <string name="portmaster">PortMaster</string>
+    <string name="no_subsystem">Тоглоомын систем суулгаагүй. Эхлээд системийн дүрс файлыг subsystem/darkosen/ хавтаст хийнэ үү.</string>
+</resources>

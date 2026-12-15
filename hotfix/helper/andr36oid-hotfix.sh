@@ -15,6 +15,12 @@ UNPACK=${HOTFIX_UNPACK:-/system/bin/andr36oid-hotfix-unpack}
 LIB=${HOTFIX_LIB:-/system/etc/andr36oid-hotfix-lib.sh}
 SH=${HOTFIX_SH:-/system/bin/sh}
 R=${HOTFIX_ROOT:-}
+# apply (default): before zygote, apply the hotfixes stored in $CARDS; no card is
+# mounted. sync: in the background while Android starts, copy the cards' hotfix
+# folders into $CARDS and restart once when that changed what is stored.
+MODE=${1:-apply}
+CARDS=$DIR/cards
+CHANGED=
 BOOT=
 LOCKED=
 MOUNTED=
@@ -48,7 +54,7 @@ cleanup() {
 
     # Exactly one builtin stat on an ordinary boot; no helper/service otherwise.
     # This is after all hotfix children and cleanup, before init releases Wi-Fi.
-    if [ -e /data/misc/andr36oid-rk915-trial/armed ] && [ -z "${HOTFIX_REEXEC:-}" ]; then
+    if [ "$MODE" = apply ] && [ -e /data/misc/andr36oid-rk915-trial/armed ] && [ -z "${HOTFIX_REEXEC:-}" ]; then
         stamp rk915_trial.begin
         /system/bin/sh /system/etc/andr36oid-rk915-trial-loader.sh || :
         stamp rk915_trial.end
@@ -74,10 +80,12 @@ hotfix_folder() {
 	for d in "$1"/*/; do
 		n=${d%/}
 		n=${n##*/}
-		if [ "$(printf '%s' "$n" | tr '[:upper:]' '[:lower:]')" = hotfix ]; then
+		# Card roots can contain hundreds of game directories. Compare this fixed
+		# ASCII name in the shell instead of starting a tr process for each one.
+		case "$n" in [hH][oO][tT][fF][iI][xX])
 			printf '%s\n' "${d%/}"
 			return
-		fi
+		;; esac
 	done
 }
 
@@ -242,6 +250,121 @@ boot_mount() {
 	return 1
 }
 
+# The EASYROMS folder as vold mounted it, waiting for vold up to HOTFIX_ROMS_WAIT
+# seconds. A second private mount of the same exFAT card next to vold's could make
+# vold's mount fail, so the sync only reads vold's. Empty when there is none.
+easyroms_dir() {
+	local dev majmin n=0 wait=${HOTFIX_ROMS_WAIT:-90} dir
+	if [ -n "${HOTFIX_EASYROMS_DIR:-}" ]; then printf '%s\n' "$HOTFIX_EASYROMS_DIR"; return 0; fi
+	while [ "$(getprop sys.andr36oid.easyroms.ready)" != 1 ]; do
+		n=$((n + 1)); [ "$n" -gt "$wait" ] && return 1; sleep 1
+	done
+	dev=$(getprop sys.andr36oid.easyroms.dev)
+	case $dev in mmcblk[0-9]*p7) ;; *) return 1 ;; esac
+	read -r majmin <"$R/sys/class/block/$dev/dev" 2>/dev/null || return 1
+	majmin=$(printf '%s' "$majmin" | tr : ,)
+	while :; do
+		while read -r src dir rest; do
+			[ "$src" = "/dev/block/vold/public:$majmin" ] && { printf '%s\n' "$dir"; return 0; }
+		done <"${HOTFIX_MOUNTS:-/proc/mounts}"
+		n=$((n + 1)); [ "$n" -gt "$wait" ] && return 1; sleep 1
+	done
+}
+
+# Copies the hotfixes in the hotfix folder under $1 (source $2, files up to $3 bytes)
+# into $CARDS/$2/hotfix and removes stored ones that are no longer on the card. A
+# file is copied again when its size or date on the card changed. CHANGED=1 when
+# anything was copied or removed.
+sync_from() {
+	local folder zip name bytes mtime n=0 total=0 dest=$CARDS/$2/hotfix
+	mkdir -p "$dest" "$DIR/sync-keep/$2" "$DIR/sync-tmp" || return 0
+	folder=$(hotfix_folder "$1")
+	if [ -n "$folder" ]; then
+		for zip in "$folder/"*.fix.zip; do
+			[ -f "$zip" ] || continue
+			name=${zip##*/}
+			n=$((n + 1))
+			# The start's status shows what the sync left out, as the early run used to.
+			HOTFIX_NAME=$(printf '%s' "$name" | tr '\t\r\n' '___')
+			description=
+			source=$2
+			if [ "$n" -gt 16 ]; then status skipped limit; continue; fi
+			bytes=$("$UNPACK" --wait 5 stat -c '%s %Y' "$zip" 2>>"$DIR/log") || continue
+			mtime=${bytes#* }
+			bytes=${bytes%% *}
+			case $bytes in ''|*[!0-9]*) continue ;; esac
+			if [ "$bytes" -gt "$3" ]; then status failed invalid; continue; fi
+			if [ "$((total + bytes))" -gt 268435456 ]; then status skipped limit; continue; fi
+			total=$((total + bytes))
+			mkdir -p "$DIR/sync-keep/$2/$name"
+			[ -f "$dest/$name" ] && [ "$(cat "$dest/$name.card" 2>/dev/null)" = "$bytes $mtime" ] && continue
+			rm -f "$DIR/sync-tmp/$name"
+			if "$UNPACK" --wait 60 cp "$zip" "$DIR/sync-tmp/" 2>>"$DIR/log" && mv -f "$DIR/sync-tmp/$name" "$dest/$name"; then
+				printf '%s %s\n' "$bytes" "$mtime" >"$dest/$name.card"
+				CHANGED=1
+				note "sync $2/$name: copied"
+			else
+				rm -f "$DIR/sync-tmp/$name"
+				status failed storage
+			fi
+		done
+	fi
+	for zip in "$dest/"*.fix.zip; do
+		[ -f "$zip" ] || continue
+		[ -e "$DIR/sync-keep/$2/${zip##*/}" ] && continue
+		rm -f "$zip" "$zip.card"
+		CHANGED=1
+		note "sync $2/${zip##*/}: removed, no longer on the card"
+	done
+}
+
+# Restarts once so the start that follows applies what the sync stored: only before
+# Android has finished starting, never on a safe start or with hotfixes paused, and
+# at most twice in a row.
+sync_restart() {
+	local n
+	if [ "$(getprop ro.boot.andr36oid_safe)" = 1 ]; then note "sync: safe start, the hotfixes apply at the next start"; return 0; fi
+	case $(getprop persist.andr36oid.hotfix.paused) in crash|1) note "sync: hotfixes are paused, not restarting"; return 0 ;; esac
+	n=$(cat "$DIR/sync-restarts" 2>/dev/null)
+	case $n in [0-9]) ;; *) n=0 ;; esac
+	if [ "$n" -ge 2 ]; then note "sync: the cards changed the stored hotfixes on two starts in a row, not restarting again"; return 0; fi
+	if [ "$(getprop sys.boot_completed)" = 1 ]; then note "sync: Android already started, the hotfixes apply at the next start"; return 0; fi
+	echo $((n + 1)) >"$DIR/sync-restarts"
+	note "sync: the stored hotfixes changed, restarting to apply them"
+	setprop sys.powerctl reboot,hotfix
+}
+
+sync_cards() {
+	local boot_id roms
+	boot_id=$(cat /proc/sys/kernel/random/boot_id)
+	[ "$(cat "$DIR/synced" 2>/dev/null)" = "$boot_id" ] && return 0
+	echo "$boot_id" >"$DIR/synced"
+	rm -rf "$DIR/sync-keep" "$DIR/sync-tmp"
+	if boot_mount; then
+		sync_from "$BOOT" BOOT 67108864
+		if [ -n "$MOUNTED" ]; then "$UNPACK" --wait 5 umount "$BOOT_MNT" 2>>"$DIR/log"; MOUNTED=; fi
+		if [ -n "$LOCKED" ]; then rm -rf "$BOOT_LOCK"; LOCKED=; fi
+	else
+		note "sync: BOOT not readable, keeping the stored BOOT hotfixes"
+	fi
+	if roms=$(easyroms_dir); then
+		sync_from "$roms" EASYROMS 134217728
+	else
+		note "sync: EASYROMS not mounted, keeping the stored EASYROMS hotfixes"
+	fi
+	rm -rf "$DIR/sync-keep" "$DIR/sync-tmp"
+	if [ -n "$CHANGED" ]; then sync_restart; else rm -f "$DIR/sync-restarts"; fi
+}
+
+# Any hotfix stored by an earlier sync.
+stored_any() {
+	local zip
+	for zip in "$CARDS"/*/hotfix/*.fix.zip; do
+		[ -f "$zip" ] && return 0
+	done
+	return 1
+}
+
 note() {
 	log -t andr36oid-hotfix "$*"
 	printf '%s\n' "$*" >>"$DIR/log"
@@ -254,32 +377,117 @@ status() {
 	[ "$2" != duplicate ] || note "BOOT wins over EASYROMS for $HOTFIX_NAME"
 }
 
-mkdir -p "$DIR" || exit 0
-chown root:system "$DIR"
-chmod 0750 "$DIR"
+# This part runs before zygote on every start and usually has nothing to do. A program started here
+# costs about 30 ms on the console, so the paths that end early use shell builtins only.
+if [ ! -d "$DIR" ]; then
+	mkdir -p "$DIR" || exit 0
+	chown root:system "$DIR"
+	chmod 0750 "$DIR"
+fi
+if [ "$MODE" = sync ]; then
+	sync_cards
+	exit 0
+fi
+boot_id=
+IFS= read -r boot_id 2>/dev/null </proc/sys/kernel/random/boot_id || boot_id=$(cat /proc/sys/kernel/random/boot_id)
 # No mounts survive a restart. Never remove this directory during the same boot.
-[ -e "$DIR/started" ] && [ "$(cat "$DIR/started")" = "$(cat /proc/sys/kernel/random/boot_id)" ] && exit 0
-rm -rf "$DIR/work" "$DIR/bind"
-mkdir -p "$DIR/work/BOOT" "$DIR/work/EASYROMS" "$DIR/work/boot-files" "$DIR/work/boot-names" "$DIR/bind" || exit 0
-cat /proc/sys/kernel/random/boot_id >"$DIR/started"
+started=
+[ ! -e "$DIR/started" ] || IFS= read -r started 2>/dev/null <"$DIR/started" || :
+[ -n "$started" ] && [ "$started" = "$boot_id" ] && exit 0
+# The work folders of the last start: emptied and made again only when something is to be done,
+# or when the last start left something in them.
+work_reset() {
+	rm -rf "$DIR/work" "$DIR/bind"
+	mkdir -p "$DIR/work/BOOT" "$DIR/work/EASYROMS" "$DIR/work/boot-files" "$DIR/work/boot-names" "$DIR/bind"
+}
+work_leftover() {
+	local entry
+	for entry in "$DIR/bind"/* "$DIR/work"/*/* "$DIR/work/skipped"; do
+		[ -e "$entry" ] && return 0
+	done
+	return 1
+}
+! work_leftover || work_reset || exit 0
+print -r -- "$boot_id" >"$DIR/started"
+status_new=
+[ -f "$DIR/status" ] && [ -f "$DIR/log" ] || status_new=1
 : >"$DIR/status"
 : >"$DIR/log"
-chown root:system "$DIR/status" "$DIR/log"
-chmod 0640 "$DIR/status" "$DIR/log"
+if [ -n "$status_new" ]; then
+	# Emptying a file keeps its owner and mode; only new files need them set.
+	chown root:system "$DIR/status" "$DIR/log"
+	chmod 0640 "$DIR/status" "$DIR/log"
+fi
 TIMING_ACTIVE=1
 stamp start
+# Nothing stored and no older applier asking: done, without a mount or a property.
+if [ -z "${HOTFIX_REEXEC:-}" ] && ! stored_any; then
+	stamp stored.none
+	exit 0
+fi
+# The five properties the quiet check and the run below read, through the native reader in one
+# program start ("name<TAB>value" lines) instead of one getprop each. Without the reader each is
+# asked for on its own. (Cutting them out of a full getprop listing in the shell took 15 s.)
+PROPS=${HOTFIX_PROPS:-/system/bin/andr36oid-guest}
+P_VERSION= P_INCREMENTAL= P_PAUSED= P_SAFE= P_TRIES=
+props_read() {
+	local answer key value
+	if [ -x "$PROPS" ] && answer=$("$PROPS" --properties get 2>/dev/null <<EOF_KEYS
+ro.andr36oid.version
+ro.product.build.version.incremental
+persist.andr36oid.hotfix.paused
+ro.boot.andr36oid_safe
+persist.andr36oid.hotfix.tries
+EOF_KEYS
+	) && [ -n "$answer" ]; then
+		while IFS='	' read -r key value; do
+			case $key in
+			ro.andr36oid.version) P_VERSION=$value ;;
+			ro.product.build.version.incremental) P_INCREMENTAL=$value ;;
+			persist.andr36oid.hotfix.paused) P_PAUSED=$value ;;
+			ro.boot.andr36oid_safe) P_SAFE=$value ;;
+			persist.andr36oid.hotfix.tries) P_TRIES=$value ;;
+			esac
+		done <<EOF_ANSWER
+$answer
+EOF_ANSWER
+		return 0
+	fi
+	P_VERSION=$(getprop ro.andr36oid.version)
+	P_INCREMENTAL=$(getprop ro.product.build.version.incremental)
+	P_PAUSED=$(getprop persist.andr36oid.hotfix.paused)
+	P_SAFE=$(getprop ro.boot.andr36oid_safe)
+	P_TRIES=$(getprop persist.andr36oid.hotfix.tries)
+}
+props_read
+# Quiet start: same build, same stored zips, same pause and safe-start state as the last
+# start, and that start ran nothing (every zip was skipped). Its status stays; no zip is
+# looked at again. About a second per start on a console carrying hotfixes for other builds.
+quiet_sig=
+if [ -z "${HOTFIX_REEXEC:-}" ]; then
+	quiet_sig="$P_VERSION|$P_INCREMENTAL|$P_PAUSED|$P_SAFE|$P_TRIES
+$(stat -c '%n %s %Y' "$CARDS"/*/hotfix/*.fix.zip 2>/dev/null)"
+	if [ -f "$DIR/quiet" ] && [ -f "$DIR/quiet.status" ] && [ "$(<"$DIR/quiet")" = "$quiet_sig" ]; then
+		quiet_status=$(<"$DIR/quiet.status")
+		[ -z "$quiet_status" ] || print -r -- "$quiet_status" >"$DIR/status"
+		stamp quiet
+		exit 0
+	fi
+	rm -f "$DIR/quiet" "$DIR/quiet.status"
+fi
+work_reset || exit 0
 stamp properties.begin
 
-version=$(getprop ro.andr36oid.version)
-incremental=$(getprop ro.product.build.version.incremental)
+version=$P_VERSION
+incremental=$P_INCREMENTAL
 build=$version'|'$incremental
 note "running build: $build"
 reason=
-case $(getprop persist.andr36oid.hotfix.paused) in
+case $P_PAUSED in
 crash) reason=paused ;;
 1) reason=disabled ;;
 esac
-tries=$(getprop persist.andr36oid.hotfix.tries)
+tries=$P_TRIES
 case $tries in 1|2) ;; *) tries=0 ;; esac
 # HOTFIX_REEXEC: a hotfix on an older release ran us (a newer applier) to apply
 # build=any hotfixes its applier skipped. The applier that ran us already counted
@@ -292,30 +500,40 @@ if [ -z "$HOTFIX_REEXEC" ] && [ -z "$reason" ] && [ "$tries" -ge 2 ]; then
 	note "two starts did not finish, pausing hotfixes"
 fi
 # A safe start still records the pause after two failed starts.
-if [ "$(getprop ro.boot.andr36oid_safe)" = 1 ]; then reason=safe; fi
+if [ "$P_SAFE" = 1 ]; then reason=safe; fi
 stamp properties.end
 count=0
 staged=0
-source=BOOT
-if boot_mount; then
-	stamp boot.scan.begin
-	collect "$BOOT" BOOT 67108864
-	stamp boot.scan.end
+if [ -n "${HOTFIX_REEXEC:-}" ]; then
+	# An older release's applier ran us: it read the cards itself, so do as it did.
+	source=BOOT
+	if boot_mount; then
+		stamp boot.scan.begin
+		collect "$BOOT" BOOT 67108864
+		stamp boot.scan.end
+	else
+		HOTFIX_NAME=BOOT
+		description=
+		status skipped unavailable
+	fi
+	stamp boot.umount.begin
+	if [ -n "$MOUNTED" ]; then
+		"$UNPACK" --wait 5 umount "$BOOT_MNT" 2>>"$DIR/log"
+		stamp boot.umount.end "rc=$?"
+		MOUNTED=
+	else
+		stamp boot.umount.end skipped
+	fi
+	if [ -n "$LOCKED" ]; then rm -rf "$BOOT_LOCK"; LOCKED=; fi
+	easyroms_collect || exit 0
 else
-	HOTFIX_NAME=BOOT
-	description=
-	status skipped unavailable
+	stamp stored.scan.begin
+	source=BOOT
+	collect "$CARDS/BOOT" BOOT 67108864
+	source=EASYROMS
+	collect "$CARDS/EASYROMS" EASYROMS 134217728
+	stamp stored.scan.end
 fi
-stamp boot.umount.begin
-if [ -n "$MOUNTED" ]; then
-	"$UNPACK" --wait 5 umount "$BOOT_MNT" 2>>"$DIR/log"
-	stamp boot.umount.end "rc=$?"
-	MOUNTED=
-else
-	stamp boot.umount.end skipped
-fi
-if [ -n "$LOCKED" ]; then rm -rf "$BOOT_LOCK"; LOCKED=; fi
-easyroms_collect || exit 0
 
 stamp apply.begin
 count=0
@@ -373,6 +591,7 @@ for zip in "$DIR/work/BOOT/"*.fix.zip "$DIR/work/EASYROMS/"*.fix.zip; do
 	APPLYING=1
 	setprop sys.andr36oid.hotfix.applying 1
 	note "$HOTFIX_NAME: starting"
+	ran_any=1
 	"$UNPACK" --run "$SH" "$LIB" >>"$DIR/log" 2>&1
 	result=$?
 	setprop sys.andr36oid.hotfix.applying 0
@@ -384,10 +603,16 @@ for zip in "$DIR/work/BOOT/"*.fix.zip "$DIR/work/EASYROMS/"*.fix.zip; do
 	esac
 done
 stamp apply.end
+if [ -z "${ran_any:-}" ] && [ -n "$quiet_sig" ]; then
+	cat "$DIR/status" >"$DIR/quiet.status" && printf '%s' "$quiet_sig" >"$DIR/quiet"
+fi
 rm -rf "$DIR/work/BOOT" "$DIR/work/EASYROMS"
 if [ -f "$DIR/work/skipped" ]; then
 	mv -f "$DIR/work/skipped" "$DIR/skipped"
 else
 	rm -f "$DIR/skipped"
 fi
+# Nothing ran, so nothing is bound from these folders: leave none behind, and the next
+# start has nothing to tidy before its quiet check.
+[ -n "${ran_any:-}" ] || rm -rf "$DIR/work" "$DIR/bind"
 exit 0

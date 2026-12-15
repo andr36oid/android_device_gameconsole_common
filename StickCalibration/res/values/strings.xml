@@ -23,7 +23,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> of 4 directions</string>
     <string name="cal_directions_done">All directions reached</string>
-    <string name="cal_measuring">Measuring the middle, don\'t touch the sticks…</string>
+    <string name="cal_measuring">Measuring the middle, don\'t touch the sticks</string>
 
     <string name="cal_saved">Saved. Games and apps use the new calibration now.</string>
     <string name="cal_not_applied">Saved, but the driver did not take it. Restart the console and check again.</string>

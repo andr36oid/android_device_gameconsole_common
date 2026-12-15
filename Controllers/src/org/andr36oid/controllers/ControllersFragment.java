@@ -66,9 +66,10 @@ public class ControllersFragment extends PreferenceFragment
     }
 
     /** The built-in pad, if it has a motor: the kernel only offers rumble where there is one */
-    private InputDevice rumblePad() {
-        for (int id : mInputManager.getInputDeviceIds()) {
-            final InputDevice device = mInputManager.getInputDevice(id);
+    static InputDevice rumblePad(android.content.Context context) {
+        InputManager manager=context.getSystemService(InputManager.class);
+        for (int id : manager.getInputDeviceIds()) {
+            final InputDevice device = manager.getInputDevice(id);
             if (device != null && device.getVendorId() == Pads.BUILTIN_VENDOR
                     && !device.isExternal() && device.getVibrator().hasVibrator()) {
                 return device;
@@ -78,7 +79,7 @@ public class ControllersFragment extends PreferenceFragment
     }
 
     private void setUpRumble() {
-        if (rumblePad() == null) {
+        if (rumblePad(getContext()) == null) {
             getPreferenceScreen().removePreference(findPreference("rumble"));
             return;
         }
@@ -86,9 +87,7 @@ public class ControllersFragment extends PreferenceFragment
         final String saved = SystemProperties.get(PROP_RUMBLE, RUMBLE_DEFAULT);
         strength.setValue(strength.findIndexOfValue(saved) >= 0 ? saved : RUMBLE_DEFAULT);
         strength.setOnPreferenceChangeListener((pref, value) -> {
-            SystemProperties.set(PROP_RUMBLE, (String) value);
-            // init writes it to the driver; try the new strength right after
-            mHandler.postDelayed(this::testRumble, 300);
+            chooseRumble(getContext(),(String)value);
             return true;
         });
         findPreference("rumble_test").setOnPreferenceClickListener(pref -> {
@@ -98,8 +97,33 @@ public class ControllersFragment extends PreferenceFragment
     }
 
     private void testRumble() {
-        final InputDevice pad = rumblePad();
+        final InputDevice pad = rumblePad(getContext());
         if (pad != null) pad.getVibrator().vibrate(RUMBLE_TEST_MS);
+    }
+
+    /**
+     * The line under each app's title, from the app's own translated text (2026-12-15: the rows had only names like
+     * "Joystick mouse", which says little to someone new). Null when the app has no such text.
+     */
+    private static final java.util.Map<String, String> SUMMARIES = new java.util.HashMap<>();
+    static {
+        SUMMARIES.put("org.andr36oid.buttonmapper", "button_mapping_summary");
+        SUMMARIES.put("org.andr36oid.stickcalibration", "cal_summary");
+        SUMMARIES.put("org.andr36oid.controllertest", "test_summary");
+        SUMMARIES.put("com.gameconsole.joymouse", "active_summary");
+        SUMMARIES.put("org.andr36oid.touchmapper", "settings_summary");
+    }
+
+    static CharSequence appSummary(PackageManager pm, ActivityInfo info, String pkg) {
+        final String name = SUMMARIES.get(pkg);
+        if (name == null) return null;
+        try {
+            final android.content.res.Resources res = pm.getResourcesForApplication(info.applicationInfo);
+            final int id = res.getIdentifier(name, "string", pkg);
+            return id == 0 ? null : res.getText(id);
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            return null;
+        }
     }
 
     /** Fills in each app's entry from its activity, or drops it when the build lacks it. */
@@ -118,6 +142,7 @@ public class ControllersFragment extends PreferenceFragment
             try {
                 final ActivityInfo info = pm.getActivityInfo(component, 0);
                 entry.setTitle(info.loadLabel(pm));
+                entry.setSummary(appSummary(pm, info, component.getPackageName()));
                 entry.setIntent(new Intent().setComponent(component));
             } catch (PackageManager.NameNotFoundException e) {
                 category.removePreference(entry);
@@ -189,11 +214,22 @@ public class ControllersFragment extends PreferenceFragment
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         // gameconsole-ra-players writes it into retroarch.cfg once RetroArch is closed
-        SystemProperties.set(PROP_PLAYER1, (String) newValue);
-        Toast.makeText(getContext(), R.string.player1_later, Toast.LENGTH_LONG).show();
+        choosePlayer1(getContext(),(String)newValue);
         return true;
     }
 
+    static void choosePlayer1(android.content.Context context,String value) {
+        if(!BUILTIN.equals(value)&&!EXTERNAL.equals(value))throw new IllegalArgumentException("Unknown player");
+        SystemProperties.set(PROP_PLAYER1,value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
+        new Handler(Looper.getMainLooper()).post(()->Toast.makeText(context,R.string.player1_later,Toast.LENGTH_LONG).show());
+    }
+    static void chooseRumble(android.content.Context context,String value) {
+        if(!java.util.Arrays.asList(context.getResources().getStringArray(R.array.rumble_strength_values)).contains(value))throw new IllegalArgumentException("Unknown strength");
+        SystemProperties.set(PROP_RUMBLE,value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.controllers.launcher"), null);
+        new Handler(Looper.getMainLooper()).postDelayed(()->{InputDevice pad=rumblePad(context);if(pad!=null)pad.getVibrator().vibrate(RUMBLE_TEST_MS);},300);
+    }
     static String player1() {
         return EXTERNAL.equals(SystemProperties.get(PROP_PLAYER1)) ? EXTERNAL : BUILTIN;
     }

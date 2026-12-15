@@ -21,10 +21,10 @@
     <string name="scan_title">Cari file untuk dihapus</string>
     <string name="scan_summary">Tidak ada yang dihapus sampai Anda memilih dan mengonfirmasi. Butuh sampai satu menit di kartu yang penuh.</string>
     <string name="scan_again_summary">Cari lagi</string>
-    <string name="scan_running">Mencari…</string>
-    <string name="scan_running_files">%1$s file diperiksa…</string>
-    <string name="scan_running_dups">Membandingkan ROM dengan ukuran sama…</string>
-    <string name="delete_running">Menghapus %1$s dari %2$s…</string>
+    <string name="scan_running">Mencari</string>
+    <string name="scan_running_files">%1$s file diperiksa</string>
+    <string name="scan_running_dups">Membandingkan ROM dengan ukuran sama</string>
+    <string name="delete_running">Menghapus %1$s dari %2$s</string>
     <string name="busy">Sedang sibuk, coba lagi sebentar</string>
     <string name="failed">Tidak berhasil (%1$s)</string>
     <string name="cat_found">Bisa dihapus</string>
@@ -58,7 +58,6 @@
     <string name="pick_none">Jangan pilih</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Sama dengan %1$s</string>
-    <string name="cat_folders">Folder terbesar di EASYROMS</string>
     <string name="folder_summary">%1$s, %2$d file</string>
     <string name="confirm_title">Hapus permanen?</string>
     <string name="confirm_files">%1$d file dan folder (%2$s) akan dihapus. Ini tidak bisa dibatalkan.</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">Perkecil game PSP</string>
+    <string name="shrink_summary">Memampatkan gambar disk (ISO ke CSO). Simpanan tetap ada.</string>
+    <string name="shrink_none">Tidak ada gambar disk PSP di EASYROMS yang bisa diperkecil</string>
+    <string name="shrink_confirm">Butuh beberapa menit dan ruang kosong untuk salinan yang lebih kecil. Aslinya dihapus hanya setelah salinan selesai dibuka dan sama persis, byte demi byte. Biarkan konsol tetap di pengisi daya dan jangan bermain selama proses ini.</string>
+    <string name="shrink_start">Perkecil</string>
+    <string name="shrink_packing">Memampatkan, %1$s %%</string>
+    <string name="shrink_checking">Membandingkan dengan aslinya, %1$s %%</string>
+    <string name="shrink_done">%1$s sebelumnya, sekarang %2$s</string>
+    <string name="shrink_failed_pack">Ruang kosong tidak cukup, atau kartu bermasalah. Game dibiarkan apa adanya.</string>
+    <string name="shrink_failed_check">Salinan tidak sama dengan aslinya. Game dibiarkan apa adanya.</string>
+    <string name="shrink_failed_small">Game ini hampir tidak mengecil. Dibiarkan apa adanya.</string>
+    <string name="group_broken">Game rusak</string>
+    <string name="about_broken">File ini terpotong, kosong, atau kurang sebagian, biasanya setelah salinan atau unduhan terhenti. Salin lagi ke kartu, atau hapus.</string>
+    <string name="cat_folders">Ruang per sistem di EASYROMS</string>
 </resources>

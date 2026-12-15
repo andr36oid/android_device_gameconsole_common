@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_cleanup">Цэвэрлэх</string>
+    <string name="cx_rules">Хайлтын дүрэм</string>
+    <string name="cx_scanning">Хайж байна</string>
+    <string name="cx_scan_failed">Хайлт амжилтгүй</string>
+    <string name="cx_not_scanned">Хайгаагүй</string>
+    <string name="cx_dups_on">Давхардлыг оруулна</string>
+    <string name="cx_dups_off">Давхардлыг алгасна</string>
+    <plurals name="cx_states">
+        <item quantity="one">Тоглоом бүрд %d төлөв</item>
+        <item quantity="other">Тоглоом бүрд %d төлөв</item>
+    </plurals>
+    <plurals name="cx_backups">
+        <item quantity="one">Байршил бүрд %d нөөц</item>
+        <item quantity="other">Байршил бүрд %d нөөц</item>
+    </plurals>
+    <string name="cx_nothing">Цэвэрлэх зүйл алга</string>
+    <string name="cx_keep_states">Төлөв үлдээх</string>
+    <string name="cx_dups_on_short">Давхардлыг хайна</string>
+    <string name="cx_dups_off_short">Давхардлыг хайхгүй</string>
+</resources>

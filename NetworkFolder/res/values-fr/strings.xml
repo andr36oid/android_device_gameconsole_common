@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Dossier réseau</string>
+    <string name="app_summary">Un dossier partagé sur un PC ou un NAS accessible depuis cette console</string>
+    <string name="intro">Toutes les applis voient le dossier partagé sous le nom « Network » dans le stockage interne. Les gros jeux se chargent lentement en Wi-Fi. Si le PC est éteint, le dossier est vide.</string>
+    <string name="connect">Se connecter</string>
+    <string name="disconnect">Se déconnecter</string>
+    <string name="state_on">Connecté</string>
+    <string name="state_off">Non connecté</string>
+    <string name="state_working">Connexion en cours</string>
+    <string name="server">PC ou NAS</string>
+    <string name="server_hint">Nom ou adresse, par exemple 192.168.1.20</string>
+    <string name="share">Dossier partagé</string>
+    <string name="share_hint">Nom sur le réseau, par exemple Games</string>
+    <string name="user">Utilisateur</string>
+    <string name="user_hint">Laisser vide si tout le monde peut ouvrir le dossier</string>
+    <string name="password">Mot de passe</string>
+    <string name="password_set">Défini</string>
+    <string name="at_start">Se connecter à chaque démarrage</string>
+    <string name="error_config">Indiquez d’abord le PC et le dossier partagé. Les virgules et les guillemets ne sont pas acceptés.</string>
+    <string name="error_server">Le PC ne répond pas. Est-il allumé et sur le même réseau ? Le partage est-il activé ?</string>
+    <string name="error_login">Nom d’utilisateur ou mot de passe incorrect</string>
+    <string name="error_share">Aucun dossier partagé ne porte ce nom</string>
+    <string name="error_kernel">Ce système ne peut pas ouvrir de dossiers réseau</string>
+    <string name="drive_category">Partager cette console avec un PC</string>
+    <string name="drive">Utiliser la console comme lecteur réseau</string>
+    <string name="drive_about">Un PC, un Mac ou un téléphone sur le même réseau peut accéder à la carte de jeux et au stockage interne. Cette option utilise un peu de mémoire quand elle est activée.</string>
+    <string name="drive_login">Adresse et mot de passe</string>
+    <string name="drive_address">\\\\%1$s (Windows) ou smb://%1$s</string>
+    <string name="drive_no_network">Aucun réseau pour le moment</string>
+    <string name="drive_user">Utilisateur andr36oid, mot de passe %1$s. Appuyez pour obtenir un nouveau mot de passe.</string>
+    <string name="drive_new_title">Créer un nouveau mot de passe ?</string>
+    <string name="drive_new_message">Un PC, un Mac ou un téléphone qui a enregistré l’ancien mot de passe devra se reconnecter avec le nouveau.</string>
+    <string name="drive_new_yes">Nouveau mot de passe</string>
+</resources>

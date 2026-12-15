@@ -130,7 +130,7 @@ final class HoldButton extends View {
             if (mListener != null) post(mListener::onHeld);
         }
         if (held > 0) c.drawArc(mOval, -90, 360f * held / HOLD_MS, false, mFill);
-        final String middle = !isEnabled() ? "—"
+        final String middle = !isEnabled() ? "-"
                 : held > 0 ? String.valueOf((HOLD_MS - held + 999) / 1000) : mLabel;
         final Paint.FontMetrics fm = mText.getFontMetrics();
         c.drawText(middle, cx, cy - (fm.ascent + fm.descent) / 2, mText);

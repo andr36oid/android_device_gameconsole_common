@@ -225,7 +225,7 @@ func (s *Setup) MakeRomFolders() {
 	// the list itself, without the comment lines, is the README
 	var readme strings.Builder
 	readme.WriteString("ROM folders made by andr36oid. Put each system's games into its folder.\n")
-	readme.WriteString("Daijishou (the home screen) and RetroArch can then scan them.\n\n")
+	readme.WriteString("Yasaburō, the home screen, finds them there by itself.\n\n")
 	if b, err := os.ReadFile(list); err == nil {
 		for _, l := range splitLines(string(b)) {
 			if l != "" && !strings.HasPrefix(l, "#") {
@@ -340,15 +340,16 @@ func (s *Setup) copyTo(r io.Reader, dest string) error {
 
 // ReleaseCards tells StorageManagerService the start's steps are done, so it mounts the
 // cards it held back (anything but the boot card; it gives up waiting after 10 minutes).
-// The hold ends for good (persist.andr36oid.setup_done) only once Daijishou is set up: a
-// start cut short or one that left Daijishou's platforms for the next start holds the
-// cards again next time.
+// The hold ends for good (persist.andr36oid.setup_done) only once a bundled Daijishou is
+// set up: a start cut short or one that left Daijishou's platforms for the next start
+// holds the cards again next time. A Daijishou installed by hand is never set up by us,
+// so it must not hold the cards.
 func (s *Setup) ReleaseCards() {
 	const setupDoneProp = "persist.andr36oid.setup_done"
 	if s.Props.Get(setupDoneProp) == "1" {
 		return
 	}
-	if !s.noroms && sys.IsDir(s.djData()) && !sys.Exists(s.djDone()) {
+	if !s.noroms && s.djBundled() && sys.IsDir(s.djData()) && !sys.Exists(s.djDone()) {
 		_ = s.Props.Set("sys.andr36oid.cards_free", "1")
 		s.Log("Daijishou not set up yet, other cards may be mounted now but wait again next start")
 		return

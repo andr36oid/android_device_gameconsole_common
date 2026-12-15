@@ -7,7 +7,7 @@ struct rtoken { int type, parent, start, end; };
 struct rjson { char text[REL_JSON+1]; struct rtoken t[4096]; int count, at, length; };
 struct rpart { char name[NAME_MAX+1], hash[65]; uint64_t size; };
 struct release {
-    char job[17], darkosen[33], minimum[128], name[NAME_MAX+1], hash[65], compressed_hash[65], generation[65];
+    char job[17], darkosen[33], distribution[16], minimum[128], name[NAME_MAX+1], hash[65], compressed_hash[65], generation[65];
     uint64_t revision, size, compressed; unsigned count;
     struct rpart parts[REL_PARTS];
 };
@@ -45,7 +45,7 @@ static void rstring(struct rjson *j,int n,char *out,size_t size,int type) {
     int len=j->t[n].end-j->t[n].start;require(len>=0 && (size_t)len<size,"request field length");
     memcpy(out,j->text+j->t[n].start,(size_t)len);out[len]=0;
 }
-static int rfield(struct rjson *j,int obj,const char *name) {
+static int roptfield(struct rjson *j,int obj,const char *name) {
     int found=-1;
     for (int i=obj+1;i<j->count;++i) if (j->t[i].parent==obj) {
         char key[64];rstring(j,i,key,sizeof(key),'s');int value=i+1;
@@ -53,7 +53,17 @@ static int rfield(struct rjson *j,int obj,const char *name) {
         if (!strcmp(key,name)) {require(found<0,"duplicate request field");found=value;}
         i=value;while (i+1<j->count && j->t[i+1].parent!=obj) i++;
     }
-    require(found>=0,"missing request field");return found;
+    return found;
+}
+static int rfield(struct rjson *j,int obj,const char *name) {
+    int found=roptfield(j,obj,name);require(found>=0,"missing request field");return found;
+}
+static int rdistribution(const char *value) {
+    return !strcasecmp(value,"darkos") || !strcasecmp(value,"darkosre") ||
+           !strcasecmp(value,"darkosen") || !strcasecmp(value,"arkos") ||
+           !strcasecmp(value,"arkos4clone") || !strcasecmp(value,"darkos4clone") ||
+           !strcasecmp(value,"mustardos") ||
+           !strcasecmp(value,"openwrt") || !strcasecmp(value,"debian") || !strcmp(value,"other");
 }
 static void rkeys(struct rjson *j,int obj,const char *allowed) {
     require(j->t[obj].type=='{',"request object");
@@ -80,10 +90,14 @@ static struct release rload_kind(const char *path,const char *job,int partition)
     readat(fd,j->text,(size_t)st.st_size,0);close(fd);j->length=(int)st.st_size;
     require(!memchr(j->text,0,(size_t)j->length),"request NUL");
     rvalue(j,-1,0);rskip(j);require(j->at==j->length,"trailing request data");
-    rkeys(j,0,partition?"|format||darkosen||revision||minimum_andr36oid||image|":"|format||job||darkosen||revision||minimum_andr36oid||image||download|");
+    rkeys(j,0,partition?"|format||distribution||darkosen||revision||minimum_andr36oid||image|":"|format||job||distribution||darkosen||revision||minimum_andr36oid||image||download|");
     require(rnumber(j,0,"format")==1,"request format");struct release r={0};
     if(!partition){rget(j,0,"job",r.job,sizeof(r.job));require(hex(r.job,16) && !strcmp(r.job,job),"request job");}
     rget(j,0,"darkosen",r.darkosen,sizeof(r.darkosen));require(strlen(r.darkosen)==8 && strspn(r.darkosen,"0123456789")==8,"release version");
+    int distribution=roptfield(j,0,"distribution");
+    if(distribution>=0)rstring(j,distribution,r.distribution,sizeof(r.distribution),'s');
+    else strcpy(r.distribution,"darkosen");
+    require(rdistribution(r.distribution),"release distribution");
     r.revision=rnumber(j,0,"revision");require(r.revision>0 && r.revision<=UINT32_MAX,"release revision");
     rget(j,0,"minimum_andr36oid",r.minimum,sizeof(r.minimum));
     int image=rfield(j,0,"image");rkeys(j,image,"|name||size||sha256|");
@@ -146,6 +160,7 @@ static void rinfo(struct release *r,const char *dir,const char *uuid,const char 
     head=round_up(head,cluster);
     uint64_t required=add(round_up(r->size,cluster),head);
     printf("name=%s\nsize=%" PRIu64 "\ncompressed=%" PRIu64 "\nsource_id=%s\ngeneration=%s\nrequired=%" PRIu64 "\nheadroom=%" PRIu64 "\n",r->name,r->size,r->compressed,id,r->generation,required,head);
+    printf("distribution=%s\n",r->distribution);
     fflush(stdout);require(r->size<=limit,"release file-size limit");
     struct statvfs v;if(statvfs(dir,&v))die("release space");require(v.f_bavail*cluster>=required,"release free space");
 }
@@ -174,23 +189,27 @@ static void rmakerecord(struct release *r,const char *uuid,const char *path) {
     struct image x=probe(path);require(x.erofs && (uint64_t)x.st.st_size==r->size,"release record output");
     char id[65],namehex[NAME_MAX*2+1];selection(uuid,r->name,id);tohex((unsigned char *)r->name,strlen(r->name),namehex);
     printf("version=2\norigin=release\ntransport=file\njob=%s\nsource_name_hex=%s\nsource_id=%s\ngeneration=%s\ncard_uuid=%s\ndarkosen=%s\nrevision=%" PRIu64 "\nimage_sha256=%s\noutput_size=%" PRIu64 "\noutput_uuid=%s\nminimum_andr36oid=%s\n",r->job,namehex,id,r->generation,uuid,r->darkosen,r->revision,r->hash,r->size,x.uuid,r->minimum);
+    printf("distribution=%s\n",r->distribution);
 }
 static int release_record_read(const char *path,const char *meta,const char *uuid,const char *orphan,
                                const char *expected_name,struct release *out,int emit) {
     struct stat st;int fd=regular(meta,&st);char text[4096]={0};require(st.st_size>0 && st.st_size<(off_t)sizeof(text),"release record size");readat(fd,text,(size_t)st.st_size,0);close(fd);
     if(strncmp(text,"version=2\n",10))return 0;
     require(!orphan,"release records require release recovery");
-    const char *keys[]={"version","origin","transport","job","source_name_hex","source_id","generation","card_uuid","darkosen","revision","image_sha256","output_size","output_uuid","minimum_andr36oid"};
-    char values[14][768]={{0}};unsigned mask=0;char *p=text;
+    const char *keys[]={"version","origin","transport","job","source_name_hex","source_id","generation","card_uuid","darkosen","revision","image_sha256","output_size","output_uuid","minimum_andr36oid","distribution"};
+    char values[15][768]={{0}};unsigned mask=0;char *p=text;
     while(*p){char *end=strchr(p,'\n');require(end!=NULL,"release record line");*end=0;char *eq=strchr(p,'=');require(eq!=NULL,"release record field");*eq++=0;
-        unsigned i;for(i=0;i<14;++i)if(!strcmp(p,keys[i]))break;require(i<14 && !(mask&(1U<<i)) && strlen(eq)<sizeof(values[0]),"release record key");strcpy(values[i],eq);mask|=1U<<i;p=end+1;}
-    require(mask==16383 && !strcmp(values[1],"release") && !strcmp(values[2],"file") && hex(values[3],16),"release record identity");
+        unsigned i;for(i=0;i<15;++i)if(!strcmp(p,keys[i]))break;require(i<15 && !(mask&(1U<<i)) && strlen(eq)<sizeof(values[0]),"release record key");strcpy(values[i],eq);mask|=1U<<i;p=end+1;}
+    require((mask&16383)==16383 && !strcmp(values[1],"release") && !strcmp(values[2],"file") && hex(values[3],16),"release record identity");
     size_t n=strlen(values[4]);require(n && n<=NAME_MAX*2 && !(n&1) && hex(values[4],n),"release record filename");char name[NAME_MAX+1];
     for(size_t i=0;i<n/2;++i){unsigned c;require(sscanf(values[4]+i*2,"%2x",&c)==1 && c,"release filename NUL");name[i]=(char)c;}name[n/2]=0;
     const char *expected=expected_name?expected_name:(strrchr(path,'/')?strrchr(path,'/')+1:path);
     require(rname(name) && basename_ok(name) && !strcmp(expected,name),"release record filename mismatch");
     char id[65];selection(uuid,name,id);require(!strcmp(id,values[5]) && !strcmp(uuid,values[7]),"release record card");
     struct release r={0};require(strlen(values[8])==8 && strspn(values[8],"0123456789")==8 && hex(values[10],64),"release record version/hash");
+    require(strlen(values[14])<sizeof(r.distribution),"release record distribution length");
+    strcpy(r.distribution,(mask&(1U<<14))?values[14]:"darkosen");
+    require(rdistribution(r.distribution),"release record distribution");
     strcpy(r.darkosen,values[8]);r.revision=number(values[9]);require(r.revision && r.revision<=UINT32_MAX,"release record revision");strcpy(r.hash,values[10]);rgeneration(&r);require(!strcmp(r.generation,values[6]),"release record generation");
     struct image x=probe(path);require(x.erofs && number(values[11])==(uint64_t)x.st.st_size && !strcmp(values[12],x.uuid),"release record output identity");
     require(strlen(values[13])<sizeof(r.minimum),"release minimum length");
@@ -198,7 +217,7 @@ static int release_record_read(const char *path,const char *meta,const char *uui
     if(out)*out=r;
     if(emit){
         for(unsigned i=0;i<14;++i)printf("%s=%s\n",keys[i],values[i]);
-        printf("source_name=%s\nsource_size=0\noffset=0\nsectors=0\n",name);
+        printf("distribution=%s\nsource_name=%s\nsource_size=0\noffset=0\nsectors=0\n",r.distribution,name);
     }
     return 1;
 }

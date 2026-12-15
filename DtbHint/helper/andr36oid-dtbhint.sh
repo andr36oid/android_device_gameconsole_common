@@ -60,7 +60,7 @@ F_SOY="Experimental/Soy-Panel5 Experimental/Soy-Panel5-253x Experimental/Soy-Pan
 # while EE-K36-Panel4 retains the second SD slot (clone-9 V12 without Wi-Fi).
 F_EE_B4="Experimental/EE-K36-Panel1 Experimental/Kinhank-K36 Experimental/EE-K36-Panel4 Experimental/RX6H Experimental/EE-V12-Var2 Experimental/K36S Experimental/R36T Experimental/XF35H Experimental/R36-Max Experimental/S600 Experimental/R39-Max Experimental/T16-Max Experimental/XF40H Experimental/OkRoll-Mux"
 # ... and on GPIO2_B3 (G80 style)
-F_EE_B3="Devices/EE-G80-Panel8 Experimental/EE-V12-Var1-Panel8 Experimental/EE-V12-Var1-Panel3 Experimental/EE-G80-Panel9 Experimental/EE-V12-Var3-Panel3 Experimental/EE-V12-Var3-PanelA Experimental/R36-Ultra Experimental/R36-Ultra-X"
+F_EE_B3="Devices/EE-G80-Panel8 Experimental/EE-V12-Var1-Panel8 Experimental/EE-V12-Var1-Panel8-B Experimental/EE-V12-Var1-Panel3 Experimental/EE-G80-Panel9 Experimental/EE-V12-Var3-Panel3 Experimental/EE-V12-Var3-PanelA Experimental/R36-Ultra Experimental/R36-Ultra-X"
 
 log() {
 	if [ -n "$TEST" ]; then
@@ -837,8 +837,79 @@ device_name() {
 	fi
 }
 
+# Bounded once-per-boot hardware facts; no daemon and no device writes.
+collect_facts() {
+    local dir=${DTBHINT_FACTS_DIR:-$ROOT/data/andr36oid-info}
+    mkdir -p "$dir" || return 1
+    chmod 0755 "$dir"
+    awk -v root="$ROOT" -v dir="$dir" -v test="$TEST" \
+        -v uboot="$(prop andr36oid.info.uboot)" -v panel="$(prop andr36oid.info.panel)" \
+        -v trace="${DTBHINT_FACTS_TRACE:-0}" -v board="$(prop andr36oid.info.board)" '
+    function mark(label,t){if(trace==1){getline t < "/proc/uptime";close("/proc/uptime");split(t,a," ");printf "facts stage %s %s\n",label,a[1] > "/dev/stderr"}}
+    function escape(value) { gsub(/\\/,"\\\\",value);gsub(/"/,"\\\"",value);gsub(/\r/,"",value);gsub(/\t/," ",value);return value }
+    function emit(key,value) { if(value==""||seen[key]++)return;printf "%s\"%s\":\"%s\"",comma,escape(key),escape(value) > pub;comma=",\n" }
+    function identifier(key,value) { if(value=="")return;printf "%s\"%s\":\"%s\"",idcomma,escape(key),escape(value) > ids;idcomma=",\n" }
+    function first(path, value) { value="";getline value < (root path);close(root path);return value }
+    function node(path, value,line,n) { value="";n=0;while((getline line < (root path))>0 && n++<64 && length(value)<4096){value=value (value==""?"":" | ") line}close(root path);emit(path,substr(value,1,4096)) }
+    function banner(line, lower,key) {
+        lower=tolower(line);if(lower ~ /(serial|mac address|cid|unique id)/)return;
+        key="";if(lower ~ /ddr.*(version|mhz|ddr3|ddr4|lpddr)/)key="boot.ddr";
+        else if(lower ~ /bl31.*(version|v[0-9]|release|debug)/)key="boot.bl31";
+        else if(lower ~ /(mali|panfrost).*(version|ddk|driver|r[0-9]+p[0-9]+)/)key="gpu.driver_banner";
+        else if(lower ~ /firmware.*ver/ && lower ~ /(wifi|wlan|8188|8192|915|rtl|rtw)/)key="network.firmware_banner";
+        if(key!="")emit(key,line)
+    }
+    BEGIN {
+        mark("start");pub=dir"/facts.json.tmp";ids=dir"/ids.json.tmp";print "{" > pub;print "{" > ids;
+        emit("format","andr36oid-facts-1");emit("boot.uboot",uboot);emit("boot.panel",panel);emit("boot.board",board);
+        if(test!=""){while((getline line < (root"/dmesg.txt"))>0)banner(line);close(root"/dmesg.txt")}
+        else {
+            cmd="/system/bin/dmesg -S -s 1048576 | /system/bin/grep -F -i -e DDR -e BL31 -e mali -e panfrost -e firmware";
+            n=0;while((cmd | getline line)>0 && n++<32)banner(line);close(cmd)
+        }
+        mark("dmesg");split("/sys/kernel/debug/mmc0/ios /sys/kernel/debug/mmc1/ios /sys/module/mali/version /sys/module/mali_kbase/version /sys/module/panfrost/version /sys/kernel/debug/mali0/gpu_memory /sys/kernel/debug/mali0/mem_pool_size /sys/kernel/debug/dri/0/gpuinfo /sys/kernel/debug/dri/0/panfrost_gpuinfo /sys/module/8188eu/version /sys/module/8188fu/version /sys/module/rtl8188fu/version /proc/net/rtl8188eu/ver_info /proc/net/rtl8188fu/ver_info /sys/kernel/debug/regulator/regulator_summary /sys/kernel/debug/clk/clk_summary",nodes," ");
+        for(k in nodes)node(nodes[k]);
+        # Same PX30/RK3326 DRAM-type bits as drivers/devfreq/event/rockchip-dfi.c:
+        # PMUGRF OS_REG2 offset 0x208, bits 15:13. Read regmap, never /dev/mem.
+        regfile=root"/sys/kernel/debug/regmap/dummy-syscon@ff010000/registers";
+        while((getline line < regfile)>0)if(line ~ /^0*208:/){split(line,words," ");hex=tolower(words[2]);number=0;for(h=1;h<=length(hex);h++)number=number*16+index("0123456789abcdef",substr(hex,h,1))-1;kind=int(number/8192)%8;if(kind==0)emit("memory.kind","DDR4");else if(kind==3)emit("memory.kind","DDR3");else if(kind==5)emit("memory.kind","LPDDR2");else if(kind==6)emit("memory.kind","LPDDR3");else if(kind==7)emit("memory.kind","LPDDR4");break}close(regfile);
+
+        split("name type manfid oemid date hwrev fwrev life_time pre_eol_info csd scr ssr",fields," ");
+        for(device=0;device<4;device++) {
+            base="/sys/block/mmcblk" device "/device/";if(first(base"name")=="")continue;
+            for(k in fields)node(base fields[k]);identifier(base"cid",first(base"cid"));identifier(base"serial",first(base"serial"))
+        }
+        for(zone=0;zone<16;zone++)for(trip=0;trip<12;trip++) {
+            base="/sys/class/thermal/thermal_zone" zone "/trip_point_" trip;value=first(base"_temp");if(value=="")break;emit(base"_temp",value);emit(base"_type",first(base"_type"))
+        }
+        split("wlan0 wlan1 eth0 eth1",interfaces," ");for(k in interfaces){path="/sys/class/net/" interfaces[k] "/address";identifier(path,first(path))}
+        while((getline line < (root"/proc/cpuinfo"))>0)if(line ~ /^Serial[ \t]*:/){sub(/^[^:]*:[ \t]*/,"",line);identifier("/proc/cpuinfo#Serial",line);break}close(root"/proc/cpuinfo");
+        mark("nodes");if(test=="") {
+            cmd="/system/bin/dd if=/dev/block/mmcblk0 bs=512 skip=64 count=512 2>/dev/null | /system/bin/strings | /system/bin/grep -m1 -E \"DDR Version [0-9]|DDR[234L].*[0-9]|LPDDR[234]\"";
+            if((cmd | getline line)>0)emit("boot.ddr_loader",line);close(cmd);
+            cmd="/system/bin/head -c 262144 /dev/block/by-name/trust 2>/dev/null | /system/bin/strings | /system/bin/grep -m1 -E \"BL31.*v[0-9]\"";
+            if((cmd | getline line)>0 && line !~ /%/)emit("boot.bl31_loader",line);close(cmd)
+        }
+        mark("loader");print "\n}" > pub;print "\n}" > ids;close(pub);close(ids)
+    }' </dev/null
+    chmod 0644 "$dir/facts.json.tmp"
+    chmod 0640 "$dir/ids.json.tmp"
+    if [ -z "$TEST" ]; then chown system:system "$dir" "$dir/facts.json.tmp" "$dir/ids.json.tmp"; fi
+    mv "$dir/facts.json.tmp" "$dir/facts.json"
+    mv "$dir/ids.json.tmp" "$dir/ids.json"
+    if [ -z "$TEST" ]; then
+        restorecon "$dir" "$dir/facts.json" "$dir/ids.json" 2>/dev/null
+        # Test only: old images do not have the next-image types. This existing read-only
+        # label is applied to public data only. Private ids keep system-data + mode 0640.
+        if [ "${DTBHINT_FACTS_COMPAT_LABEL:-0}" = "1" ]; then
+            /system/bin/chcon u:object_r:shell_data_file:s0 "$dir" "$dir/facts.json"
+        fi
+    fi
+}
+
 main() {
 	local new own_folder
+	collect_facts
 	nap "$WAIT"
 	gather
 	info uboot "$(uboot_version)"
@@ -900,4 +971,4 @@ main() {
 	return 0
 }
 
-main "$@"
+if [ "${1:-}" = "--facts-only" ]; then collect_facts; else main "$@"; fi

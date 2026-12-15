@@ -1,0 +1,15 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_current">Charge current</string>
+ <string name="cx_deep">Deep sleep</string>
+ <string name="cx_capacity">Capacity test</string>
+ <string name="cx_health">Battery health</string>
+    <!-- The battery health tile when the battery holds less than 70 % of its design capacity. %1$d is the percent. -->
+    <string name="cx_health_worn">%1$d %% - worn, replace soon</string>
+ <string name="cx_not_measured">Not measured</string>
+ <string name="cx_measuring">Measuring</string>
+ <string name="cx_waiting">Charge first</string>
+ <string name="cx_failed">Interrupted</string>
+</resources>

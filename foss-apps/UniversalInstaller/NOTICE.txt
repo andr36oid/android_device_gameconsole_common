@@ -1,8 +1,9 @@
-UniversalInstaller 1.18.0 (app.pwhs.universalinstaller, versionCode 42) - GPL-3.0-only
+Installer 1.18.0-andr36oid (org.andr36oid.installer, versionCode 42) - GPL-3.0-only
 
-Shipped unmodified as published by F-Droid (sha256 01d3b7eb76b1c0c221502004506e5f9eef670157a6d07306661e75271e905840).
-Download: https://f-droid.org/repo/app.pwhs.universalinstaller_42.apk
-Source: https://github.com/pass-with-high-score/universal-installer (F-Droid's source tarball: https://f-droid.org/repo/app.pwhs.universalinstaller_42_src.tar.gz)
+Universal Installer 1.18.0 by pass-with-high-score, built by andr36oid from its source (sha256 83e8d672f2c07b445c40cca676faea3e74ab16fd03677c9fd69d020f084898bd).
+Changed for andr36oid: opens only app files (apk, apks, apkm, xapk) instead of every file, VirusTotal scan, update check and tutorial removed, named Installer.
+Source: https://github.com/andr36oid/universal-installer/tree/andr36oid
+Original source: https://github.com/pass-with-high-score/universal-installer
 
 ================================================================================
                     GNU GENERAL PUBLIC LICENSE

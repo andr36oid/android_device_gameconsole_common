@@ -21,10 +21,10 @@
     <string name="scan_title">Найти файлы для удаления</string>
     <string name="scan_summary">Ничего не удаляется, пока вы сами не выберете и не подтвердите. На заполненной карте занимает до минуты.</string>
     <string name="scan_again_summary">Искать снова</string>
-    <string name="scan_running">Поиск…</string>
-    <string name="scan_running_files">Просмотрено файлов: %1$s…</string>
-    <string name="scan_running_dups">Сравнение ROM-файлов одинакового размера…</string>
-    <string name="delete_running">Удаление: %1$s из %2$s…</string>
+    <string name="scan_running">Поиск</string>
+    <string name="scan_running_files">Просмотрено файлов: %1$s</string>
+    <string name="scan_running_dups">Сравнение ROM-файлов одинакового размера</string>
+    <string name="delete_running">Удаление: %1$s из %2$s</string>
     <string name="busy">Идёт другая операция, попробуйте чуть позже</string>
     <string name="failed">Не получилось (%1$s)</string>
     <string name="cat_found">Можно удалить</string>
@@ -58,7 +58,6 @@
     <string name="pick_none">Снять выбор</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Совпадает с %1$s</string>
-    <string name="cat_folders">Самые большие папки на EASYROMS</string>
     <string name="folder_summary">%1$s, файлов: %2$d</string>
     <string name="confirm_title">Удалить навсегда?</string>
     <string name="confirm_files">Будут удалены файлы и папки (%1$d, %2$s). Это нельзя отменить.</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">Сжать игры PSP</string>
+    <string name="shrink_summary">Сжимает образы дисков (ISO в CSO). Сохранения остаются.</string>
+    <string name="shrink_none">На EASYROMS нет образов дисков PSP, которые можно сжать</string>
+    <string name="shrink_confirm">Это займёт несколько минут и потребует свободного места для сжатой копии. Оригинал удаляется только после того, как копия распакована и совпадает с ним побайтно. Держи консоль на зарядке и не играй в это время.</string>
+    <string name="shrink_start">Сжать</string>
+    <string name="shrink_packing">Сжатие, %1$s %%</string>
+    <string name="shrink_checking">Сверка с оригиналом, %1$s %%</string>
+    <string name="shrink_done">Было %1$s, стало %2$s</string>
+    <string name="shrink_failed_pack">Не хватило свободного места или у карты проблемы. Игра не тронута.</string>
+    <string name="shrink_failed_check">Копия не совпала с оригиналом. Игра не тронута.</string>
+    <string name="shrink_failed_small">Эта игра почти не уменьшается. Она не тронута.</string>
+    <string name="group_broken">Повреждённые игры</string>
+    <string name="about_broken">Эти файлы обрезаны, пустые или в них не хватает части, обычно после прерванного копирования или загрузки. Скопируй их на карту заново или удали.</string>
+    <string name="cat_folders">Место по системам на EASYROMS</string>
 </resources>

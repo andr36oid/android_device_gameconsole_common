@@ -7,6 +7,7 @@
 #include <sys/random.h>
 #define LOADING_PREFIX (640U*480U*4U)
 struct loading_frame {unsigned char *pixels;unsigned width,height,sheet;bool native;};
+#include "andr36oid-loading-label.h"
 static uint32_t loading_u32(const unsigned char *p) {return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static uint64_t loading_u64(const unsigned char *p) {return loading_u32(p)|(uint64_t)loading_u32(p+4)<<32;}
 static int loading_read(int fd,void *buffer,size_t length,uint64_t offset) {

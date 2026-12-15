@@ -6,7 +6,7 @@
     <string name="state_no_emmc">Esta consola no tiene una eMMC integrada que andr36oid pueda activar.</string>
     <string name="state_open_tweaks">Abrir Kernel Tweaks</string>
     <string name="state_off">La eMMC integrada está desactivada. Activa Kernel Tweaks > Almacenamiento eMMC integrado y luego reinicia la consola.</string>
-    <string name="state_reading">Leyendo la eMMC…</string>
+    <string name="state_reading">Leyendo la eMMC</string>
     <string name="state_failed">No se pudieron leer los datos de la eMMC.</string>
     <string name="state_missing">Activada, pero ninguna eMMC respondió. Puede que esta consola no tenga una, o que el kernel la haya dejado apagada porque otra cosa usa sus pines. Un informe de problema tiene los detalles.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, firmware %2$s</string>
     <string name="unknown">Desconocido</string>
     <string name="wear_title">Desgaste</string>
-    <string name="wear_used">%1$d–%2$d%% de su vida útil nominal usada</string>
+    <string name="wear_used">%1$d-%2$d%% de su vida útil nominal usada</string>
     <string name="wear_worn_out">Gastada: superó su vida útil nominal</string>
     <string name="wear_unknown">El chip no informa de ello</string>
     <string name="wear_spare_low">Los bloques de reserva se están agotando</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Velocidad de lectura</string>
     <string name="speed_title">Probar la velocidad de lectura</string>
     <string name="speed_summary">Tarda unos 16 segundos y solo lee</string>
-    <string name="speed_running">Probando…</string>
+    <string name="speed_running">Probando</string>
     <string name="speed_result">Archivos grandes: %1$s/s\nArchivos pequeños: %2$d lecturas/s (%3$s/s)</string>
     <string name="speed_failed">La prueba de velocidad no pudo leer la eMMC.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">¿Hacer copia de %1$s?</string>
     <string name="confirm_text">La copia de %1$s se guarda en la carpeta \"eMMC backup\" de %2$s. La consola se mantiene despierta hasta que termine.</string>
-    <string name="confirm_split">Ese almacenamiento usa FAT32, que admite archivos de hasta 4 GB, así que la imagen se divide en partes numeradas (.001, .002…). Únelas en un ordenador antes de usar la imagen.</string>
+    <string name="confirm_split">Ese almacenamiento usa FAT32, que admite archivos de hasta 4 GB, así que la imagen se divide en partes numeradas (.001, .002). Únelas en un ordenador antes de usar la imagen.</string>
     <string name="confirm_ok">Hacer copia</string>
     <string name="no_space_title">No hay suficiente espacio</string>
     <string name="no_space_text">%1$s necesita %2$s libres para esto, pero tiene %3$s.</string>
 
-    <string name="progress_title">Haciendo copia…</string>
+    <string name="progress_title">Haciendo copia</string>
     <string name="progress_starting">Iniciando. Toca para detener.</string>
     <string name="progress_summary">%1$s de %2$s, quedan %3$s. Toca para detener.</string>
     <string name="stop_title">¿Detener la copia?</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">Cancelar</string>
     <string name="inst_continue">Continuar</string>
     <string name="inst_start">Iniciar</string>
-    <string name="inst_working">Trabajando…</string>
+    <string name="inst_working">Trabajando</string>
     <string name="inst_details">Detalles</string>
     <string name="inst_elapsed">En marcha desde hace %1$s</string>
     <string name="inst_left">quedan %1$s</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">Fallido</string>
     <string name="inst_st_restart">Esperando un reinicio</string>
 
-    <string name="inst_checking">Comprobando la consola…</string>
+    <string name="inst_checking">Comprobando la consola</string>
     <string name="inst_checks">Antes de escribir nada</string>
     <string name="inst_inspect_failed">El instalador no pudo revisar la consola.</string>
     <string name="inst_check_again">Volver a comprobar</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">Hecho hasta ahora</string>
     <string name="inst_log">Registro</string>
     <string name="inst_problems">Qué lo detiene</string>
-    <string name="inst_starting">Iniciando…</string>
+    <string name="inst_starting">Iniciando</string>
     <string name="inst_start_summary">El paso 0 solo lee la eMMC. Todavía no se escribe nada en ella.</string>
     <string name="inst_sectors">%1$s, sectores %2$d-%3$d</string>
     <string name="inst_op_run">%1$s de %2$s, %3$s/s</string>
@@ -310,4 +310,9 @@ Todo lo que hay en la eMMC se sustituye por esta imagen.</string>
     <string name="inst_goback_stock">Apaga la consola. Sin tarjeta SD arranca el sistema original. Con esta tarjeta en la ranura 1 arranca andr36oid, con tus apps y datos.</string>
     <string name="inst_chk_size_datacard">Suficiente para instalar los datos en la tarjeta (los datos permanecen en la tarjeta SD)</string>
     <string name="inst_dc_where_small">Esta eMMC es demasiado pequeña para los datos de Android, así que permanecen en una tarjeta SD. El sistema se instala en la eMMC y la consola usa la tarjeta para sus datos. La tarjeta de datos debe permanecer en la consola: sin ella, Android no se inicia.\n\nAhora eliges tú. La tarjeta de datos se crea al final, después de que la prueba de la eMMC se haya iniciado correctamente.</string>
+    <string name="inst_dc_relink_title">Volver a usar la tarjeta de datos</string>
+    <string name="inst_dc_relink_body">La tarjeta de datos está insertada, pero Android ha arrancado con los datos de la eMMC. No se ha borrado nada. Puedes volver a usar la tarjeta o seguir con los datos de la eMMC. Los cambios hechos desde entonces en la eMMC solo estarán disponibles si usas la eMMC. Se conservarán ambas copias.</string>
+    <string name="inst_dc_keep_emmc">Seguir usando la eMMC</string>
+    <string name="inst_dc_relink_go">Volver a usar la tarjeta</string>
+    <string name="inst_dc_relink_restart">Reinicia para usar tu tarjeta de datos. La consola se reiniciará una vez más para guardar tu elección. Los cambios hechos desde entonces en la eMMC no estarán disponibles mientras uses la tarjeta. Se conservarán ambas copias.</string>
 </resources>

@@ -643,6 +643,9 @@ func (s *Setup) djLibraryArt(item djLibraryItem, owner fsx.Owner) error {
 // subsystem sessions and at boot. ES is closed at both call sites. Disable the
 // whole sync with persist.andr36oid.subsystem_autosync=0.
 func (s *Setup) SyncLibrary() {
+	if !s.djBundled() {
+		return
+	}
 	fields := s.librarySyncFields()
 	if s.Props.Get("persist.andr36oid.subsystem_autosync") == "0" || !sys.IsFile(s.djDB()) {
 		return

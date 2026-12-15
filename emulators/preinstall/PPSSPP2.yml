@@ -1,0 +1,5 @@
+package: org.ppsspp.ppsspp.v2
+version_code: 200000000
+author: github:hrydgard
+description:
+  en: "PSP emulator, version 2.0 (experimental), beside the regular PPSSPP"

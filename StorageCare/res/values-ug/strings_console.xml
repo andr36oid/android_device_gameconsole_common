@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_cleanup">تازىلاش</string>
+    <string name="cx_rules">ئىزدەش قائىدىلىرى</string>
+    <string name="cx_scanning">ئىزدەۋاتىدۇ</string>
+    <string name="cx_scan_failed">ئىزدەش مەغلۇپ بولدى</string>
+    <string name="cx_not_scanned">ئىزدەلمىگەن</string>
+    <string name="cx_dups_on">تەكرارلىرى قوشۇلغان</string>
+    <string name="cx_dups_off">تەكرارلىرى قوشۇلمىغان</string>
+    <plurals name="cx_states">
+        <item quantity="one">ھەر ئويۇنغا %d ھالەت</item>
+        <item quantity="other">ھەر ئويۇنغا %d ھالەت</item>
+    </plurals>
+    <plurals name="cx_backups">
+        <item quantity="one">ھەر جايدا %d زاپاس</item>
+        <item quantity="other">ھەر جايدا %d زاپاس</item>
+    </plurals>
+    <string name="cx_nothing">تازىلايدىغان نەرسە يوق</string>
+    <string name="cx_keep_states">ھالەت ساقلانمىسىنى قالدۇر</string>
+    <string name="cx_dups_on_short">تەكرارلار ئوچۇق</string>
+    <string name="cx_dups_off_short">تەكرارلار تاقاق</string>
+</resources>

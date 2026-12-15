@@ -42,13 +42,31 @@ public class ProfileCommandReceiver extends BroadcastReceiver {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** The game the last foreground message asked for: a late look is only for that one. */
+    private static String sGame = "";
+
     @Override
     public void onReceive(Context context, Intent intent) {
         if (intent.getBooleanExtra(GameTurbo.FOREGROUND, false)) {
             if (ACTION_SET.equals(intent.getAction())) {
                 String pkg = intent.getStringExtra(GameTurbo.PACKAGE);
                 if (pkg == null || !pkg.matches("[a-zA-Z0-9_.]+")) return;
+                sGame = pkg;
                 GameTurbo.foreground(context, pkg);
+                // The message comes as the game's task moves up; its window may not be in front
+                // yet, and then Turbo stands back with nobody asking again (2026-12-09: a 3DS game
+                // ran with the GPU at 400 instead of 520 MHz). Once more when it has settled.
+                if (!GameTurbo.activeFor(context, pkg)) {
+                    final PendingResult later = goAsync();
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                        try {
+                            // another game was started in the meantime: that one counts
+                            if (pkg.equals(sGame)) GameTurbo.foreground(context, pkg);
+                        } finally {
+                            later.finish();
+                        }
+                    }, 1500);
+                }
             } else if (ACTION_RESTORE.equals(intent.getAction())) {
                 GameTurbo.foreground(context, "");
             }

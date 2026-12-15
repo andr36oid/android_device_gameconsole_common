@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_touch">Sterowanie dotykowe</string>
+    <string name="cx_profile">Profil aplikacji</string>
+    <string name="cx_choose_app">Wybierz aplikację</string>
+    <plurals name="cx_profiles"><item quantity="one">%d profil</item><item quantity="few">%d profile</item><item quantity="many">%d profili</item><item quantity="other">%d profilu</item></plurals>
+    <string name="cx_none">Brak</string>
+</resources>

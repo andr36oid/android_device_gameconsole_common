@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="netplay_title">雙人連線遊玩</string>
+    <string name="netplay_intro">兩台掌機可透過 Wi-Fi 一起玩同一款遊戲，附近沒有路由器也可以。讓一台掌機開啟無線基地台，再用另一台連線。兩台都需要 Wi-Fi（內建或使用 USB Wi-Fi 網卡），並且要有同一款遊戲。</string>
+    <string name="netplay_hotspot_q">1. 在第一台掌機開啟無線基地台</string>
+    <string name="netplay_hotspot_a">接上 Wi-Fi 網卡，到「設定 &gt; Wi‑Fi &amp; Bluetooth &gt; 無線基地台與網路共用 &gt; Wi‑Fi 無線基地台」開啟。基地台的名稱和密碼都在這一頁。接著在第二台掌機開啟「設定 &gt; Wi‑Fi &amp; Bluetooth &gt; Wi‑Fi」，連到這個基地台。即使顯示無法上網，也可以繼續。</string>
+    <string name="netplay_hotspot_fail">無法開啟基地台嗎？有些網卡不支援這項功能。可交換兩台掌機的網卡，或讓兩台都連到同一個家用 Wi-Fi 或手機熱點。</string>
+    <string name="netplay_game_q">2. 兩台掌機開啟同一款遊戲</string>
+    <string name="netplay_game_a">兩台掌機要用相同的遊戲檔（版本和地區都相同）及模擬器，否則可能無法連線，或是遊戲不同步。</string>
+    <string name="netplay_host_q">3. 第一台掌機：建立連線主機</string>
+    <string name="netplay_menu">開啟 RetroArch 選單</string>
+    <string name="netplay_host_a">按 B 回到「主選單」，開啟「連線對戰」，再選擇「建立連線主機」。接著關閉選單並等候。</string>
+    <string name="netplay_join_q">4. 第二台掌機：加入遊戲</string>
+    <string name="netplay_join_a">用同樣的方式開啟選單，進入「連線對戰」並選擇「掃描區域網路主機」，再從清單選擇第一台掌機。兩台掌機會重新開始遊戲，第二台掌機是玩家 2。</string>
+    <string name="netplay_join_ip">清單裡沒有嗎？在第二台掌機開啟「設定 &gt; Wi‑Fi &amp; Bluetooth &gt; Wi‑Fi」並選擇已連線的基地台，再查看「進階 &gt; 閘道」。回到 RetroArch 的「連線對戰」，選擇「手動連線到主機」並輸入這個位址。</string>
+    <string name="netplay_games_q">哪些遊戲效果最好</string>
+    <string name="netplay_games_a">NES、Master System、Mega Drive 和 PC Engine 遊戲可順暢連線。SNES 也可以，但按鍵反應會稍慢。Game Boy 和 GBA 遊戲不支援同一台主機上的雙人模式，因此無法用這個方式一起玩。這台掌機的效能不足以連線玩 PlayStation 遊戲。</string>
+    <string name="netplay_tips">讓兩台掌機靠近一點。無線基地台較耗電，玩完記得關閉。連線遊玩會以裝置名稱作為你的暱稱。可在 RetroArch 的「設定 &gt; 使用者 &gt; 使用者名稱」變更。</string>
+</resources>

@@ -19,8 +19,23 @@
         android:summary="@string/save_summary_file" />
 
     <Preference
+        android:key="qr"
+        android:title="@string/qr_title"
+        android:summary="@string/qr_summary" />
+
+    <Preference
+        android:key="recent_crashes"
+        android:title="@string/recent_crashes_title"
+        android:summary="@string/recent_crashes_summary" />
+
+    <Preference
         android:key="last_start"
         android:title="@string/last_start_title"
+        android:selectable="false" />
+
+    <Preference
+        android:key="boot_budget"
+        android:title="@string/boot_budget_title"
         android:selectable="false" />
 
     <Preference

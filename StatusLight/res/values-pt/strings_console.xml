@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Ativada</string>
+    <string name="cx_off">Desativada</string>
+    <string name="cx_default">Predefinição</string>
+    <string name="cx_light">Luz de estado</string>
+    <string name="cx_hardware">Hardware</string>
+    <string name="cx_follow">Seguir a bateria</string>
+    <string name="cx_keep">Como com a consola ativa</string>
+    <string name="cx_custom">Personalizado</string>
+    <string name="cx_battery">Cores da bateria</string>
+    <string name="cx_charge_full">A carregar / carregada</string>
+</resources>

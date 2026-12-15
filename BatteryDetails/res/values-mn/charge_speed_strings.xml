@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="speed_setting">Цэнэглэх хурд</string>
+    <string name="speed_default">Өгөгдмөл (<xliff:g id="ma">%1$d</xliff:g> mA, ойролцоогоор <xliff:g id="watts">%2$s</xliff:g> W)</string>
+    <string name="speed_choice"><xliff:g id="ma">%1$d</xliff:g> mA, ойролцоогоор <xliff:g id="watts">%2$s</xliff:g> W</string>
+    <string name="speed_summary_default">Консолын өгөгдмөл: батерейд <xliff:g id="ma">%1$d</xliff:g> mA, ойролцоогоор <xliff:g id="watts">%2$s</xliff:g> W.</string>
+    <string name="speed_summary_slower"><xliff:g id="ma">%1$d</xliff:g> mA, ойролцоогоор <xliff:g id="watts">%2$s</xliff:g> W. Өгөгдмөлөөс удаан: халалт, батерейн элэгдэл бага.</string>
+    <string name="speed_summary_faster"><xliff:g id="ma">%1$d</xliff:g> mA, ойролцоогоор <xliff:g id="watts">%2$s</xliff:g> W. Өгөгдмөлөөс хурдан: дор хаяж <xliff:g id="amps">%3$s</xliff:g> A (<xliff:g id="charger_watts">%4$s</xliff:g> W) өгөх цэнэглэгч хэрэгтэй.</string>
+    <string name="speed_warning_title">Өгөгдмөлөөс хурдан цэнэглэх үү?</string>
+    <string name="speed_warning"><xliff:g id="ma">%1$d</xliff:g> mA-аар цэнэглэхэд (батерейд ойролцоогоор <xliff:g id="watts">%2$s</xliff:g> W) батерей ба консол илүү халж, батерей хурдан элэгдэнэ. Цэнэглэгч дор хаяж <xliff:g id="amps">%3$s</xliff:g> A (<xliff:g id="charger_watts">%4$s</xliff:g> W) өгөх ёстой. Чадал багатай цэнэглэгч, компьютерын USB порт эсвэл нарийн кабель ашиглавал цэнэг тасалдах, бүр дуусах магадлалтай. Хамгийн өндөр хурдаар цэнэглэхдээ тэжээлийн чипэд (RK817) дулаан сарниулагч тавихад зүгээр. Чадал хүрэлцэх цэнэглэгчээр, консол халаагүй үед л ашиглаарай.</string>
+    <string name="speed_warning_ok">Хурдан цэнэглэх</string>
+</resources>

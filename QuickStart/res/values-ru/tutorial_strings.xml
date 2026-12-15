@@ -56,9 +56,7 @@
     <string name="tutorial_press_r2">Нажмите R2</string>
 
     <!-- FN = home -->
-    <string name="tutorial_home_title">FN — кнопка «Домой»</string>
-    <string name="tutorial_home_body">Нажмите одну FN, чтобы попасть на главный экран откуда угодно, даже из игры. Главный экран — это Daijishou, там ваши игры и приложения.\n\nПопробуйте: нажмите FN. Через несколько секунд обучение вернётся само.</string>
-    <string name="tutorial_home_body_simple">Нажмите одну FN, чтобы попасть на главный экран откуда угодно, даже из игры. Главный экран — это Simple UI: любимые приложения во вкладке «Закреплённые», все — во вкладке «Приложения».\n\nПопробуйте: нажмите FN. Через несколько секунд обучение вернётся само.</string>
+    <string name="tutorial_home_title">FN - кнопка «Домой»</string>
     <string name="tutorial_home_task">Нажмите FN</string>
     <string name="tutorial_home_back">С возвращением. Вот и всё.</string>
 
@@ -78,8 +76,8 @@
 
     <!-- Joystick mouse -->
     <string name="tutorial_mouse_title">Мышь-джойстик</string>
-    <string name="tutorial_mouse_body">Некоторым приложениям нужен сенсорный экран. Для них правый стик может двигать указатель мыши. A — клик, L1 — правый клик, левый стик прокручивает.\n\nЧтобы включить или выключить мышь, зажмите оба стика (L3 + R3) на секунду.</string>
-    <string name="tutorial_mouse_body_fn">Некоторым приложениям нужен сенсорный экран. Для них правый стик может двигать указатель мыши. A — клик, L1 — правый клик, левый стик прокручивает.\n\nЧтобы включить или выключить мышь, зажмите оба стика (L3 + R3) на секунду или нажмите FN + X.</string>
+    <string name="tutorial_mouse_body">Некоторым приложениям нужен сенсорный экран. Для них правый стик может двигать указатель мыши. A - клик, L1 - правый клик, левый стик прокручивает.\n\nЧтобы включить или выключить мышь, зажмите оба стика (L3 + R3) на секунду.</string>
+    <string name="tutorial_mouse_body_fn">Некоторым приложениям нужен сенсорный экран. Для них правый стик может двигать указатель мыши. A - клик, L1 - правый клик, левый стик прокручивает.\n\nЧтобы включить или выключить мышь, зажмите оба стика (L3 + R3) на секунду или нажмите FN + X.</string>
     <string name="tutorial_mouse_on">Включите мышь</string>
     <string name="tutorial_mouse_off">Снова выключите её</string>
 
@@ -91,8 +89,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">Куда класть игры</string>
-    <string name="tutorial_games_body">Вставьте SD-карту в компьютер. Кроме маленького диска BOOT появится большой диск EASYROMS: он для ваших игр.\n\nДля каждой системы сделайте свою папку с именем вроде nes, snes, gba, megadrive или psx.\n\nЗатем откройте Daijishou (нажмите FN), добавьте платформу и выберите её папку на EASYROMS. Daijishou покажет список игр и будет запускать их в RetroArch или PPSSPP.</string>
-    <string name="tutorial_games_body_no_fn">Вставьте SD-карту в компьютер. Кроме маленького диска BOOT появится большой диск EASYROMS: он для ваших игр.\n\nДля каждой системы сделайте свою папку с именем вроде nes, snes, gba, megadrive или psx.\n\nЗатем откройте Daijishou, добавьте платформу и выберите её папку на EASYROMS. Daijishou покажет список игр и будет запускать их в RetroArch или PPSSPP.</string>
     <!-- Under the games text, when the EASYROMS partition was found -->
     <string name="tutorial_games_space">EASYROMS на этой карте: свободно <xliff:g id="free">%1$s</xliff:g> из <xliff:g id="total">%2$s</xliff:g>.</string>
 
@@ -104,4 +100,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">Обучение</string>
     <string name="tutorial_change_fn">Изменить FN</string>
+    <string name="tutorial_home_body">Нажмите только FN, чтобы вернуться на главный экран из любого места, даже из игры. Главный экран Yasaburō показывает ваши игры и приложения.\n\nПопробуйте: нажмите FN. Через несколько секунд обучение откроется снова.</string>
+    <string name="tutorial_games_body_ready">Вставьте SD-карту в компьютер. Кроме небольшого раздела BOOT вы увидите большой раздел EASYROMS для игр.\n\nКладите каждую игру в папку её системы, например nes, snes, gba, megadrive или psx.\n\nYasaburō (нажмите FN) знает эти системы и их папки. При каждом возвращении на главный экран он сам ищет новые игры и показывает системы, для которых есть игры.</string>
+    <string name="tutorial_games_body_ready_no_fn">Вставьте SD-карту в компьютер. Кроме небольшого раздела BOOT вы увидите большой раздел EASYROMS для игр.\n\nКладите каждую игру в папку её системы, например nes, snes, gba, megadrive или psx.\n\nГлавный экран Yasaburō знает эти системы и их папки. Каждый раз, когда вы на него возвращаетесь, он сам ищет новые игры и показывает системы, для которых есть игры.</string>
 </resources>

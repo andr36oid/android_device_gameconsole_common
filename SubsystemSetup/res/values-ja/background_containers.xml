@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">本体と同時に起動</string>
+    <string name="bg_memory">メモリの上限</string>
+    <string name="bg_shell">シェルを開く</string>
+    <string name="bg_remove">このコンテナを削除</string>
+    <string name="bg_stop">今すぐ停止</string>
+    <string name="bg_hold_remove">長押しでコンテナを削除します。</string>
+    <string name="bg_remove_confirm">%1$s とその設定を削除しますか？ 元のファイルとゲームは残ります。</string>
+    <string name="bg_shell_command">パソコンの adb で次のコマンドを実行してください。</string>
+    <string name="bg_copy">コマンドをコピー</string>
+    <string name="bg_needs_stop">停止が必要</string>
+    <string name="bg_on">オン</string>
+    <string name="bg_off">オフ</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s がバックグラウンドで実行中</string>
+    <string name="bg_home_running_many">%1$s がバックグラウンドで実行中</string>
+    <string name="bg_cpu">CPU 使用時間の上限</string>
+    <string name="bg_cpu_value">1 コアの %1$d%%</string>
+</resources>

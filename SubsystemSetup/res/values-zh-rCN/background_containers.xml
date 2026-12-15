@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">开机时启动</string>
+    <string name="bg_memory">内存上限</string>
+    <string name="bg_shell">打开命令行</string>
+    <string name="bg_remove">移除此容器</string>
+    <string name="bg_stop">立即停止</string>
+    <string name="bg_hold_remove">长按可移除此容器。</string>
+    <string name="bg_remove_confirm">移除 %1$s 及其设置？原文件和游戏会保留。</string>
+    <string name="bg_shell_command">请在电脑上通过 adb 运行以下命令：</string>
+    <string name="bg_copy">复制命令</string>
+    <string name="bg_needs_stop">需要停止</string>
+    <string name="bg_on">开启</string>
+    <string name="bg_off">关闭</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s 正在后台运行</string>
+    <string name="bg_home_running_many">%1$s 都在后台运行</string>
+    <string name="bg_cpu">CPU 时间上限</string>
+    <string name="bg_cpu_value">单个核心的 %1$d%%</string>
+</resources>

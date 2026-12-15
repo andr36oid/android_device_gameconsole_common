@@ -7,7 +7,7 @@
     <string name="intro">Alguns sistemas precisam de um arquivo do console original (uma BIOS) antes que os jogos abram. Coloque esses arquivos na pasta bios do EASYROMS.</string>
     <!-- The same, for a card set up without EASYROMS (.noroms) -->
     <string name="intro_internal">Alguns sistemas precisam de um arquivo do console original (uma BIOS) antes que os jogos abram. Coloque esses arquivos na pasta bios do armazenamento interno.</string>
-    <string name="checking">Verificando…</string>
+    <string name="checking">Verificando</string>
     <string name="check_failed">Não foi possível fazer a verificação. Reinicie o console e tente de novo.</string>
     <string name="no_easyroms_title">EASYROMS não está disponível agora</string>
     <string name="no_easyroms_summary">Coloque de volta o cartão SD com a partição EASYROMS e abra esta página de novo.</string>

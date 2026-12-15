@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Folder jaringan</string>
+    <string name="app_summary">Akses folder bersama dari PC atau NAS di konsol ini</string>
+    <string name="intro">Folder bersama muncul dengan nama “Network” di penyimpanan internal untuk semua aplikasi. Game besar dimuat lebih lambat lewat Wi-Fi. Saat PC mati, folder ini kosong.</string>
+    <string name="connect">Hubungkan</string>
+    <string name="disconnect">Putuskan koneksi</string>
+    <string name="state_on">Terhubung</string>
+    <string name="state_off">Tidak terhubung</string>
+    <string name="state_working">Menghubungkan</string>
+    <string name="server">PC atau NAS</string>
+    <string name="server_hint">Nama atau alamat, misalnya 192.168.1.20</string>
+    <string name="share">Folder bersama</string>
+    <string name="share_hint">Nama di jaringan, misalnya Games</string>
+    <string name="user">Pengguna</string>
+    <string name="user_hint">Kosongkan jika siapa saja boleh membuka folder ini</string>
+    <string name="password">Kata sandi</string>
+    <string name="password_set">Sudah diatur</string>
+    <string name="at_start">Hubungkan setiap kali konsol dinyalakan</string>
+    <string name="error_config">Masukkan PC dan folder bersama terlebih dahulu. Koma dan tanda kutip tidak bisa digunakan.</string>
+    <string name="error_server">PC tidak merespons. Apakah PC menyala, tersambung ke jaringan yang sama, dan fitur berbagi sudah aktif?</string>
+    <string name="error_login">Nama pengguna atau kata sandi salah</string>
+    <string name="error_share">Tidak ada folder bersama dengan nama itu</string>
+    <string name="error_kernel">Sistem ini tidak bisa membuka folder jaringan</string>
+    <string name="drive_category">Bagikan konsol ini ke PC</string>
+    <string name="drive">Gunakan konsol ini sebagai drive jaringan</string>
+    <string name="drive_about">PC, Mac, atau ponsel di jaringan yang sama bisa membuka kartu game dan penyimpanan internal. Fitur ini memakai sedikit memori saat aktif.</string>
+    <string name="drive_login">Alamat dan kata sandi</string>
+    <string name="drive_address">\\\\%1$s (Windows) atau smb://%1$s</string>
+    <string name="drive_no_network">Tidak ada jaringan saat ini</string>
+    <string name="drive_user">Pengguna andr36oid, kata sandi %1$s. Tekan untuk membuat kata sandi baru.</string>
+    <string name="drive_new_title">Buat kata sandi baru?</string>
+    <string name="drive_new_message">PC, Mac, atau ponsel yang menyimpan kata sandi lama harus masuk lagi dengan kata sandi baru.</string>
+    <string name="drive_new_yes">Kata sandi baru</string>
+</resources>

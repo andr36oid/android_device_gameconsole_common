@@ -43,6 +43,7 @@ final class Checker {
                 out.write(request.getBytes(StandardCharsets.UTF_8));
             }
             SystemProperties.set("ctl.start", SERVICE);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cardcheck.launcher"), null);
             return true;
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "can't start the check", e);

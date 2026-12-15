@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="sl_title">Төлөвийн гэрэл</string>
+    <string name="sl_summary">Батерей, цэнэглэлт, мэдэгдлийг гэрлээр заах</string>
+    <string name="sl_intro">Консолын голд, Fn-ийн доорх гэрэл. Цэнэг багасахад, цэнэглэхэд, мэдэгдэл ирэхэд хэрхэн асахыг сонгоно уу. Консол унтахад ажилласаар байх ч анивчихгүй.</string>
+    <string name="sl_missing">Энэ консолын гэрлийг одоогоор удирдах боломжгүй.</string>
+    <string name="sl_now">Одоогийн төлөв</string>
+    <string name="sl_now_battery"><xliff:g id="color">%1$s</xliff:g>, цэнэг <xliff:g id="level">%2$s</xliff:g> %%</string>
+    <string name="sl_now_charging"><xliff:g id="color">%1$s</xliff:g>, цэнэглэж байна</string>
+    <string name="sl_now_full"><xliff:g id="color">%1$s</xliff:g>, цэнэг дүүрсэн</string>
+    <string name="sl_now_notify"><xliff:g id="color">%1$s</xliff:g>, мэдэгдэлтэй</string>
+    <string name="sl_now_check">Өнгө шалгаж байна</string>
+    <string name="sl_cat_battery">Батерей</string>
+    <string name="sl_style">Гэрлийн заалт</string>
+    <string name="sl_style_red_low"><xliff:g id="level">%1$s</xliff:g> %% буюу түүнээс бага бол улаан</string>
+    <string name="sl_style_color_red_low"><xliff:g id="color">%1$s</xliff:g>, <xliff:g id="level">%2$s</xliff:g> %% буюу бага бол улаан</string>
+    <string name="sl_style_three"><xliff:g id="high">%1$s</xliff:g>, 30 %%-аас доош <xliff:g id="middle">%2$s</xliff:g>, 10 %% дээр улаан</string>
+    <string name="sl_style_two">30 %%-аас доош <xliff:g id="middle">%1$s</xliff:g>, 10 %% дээр улаан</string>
+    <string name="sl_style_always">Үргэлж <xliff:g id="color">%1$s</xliff:g></string>
+    <string name="sl_style_custom">Өөрийн тохиргоо: <xliff:g id="rules">%1$s</xliff:g></string>
+    <string name="sl_below"><xliff:g id="level">%2$s</xliff:g> %%-аас доош <xliff:g id="color">%1$s</xliff:g></string>
+    <string name="sl_blink_low">Цэнэг багасахад анивчих</string>
+    <string name="sl_blink_low_summary">Цэнэг багассаныг анзаарахад амар болгохын тулд гэрэл анивчина</string>
+    <string name="sl_blinking"><xliff:g id="color">%1$s</xliff:g>, анивчиж байна</string>
+    <string name="sl_hardware">Төхөөрөмжөөр удирдуулах</string>
+    <string name="sl_cat_charger">Цэнэглэгч</string>
+    <string name="sl_charging">Цэнэглэх үед</string>
+    <string name="sl_full">Цэнэг дүүрэхэд</string>
+    <string name="sl_follow_battery">Цэнэглэгчгүй үеийн өнгө</string>
+    <string name="sl_follow_charging">Цэнэглэх үеийнхтэй адил</string>
+    <string name="sl_sleep">Унтах үеийн гэрэл</string>
+    <string name="sl_sleep_automatic">Автомат</string>
+    <string name="sl_sleep_automatic_summary">Консол унтраах боломжтой бол унтарна</string>
+    <string name="sl_sleep_keep">Сэрүүн үетэй адил</string>
+    <string name="sl_cat_notifications">Мэдэгдэл</string>
+    <string name="sl_notify">Мэдэгдэл ирэхэд анивчих</string>
+    <string name="sl_notify_summary">Дэлгэц унтарсан бөгөөд хүлээгдэж буй мэдэгдэлтэй бол гэрэл анивчина. Консол унтвал тогтмол асна.</string>
+    <string name="sl_notify_colors">Апп бүрийн өнгө</string>
+    <string name="sl_notify_colors_summary">Апп бүрд өнгө сонгоно уу. Гэрэл гаргаж чадах хамгийн ойролцоо өнгөөр асна.</string>
+    <string name="sl_cat_tools">Хэрэгслүүд</string>
+    <string name="sl_check">Өнгө шалгах</string>
+    <string name="sl_check_summary">Сонгосон өнгө гарахгүй байна уу? Консолын гэрэл ямар өнгө гаргаж чаддагийг шалгана уу.</string>
+    <string name="sl_reset">Өгөгдмөлд буцаах</string>
+    <string name="sl_reset_summary">Энэ хуудасны бүх тохиргоо, өнгөний шалгалтыг буцаана</string>
+    <string name="sl_check_intro">Гэрэл <xliff:g id="count">%1$d</xliff:g> тохиргоогоор ээлжлэн асна. Тэр бүр гэрлээ хараад өнгийг сонгоно уу. Хуулбар консолын холболт янз бүр тул ингэж бодит боломжийг нь олно.</string>
+    <string name="sl_check_go">Эхлүүлэх</string>
+    <string name="sl_check_step">Ямар гэрэл харагдаж байна? (<xliff:g id="step">%1$d</xliff:g> / <xliff:g id="count">%2$d</xliff:g>)</string>
+    <string name="sl_check_other">Өөр өнгө</string>
+    <string name="sl_check_result">Гэрэл дараах өнгийг гаргана: <xliff:g id="colors">%1$s</xliff:g>.</string>
+    <string name="sl_check_no_off">Унтраах боломжгүй, зөвхөн өнгийг солино. Зарим хавтанд гэрэл тэжээлийн чиптэй шууд холбогддог тул программаар унтраах боломжгүй.</string>
+    <string name="sl_check_use">Эдгээр өнгийг ашиглах</string>
+    <string name="sl_check_keep">Өмнөх өнгийг үлдээх</string>
+    <string name="color_off">Унтраалттай</string>
+    <string name="color_red">Улаан</string>
+    <string name="color_green">Ногоон</string>
+    <string name="color_blue">Цэнхэр</string>
+    <string name="color_purple">Нил ягаан</string>
+    <string name="color_pink">Ягаан</string>
+    <string name="color_orange">Улбар шар</string>
+    <string name="color_white">Цагаан</string>
+</resources>

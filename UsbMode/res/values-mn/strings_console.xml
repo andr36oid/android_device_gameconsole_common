@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_mode">USB горим</string>
+    <string name="cx_device">Компьютер</string>
+    <string name="cx_host">Дагалдах төхөөрөмж</string>
+    <string name="cx_drive">Виртуал диск</string>
+    <string name="cx_pad">USB удирдлага</string>
+    <string name="cx_input">Гар, хулгана</string>
+    <string name="cx_sharing">Хуваалцаж байна</string>
+    <string name="cx_not_sharing">Хуваалцаагүй</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">复古</string>
+    <string name="cx_orbit">轨道</string>
+    <string name="cx_signal">信号</string>
+    <string name="cx_cartridge">卡带</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">开机动画</string>
+    <string name="cx_progress">启动进度条</string>
+    <string name="cx_details">启动详情</string>
+    <string name="cx_log">启动日志</string>
+    <string name="cx_theme">主题</string>
+    <string name="cx_sounds">界面提示音</string>
+    <string name="cx_enabled">已启用</string>
+    <string name="cx_style">提示音风格</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">无法应用启动日志设置</string>
+    <string name="cx_update_current">已是最新版</string>
+    <string name="cx_update_ready">有可用更新</string>
+    <string name="cx_update_unchecked">未检查</string>
+    <string name="cx_update_open">打开</string>
+</resources>

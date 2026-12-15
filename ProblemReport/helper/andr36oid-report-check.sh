@@ -140,4 +140,4 @@ count_boot() {
 }
 
 count_boot
-main
+[ "${1:-}" = count ] || main

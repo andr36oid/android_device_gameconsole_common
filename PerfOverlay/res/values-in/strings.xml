@@ -143,4 +143,22 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">DISK</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">Grafik waktu frame</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Menampilkan waktu antara 20 frame terakhir yang ditampilkan.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Label adegan</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">Tanpa label</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Permainan</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Menu</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Adegan sinematik</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">Puncak %d ms</string>
+    <string name="overlay_fps_log">Catat FPS ke sebuah file</string>
+    <string name="overlay_fps_log_summary">Untuk penguji: selama overlay tampil, satu file per game dan per hari dibuat di Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
 </resources>

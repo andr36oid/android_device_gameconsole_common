@@ -1,0 +1,13 @@
+ <resources>
+ <string name="cx_last_saved_short">Tersimpan %1$s</string>
+ <string name="cx_failed_short">Gagal</string>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_report">Laporan masalah</string>
+    <string name="cx_collecting">Mengumpulkan data</string>
+    <string name="cx_saved">Laporan tersimpan</string>
+    <string name="cx_failed">Laporan terakhir gagal</string>
+    <string name="cx_none">Belum ada</string>
+    <string name="cx_last_saved">Terakhir disimpan %1$s</string>
+</resources>

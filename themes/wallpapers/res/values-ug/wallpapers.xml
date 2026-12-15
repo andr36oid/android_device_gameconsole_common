@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="wallpaper_titles">
+        <item>پىكسېللىق كۈن پېتىش</item>
+        <item>كېچىدىكى قىرلار</item>
+        <item>ئۈسكۈنە سىزمىسى</item>
+        <item>كۇنۇپكا نەقىشى</item>
+        <item>سۈزۈك بىنەپشە قاپ</item>
+        <item>يېشىل ئېكران</item>
+    </string-array>
+</resources>

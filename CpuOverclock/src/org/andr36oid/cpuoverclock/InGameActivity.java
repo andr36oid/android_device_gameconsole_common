@@ -66,6 +66,7 @@ public class InGameActivity extends Activity {
         row.setOnClickListener(v -> {
             final boolean on = !toggle.isChecked();
             Settings.Global.putInt(cr, key, on ? 1 : 0);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
             toggle.setChecked(on);
         });
         mContent.addView(row);

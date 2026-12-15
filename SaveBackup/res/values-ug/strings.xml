@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">ئويۇن ساقلانمىسىنى زاپاسلاش</string>
+    <string name="today">بۈگۈن، %1$s</string>
+    <string name="yesterday">تۈنۈگۈن، %1$s</string>
+    <plurals name="files">
+        <item quantity="one">%1$d ھۆججەت</item>
+        <item quantity="other">%1$d ھۆججەت</item>
+    </plurals>
+    <plurals name="games">
+        <item quantity="one">%1$d ئويۇن</item>
+        <item quantity="other">%1$d ئويۇن</item>
+    </plurals>
+    <string name="last_backup">ئاخىرقى زاپاس: %1$s، %2$s</string>
+    <string name="last_none">تېخى زاپاس يوق</string>
+    <string name="last_no_saves">تېخى ساقلانما ھۆججىتى تېپىلمىدى</string>
+    <string name="last_failed">%1$s\nئالدىنقىسى مەغلۇپ بولدى: %2$s</string>
+    <string name="where_internal">ئىچكى ساقلىغۇچ</string>
+    <string name="where_easyroms">EASYROMS</string>
+    <string name="where_usb">USB دىسكا</string>
+    <string name="step_start">باشلىنىۋاتىدۇ</string>
+    <string name="step_scan">ساقلانما ھۆججىتى ئىزدەۋاتىدۇ</string>
+    <string name="step_backup">%2$d ھۆججەتنىڭ %1$d-سى زاپاسلىنىۋاتىدۇ</string>
+    <string name="step_backup_plain">زاپاسلىنىۋاتىدۇ</string>
+    <string name="step_copy">زاپاس باشقا جايلارغا كۆچۈرۈلۈۋاتىدۇ</string>
+    <string name="step_list">زاپاسلار ئوقۇلۇۋاتىدۇ</string>
+    <string name="step_plan">ئۈسكۈنىدىكى ساقلانمىلار بىلەن سېلىشتۇرۇۋاتىدۇ</string>
+    <string name="step_restore">ئەسلىگە كەلتۈرۈۋاتىدۇ</string>
+    <string name="backup_done">%1$s زاپاسلاندى</string>
+    <string name="backup_unchanged">ئالدىنقى زاپاستىن بېرى ئۆزگىرىش يوق</string>
+    <string name="backup_nothing">ساقلانما ھۆججىتى تېپىلمىدى. ئاۋۋال ئويۇن ئويناپ ساقلاڭ.</string>
+    <string name="error_no_storage">زاپاسلايدىغان جاي يوق: ئىچكى ساقلىغۇچ ۋە EASYROMS نى ئىشلەتكىلى بولمايدۇ.</string>
+    <string name="error_no_space">ئىچكى ساقلىغۇچ ياكى EASYROMS تا زاپاسقا بوش ئورۇن يېتىشمەيدۇ.</string>
+    <string name="error_write_failed">زاپاس يېزىلمىدى. SD كارتا بۇزۇلۇۋاتقان بولۇشى مۇمكىن، ساقلانمىلارنى PC غا كۆچۈرۈڭ.</string>
+    <string name="error_no_usb">USB دىسكا تېپىلمىدى. بىرنى چېتىپ قايتا سىناڭ.</string>
+    <string name="error_not_found">بۇ زاپاس ئەمدى يوق.</string>
+    <string name="error_safety_failed">ھېچنېمە ئەسلىگە كەلتۈرۈلمىدى: ئالماشتۇرۇلىدىغان ساقلانمىلارنى زاپاسلىغىلى بولمىدى. ئورۇن بوشىتىپ قايتا سىناڭ.</string>
+    <string name="error_busy">زاپاسلاش ئىجرا بولۇۋاتىدۇ. سەلدىن كېيىن قايتا سىناڭ.</string>
+    <string name="error_start">زاپاسلاش باشلانمىدى. ئۈسكۈنىنى قايتا قوزغىتىپ سىناڭ.</string>
+    <string name="backup_now_title">ھازىر زاپاسلا</string>
+    <string name="restore_title">ساقلانمىلارنى ئەسلىگە كەلتۈر</string>
+    <string name="restore_summary">زاپاسنى تاللاپ، ھەممىسىنى ياكى بىر ئويۇننى تاللاڭ. يېزىشتىن بۇرۇن ئۆزگىرىشلەرنى كۆرەلەيسىز.</string>
+    <string name="usb_title">ھازىر USB دىسكىغا زاپاسلا</string>
+    <string name="usb_summary">ئەڭ يېڭى زاپاسنى %1$s غا كۆچۈرىدۇ</string>
+    <string name="usb_none">SD كارتىدىن ئايرىم بىر نۇسخا ساقلاش ئۈچۈن USB دىسكا چېتىڭ</string>
+    <string name="auto_category">ئاپتوماتىك زاپاسلاش</string>
+    <string name="auto_title">ئاپتوماتىك زاپاسلا</string>
+    <string name="auto_summary">توك قاچىلىغاندا كۈنىگە بىر قېتىم ۋە ئويۇندىن چېكىنگەندە. ئۆزگىرىش بولمىسا ئاتلايدۇ. ئويۇندىن كېيىن 16 MB دىن چوڭ ھالەت ساقلانمىلىرى (PSP) كۈندىلىك زاپاسلاشنى كۈتىدۇ.</string>
+    <string name="keep_title">ساقلىنىدىغان زاپاسلار</string>
+    <string name="keep_summary">ئەڭ يېڭى %1$s زاپاس، جۈملىدىن يېقىنقى ھەر كۈندىن كەم دېگەندە بىرى ساقلىنىدۇ. كونىلىرى ئۆچۈرۈلىدۇ.</string>
+    <string name="waiting_for_backup">زاپاسلاش ئىجرا بولۇۋاتىدۇ. %1$s</string>
+    <string name="no_backups">تېخى زاپاس يوق. «ھازىر زاپاسلا»نى ئىشلىتىڭ ياكى توك قاچىلىغاندا كۈندىلىك زاپاسلاشنى كۈتۈڭ.</string>
+    <string name="backup_summary">%1$s، %2$s، %3$s\nئورنى: %4$s</string>
+    <string name="backup_broken">بۇ زاپاس بۇزۇلغان، ئوقۇغىلى بولمايدۇ (%1$s دا)</string>
+    <string name="restore_all_title">ھەممىنى ئەسلىگە كەلتۈر</string>
+    <string name="restore_all_summary">بۇ زاپاستىكى بارلىق %1$s. ئۆزگىرىشلەر ئالدىن كۆرۈنىدۇ.</string>
+    <string name="game_summary">%2$s دا %1$s، %3$s دا ساقلانغان</string>
+    <string name="plan_title_all">ھەممىنى ئەسلىگە كەلتۈرەمدۇق؟</string>
+    <string name="plan_title_game">%1$s نى ئەسلىگە كەلتۈرەمدۇق؟</string>
+    <plurals name="plan_missing">
+        <item quantity="one">ئۈسكۈنىدە يوق %1$d ھۆججەت ئەسلىگە كەلتۈرۈلىدۇ.</item>
+        <item quantity="other">ئۈسكۈنىدە يوق %1$d ھۆججەت ئەسلىگە كەلتۈرۈلىدۇ.</item>
+    </plurals>
+    <plurals name="plan_older">
+        <item quantity="one">ئۈسكۈنىدىكى %1$d كونا ساقلانما زاپاستىكىسىغا ئالماشتۇرۇلىدۇ.</item>
+        <item quantity="other">ئۈسكۈنىدىكى %1$d كونا ساقلانما زاپاستىكىلىرىغا ئالماشتۇرۇلىدۇ.</item>
+    </plurals>
+    <plurals name="plan_newer">
+        <item quantity="one">ئۈسكۈنىدىكى %1$d ساقلانما زاپاستىكىدىن يېڭى. ئۇ ساقلىنىدۇ:</item>
+        <item quantity="other">ئۈسكۈنىدىكى %1$d ساقلانما زاپاستىكىدىن يېڭى. ئۇلار ساقلىنىدۇ:</item>
+    </plurals>
+    <string name="plan_newer_item">• %1$s (ئۈسكۈنە: %2$s، زاپاس: %3$s)</string>
+    <string name="plan_more">• يەنە %1$d</string>
+    <plurals name="plan_same">
+        <item quantity="one">%1$d ھۆججەت ئاللىبۇرۇن ئوخشاش.</item>
+        <item quantity="other">%1$d ھۆججەت ئاللىبۇرۇن ئوخشاش.</item>
+    </plurals>
+    <plurals name="plan_unavailable">
+        <item quantity="one">%1$d ھۆججەت EASYROMS قا تەۋە. بۇ رايون باغلانمىغاچقا، ھازىر ئەسلىگە كەلتۈرگىلى بولمايدۇ.</item>
+        <item quantity="other">%1$d ھۆججەت EASYROMS قا تەۋە. بۇ رايون باغلانمىغاچقا، ھازىر ئەسلىگە كەلتۈرگىلى بولمايدۇ.</item>
+    </plurals>
+    <string name="plan_nothing">ئەسلىگە كەلتۈرىدىغان نەرسە يوق.</string>
+    <string name="plan_note">ئالماشتۇرۇلىدىغان ھەممە نەرسە ئاۋۋال زاپاسلىنىدۇ. ئەسلىگە كەلتۈرۈشتىن بۇرۇن RetroArch ۋە PPSSPP دىن چېكىنىڭ. بولمىسا تاقالغاندا ئەسلىگە كەلتۈرۈلگەن ساقلانمىنىڭ ئۈستىگە يېزىشى مۇمكىن.</string>
+    <string name="restore_button">ئەسلىگە كەلتۈر</string>
+    <string name="replace_newer_button">يېڭىلىرىنىمۇ ئالماشتۇر</string>
+    <string name="replace_newer_title">يېڭى ساقلانمىلارنى ئالماشتۇرامدۇق؟</string>
+    <plurals name="replace_newer_message">
+        <item quantity="one">ئۈسكۈنىدىكى %1$d ساقلانما زاپاستىكىدىن يېڭى. ئالماشتۇرسىڭىز، شۇ ئويۇن كونا ئىلگىرىلەشكە قايتىدۇ. يېڭى ساقلانما ئاۋۋال زاپاسلىنىدۇ.</item>
+        <item quantity="other">ئۈسكۈنىدىكى %1$d ساقلانما زاپاستىكىدىن يېڭى. ئالماشتۇرسىڭىز، شۇ ئويۇنلار كونا ئىلگىرىلەشكە قايتىدۇ. يېڭى ساقلانمىلار ئاۋۋال زاپاسلىنىدۇ.</item>
+    </plurals>
+    <string name="replace_button">ئالماشتۇر</string>
+    <string name="result_title">ئەسلىگە كەلتۈرۈش پۈتتى</string>
+    <plurals name="result_restored">
+        <item quantity="one">%1$d ھۆججەت ئەسلىگە كەلتۈرۈلدى.</item>
+        <item quantity="other">%1$d ھۆججەت ئەسلىگە كەلتۈرۈلدى.</item>
+    </plurals>
+    <plurals name="result_kept">
+        <item quantity="one">%1$d يېڭى ساقلانما قالدۇرۇلدى.</item>
+        <item quantity="other">%1$d يېڭى ساقلانما قالدۇرۇلدى.</item>
+    </plurals>
+    <plurals name="result_failed">
+        <item quantity="one">%1$d ھۆججەتنى يازغىلى بولمىدى. SD كارتا توشقان ياكى بۇزۇلۇۋاتقان بولۇشى مۇمكىن.</item>
+        <item quantity="other">%1$d ھۆججەتنى يازغىلى بولمىدى. SD كارتا توشقان ياكى بۇزۇلۇۋاتقان بولۇشى مۇمكىن.</item>
+    </plurals>
+    <string name="channel_name">ساقلانما زاپاسلاش ئىجرا بولۇۋاتىدۇ</string>
+    <string name="notification_title">ساقلانمىلار زاپاسلىنىۋاتىدۇ</string>
+    <string name="sync_title">ساقلانمىلارنى قەدەمداشلا</string>
+    <string name="sync_row_off">تاقاق. بۇ ئۈسكۈنە بىلەن PC، تېلېفون ياكى باشقا ئويۇن ئۈسكۈنىلىرىدە ساقلانمىلارنى ئوخشاش تۇتىدۇ.</string>
+    <plurals name="sync_row_on">
+        <item quantity="one">ئوچۇق، %1$d ئۈسكۈنە بىلەن</item>
+        <item quantity="other">ئوچۇق، %1$d ئۈسكۈنە بىلەن</item>
+    </plurals>
+    <string name="sync_switch_title">ساقلانمىلارنى قەدەمداشلا</string>
+    <string name="sync_switch_off">تاقاق</string>
+    <string name="sync_switch_on">ئوچۇق. بۇ بەت ئېچىلغاندا ۋە Wi-Fi دا توك قاچىلىغاندا قەدەمداشلايدۇ.</string>
+    <string name="sync_status_off">سىز قوشقان ھەر ئۈسكۈنىدىكى ئويۇن ساقلانمىلىرى ۋە ھالەت ساقلانمىلىرى Wi-Fi دا ئوخشاش ساقلىنىدۇ. بۇلۇت يوق. ROM ھۆججەتلىرى كۆچۈرۈلمەيدۇ. Syncthing ئەپى ئىشلىتىلىدۇ.</string>
+    <string name="sync_status_starting">Syncthing قوزغىلىۋاتىدۇ</string>
+    <string name="sync_status_no_devices">تېخى ئۈسكۈنە يوق. تۆۋەندە بىرنى قوشۇڭ.</string>
+    <string name="sync_status_scanning">ئۆزگەرگەن ساقلانمىلارنى ئىزدەۋاتىدۇ</string>
+    <plurals name="sync_status_syncing">
+        <item quantity="one">قەدەمداشلىنىۋاتىدۇ، %1$d ھۆججەت قالدى</item>
+        <item quantity="other">قەدەمداشلىنىۋاتىدۇ، %1$d ھۆججەت قالدى</item>
+    </plurals>
+    <plurals name="sync_status_errors">
+        <item quantity="one">%1$d ھۆججەت قەدەمداشلانمىدى. تەپسىلات ئۈچۈن Syncthing نى ئېچىڭ.</item>
+        <item quantity="other">%1$d ھۆججەت قەدەمداشلانمىدى. تەپسىلات ئۈچۈن Syncthing نى ئېچىڭ.</item>
+    </plurals>
+    <string name="sync_status_folder_error">بىر ساقلانما قىسقۇچى قەدەمداشلانمىدى. EASYROMS باغلانغانمۇ؟ تەپسىلات ئۈچۈن Syncthing نى ئېچىڭ.</string>
+    <string name="sync_status_waiting">بۇ يەردە يېڭى. باشقا ئۈسكۈنىلىرىڭىزنىڭ تورغا چىقىشىنى كۈتۈۋاتىدۇ.</string>
+    <string name="sync_status_done">ئەڭ يېڭى</string>
+    <string name="sync_step_prepare">Syncthing تەڭشىلىۋاتىدۇ</string>
+    <string name="sync_step_start">Syncthing قوزغىلىۋاتىدۇ. تۇنجى قېتىم ئىككى مىنۇتقىچە كېتىدۇ</string>
+    <string name="sync_step_folders">ساقلانما قىسقۇچلىرى قوشۇلۇۋاتىدۇ</string>
+    <string name="sync_step_stop">توختاۋاتىدۇ</string>
+    <string name="sync_my_id_title">بۇ ئۈسكۈنىنىڭ ID سى</string>
+    <string name="sync_my_id_none">Syncthing قوزغالغاندا كۆرۈنىدۇ</string>
+    <string name="sync_my_id_message">PC ياكى تېلېفوندا Syncthing نى ئېچىپ، Add Remote Device نى تاللاڭ. بۇ ID نى كىرگۈزۈڭ ياكى كودنى سىكانىرلاڭ. ئاندىن PC تۆۋەندىكى «ئۈسكۈنە قوش»تا كۆرۈنىدۇ.</string>
+    <string name="sync_devices_category">قەدەمداشلىنىۋاتقان ئۈسكۈنىلەر</string>
+    <string name="sync_devices_none">تېخى ئۈسكۈنە يوق</string>
+    <string name="sync_device_connected">ئۇلانغان</string>
+    <string name="sync_device_offline">ھازىر ئۇلانمىغان</string>
+    <string name="sync_remove_title">%1$s بىلەن قەدەمداشلاشنى توختىتامدۇق؟</string>
+    <string name="sync_remove_message">ساقلانمىلار ئىككى ئۈسكۈنىدە ساقلىنىدۇ. بۇنىڭدىن كېيىن ئۆزگىرىشلەر قەدەمداشلانمايدۇ.</string>
+    <string name="sync_remove_button">قەدەمداشلاشنى توختات</string>
+    <string name="sync_add_category">ئۈسكۈنە قوش</string>
+    <string name="sync_pending_summary">بۇ ئۈسكۈنە بىلەن قەدەمداشلىماقچى</string>
+    <string name="sync_nearby_title">%1$s ئۈسكۈنىسى</string>
+    <string name="sync_nearby_summary">بۇ Wi-Fi تورىدا تېپىلدى</string>
+    <string name="sync_add_hint">PC ياكى تېلېفونغا Syncthing ئورنىتىپ، بۇ ئۈسكۈنىنىڭ يۇقىرىدىكى ID سىنى قوشۇڭ. باشقا ئويۇن ئۈسكۈنىسىدە «ساقلانمىلارنى قەدەمداشلا»نى ئېچىپ، ئاندىن بۇ يەردە تاللاڭ.</string>
+    <string name="sync_add_title">%1$s بىلەن ساقلانمىلارنى قەدەمداشلامدۇق؟</string>
+    <string name="sync_add_message">پەقەت ئۆز ئۈسكۈنىلىرىڭىزنى قوشۇڭ. ئۇ بۇ ئۈسكۈنىنىڭ ساقلانمىلىرىنى ئالىدۇ ۋە ئۆزگەرتەلەيدۇ.\n\nID: %1$s</string>
+    <string name="sync_add_button">قەدەمداشلا</string>
+    <string name="sync_change_failed">ئىشلىمىدى. Syncthing ئىجرا بولۇۋاتامدۇ؟ سەلدىن كېيىن قايتا سىناڭ.</string>
+    <string name="sync_open_title">Syncthing نى ئاچ</string>
+    <string name="sync_open_summary">بارلىق تەڭشەك، باشقا قىسقۇچ ۋە قەدەمداشلانغان ھۆججەتلەر</string>
+    <string name="sync_note">باشقا ئۈسكۈنىدە ئويناشتىن بۇرۇن ئويۇندىن چېكىنىڭ. ئىككىسى ئوخشاش ساقلانمىنى ئۆزگەرتسە، يېڭىسى ئىشلىتىلىدۇ، يەنە بىرى يېنىدا .sync-conflict ھۆججىتى بولۇپ قالىدۇ. ئالماشتۇرۇلغان ساقلانمىلار .stversions دا (ئاخىرقى 5 ى) ۋە زاپاسلىرىڭىزدا ساقلىنىدۇ.</string>
+    <string name="sync_off_title">ساقلانما قەدەمداشلاشنى تاقامدۇق؟</string>
+    <string name="sync_off_message">ساقلانمىلىرىڭىز بۇ ۋە باشقا ئۈسكۈنىلەردە قالىدۇ. ئۆزگىرىشلەر قەدەمداشلانمايدۇ. ئۈسكۈنىلىرىڭىز كېيىنكى قېتىمغا ئەستە ساقلىنىدۇ.</string>
+    <string name="sync_off_button">تاقا</string>
+    <string name="sync_failed_title">ساقلانما قەدەمداشلاش ئېچىلمىدى</string>
+    <string name="sync_error_missing">Syncthing ئەپى ئورنىتىلمىغان.</string>
+    <string name="sync_error_not_running">Syncthing قوزغالمىدى. ئۇنى بىر قېتىم ئېچىپ، قايتا سىناڭ.</string>
+    <string name="sync_error_other">Syncthing نى تەڭشىگەندە مەسىلە كۆرۈلدى. قايتا سىناڭ ياكى Syncthing نى ئېچىپ قولدا تەڭشەڭ.</string>
+    <string name="sync_label_easyroms">EASYROMS تىكى ئويۇن ساقلانمىلىرى</string>
+    <string name="sync_label_internal">ئىچكى ساقلىغۇچتىكى ئويۇن ساقلانمىلىرى</string>
+    <string name="where_summary">زاپاسلار ئىككى جايغا ساقلىنىدۇ: ئىچكى ساقلىغۇچتىكى Backups/Saves ۋە EASYROMS/backups/saves. USB دىسكا چېتىلسا ئۇنىڭغىمۇ ساقلىنىدۇ. ئىككى جاي ئوخشاش SD كارتىدا، شۇڭا زاپاسنى ئاندا-ساندا PC ياكى USB دىسكىغا كۆچۈرۈڭ. RetroArch، PPSSPP ۋە ئويۇن يېنىدىكى ساقلانمىلار زاپاسلىنىدۇ.</string>
+    <string name="settings_category">تەڭشەش</string>
+    <string name="settings_backup">تەڭشەكلەرنى زاپاسلاش</string>
+    <string name="settings_backup_sub">قوزغاتقۇچ، ھايۋانلار، كۇنۇپكىلار، كۆرۈنۈش، RetroArch ۋە PPSSPP نى EASYROMS دا بىر ھۆججەت قىلىپ ساقلايدۇ. پارول، ۋاقىت ۋە ئېكران تەڭشەكلىرى كىرمەيدۇ.</string>
+    <string name="settings_restore">تەڭشەكلەرنى ئەسلىگە كەلتۈرۈش</string>
+    <string name="settings_restore_sub">EASYROMS دىكى ھۆججەتتىن، ياكى باشقا كونسولدىكى ھۆججەتتىن</string>
+    <string name="settings_restore_ask">بۇ كونسولنىڭ تەڭشەكلىرى EASYROMS دىكى تەڭشەكلەر بىلەن ئالماشتۇرۇلىدۇ، ئاندىن قايتا قوزغىلىدۇ. ئويۇن ساقلىمىلىرى ئۆزگەرمەيدۇ.</string>
+    <string name="settings_saved">تەڭشەكلەر EASYROMS غا زاپاسلاندى</string>
+    <string name="settings_none">EASYROMS دا تەڭشەك زاپاسى يوق</string>
+    <string name="settings_failed">ئىشلىمىدى. EASYROMS بارمۇ، بوش ئورۇن بارمۇ؟</string>
+</resources>

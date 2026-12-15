@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Folder sieciowy</string>
+    <string name="app_summary">Folder udostępniony na komputerze lub serwerze NAS dostępny na tej konsoli</string>
+    <string name="intro">Wszystkie aplikacje widzą udostępniony folder w pamięci wewnętrznej pod nazwą „Network”. Duże gry wczytują się wolno przez Wi-Fi. Gdy komputer jest wyłączony, folder jest pusty.</string>
+    <string name="connect">Połącz</string>
+    <string name="disconnect">Rozłącz</string>
+    <string name="state_on">Połączono</string>
+    <string name="state_off">Brak połączenia</string>
+    <string name="state_working">Łączenie</string>
+    <string name="server">Komputer lub serwer NAS</string>
+    <string name="server_hint">Nazwa lub adres, np. 192.168.1.20</string>
+    <string name="share">Udostępniony folder</string>
+    <string name="share_hint">Nazwa w sieci, np. Games</string>
+    <string name="user">Użytkownik</string>
+    <string name="user_hint">Pozostaw puste, jeśli każdy może otworzyć folder</string>
+    <string name="password">Hasło</string>
+    <string name="password_set">Ustawione</string>
+    <string name="at_start">Łącz przy każdym uruchomieniu</string>
+    <string name="error_config">Najpierw podaj komputer i udostępniony folder. Nie można używać przecinków ani cudzysłowów.</string>
+    <string name="error_server">Komputer nie odpowiada. Czy jest włączony, połączony z tą samą siecią i ma włączone udostępnianie?</string>
+    <string name="error_login">Nieprawidłowa nazwa użytkownika lub hasło</string>
+    <string name="error_share">Nie ma udostępnionego folderu o tej nazwie</string>
+    <string name="error_kernel">Ten system nie obsługuje folderów sieciowych</string>
+    <string name="drive_category">Udostępnij tę konsolę komputerowi</string>
+    <string name="drive">Ta konsola jako dysk sieciowy</string>
+    <string name="drive_about">Komputer PC, Mac lub telefon w tej samej sieci może otworzyć kartę z grami i pamięć wewnętrzną. Włączona funkcja zajmuje trochę pamięci RAM.</string>
+    <string name="drive_login">Adres i hasło</string>
+    <string name="drive_address">\\\\%1$s (Windows) lub smb://%1$s</string>
+    <string name="drive_no_network">Obecnie brak sieci</string>
+    <string name="drive_user">Użytkownik andr36oid, hasło %1$s. Naciśnij, aby wygenerować nowe hasło.</string>
+    <string name="drive_new_title">Utworzyć nowe hasło?</string>
+    <string name="drive_new_message">Komputer, Mac lub telefon, który zapamiętał stare hasło, musi zalogować się ponownie nowym hasłem.</string>
+    <string name="drive_new_yes">Nowe hasło</string>
+</resources>

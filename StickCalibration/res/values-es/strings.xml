@@ -18,7 +18,7 @@
     <!-- %1$d directions reached so far, out of 4 -->
     <string name="cal_directions"><xliff:g id="done">%1$d</xliff:g> de 4 direcciones</string>
     <string name="cal_directions_done">Todas las direcciones alcanzadas</string>
-    <string name="cal_measuring">Midiendo el centro, no toques los joysticks…</string>
+    <string name="cal_measuring">Midiendo el centro, no toques los joysticks</string>
     <string name="cal_saved">Guardado. Los juegos y las apps ya usan la nueva calibración.</string>
     <string name="cal_not_applied">Guardado, pero el controlador no lo ha aplicado. Reinicia la consola y vuelve a comprobarlo.</string>
     <string name="cal_left_short">El joystick izquierdo no ha llegado al borde en todas las direcciones. Sigue girándolo; luego suéltalo y pulsa A.</string>

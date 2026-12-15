@@ -12,12 +12,12 @@
     <string name="sync_switch_off">Desativado</string>
     <string name="sync_switch_on">Ativado. Sincroniza pelo Wi-Fi durante a carga e enquanto esta página está aberta.</string>
     <string name="sync_status_off">Sincroniza os saves e save states entre os dispositivos que adicionar, por Wi-Fi e sem usar a nuvem. Nunca copia ROMs. Usa a aplicação Syncthing.</string>
-    <string name="sync_status_starting">Iniciando o Syncthing…</string>
+    <string name="sync_status_starting">Iniciando o Syncthing</string>
     <string name="sync_status_no_devices">Nenhum dispositivo ainda. Adicione um abaixo.</string>
-    <string name="sync_status_scanning">Procurando saves alterados…</string>
+    <string name="sync_status_scanning">Procurando saves alterados</string>
     <plurals name="sync_status_syncing">
-        <item quantity="one">A sincronizar, falta %1$d ficheiro…</item>
-        <item quantity="other">A sincronizar, faltam %1$d ficheiros…</item>
+        <item quantity="one">A sincronizar, falta %1$d ficheiro</item>
+        <item quantity="other">A sincronizar, faltam %1$d ficheiros</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="one">Não foi possível sincronizar %1$d ficheiro. Abra o Syncthing para ver detalhes.</item>
@@ -26,10 +26,10 @@
     <string name="sync_status_folder_error">Não foi possível sincronizar uma pasta de saves. O EASYROMS está montado? Abra o Syncthing para ver detalhes.</string>
     <string name="sync_status_waiting">Tudo atualizado aqui. Esperando seus dispositivos ficarem on-line.</string>
     <string name="sync_status_done">Tudo atualizado</string>
-    <string name="sync_step_prepare">Configurando o Syncthing…</string>
-    <string name="sync_step_start">Iniciando o Syncthing. A primeira vez leva até dois minutos…</string>
-    <string name="sync_step_folders">Adicionando as pastas de saves…</string>
-    <string name="sync_step_stop">Parando…</string>
+    <string name="sync_step_prepare">Configurando o Syncthing</string>
+    <string name="sync_step_start">Iniciando o Syncthing. A primeira vez leva até dois minutos</string>
+    <string name="sync_step_folders">Adicionando as pastas de saves</string>
+    <string name="sync_step_stop">Parando</string>
     <string name="sync_my_id_title">ID desta consola</string>
     <string name="sync_my_id_none">Aparece com o Syncthing rodando</string>
     <string name="sync_my_id_message">No PC ou telemóvel, abra o Syncthing, escolha Adicionar dispositivo remoto (Add Remote Device) e introduza este ID ou leia o código. O PC aparece depois em Adicionar um dispositivo, abaixo.</string>

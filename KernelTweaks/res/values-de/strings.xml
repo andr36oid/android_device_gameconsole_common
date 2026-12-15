@@ -59,8 +59,8 @@
     <string name="kt_restart_later">Später</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · geändert, Standard: <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - geändert, Standard: <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Auf dieser Konsole nicht verfügbar</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Ließ sich nicht setzen, weiterhin <xliff:g id="value">%1$s</xliff:g></string>
@@ -81,7 +81,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Systemeinstellung: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Startoption: <xliff:g id="option">%1$s</xliff:g> (wirkt erst nach einem Neustart)</string>
-    <string name="kt_working">Wird angewendet…</string>
+    <string name="kt_working">Wird angewendet</string>
 
     <!-- Values -->
     <string name="kt_on">An</string>
@@ -405,7 +405,25 @@
     <string name="kt_no_radios">Funkmodule beim Start deaktivieren</string>
     <string name="kt_no_radios_what">Ein verhindert nach einem Neustart das Laden von WLAN- und Bluetooth-Treibern, auch für USB-Adapter. Standard ist Aus.</string>
     <string name="kt_no_radios_why">Damit bleiben Funkmodule ungenutzt oder ein gemeinsamer USB-Anschluss frei. WLAN und Bluetooth sind dann nicht verfügbar. Änderungen erfordern einen Neustart.</string>
+    <string name="kt_ui_vulkan">Oberfläche mit Vulkan zeichnen</string>
+    <string name="kt_ui_vulkan_what">Menüs, die Statusleiste und die Bildschirme der Apps werden mit Vulkan statt mit OpenGL gezeichnet. Spiele und Emulatoren ändert das nicht, die wählen selbst.</string>
+    <string name="kt_ui_vulkan_why">Scrollen und Animationen können flüssiger wirken. Es braucht mehr Speicher, auf einer Konsole mit wenig Speicher werden Apps im Hintergrund deshalb vielleicht früher geschlossen. Schalte es aus, wenn die Oberfläche flackert oder Apps öfter geschlossen werden.</string>
+    <string name="kt_ui_vulkan_confirm">Die Systemoberfläche startet jetzt neu: Der Bildschirm wird kurz schwarz und kommt wieder. Offene Apps zeichnen wie bisher, bis sie neu gestartet werden, und nach einem Neustart der Konsole gilt es für alles.\n\nZeichnen mit Vulkan braucht mehr Speicher.</string>
     <string name="kt_app_compile">Apps beim Aufladen beschleunigen</string>
     <string name="kt_app_compile_what">Wenn die Konsole ungenutzt am Ladegerät hängt, bereitet sie deine Apps vor, damit sie schneller öffnen. Das dauert ein paar Minuten, ungefähr einmal am Tag.</string>
     <string name="kt_app_compile_why">Apps öffnen sich bis zu einem Drittel schneller. Deaktiviere die Option, wenn die Konsole am Ladegerät beschäftigt oder warm wird.</string>
+    <string name="kt_gpu_poll">Grafiktakt prüfen</string>
+    <string name="kt_gpu_poll_what">Wie oft der Grafikchip seine Auslastung prüft und einen höheren oder niedrigeren Takt wählt.</string>
+    <string name="kt_gpu_poll_why">Mit einer kürzeren Zeit erreicht der Grafikchip schneller den vollen Takt, wenn eine ruhige Szene plötzlich hektisch wird. Dann gibt es weniger langsame Bilder. Kostet ein winziges bisschen Prozessorzeit. Ändert nichts, solange ein Leistungsprofil den Grafikchip auf vollem Takt hält.</string>
+    <string name="kt_boot_ram_oc">Schneller Speicher beim Start</string>
+    <string name="kt_boot_ram_oc_summary">Lässt den Speicher bis zum Start von Android mit 928 MHz laufen. Android ist dadurch etwa 3 Sekunden früher da. Gilt ab dem nächsten Start.</string>
+    <string name="kt_boot_ram_oc_failed">Ausgeschaltet, weil der Start damit nicht fertig wurde. Du kannst es hier erneut versuchen.</string>
+    <string name="kt_boot_ram_oc_warning">Nicht jede Konsole schafft diesen Speichertakt: Die Konsole kann beim Start abstürzen und Daten können beschädigt werden. Wenn der Start nicht fertig wird, schaltet die Konsole es selbst aus.</string>
+    <string name="kt_spk_amp">Lautsprecherverstärker</string>
+    <string name="kt_spk_amp_auto">Nach den Dateien der Konsole</string>
+    <string name="kt_spk_amp_builtin">Eingebaut</string>
+    <string name="kt_spk_amp_external">Extern</string>
+    <string name="kt_spk_amp_what">Welcher Verstärker den Lautsprecher ansteuert: der im Soundchip oder ein eigener auf der Platine.</string>
+    <string name="kt_spk_amp_why">Baugleiche Klonplatinen unterscheiden sich hier. Wenn die Kopfhörer funktionieren, der Lautsprecher aber stumm bleibt und keine der beiden Kopfhörereinstellungen oben hilft, probier den anderen Verstärker. Gilt ab dem nächsten Ton.</string>
+    <string name="kt_axis_flipped">Umgedreht</string>
 </resources>

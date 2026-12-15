@@ -59,8 +59,8 @@
     <string name="kt_restart_later">Later</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · changed, normally <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - changed, normally <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Not available on this console</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Couldn\'t set this, still <xliff:g id="value">%1$s</xliff:g></string>
@@ -82,7 +82,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">System setting: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Start option: <xliff:g id="option">%1$s</xliff:g> (takes effect after a restart)</string>
-    <string name="kt_working">Applying…</string>
+    <string name="kt_working">Applying</string>
 
     <!-- Values -->
     <string name="kt_on">On</string>
@@ -164,6 +164,9 @@
     <string name="kt_cores_what">Switches processor cores off. The first core always stays on.</string>
     <string name="kt_cores_why">Some clones have a flaky core that hangs now and then. If the console gets steadier with fewer cores, that\'s your answer. Also means fewer cores to switch off on the way into sleep, which helps when testing sleep hangs. Games will run slower.</string>
 
+    <string name="kt_gpu_poll">Graphics speed check</string>
+    <string name="kt_gpu_poll_what">How often the graphics chip checks its load and picks a faster or slower speed.</string>
+    <string name="kt_gpu_poll_why">A shorter time makes the graphics chip reach full speed sooner when a calm scene turns busy, so fewer slow frames at that moment. It costs a tiny bit of processor time. It changes nothing while a performance profile holds the graphics chip at full speed.</string>
     <string name="kt_heat_limit">Heat limit</string>
     <string name="kt_heat_limit_what">The chip temperature where the processor starts slowing down to cool off.</string>
     <string name="kt_heat_limit_why">None of these consoles have any cooling, the chip is bare, so heavy games hit the limit fast and stutter. A heatsink or heat pad (a popular mod) helps the most. Raising the limit trades a hotter console for fewer slowdowns. Lowering it keeps the shell cooler. Above 90 °C isn\'t great for the chip in the long run.</string>
@@ -182,12 +185,20 @@
     <string name="kt_boost_launch">Clock boost on app start</string>
     <string name="kt_boost_launch_what">Runs the processor at its top clock while an app or game starts, for up to 5 seconds.</string>
     <string name="kt_boost_launch_why">Apps open a little faster. Turn it off to compare.</string>
+    <string name="kt_ui_vulkan">Draw the interface with Vulkan</string>
+    <string name="kt_ui_vulkan_what">Menus, the status bar and the apps\' own screens are drawn with Vulkan instead of OpenGL. Games and emulators are not changed by this, they pick their own.</string>
+    <string name="kt_ui_vulkan_why">Scrolling and animations can feel smoother. It uses more memory, so on a console with little memory apps may be closed in the background sooner. Turn it off if the interface flickers or apps close more often.</string>
+    <string name="kt_ui_vulkan_confirm">The system interface restarts now: the screen goes black for a moment and comes back. Apps that are open keep the old way of drawing until they are started again, and after a restart of the console everything uses the new one.\n\nDrawing with Vulkan uses more memory.</string>
     <string name="kt_app_compile">Speed up apps while charging</string>
     <string name="kt_app_compile_what">While the console sits on the charger doing nothing, prepares the apps you use so they open faster. It takes a few minutes, about once a day.</string>
     <string name="kt_app_compile_why">Apps open up to a third faster. Turn it off if the console gets busy or warm on the charger.</string>
     <string name="kt_boot_boost">Full clock while starting</string>
     <string name="kt_boot_boost_what">Runs the processor at its top clock until Android has finished starting.</string>
     <string name="kt_boot_boost_why">The console starts faster. Turn it off if it gets too warm or restarts while starting.</string>
+    <string name="kt_boot_ram_oc">Faster memory while starting</string>
+    <string name="kt_boot_ram_oc_summary">Runs the memory at 928 MHz until Android has started, about 3 seconds sooner. Works from the next start.</string>
+    <string name="kt_boot_ram_oc_failed">Switched off because a start with it did not finish. You can try again here.</string>
+    <string name="kt_boot_ram_oc_warning">Not every console takes memory this fast: it can crash while starting, and data can be damaged. If a start does not finish, the console switches this off by itself.</string>
     <string name="kt_perf_metrics_off">Disable performance metric gathering</string>
     <string name="kt_perf_metrics_off_what">Turns off the Performance overlay and the graphs in the power menu, and stops reading the numbers behind them (frame rate, CPU, temperature, battery, memory and SD card) in the background.</string>
     <string name="kt_perf_metrics_off_why">Saves the little bit of processor time the readings take, for squeezing out the last frames in a heavy game. Without it there are no numbers to see what a game is doing.</string>
@@ -295,6 +306,12 @@
     <string name="kt_spk_hp_force">Speaker + headphones always on</string>
     <string name="kt_spk_hp_force_what">Plays through the speaker and headphones at the same time.</string>
     <string name="kt_spk_hp_force_why">For clones with no working headphone detection, where neither Normal nor Flipped above gives you both the speaker and the headphones. This drives both at once, like the stock firmware, and the headphone jack\'s own switch mutes the speaker when you plug headphones in.</string>
+    <string name="kt_spk_amp">Speaker amplifier</string>
+    <string name="kt_spk_amp_auto">As the console\'s files say</string>
+    <string name="kt_spk_amp_builtin">Built-in</string>
+    <string name="kt_spk_amp_external">External</string>
+    <string name="kt_spk_amp_what">Which amplifier drives the speaker: the one inside the sound chip or a separate one on the board.</string>
+    <string name="kt_spk_amp_why">Clone boards that look the same differ here. If headphones work but the speaker stays silent, and neither headphone setting above helps, try the other amplifier. It counts from the next sound that starts.</string>
 
     <!-- Crashes and logs -->
     <string name="kt_log_level">Kernel log detail</string>
@@ -413,4 +430,5 @@
     <string name="kt_no_radios">Disable radios at boot</string>
     <string name="kt_no_radios_what">On prevents Wi-Fi and Bluetooth drivers from loading after a restart, including USB adapters. Off is the default.</string>
     <string name="kt_no_radios_why">Use this to leave radios unused or free a shared USB port. Wi-Fi and Bluetooth are unavailable while enabled. Changing it requires a restart.</string>
+    <string name="kt_axis_flipped">Flipped</string>
 </resources>

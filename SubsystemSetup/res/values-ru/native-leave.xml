@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">Выйти из %1$s</string>
+    <string name="native_leave_power_off">Выключить</string>
+    <string name="native_leave_countdown">Запуск Android через %1$d</string>
+    <string name="native_leave_controls">Вверх/вниз: выбор    (A) ОК</string>
+</resources>

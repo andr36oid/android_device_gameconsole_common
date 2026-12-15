@@ -10,7 +10,7 @@
     <string name="cal_hint_idle_factory">A  校正     B  戻る</string>
     <string name="cal_left">左スティック</string>
     <string name="cal_left_short">左スティックが全方向で端まで届きませんでした。円を描くように動かし続け、離してから A を押してください。</string>
-    <string name="cal_measuring">中央位置を測定中です。スティックには触れないでください…</string>
+    <string name="cal_measuring">中央位置を測定中です。スティックには触れないでください</string>
     <string name="cal_not_applied">保存しましたが、ドライバーに反映されませんでした。本体を再起動して、もう一度確認してください。</string>
     <string name="cal_not_still">中央位置の測定中にスティックが動きました。両方のスティックを離して、もう一度 A を押してください。</string>
     <string name="cal_reset_confirm">初期設定に戻すには、もう一度 X を押してください</string>

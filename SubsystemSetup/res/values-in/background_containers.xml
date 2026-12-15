@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Mulai saat konsol menyala</string>
+    <string name="bg_memory">Batas memori</string>
+    <string name="bg_shell">Buka shell</string>
+    <string name="bg_remove">Hapus kontainer ini</string>
+    <string name="bg_stop">Hentikan sekarang</string>
+    <string name="bg_hold_remove">Tahan untuk menghapus kontainer ini.</string>
+    <string name="bg_remove_confirm">Hapus %1$s beserta setelannya? File asli dan game tetap tersimpan.</string>
+    <string name="bg_shell_command">Jalankan perintah ini dari komputer yang memiliki adb:</string>
+    <string name="bg_copy">Salin perintah</string>
+    <string name="bg_needs_stop">Perlu dihentikan</string>
+    <string name="bg_on">Aktif</string>
+    <string name="bg_off">Nonaktif</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s berjalan di latar belakang</string>
+    <string name="bg_home_running_many">%1$s berjalan di latar belakang</string>
+    <string name="bg_cpu">Batas waktu CPU</string>
+    <string name="bg_cpu_value">%1$d%% dari satu inti</string>
+</resources>

@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">Doublons oui</string>
+ <string name="cx_dups_off_short">Doublons non</string>
+    <string name="cx_on">Activé</string>
+    <string name="cx_off">Désactivé</string>
+    <string name="cx_default">Par défaut</string>
+    <string name="cx_cleanup">Nettoyage</string>
+    <string name="cx_rules">Options de recherche</string>
+    <string name="cx_scanning">Recherche en cours</string>
+    <string name="cx_scan_failed">Échec de la recherche</string>
+    <string name="cx_not_scanned">Pas encore analysé</string>
+    <string name="cx_dups_on">Doublons inclus</string>
+    <string name="cx_dups_off">Doublons exclus</string>
+    <plurals name="cx_states"><item quantity="one">%d état par jeu</item><item quantity="other">%d états par jeu</item></plurals>
+    <plurals name="cx_backups"><item quantity="one">%d copie par emplacement</item><item quantity="other">%d copies par emplacement</item></plurals>
+    <string name="cx_nothing">Rien à supprimer</string>
+    <string name="cx_keep_states">États à conserver</string>
+</resources>

@@ -28,11 +28,7 @@ public class BootReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())
                 && !Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(intent.getAction())) return;
-        final boolean on = EmmcFragment.consoleHasEmmc() && EmmcFragment.switchedOn();
-        enable(context, EmmcActivity.class.getName(), on);
-        // on the eMMC system with a data card too: the way back to the stock system
-        enable(context, installEntry(), on && (Installer.fromSD()
-                || (Installer.fromEmmc() && !Installer.datacard().isEmpty())));
+        final boolean on = refreshEntries(context);
         // Installation checks and UI still wait for the normal boot pass.
         if (Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(intent.getAction())) return;
         if (on && Installer.fromSD() && pending()) {
@@ -61,10 +57,44 @@ public class BootReceiver extends BroadcastReceiver {
                         && SystemClock.elapsedRealtime() < until) {
                     SystemClock.sleep(300);
                 }
-                if (c != null && "confirmed".equals(c.optString("result"))) open(context, false);
+                boolean offered = false;
+                // A saved confirmation from the install test can still be in
+                // /data. It must not hide a newly detected old data card.
+                final boolean copy = c != null && "confirmed".equals(c.optString("result"))
+                        && c.optBoolean("datacard_copy");
+                if (!copy && Installer.datacard().isEmpty() && !Installer.running()
+                        && Installer.start("datacard-detect")) {
+                    final long checkUntil = SystemClock.elapsedRealtime() + CHECK_WAIT_MS;
+                    JSONObject r;
+                    while (((r = Installer.result()) == null
+                            || !"datacard-detect".equals(r.optString("cmd")))
+                            && SystemClock.elapsedRealtime() < checkUntil) {
+                        SystemClock.sleep(300);
+                    }
+                    final JSONObject detected = r == null ? null : r.optJSONObject("result");
+                    if (detected != null && detected.optBoolean("offer")) {
+                        context.startActivity(new Intent(context, InstallActivity.class)
+                                .putExtra(InstallActivity.EXTRA_DATACARD_RELINK,
+                                        detected.optString("uuid"))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        offered = true;
+                    }
+                }
+                if (!offered && c != null && "confirmed".equals(c.optString("result"))) {
+                    open(context, false);
+                }
                 result.finish();
             }).start();
         }
+    }
+
+    static boolean refreshEntries(Context context) {
+        final boolean on = EmmcFragment.consoleHasEmmc() && EmmcFragment.switchedOn();
+        enable(context, EmmcActivity.class.getName(), on);
+        // on the eMMC system with a data card too: the way back to the stock system
+        enable(context, installEntry(), on && (Installer.fromSD()
+                || Installer.fromEmmc()));
+        return on;
     }
 
     private static String installEntry() {
@@ -91,11 +121,30 @@ public class BootReceiver extends BroadcastReceiver {
 
     private static void enable(Context context, String cls, boolean on) {
         final ComponentName c = new ComponentName(context.getPackageName(), cls);
+        if (!on && shownByUser(context, c)) return;
         final int state = on ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
         final PackageManager pm = context.getPackageManager();
         if (pm.getComponentEnabledSetting(c) != state) {
             pm.setComponentEnabledSetting(c, state, PackageManager.DONT_KILL_APP);
+        }
+    }
+
+    // The recovery list is authoritative even when this app's legacy checker runs.
+    private static boolean shownByUser(Context context, ComponentName entry) {
+        try {
+            final String raw = android.provider.Settings.Global.getString(
+                    context.getContentResolver(), "andr36oid_shown_entries");
+            if (raw == null) return false;
+            for (String value : raw.split(",")) {
+                final String name = value.trim();
+                if (name.equals(entry.flattenToString())
+                        || name.equals(entry.flattenToShortString())) return true;
+            }
+            return false;
+        } catch (RuntimeException e) {
+            android.util.Log.w("ShownSettingsEntries", "Cannot read entry override", e);
+            return true; // Never undo an override while the store is unavailable.
         }
     }
 }

@@ -50,6 +50,7 @@ final class ChargeSpeed {
     static void choose(int ma) {
         try {
             SystemProperties.set(PROPERTY, Integer.toString(valid(ma) ? ma : 0));
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot store the charging speed", e);
         }

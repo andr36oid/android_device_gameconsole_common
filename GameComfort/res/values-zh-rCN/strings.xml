@@ -80,12 +80,12 @@
     <string name="app_brightness_title">应用亮度</string>
     <string name="app_brightness_summary">记住每个应用的手动亮度选择</string>
     <string name="app_brightness_enabled">使用应用亮度</string>
-    <string name="app_brightness_about">在下方选择应用。它们的亮度仅在手动模式下使用。离开应用时会恢复之前的亮度，除非你亲自调整了滑块。调整滑块后，规则会暂停，直到你离开已配置的应用。\n\n会跳过控制自身窗口亮度的应用。任务切换时会进行检查；之后仅窗口发生的变化可能要到下一次任务切换时才会发现。如果无法检查窗口亮度，则会跳过规则。在子系统启动屏幕以及访客拥有会话期间，规则会停止。</string>
+    <string name="app_brightness_about">在下方选择应用。它们的亮度仅在手动模式下使用。离开应用时会恢复之前的亮度，除非您亲自调整了滑块。调整滑块后，规则会暂停，直到您离开已配置的应用。\n\n会跳过控制自身窗口亮度的应用。任务切换时会进行检查；之后仅窗口发生的变化可能要到下一次任务切换时才会发现。如果无法检查窗口亮度，则会跳过规则。在子系统启动屏幕以及访客拥有会话期间，规则会停止。</string>
     <string-array name="app_brightness_entries"><item>使用当前亮度</item><item>10%</item><item>25%</item><item>50%</item><item>75%</item><item>100%</item></string-array>
     <string-array name="app_brightness_values" translatable="false"><item>off</item><item>10</item><item>25</item><item>50</item><item>75</item><item>100</item></string-array>
     <string name="ra_repair_title">RetroArch 性能设置</string>
     <string name="ra_repair_summary">选择修复项、预览更改并保留备份</string>
-    <string name="ra_repair_about">在下方选择要应用的修复项。开始时会全部选中；关闭你想保持原样的项目。存档、按键映射和媒体库条目会保留。每个游戏的覆盖设置不会改变，仍可能启用这些功能。不保证 FPS 会提高。继续前请退出 RetroArch。</string>
+    <string name="ra_repair_about">在下方选择要应用的修复项。开始时会全部选中；关闭您想保持原样的项目。存档、按键映射和媒体库条目会保留。每个游戏的覆盖设置不会改变，仍可能启用这些功能。不保证 FPS 会提高。继续前请退出 RetroArch。</string>
     <string name="ra_repair_shader">关闭全局着色器</string>
     <string name="ra_repair_shader_about">从主设置中移除扫描线等屏幕效果，以减少图形处理。除非覆盖设置启用这些效果，否则游戏会失去它们。</string>
     <string name="ra_repair_preemptive">关闭全局 Preemptive Frames</string>
@@ -102,8 +102,8 @@
     <string name="ra_repair_apply">应用所选修复项</string>
     <string name="ra_repair_restore">恢复备份</string>
     <string name="ra_repair_restore_about">恢复修复前保存的文件。如果这些文件之后被编辑，则拒绝恢复。请先退出 RetroArch。</string>
-    <string name="ra_repair_wait">正在等待设置工作进程…请保持 RetroArch 关闭。</string>
-    <string name="ra_repair_ready">预览已准备好。取消不会更改你的设置。</string>
+    <string name="ra_repair_wait">正在等待设置工作进程。请保持 RetroArch 关闭。</string>
+    <string name="ra_repair_ready">预览已准备好。取消不会更改您的设置。</string>
     <string name="ra_repair_applied">已应用所选修复项。可通过“恢复备份”使用备份。</string>
     <string name="ra_repair_restored">备份已恢复。</string>
     <string name="ra_repair_unchanged">所选修复项无需更改。已有备份已保留。</string>
@@ -111,4 +111,11 @@
     <string name="ra_repair_backup">备份已存在。请先恢复它，再进行其他修复。</string>
     <string name="ra_repair_error">无法完成请求。请检查 RetroArch 是否有全局配置、使用默认覆盖目录且已关闭。恢复还需要现有备份和未被更改的修复文件。在写入失败前创建的备份会保留，以便恢复。</string>
     <string name="ra_repair_timeout">设置工作进程尚未响应。请求可能仍在排队；请保持 RetroArch 关闭，稍后再检查。</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">约剩 %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">约 %1$s 后充满</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">游戏中关闭 Wi-Fi</string>
+    <string name="wifi_off_in_games_summary">省电。返回启动器后 Wi-Fi 会重新开启；使用 Remote Control、Cast 或热点时则保持开启。</string>
 </resources>

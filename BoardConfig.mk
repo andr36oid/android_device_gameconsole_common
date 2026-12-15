@@ -3,7 +3,7 @@ TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := cortex-a53
-TARGET_CPU_VARIANT_RUNTIME := cortex-a53
+TARGET_CPU_VARIANT_RUNTIME := cortex-a35
 
 # Secondary Arch
 TARGET_2ND_ARCH := arm
@@ -182,6 +182,7 @@ TARGET_RECOVERY_UI_SCREEN_WIDTH ?= 480
 ifneq ($(TARGET_NO_RECOVERY),true)
 PRODUCT_COPY_FILES += \
 	device/gameconsole/common/init.recovery.common.rc:recovery/root/init.recovery.rk30board.rc \
+	device/gameconsole/common/fstab.emmcguard:recovery/root/system/etc/recovery.fstab.emmcguard \
 	device/gameconsole/common/fstab.emmc:recovery/root/system/etc/recovery.fstab.emmc \
 	device/gameconsole/common/fstab.emmcsd:recovery/root/system/etc/recovery.fstab.emmcsd \
 	device/gameconsole/common/emmcinstall/prebuilt/andr36oid-datacard:recovery/root/system/bin/andr36oid-datacard \
@@ -212,6 +213,9 @@ DEVICE_MATRIX_FILE := device/gameconsole/common/compatibility_matrix.xml
 # Labels for our own vendor services (the rest of sepolicy/ is not used)
 BOARD_VENDOR_SEPOLICY_DIRS += device/gameconsole/common/sepolicy-vendor
 BOARD_PLAT_PRIVATE_SEPOLICY_DIR += device/gameconsole/common/sepolicy-usb
+BOARD_PLAT_PRIVATE_SEPOLICY_DIR += device/gameconsole/common/sepolicy-pmn
+TARGET_FS_CONFIG_GEN += device/gameconsole/common/PortMaster/native/panvk/config.fs
+TARGET_FS_CONFIG_GEN += device/gameconsole/common/gnu/config.fs
 
 #Config omx to support codec type.
 BOARD_SUPPORT_VP9 := true

@@ -32,5 +32,7 @@
                 <action android:name="com.gameconsole.joymouse.action.MODE_CHANGED" />
             </intent-filter>
         </receiver>
+        <provider android:name=".LauncherControlsProvider" android:authorities="com.gameconsole.joymouse.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

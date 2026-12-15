@@ -39,6 +39,8 @@ service andr36oid-report-check /system/bin/sh /system/etc/andr36oid-report-check
     group root system log
     disabled
     oneshot
+    priority 19
+    ioprio idle 7
 
 # Additive timing snapshot after Android finishes. No init action waits for it;
 # a failed/slow BOOT mount must never hold up startup. The helper saves once per
@@ -52,6 +54,18 @@ service andr36oid-boottiming /system/bin/sh /system/etc/andr36oid-report.sh boot
     ioprio be 7
     timeout_period 90
 
-on property:sys.boot_completed=1
+on property:sys.andr36oid.boot_success=1
     start andr36oid-boottiming
+
+on property:sys.andr36oid.boot_success=1 && property:sys.andr36oid.subsystem.direct=1
+    start andr36oid-boot-count
+
+on property:sys.boot_completed=1
     start andr36oid-report-check
+
+service andr36oid-boot-count /system/bin/sh /system/etc/andr36oid-report-check.sh count
+    user root
+    group root system log
+    disabled
+    oneshot
+    timeout_period 15

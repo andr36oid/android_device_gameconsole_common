@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bg_boot">Konsolla birlikte başlat</string>
+    <string name="bg_memory">Bellek sınırı</string>
+    <string name="bg_shell">Komut kabuğunu aç</string>
+    <string name="bg_remove">Bu kapsayıcıyı kaldır</string>
+    <string name="bg_stop">Şimdi durdur</string>
+    <string name="bg_hold_remove">Kapsayıcıyı kaldırmak için basılı tutun.</string>
+    <string name="bg_remove_confirm">%1$s ve ayarları kaldırılsın mı? Asıl dosya ve oyunlar korunur.</string>
+    <string name="bg_shell_command">Bu komutu bilgisayarda adb ile çalıştırın:</string>
+    <string name="bg_copy">Komutu kopyala</string>
+    <string name="bg_needs_stop">Durdurmak gerekiyor</string>
+    <string name="bg_on">Açık</string>
+    <string name="bg_off">Kapalı</string>
+    <string name="bg_memory_value">%1$d MB</string>
+    <string name="bg_home_running">%1$s arka planda çalışıyor</string>
+    <string name="bg_home_running_many">%1$s arka planda çalışıyor</string>
+    <string name="bg_cpu">CPU süresi sınırı</string>
+    <string name="bg_cpu_value">Bir çekirdeğin %%%1$d kadarı</string>
+</resources>

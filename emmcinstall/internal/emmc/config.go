@@ -65,6 +65,7 @@ type Config struct {
 	DataDir      string // Android's /data
 	SDBoot       string // the SD card's BOOT partition (vfat)
 	SDBootDir    string // tests: a directory standing in for the SD card's BOOT
+	BootLock     string // shared mkdir lock used by all BOOT helpers
 	BootMnt      string // where SDBoot is mounted while the installer uses it
 	PowerDir     string
 	WakeLock     string
@@ -106,6 +107,7 @@ func DefaultConfig() *Config {
 		DataDir:     "/data",
 		SDBoot:      "/dev/block/platform/ff370000.dwmmc/by-name/BOOT",
 		BootMnt:     "/mnt/andr36oid-emmcinstall",
+		BootLock:    "/dev/andr36oid-boot.lock",
 		PowerDir:    "/sys/class/power_supply",
 		WakeLock:    "/sys/power/wake_lock",
 		WakeUnlk:    "/sys/power/wake_unlock",

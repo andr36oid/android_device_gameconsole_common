@@ -104,12 +104,30 @@ final class Bfi {
     /** The Settings entry shows only while Peak refresh rate is 100 Hz or more. */
     static void syncEntry(Context context) {
         final ComponentName entry = new ComponentName(context, BfiActivity.class);
-        final int state = peakRate(context) >= MIN_HZ
+        final int state = (peakRate(context) >= MIN_HZ || shownByUser(context, entry))
                 ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
         final PackageManager pm = context.getPackageManager();
         if (pm.getComponentEnabledSetting(entry) != state) {
             pm.setComponentEnabledSetting(entry, state, PackageManager.DONT_KILL_APP);
+        }
+    }
+
+    // The recovery list is authoritative even when this app's legacy checker runs.
+    private static boolean shownByUser(Context context, ComponentName entry) {
+        try {
+            final String raw = android.provider.Settings.Global.getString(
+                    context.getContentResolver(), "andr36oid_shown_entries");
+            if (raw == null) return false;
+            for (String value : raw.split(",")) {
+                final String name = value.trim();
+                if (name.equals(entry.flattenToString())
+                        || name.equals(entry.flattenToShortString())) return true;
+            }
+            return false;
+        } catch (RuntimeException e) {
+            android.util.Log.w("ShownSettingsEntries", "Cannot read entry override", e);
+            return true; // Never undo an override while the store is unavailable.
         }
     }
 }

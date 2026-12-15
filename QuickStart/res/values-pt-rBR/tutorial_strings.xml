@@ -57,8 +57,6 @@
 
     <!-- FN = home -->
     <string name="tutorial_home_title">FN é o botão Início</string>
-    <string name="tutorial_home_body">Aperte só o FN para ir à tela inicial de qualquer lugar, até de um jogo. A tela inicial é o Daijishou, onde ficam seus jogos e apps.\n\nTeste agora: aperte FN. Este tutorial volta sozinho alguns segundos depois.</string>
-    <string name="tutorial_home_body_simple">Aperte só o FN para ir à tela inicial de qualquer lugar, até de um jogo. A tela inicial é o Simple UI: seus apps favoritos em “Fixados”, todos os apps em “Apps”.\n\nTeste agora: aperte FN. Este tutorial volta sozinho alguns segundos depois.</string>
     <string name="tutorial_home_task">Aperte FN</string>
     <string name="tutorial_home_back">Bem-vindo de volta. É só isso.</string>
 
@@ -91,8 +89,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">Onde ficam seus jogos</string>
-    <string name="tutorial_games_body">Coloque o cartão SD em um computador. Além de uma unidade pequena BOOT, ele mostra uma unidade grande chamada EASYROMS: ela é para seus jogos.\n\nDê a cada sistema sua própria pasta, com nomes como nes, snes, gba, megadrive ou psx.\n\nDepois abra o Daijishou (aperte FN), adicione uma plataforma e escolha a pasta dela no EASYROMS. O Daijishou lista os jogos e os abre no RetroArch ou no PPSSPP.</string>
-    <string name="tutorial_games_body_no_fn">Coloque o cartão SD em um computador. Além de uma unidade pequena BOOT, ele mostra uma unidade grande chamada EASYROMS: ela é para seus jogos.\n\nDê a cada sistema sua própria pasta, com nomes como nes, snes, gba, megadrive ou psx.\n\nDepois abra o Daijishou, adicione uma plataforma e escolha a pasta dela no EASYROMS. O Daijishou lista os jogos e os abre no RetroArch ou no PPSSPP.</string>
     <!-- Under the games text, when the EASYROMS partition was found -->
     <string name="tutorial_games_space">EASYROMS neste cartão: <xliff:g id="free">%1$s</xliff:g> livres de <xliff:g id="total">%2$s</xliff:g>.</string>
 
@@ -104,4 +100,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">Tutorial</string>
     <string name="tutorial_change_fn">Mudar FN</string>
+    <string name="tutorial_home_body">Aperte só FN para ir à tela inicial de qualquer lugar, até de um jogo. Yasaburō é a tela inicial, onde ficam seus jogos e apps.\n\nTeste agora: aperte FN. Este tutorial volta sozinho em alguns segundos.</string>
+    <string name="tutorial_games_body_ready">Coloque o cartão SD em um computador. Além da unidade pequena BOOT, aparece uma maior chamada EASYROMS, a unidade d\'armazenamento dos seus jogos.\n\nColoque cada jogo na pasta do seu sistema, como nes, snes, gba, megadrive ou psx.\n\nYasaburō (aperte FN) conhece esses sistemas e suas pastas. Ele procura jogos novos sempre que você volta à tela inicial e mostra os sistemas que têm jogos.</string>
+    <string name="tutorial_games_body_ready_no_fn">Coloque o cartão SD em um computador. Além da unidade pequena BOOT, aparece uma maior chamada EASYROMS, a unidade d\'armazenamento dos seus jogos.\n\nColoque cada jogo na pasta do seu sistema, como nes, snes, gba, megadrive ou psx.\n\nYasaburō, a tela inicial, conhece esses sistemas e suas pastas. Ele procura jogos novos sempre que você volta à tela inicial e mostra os sistemas que têm jogos.</string>
 </resources>

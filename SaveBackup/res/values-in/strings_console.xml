@@ -1,0 +1,16 @@
+ <resources>
+ <string name="cx_both_short">Internal + kartu</string>
+    <string name="cx_on">Aktif</string>
+    <string name="cx_off">Nonaktif</string>
+    <string name="cx_default">Bawaan</string>
+    <string name="cx_working">Mencadangkan</string>
+    <string name="cx_never">Belum ada</string>
+    <string name="cx_backup">Cadangan save</string>
+    <string name="cx_target">Tujuan cadangan</string>
+    <string name="cx_both">Internal dan kartu</string>
+    <string name="cx_card">Kartu game</string>
+    <string name="cx_usb">Drive USB</string>
+    <string name="cx_internal">Penyimpanan internal</string>
+    <string name="cx_last_today">Terakhir hari ini, %1$s</string>
+    <string name="cx_last_date">Terakhir %1$s, %2$s</string>
+</resources>

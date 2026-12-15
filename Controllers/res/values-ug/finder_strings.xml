@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="finder_entry">نامەلۇم كۇنۇپكىنى تاپ</string>
+    <string name="finder_title">نامەلۇم كۇنۇپكىنى تاپ</string>
+    <string name="finder_intro">بەزى ئۈسكۈنىلەردە ھېچقانداق مۇقىم دېتال ئىشلەتمەيدىغان كۇنۇپكا بار. بۇ قورال ئۇنىڭ ئۆزەكتىكى قايسى پۇتقا ئۇلانغانلىقىنى ئىزدەيدۇ.\n\nئاۋۋال ئۈسكۈنىنى قويۇپ، بىر نەچچە سېكۇنت ھېچنېمىگە تەگمەڭ. ئاندىن نەتىجە چىققۇچە نامەلۇم كۇنۇپكىنى بېسىپ تۇرۇڭ.</string>
+    <string name="finder_start">باشلا</string>
+    <string name="finder_idle">ھېچنېمىگە تەگمەڭ</string>
+    <string name="finder_get_ready">نامەلۇم كۇنۇپكىنى ھازىر بېسىپ تۇرۇڭ. %1$d دىن كېيىن باشلىنىدۇ</string>
+    <string name="finder_held">نامەلۇم كۇنۇپكىنى قويۇۋەتمەڭ</string>
+    <string name="finder_again">قايتا ئىزدە</string>
+    <string name="finder_missing">بۇ سىستېما ئۆزەك پۇتلىرىنى تېخى ئوقۇيالمايدۇ. يېڭىراق يادرو كېرەك.</string>
+    <string name="finder_no_answer">ئىزدەش تاماملانمىدى. قايتا سىناڭ.</string>
+    <string name="finder_found">كۇنۇپكا %1$s غا ئۇلانغان.</string>
+    <string name="finder_known_one">كۇنۇپكا %1$s غا ئۇلانغان، يەنى %2$s. ھازىرمۇ ئىشلەيدۇ.</string>
+    <string name="finder_already">كۇنۇپكا %1$s غا ئۇلانغان. قوشۇمچە كۇنۇپكا قىلىپ قوشۇلغان. ئىشلىمىسە قايتا قوزغىتىڭ.</string>
+    <string name="finder_other_use">كۇنۇپكا %1$s غا ئۇلانغان. ئۆزەك بۇ پۇتنى باشقا ئىشقا ئىشلەتكەچكە، كۇنۇپكا قىلىپ ئىشلەتكىلى بولمايدۇ.</string>
+    <string name="finder_several">بىر نەچچە پۇت ئۆزگەردى. قايتا ئىزدەپ، پەقەت نامەلۇم كۇنۇپكىنى بېسىپ تۇرۇڭ.</string>
+    <string name="finder_item_known">%1$s، يەنى %2$s</string>
+    <string name="finder_item_other_use">%1$s، باشقا ئىشقا ئىشلىتىلىدۇ</string>
+    <string name="finder_nothing">ھېچنېمە ئۆزگەرمىدى. بەزى كۇنۇپكىلار توك ئۆزىكىگە ئۇلانغان ياكى ئاساسىي ئۆزەككە ئۇلانمىغان. ئۇلارنى بۇ ئۇسۇلدا تاپقىلى بولمايدۇ.</string>
+    <string name="finder_adc_only">پۇت ئۆزگەرمىدى، ئەمما ADC كىرگۈزۈشى ئۆزگەردى.</string>
+    <string name="finder_adc">ئۆزگەرگەن ADC كىرگۈزۈشلىرى:</string>
+    <string name="finder_adc_item">%1$s قانىلى: %2$d دىن %3$d غا</string>
+    <string name="finder_adc_item_used">%1$s قانىلى: %2$d دىن %3$d غا (%4$s ئىشلىتىدۇ)</string>
+    <string name="finder_adc_report">ADC كىرگۈزۈشىدىكى كۇنۇپكىنى تېخى ئىشلەتكىلى بولمايدۇ. ئۇنى قوشالىشىمىز ئۈچۈن مەسىلە دوكلاتى يوللاڭ.</string>
+    <string name="finder_use">كۇنۇپكا قىلىپ ئىشلەت</string>
+    <string name="finder_saving">ساقلىنىۋاتىدۇ</string>
+    <string name="finder_added">ئىشلىتىش ئۈچۈن قايتا قوزغىتىڭ. «كۇنۇپكا بەلگىلەش»تە «%1$d-قوشۇمچە كۇنۇپكا» بولۇپ كۆرۈنىدۇ.</string>
+    <string name="finder_added_paused">ساقلاندى، لېكىن Kernel Tweaks تاقاق. ئۇنى «تەڭشەكلەر &gt; سىستېما &gt; Kernel Tweaks» تىن ئېچىپ، ئۈسكۈنىنى قايتا قوزغىتىڭ. ئاندىن «كۇنۇپكا بەلگىلەش»تە «%1$d-قوشۇمچە كۇنۇپكا» بولۇپ كۆرۈنىدۇ.</string>
+    <string name="finder_save_failed">كېيىنكى قوزغىلىشقا ساقلىغىلى بولمىدى. قايتا سىناڭ.</string>
+    <string name="finder_full">قوشۇمچە كۇنۇپكا ئاللىبۇرۇن 8 بولدى. بۇ ئەڭ يۇقىرى چەك.</string>
+</resources>

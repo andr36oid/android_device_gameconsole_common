@@ -11,7 +11,7 @@
     <string name="ethernet_status">状態</string>
     <string name="ethernet_status_connected">接続済み</string>
     <string name="ethernet_status_no_internet">接続済み、インターネットに接続できません</string>
-    <string name="ethernet_status_connecting">接続中…</string>
+    <string name="ethernet_status_connecting">接続中</string>
     <string name="ethernet_status_unplugged">ケーブルが抜けています</string>
     <string name="ethernet_status_phone_waiting">スマートフォンを待っています</string>
     <string name="ethernet_status_modem_waiting">モバイル回線を待っています</string>

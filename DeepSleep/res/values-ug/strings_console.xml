@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_steps">%1$d / %2$d باسقۇچ</string>
+    <string name="cx_power_usb">توك كۇنۇپكىسى + USB</string>
+    <string name="cx_power">توك كۇنۇپكىسى</string>
+</resources>

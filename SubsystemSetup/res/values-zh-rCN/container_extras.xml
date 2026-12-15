@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">每次开机时询问</string>
+    <string name="cth_android_kept">Android 继续运行。</string>
+    <string name="cth_trigger_adb">通过 adb 启动</string>
+    <string name="cth_background_stopped">停止</string>
+    <string name="cth_system_exit">系统退出</string>
+    <string name="ct_openwrt_web">打开网页管理界面</string>
+    <string name="ct_no_browser">未安装浏览器。</string>
+    <string name="ct_boot_menu_failed">上次开机时未能显示启动菜单，已按保存的选项启动。</string>
+    <string name="ct_boot_menu_setup">请先完成 Android 设置。</string>
+    <string name="ct_boot_menu_android_once">更新后请先启动一次 Android。</string>
+    <string name="ct_boot_menu_parental">需要先启动 Android，检查家长控制设置。</string>
+    <string name="ct_boot_menu_storage">上次开机时需要检查存储。</string>
+</resources>

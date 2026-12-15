@@ -139,6 +139,11 @@ func djDBIdentity(path string) (uint64, uint64, error) {
 // every game, favorite, player choice and history row. A user-deleted platform,
 // foreign sync folder or replaced/cleared library is not recreated/rewritten.
 func (s *Setup) ReconcilePlatforms() {
+	if !s.djBundled() {
+		// nothing to retry for a Daijishou we leave alone
+		_ = os.Remove(s.state("daijishou-platforms.retry"))
+		return
+	}
 	if err := s.djReconcilePlatforms(); err != nil {
 		s.Log("reconciling Daijishou systems failed: %v", err)
 		// A watcher client can leave its request with a different worker, so

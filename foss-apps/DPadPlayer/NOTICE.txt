@@ -1,9 +1,9 @@
-DPadPlayer 0.9.6 (com.example.dpadplayer, versionCode 15) - MIT
+DPadPlayer 0.9.6 (org.andr36oid.dpadplayer, versionCode 15) - MIT
 
-Published by its developer (GitHub release v0.9.6) (sha256 6c337f3aa71ed64803f91915452777de1893349deff8075e139cc18c1f1eff71).
-Changed for andr36oid: the app is named Music instead of DPAD Music and DPad Player (rename.py on github.com/andr36oid/android_device_gameconsole_common, foss-apps/DPadPlayer), and signed with the ROM's key
-Download: https://github.com/jbriones95/D-PAD-Player/releases/download/v0.9.6/dpadmp3.apk
-Source: https://github.com/jbriones95/D-PAD-Player/tree/v0.9.6
+D-PAD Player 0.9.6 by jbriones95, built by andr36oid from its source (sha256 febf790959eba94e536a56a88f7a310ce300e6d3b151098a3b5138b202e1e632).
+Changed for andr36oid: it opens music files from a file manager and plays them; the app is named Music instead of DPAD Music and DPad Player (rename.py on github.com/andr36oid/android_device_gameconsole_common, foss-apps/DPadPlayer), and signed with the ROM's key
+Source: https://github.com/andr36oid/D-PAD-Player/tree/andr36oid
+Original source: https://github.com/jbriones95/D-PAD-Player/tree/v0.9.6
 
 ================================================================================
 MIT License

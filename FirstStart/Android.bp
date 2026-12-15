@@ -3,9 +3,9 @@
 // setup wizard runs and makes it the home app (see emulators/setup). Each
 // time it becomes the front app (the wizard ended, or FN was pressed) it tells the quick start
 // guide, which shows its tutorial. When the tutorial is done the guide gives the home role back
-// to Daijishou and uninstalls this app.
+// to the home screen (Yasaburō) and uninstalls this app.
 android_app {
-    name: "Andr36oidFirstStart",
+    name: "andr36oidFirstStart",
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
     platform_apis: true,
@@ -25,8 +25,8 @@ android_app {
 // /system/app: the APK goes to /system/etc/gameconsole/firststart/FirstStart.apk for
 // gameconsole-emu to install
 prebuilt_etc {
-    name: "Andr36oidFirstStart-preinstall",
-    src: ":Andr36oidFirstStart",
+    name: "andr36oidFirstStart-preinstall",
+    src: ":andr36oidFirstStart",
     filename: "FirstStart.apk",
     sub_dir: "gameconsole/firststart",
 }

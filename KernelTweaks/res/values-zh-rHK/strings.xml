@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="kt_title">Kernel Tweaks</string>
+    <string name="kt_summary">用底層設定找出硬件問題</string>
+    <!-- Top of the page -->
+    <string name="kt_intro">這些底層設定主要用來找出相容機型的硬件問題。變更即時生效，重新啟動後仍會保留。如果開啟微調後連續兩次無法啟動，微調會自動關閉。</string>
+    <string name="kt_use">使用微調</string>
+    <string name="kt_use_none">全部採用預設值，沒有變更</string>
+    <!-- e.g. "3 changed" -->
+    <plurals name="kt_use_count">
+        <item quantity="other">已更改 <xliff:g id="count">%d</xliff:g> 項</item>
+    </plurals>
+    <string name="kt_use_off">已關閉，全部按預設值運行。您的設定會保留，待再次開啟時使用。</string>
+    <string name="kt_paused_crash">掌機連續兩次未能完成啟動，微調已自動關閉。可能是其中一項微調造成，可重新開啟再試。</string>
+    <string name="kt_show_docs">顯示功能簡介</string>
+    <string name="kt_show_docs_summary">在清單顯示各項設定的用途和調整原因</string>
+    <string name="kt_reset">全部重設</string>
+    <string name="kt_reset_summary">恢復此掌機的預設值</string>
+    <string name="kt_reset_confirm">要將所有核心微調恢復為預設值？</string>
+    <!-- Shared profiles -->
+    <string name="kt_profile_export">匯出配置</string>
+    <string name="kt_profile_export_summary">將設定儲存至 BOOT、EASYROMS 或內部儲存空間的 Download，方便用電腦分享</string>
+    <string name="kt_profile_import">匯入配置</string>
+    <string name="kt_profile_import_summary">從 BOOT、EASYROMS 或內部儲存空間的 Download 的 andr36oid-ktprofiles 資料夾選擇檔案，或選用系統隨附的建議配置</string>
+    <string name="kt_profile_readme">andr36oid Kernel Tweaks 配置：只含已儲存的設定和掌機識別資料，不含個人資料。可經「設定」&gt;「系統」&gt;「Kernel Tweaks」匯入。</string>
+    <string name="kt_profile_saved">已將配置儲存到 <xliff:g id="path">%1$s</xliff:g></string>
+    <string name="kt_profile_error">無法讀取或儲存配置。請確認記憶卡或內部儲存空間可用，稍候再試。</string>
+    <string name="kt_profile_none">找不到配置。請將 .txt 配置檔案放進 BOOT、EASYROMS 或內部儲存空間的 Download 的 andr36oid-ktprofiles 資料夾。</string>
+    <string name="kt_profile_skipped">已略過 <xliff:g id="count">%1$d</xliff:g> 個檔案，原因可能是無法讀取、無效、太大或超過 100 個檔案的上限。</string>
+    <string name="kt_profile_recommended">此掌機的建議配置：<xliff:g id="name">%1$s</xliff:g></string>
+    <string name="kt_profile_mismatch">此配置適用於其他掌機或系統版本，亦可能欠缺識別資料。套用前請核對以下差異（此掌機 → 配置）：</string>
+    <string name="kt_profile_model">掌機型號</string>
+    <string name="kt_profile_compatible">裝置樹相容識別碼</string>
+    <string name="kt_profile_boot">BOOT 配置</string>
+    <string name="kt_profile_version">andr36oid 版本</string>
+    <string name="kt_profile_panel">面板</string>
+    <string name="kt_profile_change"><xliff:g id="title">%1$s</xliff:g>：<xliff:g id="current">%2$s</xliff:g> → <xliff:g id="new">%3$s</xliff:g></string>
+    <string name="kt_profile_no_changes">已儲存的設定無需變更。</string>
+    <string name="kt_profile_unknown">已略過未知的設定鍵：<xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="kt_profile_invalid">已略過超出選項範圍的設定：<xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="kt_profile_unavailable">已略過此掌機不支援的微調：<xliff:g id="titles">%1$s</xliff:g></string>
+    <string name="kt_profile_paused">微調目前已關閉。這些設定仍會儲存。想試用時，請開啟「使用微調」。</string>
+    <string name="kt_profile_keep">配置沒有列出的設定會保留原狀。風險較高的微調與逐項變更的風險相同。</string>
+    <string name="kt_profile_apply">套用配置</string>
+    <!-- Risk dots: legend at the top of the list, and each tweak's level -->
+    <string name="kt_legend">圓點顏色的意思</string>
+    <string name="kt_level_safe">安全：任何掌機均可試用</string>
+    <string name="kt_level_last_resort">最後手段：其他方法無效時才試用</string>
+    <string name="kt_level_risky">有風險：可能令部分功能失效，須自行承擔風險</string>
+    <!-- Leaving the page after changing a start option -->
+    <string name="kt_restart_title">要立即重新啟動？</string>
+    <string name="kt_restart_message">部分變更須重新啟動才會生效。</string>
+    <string name="kt_restart">重新啟動</string>
+    <string name="kt_restart_later">稍後</string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - 已變更，預設為 <xliff:g id="default">%2$s</xliff:g></string>
+    <string name="kt_unavailable">此掌機不支援</string>
+    <!-- e.g. "Couldn't set this, still 60" -->
+    <string name="kt_failed">無法設定，仍為 <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_once">只在下次重新啟動前生效</string>
+    <string name="kt_paused_value">已暫停：<xliff:g id="value">%1$s</xliff:g></string>
+    <!-- e.g. "On after a restart, Off now" -->
+    <string name="kt_after_restart">重新啟動後：<xliff:g id="next">%1$s</xliff:g>，目前：<xliff:g id="now">%2$s</xliff:g></string>
+    <!-- Dialogs -->
+    <string name="kt_default_mark"><xliff:g id="value">%1$s</xliff:g>（預設）</string>
+    <string name="kt_explain">用途</string>
+    <string name="kt_doc_what">作用</string>
+    <string name="kt_doc_why">調整原因</string>
+    <!-- e.g. "Default on this console: Deep sleep" -->
+    <string name="kt_doc_default">此掌機的預設值：<xliff:g id="value">%1$s</xliff:g></string>
+    <!-- e.g. "Kernel file: /sys/power/mem_sleep" -->
+    <string name="kt_doc_file">核心檔案：<xliff:g id="path">%1$s</xliff:g></string>
+    <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
+    <string name="kt_doc_property">系統設定：<xliff:g id="name">%1$s</xliff:g></string>
+    <string name="kt_doc_boot_option">開機選項：<xliff:g id="option">%1$s</xliff:g>（重新啟動後生效）</string>
+    <string name="kt_working">正在套用</string>
+    <!-- Values -->
+    <string name="kt_on">開啟</string>
+    <string name="kt_off">關閉</string>
+    <!-- e.g. "10 ms" -->
+    <string name="kt_unit_ms"><xliff:g id="n">%1$s</xliff:g> ms</string>
+    <!-- e.g. "21 seconds" -->
+    <string name="kt_unit_s"><xliff:g id="n">%1$s</xliff:g> 秒</string>
+    <!-- e.g. "512 KB" -->
+    <string name="kt_unit_kb"><xliff:g id="n">%1$s</xliff:g> KB</string>
+    <!-- e.g. "128 MB" -->
+    <string name="kt_unit_mb"><xliff:g id="n">%1$s</xliff:g> MB</string>
+    <!-- e.g. "85 °C" -->
+    <string name="kt_unit_c"><xliff:g id="n">%1$s</xliff:g> °C</string>
+    <!-- e.g. "3 cores" -->
+    <string name="kt_unit_cores"><xliff:g id="n">%1$s</xliff:g> 個核心</string>
+    <string name="kt_one_core">1 個核心</string>
+    <!-- Categories -->
+    <string name="kt_cat_sleep">睡眠</string>
+    <string name="kt_cat_cpu">處理器和發熱</string>
+    <string name="kt_cat_memory">記憶體</string>
+    <string name="kt_cat_storage">SD 記憶卡</string>
+    <string name="kt_cat_input">控制和音效</string>
+    <string name="kt_cat_power">電池與充電</string>
+    <string name="kt_cat_debug">當機和記錄</string>
+    <string name="kt_cat_boot">開機時套用（須重新啟動）</string>
+    <!-- Links to other pages -->
+    <string name="kt_link_deep_sleep">深度睡眠</string>
+    <string name="kt_link_deep_sleep_summary">晶片睡眠時會關閉哪些部分，以及閒置核心如何斷電</string>
+    <string name="kt_link_performance">頻率和降壓</string>
+    <string name="kt_link_performance_summary">可在「效能」調整 CPU、GPU 和記憶體頻率</string>
+    <!-- Sleep -->
+    <string name="kt_sleep_type">睡眠類型</string>
+    <string name="kt_sleep_type_deep">深度睡眠</string>
+    <string name="kt_sleep_type_s2idle">淺層睡眠</string>
+    <string name="kt_sleep_type_what">深度睡眠會將整顆晶片交由韌體控制，關閉幾乎所有部分。淺層睡眠只會暫停應用程式，讓核心閒置。韌體不會介入，也不會關閉任何核心。</string>
+    <string name="kt_sleep_type_why">如果掌機在睡眠時沒有反應或自行重新啟動，可以試試淺層睡眠。它會略過容易出問題的步驟，但耗電快得多，較適合用來找出問題。</string>
+    <string name="kt_sleep_test">睡眠測試模式</string>
+    <string name="kt_sleep_test_none">關閉，正常睡眠</string>
+    <string name="kt_sleep_test_freezer">暫停應用程式後停止</string>
+    <string name="kt_sleep_test_devices">暫停驅動程式後停止</string>
+    <string name="kt_sleep_test_platform">韌體接管前停止</string>
+    <string name="kt_sleep_test_processors">關閉核心後停止</string>
+    <string name="kt_sleep_test_core">進入睡眠前停止</string>
+    <string name="kt_sleep_test_what">系統會按睡眠程序運作，在所選步驟停下，等 5 秒後喚醒。此功能開啟時，掌機不會真正進入睡眠。</string>
+    <string name="kt_sleep_test_why">有助找出睡眠程序出問題的位置。如果選擇「關閉核心後停止」時掌機沒有反應，問題出在韌體接管前。如果到「進入睡眠前停止」仍正常，問題出在韌體或硬件。重新啟動後會重設此模式。</string>
+    <string name="kt_dc_det">充電器偵測</string>
+    <string name="kt_dc_det_auto">此掌機的預設值</string>
+    <string name="kt_dc_det_pin">只看充電器接腳</string>
+    <string name="kt_dc_det_power">接腳和電源晶片</string>
+    <string name="kt_dc_det_what">決定掌機如何偵測已接駁的充電器。大部分掌機都有接腳發出訊號。部分相容機型的接腳會一直顯示 \"已插入\"，因此也要由電源晶片偵測供電。</string>
+    <string name="kt_dc_det_why">如果掌機無法偵測充電器，或未接駁電源卻顯示 \"正在充電\"，請試用另一個設定。各型號有各自的預設值。</string>
+    <string name="kt_input_nearest_step">充電器輸入：最接近的電流級別</string>
+    <string name="kt_input_nearest_step_what">電源晶片只支援幾個輸入電流上限（450、850、1500 mA 等）。掌機通常選擇低於所需電流的級別，例如將 800 mA 設為 450 mA。開啟後會選用最接近的級別，例如將 800 mA 設為 850 mA。下次接駁充電器時生效。</string>
+    <string name="kt_input_nearest_step_why">如果使用良好充電器時，掌機仍充電很慢或無法充電，可以試用此設定。關閉後會沿用原有方式。</string>
+    <string name="kt_sleep_console">睡眠期間的核心記錄</string>
+    <string name="kt_sleep_console_y">睡眠時暫停</string>
+    <string name="kt_sleep_console_n">繼續運行</string>
+    <string name="kt_sleep_console_what">一般情況下，驅動程式進入睡眠時，核心會停止寫入記錄。開啟後會一直記錄至最後一步。</string>
+    <string name="kt_sleep_console_why">如果掌機在睡眠程序中沒有反應，問題報告只會包括出事前的記錄。繼續記錄可看到最後幾個步驟，但睡眠程序會稍慢。</string>
+    <string name="kt_sleep_log_times">記錄各睡眠步驟的耗時</string>
+    <string name="kt_sleep_log_times_what">當各驅動程式進入睡眠或喚醒時，各寫一行記錄並註明耗時。</string>
+    <string name="kt_sleep_log_times_why">可找出無反應前最後執行的驅動程式，或哪個驅動程式令喚醒較慢。記錄很快便會填滿，用完請關閉。</string>
+    <string name="kt_sleep_log_debug">睡眠偵錯訊息</string>
+    <string name="kt_sleep_log_debug_what">記錄核心有關睡眠的額外訊息，例如哪些喚醒來源正在運作，以及為何未能進入睡眠。</string>
+    <string name="kt_sleep_log_debug_why">適用於掌機無法睡眠，或剛睡眠便立即喚醒的情況。</string>
+    <!-- Processor -->
+    <string name="kt_cores">使用中的核心數目</string>
+    <string name="kt_cores_what">關閉處理器核心。第一個核心會一直開啟。</string>
+    <string name="kt_cores_why">部分相容機型有不穩定的核心，偶爾會令掌機無反應。若減少核心數目後較穩定，問題便可能在該核心。進入睡眠時要關閉的核心也較少，有助找出睡眠時無反應的原因。遊戲運行會較慢。</string>
+    <string name="kt_heat_limit">温度上限</string>
+    <string name="kt_heat_limit_what">處理器開始降低頻率散熱時的晶片温度。</string>
+    <string name="kt_heat_limit_why">這些掌機的晶片沒有散熱裝置，運行要求較高的遊戲時很快便會到達上限，令遊戲不流暢。加裝散熱片或導熱墊最有效。調高上限會減少減速，但掌機會更熱。調低可讓機殼保持較低温度。長期高於 90 °C 對晶片不利。</string>
+    <!-- Memory -->
+    <string name="kt_boost_buttons">按鍵時提高頻率</string>
+    <string name="kt_boost_buttons_what">每次按鍵後，處理器會短暫以最高頻率運行，然後再減速。</string>
+    <string name="kt_boost_buttons_why">選單和清單的反應會稍快，因為處理器不用先從閒置頻率加速。可關閉作比較，或節省少量電力。</string>
+    <string name="kt_boost_length">提高頻率的時間</string>
+    <string name="kt_boost_length_what">按鍵後，處理器維持最高頻率的時間。</string>
+    <string name="kt_boost_length_why">時間較長，捲動長清單時較暢順。時間較短，則稍為省電。</string>
+    <string name="kt_boost_ms_250">0.25 秒</string>
+    <string name="kt_boost_ms_500">0.5 秒</string>
+    <string name="kt_boost_ms_1000">1 秒</string>
+    <string name="kt_boost_ms_2000">2 秒</string>
+    <string name="kt_boost_launch">啟動應用程式時提高頻率</string>
+    <string name="kt_boost_launch_what">應用程式或遊戲啟動時，處理器會以最高頻率運行，最多 5 秒。</string>
+    <string name="kt_boost_launch_why">應用程式啟動會稍快。可關閉作比較。</string>
+    <string name="kt_boot_boost">開機時維持最高頻率</string>
+    <string name="kt_boot_boost_what">處理器會以最高頻率運行，直至 Android 完成啟動。</string>
+    <string name="kt_boot_boost_why">掌機會更快開機。如開機時過熱或自行重新啟動，請關閉此功能。</string>
+    <string name="kt_perf_metrics_off">停止收集效能指標</string>
+    <string name="kt_perf_metrics_off_what">關閉「效能浮窗」和電源選單的圖表，並停止在背景讀取相關數值（幀率、CPU、温度、電量、記憶體和 SD 記憶卡）。</string>
+    <string name="kt_perf_metrics_off_why">免去讀取數值的小量處理器負荷，可能讓要求較高的遊戲多顯示幾幀。停用後便無法查看遊戲的效能數據。</string>
+    <string name="kt_swappiness">壓縮記憶體使用程度</string>
+    <string name="kt_swappiness_what">決定 Android 多積極將閒置的應用程式移至壓縮記憶體（zram）以騰出記憶體。</string>
+    <string name="kt_swappiness_why">較高的數值可在背景保留更多應用程式，但會稍為增加處理器負荷。較低的數值可讓遊戲運行較暢順，但應用程式會較快關閉。只有 1 GB 記憶體的掌機通常適合用預設值。</string>
+    <string name="kt_zram_size">壓縮記憶體大小</string>
+    <string name="kt_zram_size_what">設定壓縮記憶體（zram）可佔用多少 RAM。亦可完全關閉。</string>
+    <string name="kt_zram_size_why">較大的容量可將更多應用程式壓縮至約原來三分之一的大小，在背景保留。調低或關閉可為遊戲騰出記憶體，但應用程式會較快關閉。變更時需要數秒清空壓縮記憶體。</string>
+    <string name="kt_zram_off">關閉</string>
+    <string name="kt_zram_25" formatted="false">記憶體的 25%</string>
+    <string name="kt_zram_50" formatted="false">記憶體的 50%</string>
+    <string name="kt_zram_75" formatted="false">記憶體的 75%</string>
+    <string name="kt_zram_100" formatted="false">記憶體的 100%</string>
+    <string name="kt_zram_algorithm">記憶體壓縮方式</string>
+    <string name="kt_zram_algorithm_what">設定壓縮記憶體內資料的壓縮方式。</string>
+    <string name="kt_zram_algorithm_why">LZ4 最快，也是一般選擇。LZO 壓縮得更小。Deflate 可容納最多應用程式，但每次切換程式都會增加處理器負荷。</string>
+    <string name="kt_zram_lz4">LZ4（最快）</string>
+    <string name="kt_zram_lzo">LZO（更小）</string>
+    <string name="kt_zram_deflate">Deflate（最小）</string>
+    <string name="kt_cache_pressure">清理檔案快取</string>
+    <string name="kt_cache_pressure_what">決定核心多快清理最近讀取的檔案和資料夾的快取。</string>
+    <string name="kt_cache_pressure_why">數值調低後，再次瀏覽大型 ROM 資料夾會更快。調高後可較快為遊戲騰出記憶體。</string>
+    <string name="kt_page_cluster">壓縮記憶體預讀</string>
+    <string name="kt_page_cluster_what">設定核心每次從壓縮記憶體取回多少頁：1、2 或 8。</string>
+    <string name="kt_page_cluster_why">壓縮記憶體通常選用 1 頁，可減少切換應用程式時的短暫停頓。增加頁數只對使用交換檔案有幫助，而此類掌機沒有交換檔案。</string>
+    <string name="kt_pages_1">1 頁</string>
+    <string name="kt_pages_2">2 頁</string>
+    <string name="kt_pages_8">8 頁</string>
+    <!-- SD cards -->
+    <string name="kt_sd1_scheduler">系統卡：讀寫要求次序</string>
+    <string name="kt_sd2_scheduler">第二張卡：讀寫要求次序</string>
+    <string name="kt_scheduler_deadline">排序（mq-deadline）</string>
+    <string name="kt_scheduler_none">依到達次序（none）</string>
+    <string name="kt_scheduler_what">核心可先將讀寫要求排序和合併，再送往記憶卡，也可按原有次序送出。</string>
+    <string name="kt_scheduler_why">排序可讓系統在複製大型檔案時保持暢順。「依到達次序（none）」的額外負荷較少，在性能好的卡上可能更快。廉價卡或假卡通常較適合排序。</string>
+    <string name="kt_sd1_readahead">系統卡：預讀</string>
+    <string name="kt_sd2_readahead">第二張卡：預讀</string>
+    <string name="kt_readahead_what">應用程式順序讀取檔案時，核心每次額外讀取的資料量。</string>
+    <string name="kt_readahead_why">增加預讀可加快載入大型 ROM 和 ISO，記憶卡較慢時尤其明顯。過多預讀會浪費記憶體，亦可能拖慢需要跳至檔案不同位置的遊戲。換卡後，下次開機會重新套用設定。</string>
+    <!-- Controls and sound -->
+    <string name="kt_stick_invert">反轉搖桿方向</string>
+    <string name="kt_stick_normal">正常</string>
+    <!-- e.g. "Flipped: Right stick left/right" -->
+    <string name="kt_stick_flipped">已反轉：<xliff:g id="axes">%1$s</xliff:g></string>
+    <string name="kt_axis_x">左搖桿左右方向</string>
+    <string name="kt_axis_y">左搖桿上下方向</string>
+    <string name="kt_axis_rx">右搖桿左右方向</string>
+    <string name="kt_axis_ry">右搖桿上下方向</string>
+    <string name="kt_stick_invert_what">在此掌機的螢幕設定檔原有設定之上，再反轉指定的搖桿方向。</string>
+    <string name="kt_stick_invert_why">部分相容機型的搖桿接線相反，向右推會往左移動，或向上推會向下移動。請勾選方向相反的一項，再到「控制器測試」確認。</string>
+    <string name="kt_stick_swap">對調兩支搖桿</string>
+    <string name="kt_stick_swap_off">正常</string>
+    <string name="kt_stick_swap_on">已對調</string>
+    <string name="kt_stick_swap_what">將左右搖桿的功能對調，包括按下搖桿時的 L3/R3。</string>
+    <string name="kt_stick_off">關閉搖桿</string>
+    <string name="kt_stick_off_none">兩支均開啟</string>
+    <string name="kt_stick_off_left">關閉左搖桿</string>
+    <string name="kt_stick_off_right">關閉右搖桿</string>
+    <string name="kt_stick_off_both">兩支均關閉</string>
+    <string name="kt_stick_off_what">關閉後，系統會一直將搖桿視為置中，不會產生移動。</string>
+    <string name="kt_stick_off_why">適用於只有一支搖桿，卻偵測到另一支搖桿輸入的掌機。「左」和「右」指機身上的搖桿位置，即使已對調也一樣。</string>
+    <string name="kt_stick_swap_why">適用於搖桿裝反的相容機型，亦可用來改用另一支搖桿操作。已設定反轉的方向仍會跟隨原來的搖桿。</string>
+    <string name="kt_poll_interval">按鍵偵測頻率</string>
+    <string name="kt_poll_interval_what">設定多久再次讀取搖桿和檢查按鍵。</string>
+    <string name="kt_poll_interval_why">間隔較短時，搖桿的輸入延遲會稍低，但會多耗一點電。按鍵始終會即時回應。若相容機型的電路雜訊令搖桿輸入抖動，可調長間隔。</string>
+    <string name="kt_max_volume">最大音量</string>
+    <string name="kt_max_volume_what">調低最高音量。音量滑桿的頂端會對應新的上限。</string>
+    <string name="kt_max_volume_why">部分相容機型的擴音器會令喇叭過載，音量大時會出現爆音或嗡聲。調低上限可讓聲音保持清晰。下次調校音量時生效。</string>
+    <string name="kt_max_volume_full">最大音量</string>
+    <string name="kt_max_volume_90" formatted="false">最大音量的 90%</string>
+    <string name="kt_max_volume_80" formatted="false">最大音量的 80%</string>
+    <string name="kt_max_volume_70" formatted="false">最大音量的 70%</string>
+    <string name="kt_max_volume_60" formatted="false">最大音量的 60%</string>
+    <string name="kt_max_volume_50" formatted="false">最大音量的 50%</string>
+    <string name="kt_max_volume_40" formatted="false">最大音量的 40%</string>
+    <string name="kt_max_volume_30" formatted="false">最大音量的 30%</string>
+    <string name="kt_max_volume_20" formatted="false">最大音量的 20%</string>
+    <string name="kt_max_volume_10" formatted="false">最大音量的 10%</string>
+    <string name="kt_hp_det_flip">耳機偵測</string>
+    <string name="kt_hp_det_normal">正常</string>
+    <string name="kt_hp_det_flipped">已反轉</string>
+    <string name="kt_hp_det_flip_what">反向讀取耳機插孔的開關狀態。</string>
+    <string name="kt_hp_det_flip_why">部分相容機型的插孔接線相反。沒有接駁耳機時，喇叭也不會發聲，或插入耳機後仍無法切換輸出。如遇到此情況，請反轉設定，掌機會立即重新偵測。</string>
+    <string name="kt_spk_hp_force">喇叭和耳機同時開啟</string>
+    <string name="kt_spk_hp_force_what">同時透過喇叭和耳機輸出音效。</string>
+    <string name="kt_spk_hp_force_why">適用於無法偵測耳機的相容機型。如果「正常」和「已反轉」均不能讓喇叭、耳機分別正常發聲，此功能可像原廠韌體一樣同時驅動兩者。插入耳機時，耳機插孔的開關會將喇叭靜音。</string>
+    <!-- Crashes and logs -->
+    <string name="kt_log_level">核心記錄詳細程度</string>
+    <string name="kt_log_level_3">只記錄錯誤</string>
+    <string name="kt_log_level_4">警告（正常）</string>
+    <string name="kt_log_level_7">訊息</string>
+    <string name="kt_log_level_8">全部</string>
+    <string name="kt_log_level_what">設定核心在當機或重新啟動後保留的記錄詳細程度。</string>
+    <string name="kt_log_level_why">記錄愈詳盡，愈有機會在問題報告找到掌機無反應的原因。選擇「全部」會產生大量記錄，掌機可能會稍慢。</string>
+    <string name="kt_panic_restart">核心當機後重新啟動</string>
+    <string name="kt_panic_never">永不，停留在當機畫面</string>
+    <string name="kt_panic_restart_what">核心當機後，掌機會等待多久才自動重新啟動。</string>
+    <string name="kt_panic_restart_why">較快重新啟動可讓您早點返回遊戲，問題報告仍會保留當機記錄。「永不，停留在當機畫面」可讓您確認掌機確實當機，之後須按住 Power 才可關機。</string>
+    <string name="kt_oops_panic">將驅動程式錯誤視為當機</string>
+    <string name="kt_oops_panic_what">驅動程式發生嚴重錯誤（oops）時，核心通常會略過它繼續運行。開啟後，掌機會改為重新啟動。</string>
+    <string name="kt_oops_panic_why">發生 oops 後，可能相繼出現音效消失、按鍵失靈或畫面無反應。立即重新啟動可在問題報告留下清晰的當機記錄。</string>
+    <string name="kt_stall_report">核心無回應時的回報延遲</string>
+    <string name="kt_stall_report_what">設定核心停止回應多久後，系統會記錄警告，並附上當時正在執行的工作。</string>
+    <string name="kt_stall_report_why">部分相容機型在睡眠時無反應，可能是個別核心停止回應。調短時間可在您長按 Power 之前，將警告寫入記錄。</string>
+    <string name="kt_power_chip_log">電源晶片記錄</string>
+    <string name="kt_power_chip_log_what">讓電源晶片（RK817）的充電、電量計和音效部分記錄運作情況。</string>
+    <string name="kt_power_chip_log_why">適用於電量百分比跳動、充電中斷或出現爆音的情況。記錄量很大，請只在建立問題報告時開啟。</string>
+    <string name="kt_crash_oops">一併儲存驅動程式錯誤</string>
+    <string name="kt_crash_oops_what">驅動程式發生嚴重錯誤（oops）時，即使核心仍在運行，亦會保留當機記錄。</string>
+    <string name="kt_crash_oops_why">oops 常是其他問題的先兆，例如沒有音效、按鍵失靈或畫面無反應。開啟後，下次重新啟動時的問題報告會包括這類錯誤。關閉後只會儲存核心整體當機的記錄，無害的 oops 不會觸發下次開機的當機提示。</string>
+    <string name="kt_crash_restart_log">每次重新啟動時儲存記錄</string>
+    <string name="kt_crash_restart_log_what">掌機正常重新啟動時，核心也會將記錄末尾的所有訊息存入當機記錄，包括低於選定詳細程度的訊息。</string>
+    <string name="kt_crash_restart_log_why">適用於未有當機的問題，例如遊戲不流暢，重新啟動後才恢復。上次開機的核心記錄一律會保留，但只包括所選詳細程度的訊息。同一次開機發生的當機會另存記錄，但正常重新啟動會取代較舊的當機記錄，因此請先儲存有關當機的問題報告。關機後，記憶體的記錄會消失。</string>
+    <!-- At start (needs a restart) -->
+    <string name="kt_serial_console">串列主控台</string>
+    <string name="kt_serial_console_what">透過偵錯串列埠輸出核心記錄，亦可從該埠輸入指令（R36S 為 UART2，EE 相容機型為 UART5）。</string>
+    <string name="kt_serial_console_why">此功能只適用於已在主機板焊接 USB 串列埠轉接器的情況。預設關閉，因為部分相容機型未接駁的串列埠接腳會喚醒掌機，而輸出每一行記錄亦會稍為增加處理時間。</string>
+    <string name="kt_boot_log_level">開機時的核心記錄詳細程度</string>
+    <string name="kt_boot_log_level_what">設定開機一刻起至 Android 啟動前的核心記錄詳細程度。上方的「核心記錄詳細程度」會在稍後才生效。</string>
+    <string name="kt_boot_log_level_why">適用於開機時沒有反應或自行重新啟動的掌機。「串列主控台」開啟時，這些記錄也會經串列埠輸出。</string>
+    <string name="kt_cma_size">圖像和影片記憶體</string>
+    <string name="kt_cma_default">核心預設（<xliff:g id="size">%1$s</xliff:g>）</string>
+    <string name="kt_cma_size_what">設定開機時為螢幕、圖像和影片解碼預留的記憶體（CMA）。其餘空間可供應用程式使用。</string>
+    <string name="kt_cma_size_why">減少預留量可為遊戲和應用程式騰出記憶體，對 1 GB 和 512 MB 的掌機有幫助。預留太少時，部分影片或模擬器可能無法啟動。如有此情況，請恢復預設值。</string>
+    <string name="kt_cpu_idle">核心閒置時斷電</string>
+    <string name="kt_cpu_idle_what">讓閒置核心進入更深的省電狀態。關閉後，核心只會進入最淺的省電狀態。</string>
+    <string name="kt_cpu_idle_why">如果掌機偶爾沒有反應，或睡眠時無法喚醒，可關閉此功能以排除核心閒置狀態的問題。耗電量會稍高。</string>
+    <string name="kt_timer_tick">計時器節拍</string>
+    <string name="kt_timer_tick_idle">閒置時停止（正常）</string>
+    <string name="kt_timer_tick_always">一直運行</string>
+    <string name="kt_timer_tick_what">設定核心計時器在閒置核心上是繼續運行，還是等有工作時才恢復。</string>
+    <string name="kt_timer_tick_why">暫停計時器可省電。讓它一直運行可減輕部分模擬器的停頓，亦可排除計時器導致無反應的問題，但耗電量會稍高。</string>
+    <string name="kt_boot_timing">記錄開機耗時</string>
+    <string name="kt_boot_timing_what">記錄核心各部分啟動所需的時間。</string>
+    <string name="kt_boot_timing_why">用來找出開機緩慢或無反應的原因。會產生大量記錄，請在建立問題報告後關閉。</string>
+    <string name="kt_usb_autosuspend">USB 省電</string>
+    <string name="kt_usb_autosuspend_what">讓閒置的 USB 裝置（控制器、Wi-Fi 轉接器、鍵盤）進入省電睡眠。</string>
+    <string name="kt_usb_autosuspend_why">部分廉價 USB 控制器和 Wi-Fi 轉接器在閒置後可能中斷連線或反應遲緩。關閉此功能時，裝置會保持喚醒，耗電量會稍高。</string>
+    <string name="kt_radios">Wi-Fi 和藍牙驅動程式</string>
+    <string name="kt_radios_what">關閉後不會載入任何 Wi-Fi 或藍牙驅動程式，內置晶片和 USB 轉接器均無法使用。</string>
+    <string name="kt_radios_why">適用於內置 Wi-Fi 的掌機。大部分機型的晶片共用 USB 插口，驅動程式運行時，控制器、USB 儲存裝置和鍵盤等 OTG 裝置無法使用該插口。停用驅動程式可騰出插口供 OTG 使用。</string>
+    <string name="kt_storage">儲存層</string>
+    <string name="kt_storage_sdcardfs">sdcardfs</string>
+    <string name="kt_storage_fuse">FUSE</string>
+    <string name="kt_storage_what">決定應用程式如何存取內部儲存空間和 SD 記憶卡。sdcardfs 將每次檔案讀寫直接交給核心。Android 一般用 FUSE，會先透過「媒體儲存空間」應用程式處理讀寫，在此晶片上會多用一點 CPU 和電力。</string>
+    <string name="kt_storage_why">除非應用程式無法讀寫檔案，否則請繼續用 sdcardfs。切換模式後，遊戲、存檔和下載項目仍在原處。兩個模式標記應用程式專用資料夾（Android/data）的方式不同，剛切換時，程式可能無法讀取自己的設定或下載項目。Android 通常會自行修正。如程式出現故障或失去設定，請切換回原來的模式。</string>
+    <string name="kt_fuse">FUSE 驅動程式</string>
+    <string name="kt_fuse_what">關閉後，核心不會啟動 FUSE 驅動程式，可節省約 100 KB 記憶體。Android 使用 sdcardfs 時，儲存功能無需 FUSE。</string>
+    <string name="kt_fuse_why">只適合需要盡量節省記憶體時使用。Android 仍會為 appfuse 使用 FUSE，例如「檔案」應用程式開啟以 USB（MTP）接駁的手機或相機檔案，或有應用程式提供虛擬檔案時。關閉後，這些功能會失效。如果無法開啟檔案，請重新開啟。</string>
+    <string name="kt_builtin_emmc">內置 eMMC 儲存空間（實驗功能）</string>
+    <string name="kt_builtin_emmc_what">開啟後，下次開機時便會啟用部分掌機的內置 eMMC 儲存晶片。問題報告可列出容量、分割區和名稱。核心只會讀取，不會寫入，原廠系統會保留原狀。eMMC 不會列為儲存裝置，也不會在「檔案」應用程式顯示。</string>
+    <string name="kt_builtin_emmc_why">可先查看內置儲存空間，為日後將 andr36oid 安裝至 eMMC 作準備。只適用於有 eMMC 且接腳未被佔用的掌機。這是實驗功能，若開啟後連續兩次無法啟動，微調會自動關閉。</string>
+    <string name="kt_fuse_needed">「儲存層」設為 FUSE 時會保持開啟，因為儲存功能需要這個驅動程式。</string>
+    <string name="kt_crash_log">當機記錄</string>
+    <string name="kt_crash_log_what">將核心記錄、Android 記錄和當機資料存入重新啟動後仍會保留的部分 RAM，供下次開機時加入問題報告。</string>
+    <string name="kt_crash_log_why">建議保持開啟。只有測試當機記錄功能是否造成問題時，才需關閉。關閉後，問題報告便沒有上次開機的記錄，核心當機也不會顯示通知。裝置樹仍會預留 960 KB，但不會使用。</string>
+    <string name="kt_emmc_speed">eMMC 速度（實驗功能）</string>
+    <string name="kt_emmc_speed_what">開啟「內置 eMMC 儲存空間（實驗功能）」後，可設定下次啟動時掌機與 eMMC 通訊的速度。「高速」是原廠系統使用的速度。DDR52 每個時鐘週期傳輸兩次資料，速度約為兩倍。支援 HS200 的晶片的時鐘頻率可達三倍，其餘晶片會維持 DDR52。</string>
+    <string name="kt_emmc_speed_why">加快備份速度，亦有望提升日後在 eMMC 運行系統的速度。以 Diium D-28S 為例，「高速」約為 40 MB/s，DDR52 約為 75 MB/s，HS200 約為 107 MB/s。如果偵測不到 eMMC 或無法讀取，請選擇較低速度。此功能只讀取 eMMC，因此速度不相容亦不會損壞晶片。</string>
+    <string name="kt_emmc_speed_hs">高速</string>
+    <string name="kt_emmc_speed_ddr52">DDR52</string>
+    <string name="kt_emmc_speed_hs200">HS200</string>
+    <string name="kt_emmc_power">eMMC 電源接腳（實驗功能）</string>
+    <string name="kt_emmc_power_what">啟用「內置 eMMC 儲存空間（實驗功能）」後，下次開機時也會使用 eMMC 的電源和重設接腳。部分掌機透過其中一個接腳開啟 eMMC 電源，否則晶片會保持關閉。</string>
+    <string name="kt_emmc_power_why">如果掌機有 eMMC，但「內置 eMMC」顯示晶片沒有回應，可試用此設定。常見於只有一顆 RAM 晶片，而 RAM 與 eMMC 同封裝（eMCP）的掌機。Diium D-28S 應維持關閉。這是實驗功能，若連續兩次無法啟動，微調會自動關閉。</string>
+    <string name="kt_crash_split">當機記錄空間分配</string>
+    <string name="kt_crash_split_what">重新啟動後會保留 960 KB，分配給當機資料、核心記錄和 Android 記錄。「平衡」：192 KB、512 KB 和 256 KB。「較多核心記錄」：320 KB、512 KB 和 128 KB。「較多 Android 記錄」：192 KB、256 KB 和 512 KB。</string>
+    <string name="kt_crash_split_why">「平衡」適用於大部分問題。「較多核心記錄」會將整份核心記錄納入當機記錄，適合當機前有大量記錄的情況。「較多 Android 記錄」會保留多一倍 Android 記錄，適合應用程式或遊戲自行關閉或無反應、但核心未有當機的情況。重新啟動並套用變更時，較早的記錄會消失。</string>
+    <string name="kt_crash_split_balanced">平衡</string>
+    <string name="kt_crash_split_kernel">較多核心記錄</string>
+    <string name="kt_crash_split_android">較多 Android 記錄</string>
+    <string name="kt_done">完成</string>
+    <string name="kt_unit_percent"><xliff:g id="n">%1$s</xliff:g>%%</string>
+    <string name="kt_stick_sens">搖桿靈敏度</string>
+    <string name="kt_stick_sens_full">全幅</string>
+    <string name="kt_stick_sens_value">左 <xliff:g id="left">%1$s</xliff:g>，右 <xliff:g id="right">%2$s</xliff:g></string>
+    <string name="kt_stick_sens_left">左搖桿：<xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_stick_sens_right">右搖桿：<xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_stick_sens_left_title">左搖桿</string>
+    <string name="kt_stick_sens_right_title">右搖桿</string>
+    <string name="kt_stick_sens_what">調低搖桿推至盡頭時回報的幅度，左右可分開調整。100% 為一般幅度，數值愈低，推盡時的移動幅度愈小。</string>
+    <string name="kt_stick_sens_why">適用於搖桿反應不同或過於敏感的相容機型。可調低其中一邊，使兩邊操作感相同，或讓瞄準更穩定。可在「控制器測試」檢查效果。</string>
+    <string name="kt_profile_select_about">選擇要匯入的微調。未勾選的項目會保留已儲存的設定。「只選安全變更」只會勾選標為安全的微調，機型警告仍然適用。</string>
+    <string name="kt_profile_safe_only">只選安全變更</string>
+    <string name="kt_profile_none_selected">未選擇任何有變更的微調，不會寫入設定。</string>
+    <string name="kt_profile_select_ready">只會匯入已勾選的微調。</string>
+    <string name="kt_profile_dependency">此組設定會使用 FUSE 儲存層，但 FUSE 驅動程式已關閉。請選擇相容的儲存層及驅動程式，或取消勾選這些變更。</string>
+    <!-- Optional kernel #27 controls; both default off. -->
+    <string name="kt_wifi_wake_wait">Wi-Fi 喚醒等候上限</string>
+    <string name="kt_wifi_wake_wait_what">關閉時，RK915 會按原有方式等候喚醒確認。500 ms 只限制喚醒時等候確認的時間。</string>
+    <string name="kt_wifi_wake_wait_why">如果內置 RK915 的 Wi-Fi 喚醒太慢，可試用此功能。反應過慢可能會提早觸發復原，令 Wi-Fi 中斷。預設關閉。</string>
+    <string name="kt_no_radios">開機時停用無線裝置</string>
+    <string name="kt_no_radios_what">開啟後，重新啟動時不會載入 Wi-Fi 和藍牙驅動程式，包括 USB 轉接器的驅動程式。預設關閉。</string>
+    <string name="kt_no_radios_why">可停用無線裝置或騰出共用 USB 插口。開啟時無法使用 Wi-Fi 和藍牙。須重新啟動才會套用變更。</string>
+    <string name="kt_ui_vulkan">用 Vulkan 繪製介面</string>
+    <string name="kt_ui_vulkan_what">選單、狀態列和應用程式本身的畫面會由 Vulkan 取代 OpenGL 繪製。遊戲和模擬器會繼續使用各自選用的繪圖方式。</string>
+    <string name="kt_ui_vulkan_why">捲動和動畫可能較暢順，但會多用一些記憶體，記憶體較少的掌機可能會較快關閉背景應用程式。如果介面閃爍或程式更常關閉，請關閉此功能。</string>
+    <string name="kt_ui_vulkan_confirm">系統介面會立即重新啟動。螢幕會短暫變黑，隨後恢復。已開啟的應用程式會沿用原有方式，直至程式重新啟動。掌機重新啟動後，所有應用程式都會改用新方式。\n\n用 Vulkan 繪製會佔用更多記憶體。</string>
+    <string name="kt_app_compile">充電時加快應用程式啟動</string>
+    <string name="kt_app_compile_what">掌機在充電和閒置時，會預先處理您使用的應用程式，令它們更快開啟。過程需時數分鐘，約每天執行一次。</string>
+    <string name="kt_app_compile_why">應用程式開啟速度最多可提升三分之一。若掌機在充電時變慢或發熱，請關閉此功能。</string>
+    <string name="kt_gpu_poll">圖像速度檢查</string>
+    <string name="kt_gpu_poll_what">圖像晶片檢查負載及選擇較快或較慢速度的頻率。</string>
+    <string name="kt_gpu_poll_why">縮短間隔可讓圖像晶片在平靜畫面變得繁忙時更快達到全速，因此該時刻的慢畫面會減少。會佔用少量處理器時間。效能設定檔讓圖像晶片保持全速時不會造成任何變化。</string>
+    <string name="kt_boot_ram_oc">開機時更快的記憶體</string>
+    <string name="kt_boot_ram_oc_summary">Android 啟動前讓記憶體以 928 MHz 運作，約可提早 3 秒開機。下次開機起生效。</string>
+    <string name="kt_boot_ram_oc_failed">由於使用此設定時開機未完成，已關閉。您可以在此重試。</string>
+    <string name="kt_boot_ram_oc_warning">不是每部掌機都能承受這麼快的記憶體速度：開機時可能當機，資料亦可能損壞。如果開機未完成，掌機會自動關閉此設定。</string>
+    <string name="kt_spk_amp">喇叭擴音器</string>
+    <string name="kt_spk_amp_auto">按照掌機檔案的設定</string>
+    <string name="kt_spk_amp_builtin">內置</string>
+    <string name="kt_spk_amp_external">外置</string>
+    <string name="kt_spk_amp_what">哪個擴音器驅動喇叭：聲音晶片內置的擴音器，還是電路板上的獨立擴音器。</string>
+    <string name="kt_spk_amp_why">外觀相同的相容機型電路板在這方面可能不同。如果耳機有聲音但喇叭沒有，而且上面的兩項耳機設定都無效，請試用另一個擴音器。下次開始播放聲音時生效。</string>
+    <string name="kt_axis_flipped">已反轉</string>
+</resources>

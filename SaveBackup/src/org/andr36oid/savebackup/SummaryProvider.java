@@ -21,6 +21,7 @@ public class SummaryProvider extends ContentProvider {
     private static final String EXTRA_SUMMARY = "com.android.settings.summary";
 
     static void changed(Context c) {
+        c.getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.savebackup.launcher"),null);
         c.getContentResolver().notifyChange(new Uri.Builder().scheme("content")
                 .authority(AUTHORITY).appendPath(METHOD).appendPath(KEY).build(), null);
     }

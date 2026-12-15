@@ -9,7 +9,7 @@
     <string name="install">Instalar</string>
     <string name="not_now">Agora não</string>
     <string name="installing_title">Instalando apps</string>
-    <string name="installing">Instalando %3$s (%1$d de %2$d)…</string>
+    <string name="installing">Instalando %3$s (%1$d de %2$d)</string>
     <string name="done_title">Concluído</string>
     <plurals name="installed">
         <item quantity="one">%d app instalado.</item>

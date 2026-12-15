@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_mode">USB ھالىتى</string>
+    <string name="cx_device">كومپيۇتېر</string>
+    <string name="cx_host">قوشۇمچە ئۈسكۈنىلەر</string>
+    <string name="cx_drive">مەۋھۇم دىسكا</string>
+    <string name="cx_pad">USB كونتروللىغۇچ</string>
+    <string name="cx_input">ھەرپتاختا ۋە چاشقىنەك</string>
+    <string name="cx_sharing">ھەمبەھرىلىنىۋاتىدۇ</string>
+    <string name="cx_not_sharing">ھەمبەھرىلەنمىگەن</string>
+</resources>

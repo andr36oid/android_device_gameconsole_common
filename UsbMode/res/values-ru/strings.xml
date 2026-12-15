@@ -5,8 +5,8 @@
     <string name="usb_mode_summary">Порт OTG для аксессуаров или подключения к компьютеру</string>
 
     <string name="usb_mode_switch">Подключение к компьютеру</string>
-    <string name="usb_mode_switch_on">Порт OTG работает как устройство для компьютера</string>
-    <string name="usb_mode_switch_off">Порт OTG питает аксессуары: геймпады, накопители и сетевые адаптеры</string>
+    <string name="usb_mode_switch_on">Вкл.: компьютер, подключённый к порту OTG, видит консоль. Геймпады и накопители там не работают</string>
+    <string name="usb_mode_switch_off">Выкл.: порт OTG для геймпадов, накопителей и сетевых адаптеров. Включите, чтобы подключить компьютер</string>
 
     <string name="usb_mode_about">Включите, чтобы получить доступ к консоли с компьютера через порт OTG: передача файлов (MTP) или фото (PTP), а также adb, если в разделе «Для разработчиков» включена отладка по USB.\n\nПока режим включён, аксессуары в порту OTG не работают. Консоль всегда запускается с выключенным режимом, перезапуск возвращает порт к аксессуарам.\n\nНа некоторых консолях порт для этого не разведён. Если компьютер ничего не видит при хорошем кабеле для передачи данных, консоль этого не умеет.\n\nНикогда не включайте это, если в консоли есть встроенный Wi-Fi, как в R36XX. Такие консоли используют этот же порт USB для Wi-Fi.\n\nНикогда не используйте это, пока консоль заряжается через другой порт. Сначала отключите зарядное устройство. Если подключить зарядку, пока режим включён, порт сразу вернётся к аксессуарам.</string>
 
@@ -32,19 +32,19 @@
     <string name="usb_mode_failed">Не удалось переключить порт USB</string>
 
     <!-- Quick Settings tile -->
-    <string name="tile_label">Режим USB (бета)</string>
+    <string name="tile_label">Режим USB</string>
     <string name="tile_host">Аксессуары</string>
     <string name="tile_device">Компьютер</string>
     <!-- USB drive -->
     <string name="usb_drive_title">USB-накопитель</string>
     <string name="usb_drive_intro">Для карт и eMMC: Компьютер видит выбранное хранилище как USB-накопитель. Android сначала освобождает его, а приложения, использующие его, закрываются. Верните его кнопкой «Остановить» ниже или перезапустите консоль.</string>
-    <string name="usb_drive_cable">Кабель USB-A — USB-C работает чаще, чем кабель USB-C — USB-C.</string>
+    <string name="usb_drive_cable">Кабель USB-A - USB-C работает чаще, чем кабель USB-C - USB-C.</string>
     <string name="usb_drive_easyroms">EASYROMS (слот SD %1$d)</string>
     <string name="usb_drive_slot">Слот SD %1$d</string>
-    <string name="usb_drive_card">Слот SD %1$d — \"%2$s\"</string>
+    <string name="usb_drive_card">Слот SD %1$d - \"%2$s\"</string>
     <string name="usb_drive_emmc">eMMC</string>
     <string name="usb_drive_games">Раздел с играми. Остальная часть этой карты принадлежит Android и остаётся скрытой.</string>
-    <string name="usb_drive_whole">Вся карта — её можно даже переформатировать.</string>
+    <string name="usb_drive_whole">Вся карта - её можно даже переформатировать.</string>
     <string name="usb_drive_chip">Встроенный чип и 2 области загрузки. Доступна запись: для прошивки с компьютера.</string>
     <string name="usb_drive_system_ro">Только чтение: Android запускается отсюда.</string>
     <string name="usb_drive_internal">Настроить как внутреннее хранилище. Android нужна эта карта.</string>
@@ -64,7 +64,7 @@
     <string name="usb_drive_sharing">Открывается доступ: %1$s для компьютера</string>
     <string name="usb_drive_eject">Сначала извлеките его на компьютере, затем остановите здесь.</string>
     <string name="usb_drive_stop">Остановить и вернуть Android</string>
-    <string name="usb_drive_working">Передаём хранилище компьютеру или возвращаем Android…</string>
+    <string name="usb_drive_working">Передаём хранилище компьютеру или возвращаем Android</string>
     <string name="usb_drive_failed">Не удалось открыть доступ к этому хранилищу. Возможно, оно занято или было извлечено.</string>
     <string name="usb_drive_empty">Нет хранилища, к которому можно открыть доступ.</string>
     <string name="usb_drive_android_card">На этой карте находятся разделы Android.</string>
@@ -75,7 +75,7 @@
     <string name="usb_drive_image_hint">Откройте доступ к одному файлу .iso или .img из EASYROMS/isos. EASYROMS остаётся доступным в Android.</string>
     <string name="usb_drive_image_empty">Поместите файлы .iso или .img в папку isos в корне EASYROMS.</string>
     <string name="usb_drive_image_unavailable">Для доступа к образу диска EASYROMS должен быть смонтирован в Android.</string>
-    <string name="usb_drive_image_names">Используйте простые имена файлов (A–Z, a–z, 0–9, пробелы, точки, дефисы и подчёркивания) длиной до 91 символа. Начинайте с буквы или цифры и избегайте двух точек подряд.</string>
+    <string name="usb_drive_image_names">Используйте простые имена файлов (A-Z, a-z, 0-9, пробелы, точки, дефисы и подчёркивания) длиной до 91 символа. Начинайте с буквы или цифры и избегайте двух точек подряд.</string>
     <string name="usb_drive_image_cd">Как CD/DVD</string>
     <string name="usb_drive_image_usb">Как USB-накопитель</string>
     <string name="usb_drive_image_cd_ro">CD/DVD всегда доступен только для чтения.</string>
@@ -100,7 +100,7 @@
     <string name="usb_macro_duplicate">Дублировать</string>
     <string name="usb_macro_delete">Удалить (оставьте хотя бы один профиль)</string>
     <string name="usb_macro_name">Название профиля</string>
-    <string name="usb_macro_bad_name">Введите 1–60 символов без управляющих символов.</string>
+    <string name="usb_macro_bad_name">Введите 1-60 символов без управляющих символов.</string>
     <string name="usb_macro_streaming">Трансляция</string>
     <string name="usb_macro_editing">Редактирование</string>
     <string name="usb_macro_media">Воспроизведение/пауза|Следующий трек|Предыдущий трек|Громче|Тише|Без звука</string>
@@ -112,7 +112,7 @@
     <string name="usb_link_guide">Обмен и сражения в играх Game Boy через проводную сеть.\n\n1. На первой консоли выберите этот набор и запуск. Она станет устройством USB и узлом сети 192.168.36.1. Вторую оставьте в режиме аксессуаров/хоста USB; она получит 192.168.36.2. Нужен кабель данных и при необходимости адаптер OTG со второй стороны.\n\n2. Откройте RetroArch на обеих с одинаковыми версиями ядер и совместимыми играми. Создайте резервные копии и используйте отдельные сохранения. Для GB/GBC у встроенного Gambatte есть собственная сеть: Быстрое меню → Параметры ядра → GB Link, показать настройки. Выберите Network Server на .1 и Network Client на .2, адрес сервера 192.168.36.1 и одинаковый порт. Перезапустите контент; обычную сетевую игру RetroArch отключите.\n\n3. Для GBA встроенный gpSP использует пакетную сетевую игру. В Link Cable Connectivity выберите подходящий режим кабеля или беспроводного адаптера, закройте и заново загрузите контент. На .1 запустите сервер netplay; на .2 подключитесь к 192.168.36.1, порт 55435. Публичное объявление и ретранслятор не нужны.\n\nSameBoy и TGB Dual не включены; их локальный режим двух игр не соединяет отдельные сохранения через обычный netplay автоматически. Встроенный mGBA не предоставляет этот способ. Совместимость зависит от игры. Выберите ядро и контент в RetroArch; сохранения и настройки не изменяются.</string>
     <string name="usb_link_open">Открыть RetroArch</string>
     <string name="usb_stream_title">Moonlight по кабелю</string>
-    <string name="usb_stream_guide">Транслируйте игры с ПК по USB вместо Wi-Fi. Moonlight уже включён.\n\n1. Настройте Sunshine на ПК (sunshine-stream.org), добавьте игры и разрешите порты трансляции в брандмауэре локальной сети.\n\n2. Запустите сетевое соединение и подключите ПК как хост USB. Консоль: 192.168.36.1; ПК по DHCP: 192.168.36.2, без шлюза и раздачи Интернета. Используйте NCM, а для старых Windows — RNDIS в дополнительных настройках.\n\n3. Откройте Moonlight, вручную добавьте 192.168.36.2 и выполните сопряжение с PIN в Sunshine. Если у ПК другой адрес, укажите его. Moonlight передаёт кнопки консоли на ПК; функция USB-контроллера не нужна.\n\nНачните с 640×480, 60 кадров/с, H.264 и 5–10 Мбит/с. Включите доступное аппаратное декодирование; при задержках уменьшите битрейт или частоту кадров. Для первой проверки отключите Wi-Fi. Оставьте экран включённым. Вернитесь через уведомление USB или удерживайте Select+Start для остановки соединения.</string>
+    <string name="usb_stream_guide">Транслируйте игры с ПК по USB вместо Wi-Fi. Moonlight уже включён.\n\n1. Настройте Sunshine на ПК (sunshine-stream.org), добавьте игры и разрешите порты трансляции в брандмауэре локальной сети.\n\n2. Запустите сетевое соединение и подключите ПК как хост USB. Консоль: 192.168.36.1; ПК по DHCP: 192.168.36.2, без шлюза и раздачи Интернета. Используйте NCM, а для старых Windows - RNDIS в дополнительных настройках.\n\n3. Откройте Moonlight, вручную добавьте 192.168.36.2 и выполните сопряжение с PIN в Sunshine. Если у ПК другой адрес, укажите его. Moonlight передаёт кнопки консоли на ПК; функция USB-контроллера не нужна.\n\nНачните с 640×480, 60 кадров/с, H.264 и 5-10 Мбит/с. Включите доступное аппаратное декодирование; при задержках уменьшите битрейт или частоту кадров. Для первой проверки отключите Wi-Fi. Оставьте экран включённым. Вернитесь через уведомление USB или удерживайте Select+Start для остановки соединения.</string>
     <string name="usb_stream_open">Открыть Moonlight</string>
     <string name="usb_link_missing">Приложение недоступно. Включите его в установщике; Moonlight также есть в F-Droid (moonlight-stream.org).</string>
     <string name="usb_sound_title">Микрофон со звуками</string>
@@ -142,11 +142,11 @@
     <string name="controller_about">Используйте консоль как USB-контроллер для компьютера.</string>
     <string name="controller_battery">В режиме контроллера консоль работает от аккумулятора. Сначала отключите зарядное устройство от другого порта.</string>
     <string name="controller_busy">Остановите режим USB-диска перед запуском режима контроллера.</string>
-    <string name="controller_active">Режим контроллера — %1$s</string>
-    <string name="controller_exit">Удерживайте Select + Start 2 секунды для остановки. Power тоже останавливает режим. Fn или Select + L1 — это Guide.</string>
+    <string name="controller_active">Режим контроллера - %1$s</string>
+    <string name="controller_exit">Удерживайте Select + Start 2 секунды для остановки. Power тоже останавливает режим. Fn или Select + L1 - это Guide.</string>
     <string name="controller_connected">Подключено</string>
-    <string name="controller_disconnected">Не подключено — подключите USB-кабель для передачи данных.</string>
-    <string name="controller_preparing">Подготовка контроллера…</string>
+    <string name="controller_disconnected">Не подключено - подключите USB-кабель для передачи данных.</string>
+    <string name="controller_preparing">Подготовка контроллера</string>
     <string name="controller_stopped">Контроллер остановлен. Управление снова доступно в Android.</string>
     <string name="controller_failed">Не удалось запустить режим контроллера. Вернитесь в режим USB и повторите попытку.</string>
     <string name="controller_stop">Остановить режим контроллера</string>
@@ -189,7 +189,7 @@
     <string name="usb_device_policy_unavailable">Проверка функций USB недоступна. Повторите попытку после перезапуска настроек.</string>
     <string name="usb_device_boot_hint">Перезапустите ПК и нажмите на клавиатуре клавишу меню загрузки (обычно F12, F11, Esc или F8).</string>
     <string name="usb_device_failed">Не удалось запустить сеанс USB-устройства. Остановите его, проверьте кабель и накопитель, затем повторите попытку.</string>
-    <string name="usb_device_preparing">Подготовка USB-устройства…</string>
+    <string name="usb_device_preparing">Подготовка USB-устройства</string>
     <string name="usb_device_stop">Остановить</string>
     <string name="usb_device_exit">Удерживайте Select + Start 2 секунды для остановки. Power тоже останавливает режим, пока экран включён.</string>
     <string name="usb_device_dark">Выключить экран</string>
@@ -198,7 +198,7 @@
     <string name="usb_device_route_keyboard">Экран клавиатуры · Select + L1: сквозная передача геймпада</string>
     <string name="usb_device_route_gamepad">Сквозная передача геймпада · Select + L1: экран клавиатуры</string>
     <string name="usb_device_battery">Аккумулятор: %1$d%%</string>
-    <string name="usb_device_low_battery">Аккумулятор: %1$d%% — низкий заряд. В этом сеансе консоль работает от аккумулятора.</string>
+    <string name="usb_device_low_battery">Аккумулятор: %1$d%% - низкий заряд. В этом сеансе консоль работает от аккумулятора.</string>
     <string name="usb_device_cd">CD: %1$s</string>
     <string name="usb_device_disk">Диск: %1$s</string>
     <string name="usb_device_controller_type">Тип контроллера</string>
@@ -210,7 +210,7 @@
     <string name="usb_device_gamecube">Адаптер GameCube (WUP-028)</string>
     <string name="usb_device_gamecube_summary">Порт 1 для Switch или Dolphin; полностью цифровые курки. Нет Home, снимка или вибрации.</string>
     <string name="usb_device_xbox">Оригинальный Xbox (XID)</string>
-    <string name="usb_device_xbox_summary">Controller S; нужен кабель-переходник Xbox–USB. В этом протоколе нет клавиши Guide.</string>
+    <string name="usb_device_xbox_summary">Controller S; нужен кабель-переходник Xbox-USB. В этом протоколе нет клавиши Guide.</string>
     <string name="usb_device_standalone">Этой консоли нужен собственный USB-идентификатор. Сначала выключите остальные функции.</string>
     <string name="usb_device_media">Мультимедийный пульт</string>
     <string name="usb_device_media_summary">Клавиши воспроизведения, громкости и презентации, в том числе при выключенном экране.</string>
@@ -280,7 +280,7 @@
     <string name="usb_virtual_ext4">ext4: собственное хранилище Linux; Windows и большинство телевизоров не могут его открыть.</string>
     <string name="usb_virtual_allocation">В exFAT или FAT нужно выделить каждый байт, поэтому создание большого образа может занять несколько минут. Не выключайте консоль до завершения.</string>
     <string name="usb_virtual_bad_name">Начните с буквы или цифры. Используйте только английские буквы, цифры, пробелы, точки, дефисы или подчёркивания, не более 87 символов. Не ставьте две точки подряд и не заканчивайте имя пробелом или точкой.</string>
-    <string name="usb_virtual_bad_label">Используйте буквы, цифры, пробелы, дефисы или подчёркивания. Ограничения: FAT32 — 11, exFAT — 15, NTFS — 32, ext4 — 16 символов.</string>
+    <string name="usb_virtual_bad_label">Используйте буквы, цифры, пробелы, дефисы или подчёркивания. Ограничения: FAT32 - 11, exFAT - 15, NTFS - 32, ext4 - 16 символов.</string>
     <string name="usb_virtual_bad_size">Выберите целое число от 1 до 1024 ГБ, оставляющее на EASYROMS не менее 1 ГБ свободного места. Свободное место могло измениться; обновите список и повторите попытку.</string>
     <string name="usb_virtual_fat_limit">EASYROMS отформатирован в FAT32, который не поддерживает один образ размером 4 ГБ или больше. Выберите образ меньше или используйте карту exFAT.</string>
     <string name="usb_virtual_exists">Образ с таким именем уже существует. Выберите другое имя.</string>
@@ -305,7 +305,7 @@
     <string name="usb_virtual_recovery">Не удалось безопасно очистить прерванную операцию. Вставьте обратно записываемую карту EASYROMS и обновите список. Остановите общий доступ и закройте приложения, использующие образ.</string>
     <string name="usb_charging_title">Отключите зарядное устройство</string>
     <string name="usb_charging_body">Консоль не может одновременно заряжаться и работать как USB-устройство. Подключённая зарядка возвращает USB-порт в режим аксессуаров, поэтому эта функция не запустится.\n\nОтключите зарядку для продолжения. Во время сеанса консоль работает от аккумулятора.</string>
-    <string name="usb_charging_wait">Ожидание отключения зарядного устройства…</string>
+    <string name="usb_charging_wait">Ожидание отключения зарядного устройства</string>
     <string-array name="usb_mode_functions_entries" translatable="false">
         <item>Передача файлов</item>
         <item>Передача фото (PTP)</item>
@@ -320,14 +320,14 @@
     <string name="usb_drive_image_warning">Не изменяйте, не заменяйте и не удаляйте этот файл в Android до завершения общего доступа.</string>
     <string name="keyboard_legend_keys">Крестовина: выбор · A: удерживать клавишу · B: Backspace · X: Пробел · Y / Start: Enter\nГромкость: яркость</string>
     <string name="usb_device_title_setting">Эмулятор USB-устройств (альфа / экспериментальный)</string>
-    <string name="usb_stage_validate">Проверка настроек…</string>
-    <string name="usb_stage_save">Сохранение текущего состояния…</string>
-    <string name="usb_stage_gate">Приостановка штатного USB Android…</string>
-    <string name="usb_stage_unbind">Освобождение USB-порта…</string>
-    <string name="usb_stage_configure">Настройка USB-устройства…</string>
-    <string name="usb_stage_controller">Запуск контроллера…</string>
-    <string name="usb_stage_role">Переключение порта в режим устройства…</string>
-    <string name="usb_stage_bind">Подключение к компьютеру…</string>
+    <string name="usb_stage_validate">Проверка настроек</string>
+    <string name="usb_stage_save">Сохранение текущего состояния</string>
+    <string name="usb_stage_gate">Приостановка штатного USB Android</string>
+    <string name="usb_stage_unbind">Освобождение USB-порта</string>
+    <string name="usb_stage_configure">Настройка USB-устройства</string>
+    <string name="usb_stage_controller">Запуск контроллера</string>
+    <string name="usb_stage_role">Переключение порта в режим устройства</string>
+    <string name="usb_stage_bind">Подключение к компьютеру</string>
     <string name="usb_drive_iso_hint">Выберите ISO для загрузки или установки. Здесь показаны только образы оптических дисков; обычные USB-накопители находятся в сценарии «Накопитель».</string>
     <string name="usb_hint_next">Далее</string>
     <string name="usb_hint_start">Запустить</string>
@@ -336,7 +336,7 @@
     <string name="usb_hint_wake">Разбудить / остановить</string>
     <string name="usb_hint_keys_screen_off">Select + R1</string>
     <string name="usb_hint_keys_wake">Start + Select</string>
-    <string name="usb_device_dark_hint">Выключение экрана… Нажмите Start + Select для отмены.</string>
+    <string name="usb_device_dark_hint">Выключение экрана. Нажмите Start + Select для отмены.</string>
     <string name="usb_device_dac">Аудио USB ЦАП</string>
     <string name="usb_device_connect_only">Только подключить</string>
     <string name="usb_device_connect_only_summary">Запустить проводную сеть без открытия приложения.</string>
@@ -367,8 +367,8 @@
     <string name="usb_role_custom_summary">Выбрать функции USB и контроллер самостоятельно.</string>
     <string name="usb_wizard_functions">Функции USB</string>
     <string name="usb_wizard_controller_summary">Выберите, каким игровым контроллером будет представляться консоль.</string>
-    <string name="usb_wizard_conflict">%1$s нельзя сочетать с %2$s — выберите что-то одно.</string>
-    <string name="usb_wizard_requires">%1$s требует %2$s — сначала включите его.</string>
+    <string name="usb_wizard_conflict">%1$s нельзя сочетать с %2$s - выберите что-то одно.</string>
+    <string name="usb_wizard_requires">%1$s требует %2$s - сначала включите его.</string>
     <string name="usb_wizard_review">Проверить и запустить</string>
     <string name="usb_wizard_review_summary">Консоль будет определяться как: %1$s</string>
     <string name="usb_wizard_filesystem">Файловая система</string>
@@ -377,14 +377,14 @@
     <string name="usb_wizard_writable">Чтение и запись</string>
     <string name="usb_wizard_unknown_filesystem">Неизвестная файловая система</string>
     <string name="usb_emulator_wifi_info">Wi-Fi на этом USB-порту (%1$s) отключится во время эмуляции. После при необходимости переподключите адаптер или перезапустите консоль.</string>
-    <string name="usb_emulator_checking">Проверка доступных параметров…</string>
+    <string name="usb_emulator_checking">Проверка доступных параметров</string>
     <string name="usb_emulator_controller_hint">ПК увидит геймпад. Откройте игру или настройки контроллера для его использования.</string>
     <string name="usb_emulator_input_hint">Консоль работает как клавиатура и мышь для ПК.</string>
     <string name="usb_emulator_keyboard_hint">Консоль работает как клавиатура для ПК.</string>
     <string name="usb_emulator_mouse_hint">Консоль работает как мышь для ПК.</string>
     <string name="usb_emulator_drive_hint">На ПК отображается как USB-накопитель. Откройте его в файловом менеджере.</string>
     <string name="usb_emulator_cd_hint">ПК увидит привод CD/DVD только для чтения.</string>
-    <string name="usb_emulator_preparing_storage">Подготовка выбранного накопителя… Закрытие использующих его приложений может занять время.</string>
+    <string name="usb_emulator_preparing_storage">Подготовка выбранного накопителя. Закрытие использующих его приложений может занять время.</string>
     <string name="usb_emulator_session_hint">Select + R1 выключает экран. Нажмите Start + Select, чтобы включить его; удерживайте 2 секунды для остановки. Power также включает экран.</string>
     <string name="usb_emulator_cable_prompt">Сейчас подключите USB-C-кабель к компьютеру.</string>
     <string name="usb_emulator_cable_hint">Если компьютер не видит консоль, переверните штекер USB-C. Если это не помогло, перезапустите консоль и повторите попытку.</string>
@@ -392,11 +392,11 @@
     <string name="usb_image_change_label">Изменить метку тома</string>
     <string name="usb_image_create_only">Создать файл без подключения к компьютеру.</string>
     <string name="usb_image_create_use">Создать и использовать</string>
-    <string name="usb_image_finding">Поиск нового образа диска…</string>
+    <string name="usb_image_finding">Поиск нового образа диска</string>
     <string name="usb_image_size_clamped">Размер скорректирован под свободное место: %1$s ГБ.</string>
     <string name="usb_emulator_start_app">Запустить сетевое соединение по USB и открыть приложение.</string>
-    <string name="usb_emulator_preparing_easyroms">Подготовка EASYROMS… Закрытие использующих его приложений может занять время.</string>
-    <string name="usb_emulator_stopping">Остановка эмулятора USB-устройств…</string>
+    <string name="usb_emulator_preparing_easyroms">Подготовка EASYROMS. Закрытие использующих его приложений может занять время.</string>
+    <string name="usb_emulator_stopping">Остановка эмулятора USB-устройств</string>
     <string name="usb_emulator_stop_wait">Ожидание завершения отключения накопителя и возврата его в Android.</string>
     <string name="usb_drive_image_unsupported">Эти образы дисков в формате, который консоль не может передать напрямую. Сначала преобразуй их в обычный .img: <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_audioin_title">Входной звук</string>

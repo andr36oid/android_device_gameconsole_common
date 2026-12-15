@@ -3,7 +3,7 @@
     <string name="app_name">Primeiro arranque</string>
     <!-- Shown for a moment when the home button (FN) is pressed during the first-start tutorial -->
     <string name="home_title">Ecrã principal</string>
-    <string name="home_body">O seu ecrã principal, o Daijishou, abre aqui quando o tutorial terminar.\n\nO tutorial volta num instante.</string>
     <string name="home_back">Voltar ao tutorial</string>
     <string name="home_skip">Saltar tutorial</string>
+    <string name="home_body">O seu ecrã principal, o Yasaburō, abre aqui quando terminar o tutorial.\n\nO tutorial volta já.</string>
 </resources>

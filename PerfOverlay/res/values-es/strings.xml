@@ -143,4 +143,22 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">ALM</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">Gráfico de tiempo de fotograma</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Muestra el tiempo entre los últimos 20 fotogramas presentados.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Etiqueta de escena</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">Sin etiqueta</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Partida</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Menú</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Escena</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">%d ms de pico</string>
+    <string name="overlay_fps_log">Registrar los FPS en un archivo</string>
+    <string name="overlay_fps_log_summary">Para probadores: mientras se muestra la superposición, se crea un archivo por juego y día en Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
 </resources>

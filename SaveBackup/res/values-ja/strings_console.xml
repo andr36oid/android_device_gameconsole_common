@@ -1,0 +1,16 @@
+ <resources>
+ <string name="cx_both_short">内部 + カード</string>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">初期値</string>
+    <string name="cx_working">バックアップ中</string>
+    <string name="cx_never">まだありません</string>
+    <string name="cx_backup">セーブのバックアップ</string>
+    <string name="cx_target">バックアップ先</string>
+    <string name="cx_both">内部ストレージとカード</string>
+    <string name="cx_card">ゲーム用カード</string>
+    <string name="cx_usb">USB ドライブ</string>
+    <string name="cx_internal">内部ストレージ</string>
+    <string name="cx_last_today">前回: 今日 %1$s</string>
+    <string name="cx_last_date">前回: %1$s %2$s</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">تور قىسقۇچى</string>
+    <string name="app_summary">كومپيۇتېر ياكى NAS تىكى ھەمبەھىر قىسقۇچنى بۇ ئويۇن ئۈسكۈنىسىدە ئېچىڭ</string>
+    <string name="intro">ھەمبەھىر قىسقۇچ بارلىق ئەپلەرگە ئىچكى ساقلىغۇچتا «Network» دېگەن نامدا كۆرۈنىدۇ. چوڭ ئويۇنلار Wi-Fi ئارقىلىق ئاستا يۈكلىنىدۇ. كومپيۇتېر تاقاق بولسا، قىسقۇچ بوش كۆرۈنىدۇ.</string>
+    <string name="connect">ئۇلاڭ</string>
+    <string name="disconnect">ئۇلىنىشنى ئۈزۈڭ</string>
+    <string name="state_on">ئۇلاندى</string>
+    <string name="state_off">ئۇلانمىدى</string>
+    <string name="state_working">ئۇلىنىۋاتىدۇ</string>
+    <string name="server">كومپيۇتېر ياكى NAS</string>
+    <string name="server_hint">نامى ياكى ئادرېسى، مەسىلەن 192.168.1.20</string>
+    <string name="share">ھەمبەھىر قىسقۇچ</string>
+    <string name="share_hint">توردىكى نامى، مەسىلەن Games</string>
+    <string name="user">ئىشلەتكۈچى</string>
+    <string name="user_hint">قىسقۇچنى ھەممە ئادەم ئاچالايدىغان بولسا بوش قالدۇرۇڭ</string>
+    <string name="password">ئىم</string>
+    <string name="password_set">بېكىتىلدى</string>
+    <string name="at_start">ھەر قېتىم قوزغالغاندا ئۇلانسۇن</string>
+    <string name="error_config">ئالدى بىلەن كومپيۇتېر ۋە ھەمبەھىر قىسقۇچنى كىرگۈزۈڭ. پەش ياكى تىرناق بەلگىسى ئىشلەتمەڭ.</string>
+    <string name="error_server">كومپيۇتېر جاۋاب بەرمىدى. كومپيۇتېر ئوچۇقمۇ؟ ئوخشاش تورغا ئۇلانغانمۇ؟ ھەمبەھىرلەش ئېچىلغانمۇ؟</string>
+    <string name="error_login">ئىشلەتكۈچى نامى ياكى ئىم خاتا</string>
+    <string name="error_share">بۇ نامدىكى ھەمبەھىر قىسقۇچ يوق</string>
+    <string name="error_kernel">بۇ سىستېما تور قىسقۇچلىرىنى ئاچالمايدۇ</string>
+    <string name="drive_category">بۇ ئۈسكۈنىنى كومپيۇتېر بىلەن ھەمبەھىرلەش</string>
+    <string name="drive">بۇ ئويۇن ئۈسكۈنىسىنى تور دىسكىسى قىلىپ ئىشلىتىڭ</string>
+    <string name="drive_about">ئوخشاش توردىكى كومپيۇتېر، Mac ياكى تېلېفوندىن ئويۇن كارتىسى ۋە ئىچكى ساقلىغۇچنى ئاچالايسىز. بۇ ئىقتىدار ئېچىلغاندا ئازراق ئىچكى ساقلىغۇچ ئىشلىتىدۇ.</string>
+    <string name="drive_login">ئادرېس ۋە ئىم</string>
+    <string name="drive_address">\\\\%1$s (Windows) ياكى smb://%1$s</string>
+    <string name="drive_no_network">ھازىر تور يوق</string>
+    <string name="drive_user">ئىشلەتكۈچى andr36oid، ئىم %1$s. يېڭى ئىم ئېلىش ئۈچۈن بېسىڭ.</string>
+    <string name="drive_new_title">يېڭى ئىم قۇرامسىز؟</string>
+    <string name="drive_new_message">كونا ئىمنى ساقلىغان كومپيۇتېر، Mac ياكى تېلېفون يېڭى ئىم بىلەن قايتا كىرىشى كېرەك.</string>
+    <string name="drive_new_yes">يېڭى ئىم</string>
+</resources>

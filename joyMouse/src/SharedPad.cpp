@@ -4,6 +4,8 @@ namespace joymouse {
 
 SharedPad::SharedPad(PadPort& real) : real_(real) {
     for (Client& c : clients_) c.owner = this;
+    // Remote Control's only asks for the sticks while it has the pad
+    clients_[2].wantsAbs = false;
 }
 
 bool SharedPad::applyGrab() {

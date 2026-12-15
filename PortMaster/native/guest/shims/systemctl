@@ -1,0 +1,12 @@
+#!/bin/bash
+# systemctl stand-in. There is no init in the native runtime. Ports call this to
+# restart the firmware's pad helper (oga_events, ogage) or to stop/start
+# EmulationStation around themselves; none of those exist here, so succeed quietly.
+# Power requests end the session: the broker restores Android when the port exits.
+verb=
+for a in "$@"; do case "$a" in -*) ;; *) verb=$a; break ;; esac; done
+case "$verb" in
+  poweroff|reboot|halt|suspend) echo "pmn: systemctl $verb ends the session" >&2; pkill -TERM -f '^/bin/bash /roms/ports/' 2>/dev/null ;;
+  is-active|is-enabled|status) exit 3 ;;
+esac
+exit 0

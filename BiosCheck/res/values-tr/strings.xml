@@ -7,7 +7,7 @@
     <string name="intro">Bazı sistemlerin oyunları, orijinal konsoldan alınmış bir dosya (BIOS) olmadan açılmaz. Bu dosyaları EASYROMS\'taki bios klasörüne koyun.</string>
     <!-- The same, for a card set up without EASYROMS (.noroms) -->
     <string name="intro_internal">Bazı sistemlerin oyunları, orijinal konsoldan alınmış bir dosya (BIOS) olmadan açılmaz. Bu dosyaları dahili depolamadaki bios klasörüne koyun.</string>
-    <string name="checking">Kontrol ediliyor…</string>
+    <string name="checking">Kontrol ediliyor</string>
     <string name="check_failed">Kontrol yapılamadı. Konsolu yeniden başlatıp tekrar deneyin.</string>
     <string name="no_easyroms_title">EASYROMS şu anda kullanılamıyor</string>
     <string name="no_easyroms_summary">EASYROMS bölümünün olduğu SD kartı geri takın, sonra bu sayfayı yeniden açın.</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Settings > Controls > Buttons on this console: press every button once -->
     <string name="check_title">Boutons de cette console</string>
-    <string name="check_intro">Appuyez une fois sur chaque bouton. FN ouvre l’écran d’accueil, puis cette page revient automatiquement.</string>
+    <string name="check_intro">Appuyez une fois sur chaque bouton. Fn ouvre l’écran d’accueil, puis cette page revient automatiquement.</string>
     <string name="check_how_to_finish">Pour terminer, maintenez Start pendant 2 secondes ou choisissez Terminé. Pour quitter sans enregistrer, maintenez B.</string>
     <string name="check_done">Terminé</string>
     <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
@@ -11,7 +11,7 @@
     <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
     <string name="check_extras">Boutons supplémentaires trouvés : %1$s</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="check_standin_note">%1$s fait office de FN pour l\'instant, il ouvre donc aussi l\'écran d\'accueil.</string>
+    <string name="check_standin_note">%1$s fait office de Fn pour l\'instant, il ouvre donc aussi l\'écran d\'accueil.</string>
     <string name="check_missing_title">Enregistrer ?</string>
     <!-- %1$s is a list like "Fn, L3/R3" -->
     <string name="check_missing">Cette console n’a pas les boutons suivants : %1$s.\n\nSi l’un d’eux est présent, choisissez Retour et appuyez dessus.</string>
@@ -19,7 +19,7 @@
     <string name="check_missing_back">Retour</string>
     <string name="check_leave_unsaved">Quitter sans enregistrer</string>
     <string name="check_reset">Réinitialiser</string>
-    <string name="check_reset_confirm">Oublier quels boutons cette console a et ce qui fait office de FN ? Tout revient à ce qu\'andr36oid sait de ce modèle, et FN redevient le bouton FN.</string>
+    <string name="check_reset_confirm">Oublier quels boutons cette console a et ce qui fait office de Fn ? Tout revient à ce qu\'andr36oid sait de ce modèle, et Fn redevient le bouton Fn.</string>
     <string name="check_saved_toast">Enregistré : %1$s</string>
 
     <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
@@ -57,30 +57,30 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">Raccourcis FN</string>
-    <string name="fn_standin_title">Qu\'est-ce qui fait office de FN ?</string>
-    <string name="fn_standin_fn">Le bouton FN</string>
+    <string name="fn_standin_row">Raccourcis Fn</string>
+    <string name="fn_standin_title">Qu\'est-ce qui fait office de Fn ?</string>
+    <string name="fn_standin_fn">Le bouton Fn</string>
     <string name="fn_standin_start_vol_down_recommended">Maintenir Start + Vol− (recommandé)</string>
     <string name="fn_standin_start_vol_up">Maintenir Start + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 ensemble</string>
-    <string name="fn_standin_own_combo">Votre propre combinaison…</string>
+    <string name="fn_standin_own_combo">Votre propre combinaison</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">Maintenez un bouton et appuyez sur un second. Le premier fonctionne comme d\'habitude, en jeu aussi ; seul le second appui ouvre FN. B seul annule.</string>
-    <string name="fn_combo_refused_single">C\'était un seul bouton. Maintenez-le et appuyez sur un second, ou choisissez « Utiliser un autre bouton comme FN » pour un seul bouton. B seul annule.</string>
+    <string name="fn_combo_press_now">Maintenez un bouton et appuyez sur un second. Le premier fonctionne comme d\'habitude, en jeu aussi ; seul le second appui ouvre Fn. B seul annule.</string>
+    <string name="fn_combo_refused_single">C\'était un seul bouton. Maintenez-le et appuyez sur un second, ou choisissez « Utiliser un autre bouton comme Fn » pour un seul bouton. B seul annule.</string>
     <string name="fn_combo_refused_power">Power ne peut pas faire partie de la combinaison. Essayez deux autres boutons, ou B seul pour annuler.</string>
-    <string name="fn_combo_refused_fn">Le bouton FN est déjà FN. Essayez deux autres boutons, ou B seul pour annuler.</string>
+    <string name="fn_combo_refused_fn">Le bouton Fn est déjà Fn. Essayez deux autres boutons, ou B seul pour annuler.</string>
     <string name="fn_combo_refused_reset">Maintenir %1$s + %2$s réinitialise l\'attribution des boutons. Essayez deux autres boutons, ou B seul pour annuler.</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s active ou désactive le mode souris. Essayez deux autres boutons, ou B seul pour annuler.</string>
-    <string name="fn_combo_confirm_title">Utiliser %1$s + %2$s pour FN ?</string>
-    <string name="fn_combo_confirm">Maintenez %1$s et appuyez sur %2$s (ou l\'inverse) pour ouvrir les raccourcis FN. Le bouton maintenu fonctionne comme d\'habitude, en jeu aussi ; le second n\'ouvre FN que pendant que le premier est maintenu. Vous pouvez modifier ce choix dans Paramètres &gt; Commandes &gt; Raccourcis FN.</string>
-    <string name="fn_standin_other">Utiliser un autre bouton comme FN</string>
+    <string name="fn_combo_confirm_title">Utiliser %1$s + %2$s pour Fn ?</string>
+    <string name="fn_combo_confirm">Maintenez %1$s et appuyez sur %2$s (ou l\'inverse) pour ouvrir les raccourcis Fn. Le bouton maintenu fonctionne comme d\'habitude, en jeu aussi ; le second n\'ouvre Fn que pendant que le premier est maintenu. Vous pouvez modifier ce choix dans Paramètres &gt; Commandes &gt; Raccourcis Fn.</string>
+    <string name="fn_standin_other">Utiliser un autre bouton comme Fn</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s fait office de FN</string>
-    <string name="fn_standin_press">Appuyez sur le bouton maintenant…</string>
-    <string name="fn_standin_press_now">Appuyez sur le bouton qui doit remplacer FN. Vous pouvez aussi utiliser un bouton supplémentaire. B pour annuler.</string>
-    <string name="fn_standin_refused">%1$s ne peut pas remplacer FN : il sert à naviguer dans les menus ou à régler le volume. Appuyez sur un autre bouton, ou sur B pour annuler.</string>
-    <string name="fn_standin_confirm_title">Utiliser %1$s comme FN ?</string>
-    <string name="fn_standin_confirm">%1$s remplace le bouton FN : un appui bref ouvre l’écran d’accueil, un appui maintenu avec un autre bouton lance un raccourci. Il perd sa fonction habituelle partout, y compris dans les jeux. Vous pouvez modifier ce choix dans Paramètres &gt; Commandes &gt; Raccourcis FN.</string>
-    <string name="fn_standin_confirm_ok">Utiliser comme FN</string>
-    <string name="fn_standin_fn_after_all">Le bouton FN (cette console en a bien un, finalement)</string>
+    <string name="fn_standin_button">%1$s fait office de Fn</string>
+    <string name="fn_standin_press">Appuyez sur le bouton maintenant</string>
+    <string name="fn_standin_press_now">Appuyez sur le bouton qui doit remplacer Fn. Vous pouvez aussi utiliser un bouton supplémentaire. B pour annuler.</string>
+    <string name="fn_standin_refused">%1$s ne peut pas remplacer Fn : il sert à naviguer dans les menus ou à régler le volume. Appuyez sur un autre bouton, ou sur B pour annuler.</string>
+    <string name="fn_standin_confirm_title">Utiliser %1$s comme Fn ?</string>
+    <string name="fn_standin_confirm">%1$s remplace le bouton Fn : un appui bref ouvre l’écran d’accueil, un appui maintenu avec un autre bouton lance un raccourci. Il perd sa fonction habituelle partout, y compris dans les jeux. Vous pouvez modifier ce choix dans Paramètres &gt; Commandes &gt; Raccourcis Fn.</string>
+    <string name="fn_standin_confirm_ok">Utiliser comme Fn</string>
+    <string name="fn_standin_fn_after_all">Le bouton Fn (cette console en a bien un, finalement)</string>
 </resources>

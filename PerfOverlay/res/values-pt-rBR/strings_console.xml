@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Ativada</string>
+    <string name="cx_off">Desativada</string>
+    <string name="cx_default">Padrão</string>
+    <string name="cx_overlay">Sobreposição de desempenho</string>
+</resources>

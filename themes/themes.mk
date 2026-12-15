@@ -2,18 +2,18 @@
 
 # Accent colours matched to the R36S shells (picked like the LineageOS accents)
 PRODUCT_PACKAGES += \
-	Andr36oidBlackAccent \
-	Andr36oidWhiteAccent \
-	Andr36oidPurpleAccent \
-	Andr36oidBlueAccent \
-	Andr36oidYellowAccent \
-	Andr36oidRedAccent \
-	Andr36oidGreenAccent \
-	Andr36oidOrangeAccent
+	andr36oidBlackAccent \
+	andr36oidWhiteAccent \
+	andr36oidPurpleAccent \
+	andr36oidBlueAccent \
+	andr36oidYellowAccent \
+	andr36oidRedAccent \
+	andr36oidGreenAccent \
+	andr36oidOrangeAccent
 
 # Wallpapers drawn for 640x480 and 720x720 (replaces LineageOS' Backgrounds)
 PRODUCT_PACKAGES += \
-	Andr36oidWallpapers
+	andr36oidWallpapers
 
 # Retro UI sounds (d-pad moves, A, keyboard, charger), on by default. With
 # persist.andr36oid.ui_sounds=retro the audio service reads audio_assets_retro.xml

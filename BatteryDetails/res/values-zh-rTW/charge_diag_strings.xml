@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Battery details > Charging diagnostics -->
+    <string name="diag_category">疑難排解</string>
+    <string name="diag_title">充電診斷</string>
+    <string name="diag_summary">查看接上充電器時掌機偵測到的訊號，方便找出無法充電的原因。</string>
+    <string name="diag_test_category">充電器連接測試</string>
+    <string name="diag_test_title">測試充電器連接</string>
+    <string name="diag_test_summary">接上充電器後，系統會監測充電路徑 15 秒，指出哪一部分沒有偵測到充電器。</string>
+    <string name="diag_test_unplug">拔下充電器和所有 USB 裝置，再選擇「開始」。</string>
+    <string name="diag_test_start">開始</string>
+    <string name="diag_test_plug">現在請接上充電器。\n\n還剩 <xliff:g id="seconds">%1$d</xliff:g> 秒</string>
+    <string name="diag_test_result">連接測試結果</string>
+    <string name="diag_test_last">上次結果</string>
+    <string name="diag_verdict_charging">充電正常，流入電池的電流最高為 <xliff:g id="ma">%1$d</xliff:g> mA。</string>
+    <string name="diag_verdict_no_current">掌機偵測到充電器，但沒有電流流入電池。充電器狀態：<xliff:g id="state">%1$s</xliff:g>。</string>
+    <string name="diag_verdict_driver_missed">電源晶片（RK817）偵測到電力，但充電驅動程式未辨識出充電器。請到「核心調整」試試其他「充電器偵測」設定。</string>
+    <string name="diag_verdict_pin_only">充電器偵測接腳的訊號改變了，但電源晶片（RK817）沒有收到電力。</string>
+    <string name="diag_verdict_nothing">掌機完全沒偵測到充電器，電源晶片（RK817）沒有收到電力。請換一條線和另一個充電器試試。若關機時能充電，andr36oid 需修正充電埠的支援。</string>
+    <string name="diag_verdict_boost">未接上任何裝置時，USB 的 5 V 升壓仍開啟，連接埠可能正在向外供電。</string>
+    <string name="diag_verdict_report">若要將結果傳給 andr36oid 團隊，請同時按住 A、B、X 和 Y 10 秒建立問題報告。報告會附上這些讀數。</string>
+    <string name="diag_verdict_seen">偵測接腳訊號有變：<xliff:g id="pin">%1$s</xliff:g>\n電源晶片有收到電力：<xliff:g id="pmic">%2$s</xliff:g>\n驅動程式有偵測到充電器：<xliff:g id="driver">%3$s</xliff:g>\n流入電池的最高電流：<xliff:g id="ma">%4$s</xliff:g> mA</string>
+    <string name="diag_yes">是</string>
+    <string name="diag_no">否</string>
+    <string name="diag_now_category">目前狀態</string>
+    <string name="diag_android">Android 偵測結果</string>
+    <string name="diag_driver">充電驅動程式</string>
+    <string name="diag_driver_dc">已接上 DC 充電器</string>
+    <string name="diag_driver_usb">已接上 USB 充電器</string>
+    <string name="diag_driver_none">未接充電器</string>
+    <string name="diag_pmic">電源晶片輸入（RK817）</string>
+    <string name="diag_pmic_yes">有電力輸入</string>
+    <string name="diag_pmic_no">無電力輸入</string>
+    <string name="diag_pin">充電器偵測接腳</string>
+    <string name="diag_pin_value"><xliff:g id="level">%1$d</xliff:g>（偵測模式：<xliff:g id="mode">%2$s</xliff:g>）</string>
+    <string name="diag_pin_none">這台掌機沒有偵測接腳</string>
+    <string name="diag_state">充電器狀態</string>
+    <string name="diag_state_off">未充電</string>
+    <string name="diag_state_dead">正在喚醒完全沒電的電池</string>
+    <string name="diag_state_trickle">涓流充電</string>
+    <string name="diag_state_charging">充電中</string>
+    <string name="diag_state_done">充電完成</string>
+    <string name="diag_state_over_voltage">充電器電壓過高</string>
+    <string name="diag_state_temperature">電池溫度異常</string>
+    <string name="diag_state_timer">充電逾時，已停止</string>
+    <string name="diag_otg">USB 裝置供電</string>
+    <string name="diag_otg_on">開啟</string>
+    <string name="diag_otg_off">關閉</string>
+    <string name="diag_otg_boost_only">已關閉，但 5 V 升壓仍開啟</string>
+    <string name="diag_irqs">開機後的插拔訊號</string>
+    <string name="diag_irqs_value">接上 <xliff:g id="in">%1$d</xliff:g>，拔下 <xliff:g id="out">%2$d</xliff:g>，偵測接腳變化 <xliff:g id="pin">%3$d</xliff:g></string>
+    <string name="diag_limits">充電限制</string>
+    <string name="diag_limits_value">電池充電電流 <xliff:g id="charge">%1$d</xliff:g> mA，充電器輸入電流 <xliff:g id="input">%2$d</xliff:g> mA</string>
+    <string name="diag_regs">充電器暫存器</string>
+    <string name="dia_port">USB-C 連接埠</string>
+    <string name="dia_boost">5 V 升壓</string>
+    <string name="dia_pin">偵測接腳</string>
+    <string name="dia_pmic">電源晶片</string>
+    <string name="dia_vbus">USB 5 V 偵測</string>
+    <string name="dia_driver">驅動程式</string>
+    <string name="dia_android">Android</string>
+    <string name="dia_battery">電池</string>
+    <string name="dia_power">供電</string>
+    <string name="dia_nothing">無</string>
+    <string name="dia_no_pin">無接腳</string>
+    <string name="dia_gives_5v">輸出 5 V</string>
+    <string name="dia_on">開</string>
+    <string name="dia_off">關</string>
+    <string name="dia_caption">亮起的部分表示已偵測到充電器。紅色表示沒有接上 USB 裝置，但 5 V 升壓仍開啟。充電器可能誤以為掌機在供電，因此不輸出 5 V。</string>
+</resources>

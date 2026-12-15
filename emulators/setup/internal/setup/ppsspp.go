@@ -10,18 +10,31 @@ import (
 )
 
 const (
-	ppPkg       = "org.ppsspp.ppsspp"
-	ppExtPublic = "/storage/emulated/0/Android/data/" + ppPkg + "/files"
+	ppPkg = "org.ppsspp.ppsspp"
+	// PPSSPP 2.0 (experimental) installs beside 1.x and gets the same setup, with its own
+	// memory stick so the two never share (and throw away) each other's shader caches.
+	ppPkg2 = "org.ppsspp.ppsspp.v2"
 )
 
-func (s *Setup) ppData() string { return s.AppData + "/" + ppPkg }
-func (s *Setup) ppExt() string  { return s.Media + "/Android/data/" + ppPkg + "/files" }
+var ppPkgs = []string{ppPkg, ppPkg2}
+
+func ppExtPublic(pkg string) string { return "/storage/emulated/0/Android/data/" + pkg + "/files" }
+
+func (s *Setup) ppData(pkg string) string { return s.AppData + "/" + pkg }
+func (s *Setup) ppExt(pkg string) string  { return s.Media + "/Android/data/" + pkg + "/files" }
 
 // SeedPPSSPP: PPSSPP asks for a folder on its first start. Its memory stick is set to its
 // own folder on the internal storage instead (memstick_dir.txt), with our ppsspp.ini,
 // controls.ini and compat.ini in PSP/SYSTEM. Only while PPSSPP has no memory stick yet.
 func (s *Setup) SeedPPSSPP() {
-	data := s.ppData()
+	for _, pkg := range ppPkgs {
+		s.seedPPSSPP(pkg)
+	}
+}
+
+func (s *Setup) seedPPSSPP(pkg string) {
+	s.ensurePPSSPPGraphics(pkg)
+	data := s.ppData(pkg)
 	if !sys.IsDir(data) || sys.Exists(data+"/files/memstick_dir.txt") ||
 		!sys.IsFile(s.Base+"/ppsspp/ppsspp.ini") || !s.androidData() {
 		return
@@ -30,7 +43,7 @@ func (s *Setup) SeedPPSSPP() {
 	if err != nil {
 		return
 	}
-	ext := s.ppExt()
+	ext := s.ppExt(pkg)
 	// its folder the way vold makes it, then PSP/SYSTEM like PPSSPP makes them
 	for _, dir := range []string{dirOf(ext), ext, ext + "/PSP", ext + "/PSP/SYSTEM"} {
 		if sys.IsDir(dir) {
@@ -66,7 +79,7 @@ func (s *Setup) SeedPPSSPP() {
 		s.Log("seeded PPSSPP's %s", f)
 	}
 	s.restorecon(true, dirOf(ext))
-	s.fixupAppDir(ppExtPublic)
+	s.fixupAppDir(ppExtPublic(pkg))
 
 	// last, so a failure above leaves PPSSPP asking as usual. No newline: PPSSPP uses the
 	// whole file as the path.
@@ -78,18 +91,18 @@ func (s *Setup) SeedPPSSPP() {
 		}
 	}
 	ms := files + "/memstick_dir.txt"
-	if err := fsx.WriteFileAtomic(ms, []byte(ppExtPublic)); err != nil {
+	if err := fsx.WriteFileAtomic(ms, []byte(ppExtPublic(pkg))); err != nil {
 		s.Log("writing PPSSPP's memstick_dir.txt failed")
 		return
 	}
 	_ = fsx.SetOwnerMode(ms, owner, 0o600)
 	s.restorecon(true, files)
-	s.Log("PPSSPP keeps its data in %s", ppExtPublic)
+	s.Log("%s keeps its data in %s", pkg, ppExtPublic(pkg))
 }
 
 // ppsspp memory stick as root sees it, "" if unknown or not a folder.
-func (s *Setup) ppMemstick() string {
-	b, err := os.ReadFile(s.ppData() + "/files/memstick_dir.txt")
+func (s *Setup) ppMemstick(pkg string) string {
+	b, err := os.ReadFile(s.ppData(pkg) + "/files/memstick_dir.txt")
 	if err != nil {
 		return ""
 	}
@@ -142,7 +155,13 @@ func ppFaceRe(name, code string) *regexp.Regexp {
 // to Cross = B, Circle = A, Square = Y, Triangle = X, like the PSP. Once per controls.ini
 // (State/ppsspp-controls), so a mapping the user makes later stays.
 func (s *Setup) PPSSPPControls() {
-	root := s.ppMemstick()
+	for _, pkg := range ppPkgs {
+		s.ppssppControls(pkg)
+	}
+}
+
+func (s *Setup) ppssppControls(pkg string) {
+	root := s.ppMemstick(pkg)
 	if root == "" {
 		return
 	}
@@ -213,10 +232,14 @@ func (s *Setup) PPSSPPControls() {
 // full speed, as it did on a real PSP.
 var ppSlowCPUGames = []string{"UCAS40198", "UCUS98653", "UCES00842", "ULJM05438"}
 
-// hasVulkan: the image carries a Vulkan driver (the property alone is set on every image).
+// hasVulkan requires both a nonempty driver property and its actual shared library.
 func (s *Setup) hasVulkan() bool {
 	hw := s.Props.Get("ro.hardware.vulkan")
-	return hw != "" && sys.IsFile("/vendor/lib64/hw/vulkan."+hw+".so")
+	vendor := s.Vendor
+	if vendor == "" {
+		vendor = "/vendor"
+	}
+	return hw != "" && sys.IsFile(vendor+"/lib64/hw/vulkan."+hw+".so")
 }
 
 var ppBackendRe = regexp.MustCompile(`(?m)^GraphicsBackend *=.*$`)
@@ -228,7 +251,13 @@ var ppCPUSpeedRe = regexp.MustCompile(`^CPUSpeed *=.*$`)
 // a copy of the present ppsspp.ini with only the processor speed changed. Once per memory
 // stick (State/ppsspp-gameini): a game config the user deletes or changes later stays.
 func (s *Setup) PPSSPPGameConfigs() {
-	root := s.ppMemstick()
+	for _, pkg := range ppPkgs {
+		s.ppssppGameConfigs(pkg)
+	}
+}
+
+func (s *Setup) ppssppGameConfigs(pkg string) {
+	root := s.ppMemstick(pkg)
 	if root == "" {
 		return
 	}

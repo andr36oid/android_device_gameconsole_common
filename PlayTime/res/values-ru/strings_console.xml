@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_play">Игровое время за сегодня</string>
+    <string name="cx_breaks">Напоминания о перерыве</string>
+    <string name="cx_parental">Родительский контроль</string>
+    <string name="cx_pin">Нужен PIN-код</string>
+    <plurals name="cx_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+</resources>

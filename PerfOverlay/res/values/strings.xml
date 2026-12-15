@@ -121,6 +121,8 @@
         <item>1000</item>
         <item>2000</item>
     </string-array>
+    <string name="overlay_fps_log">Log FPS to a file</string>
+    <string name="overlay_fps_log_summary">For testers: while the overlay shows, a file per game and day in Android/data/org.andr36oid.perfoverlay/files/fps-log</string>
     <string name="overlay_reset">Reset to defaults</string>
     <string name="overlay_reset_summary">Back to FPS, CPU, temperature and battery in the top left, in the accent colour</string>
     <string name="overlay_about">FPS is how many frames the screen showed in the last second. It drops to 0 when nothing on screen moves, that\'s normal.\n\nThe numbers update once a second (see Updates) and cost next to nothing. If a game gets slower with the overlay on, turn it off or show only the frame rate.\n\nQuick Settings gets a Performance overlay tile once you have used the overlay.</string>
@@ -145,4 +147,32 @@
     <string name="hud_bat">BAT</string>
     <string name="hud_ram">RAM</string>
     <string name="hud_storage">STOR</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">Frame time graph</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">Shows the time between the last 20 presented frames.</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">Scene label</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">No label</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">Gameplay</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">Menu</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">Cutscene</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">%d ms peak</string>
+    <string-array name="frame_scene_entries">
+        <item>@string/frame_scene_off</item>
+        <item>@string/frame_scene_gameplay</item>
+        <item>@string/frame_scene_menu</item>
+        <item>@string/frame_scene_cutscene</item>
+    </string-array>
+    <string-array name="frame_scene_values" translatable="false">
+        <item>off</item>
+        <item>gameplay</item>
+        <item>menu</item>
+        <item>cutscene</item>
+    </string-array>
 </resources>

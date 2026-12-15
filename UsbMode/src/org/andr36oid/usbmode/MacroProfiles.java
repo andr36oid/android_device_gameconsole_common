@@ -20,7 +20,7 @@ final class MacroProfiles {
             for (int i = 0; i < 8; i++) if ((modifiers & (1 << i)) != 0) text.append(mods[i]).append('+');
             for (int key : keys) text.append(keyName(key)).append('+');
             if (media != 0) text.append("♪").append(Integer.toHexString(media)).append('+');
-            return text.length() == 0 ? "—" : text.substring(0,text.length() - 1);
+            return text.length() == 0 ? "-" : text.substring(0,text.length() - 1);
         }
     }
     static final class Profile {

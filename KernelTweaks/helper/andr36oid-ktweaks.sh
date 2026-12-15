@@ -13,7 +13,7 @@
 # sys.andr36oid.kt.failed, and the handled request in sys.andr36oid.kt.done.
 #
 # Boot protection: persist.andr36oid.kt.tries counts starts with tweaks on and is reset by
-# init at sys.boot_completed. When two starts in a row didn't finish, the tweaks are
+# init at the shared successful-start event. When two starts in a row didn't finish, the tweaks are
 # paused (persist.andr36oid.kt.paused=crash, "1" when switched off in the app) until
 # switched back on in the app.
 
@@ -55,6 +55,8 @@ boost_buttons|prop||persist.andr36oid.boost_off
 boost_length|prop||persist.andr36oid.boost_ms
 boost_launch|prop||persist.andr36oid.launch_boost_off
 app_compile|prop||persist.andr36oid.app_compile_off
+ui_vulkan|prop||persist.andr36oid.ui_vulkan
+gpu_poll|plain||/sys/class/devfreq/ff400000.gpu/polling_interval
 swappiness|plain||/proc/sys/vm/swappiness
 cache_pressure|plain||/proc/sys/vm/vfs_cache_pressure
 page_cluster|plain||/proc/sys/vm/page-cluster
@@ -72,6 +74,8 @@ max_volume|prop||sys.andr36oid.max_volume
 poll_interval|plain||/sys/devices/platform/odroidgo3-joypad/poll_interval
 hp_det_flip|plain||/sys/module/snd_soc_simple_card_utils/parameters/hp_det_flip
 spk_hp_force|plain||/sys/module/snd_soc_rk817/parameters/force_spk_hp
+spk_amp|plain||/sys/module/snd_soc_rk817/parameters/spk_amp
+tether_phone_mac|plain||/sys/module/rndis_host/parameters/phone_mac
 log_level|first||/proc/sys/kernel/printk
 panic_restart|plain||/proc/sys/kernel/panic
 oops_panic|plain||/proc/sys/kernel/panic_on_oops
@@ -101,6 +105,10 @@ builtin_emmc|boot||builtin_emmc
 emmc_speed|boot||emmc_speed
 emmc_power|boot||emmc_power
 boot_boost|boot||boot_boost
+exact_fps|prop||persist.andr36oid.perf.exact_fps
+mem_compaction|prop||persist.andr36oid.mem.compaction
+mem_freezer|prop||persist.andr36oid.mem.freezer
+wireless_display|prop||sys.andr36oid.ktb.wireless_display
 '
 
 
@@ -111,22 +119,37 @@ if [ -n "${KSH_VERSION:-}" ]; then
 else
     kt_line() { printf '%s\n' "$1"; }
 fi
-read_file() {
-    local line value= sep=
+# Byte-wise reads truncate5.10 proc sysctls. Give mksh one buffer-sized read
+# with the redirection on read itself (a redirected while loop takes its slow
+# EOF path). Normal scalar files need no external process. Rare larger files
+# use cat, with a sentinel to preserve trailing newlines.
+read_into() {
+    local LC_ALL=C
+    KT_FILE_TEXT=
     [ -r "$1" ] || return 1
-    while IFS= read -r line || [ -n "$line" ]; do
-        value="$value$sep$line"
-        sep='
-'
-    done < "$1"
-    kt_line "$value"
+    IFS= read -r -n 4096 -d '' KT_FILE_TEXT < "$1" || :
+    if [ "${#KT_FILE_TEXT}" -ge 4096 ]; then
+        KT_FILE_TEXT=$(cat "$1" && printf '.') || return 1
+        KT_FILE_TEXT=${KT_FILE_TEXT%?}
+    fi
+    case "$KT_FILE_TEXT" in *'
+') KT_FILE_TEXT=${KT_FILE_TEXT%?} ;; esac
+    return 0
 }
+
+read_file() {
+    read_into "$1" || return 1
+    kt_line "$KT_FILE_TEXT"
+}
+
 bracket_value() {
     local line value
-    [ -r "$1" ] || return 1
+    read_into "$1" || return 1
     while IFS= read -r line || [ -n "$line" ]; do
         case "$line" in *'['*']'*) value=${line##*'['}; kt_line "${value%%']'*}" ;; esac
-    done < "$1"
+    done <<EOF
+$KT_FILE_TEXT
+EOF
 }
 
 KT_NATIVE=${KT_NATIVE:-/system/bin/andr36oid-guest}
@@ -144,13 +167,19 @@ kt_snapshot() {
     [ -x "$KT_NATIVE" ] || return 0
     while IFS='|' read -r key kind once paths; do
         [ -n "$key" ] || continue
+        [ -n "$once" ] || keys="$keys${KT_NL}persist.andr36oid.kt.$key"
+        [ "${1:-}" != framework-gate ] || continue
         keys="$keys${KT_NL}sys.andr36oid.ktd.$key${KT_NL}sys.andr36oid.ktc.$key"
-        if [ -n "$once" ]; then keys="$keys${KT_NL}sys.andr36oid.kt.$key"
-        else keys="$keys${KT_NL}persist.andr36oid.kt.$key"; fi
+        [ -z "$once" ] || keys="$keys${KT_NL}sys.andr36oid.kt.$key"
     done <<EOF
 $KNOBS
 EOF
-    keys="$keys${KT_NL}persist.andr36oid.kt.paused${KT_NL}persist.andr36oid.kt.tries${KT_NL}persist.andr36oid.sd2_mount${KT_NL}sys.andr36oid.kt.failed${KT_NL}sys.andr36oid.kt.done${KT_NL}sys.andr36oid.kt.changed${KT_NL}sys.andr36oid.kt.changed_for"
+    keys="$keys${KT_NL}persist.andr36oid.kt.paused${KT_NL}persist.andr36oid.kt.tries"
+    if [ "${1:-}" = framework-gate ]; then
+        keys="$keys${KT_NL}persist.andr36oid.mem.compaction${KT_NL}persist.andr36oid.mem.freezer${KT_NL}sys.andr36oid.ktb.mem_compaction${KT_NL}sys.andr36oid.ktb.mem_freezer"
+    else
+        keys="$keys${KT_NL}persist.andr36oid.sd2_mount${KT_NL}sys.andr36oid.kt.failed${KT_NL}sys.andr36oid.kt.done${KT_NL}sys.andr36oid.kt.changed${KT_NL}sys.andr36oid.kt.changed_for"
+    fi
     KT_SNAPSHOT=$("$KT_NATIVE" --properties get <<EOF
 $keys
 EOF
@@ -173,14 +202,18 @@ kt_var() {
     KT_V=${KT_V//./_d}
     KT_V=KTP_${KT_V//-/_h}
 }
-kt_getprop() {
+kt_cached_prop() {
     local known
-    # Request/service readiness is volatile and is never sampled from a cache.
-    case "$1" in sys.andr36oid.kt.request|sys.boot_completed) command getprop "$@"; return ;; esac
     if [ "$KT_FAST" = 1 ] && kt_var "$1"; then
         eval "known=\${${KT_V}_set-}"
-        if [ "$known" = "$KT_CACHE_GEN" ]; then eval "kt_line \"\$$KT_V\""; return; fi
+        if [ "$known" = "$KT_CACHE_GEN" ]; then eval "KT_PROP_VALUE=\$$KT_V"; return 0; fi
     fi
+    return 1
+}
+kt_getprop() {
+    # Request/service readiness is volatile and is never sampled from a cache.
+    case "$1" in sys.andr36oid.kt.request|sys.boot_completed|sys.andr36oid.boot_success) command getprop "$@"; return ;; esac
+    if kt_cached_prop "$1"; then kt_line "$KT_PROP_VALUE"; return; fi
     command getprop "$@"
 }
 kt_flush() {
@@ -215,7 +248,7 @@ kt_publish() {
     command setprop "$@"
 }
 truncate_property() {
-    local value=$1
+    local value="$1"
     # Boot options are ASCII; matches head -c91 without another executable.
     while [ "${#value}" -gt 91 ]; do value=${value%?}; done
     kt_line "$value"
@@ -474,6 +507,24 @@ thermal_path() {
 	done
 }
 
+# Our start values for the soc-thermal trips (owner, 2026-12-10): slowing down from 80 C,
+# aiming at 95 C, instead of the device trees' 70/85 C. At 70/85 the power allocator held
+# the processor at 408-816 MHz in 3DS games; at 80/95 Ocarina of Time 3D went from 31 to 51
+# frames a second on an R36S. Only the old values move: a device tree with its own trips
+# keeps them. Runs at boot before the defaults are noted, so Heat limit shows 95 as the
+# default and a saved Heat limit still applies afterwards.
+thermal_defaults() {
+	p0=$(thermal_path 0)
+	p1=$(thermal_path 1)
+	[ -n "$p0" ] && [ -n "$p1" ] || return 0
+	[ "$(read_file "$R$p0" 2>/dev/null)" = 70000 ] &&
+		[ "$(read_file "$R$p1" 2>/dev/null)" = 85000 ] || return 0
+	# the control point first, so trip 0 never sits above trip 1
+	echo 95000 >"$R$p1" 2>/dev/null
+	echo 80000 >"$R$p0" 2>/dev/null
+	return 0
+}
+
 # Compressed memory (zram0). fstab.* sets it up with swapon_all on "on boot" (75% of
 # RAM), init.rk30board.rc picks lz4; a size or compressor only changes while it is off
 # and reset.
@@ -488,7 +539,7 @@ zram_swapping() { grep -q '^/dev/block/zram0 ' "$R/proc/swaps" 2>/dev/null; }
 zram_wait() {
 	[ -e "$R$ZRAM/disksize" ] || return 1
 	n=0
-	while ! zram_swapping && [ "$(kt_getprop sys.boot_completed)" != 1 ] && [ $n -lt 150 ]; do
+	while ! zram_swapping && [ "$(kt_getprop sys.andr36oid.boot_success)" != 1 ] && [ $n -lt 150 ]; do
 		sleep 0.2
 		n=$((n + 1))
 	done
@@ -535,6 +586,31 @@ zram_write() {
 		mkswap "$ZRAM_DEV" >/dev/null && swapon "$ZRAM_DEV"
 }
 
+# The framework memory switches exist only on the qualified5.10 line. The
+# helper enforces this as well as the UI, including imported/saved5.10 values.
+kt_kernel_510() {
+    local release=
+    read_into "$R/proc/sys/kernel/osrelease" 2>/dev/null || :
+    release=$KT_FILE_TEXT
+    case "$release" in 5.10.*) return 0;; *) return 1;; esac
+}
+# Return success when a saved tweak was found, even if counting is paused.
+kt_arm_boot() {
+    any_set || return 1
+    if [ "$paused" != 1 ]; then
+        tries=$(kt_getprop persist.andr36oid.kt.tries)
+        if [ "${tries:-0}" -ge 2 ]; then
+            log -t andr36oid-ktweaks "the last $tries starts didn't finish, pausing the tweaks"
+            setprop persist.andr36oid.kt.paused crash
+            setprop persist.andr36oid.kt.tries 0
+            paused=1
+        else
+            setprop persist.andr36oid.kt.tries $((${tries:-0} + 1))
+        fi
+    fi
+    return 0
+}
+
 # read_knob kind paths
 read_knob() {
 	case $1 in
@@ -549,6 +625,9 @@ read_knob() {
 	thermal) set -- plain "$(thermal_path "$2")" ;;
 	prop)
 		v=$(command getprop "$2")
+		case "$2" in persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|sys.andr36oid.ktb.wireless_display)
+			case "$v" in true|1|yes|on) v=true;; *) v=false;; esac ;;
+		esac
 		echo "${v:-0}"
 		return
 		;;
@@ -568,11 +647,30 @@ read_knob() {
 		[ -e "$p" ] || continue
 		case $kind in
 		bracket) bracket_value "$p" ;;
-		first) read -r v _ <"$p" && echo "$v" ;;
+		first)
+            read_into "$p" || return 1
+            read -r v _ <<EOF
+$KT_FILE_TEXT
+EOF
+            echo "$v" ;;
 		*) read_file "$p" ;;
 		esac
 		return
 	done
+}
+
+# The interface's renderer was switched in the app. Every app reads debug.hwui.renderer
+# when it starts, so only the system interface is restarted here. At a start of the
+# console init has set it before zygote (andr36oid-ktweaks.rc) and nothing is restarted.
+ui_renderer_changed() {
+	[ -n "$R" ] && return
+	[ "$(command getprop sys.boot_completed)" = 1 ] || return
+	if [ "$1" = 1 ] && [ -n "$(command getprop ro.hardware.vulkan)" ]; then
+		setprop debug.hwui.renderer skiavk
+	else
+		setprop debug.hwui.renderer skiagl
+	fi
+	kt_pid=$(pidof com.android.systemui) && kill "$kt_pid"
 }
 
 # write_knob kind value paths
@@ -592,7 +690,12 @@ write_knob() {
 		return
 		;;
 	prop)
+		case "$1" in persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer)
+			case "$v" in true|false) :;; *) return 1;; esac ;;
+		esac
+		kt_old=$(command getprop "$1")
 		setprop "$1" "$v"
+		[ "$1" = persist.andr36oid.ui_vulkan ] && [ "${kt_old:-0}" != "$v" ] && ui_renderer_changed "$v"
 		return
 		;;
 	zram)
@@ -610,12 +713,13 @@ write_knob() {
 # existing wanted/current metadata even if another caller overwrote a request.
 # No unrelated live nodes, zram or BOOT file are touched to check the hint.
 selection_safe() {
-    local scope=$1 key kind once paths def want cur storage_next= bad
+    local scope="$1" key kind once paths def want cur storage_next= bad
     for bad in $(kt_getprop sys.andr36oid.kt.failed); do
         [ "$bad" = "$scope" ] || { [ "$scope" = @boot ] && [ "$bad" = boot ]; } || return 1
     done
     while IFS='|' read -r key kind once paths; do
         [ -n "$key" ] || continue
+        [ "$key" != wireless_display ] || continue
         def=$(kt_getprop "sys.andr36oid.ktd.$key")
         if [ -n "$once" ]; then want=$(kt_getprop "sys.andr36oid.kt.$key")
         else want=$(kt_getprop "persist.andr36oid.kt.$key"); fi
@@ -632,8 +736,29 @@ $KNOBS
 EOF
     return 0
 }
+# Strict requests are generated only by the launcher broker when no request is
+# pending. Unlike legacy advisory hints, these may never widen to a full apply.
+KT_SINGLE_REQUESTS=1
 request_selection() {
-    local key kind once paths hint scope=
+    local key kind once paths hint scope= strict=
+    case "$req" in *-only-*)
+        # A later init/WLAN invocation with this generation already done is
+        # the ordinary automatic reapply, not the single-setting request.
+        [ "$req" = "$(kt_getprop sys.andr36oid.kt.done)" ] || strict=${req##*-only-} ;; esac
+    if [ -n "$strict" ]; then
+        [ "$paused" != 1 ] && [ -n "$req" ] || return 0
+        [ "$(kt_getprop sys.andr36oid.kt.changed_for)" = "$req" ] || return 0
+        [ "$(kt_getprop sys.andr36oid.kt.changed)" = "$strict" ] || return 0
+        while IFS='|' read -r key kind once paths; do
+            [ -n "$key" ] && [ "$key" = "$strict" ] || continue
+            [ -n "$(kt_getprop "sys.andr36oid.ktd.$key")" ] || return 0
+            if [ "$kind" = boot ]; then kt_line @boot; else kt_line "$key"; fi
+            return 0
+        done <<EOF
+$KNOBS
+EOF
+        return 0
+    fi
     [ "$KT_FAST" = 1 ] && [ "$paused" != 1 ] && [ -n "$req" ] || return 0
     [ "$req" != "$(kt_getprop sys.andr36oid.kt.done)" ] || return 0
     [ "$(kt_getprop sys.andr36oid.kt.changed_for)" = "$req" ] || return 0
@@ -651,9 +776,52 @@ EOF
     return 0
 }
 
+wireless_display_adapter() {
+    local iface p2p device driver
+    iface=$(command getprop wifi.interface)
+    iface=${iface:-wlan0}
+    device="$R/sys/class/net/$iface/device"
+    [ -e "$device" ] || return 1
+    driver=$(readlink "$device/driver/module") || driver=$(readlink "$device/driver") || return 1
+    case "${driver##*/}" in
+        8188eu|rtl8188eu|8188fu|rtl8188fu)
+            # The shipped Realtek drivers expose P2P roles on a sibling wiphy.
+            p2p=$(command getprop wifi.direct.interface)
+            p2p=${p2p:-p2p0}
+            [ -e "$R/sys/class/net/$p2p/phy80211" ] || return 1
+            [ "$(readlink -f "$R/sys/class/net/$p2p/device")" = "$(readlink -f "$device")" ] || return 1
+            ;;
+        rk915|mt76x0u|mt76x2u|mt7663u|ath9k_htc|rtl8192cu) ;;
+        mt7601u|rtl8xxxu|rtl8187|rt2800usb|rt73usb|p54usb|zd1211rw|ar5523|at76c50x_usb)
+            kt_publish sys.andr36oid.kt.wfd_adapter unsupported
+            return 2
+            ;;
+        *) return 1 ;;
+    esac
+    kt_publish sys.andr36oid.kt.wfd_adapter supported
+}
+
+# Called by init in the default mount namespace before zygote starts.
+wireless_display_boot() {
+    local saved="$1" flag=persist.debug.wfd.enable
+    local target="$R/vendor/etc/permissions/andr36oid.wireless_display.xml"
+    local declaration="$R/vendor/etc/andr36oid/android.hardware.wifi.direct.xml"
+    if [ "$saved" = true ] && mount -o bind "$declaration" "$target"; then
+        if { [ "$(command getprop "$flag")" = 1 ] || setprop "$flag" 1; } &&
+           setprop sys.andr36oid.ktb.wireless_display true; then
+            return 0
+        fi
+        umount "$target"
+    fi
+    if [ -n "$(command getprop "$flag")" ]; then
+        setprop "$flag" "" || return 1
+    fi
+    [ "$saved" != true ]
+}
+
 # apply_all paused [single-key|@boot] ; boot/reset/legacy/unknown always full
 apply_all() {
-	local selection=${2:-} bad ordered=
+	local selection="${2:-}" bad ordered=
 	if [ -z "$selection" ]; then failed=
     else
         failed=
@@ -671,6 +839,35 @@ apply_all() {
         if [ -n "$selection" ] && [ "$key" != "$selection" ]; then
             [ "$selection" = @boot ] && [ "$kind" = boot ] || continue
         fi
+        case "$key" in
+        wireless_display)
+            if [ "$1" != 1 ] && [ "$(kt_getprop persist.andr36oid.kt.wireless_display)" = true ]; then
+                wireless_display_adapter
+                case "$?" in
+                    1) kt_publish sys.andr36oid.kt.wfd_adapter unknown ;;
+                    2) if [ "$(read_knob prop "$paths")" = false ]; then
+                           setprop persist.andr36oid.kt.wireless_display ""
+                       fi ;;
+                esac
+            fi
+            kt_publish sys.andr36oid.ktc.wireless_display "$(read_knob prop "$paths")"
+            continue ;;
+        mem_compaction|mem_freezer)
+            if ! kt_kernel_510; then
+                setprop "$paths" false
+                kt_publish "sys.andr36oid.ktd.$key" false
+                kt_publish "sys.andr36oid.ktc.$key" false
+                continue
+            fi
+            if [ "$(command getprop sys.andr36oid.kt.framework_gated)" = 1 ] &&
+               { [ "${KT_BOOT_MODE:-0}" = 1 ] || [ "$(command getprop sys.boot_completed)" != 1 ]; }; then
+                # The bounded init gate settled the actual framework startup
+                # flags and crash pause. Async BOOT/WLAN work before Android
+                # completes may not change that decision or its mirrors.
+                kt_publish "sys.andr36oid.ktc.$key" "$(read_knob prop "$paths")"
+                continue
+            fi ;;
+        esac
         # RK915 is loaded by the Wi-Fi HAL, often after KT's boot service.
         # Its explicit kernel ABI default is 0, including after a module reload.
         if [ "$key" = wifi_wake_wait ]; then
@@ -737,12 +934,16 @@ EOF
 }
 
 any_set() {
-	echo "$KNOBS" | while IFS='|' read -r key kind once paths; do
-		if [ -n "$key" ] && [ -z "$once" ] && [ -n "$(kt_getprop "persist.andr36oid.kt.$key")" ]; then
-			echo 1
-			break
-		fi
-	done
+	local key kind once paths name
+	while IFS='|' read -r key kind once paths; do
+		[ -n "$key" ] && [ -z "$once" ] || continue
+		name=persist.andr36oid.kt.$key
+		kt_cached_prop "$name" || KT_PROP_VALUE=$(command getprop "$name")
+		[ -z "$KT_PROP_VALUE" ] || return 0
+	done <<EOF
+$KNOBS
+EOF
+	return 1
 }
 
 # 1 while the tweaks are switched off
@@ -804,7 +1005,7 @@ profile_identity() {
 }
 
 profile_usable() {
-	local name=${1##*/} size
+	local name="${1##*/}" size
 	case $name in
 	.* | *[!A-Za-z0-9._-]*) return 1 ;;
 	?*.txt | ?*.TXT) ;;
@@ -817,7 +1018,7 @@ profile_usable() {
 
 # Snapshot files under numbered names, never use an imported name as an app path.
 profile_scan() {
-	local dir=$1 source=$2 f
+	local dir="$1" source="$2" f
 	[ -d "$dir" ] && [ ! -L "$dir" ] || return 0
 	for f in "$dir"/*; do
 		[ -e "$f" ] || [ -L "$f" ] || continue
@@ -834,7 +1035,7 @@ profile_scan() {
 
 # Copy atomically, trying the next drive even when a mounted drive is full/read-only.
 profile_copy() {
-	local dir=$1 name=$2
+	local dir="$1" name="$2"
 	[ ! -L "$dir" ] || return 1
 	mkdir -p "$dir" 2>/dev/null || return 1
 	[ ! -e "$dir/$name" ] && [ ! -L "$dir/$name" ] || return 1
@@ -918,6 +1119,37 @@ profiles() {
 	profile_status "done $profile_skipped"
 }
 
+if [ "$1" = framework-gate ]; then
+    # init resets both targets/mirrors to false before this bounded call, and
+    # starts the slow async boot apply only afterward. No zygote may race it.
+    kt_snapshot framework-gate
+    paused=$(is_paused)
+    if kt_arm_boot; then
+        setprop sys.andr36oid.kt.boot_counted 1
+    fi
+    framework_enabled=0
+    if [ "$paused" != 1 ] && kt_kernel_510; then framework_enabled=1; fi
+    for key in mem_compaction mem_freezer; do
+        value=false
+        if [ "$framework_enabled" = 1 ]; then
+            name=persist.andr36oid.kt.$key
+            kt_cached_prop "$name" || KT_PROP_VALUE=$(command getprop "$name")
+            [ "$KT_PROP_VALUE" != true ] || value=true
+        fi
+        for name in "persist.andr36oid.mem.${key#mem_}" "sys.andr36oid.ktb.$key"; do
+            # Init already set the fail-safe values. Retry writes if the snapshot failed.
+            if kt_cached_prop "$name" && [ "$KT_PROP_VALUE" = "$value" ]; then continue; fi
+            setprop "$name" "$value" || exit 1
+        done
+    done
+    wireless_display=false
+    if [ "$framework_enabled" = 1 ]; then
+        wireless_display=$(kt_getprop persist.andr36oid.kt.wireless_display)
+    fi
+    wireless_display_boot "$wireless_display"
+    exit $?
+fi
+
 if [ "$1" = profiles ]; then
 	profiles
 	exit $?
@@ -927,6 +1159,7 @@ kt_snapshot
 paused=$(is_paused)
 
 if [ "$1" = boot ]; then
+	thermal_defaults
 	# Second SD card switched off before the slot had a kernel option: carry it over
 	if [ "$(kt_getprop persist.andr36oid.sd2_mount)" = 0 ] &&
 		[ -z "$(kt_getprop persist.andr36oid.kt.sd2_slot)" ]; then
@@ -952,6 +1185,10 @@ if [ "$1" = boot ]; then
 			# shellcheck disable=SC2086
 			v=$(read_knob "$kind" $paths 2>/dev/null)
 		fi
+		# a persist property still has the saved tweak after a restart; its default is unset
+		[ "$kind" = prop ] && case $paths in
+			persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|sys.andr36oid.ktb.wireless_display) v=false ;;
+			persist.*) v=0 ;; esac
 		[ -n "$v" ] && kt_publish "sys.andr36oid.ktd.$key" "$v"
 	done <<EOF
 $KNOBS
@@ -961,7 +1198,7 @@ EOF
 	# Data with no tweaks saved but a kernel-tweaks.txt on BOOT: the first start of
 	# andr36oid installed on the eMMC (its BOOT is a copy of the SD card's) or after
 	# a reset. Take the start options over, apply_all would drop the file otherwise.
-	if [ -n "$added" ] && [ -z "$(any_set)" ] && [ -z "$(kt_getprop persist.andr36oid.kt.paused)" ]; then
+	if [ -n "$added" ] && ! any_set && [ -z "$(kt_getprop persist.andr36oid.kt.paused)" ]; then
 		echo "$KNOBS" | while IFS='|' read -r key kind once paths; do
 			[ "$kind" = boot ] || continue
 			def=$(kt_getprop "sys.andr36oid.ktd.$key")
@@ -972,19 +1209,18 @@ EOF
 		log -t andr36oid-ktweaks "no tweaks saved: took over kernel-tweaks.txt ($added)"
 	fi
 	kt_snapshot
-	if [ "$paused" != 1 ] && [ -n "$(any_set)" ]; then
-		tries=$(kt_getprop persist.andr36oid.kt.tries)
-		if [ "${tries:-0}" -ge 2 ]; then
-			log -t andr36oid-ktweaks "the last $tries starts didn't finish, pausing the tweaks"
-			setprop persist.andr36oid.kt.paused crash
-			setprop persist.andr36oid.kt.tries 0
-			paused=1
-		else
-			setprop persist.andr36oid.kt.tries $((${tries:-0} + 1))
-		fi
-	fi
+    if [ "$(command getprop sys.andr36oid.kt.boot_counted)" != 1 ] && [ "$paused" != 1 ]; then
+        kt_arm_boot || :
+    fi
+    KT_BOOT_MODE=1
 	apply_all "$paused"
 	kt_flush
+	# These framework switches are read at framework startup. Retain the value
+	# this boot supplied so the existing UI can truthfully request a restart.
+    if [ "$(command getprop sys.andr36oid.kt.framework_gated)" != 1 ]; then
+        setprop sys.andr36oid.ktb.mem_compaction "$(read_knob prop persist.andr36oid.mem.compaction)"
+        setprop sys.andr36oid.ktb.mem_freezer "$(read_knob prop persist.andr36oid.mem.freezer)"
+    fi
 	setprop sys.andr36oid.kt.ready 1
 	exit 0
 fi
@@ -996,8 +1232,19 @@ while :; do
 	paused=$(is_paused)
     selection=$(request_selection)
     [ "$(kt_getprop sys.andr36oid.kt.request)" = "$req" ] || selection=
+    case "$req" in
+        *-only-*)
+            if [ -z "$selection" ] && [ "$req" != "$(kt_getprop sys.andr36oid.kt.done)" ]; then
+                log -t andr36oid-ktweaks "single-key request rejected; no settings applied"
+                setprop sys.andr36oid.kt.done "$req"
+                /system/bin/content call --uri content://org.andr36oid.kerneltweaks.launcher --method changed >/dev/null 2>&1 || true
+                [ "$(kt_getprop sys.andr36oid.kt.request)" = "$req" ] && break
+                continue
+            fi ;;
+    esac
 	apply_all "$paused" "$selection"
 	kt_flush
 	setprop sys.andr36oid.kt.done "$req"
+                /system/bin/content call --uri content://org.andr36oid.kerneltweaks.launcher --method changed >/dev/null 2>&1 || true
 	[ "$(kt_getprop sys.andr36oid.kt.request)" = "$req" ] && break
 done

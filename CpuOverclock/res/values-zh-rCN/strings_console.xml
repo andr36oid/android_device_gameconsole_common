@@ -1,0 +1,15 @@
+ <resources>
+ <plurals name="cx_app_count_short"><item quantity="other">%d 个应用</item></plurals>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_cpu">CPU 频率</string>
+    <string name="cx_gpu">GPU 频率</string>
+    <string name="cx_ram">内存频率</string>
+    <string name="cx_uv">降压</string>
+    <string name="cx_apps">应用专属模式</string>
+    <string name="cx_boost">已开启超频</string>
+    <string name="cx_speed">超频频率</string>
+    <string name="cx_app_count">%1$d 个应用有专属模式</string>
+    <plurals name="cx_app_count"><item quantity="other">%d 个应用有专属模式</item></plurals>
+</resources>

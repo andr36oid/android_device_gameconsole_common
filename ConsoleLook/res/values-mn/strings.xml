@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_title">Хувийн тохиргоо</string>
+    <string name="look_summary">Тодотгох өнгө, дуу, асаалтын хөдөлгөөнт зураг</string>
+    <string name="accent_title">Тодотгох өнгө</string>
+    <string name="accent_default">LineageOS-ийн хөх ногоон (өгөгдмөл)</string>
+    <string name="sounds_title">Үйлдлийн дуу</string>
+    <string name="sounds_android">Android (өгөгдмөл)</string>
+    <string name="sounds_retro">Ретро</string>
+    <string name="sounds_summary">%1$s. «Хүрэлтийн дуу» асаалттай үед гарна (Ая &gt; Нэмэлт).</string>
+    <string name="bootanim_title">Асаалтын хөдөлгөөнт зураг</string>
+    <string name="bootanim_lineage">LineageOS (өгөгдмөл)</string>
+    <string name="bootanim_retro">andr36oid ретро</string>
+    <string name="bootanim_summary">%1$s. Дараагийн асаалтаас харагдана.</string>
+    <string name="bootanim_orbit">andr36oid Orbit зураг</string>
+    <string name="bootanim_signal">andr36oid Signal зураг</string>
+    <string name="bootanim_cartridge">andr36oid Cartridge зураг</string>
+    <string name="boot_progress_title">Асаалтын явцын зурвас</string>
+    <string name="boot_progress_summary">Консол асах явцад логоны доорх нарийн зурвас урагшилна. Дараагийн асаалтаас харагдана.</string>
+    <string name="boot_details_title">Асаалтын дэлгэрэнгүйг харуулах</string>
+    <string name="boot_log_title">Асаах бүрд бүртгэл харуулах</string>
+    <string name="boot_log_summary">Асаах бүрд лого, хөдөлгөөнт зургийн оронд консолын хийж буй үйлдлүүд гүйлгэж харагдана. Дараагийн асаалтаас хэрэгжинэ.</string>
+    <string name="boot_details_summary">Логоны доор консолын хийж буй үйлдэл нэг мөрөөр гарна. Жишээ нь \"Хуваалтыг холбож байна\". Дараагийн асаалтаас харагдана.</string>
+</resources>

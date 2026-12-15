@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="overclock_title">效能</string>
+    <string name="overclock_summary">省電或全速運作、CPU 時脈上限與超頻</string>
+    <!-- Performance profiles -->
+    <string name="profile_category">效能模式</string>
+    <string name="profile_title">模式</string>
+    <string-array name="profile_names">
+        <item>省電</item>
+        <item>平衡</item>
+        <item>效能</item>
+    </string-array>
+    <!-- What each profile does. cpu is a CPU speed like "1.01 GHz", gpu a GPU speed in MHz. -->
+    <string name="profile_about_saver">延長遊玩時間。CPU 時脈最高為 <xliff:g id="cpu">%1$s</xliff:g>，GPU 為 <xliff:g id="gpu">%2$d</xliff:g> MHz。玩 8 位元和 16 位元遊戲綽綽有餘。</string>
+    <string name="profile_about_balanced">使用標準時脈。處理器會依遊戲需求自動升降時脈。</string>
+    <string name="profile_about_footer">\n\n重新啟動後仍會保留所選模式。選取快速設定中的「效能」可切換到下一個模式。</string>
+    <string name="profile_about_footer_fn">\n\n重新啟動後仍會保留所選模式。按 FN + R1 或選取快速設定中的「效能」，可切換到下一個模式。</string>
+    <string name="profile_failed">無法變更效能模式</string>
+    <!-- Toast after FN + R1, e.g. "Performance profile: Battery saver" -->
+    <string name="profile_switched">效能模式：<xliff:g id="profile">%1$s</xliff:g></string>
+    <string name="profile_tile_label">效能</string>
+    <!-- Toast after FN + R1 while a maximum CPU speed holds the CPU lower than the profile would,
+         e.g. "Performance profile: Balanced, CPU up to 816 MHz" -->
+    <string name="profile_switched_capped">效能模式：<xliff:g id="profile">%1$s</xliff:g>，CPU 最高 <xliff:g id="speed">%2$s</xliff:g></string>
+    <!-- Tile subtitle with a maximum CPU speed, e.g. "Balanced, 816 MHz" -->
+    <string name="profile_tile_capped"><xliff:g id="profile">%1$s</xliff:g>，<xliff:g id="speed">%2$s</xliff:g></string>
+    <!-- Maximum CPU speed (underclock) -->
+    <string name="cpu_cap_title">CPU 時脈上限</string>
+    <!-- First entry of the list, no limit. speed is the standard top speed, e.g. "1296 MHz" -->
+    <string name="cpu_cap_stock">預設（<xliff:g id="speed">%1$s</xliff:g>）</string>
+    <string name="cpu_cap_note">時脈越低越省電，掌機也比較不熱，但遊戲會變慢。如果遊戲玩起來不順，請調高時脈。重新啟動後仍會保留設定。</string>
+    <!-- The cap is lower than what the profile allows, speed e.g. "816 MHz" -->
+    <string name="cpu_cap_active">所有效能模式均以 <xliff:g id="speed">%1$s</xliff:g> 為上限。</string>
+    <!-- The profile already stays lower than the cap -->
+    <string name="cpu_cap_profile_lower"><xliff:g id="speed">%1$s</xliff:g>。目前的效能模式將 CPU 時脈限制在 <xliff:g id="profile_speed">%2$s</xliff:g> 以下。</string>
+    <string name="cpu_cap_on_hold"><xliff:g id="speed">%1$s</xliff:g>。超頻期間不套用此上限。</string>
+    <string name="cpu_cap_none">除效能模式外無其他限制。</string>
+    <!-- A CPU speed, e.g. "816 MHz" -->
+    <string name="speed_mhz"><xliff:g id="mhz">%1$d</xliff:g> MHz</string>
+    <string name="overclock_category">CPU 超頻（實驗性）</string>
+    <string name="overclock_switch">超頻</string>
+    <string name="overclock_switch_on">目前時脈最高為 <xliff:g id="speed">%1$s</xliff:g></string>
+    <string name="overclock_switch_off">已關閉，CPU 時脈最高為 <xliff:g id="speed">%1$s</xliff:g></string>
+    <string name="overclock_speed">時脈</string>
+    <!-- A CPU speed, e.g. "1.51 GHz" -->
+    <string name="speed_ghz"><xliff:g id="ghz">%1$.2f</xliff:g> GHz</string>
+    <string name="overclock_about">可加快高負載遊戲的模擬速度，但掌機會變熱、耗電變快。部分掌機在較高時脈下會卡住或當機。若發生這種情況，請調低時脈。\n\n開機時預設關閉超頻，重新啟動即可停用。超頻期間不套用「CPU 時脈上限」。掌機過熱時也會自動降速。</string>
+    <string name="overclock_unsupported">這台掌機不支援超頻。</string>
+    <string name="overclock_failed">無法變更 CPU 時脈</string>
+    <!-- CPU undervolt -->
+    <string name="undervolt_category">CPU 降壓（實驗性）</string>
+    <string name="undervolt_title">降壓</string>
+    <string name="undervolt_off">關閉</string>
+    <!-- An undervolt step, e.g. "−25 mV" -->
+    <string name="undervolt_step">−<xliff:g id="mv">%1$d</xliff:g> mV</string>
+    <string name="undervolt_about">略微降低 CPU 電壓，同時維持相同時脈，可減少耗電與發熱，在時脈較高時尤其明顯。816 MHz 以下的差異不大。\n\n每顆晶片的狀況都不同。如果遊戲當機或掌機卡住、重新啟動，請切回「關閉」。儲存時當機可能損壞卡上的檔案，請一次只降一檔，玩一段時間再往下降。\n\n每次開機時降壓都是關閉的，重新啟動即可停用。</string>
+    <string name="gpu_ram_category">GPU 和記憶體超頻（實驗性）</string>
+    <string name="gpu_oc_title">GPU 超頻</string>
+    <string name="gpu_oc_on">已開啟：最高 <xliff:g id="fast">%1$s</xliff:g>，原本為 <xliff:g id="stock">%2$s</xliff:g></string>
+    <string name="gpu_oc_off">已關閉：上限為 <xliff:g id="stock">%2$s</xliff:g>，超頻後可達 <xliff:g id="fast">%1$s</xliff:g></string>
+    <string name="ram_oc_title">記憶體時脈</string>
+    <string name="ram_oc_off">預設（<xliff:g id="speed">%1$s</xliff:g>）</string>
+    <string name="ram_oc_experimental"><xliff:g id="speed">%1$s</xliff:g>（實驗性）</string>
+    <string name="ram_oc_warning_title">實驗性記憶體時脈</string>
+    <string name="ram_oc_warning">此時脈會讓 GPU 和記憶體共用的電源線路以最高電壓運作。部分晶片可正常運作，其他晶片可能讓遊戲當機、掌機卡住或畫面異常。\n\n這不會損壞記憶體，但儲存時當機可能損壞卡上的檔案。若發生異常，請調低時脈。重新啟動即可停用。</string>
+    <string name="ram_oc_warning_ok">套用</string>
+    <string name="gpu_ram_about">加快 GPU 與記憶體，適合高負載的遊戲。GPU 超頻會將時脈從 520 MHz 提升至 600 MHz。提高記憶體時脈對 PPSSPP 等模擬器最有幫助。兩項設定都會提高 GPU 和記憶體共用電源線路的電壓，因此掌機會稍微變熱，耗電也會加快。\n\n每顆晶片的狀況都不同。如果遊戲當機或掌機卡住，請關閉這兩項功能。它們在開機時一律關閉，重新啟動即可停用。\n\n以 zenmode-adri 的 R36 Tuner Next 為基礎。</string>
+    <string name="gpu_ram_unsupported">這台掌機的系統不支援這個時脈</string>
+    <string name="gpu_ram_failed">無法變更 GPU 或記憶體時脈</string>
+    <string name="undervolt_failed">無法變更 CPU 電壓</string>
+    <!-- Quick Settings tile -->
+    <string name="tile_label">CPU 超頻</string>
+    <string name="tile_off">關閉</string>
+    <string name="gpu_tile_label">GPU 超頻</string>
+    <string name="ram_tile_label">記憶體超頻</string>
+    <string name="tile_added_gpu">已將「GPU 超頻」加入快速設定</string>
+    <string name="tile_added_ram">已將「記憶體超頻」加入快速設定</string>
+    <string name="profile_about_performance">模擬最流暢。CPU 時脈不低於 <xliff:g id="cpu">%1$s</xliff:g>，GPU 以 <xliff:g id="gpu">%2$d</xliff:g> MHz 運作，記憶體一直維持全速。適合 PS1、N64 和 PSP 遊戲，耗電也比較快。</string>
+    <string name="close_apps_on_game_title">開啟遊戲時關閉背景應用程式</string>
+    <string name="close_apps_on_game_summary">為遊戲釋出記憶體，效果與電源選單的「關閉背景應用程式」相同</string>
+    <string name="app_profiles_title">個別應用程式的效能模式</string>
+    <string name="app_profiles_off">關閉</string>
+    <plurals name="app_profiles_on">
+        <item quantity="other">已開啟，<xliff:g id="count">%d</xliff:g> 個應用程式有自己的效能模式</item>
+    </plurals>
+    <string name="app_profiles_switch">依應用程式切換效能模式</string>
+    <string name="app_profiles_switch_summary">開啟有個別設定的應用程式時會套用其效能模式。離開後會切回「效能」所選的模式。</string>
+    <string name="app_profiles_apps">應用程式</string>
+    <string name="app_profile_default">預設（<xliff:g id="profile">%1$s</xliff:g>）</string>
+    <string name="app_profiles_about">「預設」會沿用「效能」所選的模式。部分模擬器已設為「效能」，部分應用程式則設為「平衡」或「省電」。可在這裡逐一變更。\n\n快速設定中的「效能」和 FN + R1 在有個別設定的應用程式中仍可使用。這時選的模式會維持到你離開該應用程式為止。\n\n功能開啟後，會有輔助服務偵測目前開啟的應用程式。若關閉此功能，或沒有任何應用程式設有個別模式，服務不會執行。</string>
+    <string name="app_profile_until_left">直到離開 <xliff:g id="app">%1$s</xliff:g> 為止</string>
+    <string name="app_profile_tile"><xliff:g id="profile">%1$s</xliff:g>, <xliff:g id="app">%2$s</xliff:g></string>
+    <string name="game_turbo_title">Game Turbo（遊玩時維持最高時脈）</string>
+    <string name="game_turbo_summary">遊戲在前景時，維持 CPU（1296 MHz）、GPU（520 MHz）和記憶體的原廠時脈。遊玩時耗電較快，離開後會恢復原本的時脈上限與一般調速機制。個別應用程式的效能模式優先，不會開啟超頻。</string>
+    <string name="game_affinity_title">指定專用核心給遊戲</string>
+    <string name="game_affinity_summary">實驗性功能：將 RetroArch 或 PPSSPP 固定在第 2 至 3 核心，背景工作與部分裝置中斷則用第 0 至 1 核心，離開遊戲後恢復。四個核心的規格相同，減少彼此爭用資源有機會提升效能。</string>
+    <string name="perf_subtitle">調整掌機執行遊戲的方式</string>
+    <string name="perf_hint">PS1、N64 和 PSP 在「效能」模式下最流暢。</string>
+    <string name="perf_mode_saver_tag">更省電，適合 8 位元及 16 位元遊戲。</string>
+    <string name="perf_mode_balanced_tag">只在遊戲需要時提高時脈。</string>
+    <string name="perf_mode_performance_tag">最流暢，適合追求高畫格率的復古遊戲，以及 PS1、N64 和 PSP 遊戲。掌機會稍微變熱。</string>
+    <string name="perf_card_on">\u2713 開啟</string>
+    <string name="perf_row_ingame_title">遊戲內選項</string>
+    <string name="perf_row_ingame_value">遊戲模式</string>
+    <string name="perf_row_perapp_title">個別應用程式效能</string>
+    <string name="perf_row_advanced_title">進階</string>
+    <string name="perf_row_advanced_value">超頻、限制</string>
+    <string name="perf_ingame_title">遊戲內選項</string>
+    <string name="perf_ingame_brightness_title">遊戲中的螢幕亮度</string>
+    <string name="perf_ingame_brightness_summary">遊戲開啟時自動套用指定亮度</string>
+    <string name="perf_ingame_lowbatt_title">低電量警告</string>
+    <string name="perf_ingame_lowbatt_summary">電量不足時在遊戲中顯示提示</string>
+    <string name="perf_ingame_continue_title">繼續上次的遊戲</string>
+    <string name="perf_ingame_continue_summary">快速開啟上次玩的遊戲</string>
+    <string name="perf_advanced_note">適合進階使用者。預設值適用於所有掌機。</string>
+    <string name="perf_cat_limits">時脈上限</string>
+    <string name="perf_status">目前：CPU 最高 %1$s · %2$d °C</string>
+    <string name="perf_status_no_temp">目前：CPU 最高 %1$s</string>
+</resources>

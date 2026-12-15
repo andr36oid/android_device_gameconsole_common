@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"syscall"
+	"time"
 )
 
 // TestFile is on the SD card's BOOT while the eMMC system is tested (step 2):
@@ -19,6 +20,12 @@ func (c *Config) withSDBoot(rw bool, fn func(dir string) error) error {
 	if c.SDBootDir != "" {
 		return fn(c.SDBootDir)
 	}
+	return withBootLock(c.BootLock, 30*time.Second, func() error {
+		return c.mountSDBoot(rw, fn)
+	})
+}
+
+func (c *Config) mountSDBoot(rw bool, fn func(string) error) (err error) {
 	if err := os.MkdirAll(c.BootMnt, 0700); err != nil {
 		return err
 	}
@@ -29,11 +36,12 @@ func (c *Config) withSDBoot(rw bool, fn func(dir string) error) error {
 	if err := syscall.Mount(c.SDBoot, c.BootMnt, "vfat", flags, "utf8"); err != nil {
 		return fmt.Errorf("SD card BOOT doesn't mount: %w", err)
 	}
-	err := fn(c.BootMnt)
-	if uerr := syscall.Unmount(c.BootMnt, 0); uerr != nil && err == nil {
-		err = fmt.Errorf("SD card BOOT doesn't unmount: %w", uerr)
-	}
-	return err
+	defer func() {
+		if uerr := syscall.Unmount(c.BootMnt, 0); uerr != nil {
+			err = errors.Join(err, fmt.Errorf("SD card BOOT doesn't unmount: %w", uerr))
+		}
+	}()
+	return fn(c.BootMnt)
 }
 
 // parseTest reads key=value lines (U-Boot's env export may end in a NUL).

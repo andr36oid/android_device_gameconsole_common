@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_light">状态灯</string>
+    <string name="cx_hardware">硬件控制</string>
+    <string name="cx_follow">随电量</string>
+    <string name="cx_keep">与唤醒时相同</string>
+    <string name="cx_custom">自定义</string>
+    <string name="cx_battery">电量指示颜色</string>
+    <string name="cx_charge_full">充电时 / 充满后</string>
+</resources>

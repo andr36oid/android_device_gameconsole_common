@@ -1,0 +1,13 @@
+ <resources>
+ <string name="cx_last_saved_short">%1$sに保存</string>
+ <string name="cx_failed_short">失敗</string>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">初期値</string>
+    <string name="cx_report">問題レポート</string>
+    <string name="cx_collecting">収集中</string>
+    <string name="cx_saved">保存済み</string>
+    <string name="cx_failed">前回のレポート作成に失敗</string>
+    <string name="cx_none">まだありません</string>
+    <string name="cx_last_saved">前回の保存: %1$s</string>
+</resources>

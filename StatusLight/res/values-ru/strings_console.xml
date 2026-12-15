@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_light">Индикатор</string>
+    <string name="cx_hardware">Аппаратное управление</string>
+    <string name="cx_follow">По уровню заряда</string>
+    <string name="cx_keep">Как при бодрствовании</string>
+    <string name="cx_custom">Свои цвета</string>
+    <string name="cx_battery">Цвета по заряду</string>
+    <string name="cx_charge_full">Зарядка / полный заряд</string>
+</resources>

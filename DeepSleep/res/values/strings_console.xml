@@ -1,0 +1,8 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_steps">%1$d / %2$d steps</string>
+ <string name="cx_power_usb">Power + USB</string>
+ <string name="cx_power">Power button</string>
+</resources>

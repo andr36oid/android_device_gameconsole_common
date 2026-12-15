@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Ativado</string>
+    <string name="cx_off">Desativado</string>
+    <string name="cx_default">Predefinição</string>
+    <string name="cx_mode">Modo USB</string>
+    <string name="cx_device">Computador</string>
+    <string name="cx_host">Acessórios</string>
+    <string name="cx_drive">Unidade virtual</string>
+    <string name="cx_pad">Comando USB</string>
+    <string name="cx_input">Teclado e rato</string>
+    <string name="cx_sharing">A partilhar</string>
+    <string name="cx_not_sharing">Sem partilha</string>
+</resources>

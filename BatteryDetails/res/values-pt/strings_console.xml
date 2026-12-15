@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Ativado</string>
+    <string name="cx_off">Desativado</string>
+    <string name="cx_default">Predefinição</string>
+    <string name="cx_current">Corrente de carga</string>
+    <string name="cx_deep">Suspensão profunda</string>
+    <string name="cx_capacity">Teste de capacidade</string>
+    <string name="cx_health">Saúde da bateria</string>
+    <string name="cx_not_measured">Por medir</string>
+    <string name="cx_measuring">A medir</string>
+    <string name="cx_waiting">Carregue primeiro</string>
+    <string name="cx_failed">Interrompido</string>
+    <string name="cx_health_worn">%1$d %% - desgastada, substituir em breve</string>
+</resources>

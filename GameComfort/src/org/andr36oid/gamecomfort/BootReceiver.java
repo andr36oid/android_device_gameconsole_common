@@ -12,16 +12,26 @@ public class BootReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) {
-            // Read before the service watches the home screen come up, which counts as
-            // leaving the game
-            final boolean gameOpen = Continue.wasGameOpen(context);
-            Comfort.update(context, new Intent(context, ComfortService.class)
-                    .putExtra(ComfortService.EXTRA_AFTER_BOOT, true)
-                    .putExtra(ComfortService.EXTRA_GAME_WAS_OPEN, gameOpen));
+        final String action = intent.getAction();
+        if ("org.andr36oid.gamecomfort.REFRESH_ENTRIES".equals(action)) {
+            BootChecks.refreshEntries(context);
+            return;
+        }
+        if (Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(action)) {
+            BootChecks.runEntries(context);
+            return;
+        }
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
             BootChecks.run(context);
-            GameMode.addTileOnce(context);
-            Continue.addTileOnce(context);
+            BootChecks.step("comfort", () -> {
+                // Capture before Comfort starts watching foreground transitions.
+                final boolean gameOpen = Continue.wasGameOpen(context);
+                Comfort.update(context, new Intent(context, ComfortService.class)
+                        .putExtra(ComfortService.EXTRA_AFTER_BOOT, true)
+                        .putExtra(ComfortService.EXTRA_GAME_WAS_OPEN, gameOpen));
+            });
+            BootChecks.step("game tile", () -> GameMode.addTileOnce(context));
+            BootChecks.step("continue tile", () -> Continue.addTileOnce(context));
         }
     }
 }

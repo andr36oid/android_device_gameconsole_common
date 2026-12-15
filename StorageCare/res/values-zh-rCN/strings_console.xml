@@ -1,0 +1,18 @@
+ <resources>
+ <string name="cx_dups_on_short">重复：开</string>
+ <string name="cx_dups_off_short">重复：关</string>
+    <string name="cx_on">开启</string>
+    <string name="cx_off">关闭</string>
+    <string name="cx_default">默认</string>
+    <string name="cx_cleanup">释放空间</string>
+    <string name="cx_rules">扫描规则</string>
+    <string name="cx_scanning">扫描中</string>
+    <string name="cx_scan_failed">扫描失败</string>
+    <string name="cx_not_scanned">尚未扫描</string>
+    <string name="cx_dups_on">查找重复 ROM</string>
+    <string name="cx_dups_off">跳过重复 ROM</string>
+    <plurals name="cx_states"><item quantity="other">每款游戏保留 %d 个</item></plurals>
+    <plurals name="cx_backups"><item quantity="other">每处保留 %d 份备份</item></plurals>
+    <string name="cx_nothing">没有可清理的内容</string>
+    <string name="cx_keep_states">保留即时存档</string>
+</resources>

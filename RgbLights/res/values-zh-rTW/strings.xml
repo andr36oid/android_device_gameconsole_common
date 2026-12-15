@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="rgb_title">搖桿燈光</string>
+    <string name="rgb_summary">設定搖桿周圍的燈光顏色</string>
+    <string name="rgb_missing">這台掌機沒有搖桿燈</string>
+    <string name="rgb_preview_left">左</string>
+    <string name="rgb_preview_right">右</string>
+    <string name="rgb_preset_red">紅色</string>
+    <string name="rgb_preset_amber">琥珀色</string>
+    <string name="rgb_preset_green">綠色</string>
+    <string name="rgb_preset_teal">藍綠色</string>
+    <string name="rgb_preset_blue">藍色</string>
+    <string name="rgb_preset_pink">粉紅色</string>
+    <string name="rgb_preset_mint">薄荷綠</string>
+    <string name="rgb_preset_breathing">呼吸燈</string>
+    <string name="rgb_preset_rainbow">彩虹</string>
+    <string name="rgb_sleep_label">熄燈時機</string>
+    <string name="rgb_sleep_screen">螢幕關閉時</string>
+    <string name="rgb_sleep_deepsleep">掌機睡眠時</string>
+    <string name="rgb_sleep_never">一律亮燈</string>
+    <!-- Preset names. Index order matches the keros brightness value (0..9):
+         0 off, 1-7 steady colours, 8 breathing, 9 rainbow. -->
+    <string name="rgb_preset_off">關閉</string>
+</resources>

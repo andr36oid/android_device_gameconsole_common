@@ -107,7 +107,7 @@
     <string name="ra_repair_apply">Ausgewählte Reparaturen anwenden</string>
     <string name="ra_repair_restore">Sicherung wiederherstellen</string>
     <string name="ra_repair_restore_about">Stellt die vor der Reparatur gespeicherten Dateien wieder her. Die Wiederherstellung wird verweigert, wenn diese Dateien danach bearbeitet wurden. Beende RetroArch zuerst.</string>
-    <string name="ra_repair_wait">Warte auf den Einrichtungsdienst… Lass RetroArch geschlossen.</string>
+    <string name="ra_repair_wait">Warte auf den Einrichtungsdienst. Lass RetroArch geschlossen.</string>
     <string name="ra_repair_ready">Vorschau bereit. Abbrechen lässt deine Einstellungen unverändert.</string>
     <string name="ra_repair_applied">Ausgewählte Reparaturen angewendet. Die Sicherung ist über „Sicherung wiederherstellen“ verfügbar.</string>
     <string name="ra_repair_restored">Sicherung wiederhergestellt.</string>
@@ -116,4 +116,11 @@
     <string name="ra_repair_backup">Eine Sicherung ist bereits vorhanden. Stelle sie wieder her, bevor du eine weitere Reparatur ausführst.</string>
     <string name="ra_repair_error">Die Anfrage konnte nicht abgeschlossen werden. Prüfe, ob RetroArch eine globale Konfiguration hat, das standardmäßige Überschreibungsverzeichnis verwendet und geschlossen ist. Für die Wiederherstellung ist außerdem eine vorhandene Sicherung sowie unveränderte reparierte Dateien erforderlich. Eine vor einem fehlgeschlagenen Schreibvorgang erstellte Sicherung bleibt zur Wiederherstellung erhalten.</string>
     <string name="ra_repair_timeout">Der Einrichtungsdienst hat noch nicht geantwortet. Die Anfrage befindet sich möglicherweise noch in der Warteschlange; lass RetroArch geschlossen und prüfe später erneut.</string>
+    <!-- A learned estimate of time left on battery. %1$s is a localized duration such as 2 hr, 10 min. -->
+    <string name="forecast_remaining">Noch etwa %1$s</string>
+    <!-- A learned estimate of time until a plugged-in battery is full. %1$s is a localized duration. -->
+    <string name="forecast_charging">Voll in etwa %1$s</string>
+    <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
+    <string name="wifi_off_in_games">Wi-Fi in Spielen aus</string>
+    <string name="wifi_off_in_games_summary">Spart Akku. Das Wi-Fi kommt im Launcher zurück und bleibt an, solange Remote Control, Cast oder der Hotspot genutzt werden.</string>
 </resources>

@@ -35,6 +35,7 @@ final class DeepSleep {
     static void choose(boolean on) {
         try {
             SystemProperties.set(PROPERTY, on ? "1" : "0");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot store the deep sleep setting", e);
         }

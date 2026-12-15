@@ -45,7 +45,7 @@
     <string name="pair_summary">Search for a controller in pairing mode</string>
     <string name="bluetooth_off">Turn on Bluetooth</string>
     <string name="bluetooth_off_summary">Bluetooth is off</string>
-    <string name="bluetooth_turning_on">Turning on Bluetooth…</string>
+    <string name="bluetooth_turning_on">Turning on Bluetooth</string>
     <string name="bluetooth_missing">No Bluetooth</string>
     <string name="bluetooth_missing_summary">This console has no Bluetooth. Plug a USB Bluetooth dongle into the OTG port to use wireless controllers, or use a USB pad.</string>
     <string name="paired_connected">Paired, connected</string>
@@ -59,14 +59,14 @@
     <string name="pair_how_title">Put the controller into pairing mode</string>
     <string name="pair_how">Xbox: hold the small pair button on top until the Xbox button flashes fast.\nPlayStation 4 or 5: hold Share (Create) and PS until the light flashes.\nSwitch Pro: hold the small button on top, next to the USB port.\n8BitDo: pick the mode with its switch or Start + a button, then hold Pair for 3 seconds.</string>
     <string name="pair_found_title">Found controllers</string>
-    <string name="pair_searching">Searching…</string>
+    <string name="pair_searching">Searching</string>
     <string name="pair_search_again">Search again</string>
     <string name="pair_search_again_summary">Nothing more found. Press A to search again.</string>
     <string name="pair_show_all">Show all Bluetooth devices</string>
     <string name="pair_show_all_summary">Also devices that don\'t say they are controllers</string>
     <string name="pair_device_summary">Press A to pair</string>
-    <string name="pair_pairing">Pairing… If a question appears, choose Pair.</string>
-    <string name="pair_connecting">Paired. Connecting…</string>
+    <string name="pair_pairing">Pairing. If a question appears, choose Pair.</string>
+    <string name="pair_connecting">Paired. Connecting</string>
     <string name="pair_connected">Connected. It is ready to use.</string>
     <string name="pair_failed">Pairing failed. Put the controller into pairing mode again and press A.</string>
     <string name="pair_no_name">Unnamed device (%1$s)</string>

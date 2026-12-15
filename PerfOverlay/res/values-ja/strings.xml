@@ -132,4 +132,22 @@
         <item>2000</item>
     </string-array>
     <string name="hud_storage">容量</string>
+    <!-- Setting for a graph of actual time intervals between presented frames. -->
+    <string name="show_frame_times">フレーム時間のグラフ</string>
+    <!-- Explains what data points are drawn in the frame time graph. -->
+    <string name="show_frame_times_summary">直近 20 フレームの表示間隔を表示します。</string>
+    <!-- A label selected by the player for the current scene in a game or emulator. -->
+    <string name="frame_scene_title">場面のラベル</string>
+    <!-- The frame graph appears without a scene label. -->
+    <string name="frame_scene_off">ラベルなし</string>
+    <!-- The player is playing a game. -->
+    <string name="frame_scene_gameplay">ゲームプレイ</string>
+    <!-- The game or emulator is displaying its menu. -->
+    <string name="frame_scene_menu">メニュー</string>
+    <!-- The game is playing a story scene. -->
+    <string name="frame_scene_cutscene">ムービー</string>
+    <!-- %d is the highest frame time shown in the overlay graph, in milliseconds. -->
+    <string name="frame_time_peak">最大 %d ms</string>
+    <string name="overlay_fps_log">FPS をファイルに記録</string>
+    <string name="overlay_fps_log_summary">テスター向け: オーバーレイの表示中、ゲームと日付ごとのファイルを Android/data/org.andr36oid.perfoverlay/files/fps-log に保存します</string>
 </resources>

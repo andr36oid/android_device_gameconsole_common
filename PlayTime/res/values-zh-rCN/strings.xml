@@ -52,7 +52,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">无 PIN 码输入超过 <xliff:g id="time">%1$s</xliff:g> 后关闭掌机</string>
     <string name="parental_shutdown_never">保持「时间已到」页面开启</string>
-    <string name="parental_refill_custom">自定义…</string>
+    <string name="parental_refill_custom">自定义</string>
     <string name="parental_refill_custom_title">休息时长</string>
     <string name="parental_allowed">允许的应用</string>
     <string name="parental_allowed_none">无。此处选择的应用不消耗游戏时间，时间用完后仍可打开，例如学习类应用。</string>

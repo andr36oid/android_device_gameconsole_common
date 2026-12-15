@@ -34,11 +34,15 @@ final class UsbDeviceControl {
         if ((functions & UsbFunctions.ADB) != 0 && !debugging(context)) return false;
         final android.content.SharedPreferences prefs = android.preference.PreferenceManager.getDefaultSharedPreferences(context);
         SystemProperties.set(PREFIX + "webusb", prefs.getBoolean("usb_webusb", true) ? "1" : "0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "macro", (functions & (UsbFunctions.KEYBOARD | UsbFunctions.MEDIA)) == (UsbFunctions.KEYBOARD | UsbFunctions.MEDIA)
                 && prefs.getBoolean("usb_macro",false) ? "1" : "0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "jiggle", (functions & UsbFunctions.MOUSE) != 0 && prefs.getBoolean("usb_jiggle",false)
                 ? prefs.getString("usb_jiggle_interval","60") : "0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         SystemProperties.set(PREFIX + "functions", Integer.toString(functions));
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         String name = "";
         if (storage != null) {
             name = storage.kind == UsbDrive.Kind.IMAGE ? storage.node : storage.kind == UsbDrive.Kind.EMMC
@@ -47,15 +51,20 @@ final class UsbDeviceControl {
                     : context.getString(R.string.usb_drive_slot, storage.slot);
         }
         SystemProperties.set(PREFIX + "name", name);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
         if (!current.getAsBoolean()) return false;
         if ((functions & UsbFunctions.STORAGE) != 0) {
             if (storage == null || !storage.enabled()) return false;
             UsbDriveControl.start(context, storage, ro, cdrom);
         } else {
             SystemProperties.set(PREFIX + "target", "none");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
             SystemProperties.set(PREFIX + "ro", "1");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
             SystemProperties.set(PREFIX + "owner", Integer.toString(Process.myPid()));
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
             SystemProperties.set(PREFIX + "request", "start");
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
             context.startForegroundService(new Intent(context, UsbModeService.class));
         }
         if (!current.getAsBoolean()) { UsbDriveControl.stop(); return false; }

@@ -40,8 +40,9 @@ final class GameTurbo {
         if (!before.equals(requested) || p.getInt("enabled", -1) != enabled) edit.remove("veto");
         edit.putInt("enabled", enabled);
         if (!edit.commit()) return;
-        // Persist the recovery receiver even when the normal profile is Balanced.
-        BootStart.set(c, true);
+        // Nothing to bring back after a restart: all of this belongs to the running one. A
+        // receiver switched on here at every game start, and off again at the next boot, made
+        // Android load the permission controller both times (its roles follow such changes).
         boolean wasActive = p.getBoolean("active", false);
         int result = intercept(c);
         if (result == NOT_HANDLED && (wasActive || AppProfiles.hasExplicitProfile(c, requested))) {
@@ -49,6 +50,14 @@ final class GameTurbo {
         }
         affinity(c, requested);
         PerformanceProfiles.updateTile(c);
+    }
+
+    /** True while Turbo holds the clocks for this game, or when it has nothing to do for it. */
+    static synchronized boolean activeFor(Context c, String pkg) {
+        SharedPreferences p = prefs(c);
+        return !enabled(c) || pkg.isEmpty() || !pkg.equals(p.getString("pkg", ""))
+                || p.getBoolean("active", false) || pkg.equals(p.getString("veto", ""))
+                || AppProfiles.hasExplicitProfile(c, pkg) || guestBusy();
     }
 
     /** Called before every normal profile write, including AppProfileService. */
@@ -98,7 +107,8 @@ final class GameTurbo {
     static void affinity(Context c, String pkg) {
         boolean on = Settings.Global.getInt(c.getContentResolver(), AFFINITY, 0) != 0;
         String requested = on && !guestBusy() && pkg.equals(top(c))
-                && (pkg.equals("com.retroarch") || pkg.equals("org.ppsspp.ppsspp")) ? pkg : "";
+                && (pkg.equals("com.retroarch") || pkg.equals("org.ppsspp.ppsspp")
+                        || pkg.equals("com.flycast.emulator")) ? pkg : "";
         try {
             SystemProperties.set(AFFINITY_PROP, requested);
             SystemProperties.set("ctl.start", "andr36oid-game-affinity");

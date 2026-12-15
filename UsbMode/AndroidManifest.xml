@@ -30,20 +30,20 @@
             android:exported="false"
             android:icon="@drawable/ic_usb_emulator_launcher"
             android:label="@string/usb_device_title"
-            android:theme="@style/Andr36oidSetupTheme" />
+            android:theme="@style/andr36oidSetupTheme" />
 
         <activity
             android:name=".ControllerActivity"
             android:exported="false"
             android:icon="@drawable/ic_usb_emulator_launcher"
             android:label="@string/usb_device_title"
-            android:theme="@style/Andr36oidSetupTheme" />
+            android:theme="@style/andr36oidSetupTheme" />
         <activity
             android:name=".ControllerSessionActivity"
             android:exported="false"
             android:icon="@drawable/ic_usb_emulator_launcher"
             android:label="@string/usb_device_title"
-            android:theme="@style/Andr36oidSetupTheme" />
+            android:theme="@style/andr36oidSetupTheme" />
 
         <!-- Injected into the top level of the Settings app, right below CPU overclock.
              Also opened by a long press on the tile. -->
@@ -173,5 +173,7 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.usbmode.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

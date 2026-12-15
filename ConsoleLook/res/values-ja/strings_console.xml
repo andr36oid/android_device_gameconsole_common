@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">オン</string>
+    <string name="cx_off">オフ</string>
+    <string name="cx_default">標準</string>
+    <string name="cx_lineage">LineageOS</string>
+    <string name="cx_retro">レトロ</string>
+    <string name="cx_orbit">オービット</string>
+    <string name="cx_signal">シグナル</string>
+    <string name="cx_cartridge">カートリッジ</string>
+    <string name="cx_xp">Windows XP</string>
+    <string name="cx_animation">起動アニメーション</string>
+    <string name="cx_progress">起動の進行バー</string>
+    <string name="cx_details">起動の詳細</string>
+    <string name="cx_log">起動ログ</string>
+    <string name="cx_theme">テーマ</string>
+    <string name="cx_sounds">UI の音</string>
+    <string name="cx_enabled">有効</string>
+    <string name="cx_style">音の種類</string>
+    <string name="cx_android">Android</string>
+    <string name="cx_boot_failed">起動ログの設定を適用できませんでした</string>
+    <string name="cx_update_current">最新です</string>
+    <string name="cx_update_ready">更新できます</string>
+    <string name="cx_update_unchecked">未確認</string>
+    <string name="cx_update_open">開く</string>
+</resources>

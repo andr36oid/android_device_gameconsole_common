@@ -56,7 +56,6 @@
     <string name="games_folders">Dale a cada sistema su propia carpeta, con nombres como nes, snes, gb, gba, megadrive o psx. Las tarjetas preparadas para ArkOS o dArkOS ya usan estos nombres, así que sus juegos funcionan tal cual.</string>
     <string name="games_folders_ready">La consola crea estas carpetas en EASYROMS por sí sola, con un README que indica qué sistema va en cada una.</string>
     <string name="games_wifi_transfer">¿No tienes a mano un ordenador ni un lector de tarjetas? Abre Wi-Fi transfer en la consola y escanea su código QR con tu teléfono, o escribe la dirección que muestra en cualquier navegador de la misma red, para enviar juegos directamente a EASYROMS.</string>
-    <string name="games_library">Daijishou, la pantalla de inicio, convierte esas carpetas en una biblioteca de juegos: añade una plataforma y elige su carpeta en EASYROMS.</string>
 
     <!-- Emulators -->
     <string name="emulators_title">Emuladores</string>
@@ -144,7 +143,7 @@
     <string name="heatsink_needs">Solo necesitas un disipador de unos $2 que incluya una almohadilla térmica, un destornillador y un poco de pegamento termofusible para sujetarlo en su sitio.</string>
     <string name="battery_title">Cuidado de la batería</string>
     <string name="battery_percent_q">El porcentaje de batería no parece correcto</string>
-    <string name="battery_percent_a">El medidor de batería estima la carga y aprende con el uso. Si la batería se agotó o la consola estuvo mucho tiempo sin usarse, con la consola encendida, cárgala al 100% y déjala en el cargador media hora más. Así el medidor vuelve a encontrar el nivel correcto. Si pusiste un límite de carga en Ajustes &gt; Batería &gt; Detalles de la batería, desactívalo para esto.</string>
+    <string name="battery_percent_a">El medidor de batería estima la carga y aprende con el uso. Si la batería se agotó o la consola estuvo mucho tiempo sin usarse, con la consola encendida, cárgala al 100% y déjala en el cargador media hora más. Así el medidor vuelve a encontrar el nivel correcto.</string>
     <string name="battery_details">Ajustes &gt; Batería &gt; Detalles de la batería muestra el voltaje de la batería: unos 4,2 V es carga completa y por debajo de 3,5 V está casi vacía.</string>
     <string name="battery_sleep_q">¿Suspender o apagar?</string>
     <string name="battery_sleep_a">La suspensión (pulsar el botón de encendido) está bien para pausas, pero sigue gastando un poco de batería. Para más de un día, apágala desde el menú de encendido.</string>
@@ -178,9 +177,6 @@
     <string name="speed_stats">El menú de encendido muestra arriba cómo va la consola: CPU, TEMP, BAT, RAM y SD. SD indica cuánto trabaja la tarjeta en %, con su velocidad de lectura y escritura: una flecha verde hacia arriba mientras sobre todo lee, y una roja hacia abajo mientras sobre todo escribe.</string>
     <string name="speed_overlay_stor">En la superposición de rendimiento, con la actividad de la tarjeta SD marcada, STOR indica cuánto trabaja la tarjeta SD en %. No indica lo llena que está.</string>
     <string name="community_free">andr36oid es software libre. Si lo pagaste, pide el dinero de vuelta al vendedor.</string>
-    <string name="games_library_ready">Daijishou, la pantalla de inicio, ya tiene una plataforma para cada uno de estos sistemas, asignada a su carpeta en EASYROMS. Al abrirse por primera vez pide buscar juegos: pulsa OK. Si añades juegos después, volverá a preguntar en el siguiente inicio. Los juegos añadidos con la consola encendida aparecen al usar Sincronizar todo en los ajustes de biblioteca de Daijishou. Para otros sistemas o una tarjeta preparada con .noroms, añade una plataforma en Daijishou y elige su carpeta.</string>
-    <string name="games_library_simple">Tu pantalla de inicio es Simple UI, que muestra apps en vez de juegos. Para tener una biblioteca de juegos, abre Daijishou desde Apps: ya conoce estas carpetas y pide buscar juegos al abrirse. También puedes abrir un juego directamente con Cargar contenido en RetroArch o desde la lista de juegos de PPSSPP.</string>
-    <string name="games_library_simple_no_daijishou">Tu pantalla de inicio es Simple UI, que muestra apps en vez de juegos. Abre un juego con Cargar contenido en RetroArch o desde la lista de juegos de PPSSPP y elígelo en su carpeta de EASYROMS. Para recuperar la biblioteca de Daijishou, ve a Ajustes &gt; Aplicaciones y notificaciones &gt; Pantalla de inicio.</string>
     <string name="pads_title">Jugar con un segundo mando</string>
     <string name="pads_connect">Conecta un mando USB al puerto OTG, con un adaptador si hace falta. Para uno Bluetooth, abre Ajustes &gt; Controles &gt; Mandos externos &gt; Vincular un mando Bluetooth, pon el mando en modo de emparejamiento y pulsa A sobre él en la lista. La página explica cómo hacerlo en mandos Xbox, PlayStation, Switch y 8BitDo.</string>
     <string name="pads_players">En RetroArch los botones de la consola siguen siendo el jugador 1. Los mandos adicionales son los jugadores 2, 3 y siguientes, en el orden en que pulses por primera vez un botón en ellos.</string>
@@ -211,4 +207,5 @@
     <string name="clone_black_q">La pantalla se queda negra o los botones no funcionan</string>
     <string name="clone_black_a">Prueba la siguiente carpeta que pueda corresponder a tu consola. Si solo se queda negro el logotipo de arranque pero Android inicia, conserva los archivos. Para volver atrás, copia los archivos de Backup o de Panels/Panel4 a la raíz de BOOT.</string>
     <string name="clone_emmc">Algunos clones, como R36 Ultra, R36 Max y R39 Max, arrancan primero desde su memoria interna y podrían ni siquiera leer la tarjeta SD.</string>
+    <string name="games_library_ready">Yasaburō, la pantalla de inicio, reúne tus juegos en una biblioteca. Cada sistema tiene su carpeta en EASYROMS. Cada vez que vuelves a la pantalla de inicio, Yasaburō busca juegos nuevos y muestra los sistemas que ya tienen algún juego.</string>
 </resources>

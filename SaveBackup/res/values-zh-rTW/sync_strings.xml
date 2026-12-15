@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Sync saves (Syncthing) -->
+    <string name="sync_title">同步存檔</string>
+    <string name="sync_row_off">已關閉。可讓這台掌機和電腦、手機或其他掌機的存檔保持一致。</string>
+    <!-- %1$d: number of devices -->
+    <plurals name="sync_row_on">
+        <item quantity="other">已開啟，與 %1$d 個裝置同步</item>
+    </plurals>
+    <string name="sync_switch_title">同步存檔</string>
+    <string name="sync_switch_off">關閉</string>
+    <string name="sync_switch_on">已開啟。連上 Wi-Fi 時，充電中或開啟本頁就會同步。</string>
+    <string name="sync_status_off">透過 Wi-Fi 讓你新增的各個裝置上的遊戲存檔和即時存檔保持一致。這項功能使用 Syncthing 應用程式，無須使用雲端，也不會複製 ROM。</string>
+    <string name="sync_status_starting">正在啟動 Syncthing</string>
+    <string name="sync_status_no_devices">還沒有裝置。請在下方新增。</string>
+    <string name="sync_status_scanning">正在尋找有變更的存檔</string>
+    <plurals name="sync_status_syncing">
+        <item quantity="other">正在同步，還剩 %1$d 個檔案</item>
+    </plurals>
+    <plurals name="sync_status_errors">
+        <item quantity="other">有 %1$d 個檔案無法同步。請開啟 Syncthing 查看詳細資料。</item>
+    </plurals>
+    <string name="sync_status_folder_error">有存檔資料夾無法同步。EASYROMS 已掛載了嗎？請開啟 Syncthing 查看詳細資料。</string>
+    <string name="sync_status_waiting">這台掌機已同步到最新狀態，正在等待你的裝置上線。</string>
+    <string name="sync_status_done">目前已同步</string>
+    <string name="sync_step_prepare">正在設定 Syncthing</string>
+    <string name="sync_step_start">正在啟動 Syncthing。第一次啟動最多需要 2 分鐘</string>
+    <string name="sync_step_folders">正在新增存檔資料夾</string>
+    <string name="sync_step_stop">正在停止</string>
+    <string name="sync_my_id_title">這台掌機的 ID</string>
+    <string name="sync_my_id_none">啟動 Syncthing 後會顯示</string>
+    <string name="sync_my_id_message">在電腦或手機上開啟 Syncthing。電腦選擇「Add Remote Device」，Android 版選擇「增加裝置」。輸入這組 ID 或掃描 QR 碼。裝置接著會出現在下方的「新增裝置」。</string>
+    <string name="sync_devices_category">同步中的裝置</string>
+    <string name="sync_devices_none">還沒有裝置</string>
+    <string name="sync_device_connected">已連線</string>
+    <string name="sync_device_offline">目前未連線</string>
+    <string name="sync_remove_title">要停止與 %1$s 同步嗎？</string>
+    <string name="sync_remove_message">兩台裝置都會保留原有存檔，之後的變更將不同步。</string>
+    <string name="sync_remove_button">停止同步</string>
+    <string name="sync_add_category">新增裝置</string>
+    <string name="sync_pending_summary">想與這台掌機同步</string>
+    <!-- %1$s: the first 7 characters of a device ID -->
+    <string name="sync_nearby_title">裝置 %1$s</string>
+    <string name="sync_nearby_summary">在同一個 Wi-Fi 網路上找到</string>
+    <string name="sync_add_hint">若使用電腦或手機，請在該裝置上安裝 Syncthing，再加入上方顯示的掌機 ID。如果是另一台掌機，請在那台開啟「同步存檔」，再從這裡選取。</string>
+    <!-- %1$s: device name -->
+    <string name="sync_add_title">要與 %1$s 同步存檔嗎？</string>
+    <!-- %1$s: the full device ID -->
+    <string name="sync_add_message">請只新增你自己的裝置。新增的裝置會收到這台掌機的存檔，也能變更這些存檔。\n\nID：%1$s</string>
+    <string name="sync_add_button">同步</string>
+    <string name="sync_change_failed">操作失敗。Syncthing 正在執行嗎？請稍後再試。</string>
+    <string name="sync_open_title">開啟 Syncthing</string>
+    <string name="sync_open_summary">所有設定、其他資料夾以及同步記錄</string>
+    <string name="sync_note">要換到另一台裝置遊玩時，請先關閉遊戲。若兩台裝置都修改了同一份存檔，會採用較新的版本，另一份存成同一資料夾的 .sync-conflict 檔案。被取代的存檔也會保存在 .stversions（最近 5 份）及你的備份中。</string>
+    <string name="sync_off_title">要關閉「同步存檔」嗎？</string>
+    <string name="sync_off_message">這台掌機與其他裝置會各自保留存檔，後續變更將不同步。已新增的裝置會保留，下次可繼續使用。</string>
+    <string name="sync_off_button">關閉</string>
+    <string name="sync_failed_title">無法開啟「同步存檔」</string>
+    <string name="sync_error_missing">尚未安裝 Syncthing 應用程式。</string>
+    <string name="sync_error_not_running">Syncthing 未啟動。請先開啟 Syncthing，再試一次。</string>
+    <string name="sync_error_other">設定 Syncthing 時發生問題。請再試一次，或開啟 Syncthing 手動設定。</string>
+    <string name="sync_label_easyroms">EASYROMS 上的遊戲存檔</string>
+    <string name="sync_label_internal">內部儲存空間中的遊戲存檔</string>
+</resources>

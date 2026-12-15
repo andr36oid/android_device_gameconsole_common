@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ethernet_title">乙太網路</string>
+    <string name="ethernet_summary">USB 乙太網路介面卡、手機 USB 網路共用和 USB 數據機</string>
+    <string name="ethernet_unavailable">這個版本不支援乙太網路</string>
+    <string name="ethernet_none_title">尚未接上裝置</string>
+    <string name="ethernet_none_summary">請插入 USB 乙太網路介面卡，或接上已開啟 USB 網路共用的手機。若使用 iPhone，請開啟「個人熱點」。</string>
+    <!-- Category titles, %1$s is the interface name, e.g. eth0 -->
+    <string name="ethernet_iface_adapter">有線介面卡（%1$s）</string>
+    <string name="ethernet_iface_phone">手機 USB 網路共用（%1$s）</string>
+    <string name="ethernet_iface_modem">USB 行動寬頻數據機（%1$s）</string>
+    <string name="ethernet_status">狀態</string>
+    <string name="ethernet_status_connected">已連線</string>
+    <string name="ethernet_status_no_internet">已連線，無法上網</string>
+    <string name="ethernet_status_connecting">正在連線</string>
+    <string name="ethernet_status_unplugged">網路線未接上</string>
+    <string name="ethernet_status_phone_waiting">正在等待手機</string>
+    <string name="ethernet_status_modem_waiting">正在等待行動網路</string>
+    <string name="ethernet_ip_address">IP 位址</string>
+    <string name="ethernet_gateway">閘道器</string>
+    <string name="ethernet_dns">DNS 伺服器</string>
+    <string name="ethernet_mac">MAC 位址</string>
+    <string name="ethernet_speed">連線速度</string>
+    <!-- %1$d is the speed in Mbit/s -->
+    <string name="ethernet_speed_value">%1$d Mbps</string>
+    <string name="ethernet_unknown">無資料</string>
+    <string name="ethernet_not_set">未設定</string>
+    <string name="ethernet_ip_settings">IP 設定</string>
+    <string name="ethernet_ip_dhcp">DHCP</string>
+    <string name="ethernet_ip_static">靜態</string>
+    <string name="ethernet_static_ip">靜態 IP 位址</string>
+    <string name="ethernet_static_ip_hint">例如 192.168.1.50/24</string>
+    <string name="ethernet_static_gateway">靜態閘道器</string>
+    <string name="ethernet_static_gateway_hint">例如 192.168.1.1，可以留空</string>
+    <string name="ethernet_static_dns">靜態 DNS 伺服器</string>
+    <string name="ethernet_static_dns_hint">例如 1.1.1.1, 8.8.8.8</string>
+    <string name="ethernet_static_needs_ip">請先設定 IP 地址</string>
+    <string name="ethernet_invalid_ip">輸入 IPv4 位址，也可以加上前置碼長度，例如 /24</string>
+    <string name="ethernet_invalid_gateway">請輸入 IPv4 地址或留空</string>
+    <string name="ethernet_invalid_dns">輸入 IP 位址，並以半形逗號分隔</string>
+    <string name="ethernet_save_failed">無法更改 IP 設定</string>
+</resources>

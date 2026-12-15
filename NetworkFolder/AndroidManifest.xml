@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.andr36oid.netfolder"
+    android:sharedUserId="android.uid.system">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_network_folder"
+        android:label="@string/app_title"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".FolderActivity"
+            android:exported="true"
+            android:label="@string/app_title"
+            android:theme="@android:style/Theme.DeviceDefault.Settings">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.storage" />
+            <meta-data
+                android:name="com.android.settings.keyhint"
+                android:value="network_folder" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/app_summary" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_network_folder" />
+        </activity>
+    </application>
+</manifest>

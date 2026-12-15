@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rgb_title">تاياقچە چىراقلىرى</string>
+    <string name="rgb_summary">تاياقچىلار ئەتراپىدىكى چىراغنىڭ رەڭگى</string>
+    <string name="rgb_missing">بۇ ئۈسكۈنىدە تاياقچە چىرىغى يوق</string>
+    <string name="rgb_preview_left">سول</string>
+    <string name="rgb_preview_right">ئوڭ</string>
+    <string name="rgb_preset_off">تاقاق</string>
+    <string name="rgb_preset_red">قىزىل</string>
+    <string name="rgb_preset_amber">كەھرىۋا رەڭ</string>
+    <string name="rgb_preset_green">يېشىل</string>
+    <string name="rgb_preset_teal">كۆكۈچ يېشىل</string>
+    <string name="rgb_preset_blue">كۆك</string>
+    <string name="rgb_preset_pink">ھالرەڭ</string>
+    <string name="rgb_preset_mint">يالپۇز رەڭ</string>
+    <string name="rgb_preset_breathing">ئاستا يورۇپ-سۇسلىشىش</string>
+    <string name="rgb_preset_rainbow">ھەسەن-ھۈسەن</string>
+    <string name="rgb_sleep_label">چىراغنى ئۆچۈرۈش</string>
+    <string name="rgb_sleep_screen">ئېكران بىلەن بىللە</string>
+    <string name="rgb_sleep_deepsleep">ئۇيقۇغا كىرگەندە</string>
+    <string name="rgb_sleep_never">ھەرگىز</string>
+</resources>

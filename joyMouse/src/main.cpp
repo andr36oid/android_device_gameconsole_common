@@ -23,6 +23,7 @@
 #include "EvdevPad.h"
 #include "Log.h"
 #include "Properties.h"
+#include "RemotePads.h"
 #include "SharedPad.h"
 #include "Time.h"
 #include "TouchController.h"
@@ -75,6 +76,8 @@ private:
     std::unique_ptr<SharedPad> sharedPad_;
     std::unique_ptr<VirtualMouse> mouse_;
     std::unique_ptr<VirtualPad> passthrough_;
+    // Controllers on a computer, through Remote Control
+    RemotePads remote_;
     std::unique_ptr<Controller> controller_;
     // Touch mode: its own touchscreen and pad copy, sharing the pad with mouse mode.
     std::unique_ptr<VirtualTouchscreen> touchscreen_;
@@ -103,6 +106,7 @@ private:
 Daemon::Daemon() = default;
 
 Daemon::~Daemon() {
+    remote_.setOwnPad(nullptr, nullptr, {});
     touch_.reset();
     touchPassthrough_.reset();
     touchscreen_.reset();
@@ -189,6 +193,7 @@ void Daemon::loadSettings(Nanos now) {
         } else if (controller_) {
             controller_->configure(config_, env_, now);
             if (touch_) touch_->configure(config_, env_, touchGeometry_, now);
+            remote_.setButtonRemap(config_.buttonRemap);
         }
     }
     syncActiveProperty(now);
@@ -290,6 +295,7 @@ void Daemon::openPad(Nanos now) {
     }
     warnedNoPad_ = false;
     sharedPad_ = std::make_unique<SharedPad>(*pad_);
+    remote_.setOwnPad(pad_.get(), &sharedPad_->client(2), config_.buttonRemap);
     mouse_ = std::make_unique<VirtualMouse>();
     passthrough_ = std::make_unique<VirtualPad>(pad_->info(), pad_->extras());
     controller_ = std::make_unique<Controller>(pad_->info(), sharedPad_->client(0), *mouse_, *passthrough_, this);
@@ -306,6 +312,7 @@ void Daemon::openPad(Nanos now) {
 }
 
 void Daemon::closePad(Nanos now) {
+    remote_.setOwnPad(nullptr, nullptr, {});
     // Touch mode first, so leaving mouse mode below can't bring it back.
     if (touch_) touch_->shutdown(now);
     touch_.reset();
@@ -330,6 +337,8 @@ void Daemon::readPad(Nanos now) {
     for (const InputEvent& ev : events) {
         controller_->onInput(ev, now);
         touch_->onInput(ev, now);
+        // Mouse mode and touch controls have the pad to themselves while they are on
+        remote_.onOwnInput(ev, controller_->active() || touch_->active());
     }
     if (result == EvdevPad::ReadResult::Gone) {
         LOGW("%s went away", pad_->path().c_str());
@@ -458,6 +467,7 @@ int Daemon::run(bool verbose) {
     LOGI("started on %s", env_.productDevice.empty() ? "unknown device" : env_.productDevice.c_str());
     openPad(now);
     loadTouch(now);
+    remote_.listen();
 
     while (true) {
         std::vector<pollfd> fds;
@@ -465,6 +475,8 @@ int Daemon::run(bool verbose) {
         if (inotifyFd_ >= 0) fds.push_back({inotifyFd_, POLLIN, 0});
         if (watcher_.fd() >= 0) fds.push_back({watcher_.fd(), POLLIN, 0});
         if (pad_) fds.push_back({pad_->fd(), POLLIN, 0});
+        if (remote_.listenFd() >= 0) fds.push_back({remote_.listenFd(), POLLIN, 0});
+        if (remote_.clientFd() >= 0) fds.push_back({remote_.clientFd(), POLLIN, 0});
 
         Nanos deadline = -1;
         if (controller_) deadline = controller_->nextDeadline().value_or(-1);
@@ -500,6 +512,10 @@ int Daemon::run(bool verbose) {
                 loadSettings(now);
             } else if (pad_ && p.fd == pad_->fd()) {
                 readPad(now);
+            } else if (p.fd == remote_.listenFd()) {
+                remote_.accept();
+            } else if (p.fd == remote_.clientFd()) {
+                remote_.read();
             }
         }
         if (!pad_ && inotifyFd_ < 0 && now >= nextRescan_) openPad(now);

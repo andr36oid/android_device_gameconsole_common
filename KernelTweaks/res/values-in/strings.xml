@@ -58,8 +58,8 @@
     <string name="kt_restart_later">Nanti</string>
 
     <!-- Row summaries -->
-    <!-- e.g. "Light sleep · changed, normally Deep sleep" -->
-    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> · diubah, biasanya <xliff:g id="default">%2$s</xliff:g></string>
+    <!-- e.g. "Light sleep - changed, normally Deep sleep" -->
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - diubah, biasanya <xliff:g id="default">%2$s</xliff:g></string>
     <string name="kt_unavailable">Tidak tersedia di konsol ini</string>
     <!-- e.g. "Couldn't set this, still 60" -->
     <string name="kt_failed">Tidak bisa diterapkan, masih <xliff:g id="value">%1$s</xliff:g></string>
@@ -80,7 +80,7 @@
     <!-- e.g. "Start option: cpuidle.off=1 (takes effect after a restart)" -->
     <string name="kt_doc_property">Pengaturan sistem: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="kt_doc_boot_option">Opsi saat menyala: <xliff:g id="option">%1$s</xliff:g> (berlaku setelah restart)</string>
-    <string name="kt_working">Menerapkan…</string>
+    <string name="kt_working">Menerapkan</string>
 
     <!-- Values -->
     <string name="kt_on">Aktif</string>
@@ -404,7 +404,25 @@
     <string name="kt_no_radios">Nonaktifkan radio saat boot</string>
     <string name="kt_no_radios_what">Aktif mencegah driver Wi-Fi dan Bluetooth dimuat setelah mulai ulang, termasuk adaptor USB. Default nonaktif.</string>
     <string name="kt_no_radios_why">Gunakan untuk tidak memakai radio atau membebaskan port USB bersama. Wi-Fi dan Bluetooth tidak tersedia selama aktif. Perubahan memerlukan mulai ulang.</string>
+    <string name="kt_ui_vulkan">Gambar antarmuka dengan Vulkan</string>
+    <string name="kt_ui_vulkan_what">Menu, bilah status, dan layar aplikasi digambar dengan Vulkan, bukan OpenGL. Game dan emulator tidak berubah, mereka memilih sendiri.</string>
+    <string name="kt_ui_vulkan_why">Menggulir dan animasi bisa terasa lebih mulus. Ini memakai lebih banyak memori, jadi di konsol dengan memori kecil aplikasi di latar belakang bisa ditutup lebih cepat. Matikan jika antarmuka berkedip atau aplikasi lebih sering tertutup.</string>
+    <string name="kt_ui_vulkan_confirm">Antarmuka sistem dimulai ulang sekarang: layar menjadi hitam sebentar lalu kembali. Aplikasi yang terbuka tetap memakai cara lama sampai dibuka lagi, dan setelah konsol dimulai ulang semuanya memakai cara baru.\n\nMenggambar dengan Vulkan memakai lebih banyak memori.</string>
     <string name="kt_app_compile">Percepat aplikasi saat mengisi daya</string>
     <string name="kt_app_compile_what">Saat konsol tidak digunakan dan tersambung ke pengisi daya, aplikasi yang Anda gunakan disiapkan agar terbuka lebih cepat. Proses ini memerlukan beberapa menit, kira-kira sekali sehari.</string>
     <string name="kt_app_compile_why">Aplikasi terbuka hingga sepertiga lebih cepat. Nonaktifkan jika konsol menjadi sibuk atau panas saat mengisi daya.</string>
+    <string name="kt_gpu_poll">Cek kecepatan grafis</string>
+    <string name="kt_gpu_poll_what">Seberapa sering chip grafis mengecek bebannya dan memilih kecepatan lebih tinggi atau lebih rendah.</string>
+    <string name="kt_gpu_poll_why">Waktu yang lebih singkat membuat chip grafis lebih cepat mencapai kecepatan penuh saat adegan tenang menjadi ramai, jadi lebih sedikit frame lambat pada saat itu. Memakai sedikit waktu prosesor. Tidak mengubah apa pun saat profil performa menahan chip grafis di kecepatan penuh.</string>
+    <string name="kt_boot_ram_oc">Memori lebih cepat saat menyala</string>
+    <string name="kt_boot_ram_oc_summary">Menjalankan memori pada 928 MHz sampai Android selesai menyala, sekitar 3 detik lebih cepat. Berlaku mulai penyalaan berikutnya.</string>
+    <string name="kt_boot_ram_oc_failed">Dinonaktifkan karena proses menyala tidak selesai saat ini dipakai. Anda dapat mencoba lagi di sini.</string>
+    <string name="kt_boot_ram_oc_warning">Tidak semua konsol kuat menjalankan memori secepat ini: konsol bisa crash saat menyala dan data bisa rusak. Jika proses menyala tidak selesai, konsol akan menonaktifkannya sendiri.</string>
+    <string name="kt_spk_amp">Amplifier speaker</string>
+    <string name="kt_spk_amp_auto">Sesuai file konsol</string>
+    <string name="kt_spk_amp_builtin">Bawaan</string>
+    <string name="kt_spk_amp_external">Eksternal</string>
+    <string name="kt_spk_amp_what">Amplifier mana yang menggerakkan speaker: yang ada di dalam chip suara atau amplifier terpisah di papan.</string>
+    <string name="kt_spk_amp_why">Papan klon yang tampak sama bisa berbeda di sini. Jika headphone berfungsi tetapi speaker tetap diam, dan kedua setelan headphone di atas tidak membantu, coba amplifier yang lain. Berlaku mulai suara berikutnya.</string>
+    <string name="kt_axis_flipped">Dibalik</string>
 </resources>

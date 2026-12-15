@@ -127,7 +127,7 @@ static void selection(const char *uuid, const char *name, char out[65]) {
     for (size_t i=0;i<n;++i) buf[i]=tolower((unsigned char)uuid[i]);
     buf[n]=0; memcpy(buf+n+1,name,m); sha(buf,n+1+m,out);
 }
-struct image { struct stat st; int erofs; uint64_t offset,sectors; char uuid[33], generation[65]; };
+struct image { struct stat st; int erofs, ext4; uint64_t offset,sectors; char uuid[33], generation[65]; };
 static int regular(const char *path, struct stat *st) {
     int fd=open(path,O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC); if (fd<0) die(path);
     if (fstat(fd,st)) die("fstat");
@@ -149,19 +149,33 @@ static struct image probe(const char *path) {
         x.sectors=le32(b+446+16*i+12);
         uint64_t bytes=x.sectors*512;
         require(x.offset>=512 && bytes>=69632 && x.offset<=(uint64_t)x.st.st_size && bytes<=(uint64_t)x.st.st_size-x.offset,"partition bounds");
-        readat(fd,b,4096,x.offset+65536);
-        require(!memcmp(b+64,"_BHRfS_M",8) && le64(b+48)==65536,"btrfs superblock");
-        require(le64(b+112)<=bytes && le64(b+112)>=69632 && le64(b+136)==1,"single-device btrfs bounds");
-        tohex(b+32,16,x.uuid);
-        char stamp[256]; int n=snprintf(stamp,sizeof(stamp),"%" PRIu64 ":%" PRIu64 ":%" PRIu64 ":%" PRIu64 ":%" PRIu64 ":%s:%" PRIu64,
-            (uint64_t)x.st.st_size,(uint64_t)x.st.st_mtim.tv_sec,(uint64_t)x.st.st_mtim.tv_nsec,x.offset,x.sectors,x.uuid,le64(b+72));
+        /* ArkOS keeps its root on ext4, the dArkOS family on btrfs. */
+        readat(fd,b,1024,x.offset+1024);
+        uint64_t change;
+        if (b[56]==0x53 && b[57]==0xef) {
+            uint32_t log=le32(b+24),incompat=le32(b+96);
+            require(log<=6 && !(incompat&0x10000),"supported ext4 features");
+            uint64_t blocks=le32(b+4); if (incompat&0x80) blocks|=(uint64_t)le32(b+0x150)<<32;
+            require(blocks && blocks<=bytes/(1024ULL<<log),"ext4 bounds");
+            x.ext4=1; tohex(b+104,16,x.uuid);
+            /* Write time and lifetime kilobytes written change with every mount. */
+            change=((uint64_t)le32(b+48)<<32)^le64(b+0x178);
+        } else {
+            readat(fd,b,4096,x.offset+65536);
+            require(!memcmp(b+64,"_BHRfS_M",8) && le64(b+48)==65536,"btrfs superblock");
+            require(le64(b+112)<=bytes && le64(b+112)>=69632 && le64(b+136)==1,"single-device btrfs bounds");
+            tohex(b+32,16,x.uuid);
+            change=le64(b+72);
+        }
+        char stamp[256]; int n=snprintf(stamp,sizeof(stamp),"%" PRIu64 ":%" PRIu64 ":%" PRIu64 ":%" PRIu64 ":%" PRIu64 ":%s:%" PRIu64 "%s",
+            (uint64_t)x.st.st_size,(uint64_t)x.st.st_mtim.tv_sec,(uint64_t)x.st.st_mtim.tv_nsec,x.offset,x.sectors,x.uuid,change,x.ext4?":ext4":"");
         sha(stamp,(size_t)n,x.generation);
     }
     close(fd); return x;
 }
 static void print_probe(struct image x) {
     printf("format=%s\nsize=%" PRIu64 "\noffset=%" PRIu64 "\nsectors=%" PRIu64 "\nfs_uuid=%s\ngeneration=%s\ndevice=%" PRIu64 "\ninode=%" PRIu64 "\n",
-        x.erofs?"erofs":"btrfs",(uint64_t)x.st.st_size,x.offset,x.sectors,x.uuid,x.generation,(uint64_t)x.st.st_dev,(uint64_t)x.st.st_ino);
+        x.erofs?"erofs":x.ext4?"ext4":"btrfs",(uint64_t)x.st.st_size,x.offset,x.sectors,x.uuid,x.generation,(uint64_t)x.st.st_dev,(uint64_t)x.st.st_ino);
 }
 static int release_record_if(const char *,const char *,const char *);
 static void record(const char *path, const char *uuid, const char *orphan_job) {
@@ -257,10 +271,30 @@ static void identity(const char *path,const char *dev,const char *ino,int flush)
 static void metadata(const char *root) {
     if (chroot(root) || chdir("/")) die("chroot metadata");
     struct stat st;
-    require(!stat("/usr/bin/emulationstation",&st) && S_ISDIR(st.st_mode),"EmulationStation directory");
-    const char *required[]={"/sbin/init","/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"};
-    for (unsigned i=0;i<2;++i) require(!stat(required[i],&st) && S_ISREG(st.st_mode) && (st.st_mode&0111),"essential executable");
-    const char *samples[]={"/etc/passwd","/etc/group","/bin/sh","/sbin/init","/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1","/usr/bin/emulationstation/emulationstation",
+    /* MustardOS (muOS layout, BusyBox init) has its own front end and loader place. Its
+     * broker adapter (andr36oid-mustardos.sh) knows it by the same two files. */
+    int muos=!stat("/opt/muos/frontend/muxfrontend",&st) && S_ISREG(st.st_mode) &&
+             !stat("/etc/init.d/S99muos-ui",&st) && S_ISREG(st.st_mode);
+    /* A general-purpose Linux image (Debian) marks itself with role=desktop in
+     * /etc/andr36oid-linux and has a desktop session instead of EmulationStation; the
+     * broker's desktop_role reads the same line. It still needs its own init for the
+     * background kind. */
+    int desktop=0;
+    if (!muos) {
+        FILE *marker=fopen("/etc/andr36oid-linux","re");
+        if (marker) {
+            char line[256];
+            while (fgets(line,sizeof(line),marker)) if (!strcmp(line,"role=desktop\n")) desktop=1;
+            fclose(marker);
+        }
+    }
+    if (!muos && !desktop) require(!stat("/usr/bin/emulationstation",&st) && S_ISDIR(st.st_mode),"EmulationStation directory");
+    const char *loader=muos?"/lib/ld-linux-aarch64.so.1":"/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1";
+    const char *frontend=muos?"/opt/muos/frontend/muxfrontend":
+        desktop?"/usr/libexec/andr36oid-desktop/session":"/usr/bin/emulationstation/emulationstation";
+    const char *required[]={"/sbin/init",loader,frontend};
+    for (unsigned i=0;i<(desktop?3U:2U);++i) require(!stat(required[i],&st) && S_ISREG(st.st_mode) && (st.st_mode&0111),"essential executable");
+    const char *samples[]={"/etc/passwd","/etc/group","/bin/sh","/sbin/init",loader,frontend,
         "/usr/bin/sh","/lib/systemd/systemd","/usr/bin/ping","/bin/ping"};
     for (unsigned i=0;i<sizeof(samples)/sizeof(samples[0]);++i) {
         const char *p=samples[i];
@@ -287,7 +321,7 @@ static void metadata(const char *root) {
     }
 }
 static int name_order(const void *a,const void *b) { return strcmp(*(char * const *)a,*(char * const *)b); }
-static void list_candidates(const char *path) {
+static void list_candidates(const char *path,const char *uuid,const char *selected) {
     char canonical[PATH_MAX];
     require(realpath(path,canonical)!=NULL && !strcmp(path,canonical),"canonical image directory");
     DIR *dir=opendir(path); if (!dir) die("list images");
@@ -302,19 +336,61 @@ static void list_candidates(const char *path) {
         names[count]=strdup(entry->d_name); if (!names[count++]) die("image name allocation");
     }
     closedir(dir); qsort(names,count,sizeof(*names),name_order);
-    for (size_t i=0;i<count;++i) { puts(names[i]);free(names[i]); } free(names);
+    size_t preferred=count;
+    if(uuid && selected)for(size_t i=0;i<count;i++) {
+        char id[65];selection(uuid,names[i],id);
+        if(!strcmp(id,selected)){preferred=i;puts(names[i]);break;}
+    }
+    for (size_t i=0;i<count;++i) { if(i!=preferred)puts(names[i]);free(names[i]); } free(names);
 }
 #include "andr36oid-release.h"
 #include "andr36oid-partition.h"
 #include "andr36oid-partition-update.h"
 #include "andr36oid-layout.h"
 #include "andr36oid-autostart.h"
+#include "andr36oid-content.h"
+static int frontend_pid(const char *root,int port) {
+    DIR *dir=opendir("/proc");if(!dir)return 1;
+    struct dirent *item;int result=1;
+    while((item=readdir(dir))) {
+        if(!*item->d_name || strspn(item->d_name,"0123456789")!=strlen(item->d_name))continue;
+        char path[PATH_MAX],target[PATH_MAX];
+        if(snprintf(path,sizeof(path),"/proc/%s/root",item->d_name)>=(int)sizeof(path))continue;
+        ssize_t n=readlink(path,target,sizeof(target)-1);if(n<0)continue;target[n]=0;
+        if(strcmp(target,root))continue;
+        if(snprintf(path,sizeof(path),"/proc/%s/exe",item->d_name)>=(int)sizeof(path))continue;
+        n=readlink(path,target,sizeof(target)-1);if(n<0)continue;target[n]=0;
+        const char *base=strrchr(target,'/');base=base?base+1:target;
+        if(!strcmp(base,"emulationstation") || !strcmp(base,"EmulationStation") ||
+           !strcmp(base,"muxfrontend") ||
+           (port && strcmp(base,"init") && strcmp(base,"systemd"))) {
+            puts(item->d_name);result=0;break;
+        }
+    }
+    closedir(dir);return result;
+}
 int main(int argc,char **argv) {
     require(argc>=2,"command"); const char *cmd=argv[1];
+    if(!strcmp(cmd,"frontend-pid") && argc==4)return frontend_pid(argv[2],!strcmp(argv[3],"run"));
+    if(!strcmp(cmd,"direct-volume") && argc==3) {
+        /* Direct admission deliberately accepts only a clean native exFAT
+         * volume. Other/dirty filesystems go through ordinary vold startup. */
+        unsigned char boot[512];int fd=open(argv[2],O_RDONLY|O_CLOEXEC|O_NOFOLLOW);
+        if(fd<0)die("direct volume");
+        readat(fd,boot,sizeof(boot),0);close(fd);
+        require(!memcmp(boot+3,"EXFAT   ",8) && boot[510]==0x55 && boot[511]==0xaa,"direct exfat signature");
+        require(!(boot[106]&6) && boot[108]>=9 && boot[108]<=12,"direct exfat clean state");
+        uint32_t serial=le32(boot+100);
+        printf("filesystem=exfat\nuuid=%04X-%04X\n",serial>>16,serial&65535U);return 0;
+    }
     if (!strcmp(cmd,"autostart-watch") && argc==6) { autostart_watch(argv[2],argv[3],argv[4],argv[5]);return 0; }
-    if (release_command(argc,argv) || partition_command(argc,argv) || partition_update_command(argc,argv) || layout_command(argc,argv)) return 0;
+    if (content_command(argc,argv) || release_command(argc,argv) || partition_command(argc,argv) || partition_update_command(argc,argv) || layout_command(argc,argv)) return 0;
     if (!strcmp(cmd,"id") && argc==4) { char out[65]; selection(argv[2],argv[3],out); puts(out); }
-    else if (!strcmp(cmd,"list") && argc==3) list_candidates(argv[2]);
+    else if (!strcmp(cmd,"list") && argc==3) list_candidates(argv[2],NULL,NULL);
+    else if (!strcmp(cmd,"list-selected") && argc==5) {
+        require(strlen(argv[4])==64 && strspn(argv[4],"0123456789abcdef")==64,"selection id");
+        list_candidates(argv[2],argv[3],argv[4]);
+    }
     else if (!strcmp(cmd,"overlay-safe") && argc==3) {
         if (nftw(argv[2],overlay_walk,32,FTW_PHYS|FTW_MOUNT)) die("legacy upper walk");
     }
@@ -372,6 +448,27 @@ int main(int argc,char **argv) {
         if (prctl(PR_SET_PDEATHSIG,SIGKILL)) die("parent-death signal");
         require(getppid()==parent,"worker exited before child started");
         execv(argv[2],argv+2); die("exec worker child");
+    } else if (!strcmp(cmd,"loop-attach-ro") && argc==5) {
+        uint64_t offset=number(argv[4]);
+        require(offset<=INT64_MAX,"loop offset");
+        int backing=open(argv[3],O_RDONLY|O_CLOEXEC);
+        if(backing<0)die("loop backing");
+        struct stat st;
+        require(!fstat(backing,&st) && (S_ISREG(st.st_mode)||S_ISBLK(st.st_mode)),"loop backing type");
+        if(S_ISREG(st.st_mode))require(offset<(uint64_t)st.st_size,"loop backing bounds");
+        int fd=open(argv[2],O_RDWR|O_CLOEXEC);
+        if(fd<0)die("loop device");
+        require(!fstat(fd,&st) && S_ISBLK(st.st_mode),"loop device type");
+        if(ioctl(fd,LOOP_SET_FD,backing))die("attach loop");
+        struct loop_info64 info={.lo_offset=offset,.lo_flags=LO_FLAGS_READ_ONLY};
+        /* This field is a diagnostic label, never an ownership identity. */
+        snprintf((char *)info.lo_file_name,sizeof(info.lo_file_name),"%s",argv[3]);
+        if(ioctl(fd,LOOP_SET_STATUS64,&info)) {
+            int error=errno;
+            ioctl(fd,LOOP_CLR_FD,0);close(fd);close(backing);
+            errno=error;die("configure read-only loop");
+        }
+        close(fd);close(backing);
     } else if ((!strcmp(cmd,"detach-owned") || !strcmp(cmd,"loop-owned") || !strcmp(cmd,"retire-owned")) && argc==6) {
         int fd=open(argv[2],O_RDONLY|O_CLOEXEC); if (fd<0) die("owned loop");
         struct loop_info64 info;

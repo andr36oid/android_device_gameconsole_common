@@ -73,7 +73,7 @@
 
         <Button
             android:id="@+id/back"
-            style="@style/Andr36oidSetupButton.Secondary"
+            style="@style/andr36oidSetupButton.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tutorial_back" />
@@ -85,7 +85,7 @@
 
         <Button
             android:id="@+id/all"
-            style="@style/Andr36oidSetupButton.Secondary"
+            style="@style/andr36oidSetupButton.Secondary"
             android:enabled="false"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -93,7 +93,7 @@
 
         <Button
             android:id="@+id/next"
-            style="@style/Andr36oidSetupButton.Primary"
+            style="@style/andr36oidSetupButton.Primary"
             android:enabled="false"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

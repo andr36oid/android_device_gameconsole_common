@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <hidl/HidlSupport.h>
 
 #include "async_fd_watcher.h"
@@ -45,10 +46,11 @@ class H4Protocol {
 
   void OnPacketReady();
 
-  void OnDataReady(int fd);
+  bool OnDataReady(int fd);
 
  private:
   int uart_fd_;
+  std::atomic_bool disconnected_{false};
 
   PacketReadCallback event_cb_;
   PacketReadCallback acl_cb_;

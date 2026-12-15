@@ -57,8 +57,6 @@
 
     <!-- FN = home -->
     <string name="tutorial_home_title">FN, Ana ekran tuşudur</string>
-    <string name="tutorial_home_body">Her yerden, hatta bir oyundan bile ana ekrana gitmek için FN tuşuna tek başına basın. Ana ekran, oyunlarınızın ve uygulamalarınızın bulunduğu Daijishou\'dur.\n\nŞimdi deneyin: FN tuşuna basın. Bu eğitim birkaç saniye sonra kendiliğinden geri gelir.</string>
-    <string name="tutorial_home_body_simple">Her yerden, hatta bir oyundan bile ana ekrana gitmek için FN tuşuna tek başına basın. Ana ekran Simple UI\'dır: sevdiğiniz uygulamalar \"Sabitlenenler\"de, hepsi \"Uygulamalar\"da.\n\nŞimdi deneyin: FN tuşuna basın. Bu eğitim birkaç saniye sonra kendiliğinden geri gelir.</string>
     <string name="tutorial_home_task">FN tuşuna basın</string>
     <string name="tutorial_home_back">Tekrar hoş geldiniz. Hepsi bu kadar.</string>
 
@@ -91,8 +89,6 @@
 
     <!-- Games -->
     <string name="tutorial_games_title">Oyunlarınız nereye gider</string>
-    <string name="tutorial_games_body">SD kartı bir bilgisayara takın. Küçük bir BOOT sürücüsünün yanında EASYROMS adlı büyük bir sürücü görünür: bu, oyunlarınız içindir.\n\nHer sisteme nes, snes, gba, megadrive veya psx gibi adlarla kendi klasörünü verin.\n\nSonra Daijishou\'yu açın (FN tuşuna basın), bir platform ekleyin ve EASYROMS\'taki klasörünü seçin. Daijishou oyunları listeler ve RetroArch veya PPSSPP ile başlatır.</string>
-    <string name="tutorial_games_body_no_fn">SD kartı bir bilgisayara takın. Küçük bir BOOT sürücüsünün yanında EASYROMS adlı büyük bir sürücü görünür: bu, oyunlarınız içindir.\n\nHer sisteme nes, snes, gba, megadrive veya psx gibi adlarla kendi klasörünü verin.\n\nSonra Daijishou\'yu açın, bir platform ekleyin ve EASYROMS\'taki klasörünü seçin. Daijishou oyunları listeler ve RetroArch veya PPSSPP ile başlatır.</string>
     <!-- Under the games text, when the EASYROMS partition was found -->
     <string name="tutorial_games_space">Bu karttaki EASYROMS: <xliff:g id="total">%2$s</xliff:g> alanın <xliff:g id="free">%1$s</xliff:g> kadarı boş.</string>
 
@@ -104,4 +100,7 @@
     <!-- Guide bottom bar: X opens the tutorial -->
     <string name="hint_tutorial">Eğitim</string>
     <string name="tutorial_change_fn">FN\'yi değiştir</string>
+    <string name="tutorial_home_body">Oyun oynarken bile her yerden ana ekrana dönmek için yalnızca FN tuşuna basın. Ana ekranınız Yasaburō oyunlarınızı ve uygulamalarınızı gösterir.\n\nŞimdi deneyin: FN tuşuna basın. Eğitim birkaç saniye sonra kendiliğinden geri gelir.</string>
+    <string name="tutorial_games_body_ready">SD kartı bilgisayara takın. Küçük BOOT sürücüsünün yanında EASYROMS adlı büyük bir sürücü görürsünüz. Oyunlarınızı EASYROMS\'a koyun.\n\nHer oyunu kendi sisteminin klasörüne koyun. Örneğin nes, snes, gba, megadrive veya psx.\n\nYasaburō (FN tuşuna basın) bu sistemleri ve klasörlerini bilir. Her dönüşünüzde yeni oyunları kendiliğinden arar ve oyunu olan sistemleri gösterir.</string>
+    <string name="tutorial_games_body_ready_no_fn">SD kartı bilgisayara takın. Küçük BOOT sürücüsünün yanında EASYROMS adlı büyük bir sürücü görürsünüz. Oyunlarınızı EASYROMS\'a koyun.\n\nHer oyunu kendi sisteminin klasörüne koyun. Örneğin nes, snes, gba, megadrive veya psx.\n\nAna ekranınız Yasaburō bu sistemleri ve klasörlerini bilir. Ana ekrana her dönüşünüzde yeni oyunları kendiliğinden arar ve oyunu olan sistemleri gösterir.</string>
 </resources>

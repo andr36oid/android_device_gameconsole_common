@@ -1,8 +1,8 @@
-PPSSPP 1.19.3 (org.ppsspp.ppsspp, versionCode 119030100) - GPL-2.0-or-later
+PPSSPP 1.19.3 (org.ppsspp.ppsspp, versionCode 119030200) - GPL-2.0-or-later
 
 Built by andr36oid for the RK3326 from the PPSSPP 1.19.3 source with the changes in
 PPSSPP-andr36oid.patch (next to this file in the device tree), arm64 only, tuned for the
-Cortex-A35 and compiled with a profile of real play. sha256 cb98a6f23ff3c43b9a4d914ae85d36f5a965374ce79d6f91b98ef3eb8e861e10.
+Cortex-A35 and compiled with a profile of real play. sha256 e5eced321a7f8ad919c8a27d59d83a6f612e937cdd279502320e35d5bd514675.
 Signed with andr36oid's own key, so F-Droid's PPSSPP cannot update it or replace it.
 Source: https://github.com/hrydgard/ppsspp/tree/v1.19.3 (commit e49c0bd8836a8a8f678565357773386f1174d3f5)
 

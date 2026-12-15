@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">網路資料夾</string>
+    <string name="app_summary">在本機上開啟電腦或 NAS 的共用資料夾</string>
+    <string name="intro">所有應用程式都能在內部儲存空間看到名為「Network」的共用資料夾。透過 Wi-Fi 載入大型遊戲會比較慢。電腦關機時，資料夾會顯示為空白。</string>
+    <string name="connect">連線</string>
+    <string name="disconnect">中斷連線</string>
+    <string name="state_on">已連線</string>
+    <string name="state_off">未連線</string>
+    <string name="state_working">正在連線</string>
+    <string name="server">電腦或 NAS</string>
+    <string name="server_hint">名稱或位址，例如 192.168.1.20</string>
+    <string name="share">共用資料夾</string>
+    <string name="share_hint">網路上的名稱，例如 Games</string>
+    <string name="user">使用者名稱</string>
+    <string name="user_hint">如果任何人都能開啟此資料夾，請留空</string>
+    <string name="password">密碼</string>
+    <string name="password_set">已設定</string>
+    <string name="at_start">每次開機時連線</string>
+    <string name="error_config">請先填寫電腦和共用資料夾的資訊。不能使用逗號或引號。</string>
+    <string name="error_server">電腦沒有回應。請確認電腦已開機、連上同一個網路且已啟用共用功能。</string>
+    <string name="error_login">使用者名稱或密碼錯誤</string>
+    <string name="error_share">找不到這個名稱的共用資料夾</string>
+    <string name="error_kernel">此系統無法開啟網路資料夾</string>
+    <string name="drive_category">與電腦共用本機</string>
+    <string name="drive">將本機當作網路磁碟機</string>
+    <string name="drive_about">同一網路上的電腦、Mac 或手機可以存取遊戲卡和內部儲存空間。啟用後會占用少量記憶體。</string>
+    <string name="drive_login">位址和密碼</string>
+    <string name="drive_address">\\\\%1$s (Windows) 或 smb://%1$s</string>
+    <string name="drive_no_network">目前沒有網路連線</string>
+    <string name="drive_user">使用者名稱為 andr36oid，密碼為 %1$s。按下即可產生新密碼。</string>
+    <string name="drive_new_title">產生新密碼？</string>
+    <string name="drive_new_message">已儲存舊密碼的電腦、Mac 或手機需要使用新密碼重新登入。</string>
+    <string name="drive_new_yes">新密碼</string>
+</resources>

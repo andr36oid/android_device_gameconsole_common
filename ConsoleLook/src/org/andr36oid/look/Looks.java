@@ -7,7 +7,6 @@ import android.content.om.OverlayManager;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
 import android.os.Process;
-import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -51,8 +50,6 @@ final class Looks {
     static final String BOOT_PROGRESS_PROP = "persist.andr36oid.bootprogress";
     static final String BOOT_DETAILS_PROP = "persist.andr36oid.bootdetails";
     static final String BOOT_LOG_PROP = "persist.andr36oid.kt.boot_log";
-    private static final String KT_REQUEST_PROP = "sys.andr36oid.kt.request";
-    private static final String KT_SERVICE = "andr36oid-ktweaks";
 
     private Looks() {}
 
@@ -127,6 +124,7 @@ final class Looks {
         }
         Settings.Secure.putString(cr, Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
                 json.toString());
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
     }
 
     private static String themeJson(ContentResolver cr) {
@@ -151,6 +149,7 @@ final class Looks {
      */
     static void setRetroSounds(Context context, boolean on) {
         SystemProperties.set(SOUNDS_PROP, on ? "retro" : "android");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
         final AudioManager audio = context.getSystemService(AudioManager.class);
         audio.unloadSoundEffects();
         audio.loadSoundEffects();
@@ -160,16 +159,20 @@ final class Looks {
             final String old = Settings.Global.getString(cr, Settings.Global.CHARGING_STARTED_SOUND);
             if (!RETRO_CHARGING.equals(old)) {
                 prefs.edit().putString(PREF_OLD_CHARGING, old).apply();
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
             }
             Settings.Global.putString(cr, Settings.Global.CHARGING_STARTED_SOUND, RETRO_CHARGING);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
             // Asking for retro sounds means wanting to hear them
             if (Settings.System.getInt(cr, Settings.System.SOUND_EFFECTS_ENABLED, 1) == 0) {
                 Settings.System.putInt(cr, Settings.System.SOUND_EFFECTS_ENABLED, 1);
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
             }
         } else {
             final String old = prefs.getString(PREF_OLD_CHARGING, null);
             Settings.Global.putString(cr, Settings.Global.CHARGING_STARTED_SOUND,
                     TextUtils.isEmpty(old) ? STOCK_CHARGING : old);
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
         }
     }
 
@@ -195,6 +198,7 @@ final class Looks {
 
     static void setBootFlag(String prop, boolean on) {
         SystemProperties.set(prop, on ? "1" : "0");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
     }
 
     /**
@@ -207,14 +211,29 @@ final class Looks {
         return "on".equals(SystemProperties.get(BOOT_LOG_PROP));
     }
 
-    static void setBootLog(boolean on) {
-        SystemProperties.set(BOOT_LOG_PROP, on ? "on" : "off");
-        SystemProperties.set(KT_REQUEST_PROP, Long.toString(SystemClock.elapsedRealtime()));
-        SystemProperties.set("ctl.start", KT_SERVICE);
+    static boolean bootLogAvailable(Context context) {
+        try {
+            android.os.Bundle caps=context.getContentResolver().call(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"),"capabilities",null,null);
+            return caps!=null&&caps.getBoolean("single_requests");
+        } catch(RuntimeException unavailable) {return false;}
+    }
+
+    static boolean setBootLog(Context context,boolean on) {
+        final String before=SystemProperties.get(BOOT_LOG_PROP,"");
+        SystemProperties.set(BOOT_LOG_PROP,on?"on":"off");
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
+        try {
+            android.os.Bundle result=context.getContentResolver().call(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"),"request","boot_log",null);
+            if(result!=null)return true;
+        } catch(RuntimeException failure) {Log.w(TAG,"Boot log request failed",failure);}
+        SystemProperties.set(BOOT_LOG_PROP,before);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
+        return false;
     }
 
     static void setBootAnimation(String value) {
         SystemProperties.set(BOOTANIM_PROP, value);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.look.launcher"), null);
     }
 
     private static android.content.SharedPreferences prefs(Context context) {

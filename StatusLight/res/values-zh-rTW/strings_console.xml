@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">開啟</string>
+    <string name="cx_off">關閉</string>
+    <string name="cx_default">預設</string>
+    <string name="cx_light">狀態燈</string>
+    <string name="cx_hardware">由硬體控制</string>
+    <string name="cx_follow">比照電量燈號</string>
+    <string name="cx_keep">比照喚醒時</string>
+    <string name="cx_custom">自訂</string>
+    <string name="cx_battery">電量燈號</string>
+    <string name="cx_charge_full">充電時／充滿後</string>
+</resources>

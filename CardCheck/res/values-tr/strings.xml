@@ -22,8 +22,8 @@
     <string name="speed_category">Hız</string>
     <string name="speed_title">Hızı test et</string>
     <string name="speed_summary">256 MB\'lık bir dosya yazar ve okur. Yaklaşık bir dakika sürer.</string>
-    <string name="speed_running_write">Yazılıyor…</string>
-    <string name="speed_running_read">Okunuyor…</string>
+    <string name="speed_running_write">Yazılıyor</string>
+    <string name="speed_running_read">Okunuyor</string>
     <!-- %1$s write speed, %2$s read speed, e.g. 18.2 MB/s -->
     <string name="speed_result">Yazma %1$s, okuma %2$s</string>
     <string name="speed_good">Her sistem için iyi.</string>
@@ -37,13 +37,13 @@
     <!-- %1$s free space, %2$s how long -->
     <string name="full_summary">Boş alanı (%1$s) test verisiyle doldurur, hepsini geri okur ve sonra siler. Olduğundan fazla alan gösteren sahte bir kart bu testi geçemez. Yaklaşık %2$s sürer.</string>
     <string name="full_summary_unknown_time">Boş alanı (%1$s) test verisiyle doldurur, hepsini geri okur ve sonra siler. Olduğundan fazla alan gösteren sahte bir kart bu testi geçemez. Büyük bir kartta saatler sürer; daha iyi bir tahmin için önce hızı test edin.</string>
-    <string name="full_probe">Sahte kart belirtileri aranıyor…</string>
+    <string name="full_probe">Sahte kart belirtileri aranıyor</string>
     <!-- %1$s done, %2$s total, %3$s time left -->
     <string name="full_writing">Test verisi yazılıyor: %1$s / %2$s, yaklaşık %3$s kaldı</string>
     <string name="full_reading">Geri okunuyor: %1$s / %2$s, yaklaşık %3$s kaldı</string>
     <string name="full_writing_start">Test verisi yazılıyor: %1$s / %2$s</string>
     <string name="full_reading_start">Geri okunuyor: %1$s / %2$s</string>
-    <string name="full_stopping">Durduruluyor ve test verisi siliniyor…</string>
+    <string name="full_stopping">Durduruluyor ve test verisi siliniyor</string>
 
     <string name="full_pass">Başarılı. %1$s test verisinin tamamı yazıldığı gibi geri okundu. Bu kart gerçek.</string>
     <string name="full_bad_data">Başarısız. %1$s test verisi, yaklaşık %2$s sonrasından itibaren hatalı geri okundu. Kart sahte veya hasarlı ve gerçekte yalnızca yaklaşık %3$s tutuyor. Oyunlarınızı karttan kopyalayın ve başka bir kart kullanın.</string>
@@ -101,7 +101,7 @@
     <string name="advice_untested">Oyunların ne kadar hızlı yükleneceğini görmek için hız testi yapın.</string>
     <string name="advice_good">Sorun bulunamadı.</string>
     <string name="speed_summary_small">256 MB boyutunda bir dosya, ardından küçük 4 KB bloklar yazar ve okur. Yaklaşık bir dakika sürer ve 1 GB boş alan gerektirir.</string>
-    <string name="speed_running_small">Küçük bloklar test ediliyor…</string>
+    <string name="speed_running_small">Küçük bloklar test ediliyor</string>
     <string name="speed_small">Küçük bloklar: saniyede %1$s okuma ve %2$s yazma</string>
     <string name="marks_title">Kart üzerindeki işaretlerin anlamı</string>
     <string name="marks_text">Class 10, U1 ve V10: en az 10 MB/s yazma. U3 ve V30: en az 30 MB/s. A1: saniyede en az 1500 küçük okuma ve 500 küçük yazma; çok dosyalı oyunlara yardımcı olur. A2 daha fazlasını vaat eder, ancak bu konsol A2 kartları A1 gibi kullanır.</string>

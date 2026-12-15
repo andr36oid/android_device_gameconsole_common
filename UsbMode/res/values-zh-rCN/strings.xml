@@ -5,8 +5,8 @@
     <string name="usb_mode_summary">将 OTG 接口用于外设或连接电脑</string>
 
     <string name="usb_mode_switch">连接到电脑</string>
-    <string name="usb_mode_switch_on">OTG 接口作为电脑的外接设备</string>
-    <string name="usb_mode_switch_off">OTG 接口为手柄、U 盘和网络适配器等外设供电</string>
+    <string name="usb_mode_switch_on">开：接在 OTG 接口上的电脑能识别本机。此时该接口不能用手柄和 U 盘</string>
+    <string name="usb_mode_switch_off">关：OTG 接口用于手柄、U 盘和网络适配器。要连接电脑请打开</string>
 
     <string name="usb_mode_about">开启后可以通过 OTG 接口从电脑访问掌机：文件传输（MTP）或照片传输（PTP），在开发者选项中开启 USB 调试后还可使用 adb。\n\n开启期间，插在 OTG 接口上的外设无法使用。掌机每次启动时此功能都处于关闭状态，重启后接口会切换回外设模式。\n\n有些掌机的接口没有为此接线。如果使用可靠的数据线电脑仍然检测不到，说明这台掌机不支持。\n\n如果您的掌机内置 Wi-Fi（例如 R36XX），切勿开启此功能。这些掌机的 Wi-Fi 使用的正是这个 USB 接口。\n\n掌机通过另一个接口充电时，切勿使用此功能。请先拔下充电器。如果在开启期间插入充电器，接口会立即切换回外设模式。</string>
 
@@ -32,7 +32,7 @@
     <string name="usb_mode_failed">无法切换 USB 接口</string>
 
     <!-- Quick Settings tile -->
-    <string name="tile_label">USB 模式（Beta）</string>
+    <string name="tile_label">USB 模式</string>
     <string name="tile_host">外设</string>
     <string name="tile_device">电脑</string>
     <!-- USB drive -->
@@ -64,7 +64,7 @@
     <string name="usb_drive_sharing">正在与电脑共享：%1$s</string>
     <string name="usb_drive_eject">请先在电脑上弹出它，然后在此处停止。</string>
     <string name="usb_drive_stop">停止并交还 Android</string>
-    <string name="usb_drive_working">正在将存储空间交给电脑或交还给 Android…</string>
+    <string name="usb_drive_working">正在将存储空间交给电脑或交还给 Android</string>
     <string name="usb_drive_failed">无法共享此存储空间。它可能正忙，或已被移除。</string>
     <string name="usb_drive_empty">没有可共享的存储空间。</string>
     <string name="usb_drive_android_card">此卡包含 Android 分区。</string>
@@ -75,7 +75,7 @@
     <string name="usb_drive_image_hint">共享 EASYROMS/isos 中的一个 .iso 或 .img 文件。EASYROMS 仍可在 Android 中使用。</string>
     <string name="usb_drive_image_empty">请将 .iso 或 .img 文件放入 EASYROMS 根目录下的 isos 文件夹。</string>
     <string name="usb_drive_image_unavailable">共享光盘镜像前，必须先在 Android 中挂载 EASYROMS。</string>
-    <string name="usb_drive_image_names">请使用简单的文件名（A–Z、a–z、0–9、空格、点、连字符和下划线），最多 91 个字符。以字母或数字开头，避免连续两个点。</string>
+    <string name="usb_drive_image_names">请使用简单的文件名（A-Z、a-z、0-9、空格、点、连字符和下划线），最多 91 个字符。以字母或数字开头，避免连续两个点。</string>
     <string name="usb_drive_image_cd">作为 CD/DVD</string>
     <string name="usb_drive_image_usb">作为 U 盘</string>
     <string name="usb_drive_image_cd_ro">CD/DVD 始终为只读。</string>
@@ -100,7 +100,7 @@
     <string name="usb_macro_duplicate">复制</string>
     <string name="usb_macro_delete">删除（至少保留一个配置）</string>
     <string name="usb_macro_name">配置名称</string>
-    <string name="usb_macro_bad_name">请输入 1–60 个字符，不含控制字符。</string>
+    <string name="usb_macro_bad_name">请输入 1-60 个字符，不含控制字符。</string>
     <string name="usb_macro_streaming">直播</string>
     <string name="usb_macro_editing">编辑</string>
     <string name="usb_macro_media">播放/暂停|下一曲|上一曲|增大音量|减小音量|静音</string>
@@ -112,7 +112,7 @@
     <string name="usb_link_guide">通过有线网络在 Game Boy 游戏中交换和对战。\n\n1. 在第一台主机选择此预设并开始。它作为 USB 设备和网络主机，地址为 192.168.36.1。第二台保持配件/USB 主机模式，获得 192.168.36.2。使用数据线，需要时在第二台一侧使用 OTG 转接头。\n\n2. 两台都打开 RetroArch，使用相同版本的核心及兼容游戏。先备份并使用各自的存档。GB/GBC 使用内置 Gambatte 自带的网络连接：快捷菜单 → 核心选项 → GB Link，显示连接设置。在 .1 选 Network Server，在 .2 选 Network Client，服务器 IP 设为 192.168.36.1，端口相同。重启内容；关闭普通 RetroArch 联机。\n\n3. GBA 使用内置 gpSP 的数据包联机。在 Link Cable Connectivity 中选择合适的连接线或无线适配器模式，关闭并重新载入内容。在 .1 启动联机主机；在 .2 连接 192.168.36.1，端口 55435。无需公开广播或中继。\n\n未内置 SameBoy 和 TGB Dual；它们的本地双游戏模式不会自动通过普通联机连接两份独立存档。内置 mGBA 不提供此连接方式。兼容性因游戏而异。请在 RetroArch 中自行选择核心和游戏；本页不会修改存档或配置。</string>
     <string name="usb_link_open">打开 RetroArch</string>
     <string name="usb_stream_title">通过连接线使用 Moonlight</string>
-    <string name="usb_stream_guide">通过 USB 网络串流 PC 游戏，代替 Wi-Fi。系统已内置 Moonlight。\n\n1. 在 PC 配置 Sunshine（sunshine-stream.org），添加游戏，并在本地网络防火墙中放行串流端口。\n\n2. 在此启动网络连接，将 PC 作为 USB 主机连接。本机为 192.168.36.1，PC 通过 DHCP 获得 192.168.36.2，不提供网关或互联网共享。较新系统使用 NCM，旧 Windows 可在高级选项使用 RNDIS。\n\n3. 打开 Moonlight，手动添加 192.168.36.2，并在 Sunshine 输入 PIN 配对。如果 PC 使用其他地址，请输入实际地址。Moonlight 会把本机按键发送到 PC，无需 USB 手柄功能。\n\n建议从 640×480、60 fps、H.264、5–10 Mbps 开始。可用时启用硬件解码，延迟高则降低码率或帧率。首次测试请关闭 Wi-Fi 以确认走线缆。串流期间保持屏幕开启。通过 USB 通知返回此页，或长按 Select+Start 停止连接。</string>
+    <string name="usb_stream_guide">通过 USB 网络串流 PC 游戏，代替 Wi-Fi。系统已内置 Moonlight。\n\n1. 在 PC 配置 Sunshine（sunshine-stream.org），添加游戏，并在本地网络防火墙中放行串流端口。\n\n2. 在此启动网络连接，将 PC 作为 USB 主机连接。本机为 192.168.36.1，PC 通过 DHCP 获得 192.168.36.2，不提供网关或互联网共享。较新系统使用 NCM，旧 Windows 可在高级选项使用 RNDIS。\n\n3. 打开 Moonlight，手动添加 192.168.36.2，并在 Sunshine 输入 PIN 配对。如果 PC 使用其他地址，请输入实际地址。Moonlight 会把本机按键发送到 PC，无需 USB 手柄功能。\n\n建议从 640×480、60 fps、H.264、5-10 Mbps 开始。可用时启用硬件解码，延迟高则降低码率或帧率。首次测试请关闭 Wi-Fi 以确认走线缆。串流期间保持屏幕开启。通过 USB 通知返回此页，或长按 Select+Start 停止连接。</string>
     <string name="usb_stream_open">打开 Moonlight</string>
     <string name="usb_link_missing">应用不可用。请在应用安装器中启用；也可从 F-Droid 获取 Moonlight（moonlight-stream.org）。</string>
     <string name="usb_sound_title">音效板麦克风</string>
@@ -146,7 +146,7 @@
     <string name="controller_exit">长按 Select + Start 2 秒即可停止。Power 也会停止。Fn 或 Select + L1 为 Guide。</string>
     <string name="controller_connected">已连接</string>
     <string name="controller_disconnected">未连接，请插入 USB 数据线。</string>
-    <string name="controller_preparing">正在准备手柄…</string>
+    <string name="controller_preparing">正在准备手柄</string>
     <string name="controller_stopped">手柄已停止，控制功能已恢复到 Android。</string>
     <string name="controller_failed">手柄模式失败。请返回 USB 模式后重试。</string>
     <string name="controller_stop">停止手柄模式</string>
@@ -189,7 +189,7 @@
     <string name="usb_device_policy_unavailable">USB 功能验证不可用。重启设置后再试。</string>
     <string name="usb_device_boot_hint">重启 PC，然后在此处的键盘上按下启动菜单键（通常为 F12、F11、Esc 或 F8）。</string>
     <string name="usb_device_failed">USB 设备会话失败。请停止会话，检查数据线和存储空间后重试。</string>
-    <string name="usb_device_preparing">正在准备 USB 设备…</string>
+    <string name="usb_device_preparing">正在准备 USB 设备</string>
     <string name="usb_device_stop">停止</string>
     <string name="usb_device_exit">长按 Select + Start 2 秒即可停止。屏幕亮起时，Power 也会停止。</string>
     <string name="usb_device_dark">关闭屏幕</string>
@@ -198,7 +198,7 @@
     <string name="usb_device_route_keyboard">键盘屏幕 · Select + L1：游戏手柄直通</string>
     <string name="usb_device_route_gamepad">游戏手柄直通 · Select + L1：键盘屏幕</string>
     <string name="usb_device_battery">电池：%1$d%%</string>
-    <string name="usb_device_low_battery">电池：%1$d%% — 电量低。本次会话期间本机将使用电池供电。</string>
+    <string name="usb_device_low_battery">电池：%1$d%% - 电量低。本次会话期间本机将使用电池供电。</string>
     <string name="usb_device_cd">CD：%1$s</string>
     <string name="usb_device_disk">驱动器：%1$s</string>
     <string name="usb_device_controller_type">手柄类型</string>
@@ -305,7 +305,7 @@
     <string name="usb_virtual_recovery">无法安全清理中断的操作。请重新插入可写的 EASYROMS 存储卡，然后刷新。停止共享并关闭使用该镜像的应用。</string>
     <string name="usb_charging_title">请拔下充电器</string>
     <string name="usb_charging_body">掌机无法同时充电并作为 USB 设备工作。连接充电器会强制 USB 接口切回外设模式，因此无法启动此功能。\n\n请拔下充电器以继续。使用期间掌机由电池供电。</string>
-    <string name="usb_charging_wait">正在等待拔下充电器…</string>
+    <string name="usb_charging_wait">正在等待拔下充电器</string>
     <string-array name="usb_mode_functions_entries" translatable="false">
         <item>文件传输</item>
         <item>照片传输（PTP）</item>
@@ -320,14 +320,14 @@
     <string name="usb_drive_image_warning">停止共享前，请勿在 Android 中编辑、替换或删除此文件。</string>
     <string name="keyboard_legend_keys">方向键：选择 · A：按住按键 · B：退格 · X：空格 · Y / Start：回车\n音量键：亮度</string>
     <string name="usb_device_title_setting">USB 设备模拟器（Alpha / 实验性）</string>
-    <string name="usb_stage_validate">正在检查配置…</string>
-    <string name="usb_stage_save">正在保存当前状态…</string>
-    <string name="usb_stage_gate">正在暂停 Android 自身的 USB 功能…</string>
-    <string name="usb_stage_unbind">正在释放 USB 接口…</string>
-    <string name="usb_stage_configure">正在配置 USB 设备…</string>
-    <string name="usb_stage_controller">正在启动控制器…</string>
-    <string name="usb_stage_role">正在将接口切换为设备模式…</string>
-    <string name="usb_stage_bind">正在连接电脑…</string>
+    <string name="usb_stage_validate">正在检查配置</string>
+    <string name="usb_stage_save">正在保存当前状态</string>
+    <string name="usb_stage_gate">正在暂停 Android 自身的 USB 功能</string>
+    <string name="usb_stage_unbind">正在释放 USB 接口</string>
+    <string name="usb_stage_configure">正在配置 USB 设备</string>
+    <string name="usb_stage_controller">正在启动控制器</string>
+    <string name="usb_stage_role">正在将接口切换为设备模式</string>
+    <string name="usb_stage_bind">正在连接电脑</string>
     <string name="usb_drive_iso_hint">选择用于启动或安装的 ISO。此处仅显示光盘镜像；普通 USB 驱动器请在“驱动器”用途中选择。</string>
     <string name="usb_hint_next">下一步</string>
     <string name="usb_hint_start">开始</string>
@@ -336,7 +336,7 @@
     <string name="usb_hint_wake">唤醒 / 停止</string>
     <string name="usb_hint_keys_screen_off">Select + R1</string>
     <string name="usb_hint_keys_wake">Start + Select</string>
-    <string name="usb_device_dark_hint">正在关闭屏幕… 按 Start + Select 取消。</string>
+    <string name="usb_device_dark_hint">正在关闭屏幕。 按 Start + Select 取消。</string>
     <string name="usb_device_dac">USB 音频 DAC</string>
     <string name="usb_device_connect_only">仅连接</string>
     <string name="usb_device_connect_only_summary">启动有线网络，不打开应用。</string>
@@ -377,14 +377,14 @@
     <string name="usb_wizard_writable">可读写</string>
     <string name="usb_wizard_unknown_filesystem">未知文件系统</string>
     <string name="usb_emulator_wifi_info">模拟期间，此 USB 接口（%1$s）上的 Wi-Fi 会断开。结束后，如有需要，请重新插拔适配器或重启掌机。</string>
-    <string name="usb_emulator_checking">正在检查可用选项…</string>
+    <string name="usb_emulator_checking">正在检查可用选项</string>
     <string name="usb_emulator_controller_hint">电脑会识别到一个手柄。请打开游戏或控制器设置以使用。</string>
     <string name="usb_emulator_input_hint">掌机作为电脑的键盘和鼠标。</string>
     <string name="usb_emulator_keyboard_hint">掌机作为电脑的键盘。</string>
     <string name="usb_emulator_mouse_hint">掌机作为电脑的鼠标。</string>
     <string name="usb_emulator_drive_hint">在电脑上显示为 USB 驱动器。请在文件管理器中打开。</string>
     <string name="usb_emulator_cd_hint">电脑会识别到一个只读 CD/DVD 驱动器。</string>
-    <string name="usb_emulator_preparing_storage">正在准备所选驱动器… 使用它的应用可能需要一些时间才能关闭。</string>
+    <string name="usb_emulator_preparing_storage">正在准备所选驱动器。 使用它的应用可能需要一些时间才能关闭。</string>
     <string name="usb_emulator_session_hint">Select + R1 关闭屏幕。按 Start + Select 唤醒；长按 2 秒停止。Power 也可唤醒屏幕。</string>
     <string name="usb_emulator_cable_prompt">现在请将 USB-C 线插入电脑。</string>
     <string name="usb_emulator_cable_hint">如果电脑未检测到设备，请将 USB-C 插头翻转后重插。如果仍然失败，请重启掌机后重试。</string>
@@ -392,11 +392,11 @@
     <string name="usb_image_change_label">更改卷标</string>
     <string name="usb_image_create_only">创建文件，不连接电脑。</string>
     <string name="usb_image_create_use">创建并使用</string>
-    <string name="usb_image_finding">正在查找新磁盘镜像…</string>
+    <string name="usb_image_finding">正在查找新磁盘镜像</string>
     <string name="usb_image_size_clamped">大小已按可用空间调整为：%1$s GB。</string>
     <string name="usb_emulator_start_app">启动 USB 网络连接并打开应用。</string>
-    <string name="usb_emulator_preparing_easyroms">正在准备 EASYROMS… 使用它的应用可能需要一些时间才能关闭。</string>
-    <string name="usb_emulator_stopping">正在停止 USB 设备模拟器…</string>
+    <string name="usb_emulator_preparing_easyroms">正在准备 EASYROMS。 使用它的应用可能需要一些时间才能关闭。</string>
+    <string name="usb_emulator_stopping">正在停止 USB 设备模拟器</string>
     <string name="usb_emulator_stop_wait">正在等待存储空间完成关闭并交还 Android 使用。</string>
     <string name="usb_drive_image_unsupported">这些磁盘镜像的格式无法被掌机直接共享。请先把它们转换成普通的 .img：<xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_audioin_title">音频输入</string>

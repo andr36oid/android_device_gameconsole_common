@@ -1,0 +1,13 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_report">Problem report</string>
+ <string name="cx_collecting">Collecting</string>
+ <string name="cx_saved">Report saved</string>
+ <string name="cx_failed">Last report failed</string>
+ <string name="cx_none">None yet</string>
+ <string name="cx_last_saved">Last saved %1$s</string>
+ <string name="cx_last_saved_short">Saved %1$s</string>
+ <string name="cx_failed_short">Failed</string>
+</resources>

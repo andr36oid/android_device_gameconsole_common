@@ -49,6 +49,13 @@ public class HudService extends Service
     /** Replaced on every settings change, read on the worker thread. */
     private volatile HudFormat mFormat;
     private volatile long mIntervalMs;
+    private volatile boolean mLogOn;
+
+    /** The FPS log, on the worker thread only. */
+    private java.io.Writer mLogWriter;
+    private String mLogFile, mLogPackage;
+    private String[] mLogGame = new String[2];
+    private long mLogGameAt;
 
     private final Runnable mTick = new Runnable() {
         @Override
@@ -109,6 +116,7 @@ public class HudService extends Service
         Hud.prefs(this).unregisterOnSharedPreferenceChangeListener(this);
         unregisterReceiver(mScreenReceiver);
         mWindowManager.removeViewImmediate(mView);
+        mWorkerHandler.post(this::closeLog);
         mWorker.quitSafely();
         super.onDestroy();
     }
@@ -146,6 +154,7 @@ public class HudService extends Service
         final HudFormat format = new HudFormat(this);
         format.style(mView);
         mIntervalMs = Hud.intervalMs(Hud.prefs(this));
+        mLogOn = Hud.prefs(this).getBoolean(Hud.KEY_FPS_LOG, false);
         mFormat = format;
     }
 
@@ -165,7 +174,9 @@ public class HudService extends Service
     /** On the worker thread: takes the readings and hands the text to the main thread. */
     private void update() {
         final HudFormat format = mFormat;
-        mStats.sample(format.needsMoreThanFps());
+        final boolean log = mLogOn;
+        mStats.sample(format.needsMoreThanFps() || log, format.showsFrameTimes());
+        if (log) log(); else closeLog();
         final CharSequence text = format.format(mStats);
         mHandler.post(() -> {
             // Only redraw on changes, every redraw is a frame SurfaceFlinger has to put up.
@@ -174,6 +185,67 @@ public class HudService extends Service
                 mView.setText(text);
             }
         });
+    }
+
+    /** On the worker thread: one line into the file of the game in front, named by what Yasaburo started. */
+    private void log() {
+        final String pkg = mStats.appPackage;
+        final java.time.LocalDateTime now = java.time.LocalDateTime.now();
+        final String line = FpsLog.line(now.toLocalTime().withNano(0).toString(), mStats.fps, mStats.lowFps,
+                mStats.droppedFps, mStats.cpuPercent, mStats.cpuMhz, mStats.gpuPercent, mStats.gpuMhz,
+                mStats.tempC, mStats.batteryPercent, mStats.batteryWatts);
+        if (pkg == null || line == null) return;
+        final long at = android.os.SystemClock.elapsedRealtime();
+        if (!pkg.equals(mLogPackage) || at - mLogGameAt > 30_000) {
+            mLogGame = nowPlaying(pkg);
+            mLogPackage = pkg;
+            mLogGameAt = at;
+        }
+        final String file = FpsLog.fileName(now.toLocalDate().toString(), mLogGame[0], mLogGame[1], pkg);
+        try {
+            if (!file.equals(mLogFile)) {
+                closeLog();
+                final java.io.File dir = getExternalFilesDir("fps-log");
+                if (dir == null) return;
+                final java.io.File f = new java.io.File(dir, file);
+                final boolean fresh = !f.exists();
+                mLogWriter = new java.io.OutputStreamWriter(new java.io.FileOutputStream(f, true),
+                        java.nio.charset.StandardCharsets.UTF_8);
+                if (fresh) mLogWriter.write(FpsLog.HEADER + "\n");
+                mLogFile = file;
+            }
+            mLogWriter.write(line + "\n");
+            mLogWriter.flush();
+        } catch (java.io.IOException e) {
+            android.util.Log.w("PerfOverlay", "FPS log: " + e);
+            closeLog();
+        }
+    }
+
+    private void closeLog() {
+        if (mLogWriter == null) return;
+        try {
+            mLogWriter.close();
+        } catch (java.io.IOException ignored) {
+        }
+        mLogWriter = null;
+        mLogFile = null;
+    }
+
+    /** {name, system} of the game Yasaburo started, when that game's player is the app in front. */
+    private String[] nowPlaying(String pkg) {
+        try (android.database.Cursor c = getContentResolver().query(
+                android.net.Uri.parse("content://org.andr36oid.yasaburo/now_playing"), null, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                final int p = c.getColumnIndex("package"), n = c.getColumnIndex("name"), sy = c.getColumnIndex("system");
+                if (p >= 0 && n >= 0 && pkg.equals(c.getString(p))) {
+                    return new String[] {c.getString(n), sy >= 0 ? c.getString(sy) : null};
+                }
+            }
+        } catch (RuntimeException e) {
+            // Yasaburo not there or not ready: the file is named after the app
+        }
+        return new String[2];
     }
 
     private WindowManager.LayoutParams layoutParams() {

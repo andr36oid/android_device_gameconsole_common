@@ -1,0 +1,15 @@
+ <resources>
+ <plurals name="cx_app_count_short"><item quantity="one">%d apka</item><item quantity="few">%d apki</item><item quantity="many">%d apek</item><item quantity="other">%d apek</item></plurals>
+    <string name="cx_on">Wł.</string>
+    <string name="cx_off">Wył.</string>
+    <string name="cx_default">Domyślnie</string>
+    <string name="cx_cpu">Taktowanie CPU</string>
+    <string name="cx_gpu">Taktowanie GPU</string>
+    <string name="cx_ram">Taktowanie RAM</string>
+    <string name="cx_uv">Obniżenie napięcia</string>
+    <string name="cx_apps">Profile aplikacji</string>
+    <string name="cx_boost">Podkręcanie</string>
+    <string name="cx_speed">Taktowanie po podkręceniu</string>
+    <string name="cx_app_count">Liczba własnych profili: %1$d</string>
+    <plurals name="cx_app_count"><item quantity="one">%d własny profil</item><item quantity="few">%d własne profile</item><item quantity="many">%d własnych profili</item><item quantity="other">%d własnego profilu</item></plurals>
+</resources>

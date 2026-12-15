@@ -21,10 +21,10 @@
     <string name="scan_title">Nach Dateien zum Entfernen suchen</string>
     <string name="scan_summary">Es wird nichts entfernt, bevor du es auswählst und bestätigst. Dauert auf einer vollen Karte bis zu einer Minute.</string>
     <string name="scan_again_summary">Erneut suchen</string>
-    <string name="scan_running">Suche läuft…</string>
-    <string name="scan_running_files">%1$s Dateien durchsucht…</string>
-    <string name="scan_running_dups">ROMs gleicher Größe werden verglichen…</string>
-    <string name="delete_running">%1$s von %2$s werden entfernt…</string>
+    <string name="scan_running">Suche läuft</string>
+    <string name="scan_running_files">%1$s Dateien durchsucht</string>
+    <string name="scan_running_dups">ROMs gleicher Größe werden verglichen</string>
+    <string name="delete_running">%1$s von %2$s werden entfernt</string>
     <string name="busy">Gerade mit etwas anderem beschäftigt, versuch es gleich noch einmal</string>
     <string name="failed">Das hat nicht geklappt (%1$s)</string>
     <string name="cat_found">Kann entfernt werden</string>
@@ -58,7 +58,6 @@
     <string name="pick_none">Keine auswählen</string>
     <string name="item_summary">%1$s · %2$s · %3$s</string>
     <string name="item_same_as">Identisch mit %1$s</string>
-    <string name="cat_folders">Größte Ordner auf EASYROMS</string>
     <string name="folder_summary">%1$s, %2$d Dateien</string>
     <string name="confirm_title">Endgültig entfernen?</string>
     <string name="confirm_files">%1$d Dateien und Ordner (%2$s) werden entfernt. Das lässt sich nicht rückgängig machen.</string>
@@ -92,4 +91,18 @@
         <item>5</item>
         <item>10</item>
     </string-array>
+    <string name="shrink_title">PSP-Spiele verkleinern</string>
+    <string name="shrink_summary">Komprimiert Disc-Abbilder (ISO zu CSO). Spielstände bleiben.</string>
+    <string name="shrink_none">Auf EASYROMS gibt es keine PSP-Abbilder, die kleiner werden könnten</string>
+    <string name="shrink_confirm">Das dauert einige Minuten und braucht freien Platz für die kleinere Kopie. Das Original wird erst gelöscht, wenn die Kopie entpackt und Byte für Byte gleich ist. Lass die Konsole am Ladegerät und spiel in der Zeit nicht.</string>
+    <string name="shrink_start">Verkleinern</string>
+    <string name="shrink_packing">Komprimiere, %1$s %%</string>
+    <string name="shrink_checking">Vergleiche mit dem Original, %1$s %%</string>
+    <string name="shrink_done">Vorher %1$s, jetzt %2$s</string>
+    <string name="shrink_failed_pack">Nicht genug freier Platz oder die Karte hat ein Problem. Das Spiel bleibt unverändert.</string>
+    <string name="shrink_failed_check">Die Kopie war nicht gleich dem Original. Das Spiel bleibt unverändert.</string>
+    <string name="shrink_failed_small">Dieses Spiel wird kaum kleiner. Es bleibt unverändert.</string>
+    <string name="group_broken">Kaputte Spiele</string>
+    <string name="about_broken">Diese Dateien sind abgeschnitten, leer oder es fehlt ein Teil, meist nach einem Kopieren oder Download, der abgebrochen ist. Kopiere sie erneut auf die Karte oder entferne sie.</string>
+    <string name="cat_folders">Platz nach System auf EASYROMS</string>
 </resources>

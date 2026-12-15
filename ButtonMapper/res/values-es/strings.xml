@@ -121,7 +121,7 @@
     <string name="profile_delete_title">¿Eliminar «<xliff:g id="profile">%1$s</xliff:g>»?</string>
     <string name="profile_delete_message">Se eliminan sus cambios de botones y se vuelven a usar los botones Estándar.</string>
     <string name="profile_delete_message_inactive">Se eliminan sus cambios de botones. Los botones que usas ahora se quedan como están.</string>
-    <string name="profile_delete_choose">Eliminar un perfil…</string>
+    <string name="profile_delete_choose">Eliminar un perfil</string>
     <string name="profile_delete_choose_title">¿Qué perfil quieres eliminar?</string>
     <string name="profile_created">Nuevo perfil «<xliff:g id="profile">%1$s</xliff:g>». Los cambios de botones se guardan en él.</string>
     <string name="profile_forked">Los botones Estándar se quedan como están; tu cambio se guarda en el nuevo perfil «<xliff:g id="profile">%1$s</xliff:g>».</string>
@@ -145,14 +145,14 @@
 
     <string name="section_extra_buttons">Botones extra</string>
     <string name="button_extra">Botón extra <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_fn">FN (pulsar para pantalla de inicio, mantener para atajos)</string>
+    <string name="action_fn">Fn (pulsar para pantalla de inicio, mantener para atajos)</string>
     <string name="action_button_number">Botón de juego <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="fn_set">El <xliff:g id="button">%1$s</xliff:g> es FN ahora: púlsalo para la pantalla de inicio, mantenlo y pulsa otro botón para un atajo.</string>
-    <string name="fn_replaced_button">El <xliff:g id="button">%1$s</xliff:g> es FN ahora. Solo un botón puede ser FN, así que el <xliff:g id="old_button">%2$s</xliff:g> vuelve a funcionar como antes.</string>
-    <string name="fn_replaced_volume">El <xliff:g id="button">%1$s</xliff:g> es FN ahora, en lugar de la combinación de botones FN.</string>
-    <string name="fn_cleared">El <xliff:g id="button">%1$s</xliff:g> ya no es FN.</string>
-    <string name="profile_import">Importar perfiles…</string>
-    <string name="profile_export">Exportar perfiles con nombre…</string>
+    <string name="fn_set">El <xliff:g id="button">%1$s</xliff:g> es Fn ahora: púlsalo para la pantalla de inicio, mantenlo y pulsa otro botón para un atajo.</string>
+    <string name="fn_replaced_button">El <xliff:g id="button">%1$s</xliff:g> es Fn ahora. Solo un botón puede ser Fn, así que el <xliff:g id="old_button">%2$s</xliff:g> vuelve a funcionar como antes.</string>
+    <string name="fn_replaced_volume">El <xliff:g id="button">%1$s</xliff:g> es Fn ahora, en lugar de la combinación de botones Fn.</string>
+    <string name="fn_cleared">El <xliff:g id="button">%1$s</xliff:g> ya no es Fn.</string>
+    <string name="profile_import">Importar perfiles</string>
+    <string name="profile_export">Exportar perfiles con nombre</string>
     <string name="profile_imported">Perfiles importados. Selecciona uno para usarlo. Los ajustes de Fn y de rescate permanecen en esta consola.</string>
     <string name="profile_exported">Perfiles con nombre exportados. Los ajustes de Fn y de rescate son ajustes de la consola y no se incluyen.</string>
     <string name="profile_document_failed">No se han podido guardar o cargar los perfiles. Comprueba el archivo, los botones compatibles, los controles seguros del menú y el límite de 20 perfiles.</string>

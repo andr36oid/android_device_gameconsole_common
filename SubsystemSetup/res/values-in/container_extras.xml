@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ct_boot_menu">Tanya setiap kali menyala</string>
+    <string name="cth_android_kept">Android tetap berjalan.</string>
+    <string name="cth_trigger_adb">dari adb</string>
+    <string name="cth_background_stopped">Dihentikan</string>
+    <string name="cth_system_exit">sistem selesai</string>
+    <string name="ct_openwrt_web">Buka antarmuka web</string>
+    <string name="ct_no_browser">Belum ada browser yang terpasang.</string>
+    <string name="ct_boot_menu_failed">Menu gagal tampil saat terakhir dinyalakan. Pilihan yang tersimpan digunakan.</string>
+    <string name="ct_boot_menu_setup">Selesaikan penyiapan Android dulu.</string>
+    <string name="ct_boot_menu_android_once">Jalankan Android sekali setelah pembaruan.</string>
+    <string name="ct_boot_menu_parental">Android perlu dimulai untuk memeriksa kontrol orang tua.</string>
+    <string name="ct_boot_menu_storage">Penyimpanan perlu diperiksa saat konsol terakhir dinyalakan.</string>
+</resources>

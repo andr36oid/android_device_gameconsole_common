@@ -60,6 +60,7 @@ public class PreviewView extends FrameLayout
     private Stats sample() {
         final Stats s = new Stats(getContext());
         s.fps = 60;
+        s.frameTimes = new int[] {16, 17, 16, 16, 17, 33, 17, 16, 16, 17, 16, 16};
         s.cpuPercent = 42;
         s.cpuMhz = 1296;
         s.gpuMhz = 400;

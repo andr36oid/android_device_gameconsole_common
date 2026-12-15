@@ -7,7 +7,7 @@
     <string name="intro">Manche Systeme brauchen eine Datei von der Originalkonsole (ein BIOS), bevor ihre Spiele starten. Lege diese Dateien in den Ordner bios auf EASYROMS.</string>
     <!-- The same, for a card set up without EASYROMS (.noroms) -->
     <string name="intro_internal">Manche Systeme brauchen eine Datei von der Originalkonsole (ein BIOS), bevor ihre Spiele starten. Lege diese Dateien in den Ordner bios im internen Speicher.</string>
-    <string name="checking">Wird geprüft…</string>
+    <string name="checking">Wird geprüft</string>
     <string name="check_failed">Die Prüfung konnte nicht ausgeführt werden. Starte die Konsole neu und versuch es noch einmal.</string>
     <string name="no_easyroms_title">EASYROMS ist gerade nicht verfügbar</string>
     <string name="no_easyroms_summary">Stecke die SD-Karte mit der EASYROMS-Partition wieder ein und öffne diese Seite dann erneut.</string>

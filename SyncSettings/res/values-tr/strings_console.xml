@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Açık</string>
+    <string name="cx_off">Kapalı</string>
+    <string name="cx_default">Varsayılan</string>
+    <string name="cx_library">Oyun kitaplığı</string>
+    <string name="cx_library_settings">Kitaplık ve ayarlar</string>
+    <string name="cx_settings">RetroArch ayarları</string>
+    <string name="cx_nothing">Seçim yok</string>
+</resources>

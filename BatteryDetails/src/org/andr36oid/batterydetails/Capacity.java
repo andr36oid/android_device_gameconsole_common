@@ -50,6 +50,7 @@ final class Capacity {
         final int value = mah == defaultMah() ? 0 : clamp(mah);
         try {
             SystemProperties.set(PROPERTY, Integer.toString(value));
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot store the battery capacity", e);
         }

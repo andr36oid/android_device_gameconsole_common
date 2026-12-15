@@ -1,0 +1,6 @@
+// The QR code generator for Problem report. A copy of Remote Control's (packages/apps/RemoteControl, its own
+// repository and build namespace, which modules here cannot reach).
+filegroup {
+    name: "andr36oid-qr",
+    srcs: ["src/org/andr36oid/remotecontrol/qr/*.java"],
+}

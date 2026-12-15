@@ -101,10 +101,9 @@ life_forget() {
 life_stage() {
   local selected=$1 key
   valid_id "$selected" || return 1
-  setprop "$SELECT_PROP" "$selected" || return 1
   IMAGE=; STAGE_ONLY=1; SESSION_OWNED=1; DID_HANDOFF=0; HANDOFF=1
   STAGE_COMPLETE=0; PARKED_STAGE=0; FORCE_UNSTAGE=0
-  stage_mounts || { prestage_unmount_locked || :; SESSION_OWNED=0; return 1; }
+  A36_ONCE_ID="$selected" stage_mounts || { prestage_unmount_locked || :; SESSION_OWNED=0; return 1; }
   key=$(ready_key)
   [ -s "$CONTROL/ready/$key" ] && [ "$(cat "$CONTROL/ready/$key")" = "$EFFECTIVE" ] || {
     prestage_unmount_locked || :; SESSION_OWNED=0; return 1;
@@ -215,7 +214,7 @@ release_private_finish() {
   exec "$SUPPORT" namespace-return 6 /system/bin/sh "$0" release-finalize "$rc" 6<&6 7>&7 9>&9
 }
 release_shared_finish() {
-  local rc=$1 pending=0 selected
+  local rc=$1 pending=0 selected installed_record installed_id
   trap - EXIT INT TERM HUP
   flock -n 7 7>&7 && flock -n 9 9>&9 || return 1
   OPERATION_LOCKED=1
@@ -227,8 +226,11 @@ release_shared_finish() {
   fi
   if [ "$pending" != 0 ]; then rc=1; REL_ERROR=io_error; fi
   if [ "$REL_COMMITTED" = 1 ] && [ "$pending" = 0 ]; then
-    rc=0; selected=$(getprop "$SELECT_PROP")
-    if [ "$LIFE_WANT_STAGE" = 1 ] && prestage_enabled; then
+    rc=0
+    installed_record=$(completion_record "$REL_FINAL") || { pending=1; rc=1; REL_ERROR=io_error; }
+    installed_id=$(field "$installed_record" source_id)
+    selected=$installed_id
+    if [ "$pending" = 0 ] && [ "$LIFE_WANT_STAGE" = 1 ] && prestage_enabled; then
       rel_state setup
       if ! life_stage "$selected"; then
         rc=1; REL_ERROR=setup_failed
@@ -263,6 +265,9 @@ release_shared_finish() {
   if resolve_selected_image; then
     publish_resolution 1; publish_setup_state; publish rel_image "$SOURCE_ID"; publish rel_transport "$SOURCE_TRANSPORT"
   else publish_resolution 0; publish rel_image ""; fi
+  # The download controller needs this job's result, even when the default is
+  # a different container. Never let its partition step pick the default.
+  if [ "$REL_COMMITTED" = 1 ] && valid_id "$installed_id"; then publish rel_image "$installed_id"; publish rel_transport file; fi
   publish rel_job "$LIFE_JOB"; publish rel_cleanup_pending "$pending"
   publish rel_elapsed "$(( $(clock_seconds)-REL_START ))"
   if [ "$rc" = 0 ]; then publish rel_error ""; publish rel_state done
@@ -377,7 +382,7 @@ release_lifecycle_recover() {
   [ "$failed" = 0 ]
 }
 
-# --- verified file -> DARKOS -------------------------------------------------
+# --- verified file -> LINUX --------------------------------------------------
 part_paths() { PART_MANIFEST="$PART_UPDATE_DIR/manifest.json"; PART_PROGRESS="$PART_UPDATE_DIR/progress"; }
 part_state() {
   if [ "${A36_RELEASE_CANCEL_ACTIVE:-0}" = 1 ] && ! release_cancel_phase "$PART_JOB" "$1"; then part_fail interrupted; fi
@@ -461,7 +466,7 @@ partition_private_finish() {
 }
 apply_release_partition_worker() {
   [ "${A36_OPT_PRIVATE:-0}" = 1 ] || exit 2
-  PART_JOB=$1; local selected=$2 info pin_rc=0
+  PART_JOB=$1; local selected=$2 info slot distribution current
   valid_job "$PART_JOB" && valid_id "$selected" || exit 2
   flock -n 7 7>&7 && flock -n 9 9>&9 || exit 2; OPERATION_LOCKED=1
   PART_START=$(clock_seconds); PART_PHASE=queued; PART_ERROR=; PART_CHILD=; PART_CHILD_START=
@@ -481,17 +486,27 @@ apply_release_partition_worker() {
   PART_CARD=$CARD; PART_UUID=$CARD_UUID; PART_FILE=$SOURCE; PART_FILE_ID=$SOURCE_ID
   PART_GENERATION=$GENERATION; PART_META_SHA=$(sha256sum "$SOURCE.meta" | cut -d' ' -f1)
   part_card_ok || part_fail card_unavailable
-  setprop "$SELECT_PROP" "$PART_FILE_ID" || part_fail io_error
   publish rel_image "$PART_FILE_ID"
   prepared_devices || part_fail card_unavailable
-  prepared_pin_manifest 2>> "$STATE/partition-update.log" || pin_rc=$?
-  if [ "$pin_rc" = 3 ]; then PART_FALLBACK=no_partition; return 0; fi
-  [ "$pin_rc" = 0 ] || part_fail partition_invalid
+  if ! "$SUPPORT" partition-target "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}" >/dev/null 2>> "$STATE/partition-update.log"; then
+    PART_FALLBACK=no_partition; return 0
+  fi
+  slot=$(prepared_slot_info 2>> "$STATE/partition-update.log") || { PART_FALLBACK=unknown_contents; return 0; }
+  if [ -n "$(field "$slot" unavailable)" ]; then PART_FALLBACK=$(field "$slot" unavailable); return 0; fi
+  distribution=$(field "$RECORD" distribution | tr '[:upper:]' '[:lower:]'); distribution=${distribution:-darkosen}
+  if [ "$(field "$slot" empty)" != 1 ] && [ "$(field "$slot" available)" != 1 ] && [ "$(field "$slot" distribution)" != "$distribution" ] &&
+     [ "$(prop rel_replace)" != "$PART_JOB:$(field "$slot" distribution)" ]; then # the app asked to replace exactly this system
+    PART_FALLBACK=other_system; return 0
+  fi
   info=$("$SUPPORT" partition-plan "$PART_FILE" "$PART_UUID" "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}" "$(getprop ro.build.version.incremental)" "$PART_MANIFEST" 2>> "$STATE/partition-update.log") || part_fail partition_invalid
   PART_ID=$(field "$info" source_id); PART_DISK_UUID=$(field "$info" disk_uuid); PART_PART_UUID=$(field "$info" part_uuid)
   PART_FIRST=$(field "$info" first); PART_CAPACITY=$(field "$info" capacity)
   publish rel_total "$(field "$info" size)"; publish rel_bytes 0
   if [ "$(field "$info" fits)" = 0 ]; then PART_FALLBACK=too_large; return 0; fi
+  # Only an update of the current default partition needs its verified file
+  # selected as crash recovery. Another default remains exactly as chosen.
+  current=$(getprop "$SELECT_PROP")
+  if [ "$current" = "$PART_ID" ]; then setprop "$SELECT_PROP" "$PART_FILE_ID" || part_fail io_error; fi
   part_journal || part_fail io_error; PART_JOURNALED=1
   # Journal+selection survive a crash BEFORE any block byte changes. The guard
   # also protects a stale old cache/UUID from every native partition reader.
@@ -503,9 +518,24 @@ apply_release_partition_worker() {
   part_child "$SUPPORT" partition-copy "$PART_MANIFEST" "$PART_FILE" "$PART_UUID" "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}" "$PREPARED_DIR/cache" "$PART_PROGRESS" || part_fail "${PART_ERROR:-verify_failed}"
   part_state publishing; part_journal || part_fail io_error
   part_target_ok && partition_publish_boot || part_fail io_error
-  setprop "$SELECT_PROP" "$PART_ID" || part_fail io_error
+  part_select_result "$PART_ID" || part_fail io_error
   "$SUPPORT" partition-activate "$PART_MANIFEST" "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}" "$PREPARED_DIR/cache" >> "$STATE/partition-update.log" 2>&1 || part_fail io_error
+  if command -v container_forget_removed >/dev/null; then container_forget_removed "$PART_ID" || part_fail io_error; fi
   PART_COMMITTED=1; part_state committed; part_journal || part_fail io_error
+}
+part_select_result() {
+  local current record
+  current=$(getprop "$SELECT_PROP")
+  if [ -z "$current" ]; then
+    # A new experimental install is not an explicit Make default action.
+    # Its verified source record is retained throughout commit/recovery.
+    record=$(completion_record "$PART_FILE") || return 0
+    case "$(field "$record" distribution | tr '[:upper:]' '[:lower:]')" in
+      arkos|arkos4clone|mustardos) return 0;;
+    esac
+  fi
+  case "$current" in ""|"$PART_ID"|"$PART_FILE_ID") setprop "$SELECT_PROP" "$1" || return 1 ;; esac
+  return 0
 }
 partition_shared_finish() {
   local rc=$1 pending=0 target
@@ -523,14 +553,14 @@ partition_shared_finish() {
     # recovery image; the old partition may no longer exist.
     [ "$PART_TOUCHED" != 1 ] || target=$PART_FILE_ID
   fi
-  if [ -n "$target" ]; then setprop "$SELECT_PROP" "$target" || pending=1; fi
+  if [ -n "$target" ]; then part_select_result "$target" || pending=1; fi
   if [ "$LIFE_WANT_STAGE" = 1 ] && prestage_enabled && [ -n "$target" ] && [ "$pending" = 0 ]; then
     part_state setup
     if ! life_stage "$target"; then
       rc=1; PART_ERROR=setup_failed
       prestage_unmount_locked || pending=1
       if [ "$pending" = 0 ]; then
-        if [ "$PART_TOUCHED" = 1 ]; then LIFE_OLD_ID=$PART_FILE_ID; fi
+        if [ "$PART_TOUCHED" = 1 ] && [ "$LIFE_OLD_ID" = "$PART_ID" ]; then LIFE_OLD_ID=$PART_FILE_ID; fi
         life_restore_stage || pending=1
       fi
     fi
@@ -555,7 +585,9 @@ partition_shared_finish() {
     [ "$pending" != 0 ] || life_forget || pending=1
   fi
   write_catalog
-  if resolve_selected_image; then publish_resolution 1; publish_setup_state; publish rel_image "$SOURCE_ID"; publish rel_transport "$SOURCE_TRANSPORT"; fi
+  if resolve_selected_image; then publish_resolution 1; publish_setup_state; fi
+  if [ "$PART_COMMITTED" = 1 ] && [ "$rc" = 0 ]; then publish rel_image "$PART_ID"; publish rel_transport partition
+  elif valid_id "$PART_FILE_ID"; then publish rel_image "$PART_FILE_ID"; publish rel_transport file; fi
   publish rel_job "$PART_JOB"; publish rel_cleanup_pending "$pending"; publish rel_fallback "$PART_FALLBACK"
   if [ "$rc" = 0 ]; then publish rel_state done; publish rel_error ""
   else publish rel_state failed; publish rel_error "${PART_ERROR:-io_error}"; fi
@@ -608,10 +640,11 @@ partition_update_recover() {
     # Re-publish the pinned manifest under the BOOT lock. Re-establishing the
     # guard also covers a crash immediately after its prior activation.
     "$SUPPORT" partition-hold "$PART_MANIFEST" "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}" "$PREPARED_DIR/cache" &&
-      partition_publish_boot && setprop "$SELECT_PROP" "$PART_ID" &&
+      partition_publish_boot && part_select_result "$PART_ID" &&
       "$SUPPORT" partition-activate "$PART_MANIFEST" "$PREPARED_DISK" "$PREPARED_PART" "${A36_BLOCK_SYS:-/sys/class/block}" "$PREPARED_DIR/cache" || {
         publish rel_cleanup_pending 1; life_wake_stop; A36_RELEASE_FINALIZING=0; return 1;
       }
+    if command -v container_forget_removed >/dev/null; then container_forget_removed "$PART_ID" || return 1; fi
     partition_shared_finish 0
   else
     # An interrupted write never resumes on boot. Validate the retained file,

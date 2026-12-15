@@ -2,7 +2,7 @@
 <resources>
     <!-- Settings > Controls > Buttons on this console: press every button once -->
     <string name="check_title">Bu konsoldaki tuşlar</string>
-    <string name="check_intro">Her tuşa bir kez basın. FN ana ekranı açar, sonra bu sayfa kendiliğinden geri gelir.</string>
+    <string name="check_intro">Her tuşa bir kez basın. Fn ana ekranı açar, sonra bu sayfa kendiliğinden geri gelir.</string>
     <string name="check_how_to_finish">Bitirmek için Start tuşunu 2 saniye basılı tutun ya da Bitti seçin. Kaydetmeden çıkmak için B tuşunu basılı tutun.</string>
     <string name="check_done">Bitti</string>
     <!-- At the top, e.g. "Current setting: No Fn, no L3/R3" -->
@@ -11,7 +11,7 @@
     <!-- e.g. "Extra buttons found: Extra button 1, Extra button 2" -->
     <string name="check_extras">Bulunan ekstra tuşlar: %1$s</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="check_standin_note">%1$s şu an FN gibi çalışıyor, bu yüzden ana ekranı da açar.</string>
+    <string name="check_standin_note">%1$s şu an Fn gibi çalışıyor, bu yüzden ana ekranı da açar.</string>
     <string name="check_missing_title">Kaydedilsin mi?</string>
     <!-- %1$s is a list like "Fn, L3/R3" -->
     <string name="check_missing">Bu konsolda şu yok: %1$s.\n\nBunlardan biri varsa Geri seçin ve tuşa basın.</string>
@@ -19,7 +19,7 @@
     <string name="check_missing_back">Geri</string>
     <string name="check_leave_unsaved">Kaydetmeden çık</string>
     <string name="check_reset">Varsayılana sıfırla</string>
-    <string name="check_reset_confirm">Bu konsolda hangi tuşların olduğu ve FN yerine ne geçtiği unutulsun mu? andr36oid\'in bu model hakkında bildiklerine geri döner ve FN yine FN tuşu olur.</string>
+    <string name="check_reset_confirm">Bu konsolda hangi tuşların olduğu ve Fn yerine ne geçtiği unutulsun mu? andr36oid\'in bu model hakkında bildiklerine geri döner ve Fn yine Fn tuşu olur.</string>
     <string name="check_saved_toast">Kaydedildi: %1$s</string>
 
     <!-- Summaries: "All buttons", "No Fn, no L3/R3" -->
@@ -57,30 +57,30 @@
 
     <!-- What does the Fn button's job (Settings > Controls, and the tutorial on consoles
          without Fn) -->
-    <string name="fn_standin_row">FN kısayolları</string>
-    <string name="fn_standin_title">FN olarak ne çalışsın?</string>
-    <string name="fn_standin_fn">FN tuşu</string>
+    <string name="fn_standin_row">Fn kısayolları</string>
+    <string name="fn_standin_title">Fn olarak ne çalışsın?</string>
+    <string name="fn_standin_fn">Fn tuşu</string>
     <string name="fn_standin_start_vol_down_recommended">Start basılı + Vol− (önerilen)</string>
     <string name="fn_standin_start_vol_up">Start basılı + Vol+</string>
     <string name="fn_standin_l2_r2">L2 + R2 birlikte</string>
-    <string name="fn_standin_own_combo">Kendi tuş kombinasyonunuz…</string>
+    <string name="fn_standin_own_combo">Kendi tuş kombinasyonunuz</string>
     <string name="fn_standin_combo">%1$s + %2$s</string>
-    <string name="fn_combo_press_now">Bir tuşu basılı tutun ve ikinci bir tuşa basın. İlki her zamanki gibi çalışır, oyunlarda da; FN\'yi yalnızca ikinci basış açar. Tek başına B iptal eder.</string>
-    <string name="fn_combo_refused_single">Bu tek bir tuştu. Basılı tutup ikinci bir tuşa basın ya da tek tuş için \"FN olarak başka bir tuş kullan\" seçeneğini seçin. Tek başına B iptal eder.</string>
+    <string name="fn_combo_press_now">Bir tuşu basılı tutun ve ikinci bir tuşa basın. İlki her zamanki gibi çalışır, oyunlarda da; Fn\'yi yalnızca ikinci basış açar. Tek başına B iptal eder.</string>
+    <string name="fn_combo_refused_single">Bu tek bir tuştu. Basılı tutup ikinci bir tuşa basın ya da tek tuş için \"Fn olarak başka bir tuş kullan\" seçeneğini seçin. Tek başına B iptal eder.</string>
     <string name="fn_combo_refused_power">Power kombinasyonun parçası olamaz. Başka iki tuş deneyin ya da iptal için tek başına B.</string>
-    <string name="fn_combo_refused_fn">FN tuşu zaten FN. Başka iki tuş deneyin ya da iptal için tek başına B.</string>
+    <string name="fn_combo_refused_fn">Fn tuşu zaten Fn. Başka iki tuş deneyin ya da iptal için tek başına B.</string>
     <string name="fn_combo_refused_reset">%1$s + %2$s birlikte basılı tutulunca tuş atamaları sıfırlanır. Başka iki tuş deneyin ya da iptal için tek başına B.</string>
     <string name="fn_combo_refused_mouse">%1$s + %2$s fare modunu açıp kapatır. Başka iki tuş deneyin ya da iptal için tek başına B.</string>
-    <string name="fn_combo_confirm_title">FN için %1$s + %2$s kullanılsın mı?</string>
-    <string name="fn_combo_confirm">FN kısayollarını açmak için %1$s tuşunu basılı tutun ve %2$s tuşuna basın (ya da tersi). Basılı tuttuğunuz tuş her zamanki gibi çalışır, oyunlarda da; ikincisi yalnızca ilki basılıyken FN\'yi açar. Bunu Ayarlar &gt; Kontrol &gt; FN kısayolları bölümünden değiştirebilirsiniz.</string>
-    <string name="fn_standin_other">FN olarak başka bir tuş kullan</string>
+    <string name="fn_combo_confirm_title">Fn için %1$s + %2$s kullanılsın mı?</string>
+    <string name="fn_combo_confirm">Fn kısayollarını açmak için %1$s tuşunu basılı tutun ve %2$s tuşuna basın (ya da tersi). Basılı tuttuğunuz tuş her zamanki gibi çalışır, oyunlarda da; ikincisi yalnızca ilki basılıyken Fn\'yi açar. Bunu Ayarlar &gt; Kontrol &gt; Fn kısayolları bölümünden değiştirebilirsiniz.</string>
+    <string name="fn_standin_other">Fn olarak başka bir tuş kullan</string>
     <!-- %1$s is a button, e.g. "L3" -->
-    <string name="fn_standin_button">%1$s FN gibi çalışır</string>
-    <string name="fn_standin_press">Tuşa şimdi basın…</string>
-    <string name="fn_standin_press_now">FN gibi çalışacak tuşa basın. Ekstra bir tuş da olabilir. İptal için B.</string>
-    <string name="fn_standin_refused">%1$s FN olamaz: menülerde gezinmek ya da ses için gerekiyor. Başka bir tuşa basın ya da iptal için B.</string>
-    <string name="fn_standin_confirm_title">%1$s FN olarak kullanılsın mı?</string>
-    <string name="fn_standin_confirm">%1$s, FN tuşunun işini yapar: tek başına basılınca ana ekranı açar, basılı tutulup başka bir tuşa basılınca kısayol çalışır. Her yerde kendi görevini kaybeder, oyunlarda da. Bunu Ayarlar &gt; Kontrol &gt; FN kısayolları bölümünden değiştirebilirsiniz.</string>
-    <string name="fn_standin_confirm_ok">FN olarak kullan</string>
-    <string name="fn_standin_fn_after_all">FN tuşu (bu konsolda yine de bir tane var)</string>
+    <string name="fn_standin_button">%1$s Fn gibi çalışır</string>
+    <string name="fn_standin_press">Tuşa şimdi basın</string>
+    <string name="fn_standin_press_now">Fn gibi çalışacak tuşa basın. Ekstra bir tuş da olabilir. İptal için B.</string>
+    <string name="fn_standin_refused">%1$s Fn olamaz: menülerde gezinmek ya da ses için gerekiyor. Başka bir tuşa basın ya da iptal için B.</string>
+    <string name="fn_standin_confirm_title">%1$s Fn olarak kullanılsın mı?</string>
+    <string name="fn_standin_confirm">%1$s, Fn tuşunun işini yapar: tek başına basılınca ana ekranı açar, basılı tutulup başka bir tuşa basılınca kısayol çalışır. Her yerde kendi görevini kaybeder, oyunlarda da. Bunu Ayarlar &gt; Kontrol &gt; Fn kısayolları bölümünden değiştirebilirsiniz.</string>
+    <string name="fn_standin_confirm_ok">Fn olarak kullan</string>
+    <string name="fn_standin_fn_after_all">Fn tuşu (bu konsolda yine de bir tane var)</string>
 </resources>

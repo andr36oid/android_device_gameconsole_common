@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">Keluar dari %1$s</string>
+    <string name="native_leave_power_off">Matikan</string>
+    <string name="native_leave_countdown">Android mulai dalam %1$d</string>
+    <string name="native_leave_controls">Atas/Bawah pilih    (A) konfirmasi</string>
+</resources>

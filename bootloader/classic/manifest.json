@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "flavour": "classic",
+  "source_commit": "748810e33106b7856386ab5f4e17ea90c583da44",
+  "files": {
+    "uboot.img": {
+      "bytes": 4194304,
+      "sha256": "59a2c8ad161a4ce4f064c00a462f0c6b9fa9f6fe28b4be5dc2d3f924ad0cfb68"
+    }
+  },
+  "unchanged_vendor": {
+    "idbloader.img": {
+      "bytes": 176452,
+      "sha256": "083d6403b1bfa1abac3ecb9a0dde91758a446b04c5e6c1ff9a9fd8c7e6aa1ecc"
+    },
+    "trust.img": {
+      "bytes": 4194304,
+      "sha256": "3531668a2f08d4f8583ae9e256177f3404e04f9888d6e2a677613c8dfd4da138"
+    }
+  }
+}

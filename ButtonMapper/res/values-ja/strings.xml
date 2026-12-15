@@ -87,10 +87,10 @@
     <string name="rescue_tip">ボタンがめちゃくちゃになった場合は、音量ボタンの両方を5秒間押し続けるとリセットされます。</string>
 
     <!-- A button picked to act as the Fn button, on consoles without one or by choice -->
-    <string name="fn_set">「<xliff:g id="button">%1$s</xliff:g>」がFNになりました。短く押すとホーム画面、押したまま別のボタンを押すとショートカットが使えます。</string>
-    <string name="fn_replaced_button">「<xliff:g id="button">%1$s</xliff:g>」がFNになりました。FNにできるボタンは1つだけなので、「<xliff:g id="old_button">%2$s</xliff:g>」は元の動作に戻ります。</string>
-    <string name="fn_replaced_volume">「<xliff:g id="button">%1$s</xliff:g>」がFNになり、FNのボタンの組み合わせの代わりになりました。</string>
-    <string name="fn_cleared">「<xliff:g id="button">%1$s</xliff:g>」はもうFNではありません。</string>
+    <string name="fn_set">「<xliff:g id="button">%1$s</xliff:g>」がFnになりました。短く押すとホーム画面、押したまま別のボタンを押すとショートカットが使えます。</string>
+    <string name="fn_replaced_button">「<xliff:g id="button">%1$s</xliff:g>」がFnになりました。Fnにできるボタンは1つだけなので、「<xliff:g id="old_button">%2$s</xliff:g>」は元の動作に戻ります。</string>
+    <string name="fn_replaced_volume">「<xliff:g id="button">%1$s</xliff:g>」がFnになり、Fnのボタンの組み合わせの代わりになりました。</string>
+    <string name="fn_cleared">「<xliff:g id="button">%1$s</xliff:g>」はもうFnではありません。</string>
 
     <string name="power_locked_title">電源ボタンはこのままです</string>
     <string name="power_locked_message">本体を起こせるのはこのボタンだけなので、常に電源ボタンとして動作します。</string>
@@ -133,7 +133,7 @@
     <string name="profile_delete_title">「<xliff:g id="profile">%1$s</xliff:g>」を削除しますか？</string>
     <string name="profile_delete_message">中のボタン変更は消去され、標準の割り当てが再び使われます。</string>
     <string name="profile_delete_message_inactive">中のボタン変更は消去されます。今使っているボタンはそのままです。</string>
-    <string name="profile_delete_choose">プロファイルを削除…</string>
+    <string name="profile_delete_choose">プロファイルを削除</string>
     <string name="profile_delete_choose_title">どのプロファイルを削除しますか？</string>
     <string name="profile_created">新しいプロファイル「<xliff:g id="profile">%1$s</xliff:g>」を作成しました。ボタンの変更はこのプロファイルに保存されます。</string>
     <string name="profile_forked">標準の割り当てはそのままで、変更は新しいプロファイル「<xliff:g id="profile">%1$s</xliff:g>」に保存されます。</string>
@@ -153,8 +153,8 @@
     <string name="confirm_keep">保持</string>
     <string name="confirm_undo">元に戻す</string>
 
-    <string name="profile_import">プロファイルをインポート…</string>
-    <string name="profile_export">名前付きプロファイルをエクスポート…</string>
+    <string name="profile_import">プロファイルをインポート</string>
+    <string name="profile_export">名前付きプロファイルをエクスポート</string>
     <string name="profile_imported">プロファイルをインポートしました。使用するものを選択してください。Fn と復旧の設定はこのコンソールに残ります。</string>
     <string name="profile_exported">名前付きプロファイルをエクスポートしました。Fn と復旧の設定はコンソールの設定のため、含まれていません。</string>
     <string name="profile_document_failed">プロファイルを保存または読み込めませんでした。ファイル、対応ボタン、安全なメニュー操作、20 個までのプロファイル制限を確認してください。</string>

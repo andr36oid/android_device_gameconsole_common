@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_leave_title">%1$s を終了</string>
+    <string name="native_leave_power_off">電源を切る</string>
+    <string name="native_leave_countdown">Android の起動まで %1$d</string>
+    <string name="native_leave_controls">上下で選択    (A) で決定</string>
+</resources>

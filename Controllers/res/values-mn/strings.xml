@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="controllers_title">Удирдлага</string>
+    <string name="controllers_summary">Товч оноох, стик, хулгана, удирдлагууд</string>
+    <string name="console_title">Энэ консол</string>
+    <string name="more_title">Бусад удирдлага</string>
+    <string name="external_title">Гадаад удирдлага</string>
+    <string name="external_none">Холбогдоогүй</string>
+    <string name="connected_title">Холбогдсон удирдлага</string>
+    <string name="connected_none">Зөвхөн суурилуулсан товч ажиллана. Удирдлагаа OTG портод (хэрэгтэй бол адаптераар) залгах эсвэл Bluetooth-ээр хослуулна уу.</string>
+    <string name="bus_builtin">Суурилуулсан</string>
+    <string name="bus_usb">USB</string>
+    <string name="bus_bluetooth">Bluetooth</string>
+    <string name="bus_other">Гадаад</string>
+    <string name="battery_percent">Батерей %1$d %%</string>
+    <string name="battery_level">Батерей %1$s</string>
+    <string name="battery_charging">цэнэглэж байна</string>
+    <string name="battery_none">Батерейн мэдээлэл алга</string>
+    <string name="player_builtin_1">RetroArch-ын тоглогч 1</string>
+    <string name="player_builtin_2">RetroArch-ын тоглогч 2</string>
+    <string name="player_external_2">RetroArch-ын тоглогч 2-оос цааш</string>
+    <string name="player_external_1">Эхэлж дарвал RetroArch-ын тоглогч 1</string>
+    <string name="summary_separator">" · "</string>
+    <string name="player1_title">RetroArch дахь тоглогч 1</string>
+    <string name="bluetooth_title">Bluetooth</string>
+    <string name="pair_title">Bluetooth удирдлага хослуулах</string>
+    <string name="pair_summary">Хослуулах горимтой удирдлага хайх</string>
+    <string name="bluetooth_off">Bluetooth асаах</string>
+    <string name="bluetooth_off_summary">Bluetooth унтраалттай</string>
+    <string name="bluetooth_turning_on">Bluetooth асааж байна</string>
+    <string name="bluetooth_missing">Bluetooth байхгүй</string>
+    <string name="bluetooth_missing_summary">Энэ консол Bluetooth-гүй. Утасгүй удирдлага ашиглах бол USB Bluetooth адаптерыг OTG портод залгана уу. USB удирдлага бас ашиглаж болно.</string>
+    <string name="paired_connected">Хосолсон, холбогдсон</string>
+    <string name="paired_not_connected">Хосолсон ч холбогдоогүй. Удирдлагаа асаах эсвэл A-г дарна уу.</string>
+    <string name="paired_dialog_connect">Холбох</string>
+    <string name="paired_dialog_forget">Мартах</string>
+    <string name="paired_forget_title">%1$s-г мартах уу?</string>
+    <string name="paired_forget_message">Дахин ашиглахдаа дахин хослуулна.</string>
+    <string name="pair_how_title">Удирдлагаа хослуулах горимд оруулна уу</string>
+    <string name="pair_how">Xbox: Xbox товч хурдан анивчих хүртэл дээрх жижиг хослуулах товчийг дарна уу.\nPlayStation 4 эсвэл 5: гэрэл анивчих хүртэл Share (Create) ба PS-г дарна уу.\nSwitch Pro: USB портын хажуугийн жижиг товчийг удаан дарна уу.\n8BitDo: унтраалгаар эсвэл Start + товчоор горимоо сонгоод Pair-ийг 3 секунд дарна уу.</string>
+    <string name="pair_found_title">Олдсон удирдлага</string>
+    <string name="pair_searching">Хайж байна</string>
+    <string name="pair_search_again">Дахин хайх</string>
+    <string name="pair_search_again_summary">Өөр төхөөрөмж олдсонгүй. Дахиж хайхын тулд A дарна уу.</string>
+    <string name="pair_show_all">Бүх Bluetooth төхөөрөмжийг харуулах</string>
+    <string name="pair_show_all_summary">Удирдлага гэж танилцуулаагүй төхөөрөмж ч гарна</string>
+    <string name="pair_device_summary">Хослуулах бол A дарна уу</string>
+    <string name="pair_pairing">Хослуулж байна. Асуулт гарвал «Хослуулах»-ыг сонгоно уу.</string>
+    <string name="pair_connecting">Хосоллоо. Холбож байна</string>
+    <string name="pair_connected">Холбогдлоо. Ашиглахад бэлэн.</string>
+    <string name="pair_failed">Хослуулж чадсангүй. Удирдлагаа дахин хослуулах горимд оруулаад A дарна уу.</string>
+    <string name="pair_no_name">Нэргүй төхөөрөмж (%1$s)</string>
+    <string name="rumble_title">Чичиргээ</string>
+    <string name="rumble_strength_title">Чичиргээний хүч</string>
+    <string name="rumble_test_summary">Консол энэ хүчээр түр чичирнэ</string>
+    <string name="rumble_help">Чичиргээ дэмждэг тоглоомд үйлчилнэ. Зарим эмуляторт өөрийнх нь тохиргооноос бас асаана. Жишээ нь PlayStation тоглоомын DualShock, N64-ийн Rumble Pak. Мотор хэт хүчтэй эсвэл тачигнаж байвал энд багасгана уу.</string>
+    <string-array name="player1_entries">
+        <item>Суурилуулсан товч</item>
+        <item>Гадаад удирдлага</item>
+    </string-array>
+    <string name="player1_later">RetroArch-ыг дараа нээхэд өөрчлөлт хэрэгжинэ. Нээлттэй бол эхлээд гарна уу (Select + Start-ыг хоёр удаа дарна).</string>
+    <string-array name="rumble_strength_entries">
+        <item>Унтраалттай</item>
+        <item>Зөөлөн</item>
+        <item>Дунд</item>
+        <item>Хүчтэй</item>
+        <item>Дээд хүч</item>
+    </string-array>
+    <string name="rumble_test_title">Турших</string>
+</resources>

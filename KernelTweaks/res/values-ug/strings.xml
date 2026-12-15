@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="kt_title">Kernel Tweaks تەڭشىكى</string>
+    <string name="kt_summary">قاتتىق دېتال مەسىلىسىنى ئىزدەيدىغان تۆۋەن قاتلام تەڭشەكلىرى</string>
+    <string name="kt_intro">قاتتىق دېتال مەسىلىسىنى ئىزدەيدىغان تۆۋەن قاتلام تەڭشەكلىرى، ئاساسەن كۆچۈرۈلمە ئۈسكۈنىلەرگە. ئۆزگەرتىشلەر دەرھال كۈچكە ئىگە ۋە قايتا قوزغىتىلسىمۇ قالىدۇ. بۇلار ئوچۇق چاغدا ئۈسكۈنە ئۇدا ئىككى قېتىم قوزغالمىسا، بۇ تەڭشەكلەر ئۆزلۈكىدىن تاقىلىدۇ.</string>
+    <string name="kt_use">خاس تەڭشەكلەرنى ئىشلەت</string>
+    <string name="kt_use_none">ھېچنېمە ئۆزگەرمىگەن، ھەممىسى كۆڭۈلدىكىدە</string>
+    <plurals name="kt_use_count">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> تەڭشەك ئۆزگەرگەن</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> تەڭشەك ئۆزگەرگەن</item>
+    </plurals>
+    <string name="kt_use_off">تاقاق، ھەممىسى كۆڭۈلدىكى قىممەتتە ئىشلەيدۇ. قايتا ئاچقاندا ئىشلىتىش ئۈچۈن تاللانمىلىرىڭىز ساقلىنىدۇ.</string>
+    <string name="kt_paused_crash">ئۈسكۈنە ئۇدا ئىككى قېتىم قوزغىلىپ بولالمىغاچقا تاقالدى. سەۋەبى بىرەر خاس تەڭشەك بولۇشى مۇمكىن. قايتا سىناش ئۈچۈن ئېچىڭ.</string>
+    <string name="kt_show_docs">چۈشەندۈرۈشنى كۆرسەت</string>
+    <string name="kt_show_docs_summary">ھەر تەڭشەكنىڭ نېمە قىلىدىغانلىقى ۋە نېمىشقا ئۆزگەرتىدىغانلىقىڭىز تىزىملىكتە كۆرۈنىدۇ</string>
+    <string name="kt_reset">ھەممىنى ئەسلىگە قايتۇر</string>
+    <string name="kt_reset_summary">بۇ ئۈسكۈنىنىڭ كۆڭۈلدىكى قىممىتىگە قايتۇر</string>
+    <string name="kt_reset_confirm">ھەر يادرو تەڭشىكىنى كۆڭۈلدىكىگە قايتۇرامدۇق؟</string>
+    <string name="kt_profile_export">سەپلىمىنى چىقار</string>
+    <string name="kt_profile_export_summary">PC دا ھەمبەھرىلەش ئۈچۈن تاللانمىلىرىڭىزنى BOOT، EASYROMS ياكى ئىچكى Download غا ساقلاڭ</string>
+    <string name="kt_profile_import">سەپلىمە ئەكىر</string>
+    <string name="kt_profile_import_summary">BOOT، EASYROMS ياكى ئىچكى Download دىكى andr36oid-ktprofiles قىسقۇچىدىن ھۆججەت ياكى سىستېما بىلەن كەلگەن تەۋسىيەنى تاللاڭ</string>
+    <string name="kt_profile_readme">andr36oid Kernel Tweaks سەپلىمىسى: پەقەت ساقلانغان تاللانمىلار ۋە ئۈسكۈنە كىملىكى، شەخسىي مەلۇمات يوق. «تەڭشەكلەر &gt; سىستېما &gt; Kernel Tweaks»تىن ئەكىرىڭ.</string>
+    <string name="kt_profile_saved">سەپلىمە <xliff:g id="path">%1$s</xliff:g> غا ساقلاندى</string>
+    <string name="kt_profile_error">سەپلىمىنى ئوقۇغىلى ياكى ساقلىغىلى بولمىدى. كارتا ياكى ئىچكى ساقلىغۇچنىڭ بارلىقىنى تەكشۈرۈپ، سەلدىن كېيىن قايتا سىناڭ.</string>
+    <string name="kt_profile_none">سەپلىمە تېپىلمىدى. .txt سەپلىمە ھۆججەتلىرىنى BOOT، EASYROMS ياكى ئىچكى Download دىكى andr36oid-ktprofiles قىسقۇچىغا قويۇڭ.</string>
+    <string name="kt_profile_skipped">ئوقۇغىلى بولمايدىغان، ئىناۋەتسىز، بەك چوڭ ياكى 100 ھۆججەت چېكىدىن ئاشقان <xliff:g id="count">%1$d</xliff:g> ھۆججەتتىن ئاتلاندى.</string>
+    <string name="kt_profile_recommended">بۇ ئۈسكۈنىگە تەۋسىيە: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="kt_profile_mismatch">بۇ سەپلىمە باشقا ئۈسكۈنە ياكى سىستېما نەشرىگە ياسالغان، ياكى كىملىكى تولۇق ئەمەس. قوللىنىشتىن بۇرۇن پەرقنى كۆرۈڭ (بۇ ئۈسكۈنە → سەپلىمە):</string>
+    <string name="kt_profile_model">ئۈسكۈنە مودېلى</string>
+    <string name="kt_profile_compatible">ئۈسكۈنە دەرىخىنىڭ ماسلىشىش كىملىكى</string>
+    <string name="kt_profile_boot">BOOT سەپلىمىسى</string>
+    <string name="kt_profile_version">andr36oid نەشرى</string>
+    <string name="kt_profile_panel">ئېكران تاختىسى</string>
+    <string name="kt_profile_change"><xliff:g id="title">%1$s</xliff:g>: <xliff:g id="current">%2$s</xliff:g> دىن <xliff:g id="new">%3$s</xliff:g> غا</string>
+    <string name="kt_profile_no_changes">ساقلانغان تاللانما ئۆزگەرمەيدۇ.</string>
+    <string name="kt_profile_unknown">نامەلۇم تەڭشەك ئاچقۇچلىرى ئاتلاندى: <xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="kt_profile_invalid">رۇخسەتلىك تاللانما سىرتىدىكى قىممەتلەر ئاتلاندى: <xliff:g id="keys">%1$s</xliff:g></string>
+    <string name="kt_profile_unavailable">بۇ ئۈسكۈنىدە يوق تەڭشەكلەر ئاتلاندى: <xliff:g id="titles">%1$s</xliff:g></string>
+    <string name="kt_profile_paused">خاس تەڭشەكلەر تاقاق. بۇ تاللانمىلار ساقلىنىدۇ، سىنايدىغان چاغدا «خاس تەڭشەكلەرنى ئىشلەت»نى ئېچىڭ.</string>
+    <string name="kt_profile_keep">بۇ سەپلىمىدە يوق تەڭشەكلەر ئۆز پېتى قالىدۇ. خەتەرلىك تەڭشەكلەرنى سەپلىمە بىلەن ياكى بىرمۇبىر ئۆزگەرتىشنىڭ خەتىرى ئوخشاش.</string>
+    <string name="kt_profile_apply">سەپلىمىنى قوللان</string>
+    <string name="kt_legend">چېكىتلەرنىڭ مەنىسى</string>
+    <string name="kt_level_safe">بىخەتەر: ھەر قانداق ئۈسكۈنىدە سىناشقا بولىدۇ</string>
+    <string name="kt_level_last_resort">ئاخىرقى چارە: باشقا ئۇسۇل كار قىلمىغاندا سىناڭ</string>
+    <string name="kt_level_risky">خەتەرلىك: بەزى ئىقتىدارلار توختىشى مۇمكىن، مەسئۇلىيەت ئۆزىڭىزگە</string>
+    <string name="kt_restart_title">ھازىر قايتا قوزغىتامدۇق؟</string>
+    <string name="kt_restart_message">بەزى ئۆزگەرتىشلەر قايتا قوزغاتقاندىلا كۈچكە ئىگە.</string>
+    <string name="kt_restart">قايتا قوزغات</string>
+    <string name="kt_restart_later">كېيىن</string>
+    <string name="kt_changed"><xliff:g id="value">%1$s</xliff:g> - ئۆزگەرتىلگەن، ئەسلى <xliff:g id="default">%2$s</xliff:g></string>
+    <string name="kt_unavailable">بۇ ئۈسكۈنىدە يوق</string>
+    <string name="kt_failed">تەڭشىگىلى بولمىدى، يەنىلا <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_once">پەقەت كېيىنكى قوزغىلىشقىچە</string>
+    <string name="kt_paused_value">ۋاقىتلىق توختىغان: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_after_restart">قايتا قوزغالغاندا <xliff:g id="next">%1$s</xliff:g>، ھازىر <xliff:g id="now">%2$s</xliff:g></string>
+    <string name="kt_default_mark"><xliff:g id="value">%1$s</xliff:g> (كۆڭۈلدىكى)</string>
+    <string name="kt_explain">چۈشەندۈرۈش</string>
+    <string name="kt_done">تامام</string>
+    <string name="kt_doc_what">نېمە قىلىدۇ؟</string>
+    <string name="kt_doc_why">نېمىشقا ئۆزگەرتىمىز؟</string>
+    <string name="kt_doc_default">بۇ ئۈسكۈنىنىڭ كۆڭۈلدىكىسى: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_doc_file">يادرو ھۆججىتى: <xliff:g id="path">%1$s</xliff:g></string>
+    <string name="kt_doc_property">سىستېما تەڭشىكى: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="kt_doc_boot_option">قوزغىلىش تاللانمىسى: <xliff:g id="option">%1$s</xliff:g> (قايتا قوزغاتقاندا كۈچكە ئىگە)</string>
+    <string name="kt_working">قوللىنىۋاتىدۇ</string>
+    <string name="kt_on">ئوچۇق</string>
+    <string name="kt_off">تاقاق</string>
+    <string name="kt_unit_ms">⁦<xliff:g id="n">%1$s</xliff:g> ms⁩</string>
+    <string name="kt_unit_s"><xliff:g id="n">%1$s</xliff:g> سېكۇنت</string>
+    <string name="kt_unit_kb">⁦<xliff:g id="n">%1$s</xliff:g> KB⁩</string>
+    <string name="kt_unit_mb">⁦<xliff:g id="n">%1$s</xliff:g> MB⁩</string>
+    <string name="kt_unit_c">⁦<xliff:g id="n">%1$s</xliff:g> °C⁩</string>
+    <string name="kt_unit_percent">⁦<xliff:g id="n">%1$s</xliff:g>%%⁩</string>
+    <string name="kt_unit_cores"><xliff:g id="n">%1$s</xliff:g> يادرو</string>
+    <string name="kt_one_core">1 يادرو</string>
+    <string name="kt_cat_sleep">ئۇيقۇ</string>
+    <string name="kt_cat_cpu">بىر تەرەپ قىلغۇچ ۋە ئىسسىقلىق</string>
+    <string name="kt_cat_memory">ئەسلەك</string>
+    <string name="kt_cat_storage">SD كارتىلار</string>
+    <string name="kt_cat_input">كونترول ۋە ئاۋاز</string>
+    <string name="kt_cat_power">توكدان ۋە توك قاچىلاش</string>
+    <string name="kt_cat_debug">كاشىلا ۋە خاتىرە</string>
+    <string name="kt_cat_boot">قوزغىلىشتا (قايتا قوزغىتىش كېرەك)</string>
+    <string name="kt_link_deep_sleep">چوڭقۇر ئۇيقۇ باسقۇچلىرى</string>
+    <string name="kt_link_deep_sleep_summary">ئۆزەكنىڭ ئۇيقۇدا نېمىنى تاقايدىغانلىقى ۋە بىكار يادرولارنىڭ توكىنى ئۈزۈش</string>
+    <string name="kt_link_performance">سۈرئەت ۋە توك بېسىمىنى تۆۋەنلىتىش</string>
+    <string name="kt_link_performance_summary">CPU، گىرافىك ۋە ئەسلەك سۈرئىتى «ئىقتىدار» بېتىدە</string>
+    <string name="kt_sleep_type">ئۇيقۇ تۈرى</string>
+    <string name="kt_sleep_type_deep">چوڭقۇر ئۇيقۇ</string>
+    <string name="kt_sleep_type_s2idle">يېنىك ئۇيقۇ</string>
+    <string name="kt_sleep_type_what">چوڭقۇر ئۇيقۇدا پۈتۈن ئۆزەك مۇقىم دېتالغا تاپشۇرۇلىدۇ، ئۇ ھەممە نەرسىنى دېگۈدەك تاقايدۇ. يېنىك ئۇيقۇدا ئەپلەر توڭلىتىلىپ، يادرولار بىكار تۇرىدۇ. مۇقىم دېتال قاتناشمايدۇ، يادرو تاقالمايدۇ.</string>
+    <string name="kt_sleep_type_why">ئۈسكۈنىڭىز ئۇيقۇدا قېتىپ قالسا ياكى قايتا قوزغالسا، يېنىك ئۇيقۇنى سىناڭ. ئۇ بۇ ئۈسكۈنىلەر قېتىپ قالىدىغان باسقۇچتىن ئاتلايدۇ. توكدان تېخىمۇ تېز تۈگەيدۇ، شۇڭا بۇ مەسىلىنى تېپىشقا ماس كېلىدۇ.</string>
+    <string name="kt_sleep_test">ئۇيقۇ سىناق ھالىتى</string>
+    <string name="kt_sleep_test_none">تاقاق، ئادەتتىكىدەك ئۇخلا</string>
+    <string name="kt_sleep_test_freezer">ئەپلەر توڭلىتىلغاندىن كېيىن توختا</string>
+    <string name="kt_sleep_test_devices">قوزغاتقۇچلار توختىتىلغاندىن كېيىن توختا</string>
+    <string name="kt_sleep_test_platform">مۇقىم دېتالدىن بۇرۇن توختا</string>
+    <string name="kt_sleep_test_processors">يادرولار تاقالغاندىن كېيىن توختا</string>
+    <string name="kt_sleep_test_core">ئۇخلاش ئالدىدا توختا</string>
+    <string name="kt_sleep_test_what">ئۇخلاش باسقۇچلىرىنى ئىجرا قىلىدۇ، سىز تاللىغان باسقۇچتا توختاپ 5 سېكۇنت كۈتۈپ ئويغىنىدۇ. بۇ ئوچۇق چاغدا ئۈسكۈنە ئەمەلىيەتتە ئۇخلىمايدۇ.</string>
+    <string name="kt_sleep_test_why">ئۇيقۇنىڭ قەيەردە بۇزۇلغانلىقىنى تېپىشقا ياردەم بېرىدۇ. \"يادرولار تاقالغاندىن كېيىن توختا\" قېتىپ قالسا مەسىلە مۇقىم دېتالدىن بۇرۇن. \"ئۇخلاش ئالدىدا توختا\"غىچە ھەممىسى ئىشلىسە، مەسىلە مۇقىم دېتال ياكى قاتتىق دېتالدا. ئۈسكۈنە قايتا قوزغالغاندا ئەسلىگە قايتىدۇ، بۇ ھالەتتە قېلىپ قالمايدۇ.</string>
+    <string name="kt_dc_det">توكلىغۇچنى بايقاش</string>
+    <string name="kt_dc_det_auto">بۇ ئۈسكۈنىنىڭ كۆڭۈلدىكىسى</string>
+    <string name="kt_dc_det_pin">پەقەت توكلىغۇچ پۇتى</string>
+    <string name="kt_dc_det_power">پۇت ۋە توك ئۆزىكى</string>
+    <string name="kt_dc_det_what">ئۈسكۈنىنىڭ توكلىغۇچ چېتىلغانلىقىنى بايقاش ئۇسۇلى. كۆپىنچىسىدە بۇنى بىلدۈرىدىغان پۇت بار. بەزى كۆچۈرۈلمىلەردە پۇت ھەمىشە \"چېتىلغان\" دەيدۇ، شۇڭا توك ئۆزىكىمۇ توكنى بايقىشى كېرەك.</string>
+    <string name="kt_dc_det_why">ئۈسكۈنە توكلىغۇچنى بايقىمىسا ياكى ھېچنېمە چېتىلمىغاندىمۇ \"توك قاچىلاۋاتىدۇ\" دېسە، باشقا تاللانمىنى سىناڭ. كۆڭۈلدىكى تەڭشەك ھەر ئۈسكۈنىگە ئايرىم تاللىنىدۇ.</string>
+    <string name="kt_input_nearest_step">توكلىغۇچ كىرىشى: ئەڭ يېقىن باسقۇچ</string>
+    <string name="kt_input_nearest_step_what">توك ئۆزىكى بىر نەچچە كىرىش ئېقىم چېكىنىلا قوبۇل قىلىدۇ (450، 850، 1500 mA ۋە باشقىلار). ئادەتتە ئۈسكۈنە تەلەپ قىممىتىنىڭ ئاستىدىكى باسقۇچنى تاللايدۇ، 800 mA بولسا 450 mA بولىدۇ. بۇنى ئاچسىڭىز ئەڭ يېقىن باسقۇچ، يەنى 800 mA غا 850 mA تاللىنىدۇ. كېيىنكى قېتىم توكلىغۇچ چاتقاندا كۈچكە ئىگە.</string>
+    <string name="kt_input_nearest_step_why">ياخشى توكلىغۇچتىمۇ توك بەك ئاستا قاچىلانسا ياكى ھېچ قاچىلانمىسا سىناڭ. تاقاقتا ئۈسكۈنە بۇرۇنقىدەك توك قاچىلايدۇ.</string>
+    <string name="kt_sleep_console">ئۇيقۇدىكى يادرو خاتىرىسى</string>
+    <string name="kt_sleep_console_y">ئۇيقۇدا توختايدۇ</string>
+    <string name="kt_sleep_console_n">داۋاملىق يېزىلىدۇ</string>
+    <string name="kt_sleep_console_what">ئادەتتە قوزغاتقۇچلار ئۇخلىغان ھامان يادرو خاتىرە يېزىشنى توختىتىدۇ. بۇ خاتىرىنى ئاخىرقى باسقۇچقىچە يازدۇرىدۇ.</string>
+    <string name="kt_sleep_console_why">ئۈسكۈنە ئۇيقۇدا قېتىپ قالسا، دوكلاتتا پەقەت قېتىشتىن بۇرۇنقى خاتىرە بار. داۋاملىق يېزىش ئاخىرقى باسقۇچلاردىن كۆپرەكنى كۆرسىتىدۇ. ئۇيقۇغا كىرىش سەل ئاستىلايدۇ.</string>
+    <string name="kt_sleep_log_times">ھەر ئۇيقۇ باسقۇچىنىڭ ۋاقتى</string>
+    <string name="kt_sleep_log_times_what">ھەر قوزغاتقۇچنىڭ ئۇخلاش ۋە ئويغىنىشىغا، كەتكەن ۋاقىت بىلەن بىر قۇر خاتىرە يازىدۇ.</string>
+    <string name="kt_sleep_log_times_why">قېتىشتىن بۇرۇنقى ئاخىرقى قوزغاتقۇچنى ياكى قايسى قوزغاتقۇچ ئويغىنىشنى ئاستىلىتىدىغانلىقىنى كۆرسىتىدۇ. خاتىرە تېز توشىدۇ، تۈگەتكەندە تاقاڭ.</string>
+    <string name="kt_sleep_log_debug">ئۇيقۇ سازلاش ئۇچۇرلىرى</string>
+    <string name="kt_sleep_log_debug_what">يادرونىڭ ئۇيقۇ ھەققىدىكى قوشۇمچە ئۇچۇرىنى خاتىرىلەيدۇ: قايسى ئويغىتىش مەنبەسى ئاكتىپ، ئۇخلاشقا ئۇرۇنۇش نېمىشقا توختىدى ۋە باشقىلار.</string>
+    <string name="kt_sleep_log_debug_why">ئۈسكۈنە پۈتۈنلەي ئۇخلىمىغاندا ياكى دەرھال قايتا ئويغانغاندا ئىشلىتىڭ.</string>
+    <string name="kt_cores">ئىشلىتىلىۋاتقان يادرولار</string>
+    <string name="kt_cores_what">بىر تەرەپ قىلغۇچ يادرولىرىنى تاقايدۇ. بىرىنچى يادرو ھەمىشە ئوچۇق.</string>
+    <string name="kt_cores_why">بەزى كۆچۈرۈلمىلەردە ئاندا-ساندا قېتىپ قالىدىغان يادرو بار. يادرو ئازايتقاندا ئۈسكۈنە مۇقىملاشسا، سەۋەبى شۇ. ئۇخلاشتىن بۇرۇن تاقايدىغان يادرومۇ ئازىيىدۇ، ئۇيقۇدا قېتىشنى سىناشقا ياردەم بېرىدۇ. ئويۇنلار ئاستىلايدۇ.</string>
+    <string name="kt_heat_limit">ئىسسىقلىق چېكى</string>
+    <string name="kt_heat_limit_what">ئۆزەكنى سوۋۇتۇش ئۈچۈن بىر تەرەپ قىلغۇچ ئاستىلاشقا باشلايدىغان تېمپېراتۇرا.</string>
+    <string name="kt_heat_limit_why">بۇ ئۈسكۈنىلەردە سوۋۇتقۇچ يوق، ئۆزەك يالىڭاچ. ئېغىر ئويۇنلار چېككە تېز يېتىپ ئۈزۈلۈپ ماڭىدۇ. سوۋۇتقۇچ ياكى ئىسسىقلىق ئۆتكۈزگۈچ ياپراقچە ئورنىتىش ئەڭ پايدىلىق. چەكنى ئۆستۈرسىڭىز، ئۈسكۈنە قىزىيدۇ، ئاستىلاش ئازىيىدۇ. تۆۋەنلەتسىڭىز قېپى سالقىنراق تۇرىدۇ. 90 °C دىن يۇقىرى تېمپېراتۇرا ئۇزاق مۇددەتتە ئۆزەككە ياخشى ئەمەس.</string>
+    <string name="kt_boost_buttons">كۇنۇپكا باسقاندا تېزلەت</string>
+    <string name="kt_boost_buttons_what">ھەر كۇنۇپكا بېسىلغاندىن كېيىن بىر تەرەپ قىلغۇچنى بىر دەم ئەڭ يۇقىرى چاستوتىدا ئىجرا قىلىدۇ، ئاندىن ئاستىلىتىدۇ.</string>
+    <string name="kt_boost_buttons_why">بىر تەرەپ قىلغۇچ بىكار چاستوتىدىن ئۆسۈشنى كۈتمەيدۇ، شۇڭا تىزىملىكلەر سەل تېز ئىنكاس قايتۇرىدۇ. سېلىشتۇرۇش ياكى ئازراق توك تېجەش ئۈچۈن تاقاپ كۆرۈڭ.</string>
+    <string name="kt_boost_length">تېزلىتىش ۋاقتى</string>
+    <string name="kt_boost_length_what">كۇنۇپكا بېسىلغاندىن كېيىن بىر تەرەپ قىلغۇچ ئەڭ يۇقىرى چاستوتىدا قانچىلىك تۇرىدۇ.</string>
+    <string name="kt_boost_length_why">ئۇزۇن بولسا ئۇزۇن تىزىملىك سىلىقراق سىيرىلىدۇ، قىسقا بولسا ئازراق توك تېجىلىدۇ.</string>
+    <string name="kt_boost_ms_250">0.25 سېكۇنت</string>
+    <string name="kt_boost_ms_500">0.5 سېكۇنت</string>
+    <string name="kt_boost_ms_1000">1 سېكۇنت</string>
+    <string name="kt_boost_ms_2000">2 سېكۇنت</string>
+    <string name="kt_boost_launch">ئەپ قوزغالغاندا تېزلەت</string>
+    <string name="kt_boost_launch_what">ئەپ ياكى ئويۇن قوزغالغاندا بىر تەرەپ قىلغۇچنى 5 سېكۇنتقىچە ئەڭ يۇقىرى چاستوتىدا ئىجرا قىلىدۇ.</string>
+    <string name="kt_boost_launch_why">ئەپلەر سەل تېز ئېچىلىدۇ. سېلىشتۇرۇش ئۈچۈن تاقاپ كۆرۈڭ.</string>
+    <string name="kt_ui_vulkan">كۆرۈنمە يۈزنى Vulkan بىلەن سىز</string>
+    <string name="kt_ui_vulkan_what">تىزىملىك، ھالەت بالدىقى ۋە ئەپ ئېكرانلىرى OpenGL نىڭ ئورنىغا Vulkan بىلەن سىزىلىدۇ. ئويۇن ۋە تەقلىدلىگۈچ ئۆزى تاللايدۇ، بۇ تەڭشەك ئۇلارغا تەسىر قىلمايدۇ.</string>
+    <string name="kt_ui_vulkan_why">سىيرىش ۋە ھەرىكەت سىلىقراق بولۇشى مۇمكىن. كۆپرەك ئەسلەك كېتىدۇ، شۇڭا ئەسلىكى ئاز ئۈسكۈنىدە ئارقا ئەپلەر بالدۇرراق تاقىلىشى مۇمكىن. كۆرۈنمە يۈز لىپىلدىسا ياكى ئەپلەر كۆپ تاقالسا، بۇنى تاقاڭ.</string>
+    <string name="kt_ui_vulkan_confirm">سىستېما كۆرۈنمە يۈزى ھازىر قايتا قوزغىلىدۇ. ئېكران بىر دەم قارا بولۇپ قايتىدۇ. ئوچۇق ئەپلەر قايتا قوزغالغۇچە كونا سىزىش ئۇسۇلىنى ئىشلىتىدۇ. ئۈسكۈنە قايتا قوزغالسا ھەممىسى يېڭىسىنى ئىشلىتىدۇ.\n\nVulkan بىلەن سىزىش كۆپرەك ئەسلەك سەرپ قىلىدۇ.</string>
+    <string name="kt_app_compile">توك قاچىلىغاندا ئەپلەرنى تېزلەت</string>
+    <string name="kt_app_compile_what">ئۈسكۈنە توك قاچىلاپ بىكار تۇرغاندا، ئىشلىتىدىغان ئەپلىرىڭىزنى تېز ئېچىلىشقا تەييارلايدۇ. كۈنىگە تەخمىنەن بىر قېتىم، بىر نەچچە مىنۇت كېتىدۇ.</string>
+    <string name="kt_app_compile_why">ئەپلەر ئۈچتىن بىرگىچە تېزرەك ئېچىلىدۇ. توك قاچىلىغاندا ئۈسكۈنە ئالدىراش بولۇپ قالسا ياكى قىزىسا، بۇنى تاقاڭ.</string>
+    <string name="kt_boot_boost">قوزغىلىشتا تولۇق چاستوتا</string>
+    <string name="kt_boot_boost_what">Android قوزغىلىپ بولغۇچە بىر تەرەپ قىلغۇچنى ئەڭ يۇقىرى چاستوتىدا ئىجرا قىلىدۇ.</string>
+    <string name="kt_boot_boost_why">ئۈسكۈنە تېزرەك قوزغىلىدۇ. بەك قىزىسا ياكى قوزغىلىشتا قايتا قوزغىلىپ كەتسە، بۇنى تاقاڭ.</string>
+    <string name="kt_perf_metrics_off">ئىقتىدار ئۆلچەملىرىنى يىغما</string>
+    <string name="kt_perf_metrics_off_what">ئىقتىدار كۆرسەتكۈچى ۋە توك تىزىملىكىدىكى گىرافىكنى تاقايدۇ. رامكا نىسبىتى، CPU، تېمپېراتۇرا، توكدان، ئەسلەك ۋە SD كارتا سانلىرىنى ئارقا سۇپىدا ئوقۇشنى توختىتىدۇ.</string>
+    <string name="kt_perf_metrics_off_why">ئۆلچەشكە كېتىدىغان ئازراق بىر تەرەپ قىلغۇچ ۋاقتىنى تېجەپ، ئېغىر ئويۇندىن يەنە بىر نەچچە رامكا چىقىرىشقا ياردەم بېرىدۇ. بۇنداقتا ئويۇننىڭ ئىقتىدار سانلىرى كۆرۈنمەيدۇ.</string>
+    <string name="kt_swappiness">پىرىسلانغان ئەسلەك ئىشلىتىش</string>
+    <string name="kt_swappiness_what">RAM بوشىتىش ئۈچۈن Android نىڭ بىكار ئەپلەرنى پىرىسلانغان ئەسلەككە (zram) قانچىلىك يۆتكەيدىغانلىقى.</string>
+    <string name="kt_swappiness_why">يۇقىرى بولسا ئارقا سۇپىدا كۆپرەك ئەپ ئوچۇق قالىدۇ، ئازراق بىر تەرەپ قىلغۇچ ۋاقتى كېتىدۇ. تۆۋەن بولسا ئويۇننىڭ ئىنكاسى تېزرەك، ئەپلەر بالدۇرراق تاقىلىدۇ. 1 GB لىق ئۈسكۈنىدە كۆڭۈلدىكىسى ئادەتتە ئەڭ ياخشى.</string>
+    <string name="kt_zram_size">پىرىسلانغان ئەسلەك سىغىمى</string>
+    <string name="kt_zram_size_what">پىرىسلانغان ئەسلەك (zram) RAM نىڭ قانچىلىك قىسمىنى ئىگىلەيدۇ ياكى پۈتۈنلەي تاقىلىدۇ.</string>
+    <string name="kt_zram_size_why">كۆپ بولسا ئارقا سۇپىدا كۆپرەك ئەپ ئوچۇق قالىدۇ، تەخمىنەن ئەسلى سىغىمىنىڭ ئۈچتىن بىرىگە پىرىسلىنىدۇ. ئاز ياكى تاقاق بولسا RAM ئويۇنلارغا قالىدۇ، ئەپلەر بالدۇرراق تاقىلىدۇ. ئۆزگەرتكەندە پىرىسلانغان ئەسلەكنى بوشىتىشقا بىر نەچچە سېكۇنت كېتىدۇ.</string>
+    <string name="kt_zram_off">تاقاق</string>
+    <string name="kt_zram_25" formatted="false">RAM نىڭ 25% ى</string>
+    <string name="kt_zram_50" formatted="false">RAM نىڭ 50% ى</string>
+    <string name="kt_zram_75" formatted="false">RAM نىڭ 75% ى</string>
+    <string name="kt_zram_100" formatted="false">RAM نىڭ 100% ى</string>
+    <string name="kt_zram_algorithm">ئەسلەك پىرىسلاش ئۇسۇلى</string>
+    <string name="kt_zram_algorithm_what">پىرىسلانغان ئەسلەك ئىچىدىكى مەلۇماتنى قانداق پىرىسلايدۇ.</string>
+    <string name="kt_zram_algorithm_why">LZ4 ئەڭ تېز، ئادەتتىكى تاللاش. LZO سەل كۆپرەك پىرىسلايدۇ. Deflate قا ئەڭ كۆپ ئەپ سىغىدۇ، ئەمما ھەر ئەپ ئالماشقاندا بىر تەرەپ قىلغۇچ ۋاقتى كېتىدۇ.</string>
+    <string name="kt_zram_lz4">LZ4 (ئەڭ تېز)</string>
+    <string name="kt_zram_lzo">LZO (كىچىكرەك)</string>
+    <string name="kt_zram_deflate">Deflate (ئەڭ كىچىك)</string>
+    <string name="kt_cache_pressure">ھۆججەت غەملىكىنى تازىلاش</string>
+    <string name="kt_cache_pressure_what">يادرو يېقىندا كۆرگەن ھۆججەت ۋە قىسقۇچلارنى قانچىلىك تېز ئۇنتۇيدۇ.</string>
+    <string name="kt_cache_pressure_why">تۆۋەن بولسا چوڭ ROM قىسقۇچىنى ئىككىنچى قېتىم تېزرەك كۆرىسىز. يۇقىرى بولسا ئويۇنلارغا بالدۇرراق ئەسلەك بوشايدۇ.</string>
+    <string name="kt_page_cluster">پىرىسلانغان ئەسلەكنى ئالدىن ئوقۇش</string>
+    <string name="kt_page_cluster_what">يادرو پىرىسلانغان ئەسلەكتىن بىر قېتىمدا قانچە بەت قايتۇرۇپ ئوقۇيدۇ: 1، 2 ياكى 8.</string>
+    <string name="kt_page_cluster_why">پىرىسلانغان ئەسلەككە ئادەتتە 1 بەت تاللىنىدۇ، ئەپ ئالماشقاندا قىسقا قېتىشنى ئازايتىدۇ. كۆپرەك بەت پەقەت ھەقىقىي swap ھۆججىتىگە پايدىلىق، بۇ ئۈسكۈنىلەردە ئۇ يوق.</string>
+    <string name="kt_pages_1">1 بەت</string>
+    <string name="kt_pages_2">2 بەت</string>
+    <string name="kt_pages_8">8 بەت</string>
+    <string name="kt_sd1_scheduler">سىستېما كارتىسى: تەلەپ تەرتىپى</string>
+    <string name="kt_sd2_scheduler">ئىككىنچى كارتا: تەلەپ تەرتىپى</string>
+    <string name="kt_scheduler_deadline">رەتلەنگەن (mq-deadline)</string>
+    <string name="kt_scheduler_none">كەلگەن تەرتىپتە (none)</string>
+    <string name="kt_scheduler_what">يادرو ئوقۇش ۋە يېزىش تەلىپىنى كارتىغا يوللاشتىن بۇرۇن رەتلەپ توپلامدۇ ياكى كەلگەن تەرتىپتە يوللامدۇ.</string>
+    <string name="kt_scheduler_why">چوڭ ھۆججەت كۆچۈرۈلگەندە «رەتلەنگەن» سىستېمىنى سىلىق تۇتىدۇ. \"كەلگەن تەرتىپتە\"نىڭ سەرپىياتى ئاز، ياخشى كارتىدا تېزرەك بولۇشى مۇمكىن. ئەرزان ياكى ساختا كارتىدا «رەتلەنگەن» ئادەتتە ئىشەنچلىكرەك.</string>
+    <string name="kt_sd1_readahead">سىستېما كارتىسى: ئالدىن ئوقۇش</string>
+    <string name="kt_sd2_readahead">ئىككىنچى كارتا: ئالدىن ئوقۇش</string>
+    <string name="kt_readahead_what">ئەپ ھۆججەتنى باشتىن ئاخىرىغىچە ئوقۇغاندا، يادرو بىر قېتىمدا قانچىلىك ئارتۇق ئوقۇيدۇ.</string>
+    <string name="kt_readahead_why">ئالدىن كۆپرەك ئوقۇسا، چوڭ ROM ۋە ISO لار بولۇپمۇ ئاستا كارتىدىن تېزرەك يۈكلىنىدۇ. بەك كۆپ بولسا ئەسلەك ئىسراپ بولىدۇ، ھۆججەتنىڭ ئوخشىمىغان جايلىرىنى ئوقۇيدىغان ئويۇن ئاستىلىشى مۇمكىن. كارتا ئالماشسا، كېيىنكى قوزغىلىشتا بۇ تەڭشەك قايتا قوللىنىلىدۇ.</string>
+    <string name="kt_stick_invert">تاياقچە ئوقىنى تەتۈر قىل</string>
+    <string name="kt_stick_normal">ئادەتتىكى</string>
+    <string name="kt_stick_flipped">تەتۈر: <xliff:g id="axes">%1$s</xliff:g></string>
+    <string name="kt_axis_x">سول تاياقچە سول/ئوڭ</string>
+    <string name="kt_axis_y">سول تاياقچە ئۈستى/ئاستى</string>
+    <string name="kt_axis_rx">ئوڭ تاياقچە سول/ئوڭ</string>
+    <string name="kt_axis_ry">ئوڭ تاياقچە ئۈستى/ئاستى</string>
+    <string name="kt_stick_invert_what">ئۈسكۈنىنىڭ ئېكران ھۆججىتىدىكى تەڭشەككە قوشۇپ، تاياقچە يۆنىلىشىنى تەتۈر قىلىدۇ.</string>
+    <string name="kt_stick_invert_why">بەزى كۆچۈرۈلمىدە تاياقچە تەتۈر ئۇلانغان، ئوڭغا ئىتتەرسىڭىز سولغا، ئۈستىگە ئىتتەرسىڭىز ئاستىغا ماڭىدۇ. تەتۈر يۆنىلىشنى بەلگىلەپ، كونتروللىغۇچ سىنىقىدا توغرا بولغانلىقىنى كۆرۈڭ.</string>
+    <string name="kt_stick_swap">تاياقچىلارنى ئالماشتۇر</string>
+    <string name="kt_stick_swap_off">ئادەتتىكى</string>
+    <string name="kt_stick_swap_on">ئالماشقان</string>
+    <string name="kt_stick_swap_what">سول تاياقچە ئوڭ، ئوڭ تاياقچە سول بولۇپ ئىشلەيدۇ. ئىچىگە بېسىشمۇ ئالماشقان (L3/R3).</string>
+    <string name="kt_stick_off">تاياقچىلارنى تاقا</string>
+    <string name="kt_stick_off_none">ئىككىلىسى ئوچۇق</string>
+    <string name="kt_stick_off_left">سول تاياقچە تاقاق</string>
+    <string name="kt_stick_off_right">ئوڭ تاياقچە تاقاق</string>
+    <string name="kt_stick_off_both">ئىككىلىسى تاقاق</string>
+    <string name="kt_stick_off_what">تاقالغان تاياقچە ھەمىشە ئوتتۇرىدا دەپ ئوقۇلىدۇ، ھېچنېمە يۆتكىمەيدۇ.</string>
+    <string name="kt_stick_off_why">بىرلا تاياقچىلىق ئۈسكۈنىدە يوق تاياقچە ئۆزى مىدىرلىغاندەك سىگنال بەرسە ئىشلىتىڭ. سول ۋە ئوڭ ئۈسكۈنىدىكى ئەمەلىي تاياقچىنى كۆرسىتىدۇ، يۇقىرىدا ئالماشتۇرغان بولسىڭىزمۇ.</string>
+    <string name="kt_stick_swap_why">تاياقچىسى تەتۈر كۆچۈرۈلمىلەرگە ياكى يەنە بىر تاياقچىدا ھەيدەشنى خالىسىڭىز. يۇقىرىدا تەتۈر قىلغان يۆنىلىش شۇ تاياقچىدا قالىدۇ.</string>
+    <string name="kt_stick_sens">تاياقچە سەزگۈرلۈكى</string>
+    <string name="kt_stick_sens_full">تولۇق</string>
+    <string name="kt_stick_sens_value">سول <xliff:g id="left">%1$s</xliff:g>، ئوڭ <xliff:g id="right">%2$s</xliff:g></string>
+    <string name="kt_stick_sens_left">سول تاياقچە: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_stick_sens_right">ئوڭ تاياقچە: <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="kt_stick_sens_left_title">سول تاياقچە</string>
+    <string name="kt_stick_sens_right_title">ئوڭ تاياقچە</string>
+    <string name="kt_stick_sens_what">ھەر تاياقچىنى گىرۋەككە ئىتتەرگەندە بېرىدىغان قىممەتنى ئايرىم تۆۋەنلىتىدۇ. 100% ئادەتتىكى قىممەت، تۆۋەن بولسا تولۇق ئىتتىرىشمۇ ئاز يۆتكەيدۇ.</string>
+    <string name="kt_stick_sens_why">تاياقچىلىرى تەڭ ئەمەس ياكى بەك سەزگۈر كۆچۈرۈلمىلەرگە. ئىككىلىسى ئوخشاش ھېس قىلىنسۇن دەپ بىر تەرەپنى پەسەيتىڭ ياكى نىشانلاشنى مۇقىملاشتۇرۇڭ. نەتىجىنى كونتروللىغۇچ سىنىقىدا كۆرۈڭ.</string>
+    <string name="kt_poll_interval">كۇنۇپكا تەكشۈرۈش ئارىلىقى</string>
+    <string name="kt_poll_interval_what">تاياقچىلارنى ئوقۇش ۋە كۇنۇپكىلارنى قايتا تەكشۈرۈش ئارىلىقى.</string>
+    <string name="kt_poll_interval_why">قىسقا بولسا تاياقچە ئىنكاسى سەل تېزرەك، توك سەل كۆپرەك كېتىدۇ. كۇنۇپكا بېسىش بەرىبىر دەرھال يېتىپ بارىدۇ. شاۋقۇنلۇق كۆچۈرۈلمىدە تاياقچە تىترىسە، ئۇزۇن ئارىلىق ياردەم قىلىدۇ.</string>
+    <string name="kt_max_volume">ئەڭ يۇقىرى ئاۋاز</string>
+    <string name="kt_max_volume_what">ئەڭ يۇقىرى ئاۋاز باسقۇچىنى تۆۋەنلىتىدۇ. ئاۋاز بالدىقىنىڭ ئۈستى يېڭى چەك بولىدۇ.</string>
+    <string name="kt_max_volume_why">بەزى كۆچۈرۈلمىنىڭ كۈچەيتكۈچى ياڭراتقۇنى بەك زورلايدۇ، يۇقىرى ئاۋاز شاقىرايدۇ ياكى غۇڭۇلدايدۇ. چەك تۆۋەن بولسا ئاۋاز پاكىز چىقىدۇ. كېيىنكى ئاۋاز ئۆزگىرىشىدە كۈچكە ئىگە.</string>
+    <string name="kt_max_volume_full">تولۇق ئاۋاز</string>
+    <string name="kt_max_volume_90" formatted="false">تولۇق ئاۋازنىڭ 90% ى</string>
+    <string name="kt_max_volume_80" formatted="false">تولۇق ئاۋازنىڭ 80% ى</string>
+    <string name="kt_max_volume_70" formatted="false">تولۇق ئاۋازنىڭ 70% ى</string>
+    <string name="kt_max_volume_60" formatted="false">تولۇق ئاۋازنىڭ 60% ى</string>
+    <string name="kt_max_volume_50" formatted="false">تولۇق ئاۋازنىڭ 50% ى</string>
+    <string name="kt_max_volume_40" formatted="false">تولۇق ئاۋازنىڭ 40% ى</string>
+    <string name="kt_max_volume_30" formatted="false">تولۇق ئاۋازنىڭ 30% ى</string>
+    <string name="kt_max_volume_20" formatted="false">تولۇق ئاۋازنىڭ 20% ى</string>
+    <string name="kt_max_volume_10" formatted="false">تولۇق ئاۋازنىڭ 10% ى</string>
+    <string name="kt_hp_det_flip">تىڭشىغۇچنى بايقاش</string>
+    <string name="kt_hp_det_normal">ئادەتتىكى</string>
+    <string name="kt_hp_det_flipped">تەتۈر</string>
+    <string name="kt_hp_det_flip_what">تىڭشىغۇچ ئېغىزىنىڭ ئۈزچات ھالىتىنى تەتۈر ئوقۇيدۇ.</string>
+    <string name="kt_hp_det_flip_why">بەزى كۆچۈرۈلمىدە ئېغىز تەتۈر ئۇلانغان: تىڭشىغۇچ چېتىلمىسىمۇ ياڭراتقۇ ئاۋاز چىقارمايدۇ ياكى ئاۋاز تىڭشىغۇچقا ئۆتمەيدۇ. سىزنىڭمۇ شۇنداق بولسا تەتۈر قىلىڭ. دەرھال قايتا تەكشۈرۈلىدۇ.</string>
+    <string name="kt_spk_hp_force">ياڭراتقۇ ۋە تىڭشىغۇچ ھەمىشە ئوچۇق</string>
+    <string name="kt_spk_hp_force_what">ئاۋاز ياڭراتقۇ ۋە تىڭشىغۇچتىن تەڭ چىقىدۇ.</string>
+    <string name="kt_spk_hp_force_why">تىڭشىغۇچ بايقاش ئىشلىمەيدىغان، «ئادەتتىكى» ۋە «تەتۈر»نىڭ ھېچقايسىسىدا ئىككى ئاۋاز چىقىرىش يولى ئىشلىمەيدىغان كۆچۈرۈلمىلەرگە. زاۋۇت مۇقىم دېتالىدەك ھەر ئىككىسىگە ئاۋاز بېرىدۇ. تىڭشىغۇچ چېتىلسا ئېغىزنىڭ ئۆز ئۈزچاتى ياڭراتقۇنى ئاۋازسىز قىلىدۇ.</string>
+    <string name="kt_log_level">يادرو خاتىرە تەپسىلاتى</string>
+    <string name="kt_log_level_3">پەقەت خاتالىقلار</string>
+    <string name="kt_log_level_4">ئاگاھلاندۇرۇشلار (ئادەتتىكى)</string>
+    <string name="kt_log_level_7">ئۇچۇر</string>
+    <string name="kt_log_level_8">ھەممىسى</string>
+    <string name="kt_log_level_what">يادرو كاشىلا ياكى قايتا قوزغىتىشتىن كېيىن قالىدىغان خاتىرىگە قانچىلىك يازىدۇ.</string>
+    <string name="kt_log_level_why">تەپسىلات كۆپ بولسا قېتىپ قېلىش سەۋەبىنى كۆرسىتىدىغان قۇر دوكلاتقا كىرىشى مۇمكىن. \"ھەممىسى\" بەك كۆپ يازىدۇ، ئۈسكۈنىنى سەل ئاستىلىتىشى مۇمكىن.</string>
+    <string name="kt_panic_restart">يادرو كاشىلىسىدىن كېيىن قايتا قوزغات</string>
+    <string name="kt_panic_never">قايتا قوزغاتما، كاشىلا ھالىتىدە قال</string>
+    <string name="kt_panic_restart_what">يادرو كاشىلىسىدىن كېيىن ئۈسكۈنە ئۆزى قايتا قوزغىلىشتىن بۇرۇن قانچىلىك كۈتىدۇ.</string>
+    <string name="kt_panic_restart_why">تېز قايتا قوزغاتسا ئويۇنغا تېز قايتىسىز، كاشىلا خاتىرىسى دوكلاتتا قالىدۇ. \"قايتا قوزغاتما\" ئۈسكۈنىنى شۇ ھالەتتە تۇتۇپ، كاشىلا بىلەن قېتىپ قېلىشنى پەرقلەندۈرۈشكە ياردەم بېرىدۇ. ئۆچۈرۈش ئۈچۈن Power نى بېسىپ تۇرۇڭ.</string>
+    <string name="kt_oops_panic">قوزغاتقۇچ خاتالىقىنى كاشىلا دەپ قارىغىن</string>
+    <string name="kt_oops_panic_what">قوزغاتقۇچ ئېغىر خاتالىققا (oops) يولۇقسا، ئادەتتە يادرو ئۇنىڭسىز داۋاملىشىدۇ. بۇ تەڭشەك ئۈسكۈنىنى قايتا قوزغىتىدۇ.</string>
+    <string name="kt_oops_panic_why">oops دىن كېيىن غەلىتە مەسىلىلەر كۆرۈلىدۇ: ئاۋاز يوق، كۇنۇپكا ئىشلىمەيدۇ ياكى كېيىن ئېكران قېتىدۇ. دەرھال قايتا قوزغىتىش مەسىلە دوكلاتىغا چۈشىنىشلىك كاشىلا خاتىرىسىنى قوشىدۇ.</string>
+    <string name="kt_stall_report">ئىنكاسسىز يادرونى مەلۇم قىلىش ۋاقتى</string>
+    <string name="kt_stall_report_what">يادرو بىر تەرەپ قىلغۇچ يادروسىنىڭ نېمە قىلىۋاتقانلىقىنى ئاگاھلاندۇرۇشقا يېزىشتىن بۇرۇن قانچىلىك ئىنكاس كۈتىدۇ.</string>
+    <string name="kt_stall_report_why">بەزى كۆچۈرۈلمىنىڭ ئۇيقۇدا قېتىشى بىر يادرونىڭ ئىنكاسسىز قالغىنىدەك. ۋاقىتنى قىسقارتسىڭىز، Power نى بېسىپ ئۆچۈرۈشتىن بۇرۇن ئاگاھ خاتىرىگە كىرىدۇ.</string>
+    <string name="kt_power_chip_log">توك ئۆزىكى خاتىرىسى</string>
+    <string name="kt_power_chip_log_what">توك ئۆزىكىدىكى (RK817) توكلىغۇچ، توك ئۆلچىگۈچ ۋە ئاۋاز بۆلەكلىرى قىلىۋاتقان ئىشىنى خاتىرىلەيدۇ.</string>
+    <string name="kt_power_chip_log_why">توكدان پىرسەنتى سەكرىسە، توك قاچىلاش توختىسا ياكى ئاۋاز شاقىرىسا ئىشلىتىڭ. بەك كۆپ خاتىرە يازىدۇ، پەقەت مەسىلە دوكلاتى تەييارلىغاندا ئېچىڭ.</string>
+    <string name="kt_crash_oops">قوزغاتقۇچ خاتالىقىنىمۇ ساقلا</string>
+    <string name="kt_crash_oops_what">پۈتۈن يادرو يىمىرىلگەندىن باشقا، قوزغاتقۇچ ئېغىر خاتالىققا (oops) يولۇقۇپ يادرو داۋاملاشقاندىمۇ كاشىلا خاتىرىسىنى ساقلايدۇ.</string>
+    <string name="kt_crash_oops_why">oops كۆپىنچە كېيىن كۆرۈلىدىغان مەسىلىنىڭ باشلىنىشى: ئاۋاز يوق، كۇنۇپكا ئىشلىمەيدۇ ياكى ئېكران قېتىدۇ. ئوچۇق بولسا كېيىنكى قوزغىلىشتىن كېيىن دوكلاتقا كىرىدۇ. تاقاق بولسا پەقەت تولۇق يادرو كاشىلىسى ساقلىنىدۇ، زىيانسىز oops قايتا قوزغىلىشتا كاشىلا ئۇقتۇرۇشى چىقارمايدۇ.</string>
+    <string name="kt_crash_restart_log">ھەر قايتا قوزغىتىشتا خاتىرىنى ساقلا</string>
+    <string name="kt_crash_restart_log_what">ئۈسكۈنە نورمال قايتا قوزغالغاندا، يادرو خاتىرىسىنىڭ ئاخىرىنىمۇ كاشىلا خاتىرىسىگە ساقلايدۇ. خاتىرە دەرىجىسىدىن تۆۋەنلىرىنىمۇ ئۆز ئىچىگە ئالغان بارلىق ئۇچۇرنى يازىدۇ.</string>
+    <string name="kt_crash_restart_log_why">كاشىلا بولمىغان مەسىلىلەرگە، مەسىلەن قايتا قوزغاتقۇچە ئۈزۈلۈپ ماڭغان ئويۇنغا. ئالدىنقى قوزغىلىش خاتىرىسى ھەردائىم قالىدۇ، ئەمما پەقەت خاتىرە دەرىجىسىگە ماس قۇرلار. شۇ قوزغىلىشتا كاشىلا كۆرۈلسە ئۆز خاتىرىسىنى ساقلايدۇ. نورمال قايتا قوزغىتىش كونا كاشىلا خاتىرىسىنى ئالماشتۇرىدۇ، شۇڭا ئاۋۋال كاشىلا دوكلاتىنى ساقلاڭ. ئۈسكۈنە ئۆچكەندە RAM دىكى مەلۇمات يوقىلىدۇ.</string>
+    <string name="kt_serial_console">تەرتىپلىك ئېغىز تېرمىنالى</string>
+    <string name="kt_serial_console_what">يادرو خاتىرىسىنى سازلاش تەرتىپلىك ئېغىزىغا يوللايدۇ ۋە شۇ يەردە بۇيرۇق يېزىشقا يول قويىدۇ (R36S تا UART2، EE كۆچۈرۈلمىلىرىدە UART5).</string>
+    <string name="kt_serial_console_why">تاختىغا كەپشەرلەنگەن USB تەرتىپلىك ماسلاشتۇرغۇچ بىلەنلا پايدىلىق. كۆڭۈلدىكىدە تاقاق: بەزى كۆچۈرۈلمىدە ئۇلانمىغان تەرتىپلىك پۇت ئۈسكۈنىنى ئۇيقۇدىن ئويغىتىدۇ، ئوچۇق چاغدا ھەر خاتىرە قۇرى ئازراق ۋاقىت ئالىدۇ.</string>
+    <string name="kt_boot_log_level">قوزغىلىشتىكى يادرو خاتىرە تەپسىلاتى</string>
+    <string name="kt_boot_log_level_what">Android قوزغىلىشتىن بۇرۇن، يادرو ئەڭ دەسلەپتىن قانچىلىك خاتىرە يازىدۇ. يۇقىرىدىكى \"يادرو خاتىرە تەپسىلاتى\" كېيىن كۈچكە ئىگە بولىدۇ.</string>
+    <string name="kt_boot_log_level_why">قوزغىلىشتا قېتىپ قالىدىغان ياكى قايتا قوزغىلىدىغان ئۈسكۈنىلەرگە. تەرتىپلىك ئېغىز تېرمىنالى ئوچۇق بولسا، شۇ ئېغىزدىن چىقىدىغان خاتىرىمۇ مۇشۇ.</string>
+    <string name="kt_cma_size">گىرافىك ۋە سىن ئەسلىكى</string>
+    <string name="kt_cma_default">يادرونىڭ كۆڭۈلدىكىسى (<xliff:g id="size">%1$s</xliff:g>)</string>
+    <string name="kt_cma_size_what">قوزغالغاندا ئېكران، گىرافىك ۋە سىن يېشىشكە قانچىلىك ئەسلەك (CMA) ئايرىلىدۇ. قالغىنى ئەپلەرگە قالىدۇ.</string>
+    <string name="kt_cma_size_why">ئاز ئايرىسا ئويۇن ۋە ئەپكە كۆپرەك ئورۇن قالىدۇ، 1 GB ۋە 512 MB ئۈسكۈنىلەرگە پايدىلىق. بەك ئاز بولسا سىن ياكى بەزى تەقلىدلىگۈچ قوزغالمايدۇ. شۇنداق بولسا كۆڭۈلدىكىگە قايتىڭ.</string>
+    <string name="kt_cpu_idle">بىكار يادرو توكىنى ئازايت</string>
+    <string name="kt_cpu_idle_what">بىكار يادرولارنى چوڭقۇرراق توك تېجەش ھالىتىگە كىرگۈزىدۇ. تاقاقتا ئەڭ يېنىك ھالەتتە تۇرىدۇ.</string>
+    <string name="kt_cpu_idle_why">ئۈسكۈنە تاسادىپىي ياكى ئۇيقۇدا قېتىپ قالسا، تاقاپ بىكار ھالەتنىڭ سەۋەب ياكى ئەمەسلىكىنى تەكشۈرۈڭ. ئازراق كۆپرەك توك كېتىدۇ.</string>
+    <string name="kt_timer_tick">ۋاقىت سىگنالى</string>
+    <string name="kt_timer_tick_idle">بىكاردا توختايدۇ (ئادەتتىكى)</string>
+    <string name="kt_timer_tick_always">ھەمىشە ئىشلەيدۇ</string>
+    <string name="kt_timer_tick_what">يادرو ۋاقىت سىگنالى بىكار يادرولاردا داۋاملىشامدۇ ياكى ئىش چىققۇچە توختامدۇ.</string>
+    <string name="kt_timer_tick_why">توختاش توك تېجەيدۇ. دائىم ئىشلەش بەزى تەقلىدلىگۈچتىكى ئۈزۈلۈشنى سىلىقلايدۇ ۋە قېتىش سەۋەبىنى ئىزدىگەندە ۋاقىت سىگنالىنى چىقىرىپ تاشلاشقا ياردەم بېرىدۇ. ئازراق كۆپرەك توك كېتىدۇ.</string>
+    <string name="kt_boot_timing">قوزغىلىش ۋاقتىنى خاتىرىلە</string>
+    <string name="kt_boot_timing_what">يادرونىڭ ھەر بۆلىكى قوزغىلىشقا قانچىلىك ۋاقىت ئالغانلىقىنى خاتىرىلەيدۇ.</string>
+    <string name="kt_boot_timing_why">قوزغىلىشنى نېمە ئاستىلىتىۋاتقانلىقى ياكى قەيەردە قېتىۋاتقانلىقىنى تېپىشقا. خاتىرىگە كۆپ قۇر قوشىدۇ، دوكلات تەييار بولغاندا قايتا تاقاڭ.</string>
+    <string name="kt_usb_autosuspend">USB توك تېجەش</string>
+    <string name="kt_usb_autosuspend_what">USB ئۈسكۈنىلىرى (كونتروللىغۇچ، Wi-Fi ماسلاشتۇرغۇچ، ھەرپتاختا) ئىشلىتىلمىگەندە توكنى ئازايتالايدۇ.</string>
+    <string name="kt_usb_autosuspend_why">بەزى ئەرزان USB كونتروللىغۇچ ۋە Wi-Fi ماسلاشتۇرغۇچ ئارامدىن كېيىن ئۈزۈلىدۇ ياكى كېچىكىدۇ. تاقاقتا ئويغاق تۇرىدۇ، كۆپرەك توك كېتىدۇ.</string>
+    <string name="kt_radios">Wi-Fi ۋە Bluetooth قوزغاتقۇچلىرى</string>
+    <string name="kt_radios_what">تاقاقتا ئىچكى ئۆزەك ۋە USB ماسلاشتۇرغۇچنىڭ بارلىق Wi-Fi ۋە Bluetooth قوزغاتقۇچلىرى يۈكلەنمەيدۇ. شۇنداقتا Wi-Fi ۋە Bluetooth پۈتۈنلەي ئىشلىمەيدۇ.</string>
+    <string name="kt_radios_why">ئىچكى Wi-Fi بار ئۈسكۈنىلەرگە. كۆپىنچىسىدە ئۆزەك USB ئېغىزىغا ئۇلانغان. ئۇنىڭ قوزغاتقۇچى ئىجرا بولۇۋاتقاندا، USB OTG كونتروللىغۇچ، ماسلاشتۇرغۇچ ۋە ھەرپتاختا ئۇ ئېغىزدا ئىشلىمەيدۇ. تاقىسىڭىز، OTG غا ئېغىز بوشايدۇ.</string>
+    <string name="kt_storage">ساقلىغۇچ قاتلىمى</string>
+    <string name="kt_storage_sdcardfs">sdcardfs</string>
+    <string name="kt_storage_fuse">FUSE</string>
+    <string name="kt_storage_what">ئەپلەرنىڭ ئىچكى ساقلىغۇچ ۋە SD كارتىنى زىيارەت قىلىش ئۇسۇلى. sdcardfs ھەر ھۆججەت ئوقۇش ۋە يېزىشنى بىۋاسىتە يادروغا بېرىدۇ. Android نىڭ ئادەتتىكى FUSE ئۇسۇلى ھەر بىرىنى ئاۋۋال Media Storage ئەپىدىن ئۆتكۈزىدۇ، بۇ ئۆزەكتە CPU ۋاقتى ۋە توك كېتىدۇ.</string>
+    <string name="kt_storage_why">ھۆججەت مەسىلىسى چىقمىسا، sdcardfs تا قالدۇرۇڭ. ھەر ئىككى ھالەتتە ئويۇن، ساقلانما ۋە چۈشۈرۈلمىلەر ئۆز جايىدا قالىدۇ. ئەپلەرنىڭ ئۆز قىسقۇچى (Android/data) ئىككى ھالەتتە باشقىچە بەلگىلىنىدۇ، شۇڭا ئالماشتۇرغان ھامان ئەپ تەڭشەك ياكى چۈشۈرۈلمىسىنى ئوقۇيالماسلىقى مۇمكىن. Android ئادەتتە ئۆزى تۈزىتىدۇ. ئەپ بۇزۇلسا ياكى تەڭشىكىنى ئۇنتۇپ قالسا، بۇرۇنقى ھالەتكە قايتىڭ.</string>
+    <string name="kt_fuse">FUSE قوزغاتقۇچى</string>
+    <string name="kt_fuse_what">تاقاقتا يادرونىڭ FUSE قوزغاتقۇچى قوزغالمايدۇ، تەخمىنەن 100 KB ئەسلەك تېجىلىدۇ. sdcardfs ئىشلىتىلسە، Android قا ساقلىغۇچ ئۈچۈن FUSE كېرەك ئەمەس.</string>
+    <string name="kt_fuse_why">ئەسلەك بەك قىس بولغاندىلا پايدىلىق. Android يەنىلا appfuse ئۈچۈن FUSE ئىشلىتىدۇ: USB ئارقىلىق ئۇلانغان تېلېفون ياكى كامېرا (MTP) ھۆججىتىنى Files تا ئېچىش ۋە مەۋھۇم ھۆججەت بېرىدىغان ئەپلەر. تاقاق بولسا بۇلار ئىشلىمەيدۇ. تاقىغاندىن كېيىن ھۆججەت ئېچىلمىسا قايتا ئېچىڭ.</string>
+    <string name="kt_builtin_emmc">ئىچكى eMMC ساقلىغۇچى (سىناق)</string>
+    <string name="kt_builtin_emmc_what">ئېچىلغاندا بەزى ئۈسكۈنىلەردىكى ئىچكى eMMC ئۆزىكى كېيىنكى قوزغىلىشتىن باشلاپ قوزغىتىلىدۇ. مەسىلە دوكلاتىدا سىغىمى، رايونلىرى ۋە ناملىرى كۆرۈنىدۇ. يادرو پەقەت ئوقۇيدۇ، بارلىق يېزىشنى رەت قىلىدۇ. ئۈسكۈنە بىلەن كەلگەن سىستېما ئۆزگەرمەيدۇ. ساقلىغۇچ ياكى Files تا كۆرۈنمەيدۇ.</string>
+    <string name="kt_builtin_emmc_why">كېيىن andr36oid ئورنىتىش ئۈچۈن ئىچكى ساقلىغۇچنى دەسلەپ تەكشۈرۈش. پەقەت eMMC پۇتلىرى بوش ئۈسكۈنىلەرگە. باشقىلىرىدا بۇ ئىقتىدار يوق. سىناق: بۇ ئوچۇق چاغدا ئۈسكۈنە ئىككى قېتىم قوزغالمىسا، خاس تەڭشەكلەر ئۆزلۈكىدىن تاقىلىدۇ.</string>
+    <string name="kt_fuse_needed">ساقلىغۇچ قاتلىمى FUSE بولسا ئوچۇق قالىدۇ، چۈنكى ساقلىغۇچ ئۇنىڭغا تايىنىدۇ.</string>
+    <string name="kt_crash_log">كاشىلا خاتىرىسى</string>
+    <string name="kt_crash_log_what">يادرو ۋە Android خاتىرىسى بىلەن كاشىلا خاتىرىسىنى قايتا قوزغىتىشتىن كېيىنمۇ قالىدىغان RAM قىسمىدا ساقلايدۇ. كېيىنكى قوزغىلىشتا مەسىلە دوكلاتىغا قوشۇلىدۇ.</string>
+    <string name="kt_crash_log_why">ئوچۇق قالدۇرۇڭ. كاشىلا خاتىرىسىنىڭ ئۆزى مەسىلە پەيدا قىلامدۇ دەپ سىنىغاندىلا تاقاڭ. تاقىسىڭىز، دوكلاتقا ئالدىنقى قوزغىلىش خاتىرىسى كىرمەيدۇ ۋە يادرو كاشىلىسى ئۇقتۇرۇش چىقارمايدۇ. ئۈسكۈنە دەرىخى ئايرىغان 960 KB يەنىلا ساقلىنىدۇ، پەقەت ئىشلىتىلمەيدۇ.</string>
+    <string name="kt_emmc_speed">eMMC سۈرئىتى (سىناق)</string>
+    <string name="kt_emmc_speed_what">ئىچكى eMMC ساقلىغۇچى ئوچۇق بولسا، كېيىنكى قوزغىلىشتىن باشلاپ ئۈسكۈنىنىڭ eMMC بىلەن ئالاقە سۈرئىتىنى بەلگىلەيدۇ. زاۋۇت سىستېمىسى «يۇقىرى سۈرئەت» ئىشلىتىدۇ. DDR52 ھەر چاستوتا قەدىمىدە ئىككى قېتىم مەلۇمات يوللايدۇ، تەخمىنەن ئىككى ھەسسە تېز. HS200 قوللايدىغان ئۆزەكتە چاستوتىنى ئۈچ ھەسسىگىچە تېزلىتىدۇ، باشقىسى DDR52 دە قالىدۇ.</string>
+    <string name="kt_emmc_speed_why">تېزرەك زاپاس، كېيىن eMMC دىكى سىستېمامۇ تېزرەك بولىدۇ. Diium D-28S تا «يۇقىرى سۈرئەت» تەخمىنەن 40 MB/s، DDR52 تەخمىنەن 75 MB/s، HS200 تەخمىنەن 107 MB/s ئوقۇيدۇ. eMMC كۆرۈنمىسە ياكى ئوقۇلمىسا، ئاستىراق سۈرئەت تاللاڭ. eMMC پەقەت ئوقۇلىدۇ، ئىشلىمەيدىغان سۈرئەت ئۇنى بۇزالمايدۇ.</string>
+    <string name="kt_emmc_speed_hs">يۇقىرى سۈرئەت</string>
+    <string name="kt_emmc_speed_ddr52">DDR52</string>
+    <string name="kt_emmc_speed_hs200">HS200</string>
+    <string name="kt_emmc_power">eMMC توك پۇتلىرى (سىناق)</string>
+    <string name="kt_emmc_power_what">«ئىچكى eMMC ساقلىغۇچى» ئوچۇق بولسا، بۇ تەڭشەك كېيىنكى قوزغىلىشتىن باشلاپ eMMC نىڭ توك ۋە ئەسلىگە قايتۇرۇش پۇتلىرىنىمۇ ئىشلىتىدۇ. بەزى ئۈسكۈنە شۇ پۇتلارنىڭ بىرى بىلەن eMMC توكىنى ئاچىدۇ، ئۇ بولمىسا ئۆزەك تاقاق قالىدۇ.</string>
+    <string name="kt_emmc_power_why">eMMC بار ئۈسكۈنىدە «ئىچكى eMMC» جاۋاب تاپالمىسا بۇنى سىناڭ. ئادەتتە RAM بىلەن eMMC بىر قاپتىكى (eMCP)، بىرلا RAM ئۆزەكلىك ئۈسكۈنىلەردە شۇنداق. Diium D-28S قا تاقاق توغرا. سىناق: بۇ ئوچۇق چاغدا ئىككى قېتىم قوزغالمىسا، خاس تەڭشەكلەر ئۆزلۈكىدىن تاقىلىدۇ.</string>
+    <string name="kt_crash_split">كاشىلا خاتىرىسىنى تەقسىملەش</string>
+    <string name="kt_crash_split_what">قايتا قوزغىلىشتا قالىدىغان 960 KB نى كاشىلا، يادرو ۋە Android خاتىرىسىگە قانداق تەقسىملەيدۇ. تەڭپۇڭ: 192 KB، 512 KB ۋە 256 KB. كۆپرەك يادرو خاتىرىسى: 320 KB، 512 KB ۋە 128 KB. كۆپرەك Android خاتىرىسى: 192 KB، 256 KB ۋە 512 KB.</string>
+    <string name="kt_crash_split_why">«تەڭپۇڭ» كۆپىنچە مەسىلىگە ماس. «كۆپرەك يادرو خاتىرىسى» كاشىلىدىن بۇرۇن كۆپ ئىش بولغاندا پۈتۈن يادرو خاتىرىسىنى كاشىلا خاتىرىسىگە سىغدۇرىدۇ. «كۆپرەك Android خاتىرىسى» يادرو كاشىلىسى بولماي ئەپ ياكى ئويۇن تاقالسا ياكى قېتىپ قالسا، Android خاتىرىسىدىن ئىككى ھەسسە ساقلايدۇ. تاللاشنى ئۆزگەرتىدىغان قايتا قوزغىلىشتا بۇرۇنقى خاتىرىلەر يوقىلىدۇ.</string>
+    <string name="kt_crash_split_balanced">تەڭپۇڭ</string>
+    <string name="kt_crash_split_kernel">كۆپرەك يادرو خاتىرىسى</string>
+    <string name="kt_crash_split_android">كۆپرەك Android خاتىرىسى</string>
+    <string name="kt_profile_select_about">ئەكىرىدىغان ئۆزگەرتىشلەرنى تاللاڭ. بەلگىلەنمىگەنلىرى ساقلانغان قىممىتىدە قالىدۇ. «پەقەت بىخەتەر ئۆزگەرتىش» بىخەتەر دەپ بەلگىلەنگەن تەڭشەكلەرنى تاللايدۇ، مودېل ئاگاھلىرى يەنىلا كۈچكە ئىگە.</string>
+    <string name="kt_profile_safe_only">پەقەت بىخەتەر ئۆزگەرتىش</string>
+    <string name="kt_profile_none_selected">ئۆزگەرگەن تەڭشەك تاللانمىغان. ھېچنېمە يېزىلمايدۇ.</string>
+    <string name="kt_profile_select_ready">پەقەت بەلگىلەنگەن تەڭشەكلەر ئەكىرىلىدۇ.</string>
+    <string name="kt_profile_dependency">بۇ تاللانما FUSE قوزغاتقۇچى تاقاق تۇرۇپ FUSE ساقلىغۇچنى ئىشلەتمەكچى. ماس كېلىدىغان ساقلىغۇچ ۋە قوزغاتقۇچ تاللاڭ ياكى بۇ ئۆزگەرتىشلەرنىڭ بەلگىسىنى ئېلىۋېتىڭ.</string>
+    <string name="kt_wifi_wake_wait">Wi-Fi ئويغىنىش كۈتۈش چېكى</string>
+    <string name="kt_wifi_wake_wait_what">تاقاقتا RK915 نىڭ ئەسلى ئويغىنىش جاۋابىنى كۈتۈش ۋاقتى ساقلىنىدۇ. 500 ms ئويغانغاندا پەقەت بۇ جاۋابنى كۈتۈشنى چەكلەيدۇ.</string>
+    <string name="kt_wifi_wake_wait_why">ئىچكى RK915 Wi-Fi بىلەن ئويغىنىش بەك ئۇزاققا سوزۇلسا سىناڭ. جاۋاب ئاستا بولسا ئەسلىگە كەلتۈرۈش بالدۇر قوزغىلىپ، Wi-Fi ئۈزۈلۈشى مۇمكىن. كۆڭۈلدىكىسى تاقاق.</string>
+    <string name="kt_no_radios">قوزغالغاندا سىمسىز قوزغاتقۇچنى چەكلە</string>
+    <string name="kt_no_radios_what">ئوچۇق بولسا قايتا قوزغالغاندىن كېيىن Wi-Fi ۋە Bluetooth قوزغاتقۇچلىرى، USB ماسلاشتۇرغۇچنىمۇ ئۆز ئىچىگە ئېلىپ، يۈكلەنمەيدۇ. كۆڭۈلدىكىسى تاقاق.</string>
+    <string name="kt_no_radios_why">سىمسىز ئۇلىنىشنى ئىشلەتمەسلىك ياكى ئورتاق USB ئېغىزىنى بوشىتىش ئۈچۈن ئىشلىتىڭ. ئوچۇق چاغدا Wi-Fi ۋە Bluetooth ئىشلىمەيدۇ. ئۆزگەرتىش ئۈچۈن قايتا قوزغىتىش كېرەك.</string>
+    <string name="kt_gpu_poll">گىرافىك سۈرئىتىنى تەكشۈرۈش</string>
+    <string name="kt_gpu_poll_what">گىرافىك ئۆزىكىنىڭ يۈكىنى قانچە ۋاقىتتا بىر تەكشۈرۈپ، تېخىمۇ يۇقىرى ياكى تۆۋەن سۈرئەتنى تاللايدىغانلىقى.</string>
+    <string name="kt_gpu_poll_why">ۋاقىت قىسقا بولسا، تىنچ كۆرۈنۈش ئالدىراشقا ئايلانغاندا گىرافىك ئۆزىكى تولۇق سۈرئەتكە تېخىمۇ تېز يېتىدۇ، شۇ پەيتتە ئاستا رامكا ئازىيىدۇ. بىر تەرەپ قىلغۇچ ۋاقتىنىڭ ئىنتايىن ئاز قىسمىنى سەرپ قىلىدۇ. ئىقتىدار سەپلىمىسى گىرافىك ئۆزىكىنى تولۇق سۈرئەتتە تۇتۇپ تۇرغاندا ھېچنېمىنى ئۆزگەرتمەيدۇ.</string>
+    <string name="kt_boot_ram_oc">قوزغىلىشتا تېزراق ئەسلەك</string>
+    <string name="kt_boot_ram_oc_summary">Android قوزغىلىپ بولغۇچە ئەسلەكنى 928 MHz سۈرئەتتە ئىجرا قىلىدۇ، تەخمىنەن 3 سېكۇنت بۇرۇن باشلىنىدۇ. كېيىنكى قوزغىلىشتىن باشلاپ كۈچكە ئىگە.</string>
+    <string name="kt_boot_ram_oc_failed">بۇ ئىشلىتىلگەندە قوزغىلىش تاماملانمىغانلىقى ئۈچۈن تاقالدى. بۇ يەردىن قايتا سىناپ باقسىڭىز بولىدۇ.</string>
+    <string name="kt_boot_ram_oc_warning">ھەر بىر كونترول سۇپىسى بۇنداق تېز ئەسلەكنى كۆتۈرەلمەيدۇ: قوزغالغاندا قېتىپ، مەلۇمات بۇزۇلۇشى مۇمكىن. قوزغىلىش تاماملانمىسا، كونترول سۇپىسى بۇنى ئۆزى تاقايدۇ.</string>
+    <string name="kt_spk_amp">ياڭراتقۇ كۈچەيتكۈچى</string>
+    <string name="kt_spk_amp_auto">كونترول سۇپىسىنىڭ ھۆججەتلىرى بەلگىلىگەندەك</string>
+    <string name="kt_spk_amp_builtin">ئىچكى</string>
+    <string name="kt_spk_amp_external">تاشقى</string>
+    <string name="kt_spk_amp_what">ياڭراتقۇنى قايسى كۈچەيتكۈچنىڭ قوزغىتىدىغانلىقى: ئاۋاز ئۆزىكىنىڭ ئىچىدىكىمۇ ياكى تاختىدىكى ئايرىم كۈچەيتكۈچمۇ.</string>
+    <string name="kt_spk_amp_why">ئوخشاش كۆرۈنىدىغان كۆچۈرۈلمە تاختىلار بۇ يەردە پەرقلىنىدۇ. تىڭشىغۇچ ئىشلەپ، ياڭراتقۇ جىم تۇرسا ھەمدە ئۈستىدىكى تىڭشىغۇچ تەڭشىكىنىڭ ھېچقايسىسى ياردەم قىلمىسا، باشقا كۈچەيتكۈچنى سىناڭ. كېيىنكى باشلانغان ئاۋازدىن باشلاپ كۈچكە ئىگە.</string>
+    <string name="kt_axis_flipped">ئۆرۈلگەن</string>
+</resources>

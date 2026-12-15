@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kt_cat_experimental">Deneysel</string>
+    <string name="kt_experimental_summary">Test etmek isteyenler için. Varsayılan olarak kapalı. Gözlemlerinizi bize iletin.</string>
+    <string name="kt_exact_fps">Kesin kare sayacı</string>
+    <string name="kt_exact_fps_summary">Performans katmanı tahmin yürütmek yerine oyunun gösterdiği her kareyi sayar.</string>
+    <string name="kt_mem_compaction">Arka plan uygulamalarının belleğini sıkıştır</string>
+    <string name="kt_mem_compaction_summary">Açık olan oyun için bellek boşaltır. 5.10 çekirdeği gerekir.</string>
+    <string name="kt_mem_freezer">Arka plan uygulamalarını dondur</string>
+    <string name="kt_mem_freezer_summary">Arka plan uygulamaları, onlara dönene kadar işlemciyi kullanmaz. 5.10 çekirdeği gerekir.</string>
+    <string name="kt_tether_phone_mac">Bazı telefonlar için USB internet paylaşımı düzeltmesi</string>
+    <string name="kt_tether_phone_mac_what">Telefonun konsol için seçtiği ağ adresini, rastgele bir adres yerine kullanır.</string>
+    <string name="kt_tether_phone_mac_why">USB internet paylaşımının bağlandığı ama hiçbir sayfanın açılmadığı telefonlar için. Paylaşım çalışıyorsa kapalı bırak. Değiştirdikten sonra telefonu çıkarıp tekrar tak.</string>
+    <string name="kt_wireless_display">Kablosuz ekran</string>
+    <string name="kt_wireless_display_summary">Konsol ekranını Wi-Fi Direct üzerinden yansıtır. Daha fazla bellek kullanır ve yeniden başlatınca etkinleşir.</string>
+    <string name="kt_wireless_display_unsupported">Bu Wi-Fi adaptörü Wi-Fi Direct desteği bildirmiyor.</string>
+</resources>

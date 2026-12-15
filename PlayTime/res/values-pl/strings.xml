@@ -54,7 +54,7 @@
     <!-- %1$s: e.g. "2 min" -->
     <string name="parental_shutdown_after">Wyłącz konsolę po <xliff:g id="time">%1$s</xliff:g> bez PIN-u</string>
     <string name="parental_shutdown_never">Zostaw włączoną stronę z informacją o końcu czasu</string>
-    <string name="parental_refill_custom">Własne…</string>
+    <string name="parental_refill_custom">Własne</string>
     <string name="parental_refill_custom_title">Godziny odpoczynku</string>
     <string name="parental_allowed">Dozwolone aplikacje</string>
     <string name="parental_allowed_none">Brak. Aplikacje wybrane tutaj nie zużywają czasu gry i nadal można je otworzyć, gdy czas minie, na przykład aplikacje do nauki.</string>

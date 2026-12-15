@@ -1,15 +1,16 @@
 // andr36oid-datacard: an eMMC install that keeps Android's data on an SD card waits
 // here for that card before /data is mounted.
 //
-// init.rk30board.rc runs it (exec, so init waits) on late-fs, just before
-// mount_all --late. Without androidboot.datacard (ro.boot.datacard) it exits at once.
-// With it, it looks at both card slots twice a second for the partition with that GPT
-// unique GUID and points /dev/block/by-name/a36data at it, which fstab.emmcsd mounts
-// as /data. While the card is missing, sys.andr36oid.datacard_wait holds the seconds
-// left, and the boot animation shows "Waiting for storage SD card ..." with them.
-// After 3 minutes the console turns off: nothing is mounted writable yet. It never
-// exits without the card: init would go on to a /data it can't mount, and the console
-// would sit at the boot animation with nothing to say why.
+// init runs it synchronously at early-fs on an eMMC start. It checks both GPT
+// copies before publishing /dev/block/by-name/a36data. Ordinary internal data
+// needs a valid ordinary table and readable BOOT without a card record. Either protected copy requires the named
+// SD card and a non-formattable fstab. A lost BOOT note is repaired followed by
+// a restart; an unprotected legacy install first migrates through a native,
+// CID-bound maintenance restart. No filesystem contents are used as a marker.
+//
+// While a required card is missing the native picture shows the 3-minute
+// countdown. It turns off afterwards, without returning to an unmounted /data.
+// Init also enforces an independent 245 s shutdown deadline for a stuck helper.
 //
 // With --recovery (init.recovery.common.rc) it only links the card: recovery has no
 // boot animation, and without the card it gives up after the 3 minutes and leaves
@@ -25,11 +26,13 @@ import (
 	"log"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
 
 	"andr36oid/emmcinstall/internal/datacard"
+	"andr36oid/emmcinstall/internal/emmc"
 )
 
 const (
@@ -53,11 +56,74 @@ func main() {
 	if w, err := os.OpenFile("/dev/kmsg", os.O_WRONLY, 0); err == nil {
 		log.SetOutput(w)
 	}
-	want := strings.TrimSpace(getprop("ro.boot.datacard"))
-	if want == "" {
+	// A stale device link must never outlive a failed classification.
+	if err := os.Remove(link); err != nil && !errors.Is(err, os.ErrNotExist) {
+		log.Fatal(err)
+	}
+	cmdline, err := os.ReadFile("/proc/cmdline")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if bootArg(string(cmdline), "androidboot.boot_devices") != "ff390000.dwmmc" {
 		return
 	}
+	recovery := len(os.Args) > 1 && os.Args[1] == "--recovery"
+	cfg := emmc.DefaultConfig()
+	want := bootArg(string(cmdline), "androidboot.datacard")
+	err = cfg.LocateNativeEmmc("/sys/block", "/dev/block")
+	if !recovery && bootArg(string(cmdline), "androidboot.datacard_maintenance") == "1" {
+		showDataNotice("protect")
+	}
+	var decision emmc.NativeDataStart
+	if err == nil {
+		decision, err = cfg.NativeDataGuard(want, recovery)
+	}
+	if err != nil {
+		stopUnsafeData(cfg, err, recovery)
+		return
+	}
+
+	if decision.Restart {
+		showDataNotice(decision.Notice)
+		time.Sleep(3 * time.Second)
+		setprop("sys.powerctl", "reboot")
+		time.Sleep(initOff)
+		// Only this program's per-file/block flushes are needed. Never call
+		// host-wide sync from helpers that also run in host tests.
+		if err := syscall.Reboot(syscall.LINUX_REBOOT_CMD_RESTART); err != nil {
+			log.Fatal(err)
+		}
+		os.Exit(1)
+	}
+	if decision.Internal != "" {
+		if !dataFstabAllowed(bootArg(string(cmdline), "androidboot.fstab_suffix"), false) {
+			stopUnsafeData(cfg, &emmc.DataProblem{Code: "layout", Cause: errors.New("internal data is not allowed by this start's fstab")}, recovery)
+			return
+		}
+		if err := datacard.Link(decision.Internal, link); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
+	want = decision.UUID
+	if !recovery && !dataFstabAllowed(bootArg(string(cmdline), "androidboot.fstab_suffix"), true) {
+		stopUnsafeData(cfg, &emmc.DataProblem{Code: "layout", Cause: errors.New("a data card requires the non-formattable card fstab")}, false)
+		return
+	}
+	if recovery {
+		// The boot note may have been lost. Recovery must use the card fstab,
+		// never the ordinary eMMC fstab's formattable /data entry.
+		raw, err := os.ReadFile("/system/etc/recovery.fstab.emmcsd")
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := os.WriteFile("/system/etc/recovery.fstab", raw, 0644); err != nil {
+			log.Fatal(err)
+		}
+	}
+
 	guid, err := datacard.GUIDBytes(want)
+	pictureStarted := false
 	w := &waiter{
 		want:     want,
 		guidErr:  err,
@@ -67,9 +133,17 @@ func main() {
 		retry:    retryOff,
 		now:      time.Now,
 		sleep:    time.Sleep,
-		find:     func() (string, error) { return datacard.Find("/sys/block", "/dev/block", guid) },
-		link:     func(dev string) error { return datacard.Link(dev, link) },
-		setprop:  setprop,
+		find: func() (string, error) {
+			return datacard.FindExcept("/sys/block", "/dev/block", guid, filepath.Base(cfg.EmmcDev))
+		},
+		link: func(dev string) error { return datacard.Link(dev, link) },
+		setprop: func(name, value string) {
+			if name == waitProp && value != "0" && !pictureStarted && !recovery {
+				waitPicture()
+				pictureStarted = true
+			}
+			setprop(name, value)
+		},
 		powerOff: powerOff,
 		logf:     log.Printf,
 	}
@@ -78,12 +152,14 @@ func main() {
 	}
 }
 
-func getprop(name string) string {
-	out, err := exec.Command("/system/bin/getprop", name).Output()
-	if err != nil {
-		return ""
+func bootArg(cmdline, key string) string {
+	value := ""
+	for _, field := range strings.Fields(cmdline) {
+		if strings.HasPrefix(field, key+"=") {
+			value = strings.TrimPrefix(field, key+"=")
+		}
 	}
-	return string(out)
+	return value
 }
 
 // setprop sets an init property, giving up after propTimeout.
@@ -110,4 +186,62 @@ func powerOff() error {
 		err = errors.New("reboot(POWER_OFF) returned")
 	}
 	return fmt.Errorf("sys.powerctl and reboot(POWER_OFF) both left the console on: %w", err)
+}
+
+// The healthy path never starts Android graphics. While init waits here, ctl
+// commands can start the native picture without zygote or /data. Each property
+// call is bounded and the independent service deadline remains in force.
+func waitPicture() {
+	for _, service := range []string{"servicemanager", "hwservicemanager", "gralloc-2-0", "vendor.hwcomposer-2-1", "hwcomposer-2-1", "surfaceflinger", "bootanim"} {
+		setprop("ctl.start", service)
+	}
+}
+
+func dataFstabAllowed(suffix string, card bool) bool {
+	if card {
+		return suffix == "emmcsd"
+	}
+	return suffix == "emmc" || suffix == "emmcguard"
+}
+
+// The return value is also host-tested with a failed BOOT write. Recovery
+// never restarts itself. No unverified "reboot,recovery" request is used.
+func dataStopTarget(recovery bool, arm func() error) string {
+	if recovery {
+		return "stay"
+	}
+	if arm() != nil {
+		return "poweroff"
+	}
+	return "recovery"
+}
+func stopUnsafeData(cfg *emmc.Config, reason error, recovery bool) {
+	log.Printf("cannot choose data safely: %v", reason)
+	setprop("sys.andr36oid.datacard_error", emmc.DataProblemCode(reason))
+	target := dataStopTarget(recovery, cfg.ArmDataRecovery)
+	if target == "stay" {
+		return
+	}
+	setprop("sys.andr36oid.datacard_action", target)
+	waitPicture()
+	time.Sleep(10 * time.Second)
+	if target == "poweroff" {
+		log.Printf("could not save a one-shot recovery request; start from the andr36oid SD card and open eMMC Installation")
+		if err := powerOff(); err != nil {
+			log.Print(err)
+		}
+		os.Exit(1)
+	}
+	// boot.ini consumes the fixed-size marker before selecting recovery.
+	setprop("sys.powerctl", "reboot")
+	time.Sleep(initOff)
+	if err := syscall.Reboot(syscall.LINUX_REBOOT_CMD_RESTART); err != nil {
+		log.Fatal(err)
+	}
+	os.Exit(1)
+}
+
+func showDataNotice(notice string) {
+	setprop("sys.andr36oid.datacard_notice", notice)
+	waitPicture()
 }

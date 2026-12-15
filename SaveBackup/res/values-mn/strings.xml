@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Хадгалалтыг нөөцлөх</string>
+    <string name="today">Өнөөдөр, %1$s</string>
+    <string name="yesterday">Өчигдөр, %1$s</string>
+    <plurals name="files">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="other">%1$d файл</item>
+    </plurals>
+    <plurals name="games">
+        <item quantity="one">%1$d тоглоом</item>
+        <item quantity="other">%1$d тоглоом</item>
+    </plurals>
+    <string name="last_backup">Сүүлийн нөөц: %1$s, %2$s</string>
+    <string name="last_none">Нөөц хуулбар алга</string>
+    <string name="last_no_saves">Хадгалалтын файл олдсонгүй</string>
+    <string name="last_failed">%1$s\nСүүлийн оролдлого амжилтгүй: %2$s</string>
+    <string name="where_internal">дотоод хадгалах сан</string>
+    <string name="where_easyroms">EASYROMS</string>
+    <string name="where_usb">USB диск</string>
+    <string name="step_start">Эхэлж байна</string>
+    <string name="step_scan">Хадгалалтын файл хайж байна</string>
+    <string name="step_backup">Файл нөөцөлж байна: %1$d / %2$d</string>
+    <string name="step_backup_plain">Нөөцөлж байна</string>
+    <string name="step_copy">Нөөц хуулбарыг бусад байршилд хуулж байна</string>
+    <string name="step_list">Нөөц хуулбарыг уншиж байна</string>
+    <string name="step_plan">Консолын хадгалалттай харьцуулж байна</string>
+    <string name="step_restore">Сэргээж байна</string>
+    <string name="backup_done">Нөөцөлсөн: %1$s</string>
+    <string name="backup_unchanged">Сүүлийн нөөцөөс хойш өөрчлөлт алга</string>
+    <string name="backup_nothing">Хадгалалтын файл олдсонгүй. Эхлээд тоглоом тоглож хадгална уу.</string>
+    <string name="error_no_storage">Дотоод сан болон EASYROMS байхгүй тул нөөцлөх газар алга.</string>
+    <string name="error_no_space">Дотоод санд болон EASYROMS-д нөөцлөх сул зай хүрэлцэхгүй.</string>
+    <string name="error_write_failed">Нөөцийг бичиж чадсангүй. SD карт гэмтэж байж магадгүй. Хадгалалтаа компьютер руу хуулаарай.</string>
+    <string name="error_no_usb">USB диск олдсонгүй. Диск залгаад дахин оролдоно уу.</string>
+    <string name="error_not_found">Энэ нөөц хуулбар байхгүй болсон.</string>
+    <string name="error_safety_failed">Юу ч сэргээгээгүй. Орлуулах хадгалалтыг урьдчилж нөөцөлж чадсангүй. Зай гаргаад дахин оролдоно уу.</string>
+    <string name="error_busy">Нөөцөлж байна. Түр хүлээгээд оролдоно уу.</string>
+    <string name="error_start">Нөөцлөх үйлдэл эхэлсэнгүй. Консолоо дахин асаагаад оролдоно уу.</string>
+    <string name="backup_now_title">Одоо нөөцлөх</string>
+    <string name="restore_title">Хадгалалтыг сэргээх</string>
+    <string name="restore_summary">Нөөц хуулбараа сонгоод бүгдийг эсвэл нэг тоглоомыг сэргээнэ. Бичихээс өмнө өөрчлөлтийг харуулна.</string>
+    <string name="usb_title">USB дискэнд одоо нөөцлөх</string>
+    <string name="usb_summary">Хамгийн шинэ нөөцийг %1$s руу хуулна</string>
+    <string name="usb_none">SD картаас тусад нь хуулбар хадгалах бол USB диск залгана уу</string>
+    <string name="auto_category">Автоматаар нөөцлөх</string>
+    <string name="auto_title">Автоматаар нөөцлөх</string>
+    <string name="auto_summary">Цэнэглэх үед өдөрт нэг удаа, мөн тоглоом хаахад нөөцөлнө. Өөрчлөлтгүй бол алгасана. Тоглоом хаахад 16 MB-аас том төлөв (PSP) өдрийн нөөц хүртэл хүлээнэ.</string>
+    <string name="keep_title">Үлдээх нөөц хуулбар</string>
+    <string name="keep_summary">Хамгийн сүүлийн %1$s-г, сүүлийн өдрүүдийн тус бүрээс дор хаяж нэгийг үлдээнэ. Хуучныг устгана.</string>
+    <string name="waiting_for_backup">Нөөцөлж байна. %1$s</string>
+    <string name="no_backups">Нөөц хуулбар алга. «Одоо нөөцлөх»-ийг ашиглах эсвэл цэнэглэх үеийн өдөр тутмын нөөцийг хүлээнэ үү.</string>
+    <string name="backup_summary">%1$s, %2$s, %3$s\nБайршил: %4$s</string>
+    <string name="backup_broken">Энэ нөөц хуулбар гэмтсэн тул унших боломжгүй (%1$s дээр)</string>
+    <string name="restore_all_title">Бүгдийг сэргээх</string>
+    <string name="restore_all_summary">Энэ нөөцийн %1$s-г бүгдийг сэргээнэ. Эхлээд өөрчлөлтийг харуулна.</string>
+    <string name="game_summary">%2$s доторх %1$s, хадгалсан: %3$s</string>
+    <string name="plan_title_all">Бүгдийг сэргээх үү?</string>
+    <string name="plan_title_game">%1$s-г сэргээх үү?</string>
+    <plurals name="plan_missing">
+        <item quantity="one">Консолд байхгүй %1$d файлыг сэргээнэ.</item>
+        <item quantity="other">Консолд байхгүй %1$d файлыг сэргээнэ.</item>
+    </plurals>
+    <plurals name="plan_older">
+        <item quantity="one">Консолын %1$d хуучин хадгалалтыг нөөцөөс орлуулна.</item>
+        <item quantity="other">Консолын %1$d хуучин хадгалалтыг нөөцөөс орлуулна.</item>
+    </plurals>
+    <plurals name="plan_newer">
+        <item quantity="one">Консолын %1$d хадгалалт нөөцөөс шинэ тул үлдэнэ:</item>
+        <item quantity="other">Консолын %1$d хадгалалт нөөцөөс шинэ тул үлдэнэ:</item>
+    </plurals>
+    <string name="plan_newer_item">• %1$s (консол: %2$s, нөөц: %3$s)</string>
+    <string name="plan_more">• өөр %1$d</string>
+    <plurals name="plan_same">
+        <item quantity="one">%1$d файл аль хэдийн ижил байна.</item>
+        <item quantity="other">%1$d файл аль хэдийн ижил байна.</item>
+    </plurals>
+    <plurals name="plan_unavailable">
+        <item quantity="one">EASYROMS холбогдоогүй тул түүн дээрх %1$d файлыг одоо сэргээх боломжгүй.</item>
+        <item quantity="other">EASYROMS холбогдоогүй тул түүн дээрх %1$d файлыг одоо сэргээх боломжгүй.</item>
+    </plurals>
+    <string name="plan_nothing">Сэргээх зүйл алга.</string>
+    <string name="plan_note">Орлуулах зүйлсийг эхлээд нөөцөлнө. RetroArch, PPSSPP хаагдахдаа сэргээсэн хадгалалтыг дарж бичиж болзошгүй тул сэргээхийн өмнө тэдгээрээс гарна уу.</string>
+    <string name="restore_button">Сэргээх</string>
+    <string name="replace_newer_button">Шинэ хадгалалтыг ч орлуулах</string>
+    <string name="replace_newer_title">Шинэ хадгалалтыг орлуулах уу?</string>
+    <plurals name="replace_newer_message">
+        <item quantity="one">Консолын %1$d хадгалалт нөөцөөс шинэ. Орлуулбал тоглоомын явц өмнөхдөө буцна. Шинэ хадгалалтыг эхлээд нөөцөлнө.</item>
+        <item quantity="other">Консолын %1$d хадгалалт нөөцөөс шинэ. Орлуулбал тоглоомын явц өмнөхдөө буцна. Шинэ хадгалалтыг эхлээд нөөцөлнө.</item>
+    </plurals>
+    <string name="replace_button">Орлуулах</string>
+    <string name="result_title">Сэргээж дууслаа</string>
+    <plurals name="result_restored">
+        <item quantity="one">%1$d файл сэргээв.</item>
+        <item quantity="other">%1$d файл сэргээв.</item>
+    </plurals>
+    <plurals name="result_kept">
+        <item quantity="one">%1$d шинэ хадгалалт үлдсэн.</item>
+        <item quantity="other">%1$d шинэ хадгалалт үлдсэн.</item>
+    </plurals>
+    <plurals name="result_failed">
+        <item quantity="one">%1$d файл бичиж чадсангүй. SD карт дүүрсэн эсвэл гэмтэж байж магадгүй.</item>
+        <item quantity="other">%1$d файл бичиж чадсангүй. SD карт дүүрсэн эсвэл гэмтэж байж магадгүй.</item>
+    </plurals>
+    <string name="channel_name">Хадгалалтын нөөцлөлтийн явц</string>
+    <string name="notification_title">Хадгалалтыг нөөцөлж байна</string>
+    <string name="sync_title">Хадгалалтыг синк хийх</string>
+    <string name="sync_row_off">Унтраалттай. Консолын хадгалалтыг компьютер, утас эсвэл бусад консолтой ижил байлгана.</string>
+    <plurals name="sync_row_on">
+        <item quantity="one">Асаалттай, %1$d төхөөрөмжтэй</item>
+        <item quantity="other">Асаалттай, %1$d төхөөрөмжтэй</item>
+    </plurals>
+    <string name="sync_switch_title">Хадгалалтыг синк хийх</string>
+    <string name="sync_switch_off">Унтраалттай</string>
+    <string name="sync_switch_on">Асаалттай. Wi-Fi-тай цэнэглэх үед болон энэ хуудас нээлттэй үед синк хийнэ.</string>
+    <string name="sync_status_off">Тоглоомын хадгалалт, эмуляторын төлөв нэмсэн бүх төхөөрөмж дээр Wi-Fi-аар ижил болно. Үүлэн сан хэрэггүй. ROM хуулахгүй. Syncthing апп ашиглана.</string>
+    <string name="sync_status_starting">Syncthing-ийг эхлүүлж байна</string>
+    <string name="sync_status_no_devices">Төхөөрөмж алга. Доороос нэмнэ үү.</string>
+    <string name="sync_status_scanning">Өөрчлөгдсөн хадгалалт хайж байна</string>
+    <plurals name="sync_status_syncing">
+        <item quantity="one">Синк хийж байна, %1$d файл үлдлээ</item>
+        <item quantity="other">Синк хийж байна, %1$d файл үлдлээ</item>
+    </plurals>
+    <plurals name="sync_status_errors">
+        <item quantity="one">%1$d файл синк хийж чадсангүй. Дэлгэрэнгүйг Syncthing-ээс харна уу.</item>
+        <item quantity="other">%1$d файл синк хийж чадсангүй. Дэлгэрэнгүйг Syncthing-ээс харна уу.</item>
+    </plurals>
+    <string name="sync_status_folder_error">Хадгалалтын хавтсыг синк хийж чадсангүй. EASYROMS холбогдсон уу? Дэлгэрэнгүйг Syncthing-ээс харна уу.</string>
+    <string name="sync_status_waiting">Энд шинэчлэгдсэн. Төхөөрөмжүүдийг холбогдохыг хүлээж байна.</string>
+    <string name="sync_status_done">Шинэчлэгдсэн</string>
+    <string name="sync_step_prepare">Syncthing-ийг тохируулж байна</string>
+    <string name="sync_step_start">Syncthing эхэлж байна. Анх эхлэхэд хоёр минут хүртэл үргэлжилнэ</string>
+    <string name="sync_step_folders">Хадгалалтын хавтас нэмж байна</string>
+    <string name="sync_step_stop">Зогсоож байна</string>
+    <string name="sync_my_id_title">Энэ консолын ID</string>
+    <string name="sync_my_id_none">Syncthing ажиллахад гарна</string>
+    <string name="sync_my_id_message">Компьютер, утсан дээрээ Syncthing-ийг нээж «Add Remote Device»-ийг сонгоод энэ ID-г оруулах эсвэл кодыг уншуулна уу. Компьютер дараа нь доорх «Төхөөрөмж нэмэх» хэсэгт гарна.</string>
+    <string name="sync_devices_category">Синк хийж буй төхөөрөмж</string>
+    <string name="sync_devices_none">Төхөөрөмж нэмээгүй</string>
+    <string name="sync_device_connected">Холбогдсон</string>
+    <string name="sync_device_offline">Одоо холбогдоогүй</string>
+    <string name="sync_remove_title">%1$s төхөөрөмжтэй синк хийхээ зогсоох уу?</string>
+    <string name="sync_remove_message">Хадгалалт хоёр төхөөрөмжид хоёуланд нь үлдэнэ. Цаашид хоорондоо таарахгүй байж болно.</string>
+    <string name="sync_remove_button">Синк хийхээ зогсоох</string>
+    <string name="sync_add_category">Төхөөрөмж нэмэх</string>
+    <string name="sync_pending_summary">Энэ консолтой синк хийх хүсэлттэй</string>
+    <string name="sync_nearby_title">Төхөөрөмж %1$s</string>
+    <string name="sync_nearby_summary">Энэ Wi-Fi сүлжээнээс олдсон</string>
+    <string name="sync_add_hint">Компьютер, утсандаа Syncthing суулгаад энэ консолын ID-г (дээрх) нэмнэ үү. Өөр консол бол түүн дээр «Хадгалалтыг синк хийх»-ийг асаагаад эндээс сонгоно.</string>
+    <string name="sync_add_title">%1$s төхөөрөмжтэй хадгалалтыг синк хийх үү?</string>
+    <string name="sync_add_message">Зөвхөн өөрийн төхөөрөмжөө нэмээрэй. Төхөөрөмж энэ консолын хадгалалтыг авч, өөрчилж чадна.\n\nID: %1$s</string>
+    <string name="sync_add_button">Синк хийх</string>
+    <string name="sync_change_failed">Амжилтгүй. Syncthing ажиллаж байна уу? Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="sync_open_title">Syncthing нээх</string>
+    <string name="sync_open_summary">Бүх тохиргоо, бусад хавтас, синк хийсэн зүйлс</string>
+    <string name="sync_note">Өөр төхөөрөмж дээр тоглохын өмнө тоглоомоос гарна уу. Нэг хадгалалт хоёр талд өөрчлөгдвөл шинэ нь үндсэн файл болж, нөгөө нь хажууд нь .sync-conflict нэртэй үлдэнэ. Орлуулсан хадгалалтыг .stversions (сүүлийн 5) болон таны нөөцөд хадгална.</string>
+    <string name="sync_off_title">Хадгалалтын синк хийхийг унтраах уу?</string>
+    <string name="sync_off_message">Хадгалалт энэ консол болон бусад төхөөрөмжид үлдэнэ. Өөрчлөлтийг цаашид синк хийхгүй. Дараа ашиглахаар төхөөрөмжүүдийг санана.</string>
+    <string name="sync_off_button">Унтраах</string>
+    <string name="sync_failed_title">Хадгалалтын синк хийхийг асааж чадсангүй</string>
+    <string name="sync_error_missing">Syncthing апп суулгаагүй байна.</string>
+    <string name="sync_error_not_running">Syncthing эхэлсэнгүй. Syncthing-ийг нэг удаа нээгээд дахин оролдоно уу.</string>
+    <string name="sync_error_other">Syncthing тохируулахад алдаа гарлаа. Дахин оролдох эсвэл Syncthing-ийг нээгээд гараар тохируулна уу.</string>
+    <string name="sync_label_easyroms">EASYROMS дээрх тоглоомын хадгалалт</string>
+    <string name="sync_label_internal">Дотоод сан дахь тоглоомын хадгалалт</string>
+    <string name="where_summary">Нөөц хуулбарыг дотоод сангийн Backups/Saves болон EASYROMS/backups/saves хавтаст хадгална. USB диск залгасан бол түүнд бас хадгална. Хоёр хавтас нэг SD картанд байдаг тул нөөцөө хааяа компьютер эсвэл USB диск рүү хуулаарай. RetroArch, PPSSPP-ийн хадгалалт болон тоглоомын файлтай нэг хавтаст байгаа хадгалалтыг нөөцөлнө.</string>
+    <string name="settings_category">Тохиргоо</string>
+    <string name="settings_backup">Тохиргоог нөөцлөх</string>
+    <string name="settings_backup_sub">Лаунчер, амьтад, товчлуур, харагдац, RetroArch ба PPSSPP-ийг EASYROMS дээр нэг файлаар хадгална. Нууц үг, цаг, дэлгэцийн тохиргоог оруулахгүй.</string>
+    <string name="settings_restore">Тохиргоог сэргээх</string>
+    <string name="settings_restore_sub">EASYROMS дээрх файлаас, эсвэл өөр консолын файлаас</string>
+    <string name="settings_restore_ask">Энэ консолын тохиргоог EASYROMS-ийн тохиргоогоор солино, дараа нь дахин асна. Тоглоомын хадгалалт хэвээр үлдэнэ.</string>
+    <string name="settings_saved">Тохиргоог EASYROMS дээр нөөцлөлөө</string>
+    <string name="settings_none">EASYROMS дээр тохиргооны нөөц алга</string>
+    <string name="settings_failed">Амжилтгүй боллоо. EASYROMS байгаа эсэх, чөлөөт зай байгаа эсэхийг шалгана уу?</string>
+</resources>

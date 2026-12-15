@@ -72,7 +72,7 @@ public class ButtonFinderActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         final boolean setup = getIntent().getBooleanExtra(
                 com.google.android.setupcompat.util.WizardManagerHelper.EXTRA_IS_SETUP_FLOW, false);
-        if (setup) setTheme(R.style.Andr36oidSetupTheme);
+        if (setup) setTheme(R.style.andr36oidSetupTheme);
         super.onCreate(savedInstanceState);
         final ActionBar actionBar = getActionBar();
         if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(true);

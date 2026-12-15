@@ -6,13 +6,13 @@
 
 namespace joymouse {
 
-// Lets mouse mode and touch mode share the one physical pad. Each gets its own
-// PadPort; the pad is grabbed while either wants it grabbed, and stick events
+// Lets mouse mode, touch mode and Remote Control (which may make the console's own pad
+// another player) share the one physical pad. Each gets its own PadPort; the pad is grabbed while either wants it grabbed, and stick events
 // are reported while either needs them. evdev only allows one grab, so without
-// this the second mode to grab would fail.
+// this the second one to grab would fail.
 class SharedPad {
 public:
-    static constexpr int kClients = 2;
+    static constexpr int kClients = 3;
 
     explicit SharedPad(PadPort& real);
     SharedPad(const SharedPad&) = delete;

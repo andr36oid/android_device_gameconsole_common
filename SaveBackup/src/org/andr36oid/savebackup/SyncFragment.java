@@ -223,6 +223,7 @@ public class SyncFragment extends PreferenceFragment {
                 Helper.runBlocking(Helper.syncPrefsRequest(false), 60000);
             } else {
                 Prefs.get(c).edit().putBoolean(Prefs.SYNC, true).apply();
+                android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.savebackup.launcher"), null);
             }
             final String e = error;
             mHandler.post(() -> {
@@ -268,6 +269,7 @@ public class SyncFragment extends PreferenceFragment {
             // no longer started at boot
             if (!others) Helper.runBlocking(Helper.syncPrefsRequest(false), 60000);
             Prefs.get(c).edit().putBoolean(Prefs.SYNC, false).apply();
+            android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.savebackup.launcher"), null);
             mHandler.post(() -> {
                 mBusy = null;
                 mSwitch.setChecked(false);
@@ -358,7 +360,7 @@ public class SyncFragment extends PreferenceFragment {
                 mState = state;
                 mReachable = r;
                 if (state != null) {
-                    Prefs.get(c).edit().putInt(Prefs.SYNC_DEVICES, state.devices.size()).apply();
+                    if(Prefs.get(c).getInt(Prefs.SYNC_DEVICES,0)!=state.devices.size()){Prefs.get(c).edit().putInt(Prefs.SYNC_DEVICES, state.devices.size()).apply();c.getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.savebackup.launcher"),null);}
                 }
                 show();
                 if (mVisible) mHandler.postDelayed(mPoll, POLL_MS);

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="credits_title">鳴謝</string>
+    <string name="credits_tagline">適用於 RK3326 的 Android 11</string>
+    <string name="credits_team">開發團隊</string>
+    <string name="credits_role_port">最初移植</string>
+    <string name="credits_role_ux">使用者體驗和裝置支援</string>
+    <string name="credits_role_clones">相容機型支援</string>
+    <string name="credits_role_legend">審校、提供意見，絕對是傳奇人物</string>
+    <string name="credits_role_beta">測試版意見</string>
+    <string name="credits_on_youtube">在 YouTube 上</string>
+    <string name="credits_based_on">建基於以下前人作品</string>
+    <string name="credits_djparentx">dArkOSen 的 Linux 5.10 核心</string>
+    <string name="credits_lineageos">免費開放原始碼的 Android ROM</string>
+    <string name="credits_android">由 Google 開發</string>
+    <string name="credits_bfi">PakoVM 製作的黑幀插入功能</string>
+    <string name="credits_r36tuner">zenmode-adri 製作的 GPU 及記憶體超頻功能</string>
+    <string name="credits_dpadplayer">jbriones95 製作的 Music 應用程式</string>
+    <string name="credits_yabasanshiro">pirry 和 devMiyax 製作的 Saturn 模擬器</string>
+    <string name="credits_azahar">Azahar 團隊製作的 3DS 模擬器，延續 Citra</string>
+    <string name="credits_pocketnative">將 3DS 遊戲重新編譯後在主機上原生運行，作者 whovian64</string>
+    <string name="credits_deadstation">tyrannotorus 以 PPSSPP 製作的 PSP 模擬器</string>
+    <string name="credits_deadcast">tyrannotorus 以 Flycast 製作的 Dreamcast 模擬器</string>
+    <string name="credits_gammaos">TheGammaSqueeze 提供的構思與靈感</string>
+    <string name="credits_fpsmeter">rdevz-ph 提供效能浮窗使用的遊戲幀率量度方法</string>
+    <string name="credits_example_music">示範音樂</string>
+    <string name="credits_now_playing">正在播放：%2$s 的《%1$s》</string>
+</resources>

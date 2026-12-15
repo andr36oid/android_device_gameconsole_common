@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Асаалттай</string>
+    <string name="cx_off">Унтраалттай</string>
+    <string name="cx_default">Өгөгдмөл</string>
+    <string name="cx_touch">Мэдрэгчийн удирдлага</string>
+    <string name="cx_profile">Аппын профайл</string>
+    <string name="cx_choose_app">Апп сонгох</string>
+    <plurals name="cx_profiles">
+        <item quantity="one">%d профайл</item>
+        <item quantity="other">%d профайл</item>
+    </plurals>
+    <string name="cx_none">Байхгүй</string>
+</resources>

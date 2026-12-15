@@ -1,0 +1,7 @@
+<resources>
+ <string name="cx_on">On</string>
+ <string name="cx_off">Off</string>
+ <string name="cx_default">Default</string>
+ <string name="cx_builtin">Built-in pad</string>
+ <string name="cx_external">External pad</string>
+</resources>

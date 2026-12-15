@@ -694,6 +694,7 @@ static int supervise(char **argv,bool native,bool hotkeys) {
 static int remount_exec(const char *path) {
     struct statvfs v;
     if(statvfs(path,&v)) { perror("remount-exec: statvfs"); return 1; }
+    if(!(v.f_flag&ST_NOEXEC))return 0;
     unsigned long flags=MS_BIND|MS_REMOUNT;
     if(v.f_flag&ST_RDONLY)flags|=MS_RDONLY;
     if(v.f_flag&ST_NOSUID)flags|=MS_NOSUID;
@@ -702,6 +703,7 @@ static int remount_exec(const char *path) {
     if(v.f_flag&ST_NODIRATIME)flags|=MS_NODIRATIME;
     if(v.f_flag&ST_RELATIME)flags|=MS_RELATIME;
     if(mount(NULL,path,NULL,flags,NULL)) { perror("remount-exec: mount"); return 1; }
+    if(statvfs(path,&v)||(v.f_flag&ST_NOEXEC)){fputs("remount-exec: noexec remains\n",stderr);return 1;}
     return 0;
 }
 /* Android init supplies this global control socket to the kept supplicant.
@@ -753,7 +755,45 @@ done:
 #include "andr36oid-splash.h"
 #include "andr36oid-splash-scanout.h"
 #include "andr36oid-storage.h"
+#include "andr36oid-display-ready.h"
+static int check_active_display(void) {
+    if(!display_already_active()) {
+        fputs("direct display: kernel has no enabled active scanout; card0 not opened\n",stderr);
+        return 1;
+    }
+    int fd=open("/dev/dri/card0",O_RDWR|O_CLOEXEC);if(fd<0)return 1;
+    struct drm_set_client_cap cap={.capability=DRM_CLIENT_CAP_ATOMIC,.value=1};
+    if(ioctl(fd,DRM_IOCTL_SET_CLIENT_CAP,&cap)){perror("direct display atomic properties");close(fd);return 1;}
+    uint32_t ids[128];struct drm_mode_get_plane_res r={.count_planes=128,.plane_id_ptr=(uintptr_t)ids};
+    int result=1;
+    if(!ioctl(fd,DRM_IOCTL_MODE_GETPLANERESOURCES,&r) && r.count_planes<=128) {
+        for(unsigned i=0;i<r.count_planes;i++) {
+            struct drm_mode_get_plane plane={.plane_id=ids[i]};
+            if(ioctl(fd,DRM_IOCTL_MODE_GETPLANE,&plane) || !plane.fb_id || !plane.crtc_id)continue;
+            struct drm_mode_crtc c={.crtc_id=plane.crtc_id};uint64_t active=0;
+            if(ioctl(fd,DRM_IOCTL_MODE_GETCRTC,&c) || !c.mode_valid || !c.mode.hdisplay || !c.mode.vdisplay)continue;
+            if(splash_property(fd,plane.crtc_id,DRM_MODE_OBJECT_CRTC,"ACTIVE",&active) || active!=1)continue;
+            fprintf(stderr,"direct display: existing active crtc=%u plane=%u fb=%u legacy_fb=%u mode=%ux%u; no modeset performed\n",plane.crtc_id,plane.plane_id,plane.fb_id,c.fb_id,c.mode.hdisplay,c.mode.vdisplay);
+            result=0;break;
+        }
+    }
+    if(result)fputs("direct display: no already-active kernel scanout; use Android initialization\n",stderr);
+    close(fd);return result;
+}
+
+#include "andr36oid-boot-menu.h"
+#include "andr36oid-leave-menu.h"
+#include "andr36oid-bounded-exec.h"
+#include "andr36oid-first-frame.h"
 int main(int argc,char **argv) {
+    if(argc==2&&!strcmp(argv[1],"--frame-baseline"))return a36_frame_baseline();
+    if(argc==4&&!strcmp(argv[1],"--wait-guest-frame"))return a36_wait_guest_frame(argv[2],argv[3]);
+    if(argc>1&&!strcmp(argv[1],"--bounded-exec"))return a36_bounded_exec(argc-2,argv+2);
+    if(argc==5&&!strcmp(argv[1],"--boot-menu")){if(check_active_display())return 1;return boot_menu(argv[2],argv[3],argv[4]);}
+    if(argc==6&&!strcmp(argv[1],"--leave-menu")){if(check_active_display())return 1;return leave_menu(argv[2],argv[3],argv[4],argv[5]);}
+    if(argc==3&&!strcmp(argv[1],"--is-noexec")){struct statvfs v;if(statvfs(argv[2],&v))return 2;return (v.f_flag&ST_NOEXEC)?0:1;}
+    if(argc==3&&!strcmp(argv[1],"--private-mount"))return mount(NULL,argv[2],NULL,MS_REC|MS_PRIVATE,NULL)?1:0;
+    if(argc==2&&!strcmp(argv[1],"--check-active-display"))return check_active_display();
     if(argc==3&&!strcmp(argv[1],"--storage-recover"))return a36_storage_recover_cli(argv[2]);
     if(argc==3&&!strcmp(argv[1],"--storage"))return a36_storage_client(argv[2]);
     if(argc==4&&!strcmp(argv[1],"--populate-dev"))return stage_dev(argv[2],!strcmp(argv[3],"1"));
@@ -848,6 +888,11 @@ int main(int argc,char **argv) {
         if(access(readonly[i],F_OK)) continue;
         if(mount(readonly[i],readonly[i],NULL,MS_BIND,NULL) ||
            mount(NULL,readonly[i],NULL,MS_BIND|MS_REMOUNT|MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC,NULL)) fatal("read-only host proc controls");
+    }
+    if(native&&getenv("A36_CONTENT_VIEW")&&!strcmp(getenv("A36_CONTENT_VIEW"),"1")&&!access("/run/andr36oid-content-helper",X_OK)) {
+        pid_t content=fork();if(content<0)fatal("private content worker");
+        if(!content){execl("/run/andr36oid-content-helper","andr36oid-content-helper","content-refresh","/run/andr36oid-content",(char *)NULL);_exit(127);}
+        int status;if(waitpid(content,&status,0)!=content||!WIFEXITED(status)||WEXITSTATUS(status))fatal("private content view");
     }
     if(sethostname("andr36oid-linux",sizeof("andr36oid-linux")-1)) fatal("hostname");
     if(!strcmp(argv[2],"init") || !strcmp(argv[2],"native-init")) {

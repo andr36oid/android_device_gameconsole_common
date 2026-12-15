@@ -56,7 +56,6 @@
     <string name="games_folders">Donnez à chaque système son propre dossier, nommé par exemple nes, snes, gb, gba, megadrive ou psx. Les cartes préparées pour ArkOS ou dArkOS utilisent déjà ces noms, leurs jeux fonctionnent donc tels quels.</string>
     <string name="games_folders_ready">La console crée elle-même ces dossiers sur EASYROMS, avec un README qui indique quel système va où.</string>
     <string name="games_wifi_transfer">Pas d\'ordinateur ni de lecteur de carte sous la main ? Ouvrez Transfert Wi-Fi sur la console et scannez son QR code avec votre téléphone, ou saisissez l\'adresse affichée dans un navigateur sur le même réseau, pour envoyer des jeux directement sur EASYROMS.</string>
-    <string name="games_library">Daijishou, l\'écran d\'accueil, transforme ces dossiers en bibliothèque de jeux : ajoutez une plate-forme et choisissez son dossier sur EASYROMS.</string>
 
     <!-- Emulators -->
     <string name="emulators_title">Émulateurs</string>
@@ -144,7 +143,7 @@
     <string name="heatsink_needs">Il vous suffit d\'un dissipateur thermique à environ $2 fourni avec un pad thermique, d\'un tournevis et d\'un peu de colle chaude pour le maintenir en place.</string>
     <string name="battery_title">Entretien de la batterie</string>
     <string name="battery_percent_q">Le pourcentage de batterie semble faux</string>
-    <string name="battery_percent_a">La jauge de batterie estime la charge et apprend au fur et à mesure. Si la batterie s\'est vidée ou si la console est restée longtemps inutilisée, laissez la console allumée et chargez-la à 100 %. Laissez-la ensuite sur le chargeur encore une demi-heure. La jauge peut ainsi retrouver le bon niveau. Si vous avez fixé une limite de charge dans Paramètres &gt; Batterie &gt; Détails de la batterie, désactivez-la pour cela.</string>
+    <string name="battery_percent_a">La jauge de batterie estime la charge et apprend au fur et à mesure. Si la batterie s\'est vidée ou si la console est restée longtemps inutilisée, laissez la console allumée et chargez-la à 100 %. Laissez-la ensuite sur le chargeur encore une demi-heure. La jauge peut ainsi retrouver le bon niveau.</string>
     <string name="battery_details">Paramètres &gt; Batterie &gt; Détails de la batterie affiche la tension de la batterie : environ 4,2 V correspond à une batterie pleine, sous 3,5 V elle est presque vide.</string>
     <string name="battery_sleep_q">Veille ou extinction ?</string>
     <string name="battery_sleep_a">La veille (appui court sur Marche/Arrêt) convient pour les pauses, mais consomme encore un peu de batterie. Pour plus d\'une journée, éteignez la console depuis le menu Marche/Arrêt.</string>
@@ -177,9 +176,6 @@
     <string name="speed_stats">Le menu d\'alimentation affiche en haut l\'état de la console : CPU, TEMP, BAT, RAM et SD. SD indique la charge de la carte en %, avec sa vitesse de lecture et d\'écriture : une flèche verte vers le haut quand elle lit surtout, une flèche rouge vers le bas quand elle écrit surtout.</string>
     <string name="speed_overlay_stor">Dans la superposition des performances, avec l\'activité de la carte SD cochée, STOR indique la charge de la carte SD en %. Ce n\'est pas son taux de remplissage.</string>
     <string name="community_free">andr36oid est un logiciel libre. Si vous l\'avez payé, demandez au vendeur de vous rembourser.</string>
-    <string name="games_library_ready">Daijishou, l\'écran d\'accueil, possède déjà une plateforme pour chacun de ces systèmes, associée à son dossier sur EASYROMS. Au premier lancement, il propose de chercher des jeux : appuyez sur OK. Après l\'ajout de jeux, il le redemandera au prochain lancement. Les jeux ajoutés quand la console est allumée apparaissent après Synchroniser entièrement dans les réglages de bibliothèque de Daijishou. Pour d\'autres systèmes, ou une carte préparée avec .noroms, ajoutez une plateforme dans Daijishou et choisissez son dossier.</string>
-    <string name="games_library_simple">Votre écran d\'accueil est Simple UI, qui affiche des applis plutôt que des jeux. Pour une bibliothèque de jeux, ouvrez Daijishou depuis Applis : il connaît déjà ces dossiers et propose de chercher des jeux à l\'ouverture. Vous pouvez aussi lancer un jeu directement avec Charger du contenu dans RetroArch, ou depuis la liste des jeux de PPSSPP.</string>
-    <string name="games_library_simple_no_daijishou">Votre écran d\'accueil est Simple UI, qui affiche des applis plutôt que des jeux. Lancez un jeu avec Charger du contenu dans RetroArch, ou depuis la liste des jeux de PPSSPP, et sélectionnez-le dans son dossier sur EASYROMS. Pour retrouver la bibliothèque de Daijishou, allez dans Paramètres &gt; Applis et notifications &gt; Écran d\'accueil.</string>
     <string name="pads_title">Jouer avec une deuxième manette</string>
     <string name="pads_connect">Branchez une manette USB au port OTG, avec un adaptateur si nécessaire. Pour une manette Bluetooth, ouvrez Paramètres &gt; Commandes &gt; Manettes externes &gt; Associer une manette Bluetooth, mettez-la en mode d\'association et appuyez sur A sur son entrée dans la liste. La page explique ce mode pour les manettes Xbox, PlayStation, Switch et 8BitDo.</string>
     <string name="pads_players">Dans RetroArch, les boutons de la console restent le joueur 1. Les manettes ajoutées deviennent les joueurs 2, 3, etc., dans l\'ordre de la première pression d\'un bouton sur chacune.</string>
@@ -210,4 +206,5 @@
     <string name="clone_black_q">L\'écran reste noir ou les boutons ne fonctionnent pas</string>
     <string name="clone_black_a">Essayez le dossier suivant qui pourrait convenir à votre console. Si seul le logo de démarrage reste noir mais qu\'Android démarre, gardez les fichiers. Pour revenir en arrière, copiez les fichiers du dossier Backup ou de Panels/Panel4 à la racine de BOOT.</string>
     <string name="clone_emmc">Certains clones, comme R36 Ultra, R36 Max et R39 Max, démarrent d\'abord sur leur mémoire intégrée et peuvent totalement ignorer la carte SD.</string>
+    <string name="games_library_ready">Yasaburō, l\'écran d\'accueil, fait de ces dossiers une bibliothèque de jeux. Chaque système a son propre dossier sur EASYROMS. Yasaburō cherche les nouveaux jeux à chaque retour à l\'accueil et affiche un système dès que son dossier contient un jeu.</string>
 </resources>

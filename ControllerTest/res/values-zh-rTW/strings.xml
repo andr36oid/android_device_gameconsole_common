@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="test_title">控制器測試</string>
+    <string name="test_summary">測試各個按鍵和搖桿，查看電池狀態</string>
+    <!-- Bottom line. %1$d buttons pressed so far out of %2$d -->
+    <string name="test_hint">按住 START + SELECT 離開 · FN 回主畫面 · 已測試 <xliff:g id="done">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> 個按鍵</string>
+    <string name="test_all_tested">所有按鍵都正常</string>
+    <string name="test_leaving">正在離開</string>
+    <string name="test_no_key">按任意鍵</string>
+    <string name="test_no_stick">找不到類比搖桿</string>
+    <string name="test_battery_unknown">電池：無資料</string>
+</resources>

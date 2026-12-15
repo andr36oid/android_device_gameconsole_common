@@ -76,5 +76,7 @@
             android:exported="false"
             android:label="@string/pair_title"
             android:theme="@android:style/Theme.DeviceDefault.Settings" />
+        <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.controllers.launcher"
+            android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>
 </manifest>

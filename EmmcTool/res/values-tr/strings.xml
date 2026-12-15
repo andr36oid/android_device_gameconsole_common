@@ -6,7 +6,7 @@
     <string name="state_no_emmc">Bu konsolda andr36oid\'in açabileceği dahili bir eMMC yok.</string>
     <string name="state_open_tweaks">Kernel Tweaks\'i aç</string>
     <string name="state_off">Dahili eMMC kapalı. Kernel Tweaks > Dahili eMMC depolama seçeneğini açın, ardından konsolu yeniden başlatın.</string>
-    <string name="state_reading">eMMC okunuyor…</string>
+    <string name="state_reading">eMMC okunuyor</string>
     <string name="state_failed">eMMC\'nin ayrıntıları okunamadı.</string>
     <string name="state_missing">Açık, ama hiçbir eMMC yanıt vermedi. Bu konsolda olmayabilir ya da çekirdek, pinlerini başka bir şey kullandığı için kapalı bırakmış olabilir. Bir sorun raporunda ayrıntılar var.</string>
 
@@ -19,7 +19,7 @@
     <string name="made_firmware">%1$s, firmware %2$s</string>
     <string name="unknown">Bilinmiyor</string>
     <string name="wear_title">Aşınma</string>
-    <string name="wear_used">Nominal ömrünün %1$d–%2$d%% kullanıldı</string>
+    <string name="wear_used">Nominal ömrünün %1$d-%2$d%% kullanıldı</string>
     <string name="wear_worn_out">Aşındı: nominal ömrünü aştı</string>
     <string name="wear_unknown">Çip bunu bildirmiyor</string>
     <string name="wear_spare_low">Yedek bloklar azalıyor</string>
@@ -28,7 +28,7 @@
     <string name="speed_category">Okuma hızı</string>
     <string name="speed_title">Okuma hızını test et</string>
     <string name="speed_summary">Yaklaşık 16 saniye sürer ve yalnızca okur</string>
-    <string name="speed_running">Test ediliyor…</string>
+    <string name="speed_running">Test ediliyor</string>
     <string name="speed_result">Büyük dosyalar: %1$s/sn\nKüçük dosyalar: %2$d okuma/sn (%3$s/sn)</string>
     <string name="speed_failed">Hız testi eMMC\'yi okuyamadı.</string>
 
@@ -48,12 +48,12 @@
 
     <string name="confirm_title">%1$s yedeklensin mi?</string>
     <string name="confirm_text">%1$s, %2$s üzerindeki \"eMMC backup\" klasörüne kaydedilir. İşlem bitene kadar konsol uyanık kalır.</string>
-    <string name="confirm_split">Bu depolama FAT32 kullanıyor; bu da 4 GB\'a kadar dosyaları destekler, bu yüzden görüntü numaralı parçalara bölünür (.001, .002…). Görüntüyü kullanmadan önce bilgisayarda birleştirin.</string>
+    <string name="confirm_split">Bu depolama FAT32 kullanıyor; bu da 4 GB\'a kadar dosyaları destekler, bu yüzden görüntü numaralı parçalara bölünür (.001, .002). Görüntüyü kullanmadan önce bilgisayarda birleştirin.</string>
     <string name="confirm_ok">Yedekle</string>
     <string name="no_space_title">Yeterli alan yok</string>
     <string name="no_space_text">%1$s için %2$s boş alan gerekiyor, %3$s var.</string>
 
-    <string name="progress_title">Yedekleniyor…</string>
+    <string name="progress_title">Yedekleniyor</string>
     <string name="progress_starting">Başlıyor. Durdurmak için dokunun.</string>
     <string name="progress_summary">%1$s / %2$s, %3$s kaldı. Durdurmak için dokunun.</string>
     <string name="stop_title">Yedekleme durdurulsun mu?</string>
@@ -78,7 +78,7 @@
     <string name="inst_cancel">İptal</string>
     <string name="inst_continue">Devam</string>
     <string name="inst_start">Başlat</string>
-    <string name="inst_working">Çalışıyor…</string>
+    <string name="inst_working">Çalışıyor</string>
     <string name="inst_details">Ayrıntılar</string>
     <string name="inst_elapsed">%1$s süredir çalışıyor</string>
     <string name="inst_left">%1$s kaldı</string>
@@ -91,7 +91,7 @@
     <string name="inst_st_failed">Başarısız</string>
     <string name="inst_st_restart">Yeniden başlatma bekleniyor</string>
 
-    <string name="inst_checking">Konsol denetleniyor…</string>
+    <string name="inst_checking">Konsol denetleniyor</string>
     <string name="inst_checks">Hiçbir şey yazılmadan önce</string>
     <string name="inst_inspect_failed">Kurulum programı konsolu inceleyemedi.</string>
     <string name="inst_check_again">Yeniden denetle</string>
@@ -162,7 +162,7 @@
     <string name="inst_finished">Şimdiye kadar tamamlanan</string>
     <string name="inst_log">Günlük</string>
     <string name="inst_problems">Neyi durduruyor</string>
-    <string name="inst_starting">Başlatılıyor…</string>
+    <string name="inst_starting">Başlatılıyor</string>
     <string name="inst_start_summary">0. adım yalnızca eMMC\'yi okur. Henüz eMMC\'ye hiçbir şey yazılmaz.</string>
     <string name="inst_sectors">%1$s, sektör %2$d-%3$d</string>
     <string name="inst_op_run">%1$s / %2$s, %3$s/sn</string>
@@ -310,4 +310,9 @@ eMMC\'deki her şey bu imajla değiştirilir.</string>
     <string name="inst_goback_stock">Konsolu kapat. SD kart yoksa fabrika sistemini başlatır. 1. yuvada bu kart varsa uygulamaların ve verilerinle andr36oid\'i başlatır.</string>
     <string name="inst_chk_size_datacard">Veri kartı kurulumu için yeterli (veriler SD kartta kalır)</string>
     <string name="inst_dc_where_small">Bu eMMC, Android verilerini barındırmak için çok küçük olduğundan veriler SD kartta kalır. Sistem eMMC\'ye kurulur ve konsol verileri için kartı kullanır. Veri kartı konsolda kalmalıdır: kart olmadan Android başlamaz.\n\nŞimdi seçim yapacaksınız. Veri kartı, eMMC testi başarıyla başladıktan sonra en son oluşturulur.</string>
+    <string name="inst_dc_relink_title">Veri kartını yeniden kullan</string>
+    <string name="inst_dc_relink_body">Bu konsolun veri kartı takılı, ancak Android eMMC üzerindeki verilerle açıldı. Hiçbir şey silinmedi. Veri kartını yeniden kullanabilir veya eMMC üzerindeki verilerle devam edebilirsiniz. O zamandan beri eMMC üzerinde yaptığınız değişikliklere kartı kullanırken erişemezsiniz. İki kopya da saklanır.</string>
+    <string name="inst_dc_keep_emmc">eMMC verileriyle devam et</string>
+    <string name="inst_dc_relink_go">Veri kartını yeniden kullan</string>
+    <string name="inst_dc_relink_restart">Veri kartınızı kullanmak için yeniden başlatın. Konsol, kart seçiminizi korumak için bir kez daha yeniden başlar. O zamandan beri eMMC üzerinde yaptığınız değişikliklere kartı kullanırken erişemezsiniz. İki kopya da saklanır.</string>
 </resources>

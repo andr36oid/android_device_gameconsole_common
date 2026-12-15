@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="andr36oid_hint_select">選擇</string>
+    <string name="andr36oid_hint_back">返回</string>
+    <string name="andr36oid_hint_close">關閉</string>
+    <string name="andr36oid_hint_scroll">捲動</string>
+</resources>

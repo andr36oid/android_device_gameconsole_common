@@ -1,0 +1,13 @@
+ <resources>
+ <string name="cx_last_saved_short">Сохранено %1$s</string>
+ <string name="cx_failed_short">Ошибка</string>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_report">Отчёт о проблеме</string>
+    <string name="cx_collecting">Сбор данных</string>
+    <string name="cx_saved">Отчёт сохранён</string>
+    <string name="cx_failed">Сбой последнего отчёта</string>
+    <string name="cx_none">Отчётов пока нет</string>
+    <string name="cx_last_saved">Сохранён %1$s</string>
+</resources>

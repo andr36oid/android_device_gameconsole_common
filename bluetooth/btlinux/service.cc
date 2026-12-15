@@ -17,6 +17,7 @@
 #define LOG_TAG "android.hardware.bluetooth@1.1-service.btusb"
 
 #include <android/hardware/bluetooth/1.1/IBluetoothHci.h>
+#include <hidl/HidlLazyUtils.h>
 #include <hidl/HidlSupport.h>
 #include <hidl/HidlTransportSupport.h>
 #include <utils/Log.h>
@@ -32,7 +33,10 @@ using ::android::hardware::bluetooth::V1_1::btlinux::BluetoothHci;
 int main(int /* argc */, char** /* argv */) {
   sp<IBluetoothHci> bluetooth = new BluetoothHci;
   configureRpcThreadpool(1, true);
-  android::status_t status = bluetooth->registerAsService();
+  // Lazy: hwservicemanager starts this on the first getService() (the
+  // interface lines in the rc), and it exits once the stack lets go.
+  android::status_t status =
+      android::hardware::LazyServiceRegistrar::getInstance().registerService(bluetooth);
   if (status == android::OK)
     joinRpcThreadpool();
   else

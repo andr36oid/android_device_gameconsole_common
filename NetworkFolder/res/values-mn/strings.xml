@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Сүлжээний хавтас</string>
+    <string name="app_summary">Компьютер эсвэл NAS дээрх хуваалцсан хавтсыг энэ тоглоомын төхөөрөмжөөс нээх</string>
+    <string name="intro">Хуваалцсан хавтас бүх аппад дотоод санах ойд “Network” нэрээр харагдана. Том тоглоом Wi-Fi сүлжээгээр удаан ачаална. Компьютер унтарсан үед хавтас хоосон байна.</string>
+    <string name="connect">Холбох</string>
+    <string name="disconnect">Холболт салгах</string>
+    <string name="state_on">Холбогдсон</string>
+    <string name="state_off">Холбогдоогүй</string>
+    <string name="state_working">Холбож байна</string>
+    <string name="server">Компьютер эсвэл NAS</string>
+    <string name="server_hint">Нэр эсвэл хаяг, жишээ нь 192.168.1.20</string>
+    <string name="share">Хуваалцсан хавтас</string>
+    <string name="share_hint">Сүлжээн дэх нэр, жишээ нь Games</string>
+    <string name="user">Хэрэглэгч</string>
+    <string name="user_hint">Хүн бүр нээж болох хавтас бол хоосон орхиорой</string>
+    <string name="password">Нууц үг</string>
+    <string name="password_set">Тохируулсан</string>
+    <string name="at_start">Асаах бүрд холбох</string>
+    <string name="error_config">Эхлээд компьютер болон хуваалцсан хавтсаа оруулна уу. Таслал, хашилт ашиглаж болохгүй.</string>
+    <string name="error_server">Компьютер хариу өгөхгүй байна. Асаалттай, нэг сүлжээнд холбогдсон, хуваалцах тохиргоо нь идэвхтэй эсэхийг шалгана уу.</string>
+    <string name="error_login">Хэрэглэгчийн нэр эсвэл нууц үг буруу байна</string>
+    <string name="error_share">Ийм нэртэй хуваалцсан хавтас алга</string>
+    <string name="error_kernel">Энэ систем сүлжээний хавтас нээж чадахгүй</string>
+    <string name="drive_category">Энэ төхөөрөмжийг компьютертэй хуваалцах</string>
+    <string name="drive">Энэ төхөөрөмжийг сүлжээний диск болгох</string>
+    <string name="drive_about">Нэг сүлжээнд байгаа компьютер, Mac эсвэл утаснаас тоглоомын карт болон дотоод санах ойг нээж болно. Идэвхтэй үедээ бага зэрэг шуурхай санах ой ашиглана.</string>
+    <string name="drive_login">Хаяг болон нууц үг</string>
+    <string name="drive_address">\\\\%1$s (Windows) эсвэл smb://%1$s</string>
+    <string name="drive_no_network">Одоогоор сүлжээгүй байна</string>
+    <string name="drive_user">Хэрэглэгч andr36oid, нууц үг %1$s. Шинэ нууц үг авахын тулд дарна уу.</string>
+    <string name="drive_new_title">Шинэ нууц үг үүсгэх үү?</string>
+    <string name="drive_new_message">Хуучин нууц үгийг хадгалсан компьютер, Mac эсвэл утас шинэ нууц үгээр дахин нэвтрэх шаардлагатай.</string>
+    <string name="drive_new_yes">Шинэ нууц үг</string>
+</resources>

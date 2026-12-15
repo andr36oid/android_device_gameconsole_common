@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">ئوچۇق</string>
+    <string name="cx_off">تاقاق</string>
+    <string name="cx_default">كۆڭۈلدىكى</string>
+    <string name="cx_cpu">CPU چاستوتىسى</string>
+    <string name="cx_gpu">GPU چاستوتىسى</string>
+    <string name="cx_ram">RAM چاستوتىسى</string>
+    <string name="cx_uv">توك بېسىمىنى تۆۋەنلەت</string>
+    <string name="cx_apps">ئەپ سەپلىمىلىرى</string>
+    <string name="cx_boost">چاستوتا ئۆستۈرۈش ئوچۇق</string>
+    <string name="cx_speed">ئۆستۈرۈلگەن سۈرئەت</string>
+    <string name="cx_app_count">%1$d خاس سەپلىمە</string>
+    <plurals name="cx_app_count">
+        <item quantity="one">%d خاس سەپلىمە</item>
+        <item quantity="other">%d خاس سەپلىمە</item>
+    </plurals>
+    <plurals name="cx_app_count_short">
+        <item quantity="one">%d ئەپ</item>
+        <item quantity="other">%d ئەپ</item>
+    </plurals>
+</resources>

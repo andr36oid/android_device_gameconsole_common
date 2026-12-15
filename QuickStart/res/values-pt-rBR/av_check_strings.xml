@@ -7,14 +7,12 @@
     <string name="av_chip_on">%1$s\nLigado</string>
     <string name="av_chip_off">%1$s\nDesligado</string>
     <string name="av_sound_title">Teste de som</string>
-    <string name="av_sound_body">Uma melodia curta está tocando em loop. Você ouve a música?</string>
-    <string name="av_sound_playing">A música está tocando…</string>
-    <string name="av_sound_opt_speaker">Sim – pelo alto-falante</string>
-    <string name="av_sound_opt_hp">Sim – pelos fones de ouvido (conecte-os)</string>
+    <string name="av_sound_opt_speaker">Sim - pelo alto-falante</string>
+    <string name="av_sound_opt_hp">Sim - pelos fones de ouvido (conecte-os)</string>
     <string name="av_sound_opt_none">Nenhum som</string>
     <string name="av_sound_skip">Pular este teste</string>
     <string name="av_sound_replay_hint">Y reproduz a melodia novamente</string>
-    <string name="av_sound_speaker_ok">Ótimo – o som está funcionando.</string>
+    <string name="av_sound_speaker_ok">Ótimo - o som está funcionando.</string>
     <string name="av_sound_hp_prompt">Conecte seus fones de ouvido. Escolha \"Estou ouvindo\" assim que a música sair por eles.</string>
     <string name="av_sound_hp_hear">Estou ouvindo</string>
     <string name="av_sound_hp_still">Ainda sem som</string>
@@ -25,4 +23,9 @@
     <string name="av_sound_hear_yes">Sim, estou ouvindo</string>
     <string name="av_sound_hear_no">Ainda nada</string>
     <string name="av_sound_left_default">Deixamos o som no padrão. Você pode alterá-lo mais tarde em Configurações › Sistema › Ajustes do kernel.</string>
+    <string name="av_sound_body">Uma melodia curta testa o alto-falante e a saída de fones. Ela só toca quando você quiser.</string>
+    <string name="av_sound_playing">A música está tocando. Você consegue ouvir?</string>
+    <string name="av_sound_ready">Pronto para começar.</string>
+    <string name="av_sound_play">Tocar melodia de teste</string>
+    <string name="av_sound_play_again">Tocar de novo</string>
 </resources>

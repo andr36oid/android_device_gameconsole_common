@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">An</string>
+    <string name="cx_off">Aus</string>
+    <string name="cx_default">Standard</string>
+    <string name="cx_play">Spielzeit heute</string>
+    <string name="cx_breaks">Pausenerinnerungen</string>
+    <string name="cx_parental">Kindersicherung</string>
+    <string name="cx_pin">PIN nötig</string>
+    <plurals name="cx_minutes"><item quantity="one">%d Minute</item><item quantity="other">%d Minuten</item></plurals>
+</resources>

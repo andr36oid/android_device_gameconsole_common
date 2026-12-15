@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="usb_check_title">USB ئۈسكۈنىلىرى</string>
+    <string name="usb_check_summary">نېمە چېتىلغان، ئىشلەۋاتامدۇ؟</string>
+    <string name="usb_check_link_summary">OTG غا نېمە چېتىلغان ۋە ئىشلىگەن-ئىشلىمىگەنلىكىنى كۆرۈڭ</string>
+    <string name="usb_check_plugged_in">ھازىر چېتىلغانلار</string>
+    <string name="usb_check_none">ھېچنېمە چېتىلمىغان</string>
+    <string name="usb_check_none_summary">ئۈسكۈنىنى OTG ئېغىزىغا چېتىڭ، كېرەك بولسا OTG ماسلاشتۇرغۇچ ياكى تارقاتقۇچ ئىشلىتىڭ. بۇ بەت ئۆزى يېڭىلىنىدۇ.</string>
+    <string name="usb_check_port_device">OTG ئېغىزى كومپيۇتېرغا ئۇلاشقا تەڭشەلگەن (USB ھالىتى). قايتا ئالماشتۇرمىغۇچە قوشۇمچە ئۈسكۈنىلەر ئىشلىمەيدۇ.</string>
+    <string name="usb_check_works">ئىشلەيدۇ</string>
+    <string name="usb_check_wifi_off">قوللايدۇ. ئىشلىتىش ئۈچۈن Wi-Fi نى ئېچىڭ.</string>
+    <string name="usb_check_not_started">قوللايدۇ، ئەمما قوزغاتقۇچ قوزغالمىدى. چىقىرىپ قايتا چېتىڭ.</string>
+    <string name="usb_check_no_power">بايقالدى، ئەمما قوزغالمىدى. ئېغىز بېرەلەيدىغاندىن كۆپ توك كېرەك بولۇشى مۇمكىن. ئايرىم توك مەنبەلىك تارقاتقۇچنى سىناڭ.</string>
+    <string name="usb_check_cd_mode">قوزغاتقۇچ CD ھالىتىدە. ئۈسكۈنە بىر نەچچە سېكۇنتتا ئۆزى ئالماشتۇرىدۇ. شۇ ھالەتتە قالسا، چىقىرىپ قايتا چېتىڭ.</string>
+    <string name="usb_check_cd_unknown">قوزغاتقۇچ CD ھالىتىدە، ئۈسكۈنە ئۇنى قانداق ئالماشتۇرۇشنى بىلمەيدۇ (ئۆزەك <xliff:g id="chip_id" example="0bda:1a2b">%1$s</xliff:g>).</string>
+    <string name="usb_check_not_supported">قوللىمايدۇ (ئۆزەك <xliff:g id="chip_id" example="0bda:885a">%1$s</xliff:g>)</string>
+    <string name="usb_check_not_supported_named">قوللىمايدۇ: <xliff:g id="chip_name" example="Realtek RTL8852AU">%1$s</xliff:g> (ئۆزەك <xliff:g id="chip_id" example="0bda:885a">%2$s</xliff:g>)</string>
+    <string name="usb_check_bt_only">Bluetooth ئىشلەيدۇ. Wi-Fi نى قوللىمايدۇ (ئۆزەك <xliff:g id="chip" example="0bda:d723">%1$s</xliff:g>).</string>
+    <string name="usb_check_wifi_hint">RTL8188، RTL8811CU/8821CU، RTL8812BU ياكى MT7601U ئۆزەكلىك ماسلاشتۇرغۇچ ئىشلەيدۇ.</string>
+    <string name="usb_check_kind_wifi">Wi-Fi ماسلاشتۇرغۇچ</string>
+    <string name="usb_check_kind_bluetooth">Bluetooth ماسلاشتۇرغۇچ</string>
+    <string name="usb_check_kind_network">تور ماسلاشتۇرغۇچ ياكى مودېم</string>
+    <string name="usb_check_kind_audio">ئاۋاز كارتىسى ياكى مىكروفونلۇق تىڭشىغۇچ</string>
+    <string name="usb_check_kind_gamepad">ئويۇن كونتروللىغۇچى</string>
+    <string name="usb_check_kind_keyboard">ھەرپتاختا</string>
+    <string name="usb_check_kind_mouse">چاشقىنەك</string>
+    <string name="usb_check_kind_input">كونتروللىغۇچ، ھەرپتاختا ياكى چاشقىنەك</string>
+    <string name="usb_check_kind_storage">USB دىسكا ياكى كارتا ئوقۇغۇچ</string>
+    <string name="usb_check_kind_serial">تەرتىپلىك ئېغىز ماسلاشتۇرغۇچى</string>
+    <string name="usb_check_kind_video">كامېرا ياكى TV قوبۇللىغۇچ</string>
+    <string name="usb_check_kind_hub">USB تارقاتقۇچ</string>
+    <string name="usb_check_kind_other">USB ئۈسكۈنىسى</string>
+    <string name="usb_check_tree">USB ئۇلىنىش دەرىخى</string>
+    <string name="usb_check_tree_summary">ھەر تارقاتقۇچ ۋە ئېغىزغا نېمە چېتىلغان، سۈرئىتى ۋە توك تەلىپى</string>
+    <string name="usb_check_copy">تەپسىلات كۆچۈر</string>
+    <string name="usb_check_copy_summary">جامائەت سۆھبىتىدە سوئال سوراشقا. تەپسىلات مەسىلە دوكلاتىغىمۇ كىرىدۇ.</string>
+    <string name="usb_check_copied">تەپسىلات كۆچۈرۈلدى</string>
+    <string name="usb_check_about">«ئۆزەك» ئۈسكۈنىنىڭ ID سى (ئىشلىگۈچى:مودېل). ياردەم سورىغاندا ئۆزەكنى ئېيتىڭ. ئۈسكۈنە ھەققىدىكى بارلىق ئۇچۇرنى كۆرۈش ئۈچۈن ئۇنىڭدا A نى بېسىڭ.</string>
+</resources>

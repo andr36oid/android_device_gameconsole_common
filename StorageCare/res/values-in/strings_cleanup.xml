@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Heading for the individual cleanup actions on the Storage page. -->
+    <string name="cleanup_category">Pembersihan cepat</string>
+    <!-- Button that removes older downloaded system updates after confirmation. -->
+    <string name="cleanup_updates">Hapus pembaruan lama</string>
+    <!-- Button that clears Android app caches after confirmation. -->
+    <string name="cleanup_caches">Hapus cache aplikasi</string>
+    <!-- Button that removes abandoned temporary files from backup and compression jobs. -->
+    <string name="cleanup_leftovers">Hapus berkas sisa</string>
+    <!-- Button that removes generated emulator shader caches. -->
+    <string name="cleanup_shaders">Hapus cache shader</string>
+    <!-- Confirmation for removing old system update downloads. -->
+    <string name="cleanup_updates_confirm">Pembaruan terbaru yang sudah diunduh dan pembaruan yang sedang berjalan akan disimpan.</string>
+    <!-- Confirmation for interrupted job results. The old files are temporary data. -->
+    <string name="cleanup_leftovers_confirm">Hapus berkas cadangan dan kompresi disk yang belum selesai dan berumur lebih dari sehari?</string>
+    <!-- Confirmation for generated emulator cache cleanup. -->
+    <string name="cleanup_shaders_confirm">Game akan membuat ulang cache shader ini saat Anda bermain berikutnya.</string>
+    <!-- Status after a quick cleanup action finishes. -->
+    <string name="cleanup_done">Pembersihan selesai.</string>
+</resources>

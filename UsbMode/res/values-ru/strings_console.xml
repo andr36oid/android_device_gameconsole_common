@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_on">Вкл.</string>
+    <string name="cx_off">Выкл.</string>
+    <string name="cx_default">По умолчанию</string>
+    <string name="cx_mode">Режим USB</string>
+    <string name="cx_device">Компьютер</string>
+    <string name="cx_host">Аксессуары</string>
+    <string name="cx_drive">Виртуальный диск</string>
+    <string name="cx_pad">USB-контроллер</string>
+    <string name="cx_input">Клавиатура и мышь</string>
+    <string name="cx_sharing">Доступ открыт</string>
+    <string name="cx_not_sharing">Доступ закрыт</string>
+</resources>

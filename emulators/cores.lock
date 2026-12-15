@@ -17,7 +17,7 @@ fceumm              foss           GPL-2.0-or-later    jni    .                 
 gambatte            foss           GPL-2.0-only        jni    libgambatte/libretro  COPYING              -                                         https://github.com/libretro/gambatte-libretro.git   d9d6cd06382d1ced30de34d56d3609452323dab1
 mgba                foss           MPL-2.0             cmake  .                     LICENSE              -DLIBMGBA_ONLY=ON,-DBUILD_LIBRETRO=ON     https://github.com/libretro/mgba.git                7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
 gpsp                foss           GPL-2.0-or-later    jni    .                     COPYING              -                                         https://github.com/libretro/gpsp.git                5819380c2ffb0900219d700a382ee68c464ebb99
-pcsx_rearmed        foss           GPL-2.0-or-later    jni    .                     COPYING              -                                         https://github.com/libretro/pcsx_rearmed.git        ff81ed17a15241d2f3730cdd7585b38e172532ca
+pcsx_rearmed        foss           GPL-2.0-or-later    jni    .                     COPYING              -                                         https://github.com/andr36oid/pcsx_rearmed.git       0adba0c8ff080de9f6445ae53235b22795014e9a
 mednafen_pce_fast   foss           GPL-2.0-or-later    jni    .                     COPYING              -                                         https://github.com/libretro/beetle-pce-fast-libretro.git 076a24e1b10f76f3a7a8e849d25fab89f81ce1e9
 gearsystem          foss           GPL-3.0-only        jni    platforms/libretro    LICENSE              -                                         https://github.com/drhelius/Gearsystem.git          0e35ec681bac7850d1518057aac38e4522066e16
 clownmdemu          foss           AGPL-3.0-or-later   cmake  .                     LICENCE.txt          -DUNITY_BUILD=ON                          https://github.com/Clownacy/clownmdemu-libretro.git f8395036544d806ebc68fd110a5621c49991a91d
@@ -26,11 +26,11 @@ mednafen_wswan      foss           GPL-2.0-or-later    jni    .                 
 stella2014          foss           GPL-2.0-or-later    jni    .                     stella/license.txt   -                                         https://github.com/libretro/stella2014-libretro.git 7d1361e407e63f29e52892655069e5fb4096e691
 prosystem           foss           GPL-2.0-only        jni    .                     License.txt          -                                         https://github.com/libretro/prosystem-libretro.git  8a88014287c7a01cd568067e5a557d0a2b2a051f
 handy               foss           Zlib                jni    .                     lynx/license.txt     -                                         https://github.com/libretro/libretro-handy.git      bc55d462f0b2d6b073ea93dc552ebd73cec60fd1
-snes9x2010          noncommercial  LicenseRef-snes9x   jni    .                     LICENSE.txt          -                                         https://github.com/libretro/snes9x2010.git          fe690dd321fa5a46b5234a2bde089d2518c62b0e
+snes9x2010          noncommercial  LicenseRef-snes9x   jni    .                     LICENSE.txt          -                                         https://github.com/andr36oid/snes9x2010.git         689b712b27736075d791e080c996b17e0fb5c819
 genesis_plus_gx     noncommercial  LicenseRef-gpgx     jni    libretro              LICENSE.txt          -                                         https://github.com/libretro/Genesis-Plus-GX.git     c2838c7dc4236fc2fe94e5dbd08b41486067918e
-picodrive           noncommercial  LicenseRef-picodrive jni   .                     COPYING              -                                         https://github.com/libretro/picodrive.git           ab021146b70eef7ec0ac2afe06a94e9b4c16ef74
+picodrive           noncommercial  LicenseRef-picodrive jni   .                     COPYING              -                                         https://github.com/andr36oid/picodrive.git          30a0da5edd0906303d96bda503908ff0dd09e71b
 nestopia            foss           GPL-2.0-or-later    jni    libretro              COPYING              -                                         https://github.com/libretro/nestopia.git            8f00f500912a847062de432e38765c7285483e62
-mupen64plus_next_gles3 foss        GPL-2.0-or-later    jni    libretro              LICENSE              GLES3=1                                   https://github.com/libretro/mupen64plus-libretro-nx.git 6752836de8b224febfd5708444755b77712ac939
+mupen64plus_next_gles3 foss        GPL-2.0-or-later    jni    libretro              LICENSE              GLES3=1,A35=1                             https://github.com/andr36oid/mupen64plus-libretro-nx.git 77caad58ad761c8daa388840784af3059b8f62ac
 mednafen_supergrafx foss           GPL-2.0-or-later    jni    .                     COPYING              -                                         https://github.com/libretro/beetle-supergrafx-libretro.git 3c6fcd3deded54ebecd69408f108407ac03d11b5
 mednafen_vb         foss           GPL-2.0-or-later    jni    .                     COPYING              -                                         https://github.com/libretro/beetle-vb-libretro.git  83ed42608601fb7b01d41e4f8fb2007a37b8c84e
 pokemini            foss           GPL-3.0-or-later    jni    .                     LICENSE              -                                         https://github.com/libretro/PokeMini.git            132111b76343559860532a1ccc094f93f1ed5650
@@ -51,9 +51,9 @@ neocd               noncommercial  LicenseRef-neocd jni .      LICENSE.md,src/3r
 snes9x              noncommercial  LicenseRef-snes9x   jni    libretro              LICENSE              -                                         https://github.com/libretro/snes9x.git              fae2fea08f74180759ef540ee94259213f503480
 vice_x64            noncommercial  LicenseRef-vice jni .       COPYING              -                                         https://github.com/libretro/vice-libretro.git       9d7983826ea792f6cce7fdfe6c09488129c6f886
 vecx                noncommercial  LicenseRef-vecx jni .    LICENSE.md           -                                         https://github.com/libretro/libretro-vecx.git       8f671cc9d737f2890c3ce19e177e2984dcae121f
-# yabasanshiro: pirry's Yaba Sanshiro for the R36S (github.com/pirrypirrypirry/yabasanshiro-pirry, 1.6.3 = b50948b)
+# yabasanshiro: pirry's Yaba Sanshiro for the R36S (github.com/pirrypirrypirry/yabasanshiro-pirry, 1.6.4 = 4b7b772)
 # with our libretro build fixes on branch andr36oid of github.com/andr36oid/yabasanshiro-pirry
-yabasanshiro        foss           GPL-2.0-or-later    jni    yabause/src/libretro  LICENSE,THIRD-PARTY-NOTICES.md,yabause/src/musashi/readme.txt,yabause/src/libchdr/LICENSE.txt,yabause/src/libchdr/deps/flac-1.3.3/COPYING.Xiph,yabause/src/libchdr/deps/lzma-19.00/LICENSE,yabause/src/libchdr/deps/zlib-1.2.11/README - https://github.com/andr36oid/yabasanshiro-pirry.git 94fbf37a8cffeb945af2301d85e9fcab9d20cf78
+yabasanshiro        foss           GPL-2.0-or-later    jni    yabause/src/libretro  LICENSE,THIRD-PARTY-NOTICES.md,yabause/src/musashi/readme.txt,yabause/src/libchdr/LICENSE.txt,yabause/src/libchdr/deps/flac-1.3.3/COPYING.Xiph,yabause/src/libchdr/deps/lzma-19.00/LICENSE,yabause/src/libchdr/deps/zlib-1.2.11/README - https://github.com/andr36oid/yabasanshiro-pirry.git f930e4679daa57faae6f89b198328f066eeef841
 
 # Additional A35 candidates. Build and device validation pending; see more-cores report.
 # VICE embeds system ROMs; keep the companions in the same restricted tier as x64.
@@ -112,3 +112,19 @@ b2 foss GPL-3.0-only jni . README.md,src/COPYING - https://github.com/zoltanvb/b
 bk foss LicenseRef-bk jni . COPYING - https://github.com/libretro/bk-emulator.git 92042a753289cedf05e7e6bd8e75849f83e48966
 sameduck foss MIT jni libretro LICENSE - https://github.com/LIJI32/SameBoy.git 5619abdb01cee6bedb47599cdb5532c318443b52
 81 noncommercial LicenseRef-81 script . LICENSE - https://github.com/libretro/81-libretro.git fa7094910d040baa5fd8b11dbf6a1a618330ecd9
+
+# Vulkan-capable GPU cores (reports/vulkan-cores). Each picks Vulkan or GLES from
+# RetroArch's video driver, so they also run on the GLES-only images.
+# flycast is a script build: API 24 for getifaddrs (see scripts/cores/flycast.sh).
+swanstation foss GPL-3.0-only cmake . LICENSE - https://github.com/libretro/swanstation.git 631f0fb31b809e0f889d7c551fe695788e39c1d3
+flycast foss GPL-2.0-only script . LICENSE - https://github.com/andr36oid/flycast.git d4ee8e12a4c800ac7c175b02a3e36553c04b0bb5
+# deadcast is experimental: Deadcast (Flycast with tyrannotorus's speed changes) with Flycast's libretro front end put back, Vulkan only.
+deadcast foss GPL-2.0-only script . LICENSE - https://github.com/andr36oid/emulator-dreamcast-deadcast.git 48a22f0b3b8ad68447b527345dd9b4ec8fb22630
+# Deadstation (experimental): PSP, Vulkan only, our libretro port of Deadstation (PPSSPP fork for the TrimUI Brick)
+deadstation foss GPL-2.0-or-later script . LICENSE - https://github.com/andr36oid/emulator-deadstation-portable.git a77b389bf8ee9da4315b34ea1740f31c8ef7c4d9
+
+# Azahar 2127.0.1 with the pinned Android nano patch series and the layout switch (azahar-a36-layout.followup.patch).
+azahar foss GPL-2.0-or-later script . license.txt - https://github.com/azahar-emu/azahar.git fd4c9abd98345dbefff9cef07aadaf61ee1f683d
+# GameCube and PS2: shipped hidden (Yasaburo switch, never in release notes), gameplay is far below full speed here
+dolphin foss GPL-2.0-or-later script . COPYING - https://github.com/libretro/dolphin.git 66244e60306b33616efd2026ed7f4a8ca9704d46
+play foss BSD-2-Clause script . License.txt - https://github.com/jpd002/Play-.git c15873b58aeaa6ae6dd0e2886b6d4804afa9c76d

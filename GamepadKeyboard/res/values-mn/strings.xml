@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Удирдлагын гар</string>
+    <string name="hint_grid">A удаан дарах: өргөлт · L1/R1 заагч зөөх · L2 нуух · R2 том бичвэр · R3 стикийн гар</string>
+    <string name="hint_sticks">Зүүн стик: бүлэг · баруун стик: үсэг, тавьж бичих · B устгах · X зай · Y том үсэг · START оруулах · R3 товч</string>
+    <string name="stick_left">бүлэг</string>
+    <string name="stick_right">тавьж бичих</string>
+    <string name="key_space">зай</string>
+    <string name="key_go">Шилжих</string>
+    <string name="key_search">Хайх</string>
+    <string name="key_send">Илгээх</string>
+    <string name="key_next">Дараах</string>
+    <string name="key_done">Дуусгах</string>
+    <string name="key_previous">Буцах</string>
+    <string name="no_other_keyboard">Өөр гар суулгаагүй.</string>
+    <string name="switched_to_tv">Android TV гар асаалттай. Буцах зам: Тохиргоо > Систем > Хэл &amp; оролт > Дэлгэц дээрх гар > Удирдлагын гар.</string>
+    <string name="which_self">Ашиглаж буй гар: Удирдлагын гар</string>
+    <string name="which_self_summary">Өмнөх хувилбарт байсан Android TV гарыг ашиглах бол сонгоно уу</string>
+    <string name="which_other">Ашиглаж буй гар: өөр гар</string>
+    <string name="which_other_summary">Удирдлагын гарыг дахин ашиглах бол сонгоно уу</string>
+    <string name="pref_layout">Үсгийн байрлал</string>
+    <string name="pref_sticks_summary">Товчны оронд хоёр стикийн дугуйтай гарыг нээнэ. R3-аар хэдийд ч солино.</string>
+    <string name="pref_auto_big">Гар бичвэрийг халхалбал харуулах</string>
+    <string name="pref_auto_big_summary">Бичих талбар гарын доор орвол бичвэрийг дээр нь том мөрөөр харуулна. R2-оор гараар асаана.</string>
+    <string name="pref_hints">Товчны заавар харуулах</string>
+    <string name="pref_hints_summary">Товчны дээрх мөр ба товч тус бүрийн нэр</string>
+    <string name="buttons_title">Товч</string>
+    <string name="buttons_help">Чиглэлийн товч эсвэл зүүн стик: шилжих\nA: бичих (өргөлттэй үсэгт удаан дарах: é, ü, ß)\nB: устгах (хоосон бол хаах)\nX: зай\nY: том үсэг (хоёр дарахад том үсгийг түгжих)\nL1 / R1: бичвэрийн заагч зөөх\nL2: гар хаах\nR2: том бичвэрийг асаах, унтраах\nStart: оруулах / дуусгах\nSelect: үсэг эсвэл тэмдэг\nL3: Android TV гар руу шилжих\nR3: товчлуурт гар эсвэл стикийн гар\n\nСтикээр бичихдээ зүүн стикээр дөрвөн үсгийн бүлгээ сонгоно. Баруун стикээр үсгээ заагаад тавихад бичигдэнэ.</string>
+    <string-array name="layout_entries">
+        <item>Автомат (системийн хэлээр)</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+        <item>AZERTY</item>
+    </string-array>
+    <string name="pref_sticks">Стикийн гараар эхлэх</string>
+</resources>

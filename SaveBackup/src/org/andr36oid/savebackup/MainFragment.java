@@ -73,17 +73,32 @@ public class MainFragment extends PreferenceFragment {
             start(Helper.backupRequest(getActivity(), "usb", true));
             return true;
         });
+        findPreference("settings_backup").setOnPreferenceClickListener(p -> {
+            start("action=settings_backup\n");
+            return true;
+        });
+        findPreference("settings_restore").setOnPreferenceClickListener(p -> {
+            new android.app.AlertDialog.Builder(getActivity())
+                    .setTitle(R.string.settings_restore)
+                    .setMessage(R.string.settings_restore_ask)
+                    .setPositiveButton(R.string.settings_restore,
+                            (d, w) -> start("action=settings_restore\n"))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return true;
+        });
         findPreference("restore").setOnPreferenceClickListener(p -> {
             startActivity(new Intent(getActivity(), RestoreActivity.class));
             return true;
         });
         findPreference(Prefs.AUTO).setOnPreferenceChangeListener((p, v) -> {
             // the preference is saved after this returns
-            mHandler.post(() -> Schedule.update(getActivity()));
+            mHandler.post(() -> {Schedule.update(getActivity());getActivity().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.savebackup.launcher"),null);});
             return true;
         });
         mKeep.setOnPreferenceChangeListener((p, v) -> {
             showKeep((String) v);
+            mHandler.post(()->android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.savebackup.launcher"),null));
             return true;
         });
         showKeep(mKeep.getValue());
@@ -119,6 +134,17 @@ public class MainFragment extends PreferenceFragment {
     private void finished(String status) {
         final Context c = getActivity();
         if (c == null) return;
+        if (status.contains(" settings_")) {
+            if (status.equals("done settings_restore")) {
+                c.getSystemService(android.os.PowerManager.class).reboot(null);
+                return;
+            }
+            Toast.makeText(c, status.startsWith("done") ? R.string.settings_saved
+                    : status.endsWith("_none") ? R.string.settings_none
+                    : R.string.settings_failed, Toast.LENGTH_LONG).show();
+            showIdle();
+            return;
+        }
         mOutcome = status.startsWith("done list") || status.startsWith("done plan")
                 || status.startsWith("done restore") ? null : Texts.backupDone(c, status);
         if (mOutcome != null) Toast.makeText(c, mOutcome, Toast.LENGTH_LONG).show();

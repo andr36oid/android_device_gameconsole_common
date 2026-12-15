@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="battery_details">設定 > バッテリー > バッテリーの詳細には、バッテリー電圧が表示されます。約4.2 Vで満充電、3.5 V未満でほぼ空です。</string>
-    <string name="battery_percent_a">バッテリー残量の表示は充電量を推定し、使いながら学習していきます。バッテリーが空になった場合や、本体を長期間使わなかった場合は、本体の電源を入れたまま100%まで充電し、充電器にさらに30分つないでおいてください。そうすると残量の表示が正しい値に合い直します。設定 > バッテリー > バッテリーの詳細で充電上限を設定している場合は、この作業のためにオフにしてください。</string>
+    <string name="battery_percent_a">バッテリー残量の表示は充電量を推定し、使いながら学習していきます。バッテリーが空になった場合や、本体を長期間使わなかった場合は、本体の電源を入れたまま100%まで充電し、充電器にさらに30分つないでおいてください。そうすると残量の表示が正しい値に合い直します。</string>
     <string name="battery_percent_q">バッテリー残量の％表示が正しくありません</string>
     <string name="battery_sleep_a">スリープ（電源ボタンを短く押す）は休憩のときに便利ですが、わずかにバッテリーを消費します。1日以上使わない場合は、電源メニューから電源を切ってください。</string>
     <string name="battery_sleep_q">スリープにするか、電源を切るか？</string>
@@ -37,7 +37,6 @@
     <string name="emulators_updates">エミュレーターは通常のアプリです。アンインストールすることもできます。F-Droidをインストールすると、F-Droidから更新できます。</string>
     <string name="games_folders">nes、snes、gb、gba、megadrive、psx など、システムごとに専用のフォルダを作ってください。ArkOSやdArkOS用に準備されたカードは、すでにこれらの名前を使っているので、ゲームがそのまま動きます。</string>
     <string name="games_folders_ready">本体がEASYROMSにこれらのフォルダを自動で作成し、どのシステムをどこに入れるかを書いたREADMEも入ります。</string>
-    <string name="games_library">ホーム画面のDaijishouが、これらのフォルダをゲームライブラリにまとめます。プラットフォームを追加して、EASYROMS上のフォルダを選んでください。</string>
     <string name="games_title">ゲーム</string>
     <string name="games_where">ゲームは、SDカードのEASYROMSパーティションに入れます。パソコンでは、カードがEASYROMSという名前のドライブとして表示されます。本体では、「ファイル」アプリの EASYROMS ストレージになります。</string>
     <string name="games_wifi_transfer">パソコンやカードリーダーがない場合は、本体で「Wi-Fi transfer」を開き、表示されるQRコードをスマートフォンで読み取るか、表示されたアドレスを同じネットワーク上のブラウザに入力してください。ゲームをEASYROMSに直接送れます。</string>
@@ -141,12 +140,9 @@
     <string name="welcome_settings_search">設定で項目を検索する</string>
     <string name="welcome_title">ようこそ</string>
     <string name="welcome_tutorial">チュートリアルで、もう一度ボタンを試してみてください</string>
-    <string name="games_library_ready">ホーム画面の Daijishou には、これらのシステムごとのプラットフォームが用意され、EASYROMS の各フォルダーが設定されています。初回起動時にゲームを検索するか聞かれたら、OK を押してください。後からゲームを追加すると、次の起動時に再び聞かれます。電源が入った状態で追加したゲームは、Daijishou のライブラリー設定で「すべて同期」を実行すると表示されます。他のシステムや .noroms で準備したカードでは、Daijishou にプラットフォームを追加してフォルダーを選んでください。</string>
-    <string name="games_library_simple">ホーム画面は Simple UI で、ゲームではなくアプリを表示します。ゲームライブラリーを使うには「アプリ」から Daijishou を開いてください。これらのフォルダーは設定済みで、開くとゲームの検索を促されます。RetroArch の「コンテンツをロード」や PPSSPP のゲーム一覧から直接起動することもできます。</string>
-    <string name="games_library_simple_no_daijishou">ホーム画面は Simple UI で、ゲームではなくアプリを表示します。RetroArch の「コンテンツをロード」か PPSSPP のゲーム一覧から、EASYROMS のフォルダー内のゲームを選んで起動してください。Daijishou のライブラリーに戻すには、設定 &gt; アプリと通知 &gt; ホーム画面を開いてください。</string>
     <string name="pads_title">2 台目のコントローラーで遊ぶ</string>
     <string name="pads_connect">USB コントローラーを OTG ポートにつなぎます。必要ならアダプターを使ってください。Bluetooth の場合は、設定 &gt; 操作 &gt; 外部コントローラー &gt; Bluetooth コントローラーをペアリングを開き、コントローラーをペア設定モードにして、一覧で選んで A を押します。このページには Xbox、PlayStation、Switch、8BitDo のペア設定方法が載っています。</string>
-    <string name="pads_players">RetroArch では本体のボタンがプレイヤー 1 のままになります。追加のコントローラーは、初めてボタンを押した順にプレイヤー 2、3…になります。</string>
+    <string name="pads_players">RetroArch では本体のボタンがプレイヤー 1 のままになります。追加のコントローラーは、初めてボタンを押した順にプレイヤー 2、3になります。</string>
     <string name="pads_alone">大きいコントローラーで 1 人で遊びたい場合は、設定 &gt; 操作 &gt; RetroArch でのプレイヤー 1 を「外部コントローラー」にしてください。先に RetroArch を終了してください。変更は次の起動から有効です。</string>
     <string name="pads_menu">どのコントローラーでも、L1 + R1 + Start + Select、または Xbox、PS、キャプチャーボタンで RetroArch メニューが開きます。Start + Select を 2 回押すとゲームを終了します。PSP のゲームは 1 人用で、すべてのコントローラーが同じプレイヤーを操作します。</string>
     <string name="trouble_panel_a">本体の画面が、このカードの設定対象とは異なります。PC で BOOT、次に Panels を開いてください。いずれかの Panel フォルダーの全ファイルを BOOT の直下にコピーして上書きします。標準は Panel4 なので、他のフォルダーを順に試してください。</string>
@@ -174,4 +170,5 @@
     <string name="clone_black_q">画面が黒いまま、またはボタンが動かない</string>
     <string name="clone_black_a">本体に合いそうな次のフォルダーを試してください。起動ロゴだけが黒く、Android が起動するなら、そのままで構いません。元に戻すには Backup フォルダーか Panels/Panel4 のファイルを BOOT 直下にコピーしてください。</string>
     <string name="clone_emmc">R36 Ultra、R36 Max、R39 Max などの一部クローン機は、内蔵メモリから先に起動するため、SD カードをまったく読まない場合があります。</string>
+    <string name="games_library_ready">ホーム画面の Yasaburō は、EASYROMS の各機種のフォルダーからゲームライブラリを作ります。ホーム画面に戻るたびに新しいゲームを自動で探します。フォルダーにゲームが入ると、その機種が表示されます。</string>
 </resources>

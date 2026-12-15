@@ -12,12 +12,12 @@
     <string name="sync_switch_off">Kapalı</string>
     <string name="sync_switch_on">Açık. Wi-Fi\'dayken şarj olurken ve bu sayfa açıkken eşitler.</string>
     <string name="sync_status_off">Oyun kayıtlarınız ve kayıt durumlarınız, eklediğiniz her cihazda Wi-Fi üzerinden, bulut olmadan aynı tutulur. ROM\'lar asla kopyalanmaz. Syncthing uygulamasını kullanır.</string>
-    <string name="sync_status_starting">Syncthing başlatılıyor…</string>
+    <string name="sync_status_starting">Syncthing başlatılıyor</string>
     <string name="sync_status_no_devices">Henüz cihaz yok. Aşağıdan bir tane ekleyin.</string>
-    <string name="sync_status_scanning">Değişen kayıtlar aranıyor…</string>
+    <string name="sync_status_scanning">Değişen kayıtlar aranıyor</string>
     <plurals name="sync_status_syncing">
-        <item quantity="one">Eşitleniyor, %1$d dosya kaldı…</item>
-        <item quantity="other">Eşitleniyor, %1$d dosya kaldı…</item>
+        <item quantity="one">Eşitleniyor, %1$d dosya kaldı</item>
+        <item quantity="other">Eşitleniyor, %1$d dosya kaldı</item>
     </plurals>
     <plurals name="sync_status_errors">
         <item quantity="one">%1$d dosya eşitlenemedi. Ayrıntılar için Syncthing\'i açın.</item>
@@ -26,10 +26,10 @@
     <string name="sync_status_folder_error">Bir kayıt klasörü eşitlenemiyor. EASYROMS bağlı mı? Ayrıntılar için Syncthing\'i açın.</string>
     <string name="sync_status_waiting">Burada güncel. Cihazlarınızın çevrimiçi olması bekleniyor.</string>
     <string name="sync_status_done">Güncel</string>
-    <string name="sync_step_prepare">Syncthing ayarlanıyor…</string>
-    <string name="sync_step_start">Syncthing başlatılıyor. İlk başlatma iki dakikaya kadar sürer…</string>
-    <string name="sync_step_folders">Kayıt klasörleri ekleniyor…</string>
-    <string name="sync_step_stop">Durduruluyor…</string>
+    <string name="sync_step_prepare">Syncthing ayarlanıyor</string>
+    <string name="sync_step_start">Syncthing başlatılıyor. İlk başlatma iki dakikaya kadar sürer</string>
+    <string name="sync_step_folders">Kayıt klasörleri ekleniyor</string>
+    <string name="sync_step_stop">Durduruluyor</string>
     <string name="sync_my_id_title">Bu konsolun kimliği</string>
     <string name="sync_my_id_none">Syncthing çalışınca gösterilir</string>
     <string name="sync_my_id_message">Bilgisayarınızda veya telefonunuzda Syncthing\'i açın, Uzak Cihaz Ekle\'yi (Add Remote Device) seçin ve bu kimliği girin ya da kodu tarayın. Bilgisayar sonra aşağıda Cihaz ekle altında görünür.</string>
