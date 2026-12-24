@@ -290,8 +290,7 @@ public class CreditsActivity extends Activity {
         project(R.drawable.logo_azahar, "Azahar", R.string.credits_azahar);
         project(R.drawable.logo_pocketnative, "Pocket Native", R.string.credits_pocketnative, false,
                 "whovian64/pocket-native");
-        project(R.drawable.avatar_tyrannotorus, "Deadstation", R.string.credits_deadstation, true);
-        project(R.drawable.avatar_tyrannotorus, "Deadcast", R.string.credits_deadcast, true);
+        project(R.drawable.avatar_tyrannotorus, "tyrannotorus", R.string.credits_tyrannotorus, true);
         project(R.drawable.logo_gammaos, "GammaOS", R.string.credits_gammaos);
         project(R.drawable.logo_fpsmeter, "FPS Meter", R.string.credits_fpsmeter);
 

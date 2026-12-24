@@ -10,7 +10,7 @@
     <string name="credits_role_beta">Masukan beta</string>
     <string name="credits_on_youtube">di YouTube</string>
     <string name="credits_based_on">Berdasarkan karya dari</string>
-    <string name="credits_djparentx">Kernel Linux 5.10 dari dArkOSen</string>
+    <string name="credits_djparentx">Kernel Linux 5.10 dari DavOS, dan DavPSP</string>
     <string name="credits_lineageos">ROM Android gratis dan open source</string>
     <string name="credits_android">oleh Google</string>
     <string name="credits_bfi">Penyisipan frame hitam, oleh PakoVM</string>
@@ -19,8 +19,7 @@
     <string name="credits_yabasanshiro">Emulator Saturn, oleh pirry dan devMiyax</string>
     <string name="credits_azahar">Emulator 3DS, oleh tim Azahar, penerus Citra</string>
     <string name="credits_pocketnative">Menjalankan game 3DS secara native, dikompilasi ulang untuk konsol, oleh whovian64</string>
-    <string name="credits_deadstation">Emulator PSP berbasis PPSSPP, oleh tyrannotorus</string>
-    <string name="credits_deadcast">Emulator Dreamcast berbasis Flycast, oleh tyrannotorus</string>
+    <string name="credits_tyrannotorus">Deadstation (PSP, berbasis PPSSPP) dan Deadcast (Dreamcast, berbasis Flycast)</string>
     <string name="credits_gammaos">Ide dan inspirasi, oleh TheGammaSqueeze</string>
     <string name="credits_fpsmeter">Cara overlay performa mengukur FPS game, oleh rdevz-ph</string>
 

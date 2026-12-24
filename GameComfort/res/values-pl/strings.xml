@@ -121,4 +121,16 @@
     <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
     <string name="wifi_off_in_games">Wi-Fi wyłączone w grach</string>
     <string name="wifi_off_in_games_summary">Oszczędza baterię. Wi-Fi wraca w launcherze i zostaje włączone, gdy działa Remote Control, Cast lub hotspot.</string>
+    <string name="game_mode_level">Tryb</string>
+    <string-array name="game_mode_level_entries"><item>Wył.</item>
+        <item>Cicho</item>
+        <item>Stabilny</item>
+        <item>Maks.</item></string-array>
+    <string-array name="game_mode_level_summaries"><item>Wył. - w grach nic się nie zmienia, także w „Tryb automatyczny”</item>
+        <item>Cicho - bez powiadomień, gdy włączony jest tryb gry</item>
+        <item>Stabilny - jak „Cicho”, a w każdej grze częstotliwości nie spadają poniżej pełnej fabrycznej prędkości; wybrane podkręcenie może być wyższe</item>
+        <item>Maks. - jak „Stabilny”, a w grach karta graficzna i pamięć działają z najwyższą prędkością, także z wybranym podkręceniem</item></string-array>
+    <string name="first_start_busy">andr36oid wciąż przygotowuje twoje aplikacje. Przez kilka minut może działać wolno, potem ruszy z pełną prędkością.</string>
+    <string name="game_not_loaded">Nie można wczytać %1$s. Plik może być uszkodzony lub niekompletny albo brakuje pliku BIOS.</string>
+    <string name="game_not_loaded_arcade">Nie można wczytać %1$s. Gry arcade potrzebują zestawu przygotowanego dla tego emulatora: %2$s.</string>
 </resources>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">تىڭشىغۇچنى بايقاش</string>
+    <string name="sf_hp_det_normal">ئادەتتىكى</string>
+    <string name="sf_hp_det_flipped">تەتۈر</string>
+    <string name="sf_hp_det_flip_what">تىڭشىغۇچ ئېغىزىنىڭ ئۈزچات ھالىتىنى تەتۈر ئوقۇيدۇ.</string>
+    <string name="sf_spk_hp_force">ياڭراتقۇ ۋە تىڭشىغۇچ ھەمىشە ئوچۇق</string>
+    <string name="sf_spk_hp_force_what">ئاۋاز ياڭراتقۇ ۋە تىڭشىغۇچتىن تەڭ چىقىدۇ.</string>
+    <string name="sf_spk_amp">ياڭراتقۇ كۈچەيتكۈچى</string>
+    <string name="sf_spk_amp_auto">كونترول سۇپىسىنىڭ ھۆججەتلىرى بەلگىلىگەندەك</string>
+    <string name="sf_spk_amp_builtin">ئىچكى</string>
+    <string name="sf_spk_amp_external">تاشقى</string>
+    <string name="sf_spk_amp_what">ياڭراتقۇنى قايسى كۈچەيتكۈچنىڭ قوزغىتىدىغانلىقى: ئاۋاز ئۆزىكىنىڭ ئىچىدىكىمۇ ياكى تاختىدىكى ئايرىم كۈچەيتكۈچمۇ.</string>
+    <string name="sf_max_volume">ئەڭ يۇقىرى ئاۋاز</string>
+    <string name="sf_max_volume_what">ئەڭ يۇقىرى ئاۋاز باسقۇچىنى تۆۋەنلىتىدۇ. ئاۋاز بالدىقىنىڭ ئۈستى يېڭى چەك بولىدۇ.</string>
+    <string name="sf_max_volume_full">تولۇق ئاۋاز</string>
+    <string name="sf_max_volume_90" formatted="false">تولۇق ئاۋازنىڭ 90% ى</string>
+    <string name="sf_max_volume_80" formatted="false">تولۇق ئاۋازنىڭ 80% ى</string>
+    <string name="sf_max_volume_70" formatted="false">تولۇق ئاۋازنىڭ 70% ى</string>
+    <string name="sf_max_volume_60" formatted="false">تولۇق ئاۋازنىڭ 60% ى</string>
+    <string name="sf_max_volume_50" formatted="false">تولۇق ئاۋازنىڭ 50% ى</string>
+    <string name="sf_max_volume_40" formatted="false">تولۇق ئاۋازنىڭ 40% ى</string>
+    <string name="sf_max_volume_30" formatted="false">تولۇق ئاۋازنىڭ 30% ى</string>
+    <string name="sf_max_volume_20" formatted="false">تولۇق ئاۋازنىڭ 20% ى</string>
+    <string name="sf_max_volume_10" formatted="false">تولۇق ئاۋازنىڭ 10% ى</string>
+    <string name="sf_power_chip_log">توك ئۆزىكى خاتىرىسى</string>
+    <string name="sf_power_chip_log_what">توك ئۆزىكىدىكى (RK817) توكلىغۇچ، توك ئۆلچىگۈچ ۋە ئاۋاز بۆلەكلىرى قىلىۋاتقان ئىشىنى خاتىرىلەيدۇ.</string>
+    <string name="sf_on">ئوچۇق</string>
+    <string name="sf_off">تاقاق</string>
+    <string name="sf_spk_keep_on">ياڭراتقۇ كۈچەيتكۈچىنى ئوچۇق تۇتۇش</string>
+    <string name="sf_spk_keep_on_what">كۈچەيتكۈچنى بىر نەچچە سېكۇنت جىمجىتلىقتىن كېيىن ئۆچۈرمەي، ئاۋازلار ئارىلىقىدىمۇ ئىشلەۋاتقان ھالەتتە قالدۇرىدۇ.</string>
+    <string name="sf_main_body">ئاۋازنى سىناش ئۈچۈن قىسقا مۇزىكا قويۇلىدۇ. سىز باشلىمىغۇچە ھېچنېمە ئاڭلانمايدۇ.\n\nئاۋاز خاتا ئاڭلانسا، «مەسىلە بار»نى تاللاڭ. andr36oid سىز بىلەن بىرلىكتە تۈزىتىشلەرنى بىر-بىرلەپ سىنايدۇ.</string>
+    <string name="sf_sounds_good">ئاۋاز ياخشى</string>
+    <string name="sf_something_wrong">مەسىلە بار</string>
+    <string name="sf_all_settings">بارلىق ئاۋاز تەڭشەكلىرى</string>
+    <string name="sf_symptoms_title">قانداق مەسىلە؟</string>
+    <string name="sf_symptoms_body">ئاڭلىغىنىڭىزنى تاللاڭ. andr36oid بىر تەڭشەكنى ئۆزگەرتىپ، مۇزىكىنى قايتا قويىدۇ ۋە ياخشىلاندىمۇ دەپ سورايدۇ. سىز ھەئە دېمىسىڭىز، ھېچنېمە ئۆزگەرگەن پېتى قالمايدۇ.</string>
+    <string name="sf_sym_no_speaker">ياڭراتقۇدىن ئاۋاز چىقمايدۇ</string>
+    <string name="sf_sym_no_headphones">تىڭشىغۇچتىن ئاۋاز چىقمايدۇ</string>
+    <string name="sf_sym_speaker_with_headphones">تىڭشىغۇچ چېتىلسىمۇ ياڭراتقۇ ئاۋاز چىقىرىدۇ</string>
+    <string name="sf_sym_no_sound">پەقەت ئاۋاز يوق</string>
+    <string name="sf_sym_cut_off">ئاۋازنىڭ بېشى كېسىلىپ قالىدۇ</string>
+    <string name="sf_sym_crackle">ئاۋاز يۇقىرى بولسا چىرىلدايدۇ ياكى غوڭۇلدايدۇ</string>
+    <string name="sf_sym_hiss">ياڭراتقۇ شىرىلدايدۇ</string>
+    <string name="sf_listen_speaker">تىڭشىغۇچنى ئېلىۋېتىپ، ياڭراتقۇنى ئاڭلاڭ.</string>
+    <string name="sf_listen_headphones">تىڭشىغۇچ چېتىپ ئاڭلاڭ.</string>
+    <string name="sf_listen_both">تىڭشىغۇچ چېتىقلىق ھالدا ئاڭلاڭ. ئاندىن ئېلىۋېتىڭ: ياڭراتقۇ قايتا ئاۋاز چىقىرىشى كېرەك.</string>
+    <string name="sf_listen_any">ياڭراتقۇنى ئاڭلاڭ، تىڭشىغۇچىڭىز بولسا ئۇنىمۇ.</string>
+    <string name="sf_listen_cut_off">مۇزىكا توختاپ، بىر نەچچە سېكۇنت ساقلاپ قايتا باشلىنىدۇ. ئۇنىڭ دەسلەپكى ئاھاڭلىرىنى ئاڭلاڭ.</string>
+    <string name="sf_listen_crackle">ئاۋاز كۇنۇپكىلىرى بىلەن ئاۋازنى ئەڭ يۇقىرىغا چىقىرىپ ئاڭلاڭ.</string>
+    <string name="sf_listen_hiss">مۇزىكا توختىدى. ياڭراتقۇنى بىر نەچچە سېكۇنت ئاڭلاڭ.</string>
+    <string name="sf_try_changed">ئۆزگەرتىلدى: %1$s ئەمدى «%2$s».</string>
+    <string name="sf_try_ask">ياخشىلاندىمۇ؟</string>
+    <string name="sf_try_count">تۈزىتىش %1$d / %2$d</string>
+    <string name="sf_applying">تەڭشەك ئۆزگەرتىلىۋاتىدۇ...</string>
+    <string name="sf_better">ياخشىلاندى - ساقلاش</string>
+    <string name="sf_not_better_next">ياخشىلانمىدى - كېيىنكىسىنى سىناش</string>
+    <string name="sf_not_better_last">ياخشىلانمىدى - ئەسلىگە قايتۇرۇش</string>
+    <string name="sf_play_after_pause">سەل توختاپ قويۇش</string>
+    <string name="sf_stop">مۇزىكىنى توختىتىش</string>
+    <string name="sf_quiet">بىر نەچچە سېكۇنت جىمجىتلىق...</string>
+    <string name="sf_kept">ساقلاندى: %1$s ئەمدى «%2$s». يەنە مەسىلە بارمۇ؟</string>
+    <string name="sf_undone">ئەسلىگە قايتۇرۇلدى. تەڭشەك بۇرۇنقىدەك.</string>
+    <string name="sf_not_taken">ئويۇن ماشىنىسى بۇ تەڭشەكنى قوبۇل قىلمىدى.</string>
+    <string name="sf_tried_all">ھېچقايسى تۈزىتىش ياردەم قىلمىدى، شۇڭا ھەممىسى بۇرۇنقى ھالىتىگە قايتتى. ئويۇن ماشىنىسىنىڭ ئۆزىدە كاشىلا بولۇشى مۇمكىن.\n\nمەسىلە دوكلاتى ئۈچۈن «بارلىق ئاۋاز تەڭشەكلىرى»دە توك ئۆزىكى خاتىرىسىنى ئېچىڭ.</string>
+    <string name="sf_no_setting">بۇ ئويۇن ماشىنىسىدا بۇنى تۈزىتەلەيدىغان تەڭشەك يوق.</string>
+    <string name="sf_already_set">ياردىمى بولىدىغان تەڭشەكلەر ئاللىقاچان قوللىنىلغان. بۇ يەردە سىنايدىغان باشقا نەرسە يوق.</string>
+    <string name="sf_hiss_no_fix">شىرىلداش ياڭراتقۇ كۈچەيتكۈچىدىن كېلىدۇ. andr36oid ئاۋاز ئاخىرلاشقاندىن بىر نەچچە سېكۇنت كېيىن ئۇنى ئاللىقاچان ئۆچۈرىدۇ. بۇ يەردىكى ھېچقانداق تەڭشەك ئۇنى پەسەيتەلمەيدۇ.</string>
+    <string name="sf_pick_another">باشقا مەسىلە تاللاش</string>
+    <string name="sf_back_to_check">ئاۋاز سىنىقىغا قايتىش</string>
+    <string name="sf_move_on">ھازىرچە داۋاملاشتۇرۇش</string>
+    <string name="sf_all_body">andr36oid نىڭ بارلىق ئاۋاز تەڭشەكلىرى. بىرىنى تاللاپ ئۇنىڭ نېمە قىلىدىغانلىقىنى ئوقۇڭ ۋە باشقا قىممەتنى سىناڭ. سىز ساقلىمىسىڭىز ئەسلىگە قايتىدۇ.\n\nY مۇزىكىنى قويىدۇ. بۇلارنى «تەڭشەكلەر › سىستېما › Kernel Tweaks»تىنمۇ تاپالايسىز.</string>
+    <string name="sf_not_on_console">بۇ ئويۇن ماشىنىسىدا يوق</string>
+    <string name="sf_default_mark">%1$s (كۆڭۈلدىكى)</string>
+    <string name="sf_default_line">بۇ ئويۇن ماشىنىسىنىڭ كۆڭۈلدىكىسى: %1$s</string>
+    <string name="sf_media_volume">مېدىيا ئاۋازى</string>
+    <string name="sf_hp_det_flip_helps">ياڭراتقۇ ئاۋازسىز قالسا ياكى ئاۋاز ھەرگىز تىڭشىغۇچقا ئۆتمىسە سىناپ بېقىڭ.</string>
+    <string name="sf_spk_hp_force_helps">پەقەت ئاۋاز بولمىسا ياكى تىڭشىغۇچقا ھەرگىز ئاۋاز كەلمىسە سىناپ بېقىڭ.</string>
+    <string name="sf_spk_amp_helps">تىڭشىغۇچ ئىشلەپ، ياڭراتقۇ ئاۋازسىز قالسا سىناپ بېقىڭ.</string>
+    <string name="sf_spk_keep_on_helps">جىمجىتلىقتىن كېيىنكى تۇنجى ئاۋاز كېسىلىپ قالسا سىناپ بېقىڭ. ياڭراتقۇ توختىماي شىرىلدىسا ئۆچۈرۈڭ.</string>
+    <string name="sf_max_volume_helps">يۇقىرى ئاۋاز چىرىلدىسا ياكى غوڭۇلدىسا سىناپ بېقىڭ.</string>
+    <string name="sf_power_chip_log_helps">پەقەت مەسىلە دوكلاتى ئۈچۈن. ئاۋازنى ئۆزگەرتمەيدۇ. ئىش تۈگىگەندىن كېيىن قايتا ئۆچۈرۈڭ.</string>
+    <string name="sf_try_changing">ئۆزگەرتىلىۋاتىدۇ: %1$s «%2$s» قىلىنىۋاتىدۇ...</string>
+    <string name="sf_undoing">ئۆزگەرتىش ئەسلىگە قايتۇرۇلۇۋاتىدۇ...</string>
+    <string name="sf_keep_ask">مۇزىكىنى قويۇپ ئاڭلاڭ. بۇ ئۆزگەرتىشنى ساقلامسىز؟</string>
+    <string name="sf_keep">ساقلاش</string>
+    <string name="sf_undo">ئەسلىگە قايتۇرۇش</string>
+    <string name="sf_kept_setting">ساقلاندى: %1$s ئەمدى «%2$s».</string>
+    <string name="sf_paused">Kernel Tweaks ۋاقىتلىق توختىتىلغان، شۇڭا بۇ يەردە ھېچنېمە ئۆزگەرمەيدۇ. «تەڭشەكلەر › سىستېما › Kernel Tweaks»تىن قايتا ئېچىڭ.</string>
+    <string name="sf_scroll_hint">L1 ۋە R1 تېكىستنى سىيرىلدۇرىدۇ</string>
+</resources>

@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Pour les testeurs. Inactif par défaut. Faites-nous part de vos essais.</string>
     <string name="kt_exact_fps">Compteur exact des FPS</string>
     <string name="kt_exact_fps_summary">L\'affichage des performances compte toutes les images que le jeu affiche, sans estimation.</string>
+    <string name="kt_exact_fps_why">Activez-le pour comparer des vitesses ou des réglages : les petites saccades et les images perdues comptent aussi. Il ne sert que lorsque l\'affichage des performances est activé. Il est encore expérimental : désactivez-le si le chiffre semble faux.</string>
     <string name="kt_mem_compaction">Compresser la mémoire des applis en arrière-plan</string>
     <string name="kt_mem_compaction_summary">Libère de la mémoire pour le jeu au premier plan. Nécessite le noyau 5.10.</string>
+    <string name="kt_mem_compaction_why">Essayez-le sur une console avec 1 Go de mémoire ou moins si des applis sont souvent fermées ou si un jeu manque de mémoire. En contrepartie, quitter une appli demande un peu de processeur et y revenir peut prendre un moment de plus.</string>
     <string name="kt_mem_freezer">Suspendre les applis en arrière-plan</string>
     <string name="kt_mem_freezer_summary">Ces applis n\'utilisent plus le processeur tant que vous n\'y revenez pas. Nécessite le noyau 5.10.</string>
+    <string name="kt_mem_freezer_why">Activez-le si les applis que vous avez quittées continuent d\'user la batterie derrière votre jeu. En contrepartie, elles ne peuvent rien synchroniser ni terminer avant que vous les rouvriez. Les applis qui affichent une notification pendant qu\'elles travaillent, comme un lecteur de musique, continuent de tourner.</string>
     <string name="kt_tether_phone_mac">Correction du partage USB pour certains téléphones</string>
     <string name="kt_tether_phone_mac_what">Utilise l\'adresse réseau choisie par le téléphone pour la console, au lieu d\'une adresse aléatoire.</string>
     <string name="kt_tether_phone_mac_why">Pour les téléphones où le partage USB se connecte mais où aucune page ne se charge. Laissez désactivé si le partage fonctionne. Après l\'avoir changé, débranchez le téléphone puis rebranchez-le.</string>
     <string name="kt_wireless_display">Écran sans fil</string>
     <string name="kt_wireless_display_summary">Diffuse l\'écran de la console via Wi-Fi Direct. Utilise plus de mémoire et prend effet après un redémarrage.</string>
+    <string name="kt_wireless_display_why">Activez-le pour voir la console, sans câble, sur un téléviseur qui propose la recopie d\'écran (Miracast). En contrepartie, plus de mémoire est utilisée même sans diffusion, et tous les téléviseurs et adaptateurs Wi-Fi ne conviennent pas.</string>
     <string name="kt_wireless_display_unsupported">Cet adaptateur Wi-Fi n\'indique pas prendre en charge Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Services multimédias au démarrage</string>
+    <string name="kt_media_at_boot_summary">Désactivé : les services qui lisent les vidéos et décodent les médias ne démarrent que lorsqu\'un besoin se présente, ce qui libère environ 10 Mo de plus. Activé : ils démarrent avec la console, comme avant. Prend effet après un redémarrage.</string>
+    <string name="kt_media_at_boot_why">Activez-le si la première vidéo après un démarrage met un moment à commencer, ou si une appli vidéo lit mal. En contrepartie, il reste environ 10 Mo de mémoire en moins pour vos jeux.</string>
 </resources>

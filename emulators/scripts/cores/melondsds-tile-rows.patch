@@ -1,0 +1,62 @@
+--- a/src/GPU2D_Soft.cpp
++++ b/src/GPU2D_Soft.cpp
+@@ -908,6 +908,59 @@
+ 
+         yshift -= 3;
+ 
++#if defined(__aarch64__) && !defined(__AARCH64EB__)
++        if (!mosaic && rotA == 256 && rotC == 0)
++        {
++            // The map and tiles use the same flat VRAM snapshot throughout
++            // this scanline. At unit step, clipping and map selection can
++            // change only at tile boundaries, even with fractional starts.
++            const u32 flag = 0x01000000u << bgnum;
++            const u32 window = 1u << bgnum;
++            const u32 mapY = ((rotY & coordmask) >> 11) << yshift;
++            for (int i = 0; i < 256; )
++            {
++                const u32 x = u32(rotX) + i * 256;
++                const int start = (x >> 8) & 7;
++                const int count = std::min(8 - start, 256 - i);
++                if (!((x | rotY) & overflowmask))
++                {
++                    const u32 map = tilemapaddr + ((mapY + ((x & coordmask) >> 11)) << 1);
++                    const u16 tile = *(u16*)&bgvram[map & bgvrammask];
++                    const u32 y = ((rotY >> 8) & 7) ^ ((tile & 0x800) ? 7 : 0);
++                    const u32 row = (tilesetaddr + ((tile & 0x3FF) << 6) + (y << 3)) & bgvrammask;
++                    const u16* colors = extpal ? GPU2D.GetBGExtPal(bgnum, tile >> 12) : pal;
++                    auto plot = [&](int j, u8 index)
++                    {
++                        if (index && (WindowMask[i+j] & window))
++                            DrawPixel(&BGOBJLine[i+j], colors[index], flag);
++                    };
++
++                    if (count == 8)
++                    {
++                        // Both VRAM sizes and the row base are multiples of 8.
++                        u64 packed;
++                        memcpy(&packed, &bgvram[row], sizeof(packed));
++                        if (packed)
++                        {
++                            if (tile & 0x400) packed = __builtin_bswap64(packed);
++                            for (int j = 0; j < 8; j++)
++                                plot(j, packed >> (j * 8));
++                        }
++                    }
++                    else
++                    {
++                        // Partial first and last tiles still use byte loads.
++                        const u32 flipX = (tile & 0x400) ? 7 : 0;
++                        for (int j = 0; j < count; j++)
++                            plot(j, bgvram[row + ((start + j) ^ flipX)]);
++                    }
++                }
++                i += count;
++            }
++            return;
++        }
++#endif
++
+         for (int i = 0; i < 256; i++)
+         {
+             if (WindowMask[i] & (1<<bgnum))

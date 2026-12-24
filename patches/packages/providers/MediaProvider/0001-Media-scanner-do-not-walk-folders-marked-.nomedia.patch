@@ -1,0 +1,51 @@
+From 22e28fab97ae299f1f75e3cae85e07471bb72c79 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Thu, 19 Nov 2026 16:17:40 +0000
+Subject: [PATCH] Media scanner: do not walk folders marked .nomedia
+
+---
+ .../providers/media/scan/ModernMediaScanner.java   | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/src/com/android/providers/media/scan/ModernMediaScanner.java b/src/com/android/providers/media/scan/ModernMediaScanner.java
+index 33a611b..66b3023 100644
+--- a/src/com/android/providers/media/scan/ModernMediaScanner.java
++++ b/src/com/android/providers/media/scan/ModernMediaScanner.java
+@@ -71,6 +71,7 @@ import android.os.Environment;
+ import android.os.OperationCanceledException;
+ import android.os.RemoteException;
+ import android.os.SystemClock;
++import android.os.SystemProperties;
+ import android.os.Trace;
+ import android.provider.MediaStore;
+ import android.provider.MediaStore.Audio.AudioColumns;
+@@ -165,6 +166,10 @@ public class ModernMediaScanner implements MediaScanner {
+             "(?i)^/storage/[^/]+(?:/[0-9]+)?(?:/Android/sandbox/([^/]+))?/" +
+                     "(?:(?:Android/(?:data|obb)$)|(?:(?:Movies|Music|Pictures)/.thumbnails$))");
+ 
++    // A folder below the root of a removable volume: /storage/1234-ABCD/...
++    private static final Pattern PATTERN_REMOVABLE = Pattern.compile(
++            "(?i)^/storage/(?!emulated(?:/|$)|self(?:/|$))[^/]+/.+$");
++
+     private static final Pattern PATTERN_YEAR = Pattern.compile("([1-9][0-9][0-9][0-9])");
+ 
+     private static final Pattern PATTERN_ALBUM_ART = Pattern.compile(
+@@ -1436,6 +1441,15 @@ public class ModernMediaScanner implements MediaScanner {
+             }
+             return false;
+         }
++
++        // A hidden folder on a removable card (our ROM folders carry .nomedia) is not walked at
++        // all. Only while cards are read through sdcardfs: with FUSE, folder listings for apps
++        // are built from the rows a walk creates.
++        if (PATTERN_REMOVABLE.matcher(dir.getAbsolutePath()).matches()
++                && !SystemProperties.getBoolean("persist.sys.fuse", true)
++                && FileUtils.isDirectoryHidden(dir)) {
++            return false;
++        }
+         return true;
+     }
+ 
+-- 
+2.43.0
+

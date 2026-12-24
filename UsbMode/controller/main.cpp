@@ -125,7 +125,7 @@ public:
     ~Inputs() {
         for (auto& d : devices) { ioctl(d.fd, EVIOCGRAB, 0); close(d.fd); }
     }
-    bool openAll() {
+    bool openAll(bool exclusive = true) {
         DIR* dir = opendir("/dev/input");
         if (!dir) return false;
         bool pad = false;
@@ -152,7 +152,7 @@ public:
             char resolved[4096]{};
             const std::string sys = std::string("/sys/class/input/") + e->d_name;
             if (!realpath(sys.c_str(), resolved) || strstr(resolved, "/virtual/")) { close(fd); continue; }
-            if (ioctl(fd, EVIOCGRAB, 1) < 0) { close(fd); closedir(dir); return false; }
+            if (exclusive && ioctl(fd, EVIOCGRAB, 1) < 0) { close(fd); closedir(dir); return false; }
             pad |= builtIn && (bit(d.supported, BTN_A) || bit(d.supported, BTN_START));
             d.calibrated = id.vendor == 0x484b;
             for (unsigned code = 0; code < ABS_CNT; ++code)
@@ -773,6 +773,29 @@ int run(unsigned functions) {
 
 int main(int argc, char** argv) {
     using namespace controller;
+    if (argc == 2 && std::string(argv[1]) == "--pc-watch") {
+        // Leave the pad available to Android and to the game system. Reading
+        // key state also works when another process has grabbed the evdev fd.
+        Inputs inputs;
+        if (!inputs.openAll(false)) return 1;
+        const pid_t helper = getppid();
+        SessionControls stopOnly(Network);
+        while (helper > 1 && getppid() == helper &&
+                property(std::string(kPrefix) + "request") == "start" &&
+                property(std::string(kPrefix) + "target") == "internet") {
+            for (auto& d : inputs.devices) {
+                if (ioctl(d.fd, EVIOCGKEY(sizeof(d.keys)), d.keys.data()) < 0) return 1;
+            }
+            const State pad = inputs.state();
+            State combo{};
+            combo.buttons[Back] = pad.buttons[Back];
+            combo.buttons[Start] = pad.buttons[Start];
+            stopOnly.update(combo, now(), false, false);
+            if (stopOnly.exit()) break;
+            usleep(100000);
+        }
+        return 0;
+    }
     if (argc == 2 && std::string(argv[1]) == "--reasons") {
         std::string line;
         while (std::getline(std::cin, line)) {

@@ -32,8 +32,8 @@
     <string name="subsystem_download_online">Системийн дүрсийг тоглоомын сангийн subsystem/darkosen/ хавтас руу татна (EASYROMS байхгүй бол дотоод сан руу)</string>
     <string name="subsystem_download_no_card">Татахын тулд EASYROMS картыг холбоно уу. Мөн .img файлыг компьютероор картын subsystem/darkosen/ хавтаст хуулж болно.</string>
     <string name="subsystem_download_failed">Тоглоомын карт руу татаж чадсангүй. Компьютероор .img файлыг EASYROMS дээрх subsystem/darkosen/ хавтаст хуулна уу.</string>
-    <string name="subsystem_download_started">Дүрсийг татаж эхэллээ. Явцыг «Таталт» хэсгээс харна уу.</string>
-    <string name="subsystem_download_pending">Дүрсийг татаж байна. Явцыг «Таталт» хэсгээс харна уу.</string>
+    <string name="subsystem_download_started">Дүрсийг татаж эхэллээ. Явцыг «Татаж авсан» хэсгээс харна уу.</string>
+    <string name="subsystem_download_pending">Дүрсийг татаж байна. Явцыг «Татаж авсан» хэсгээс харна уу.</string>
     <string name="subsystem_download_complete">Дүрсийг татлаа. Шалгаж байна.</string>
     <string name="subsystem_download_exists">darkosen.img тоглоомын картанд байна. Дахин татахаас өмнө файлыг шалгана уу.</string>
     <string name="subsystem_home">Linux дэд систем</string>
@@ -155,7 +155,7 @@
     <string name="subsystem_optimize_exists">Ийм нэртэй үр дүнгийн файл байна. Түүнийг сонгох эсвэл нэрийг нь солиод дахин оролдоно уу.</string>
     <string name="subsystem_optimize_failed">Оновчилж дуусгасангүй. Эх дүрс үлдсэн.</string>
     <string name="subsystem_optimize_source_changed">Эх дүрс өөрчлөгдсөн. Дахин оролдохын өмнө шалгана уу.</string>
-    <string name="subsystem_optimize_invalid">Энэ файлын тоглоомын системийн дүрсийг дэмждэггүй.</string>
+    <string name="subsystem_optimize_invalid">Энэ файл дэмжигддэг тоглоомын системийн дүрс биш.</string>
     <string name="subsystem_optimize_tool_missing">Энэ системийн хувилбарт оновчлох хэрэгсэл байхгүй.</string>
     <string name="subsystem_optimize_mkfs_failed">Шахсан дүрс үүсгэж чадсангүй. Эх дүрс үлдсэн.</string>
     <string name="subsystem_optimize_verify_failed">Шахсан дүрс шалгалтад тэнцсэнгүй. Эх дүрс үлдсэн.</string>
@@ -404,6 +404,8 @@
     <string name="rel_e_system">Энэ хувилбарт шинэ andr36oid хэрэгтэй. Эхлээд системээ шинэчилнэ үү.</string>
     <string name="rel_e_busy">Тоглоомын систем ашиглагдаж байна эсвэл өөр үйлдэл явагдаж байна. Дууссаны дараа дахин оролдоно уу.</string>
     <string name="rel_e_stopped">Суулгалтыг зогсоолоо. Өмнөх хувилбар хэвээр байна.</string>
+    <string name="rel_e_first_stopped">Суулгалтыг зогсоолоо.</string>
+    <string name="rel_e_first_setup">Суулгалтыг дуусгаж чадсангүй. Дэлгэрэнгүй мэдээллийг бүртгэлээс харна уу.</string>
     <string name="rel_e_power">Консолыг сэрүүн байлгаж чадсангүй тул юу ч өөрчлөгдөөгүй.</string>
     <string name="rel_e_exists">Тоглоомын картанд ижил нэртэй файл байна. Зөөх эсвэл нэрийг нь солиод дахин оролдоно уу.</string>
     <string name="rel_e_setup">Шинэ хувилбар зөв эхэлсэнгүй. Өмнөх хувилбарыг сэргээсэн.</string>
@@ -521,4 +523,5 @@
     <string name="ct_release_replace_hint">Эсвэл LINUX хэсэг дээрх %1$s-ийг солиулна уу.</string>
     <string name="ct_release_replace_title">%1$s-ийг %2$s-аар солих уу?</string>
     <string name="ct_release_replace_text">%2$s татаж, шалгасны дараа %1$s болон түүний тохиргоог устгана. Тоглоомын картад байгаа тоглоом, хадгалалт, BIOS файлууд хэвээр үлдэнэ.</string>
+    <string name="ct_import_card_image">Энэ бол тоглоомын системийн бүтэн картын дүрс, дэвсгэр контейнерт зориулсан үндсэн файлын систем биш. Тоглохын тулд тоглоомын картын subsystem/darkosen хавтаст хуулаад «Дахин хайх»-ыг сонгоно уу.</string>
 </resources>

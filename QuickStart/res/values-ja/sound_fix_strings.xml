@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">ヘッドホン検出</string>
+    <string name="sf_hp_det_normal">通常</string>
+    <string name="sf_hp_det_flipped">反転</string>
+    <string name="sf_hp_det_flip_what">ヘッドホンジャックのスイッチの読み取りを逆にします。</string>
+    <string name="sf_spk_hp_force">スピーカーとヘッドホンを常に有効</string>
+    <string name="sf_spk_hp_force_what">スピーカーとヘッドホンから同時に音を出します。</string>
+    <string name="sf_spk_amp">スピーカーアンプ</string>
+    <string name="sf_spk_amp_auto">コンソールのファイルに従う</string>
+    <string name="sf_spk_amp_builtin">内蔵</string>
+    <string name="sf_spk_amp_external">外付け</string>
+    <string name="sf_spk_amp_what">スピーカーを鳴らすアンプです。音声チップ内蔵のものか、基板上の別のアンプかを選びます。</string>
+    <string name="sf_max_volume">最大音量</string>
+    <string name="sf_max_volume_what">音量の最も大きい段階を下げます。音量スライダーの上限が新しい制限になります。</string>
+    <string name="sf_max_volume_full">最大音量</string>
+    <string name="sf_max_volume_90" formatted="false">最大音量の90%</string>
+    <string name="sf_max_volume_80" formatted="false">最大音量の80%</string>
+    <string name="sf_max_volume_70" formatted="false">最大音量の70%</string>
+    <string name="sf_max_volume_60" formatted="false">最大音量の60%</string>
+    <string name="sf_max_volume_50" formatted="false">最大音量の50%</string>
+    <string name="sf_max_volume_40" formatted="false">最大音量の40%</string>
+    <string name="sf_max_volume_30" formatted="false">最大音量の30%</string>
+    <string name="sf_max_volume_20" formatted="false">最大音量の20%</string>
+    <string name="sf_max_volume_10" formatted="false">最大音量の10%</string>
+    <string name="sf_power_chip_log">電源管理チップのログ</string>
+    <string name="sf_power_chip_log_what">電源管理チップ（RK817）の充電器、バッテリー残量計、音声の部分が、何をしているかをログに記録できるようにします。</string>
+    <string name="sf_on">オン</string>
+    <string name="sf_off">オフ</string>
+    <string name="sf_spk_keep_on">スピーカーアンプを常にオン</string>
+    <string name="sf_spk_keep_on_what">数秒の無音でアンプを切らず、音と音のあいだも動かしたままにします。</string>
+    <string name="sf_main_body">短い曲を流して音を確認します。再生するまで音は鳴りません。\n\n音がおかしいときは「問題がある」を選んでください。andr36oid が一緒に、ひとつずつ修正を試します。</string>
+    <string name="sf_sounds_good">問題なし</string>
+    <string name="sf_something_wrong">問題がある</string>
+    <string name="sf_all_settings">すべての音の設定</string>
+    <string name="sf_symptoms_title">どんな問題ですか？</string>
+    <string name="sf_symptoms_body">聞こえ方を選んでください。andr36oid が設定をひとつ変えて曲をもう一度流し、良くなったか聞きます。「はい」と答えない限り、変更は残りません。</string>
+    <string name="sf_sym_no_speaker">スピーカーから音が出ない</string>
+    <string name="sf_sym_no_headphones">ヘッドホンから音が出ない</string>
+    <string name="sf_sym_speaker_with_headphones">ヘッドホンをさしてもスピーカーが鳴る</string>
+    <string name="sf_sym_no_sound">まったく音が出ない</string>
+    <string name="sf_sym_cut_off">音の出だしが切れる</string>
+    <string name="sf_sym_crackle">大音量でパチパチ・ブーンと鳴る</string>
+    <string name="sf_sym_hiss">スピーカーからサーという音</string>
+    <string name="sf_listen_speaker">ヘッドホンを外して、スピーカーを聞いてください。</string>
+    <string name="sf_listen_headphones">ヘッドホンをさして、聞いてください。</string>
+    <string name="sf_listen_both">ヘッドホンをさしたまま聞いてください。そのあと抜いて、スピーカーがまた鳴るか確かめてください。</string>
+    <string name="sf_listen_any">スピーカーを聞いてください。ヘッドホンがあれば、そちらも。</string>
+    <string name="sf_listen_cut_off">曲が止まり、数秒待ってから始まります。最初の音を聞いてください。</string>
+    <string name="sf_listen_crackle">音量ボタンで音量を最大にして、聞いてください。</string>
+    <string name="sf_listen_hiss">曲は止まっています。数秒間スピーカーを聞いてください。</string>
+    <string name="sf_try_changed">変更しました：%1$s が「%2$s」になりました。</string>
+    <string name="sf_try_ask">良くなりましたか？</string>
+    <string name="sf_try_count">修正 %1$d / %2$d</string>
+    <string name="sf_applying">設定を変更中...</string>
+    <string name="sf_better">良くなった - このまま</string>
+    <string name="sf_not_better_next">変わらない - 次を試す</string>
+    <string name="sf_not_better_last">変わらない - 元に戻す</string>
+    <string name="sf_play_after_pause">少し間をあけて再生</string>
+    <string name="sf_stop">曲を止める</string>
+    <string name="sf_quiet">数秒間の無音...</string>
+    <string name="sf_kept">保存しました：%1$s は「%2$s」です。ほかに問題はありますか？</string>
+    <string name="sf_undone">元に戻しました。設定は前のままです。</string>
+    <string name="sf_not_taken">この設定はコンソールに反映されませんでした。</string>
+    <string name="sf_tried_all">どの修正も効かなかったので、すべて元に戻しました。コンソール自体の故障かもしれません。\n\n不具合レポート用に、「すべての音の設定」で電源管理チップのログをオンにできます。</string>
+    <string name="sf_no_setting">このコンソールには、これを直せる設定がありません。</string>
+    <string name="sf_already_set">役立つ設定はすでに適用されています。ここで試せることはもうありません。</string>
+    <string name="sf_hiss_no_fix">このノイズはスピーカーアンプから出ています。andr36oid は音が止まって数秒後にアンプを切っています。ここの設定では小さくできません。</string>
+    <string name="sf_pick_another">別の問題を選ぶ</string>
+    <string name="sf_back_to_check">サウンドチェックに戻る</string>
+    <string name="sf_move_on">ひとまず次へ</string>
+    <string name="sf_all_body">andr36oid の音の設定すべてです。選ぶと説明が読めて、別の値を試せます。保存しない限り元のままです。\n\nYで曲を再生します。設定 › システム › カーネル調整 にもあります。</string>
+    <string name="sf_not_on_console">このコンソールにはありません</string>
+    <string name="sf_default_mark">%1$s（デフォルト）</string>
+    <string name="sf_default_line">このコンソールのデフォルト：%1$s</string>
+    <string name="sf_media_volume">メディアの音量</string>
+    <string name="sf_hp_det_flip_helps">スピーカーが鳴らないとき、または音がヘッドホンに切り替わらないときに。</string>
+    <string name="sf_spk_hp_force_helps">まったく音が出ないとき、またはヘッドホンから音が出ないときに。</string>
+    <string name="sf_spk_amp_helps">ヘッドホンは鳴るのにスピーカーが鳴らないときに。</string>
+    <string name="sf_spk_keep_on_helps">無音のあとの最初の音が切れるときに。スピーカーがずっとサーと鳴るならオフにしてください。</string>
+    <string name="sf_max_volume_helps">大きな音がパチパチ・ブーンと鳴るときに。</string>
+    <string name="sf_power_chip_log_helps">不具合レポート専用です。音は変わりません。終わったらオフに戻してください。</string>
+    <string name="sf_try_changing">変更中：%1$s を「%2$s」に...</string>
+    <string name="sf_undoing">変更を元に戻しています...</string>
+    <string name="sf_keep_ask">曲を流して聞いてください。この変更を保存しますか？</string>
+    <string name="sf_keep">保存する</string>
+    <string name="sf_undo">元に戻す</string>
+    <string name="sf_kept_setting">保存しました：%1$s は「%2$s」です。</string>
+    <string name="sf_paused">カーネル調整が一時停止中のため、ここでは何も変更できません。設定 › システム › カーネル調整 でオンに戻してください。</string>
+    <string name="sf_scroll_hint">L1/R1で文章をスクロール</string>
+</resources>

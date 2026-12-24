@@ -1,5 +1,5 @@
 package: com.flycast.emulator
-version_code: 3306
+version_code: 3308
 author: github:andr36oid (from github:flyinghead)
 description:
   en: "Dreamcast, Naomi and Atomiswave emulator"

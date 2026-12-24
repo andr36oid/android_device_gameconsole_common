@@ -1,0 +1,23 @@
+--- a/src/net/Net_PCap.cpp
++++ b/src/net/Net_PCap.cpp
+@@ -27,6 +27,10 @@
+ #else
+ 	#include <sys/types.h>
+ 	#include <ifaddrs.h>
++#if defined(__ANDROID__) && __ANDROID_API__ < 24
++extern "C" int getifaddrs(struct ifaddrs**) __attribute__((weak));
++extern "C" void freeifaddrs(struct ifaddrs*) __attribute__((weak));
++#endif
+ 	#include <netinet/in.h>
+         #ifdef __linux__
+             #include <linux/if_packet.h>
+@@ -275,6 +279,9 @@
+ 
+ #else
+ 
++#if defined(__ANDROID__) && __ANDROID_API__ < 24
++    if (!getifaddrs || !freeifaddrs) { freealldevs(alldevs); return {}; }
++#endif
+     struct ifaddrs* addrs;
+     if (getifaddrs(&addrs) != 0)
+     {

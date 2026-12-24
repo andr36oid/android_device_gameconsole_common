@@ -142,6 +142,10 @@
     <string name="kt_input_nearest_step">Şarj girişi: en yakın adım</string>
     <string name="kt_input_nearest_step_what">Güç çipi yalnızca birkaç giriş akımı sınırını kabul eder (450, 850 veya 1500 mA ve üzeri). Normalde konsol istenenin altındaki adımı seçer, bu yüzden 800 mA 450 mA olur. Açık olduğunda bunun yerine en yakın adımı seçer, bu yüzden 800 mA 850 mA olur. Bir sonraki şarj cihazı takıldığında geçerli olur.</string>
     <string name="kt_input_nearest_step_why">İyi bir şarj cihazında konsol çok yavaş şarj oluyorsa ya da hiç şarj olmuyorsa deneyin. Kapalı, konsolun her zaman şarj olduğu yoldur.</string>
+    <string name="kt_battery_stay_on" formatted="false">%0\'da çalışmaya devam et</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Pil %0 gösterdiğinde Android konsolu artık kapatmaz.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Kapalı bırakmak daha iyi. Konsol güç bitene kadar çalışır, sonra birden kapanır: kaydedilmeyen her şey kaybolur, SD karttaki oyunlar ve kayıtlar bozulabilir, pili bu kadar boşaltmak onu kalıcı olarak yıpratır. Yalnızca konsolun, pil gerçekten bitmeden çok önce %0 gösteriyorsa işe yarar.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Emin misin? %0\'da konsol her an uyarı vermeden ve kaydetmeden kapanabilir. Bu, oyunlar ve kayıtlar dahil SD karttaki dosyalara zarar verebilir ve pili yıpratır. Kullanırsan sık sık kaydet ve en kısa sürede şarj et.</string>
     <string name="kt_sleep_console">Uyku sırasında kernel logu</string>
     <string name="kt_sleep_console_y">Uykuda duraklatılır</string>
     <string name="kt_sleep_console_n">Çalışmaya devam eder</string>
@@ -182,6 +186,9 @@
     <string name="kt_boot_boost">Açılışta tam hız</string>
     <string name="kt_boot_boost_what">Android başlatmayı tamamlayana kadar işlemciyi en yüksek hızında çalıştırır.</string>
     <string name="kt_boot_boost_why">Konsol daha hızlı açılır. Açılış sırasında fazla ısınır veya yeniden başlarsa kapatın.</string>
+    <string name="kt_boot_anim_half">Açılış animasyonu 30 kare</string>
+    <string name="kt_boot_anim_half_what">Açılış animasyonunun karelerinin yarısını aynı hızda gösterir. Bir oyun sisteminden dönerken de geçerlidir.</string>
+    <string name="kt_boot_anim_half_why">İşlemcinin işi azaldığı için konsol biraz daha hızlı açılır. Hareket daha az akıcı görünür. Zaten daha yavaş olan animasyonlar değişmez.</string>
     <string name="kt_perf_metrics_off">Performans ölçümlerini kapat</string>
     <string name="kt_perf_metrics_off_what">Performans katmanını ve güç menüsündeki grafikleri kapatır; bunların arkasındaki değerlerin (kare hızı, işlemci, sıcaklık, pil, bellek ve SD kart) arka planda okunmasını durdurur.</string>
     <string name="kt_perf_metrics_off_why">Okumaların harcadığı küçük işlemci süresinden tasarruf sağlar; ağır bir oyunda son kareleri zorlamak için yararlıdır. Bu olmadan oyunun ne yaptığını gösteren sayılar da olmaz.</string>
@@ -199,10 +206,10 @@
     <string name="kt_zram_100" formatted="false">%100 RAM</string>
     <string name="kt_zram_algorithm">Sıkıştırılmış bellek paketleme</string>
     <string name="kt_zram_algorithm_what">Sıkıştırılmış bellek, tuttuklarını nasıl paketler.</string>
-    <string name="kt_zram_algorithm_why">LZ4 en hızlısı ve olağan seçimdir. LZO biraz daha sıkı paketler. Deflate en çok uygulamayı sığdırır ama her uygulama geçişinde işlemci zamanı harcar.</string>
+    <string name="kt_zram_algorithm_why">LZ4 en hızlısı ve olağan seçimdir. LZO biraz daha sıkı paketler. Zstd en çok uygulamayı sığdırır ama her uygulama geçişinde işlemci zamanı harcar.</string>
     <string name="kt_zram_lz4">LZ4 (en hızlı)</string>
     <string name="kt_zram_lzo">LZO (daha küçük)</string>
-    <string name="kt_zram_deflate">Deflate (en küçük)</string>
+    <string name="kt_zram_zstd">Zstd (en küçük)</string>
 
     <string name="kt_cache_pressure">Dosya önbelleği temizliği</string>
     <string name="kt_cache_pressure_what">Kernelin hangi dosya ve klasörleri yakın zamanda incelediğini ne kadar hızlı unuttuğu.</string>
@@ -290,7 +297,7 @@
     <string name="kt_panic_restart">Kernel çökmesinden sonra yeniden başlat</string>
     <string name="kt_panic_never">Asla, çökmede kal</string>
     <string name="kt_panic_restart_what">Konsolun bir kernel çökmesinden sonra kendi kendine yeniden başlamadan önce ne kadar beklediği.</string>
-    <string name="kt_panic_restart_why">Hızlı yeniden başlatma sizi oyuna daha çabuk döndürür ve sorun raporu hâlâ çökme logunu içerir. \"Asla\", sadece takılı kalmak yerine çöktüğünü görmeniz için konsolu donmuş halde tutar ama kapatmak için Power\'ı basılı tutmanız gerekir.</string>
+    <string name="kt_panic_restart_why">Hızlı yeniden başlatma seni oyuna daha çabuk döndürür ve sorun raporu hâlâ çökme logunu içerir. \"Asla\", sadece takılı kalmak yerine çöktüğünü görebilmen için konsolu donmuş halde tutar ama kapatmak için Power\'ı basılı tutman gerekir.</string>
 
     <string name="kt_oops_panic">Sürücü hatalarını çökme say</string>
     <string name="kt_oops_panic_what">Bir sürücü ciddi bir hatayla (oops) karşılaştığında, kernel normalde onsuz devam eder. Bu, onun yerine konsolu yeniden başlatır.</string>
@@ -325,6 +332,10 @@
     <string name="kt_cma_default">Kernel varsayılanı (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size_what">Açılışta ekran, grafik ve video çözme için ne kadar bellek ayrıldığı (CMA). Kalanı uygulamalara kalır.</string>
     <string name="kt_cma_size_why">Daha az, oyunlara ve uygulamalara daha fazla yer bırakır; bu 1 GB ve 512 MB konsollarda işe yarar. Çok az olursa videolar veya bazı emülatörler açılmaz. Böyle olursa varsayılana geri dönün.</string>
+
+    <string name="kt_kmalloc_small">Tasarruflu çekirdek belleği</string>
+    <string name="kt_kmalloc_small_what">Çekirdekteki küçük verilere 128 yerine 64 bayt verir. Bu, oyunlar ve uygulamalar için yaklaşık 4 MB boşaltır.</string>
+    <string name="kt_kmalloc_small_why">Wi-Fi, SD kart veya bir USB cihazı sorun çıkarmaya başlamadıysa açık bırakın. Kapatmak bu nedeni eler ve bellek eskisi gibi kullanılır.</string>
 
     <string name="kt_cpu_idle">Boştaki çekirdekleri kapatma</string>
     <string name="kt_cpu_idle_what">Boştaki çekirdeklerin daha derin bir güç tasarrufu durumuna geçmesine izin verir. Kapalı, onları en hafif durumda tutar.</string>
@@ -426,4 +437,11 @@
     <string name="kt_spk_amp_what">Hoparlörü hangi amplifikatörün çalıştırdığı: ses çipinin içindeki mi, yoksa kart üzerindeki ayrı bir amplifikatör mü.</string>
     <string name="kt_spk_amp_why">Aynı görünen klon kartlar burada farklı olabilir. Kulaklıklar çalışıyor ama hoparlör sessiz kalıyor ve yukarıdaki iki kulaklık ayarı da işe yaramıyorsa diğer amplifikatörü dene. Bir sonraki sesle birlikte geçerli olur.</string>
     <string name="kt_axis_flipped">Ters</string>
+    <string name="kt_stick_xyswap">X ve Y\'yi değiştir</string>
+    <string name="kt_stick_xyswap_both">İki analog çubuk</string>
+    <string name="kt_stick_xyswap_what">Seçilen analog çubukta sol/sağ ve yukarı/aşağıyı değiştirir.</string>
+    <string name="kt_stick_xyswap_why">Çubuğu sağa itmek seni yukarı ya da aşağı hareket ettiriyorsa bunu kullan. İki çubuğu değiştirmiş olsan bile fiziksel çubuğu seç. Sonucu Kontrolcü testi\'nde kontrol et.</string>
+    <string name="kt_spk_keep_on">Hoparlör amplifikatörünü açık tut</string>
+    <string name="kt_spk_keep_on_what">Sessizlikten birkaç saniye sonra kapatmak yerine amplifikatörün ses arasında çalışmaya devam etmesini sağlar.</string>
+    <string name="kt_spk_keep_on_why">Bazı amplifikatörler o kadar yavaş uyanır ki sessizlikten sonraki ilk tıklama kaybolur. Bu açıkken o ilk ses çalar, ama konsol uyanık olduğu sürece hafif bir cızırtı kalır ve biraz daha fazla pil harcar. Konsol uyurken kapanır, bu yüzden uykudan ya da yeniden başlatmadan sonraki ilk ses yine kaybolabilir. Kulaklıklar eskisi gibi çalışır.</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">パソコンがインターネットを共有するのを待っています</string>
+    <string name="usb_pc_connected">接続済み - %1$s</string>
+    <string name="usb_pc_title">このパソコン経由のインターネット</string>
+    <string name="usb_pc_summary">Windows パソコンを使って、USB 経由でインターネットに接続します。</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: 「ネットワーク接続」> 使っているインターネットのアダプター > 「プロパティ」> 「共有」で、共有を許可して新しいアダプターを選んでください。</string>
+    <string name="usb_pc_cable">Wi-Fi アダプターを含め、USB アクセサリーを抜いてください。「開始」を選んだら、OTG ポートをデータケーブルでパソコンに接続します。</string>
+    <string name="usb_pc_stop">「戻る」を押しても接続は続きます。停止するには、SELECT と START を 2 秒間長押しするか、ケーブルを抜くか、通知から操作してください。</string>
+    <string name="usb_pc_failed">USB ネットワークアダプターに接続できませんでした。OTG ポートを確認して、もう一度試してください。</string>
+</resources>

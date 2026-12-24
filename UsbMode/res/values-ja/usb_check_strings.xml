@@ -36,4 +36,7 @@
     <string name="usb_check_wifi_hint">RTL8188、RTL8811CU/8821CU、RTL8812BU、MT7601U チップのアダプターが動作します。</string>
     <string name="usb_check_wifi_off">対応しています。使うには Wi-Fi をオンにしてください。</string>
     <string name="usb_check_works">動作中</string>
+    <string name="usb_check_computer">パソコンに接続されています</string>
+    <string name="usb_check_computer_summary">パソコンとのケーブルは正常に動作しています。このページにはコンソールに接続されたアクセサリーが表示されますが、今は何もありません。</string>
+    <string name="usb_check_radios_off">対応していますが、Wi-Fi と Bluetooth のドライバーはオフになっています。カーネル調整で「起動時に無線を無効化」をオフにし、再起動してください。</string>
 </resources>

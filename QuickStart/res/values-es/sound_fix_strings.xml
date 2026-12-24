@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Detección de auriculares</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Invertido</string>
+    <string name="sf_hp_det_flip_what">Lee el interruptor de la clavija de auriculares al revés.</string>
+    <string name="sf_spk_hp_force">Altavoz + auriculares siempre activos</string>
+    <string name="sf_spk_hp_force_what">Suena por el altavoz y los auriculares a la vez.</string>
+    <string name="sf_spk_amp">Amplificador del altavoz</string>
+    <string name="sf_spk_amp_auto">Según los archivos de la consola</string>
+    <string name="sf_spk_amp_builtin">Integrado</string>
+    <string name="sf_spk_amp_external">Externo</string>
+    <string name="sf_spk_amp_what">Qué amplificador hace sonar el altavoz: el del chip de sonido o uno aparte en la placa.</string>
+    <string name="sf_max_volume">Volumen máximo</string>
+    <string name="sf_max_volume_what">Reduce el nivel de volumen más alto. La parte superior del control de volumen se convierte en el nuevo límite.</string>
+    <string name="sf_max_volume_full">Volumen al máximo</string>
+    <string name="sf_max_volume_90" formatted="false">90 % del volumen máximo</string>
+    <string name="sf_max_volume_80" formatted="false">80 % del volumen máximo</string>
+    <string name="sf_max_volume_70" formatted="false">70 % del volumen máximo</string>
+    <string name="sf_max_volume_60" formatted="false">60 % del volumen máximo</string>
+    <string name="sf_max_volume_50" formatted="false">50 % del volumen máximo</string>
+    <string name="sf_max_volume_40" formatted="false">40 % del volumen máximo</string>
+    <string name="sf_max_volume_30" formatted="false">30 % del volumen máximo</string>
+    <string name="sf_max_volume_20" formatted="false">20 % del volumen máximo</string>
+    <string name="sf_max_volume_10" formatted="false">10 % del volumen máximo</string>
+    <string name="sf_power_chip_log">Registro del chip de energía</string>
+    <string name="sf_power_chip_log_what">Deja que las partes de carga, nivel de batería y sonido del chip de energía (RK817) registren lo que están haciendo.</string>
+    <string name="sf_on">Activado</string>
+    <string name="sf_off">Desactivado</string>
+    <string name="sf_spk_keep_on">Mantener encendido el amplificador del altavoz</string>
+    <string name="sf_spk_keep_on_what">Deja el amplificador en marcha entre sonidos, en vez de apagarlo tras unos segundos de silencio.</string>
+    <string name="sf_main_body">Aquí suena una melodía corta para comprobar el sonido. No suena nada hasta que la pongas.\n\nSi algo suena mal, elige \"Algo va mal\". andr36oid probará arreglos contigo, uno a uno.</string>
+    <string name="sf_sounds_good">Suena bien</string>
+    <string name="sf_something_wrong">Algo va mal</string>
+    <string name="sf_all_settings">Todos los ajustes de sonido</string>
+    <string name="sf_symptoms_title">¿Qué va mal?</string>
+    <string name="sf_symptoms_body">Elige lo que oyes. andr36oid cambia un ajuste, vuelve a poner la melodía y te pregunta si va mejor. Nada queda cambiado si no dices que sí.</string>
+    <string name="sf_sym_no_speaker">El altavoz no suena</string>
+    <string name="sf_sym_no_headphones">Los auriculares no suenan</string>
+    <string name="sf_sym_speaker_with_headphones">El altavoz sigue sonando con auriculares</string>
+    <string name="sf_sym_no_sound">No hay sonido en absoluto</string>
+    <string name="sf_sym_cut_off">Se corta el inicio de un sonido</string>
+    <string name="sf_sym_crackle">Chasquidos o zumbidos a volumen alto</string>
+    <string name="sf_sym_hiss">El altavoz sisea</string>
+    <string name="sf_listen_speaker">Desconecta los auriculares y escucha el altavoz.</string>
+    <string name="sf_listen_headphones">Conecta unos auriculares y escúchalos.</string>
+    <string name="sf_listen_both">Escucha con los auriculares puestos. Luego desconéctalos: el altavoz debe volver a sonar.</string>
+    <string name="sf_listen_any">Escucha el altavoz, y los auriculares si tienes.</string>
+    <string name="sf_listen_cut_off">La melodía se para, espera unos segundos y vuelve a empezar. Escucha sus primeras notas.</string>
+    <string name="sf_listen_crackle">Sube el volumen al máximo con los botones de volumen y escucha.</string>
+    <string name="sf_listen_hiss">La melodía está parada. Escucha el altavoz unos segundos.</string>
+    <string name="sf_try_changed">Cambiado: %1$s ahora es \"%2$s\".</string>
+    <string name="sf_try_ask">¿Va mejor?</string>
+    <string name="sf_try_count">Arreglo %1$d de %2$d</string>
+    <string name="sf_applying">Cambiando el ajuste...</string>
+    <string name="sf_better">Mejor - mantenerlo</string>
+    <string name="sf_not_better_next">No mejora - probar el siguiente</string>
+    <string name="sf_not_better_last">No mejora - deshacerlo</string>
+    <string name="sf_play_after_pause">Poner tras una pausa</string>
+    <string name="sf_stop">Parar la melodía</string>
+    <string name="sf_quiet">Unos segundos de silencio...</string>
+    <string name="sf_kept">Guardado: %1$s ahora es \"%2$s\". ¿Algo más va mal?</string>
+    <string name="sf_undone">Deshecho. El ajuste vuelve a estar como antes.</string>
+    <string name="sf_not_taken">La consola no aceptó este ajuste.</string>
+    <string name="sf_tried_all">Ningún arreglo ha ayudado, así que todo está como antes. Puede ser un fallo de la propia consola.\n\nPara un informe de problemas, activa el registro del chip de energía en Todos los ajustes de sonido.</string>
+    <string name="sf_no_setting">Esta consola no tiene ningún ajuste que pueda arreglar esto.</string>
+    <string name="sf_already_set">Los ajustes que pueden ayudar ya están puestos. No queda nada más que probar aquí.</string>
+    <string name="sf_hiss_no_fix">El siseo viene del amplificador del altavoz. andr36oid ya lo apaga unos segundos después de cada sonido. Ningún ajuste de aquí lo baja.</string>
+    <string name="sf_pick_another">Elegir otro problema</string>
+    <string name="sf_back_to_check">Volver a la prueba de sonido</string>
+    <string name="sf_move_on">Seguir por ahora</string>
+    <string name="sf_all_body">Todos los ajustes de sonido de andr36oid. Elige uno para leer qué hace y probar otro valor. Solo se queda si lo mantienes.\n\nY pone la melodía. También están en Ajustes › Sistema › Ajustes del kernel.</string>
+    <string name="sf_not_on_console">No disponible en esta consola</string>
+    <string name="sf_default_mark">%1$s (predeterminado)</string>
+    <string name="sf_default_line">Predeterminado en esta consola: %1$s</string>
+    <string name="sf_media_volume">Volumen multimedia</string>
+    <string name="sf_hp_det_flip_helps">Pruébalo si el altavoz no suena o si el sonido nunca pasa a los auriculares.</string>
+    <string name="sf_spk_hp_force_helps">Pruébalo si no hay sonido en absoluto o si los auriculares nunca suenan.</string>
+    <string name="sf_spk_amp_helps">Pruébalo si los auriculares funcionan pero el altavoz no suena.</string>
+    <string name="sf_spk_keep_on_helps">Pruébalo si se corta el primer sonido tras un silencio. Desactívalo si el altavoz sisea todo el rato.</string>
+    <string name="sf_max_volume_helps">Pruébalo si el sonido alto da chasquidos o zumbidos.</string>
+    <string name="sf_power_chip_log_helps">Solo para un informe de problemas. No cambia el sonido. Desactívalo al terminar.</string>
+    <string name="sf_try_changing">Cambiando: %1$s a \"%2$s\"...</string>
+    <string name="sf_undoing">Deshaciendo el cambio...</string>
+    <string name="sf_keep_ask">Pon la melodía y escucha. ¿Mantener este cambio?</string>
+    <string name="sf_keep">Mantenerlo</string>
+    <string name="sf_undo">Deshacerlo</string>
+    <string name="sf_kept_setting">Guardado: %1$s ahora es \"%2$s\".</string>
+    <string name="sf_paused">Los ajustes del kernel están en pausa, así que aquí no puede cambiar nada. Vuelve a activarlos en Ajustes › Sistema › Ajustes del kernel.</string>
+    <string name="sf_scroll_hint">L1 y R1 desplazan el texto</string>
+</resources>

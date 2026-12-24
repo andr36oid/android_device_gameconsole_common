@@ -131,7 +131,7 @@
     <string name="kt_sleep_test_processors">Arrêt après avoir éteint les cœurs</string>
     <string name="kt_sleep_test_core">Arrêt juste avant de dormir</string>
     <string name="kt_sleep_test_what">Déroule les étapes de l\'endormissement, mais s\'arrête à l\'étape choisie, attend 5 secondes et se réveille. La console ne s\'endort jamais vraiment pendant que c\'est activé.</string>
-    <string name="kt_sleep_test_why">Aide à trouver où la veille échoue. Si ça bloque sur « Arrêt après avoir éteint les cœurs », le problème est avant le micrologiciel. Si tout fonctionne jusqu\'à « Arrêt juste avant de dormir », c\'est le micrologiciel ou le matériel. Se réinitialise au redémarrage, donc impossible de rester bloqué avec ça.</string>
+    <string name="kt_sleep_test_why">Permet de cerner où la mise en veille déraille. Si ça bloque à « Arrêt après avoir éteint les cœurs », le problème se situe avant le micrologiciel. Si tout marche jusqu\'à « Arrêt juste avant de dormir », c\'est le micrologiciel ou le matériel. Le réglage se remet à zéro au redémarrage de la console : vous ne pouvez donc pas rester bloqué avec.</string>
 
     <string name="kt_dc_det">Détection du chargeur</string>
     <string name="kt_dc_det_auto">Le réglage par défaut de cette console</string>
@@ -142,6 +142,10 @@
     <string name="kt_input_nearest_step">Entrée du chargeur : palier le plus proche</string>
     <string name="kt_input_nearest_step_what">La puce d\'alimentation n\'accepte que quelques limites de courant d\'entrée (450, 850 ou 1500 mA et plus). Normalement, la console choisit le palier inférieur à ce qu\'elle demande, donc 800 mA devient 450 mA. Sur « Activé », elle prend le palier le plus proche à la place, donc 800 mA devient 850 mA. Ça prend effet la prochaine fois qu\'un chargeur est branché.</string>
     <string name="kt_input_nearest_step_why">Essayez si votre console charge très lentement, ou pas du tout, avec un bon chargeur. « Désactivé » correspond à la façon dont la console a toujours chargé.</string>
+    <string name="kt_battery_stay_on" formatted="false">Continuer à 0 %</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Android n\'éteint plus la console quand la batterie affiche 0 %.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Mieux vaut laisser cette option désactivée. La console fonctionne jusqu\'à la dernière goutte, puis se coupe d\'un coup : tout ce qui n\'est pas enregistré est perdu, les jeux et les sauvegardes de la carte SD peuvent être abîmés, et vider autant la batterie l\'use pour de bon. Cela n\'a de sens que si votre console affiche 0 % bien avant que la batterie soit vraiment vide.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Vous êtes sûr ? À 0 %, la console peut se couper à tout moment, sans prévenir et sans enregistrer. Cela peut abîmer les fichiers de la carte SD, jeux et sauvegardes compris, et cela use la batterie. Si vous l\'utilisez, enregistrez souvent et rechargez dès que possible.</string>
     <string name="kt_sleep_console">Journal du noyau pendant la veille</string>
     <string name="kt_sleep_console_y">En pause pendant la veille</string>
     <string name="kt_sleep_console_n">Continue de tourner</string>
@@ -182,6 +186,9 @@
     <string name="kt_boot_boost">Pleine fréquence au démarrage</string>
     <string name="kt_boot_boost_what">Fait tourner le processeur à sa fréquence maximale jusqu\'à la fin du démarrage d\'Android.</string>
     <string name="kt_boot_boost_why">La console démarre plus vite. Désactivez-le si elle chauffe trop ou redémarre pendant le démarrage.</string>
+    <string name="kt_boot_anim_half">Animation de démarrage à 30 images</string>
+    <string name="kt_boot_anim_half_what">Affiche deux fois moins d\'images de l\'animation de démarrage, à la même vitesse. Cela vaut aussi au retour d\'un système de jeu.</string>
+    <string name="kt_boot_anim_half_why">La console démarre un peu plus vite, car le processeur a moins de travail. Le mouvement paraît moins fluide. Les animations déjà plus lentes ne changent pas.</string>
     <string name="kt_perf_metrics_off">Désactiver les mesures de performance</string>
     <string name="kt_perf_metrics_off_what">Éteint l\'overlay de performance et les graphiques du menu power, et arrête la lecture en arrière-plan des valeurs qui s\'y affichent (images/s, processeur, température, batterie, mémoire et carte SD).</string>
     <string name="kt_perf_metrics_off_why">Économise le peu de temps processeur que prennent les relevés, pour gagner les dernières images dans un jeu exigeant. Sans eux, impossible de voir ce que fait le jeu.</string>
@@ -199,10 +206,10 @@
     <string name="kt_zram_100" formatted="false">100 % de la RAM</string>
     <string name="kt_zram_algorithm">Compactage de la mémoire compressée</string>
     <string name="kt_zram_algorithm_what">Comment la mémoire compressée compacte ce qu\'elle contient.</string>
-    <string name="kt_zram_algorithm_why">LZ4 est le plus rapide et le choix habituel. LZO compacte un peu plus serré. Deflate loge le plus d\'applis, mais coûte du temps processeur à chaque changement d\'appli.</string>
+    <string name="kt_zram_algorithm_why">LZ4 est le plus rapide et le choix habituel. LZO compacte un peu plus serré. Zstd loge le plus d\'applis, mais coûte du temps processeur à chaque changement d\'appli.</string>
     <string name="kt_zram_lz4">LZ4 (le plus rapide)</string>
     <string name="kt_zram_lzo">LZO (plus petit)</string>
-    <string name="kt_zram_deflate">Deflate (le plus petit)</string>
+    <string name="kt_zram_zstd">Zstd (le plus petit)</string>
 
     <string name="kt_cache_pressure">Nettoyage du cache de fichiers</string>
     <string name="kt_cache_pressure_what">À quelle vitesse le noyau oublie quels fichiers et dossiers il a consultés récemment.</string>
@@ -221,7 +228,7 @@
     <string name="kt_scheduler_deadline">Trié (mq-deadline)</string>
     <string name="kt_scheduler_none">Dans l\'ordre d\'arrivée (none)</string>
     <string name="kt_scheduler_what">Si le noyau trie et regroupe les lectures et écritures avant de les envoyer à la carte, ou s\'il les envoie simplement dans l\'ordre.</string>
-    <string name="kt_scheduler_why">Trié garde le système fluide pendant une grosse copie. « Dans l\'ordre d\'arrivée » a moins de surcharge et peut être plus rapide sur de bonnes cartes. Sur des cartes bon marché ou fausses, trié est généralement le choix le plus sûr.</string>
+    <string name="kt_scheduler_why">Trié garde le système fluide pendant une grosse copie. « Au fil de l\'arrivée » a moins de surcharge et peut être plus rapide sur de bonnes cartes. Sur des cartes bon marché ou contrefaites, « Trié » est en général le choix le plus sûr.</string>
 
     <string name="kt_sd1_readahead">Carte système : lecture anticipée</string>
     <string name="kt_sd2_readahead">Deuxième carte : lecture anticipée</string>
@@ -285,12 +292,12 @@
     <string name="kt_log_level_7">Infos</string>
     <string name="kt_log_level_8">Tout</string>
     <string name="kt_log_level_what">Combien le noyau écrit dans le journal qui survit à un plantage ou un redémarrage.</string>
-    <string name="kt_log_level_why">Plus de détail veut dire plus de chances que la ligne qui explique un blocage arrive dans le rapport de problème. « Tout » est très bavard et peut ralentir un peu la console.</string>
+    <string name="kt_log_level_why">Plus de détails augmentent les chances que la ligne qui explique un blocage arrive dans le rapport de problème. « Tout » est très bavard et peut ralentir un peu la console.</string>
 
     <string name="kt_panic_restart">Redémarrer après un plantage du noyau</string>
     <string name="kt_panic_never">Jamais, rester planté</string>
     <string name="kt_panic_restart_what">Combien de temps la console attend après un plantage du noyau avant de redémarrer toute seule.</string>
-    <string name="kt_panic_restart_why">Redémarrer vite vous ramène au jeu, et le rapport de problème garde quand même le journal du plantage. « Jamais » garde la console figée pour que vous voyiez qu\'elle a planté plutôt que bloqué, mais il faudra maintenir Power pour l\'éteindre.</string>
+    <string name="kt_panic_restart_why">Redémarrer vite vous ramène au jeu, et le rapport de problème contient quand même le journal du plantage. « Jamais » garde la console figée pour que vous voyiez qu\'elle a planté plutôt que bloqué, mais il faudra maintenir Power pour l\'éteindre.</string>
 
     <string name="kt_oops_panic">Traiter les erreurs de pilote comme des plantages</string>
     <string name="kt_oops_panic_what">Quand un pilote subit une erreur grave (un « oops »), le noyau continue normalement sans lui. Ceci redémarre la console à la place.</string>
@@ -325,6 +332,10 @@
     <string name="kt_cma_default">Valeur par défaut du noyau (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size_what">La mémoire mise de côté au démarrage pour l\'écran, les graphismes et le décodage vidéo (CMA). Le reste est laissé aux applis.</string>
     <string name="kt_cma_size_why">Moins laisse plus de place aux jeux et aux applis, ce qui aide sur les consoles à 1 Go et 512 Mo. Trop peu et les vidéos ou certains émulateurs ne se lancent pas. Si cela arrive, revenez à la valeur par défaut.</string>
+
+    <string name="kt_kmalloc_small">Mémoire compacte du noyau</string>
+    <string name="kt_kmalloc_small_what">Donne aux petites données du noyau 64 octets au lieu de 128. Cela libère environ 4 Mo pour les jeux et les applis.</string>
+    <string name="kt_kmalloc_small_why">Laissez-le activé, sauf si le Wi-Fi, la carte SD ou un appareil USB se met à mal fonctionner. Le désactiver écarte cette cause, et la mémoire est utilisée comme avant.</string>
 
     <string name="kt_cpu_idle">Extinction des cœurs inactifs</string>
     <string name="kt_cpu_idle_what">Laisse les cœurs inactifs passer dans un état d\'économie d\'énergie plus profond. Désactivé les garde dans le plus léger.</string>
@@ -426,4 +437,11 @@
     <string name="kt_spk_amp_what">Quel amplificateur fait fonctionner le haut-parleur : celui de la puce audio ou un autre sur la carte.</string>
     <string name="kt_spk_amp_why">Les cartes clones qui se ressemblent ne sont pas toutes pareilles ici. Si le casque fonctionne mais que le haut-parleur reste muet, et qu\'aucun des deux réglages de casque ci-dessus n\'aide, essayez l\'autre amplificateur. Prend effet au prochain son.</string>
     <string name="kt_axis_flipped">Inversé</string>
+    <string name="kt_stick_xyswap">Inverser X et Y</string>
+    <string name="kt_stick_xyswap_both">Les deux sticks</string>
+    <string name="kt_stick_xyswap_what">Inverse gauche/droite et haut/bas sur le stick sélectionné.</string>
+    <string name="kt_stick_xyswap_why">Utilisez ceci si pousser le stick vers la droite vous fait monter ou descendre. Choisissez le stick physique même si vous avez inversé les deux sticks. Vérifiez le résultat dans le test de la manette.</string>
+    <string name="kt_spk_keep_on">Garder l\'amplificateur du haut-parleur allumé</string>
+    <string name="kt_spk_keep_on_what">Laisse l\'amplificateur tourner entre les sons au lieu de le couper après quelques secondes de silence.</string>
+    <string name="kt_spk_keep_on_why">Certains amplificateurs mettent si longtemps à se réveiller que le premier son après un silence est perdu. Avec cette option activée, ce premier son passe, mais un léger sifflement reste tant que la console est éveillée, et cela consomme un peu plus de batterie. Il s\'arrête pendant la mise en veille, donc le premier son après une veille ou un redémarrage peut quand même être perdu. Les écouteurs fonctionnent comme avant.</string>
 </resources>

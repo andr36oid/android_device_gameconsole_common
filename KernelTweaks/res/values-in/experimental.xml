@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Untuk penguji. Dari awal nonaktif. Beri tahu kami hasilnya.</string>
     <string name="kt_exact_fps">Hitung frame aktual</string>
     <string name="kt_exact_fps_summary">Overlay performa menghitung setiap frame yang ditampilkan game, tanpa perkiraan.</string>
+    <string name="kt_exact_fps_why">Nyalakan untuk membandingkan kecepatan atau pengaturan: patah-patah singkat dan frame yang terlewat ikut dihitung. Hanya berpengaruh saat Overlay performa aktif. Masih eksperimental, jadi matikan lagi jika angkanya terlihat salah.</string>
     <string name="kt_mem_compaction">Kompresi memori aplikasi latar belakang</string>
     <string name="kt_mem_compaction_summary">Membebaskan memori untuk game yang sedang dibuka. Perlu kernel 5.10.</string>
+    <string name="kt_mem_compaction_why">Coba di konsol dengan memori 1 GB atau kurang jika aplikasi sering tertutup sendiri atau game kehabisan memori. Akibatnya, sedikit waktu prosesor terpakai saat Anda keluar dari aplikasi, dan kembali ke aplikasi itu bisa sedikit lebih lama.</string>
     <string name="kt_mem_freezer">Bekukan aplikasi latar belakang</string>
     <string name="kt_mem_freezer_summary">Prosesor berhenti menjalankan aplikasi latar belakang sampai Anda membukanya lagi. Perlu kernel 5.10.</string>
+    <string name="kt_mem_freezer_why">Nyalakan jika aplikasi yang sudah Anda tinggalkan terus menguras baterai di balik game. Akibatnya, aplikasi itu tidak bisa menyinkronkan atau menyelesaikan apa pun sampai Anda membukanya lagi. Aplikasi yang menampilkan notifikasi saat bekerja, seperti pemutar musik, tetap berjalan.</string>
     <string name="kt_tether_phone_mac">Perbaikan tethering USB untuk beberapa ponsel</string>
     <string name="kt_tether_phone_mac_what">Menggunakan alamat jaringan yang dipilih ponsel untuk konsol, bukan alamat acak.</string>
     <string name="kt_tether_phone_mac_why">Untuk ponsel yang tethering USB-nya terhubung, tetapi tidak ada halaman yang terbuka. Biarkan nonaktif jika tethering berfungsi. Setelah mengubahnya, cabut ponsel lalu colokkan lagi.</string>
     <string name="kt_wireless_display">Layar nirkabel</string>
     <string name="kt_wireless_display_summary">Menampilkan layar konsol lewat Wi-Fi Direct. Memakai lebih banyak memori dan berlaku setelah restart.</string>
+    <string name="kt_wireless_display_why">Nyalakan untuk melihat konsol tanpa kabel di TV yang mendukung cermin layar (Miracast). Akibatnya, memori terpakai lebih banyak walaupun sedang tidak menampilkan, dan tidak semua TV atau adaptor Wi-Fi bisa.</string>
     <string name="kt_wireless_display_unsupported">Adaptor Wi-Fi ini tidak melaporkan dukungan Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Layanan media saat mulai</string>
+    <string name="kt_media_at_boot_summary">Mati: layanan yang memutar video dan mendekode media baru mulai saat pertama kali dibutuhkan, sehingga sekitar 10 MB lebih lega. Hidup: mulai bersama konsol, seperti sebelumnya. Berlaku setelah konsol dimulai ulang.</string>
+    <string name="kt_media_at_boot_why">Nyalakan jika video pertama setelah konsol menyala butuh waktu untuk mulai, atau aplikasi video bermasalah saat memutar. Akibatnya, memori bebas untuk game berkurang sekitar 10 MB.</string>
 </resources>

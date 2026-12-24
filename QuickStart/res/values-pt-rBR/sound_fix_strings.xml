@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Detecção de fone de ouvido</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Invertido</string>
+    <string name="sf_hp_det_flip_what">Lê o interruptor da entrada de fone de ouvido ao contrário.</string>
+    <string name="sf_spk_hp_force">Alto-falante + fone sempre ativos</string>
+    <string name="sf_spk_hp_force_what">Toca no alto-falante e no fone de ouvido ao mesmo tempo.</string>
+    <string name="sf_spk_amp">Amplificador do alto-falante</string>
+    <string name="sf_spk_amp_auto">Conforme os arquivos do console</string>
+    <string name="sf_spk_amp_builtin">Integrado</string>
+    <string name="sf_spk_amp_external">Externo</string>
+    <string name="sf_spk_amp_what">Qual amplificador aciona o alto-falante: o que fica dentro do chip de som ou um separado na placa.</string>
+    <string name="sf_max_volume">Volume máximo</string>
+    <string name="sf_max_volume_what">Reduz o nível mais alto do volume. O topo do controle de volume vira o novo limite.</string>
+    <string name="sf_max_volume_full">Volume máximo</string>
+    <string name="sf_max_volume_90" formatted="false">90% do volume máximo</string>
+    <string name="sf_max_volume_80" formatted="false">80% do volume máximo</string>
+    <string name="sf_max_volume_70" formatted="false">70% do volume máximo</string>
+    <string name="sf_max_volume_60" formatted="false">60% do volume máximo</string>
+    <string name="sf_max_volume_50" formatted="false">50% do volume máximo</string>
+    <string name="sf_max_volume_40" formatted="false">40% do volume máximo</string>
+    <string name="sf_max_volume_30" formatted="false">30% do volume máximo</string>
+    <string name="sf_max_volume_20" formatted="false">20% do volume máximo</string>
+    <string name="sf_max_volume_10" formatted="false">10% do volume máximo</string>
+    <string name="sf_power_chip_log">Log do chip de energia</string>
+    <string name="sf_power_chip_log_what">Deixa as partes de carregador, medidor de bateria e som do chip de energia (RK817) registrarem o que estão fazendo.</string>
+    <string name="sf_on">Ativado</string>
+    <string name="sf_off">Desativado</string>
+    <string name="sf_spk_keep_on">Manter o amplificador do alto-falante ligado</string>
+    <string name="sf_spk_keep_on_what">Deixa o amplificador funcionando entre os sons, em vez de desligá-lo depois de alguns segundos de silêncio.</string>
+    <string name="sf_main_body">Aqui toca uma melodia curta para testar o som. Nada toca até você iniciar.\n\nSe algo soar errado, escolha \"Algo está errado\". O andr36oid tenta correções com você, uma de cada vez.</string>
+    <string name="sf_sounds_good">O som está bom</string>
+    <string name="sf_something_wrong">Algo está errado</string>
+    <string name="sf_all_settings">Todas as configurações de som</string>
+    <string name="sf_symptoms_title">O que está errado?</string>
+    <string name="sf_symptoms_body">Escolha o que você ouve. O andr36oid muda uma configuração, toca a melodia de novo e pergunta se melhorou. Nada fica mudado se você não disser sim.</string>
+    <string name="sf_sym_no_speaker">Sem som no alto-falante</string>
+    <string name="sf_sym_no_headphones">Sem som no fone</string>
+    <string name="sf_sym_speaker_with_headphones">O alto-falante toca mesmo com fone</string>
+    <string name="sf_sym_no_sound">Nenhum som</string>
+    <string name="sf_sym_cut_off">O começo de um som é cortado</string>
+    <string name="sf_sym_crackle">Estalos ou zumbido com som alto</string>
+    <string name="sf_sym_hiss">Chiado no alto-falante</string>
+    <string name="sf_listen_speaker">Tire o fone e ouça o alto-falante.</string>
+    <string name="sf_listen_headphones">Conecte um fone e ouça.</string>
+    <string name="sf_listen_both">Ouça com o fone conectado. Depois tire: o alto-falante precisa voltar a tocar.</string>
+    <string name="sf_listen_any">Ouça o alto-falante, e o fone se você tiver um.</string>
+    <string name="sf_listen_cut_off">A melodia para, espera alguns segundos e recomeça. Ouça as primeiras notas.</string>
+    <string name="sf_listen_crackle">Coloque o volume no máximo com os botões de volume e ouça.</string>
+    <string name="sf_listen_hiss">A melodia está parada. Ouça o alto-falante por alguns segundos.</string>
+    <string name="sf_try_changed">Mudado: %1$s agora é \"%2$s\".</string>
+    <string name="sf_try_ask">Melhorou?</string>
+    <string name="sf_try_count">Correção %1$d de %2$d</string>
+    <string name="sf_applying">Mudando a configuração...</string>
+    <string name="sf_better">Melhorou - manter</string>
+    <string name="sf_not_better_next">Não melhorou - tentar a próxima</string>
+    <string name="sf_not_better_last">Não melhorou - desfazer</string>
+    <string name="sf_play_after_pause">Tocar após uma pausa</string>
+    <string name="sf_stop">Parar a melodia</string>
+    <string name="sf_quiet">Alguns segundos de silêncio...</string>
+    <string name="sf_kept">Mantido: %1$s agora é \"%2$s\". Mais alguma coisa errada?</string>
+    <string name="sf_undone">Desfeito. A configuração voltou ao que era.</string>
+    <string name="sf_not_taken">O console não aceitou esta configuração.</string>
+    <string name="sf_tried_all">Nenhuma correção ajudou, então tudo voltou ao que era. Pode ser um defeito do próprio console.\n\nPara um relatório de problema, ative o log do chip de energia em Todas as configurações de som.</string>
+    <string name="sf_no_setting">Este console não tem nenhuma configuração que resolva isso.</string>
+    <string name="sf_already_set">As configurações que podem ajudar já estão aplicadas. Não há mais nada para tentar aqui.</string>
+    <string name="sf_hiss_no_fix">O chiado vem do amplificador do alto-falante. O andr36oid já o desliga alguns segundos depois de cada som. Nenhuma configuração aqui deixa ele mais baixo.</string>
+    <string name="sf_pick_another">Escolher outro problema</string>
+    <string name="sf_back_to_check">Voltar ao teste de som</string>
+    <string name="sf_move_on">Seguir por enquanto</string>
+    <string name="sf_all_body">Todas as configurações de som do andr36oid. Escolha uma para ler o que ela faz e testar outro valor. Ele só fica se você mantiver.\n\nY toca a melodia. Você também encontra tudo em Configurações › Sistema › Ajustes do kernel.</string>
+    <string name="sf_not_on_console">Não existe neste console</string>
+    <string name="sf_default_mark">%1$s (padrão)</string>
+    <string name="sf_default_line">Padrão neste console: %1$s</string>
+    <string name="sf_media_volume">Volume de mídia</string>
+    <string name="sf_hp_det_flip_helps">Tente quando o alto-falante fica mudo, ou quando o som nunca passa para o fone.</string>
+    <string name="sf_spk_hp_force_helps">Tente quando não há som nenhum, ou quando o fone nunca recebe som.</string>
+    <string name="sf_spk_amp_helps">Tente quando o fone funciona mas o alto-falante fica mudo.</string>
+    <string name="sf_spk_keep_on_helps">Tente quando o primeiro som depois de um silêncio é cortado. Desligue se o alto-falante chiar o tempo todo.</string>
+    <string name="sf_max_volume_helps">Tente quando o som alto estala ou zumbe.</string>
+    <string name="sf_power_chip_log_helps">Só para um relatório de problema. Não muda o som. Desligue de novo quando terminar.</string>
+    <string name="sf_try_changing">Mudando: %1$s para \"%2$s\"...</string>
+    <string name="sf_undoing">Desfazendo a mudança...</string>
+    <string name="sf_keep_ask">Toque a melodia e ouça. Manter esta mudança?</string>
+    <string name="sf_keep">Manter</string>
+    <string name="sf_undo">Desfazer</string>
+    <string name="sf_kept_setting">Mantido: %1$s agora é \"%2$s\".</string>
+    <string name="sf_paused">Os ajustes do kernel estão pausados, então nada pode mudar aqui. Ative-os de novo em Configurações › Sistema › Ajustes do kernel.</string>
+    <string name="sf_scroll_hint">L1 e R1 rolam o texto</string>
+</resources>

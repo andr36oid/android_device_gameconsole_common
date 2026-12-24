@@ -28,4 +28,7 @@
     <string name="av_sound_ready">Hazırsanız başlayın.</string>
     <string name="av_sound_play">Test melodisini çal</string>
     <string name="av_sound_play_again">Yeniden çal</string>
+    <string name="av_chip_xyswap">X ve Y\'yi değiştir</string>
+    <string name="av_xy_off">Kapalı</string>
+    <string name="av_xy_both">İkisi de</string>
 </resources>

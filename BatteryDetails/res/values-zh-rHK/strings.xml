@@ -28,7 +28,7 @@
     <string name="capacity_setting">容量</string>
     <string name="capacity_hint">電池上印有容量。輸入的數值有誤，電量百分比便會不準確。</string>
     <string name="capacity_reset">重設為 <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">電量計採用的容量</string>
+    <string name="capacity">電量百分比的依據</string>
     <string name="measure_title">量度電池容量</string>
     <string name="measure_summary">量度電池實際容量：充滿電，再玩到掌機自動關機</string>
     <string name="measure_how">量度電池的實際容量，有助提高電量百分比的準確度。\n\n1. 充電至掌機顯示「已充滿」。\n2. 拔除充電器，照常使用掌機，直至它自動關機。可以睡眠或重新啟動，期間請勿充電。\n3. 再充電並開機，結果會在此顯示。\n\n通知會顯示量度進度。</string>
@@ -65,4 +65,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">電池保養</string>
+    <string name="cx_deep_off_by_check">關閉 - 未通過檢查</string>
+    <string name="cx_deep_off_by_check_help">掌機自行關閉了深度睡眠：更新後，開機時的睡眠測試沒有自行喚醒。在你於此重新開啟深度睡眠前，只會淺層睡眠。</string>
 </resources>

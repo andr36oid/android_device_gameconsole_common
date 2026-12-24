@@ -155,7 +155,7 @@
     </string-array>
     <string name="settings_category">Einstellungen</string>
     <string name="settings_backup">Einstellungen sichern</string>
-    <string name="settings_backup_sub">Launcher, Haustiere, Tasten, Aussehen, RetroArch und PPSSPP als eine Datei auf EASYROMS. Ohne Passwörter, Uhren und Bildschirmeinstellungen.</string>
+    <string name="settings_backup_sub">Launcher, Tasten, Aussehen, RetroArch und PPSSPP als eine Datei auf EASYROMS. Ohne Passwörter, Uhren und Bildschirmeinstellungen.</string>
     <string name="settings_restore">Einstellungen wiederherstellen</string>
     <string name="settings_restore_sub">Aus der Datei auf EASYROMS, auch eine von einer anderen Konsole</string>
     <string name="settings_restore_ask">Die Einstellungen auf dieser Konsole werden durch die von EASYROMS ersetzt, danach startet sie neu. Spielstände bleiben, wie sie sind.</string>

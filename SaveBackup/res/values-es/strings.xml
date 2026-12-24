@@ -155,7 +155,7 @@
     </string-array>
     <string name="settings_category">Ajustes</string>
     <string name="settings_backup">Copia de seguridad de los ajustes</string>
-    <string name="settings_backup_sub">Lanzador, mascotas, botones, aspecto, RetroArch y PPSSPP, en un solo archivo en EASYROMS. Sin contraseñas, relojes ni ajustes de pantalla.</string>
+    <string name="settings_backup_sub">Lanzador, botones, aspecto, RetroArch y PPSSPP, en un solo archivo en EASYROMS. Sin contraseñas, relojes ni ajustes de pantalla.</string>
     <string name="settings_restore">Restaurar ajustes</string>
     <string name="settings_restore_sub">Desde el archivo de EASYROMS, o también desde uno de otra consola</string>
     <string name="settings_restore_ask">Los ajustes de esta consola se sustituirán por los de EASYROMS y después se reiniciará. Las partidas guardadas no cambian.</string>

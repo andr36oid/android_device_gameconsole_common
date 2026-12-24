@@ -1,0 +1,59 @@
+From 43732cdbd566948492c329c28ad59406023125a4 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Tue, 22 Dec 2026 21:55:11 +0000
+Subject: [PATCH] sh: a process ends without freeing everything first; with a
+ script of 10,000 lines that was 23 of the 26 ms of a subshell on an RK3326
+
+---
+ src/main.c | 28 ++++++----------------------
+ 1 file changed, 6 insertions(+), 22 deletions(-)
+
+diff --git a/src/main.c b/src/main.c
+index 41dd6da..f7b09c0 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -1027,10 +1027,6 @@ quitenv(struct shf *shf)
+ 	 * Either main shell is exiting or cleanup_parents_env() was called.
+ 	 */
+ 	if (ep->oenv == NULL) {
+-#ifdef DEBUG_LEAKS
+-		int i;
+-#endif
+-
+ 		if (ep->type == E_NONE) {
+ 			/* Main shell exiting? */
+ #if HAVE_PERSISTENT_HISTORY
+@@ -1057,24 +1053,12 @@ quitenv(struct shf *shf)
+ 		}
+ 		if (shf)
+ 			shf_close(shf);
+-		reclaim();
+-#ifdef DEBUG_LEAKS
+-#ifndef MKSH_NO_CMDLINE_EDITING
+-		x_done();
+-#endif
+-#ifndef MKSH_NOPROSPECTOFWORK
+-		/* block at least SIGCHLD during/after afreeall */
+-		sigprocmask(SIG_BLOCK, &sm_sigchld, NULL);
+-#endif
+-		afreeall(APERM);
+-		for (fd = 3; fd < NUFILE; fd++)
+-			if ((i = fcntl(fd, F_GETFD, 0)) != -1 &&
+-			    (i & FD_CLOEXEC))
+-				close(fd);
+-		close(2);
+-		close(1);
+-		close(0);
+-#endif
++		/*
++		 * The process ends here and its memory with it. Freeing a
++		 * script's functions one by one first makes a subshell copy
++		 * every page it shares with its parent.
++		 */
++		remove_temps(ep->temps);
+ 		exit(exstat & 0xFF);
+ 	}
+ 	if (shf)
+-- 
+2.43.0
+

@@ -33,7 +33,7 @@
     <string name="capacity_setting">Kapasite</string>
     <string name="capacity_hint">Pilin üzerinde yazar. Yanlış değer, yüzdenin kaymasına yol açar.</string>
     <string name="capacity_reset"><xliff:g id="mah">%1$d</xliff:g> mAh değerine sıfırla</string>
-    <string name="capacity">Pil ölçerin kullandığı</string>
+    <string name="capacity">Yüzde şuna göre hesaplanır</string>
     <string name="measure_title">Kapasiteyi ölç</string>
     <string name="measure_summary">Pilin gerçekte ne kadar tuttuğunu bulur: bir kez tam şarj, sonra konsol kendiliğinden kapanana kadar oynayın</string>
     <string name="measure_how">Bu, pilin gerçekte ne kadar şarj tuttuğunu bulur, böylece yüzde daha doğru olur.\n\n1. Konsol dolu deyene kadar şarj edin.\n2. Fişi çekin ve konsol kendi kendine kapanana kadar her zamanki gibi kullanın. Uyku ve yeniden başlatmalar sorun değil, ama bu arada şarj etmeyin.\n3. Şarj edin ve yeniden açın. Sonuç burada görünür.\n\nBir bildirim ne kadar kaldığını gösterir.</string>
@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> dk</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> sa <xliff:g id="minutes">%2$d</xliff:g> dk</string>
     <string name="limit_title">Pil bakımı</string>
+    <string name="cx_deep_off_by_check">Kapalı - kontrolü geçemedi</string>
+    <string name="cx_deep_off_by_check_help">Konsol derin uykuyu kendi kendine kapattı: bir güncellemeden sonra açılıştaki test uykusu kendi kendine uyanmadı. Burada derin uykuyu yeniden açana kadar hafif uykuda kalır.</string>
 </resources>

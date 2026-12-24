@@ -83,6 +83,11 @@ Every chip is different. If a game crashes or the console freezes, turn them off
 
 Based on R36 Tuner Next by zenmode-adri.</string>
     <string name="gpu_ram_unsupported">This console\'s system doesn\'t have this speed</string>
+    <!-- Asked when a GPU or memory speed is set (owner 2026-12-19) -->
+    <string name="keep_question">Use this speed at every start, or only until the console restarts? At every start, a start that does not finish switches it off again.</string>
+    <string name="keep_every_boot">Every start</string>
+    <string name="keep_until_restart">Until restart</string>
+    <string name="keep_dropped">The speed kept for every start was switched off: the console restarted soon after a start with it.</string>
     <string name="gpu_ram_failed">Couldn\'t change the GPU or memory speed</string>
     <string name="undervolt_failed">Couldn\'t change the CPU voltage</string>
 

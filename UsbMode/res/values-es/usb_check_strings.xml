@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Para una pregunta en el chat de la comunidad. El informe de problemas también los incluye.</string>
     <string name="usb_check_copied">Detalles copiados</string>
     <string name="usb_check_about">El chip es la identificación del dispositivo (fabricante:modelo). Cuando pidas ayuda, indica el chip. Pulsa A en un dispositivo para ver todo lo que la consola sabe de él.</string>
+    <string name="usb_check_computer">Conectado a un ordenador</string>
+    <string name="usb_check_computer_summary">El cable al ordenador funciona. Esta página muestra los accesorios conectados a la consola, y no hay ninguno.</string>
+    <string name="usb_check_radios_off">Compatible, pero los controladores de Wi-Fi y Bluetooth están desactivados. En Ajustes del kernel, pon Desactivar radios al arrancar en Desactivado y reinicia.</string>
 </resources>

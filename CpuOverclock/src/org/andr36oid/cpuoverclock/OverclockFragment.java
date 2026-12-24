@@ -202,7 +202,21 @@ public class OverclockFragment extends PreferenceFragment
     }
 
     private void setGpuRam(String dev, int hz) {
-        if (!mGpuRam.applyChoice(dev, hz, mProfiles)) {
+        if (hz == 0) {
+            setGpuRam(dev, 0, false);
+            return;
+        }
+        // owner 2026-12-19: asked each time a speed is set
+        new android.app.AlertDialog.Builder(getActivity())
+                .setMessage(R.string.keep_question)
+                .setPositiveButton(R.string.keep_every_boot, (d, w) -> setGpuRam(dev, hz, true))
+                .setNegativeButton(R.string.keep_until_restart, (d, w) -> setGpuRam(dev, hz, false))
+                .setOnCancelListener(d -> update())
+                .show();
+    }
+
+    private void setGpuRam(String dev, int hz, boolean everyBoot) {
+        if (!mGpuRam.applyChoice(dev, hz, mProfiles, everyBoot)) {
             Toast.makeText(getActivity(), R.string.gpu_ram_failed, Toast.LENGTH_SHORT).show();
         }
         update();

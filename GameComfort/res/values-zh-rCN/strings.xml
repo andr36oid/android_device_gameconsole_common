@@ -118,4 +118,16 @@
     <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
     <string name="wifi_off_in_games">游戏中关闭 Wi-Fi</string>
     <string name="wifi_off_in_games_summary">省电。返回启动器后 Wi-Fi 会重新开启；使用 Remote Control、Cast 或热点时则保持开启。</string>
+    <string name="game_mode_level">模式</string>
+    <string-array name="game_mode_level_entries"><item>关闭</item>
+        <item>安静</item>
+        <item>稳定</item>
+        <item>最大</item></string-array>
+    <string-array name="game_mode_level_summaries"><item>关闭 - 游戏中什么都不改变，包括自动模式</item>
+        <item>安静 - 游戏模式开启时不显示通知</item>
+        <item>稳定 - 同“安静”，并且在每个游戏中，时钟至少保持在出厂的满速；已选的超频可以更高</item>
+        <item>最大 - 同“稳定”，并且在游戏中 GPU 和内存保持在最高速度，包括已选的超频</item></string-array>
+    <string name="first_start_busy">andr36oid 还在准备您的应用。几分钟内可能会有点慢，之后就会全速运行。</string>
+    <string name="game_not_loaded">无法加载 %1$s。文件可能已损坏或不完整，也可能缺少 BIOS 文件。</string>
+    <string name="game_not_loaded_arcade">无法加载 %1$s。街机游戏需要为此模拟器制作的合集：%2$s。</string>
 </resources>

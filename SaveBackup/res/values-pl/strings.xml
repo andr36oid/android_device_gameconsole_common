@@ -175,7 +175,7 @@
     </string-array>
     <string name="settings_category">Ustawienia</string>
     <string name="settings_backup">Utwórz kopię ustawień</string>
-    <string name="settings_backup_sub">Launcher, zwierzaki, przyciski, wygląd, RetroArch i PPSSPP w jednym pliku na EASYROMS. Bez haseł, zegarów i ustawień ekranu.</string>
+    <string name="settings_backup_sub">Launcher, przyciski, wygląd, RetroArch i PPSSPP w jednym pliku na EASYROMS. Bez haseł, zegarów i ustawień ekranu.</string>
     <string name="settings_restore">Przywróć ustawienia</string>
     <string name="settings_restore_sub">Z pliku na EASYROMS, także z innej konsoli</string>
     <string name="settings_restore_ask">Ustawienia tej konsoli zostaną zastąpione tymi z EASYROMS, a potem konsola uruchomi się ponownie. Zapisy gier zostaną bez zmian.</string>

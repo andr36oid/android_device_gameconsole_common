@@ -124,4 +124,8 @@
     <string name="perf_cat_limits">Batas kecepatan</string>
     <string name="perf_status">Sedang berjalan: CPU hingga %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">Sedang berjalan: CPU hingga %1$s</string>
+    <string name="keep_question">Gunakan kecepatan ini setiap kali mulai, atau hanya sampai konsol dimulai ulang? Setiap kali mulai: mulai yang tidak selesai akan mematikannya lagi.</string>
+    <string name="keep_every_boot">Setiap kali mulai</string>
+    <string name="keep_until_restart">Sampai dimulai ulang</string>
+    <string name="keep_dropped">Kecepatan yang disimpan untuk setiap mulai telah dimatikan: konsol restart tidak lama setelah mulai dengan kecepatan itu.</string>
 </resources>

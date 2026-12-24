@@ -26,7 +26,22 @@ func collectionMountPrefix(s string) bool {
 	return ok && err == nil && i >= 2 && strconv.Itoa(i) == n
 }
 
+// Keep the card as collection owner even if the guest sees only a
+// subdirectory. Save the relative prefix alongside each guest mapping.
+func collectionRootFolder(path string) (string, string) {
+	if mountUnder(path, "/data/media/0") {
+		return "/data/media/0", strings.TrimPrefix(strings.TrimPrefix(path, "/data/media/0"), "/")
+	}
+	for _, base := range []string{"/mnt/media_rw/", "/mnt/andr36oid-direct/"} {
+		if rest, ok := strings.CutPrefix(path, base); ok {
+			id, rel, _ := strings.Cut(rest, "/")
+			return base + id, rel
+		}
+	}
+	return path, ""
+}
 func collectionCardID(path string) string {
+	path, _ = collectionRootFolder(path)
 	switch {
 	case path == "/data/media/0":
 		return collectionCardPrefix + "internal"
@@ -191,8 +206,13 @@ func (s *settler) collectionStorage() collectionStorage {
 		return id
 	}
 	for prefix, path := range s.roms {
-		if collectionMountPrefix(prefix) {
-			store.mapping[prefix] = add(path)
+		root, _, _ := strings.Cut(strings.TrimPrefix(prefix, "/"), "/")
+		if collectionMountPrefix("/" + root) {
+			disk, folder := collectionRootFolder(path)
+			store.mapping[prefix] = add(disk)
+			if folder != "" {
+				store.mapping["@"+prefix] = folder
+			}
 		}
 	}
 	for _, path := range external {
@@ -209,14 +229,8 @@ func (s *settler) collectionStorage() collectionStorage {
 	}
 	if store.mapping["/roms"] == "" && store.primary != "" {
 		store.mapping["/roms"] = store.primary
-		n := 2
-		for _, path := range external {
-			id := collectionCardID(path)
-			if id != store.primary {
-				store.mapping[fmt.Sprintf("/roms%d", n)] = id
-				n++
-			}
-		}
+		// A missing session record cannot identify SD2. Never guess based
+		// on the enumeration order of USB/public mounts.
 	}
 	if store.disks[store.primary] == nil {
 		store.primary = ""
@@ -233,10 +247,7 @@ func (p *collectionPeer) guestGame(key string, store collectionStorage) string {
 	for _, system := range p.systems {
 		prefix, _, _ := strings.Cut(strings.TrimPrefix(system.Root, "/"), "/")
 		prefix = "/" + prefix
-		if p.mapping[prefix] != card {
-			continue
-		}
-		game := prefix + "/" + rel
+		game := p.projectCardPath(card, rel, system.Root)
 		if !strings.HasPrefix(game, system.Root+"/") || system.Extensions != nil && !system.Extensions[strings.ToLower(filepath.Ext(rel))] {
 			continue
 		}
@@ -245,7 +256,7 @@ func (p *collectionPeer) guestGame(key string, store collectionStorage) string {
 			// a folder with a system's extension is a game too (dArkOS: Doom.pc)
 			disk.files[rel] = err == nil && (st.Mode().IsRegular() || st.IsDir() && filepath.Ext(rel) != "")
 		}
-		if disk.files[rel] && (prefix != "/roms" || p.inCollectionContentView(rel)) {
+		if disk.files[rel] && (prefix != "/roms" || p.inCollectionContentView(strings.TrimPrefix(game, "/roms/"))) {
 			return game
 		}
 	}
@@ -264,4 +275,50 @@ func (p *collectionPeer) inCollectionContentView(rel string) bool {
 		}
 	}
 	return true
+}
+
+// Translate using the longest guest prefix. '@' entries represent physical
+// subdirectories and never name sources themselves.
+func collectionTranslate(mapping map[string]string, game string) (string, string) {
+	best := ""
+	for prefix := range mapping {
+		if strings.HasPrefix(prefix, "/") && len(prefix) > len(best) && strings.HasPrefix(game, prefix+"/") {
+			best = prefix
+		}
+	}
+	if best == "" {
+		return "", ""
+	}
+	tail := strings.TrimPrefix(game, best+"/")
+	if folder := mapping["@"+best]; folder != "" {
+		tail = folder + "/" + tail
+	}
+	return mapping[best], tail
+}
+func (p *collectionPeer) projectCardPath(card, rel, system string) string {
+	best := ""
+	for prefix, id := range p.mapping {
+		if !strings.HasPrefix(prefix, "/") || id != card {
+			continue
+		}
+		tail := rel
+		if folder := p.mapping["@"+prefix]; folder != "" {
+			if !strings.HasPrefix(rel, folder+"/") {
+				continue
+			}
+			tail = strings.TrimPrefix(rel, folder+"/")
+		}
+		candidate := prefix + "/" + tail
+		if !strings.HasPrefix(candidate, system+"/") {
+			continue
+		}
+		// A nested override can hide a file in its parent's original source.
+		if got, rest := collectionTranslate(p.mapping, candidate); got != card || rest != rel {
+			continue
+		}
+		if best == "" || candidate < best {
+			best = candidate
+		}
+	}
+	return best
 }

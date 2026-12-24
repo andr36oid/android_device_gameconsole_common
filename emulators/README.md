@@ -211,7 +211,7 @@ estimates in the ra-cpu report, O2-106):
 |---|---|---|
 | `input_overlay_enable` | off (seeded) | RetroArch's Android default is on unless the model name is a known console. No touch screen here; after one start from the RetroArch icon the touch gamepad would load and draw over every game |
 | `audio_resampler`, `_quality` | sinc, lower (default) | about 0.3-0.5 % of one core (estimate). The NEON code is not built into the arm64 APK, and "lowest" (4 taps) is no faster than "lower" there. Nearest would save about 0.3 % and alias audibly. dArkOS uses normal (twice the cost), ROCKNIX lower |
-| `rewind_enable`, `run_ahead_enabled` | off (default) | a save state every frame, too heavy for most cores on the A35 |
+| `rewind_enable`, `run_ahead_enabled` | off (default) | a save state every frame, too heavy for most cores on the A35. Yasaburō can turn them on for measured light systems and games (its Rewind switch, off by default), see [Rewind and run-ahead](#rewind-and-run-ahead) |
 | `video_shared_context` | off (default) | only for GL cores; on would switch EGL contexts twice a frame |
 | `menu_enable_widgets` | on (default) | a few GL calls per frame when nothing is shown |
 | `savestate_file_compression` | on (default) | compresses on RetroArch's task thread, writes a smaller file to the SD card |
@@ -391,6 +391,31 @@ retroarch.cfg before it saves, `config_unload_override`). Game Boy's integer sca
 is independent of the latency option and stays enabled. Unchanged managed override
 files update with the ROM; user-edited or deleted files stay as they are.
 
+### Rewind and run-ahead
+
+`seed/retroarch/rewind.tsv` lists the systems and cores, `seed/retroarch/runahead.tsv` the
+single games (by SHA-256 of the ROM) that were measured to keep full speed with rewind, or
+with one preemptive frame, per console. Both go to `/system/etc/gameconsole/retroarch/`.
+While its Rewind switch is on (andr36oid tab, off by default, only there when a list has the
+console), Yasaburō reads them when a game starts and puts the settings into the game's own override,
+`config/<core>/<game>.cfg`, between two comment lines (`GameOverride` there). A game or
+console that is not listed gets nothing. Rules:
+
+- Rewind is Select + L2, held, next to fast forward on Select + R2: with
+  `input_enable_hotkey_btn` set, RetroArch ignores every hotkey while Select is up, and the
+  core gets no buttons while it is held. L2 alone stays a normal button.
+- A console is `<ro.board.platform>/<screen>`, for example `rk3326/640x480`. The build
+  fingerprint must not be part of it, or no line fits the next image.
+- The core overrides seeded above (FCEUmm, Nestopia, Gambatte) are not touched, so they
+  still update with the ROM.
+- The player's choice wins: a rewind or run-ahead setting in an override of theirs (game,
+  folder or core), or rewind or run-ahead turned on in retroarch.cfg. Once they save, edit or
+  remove the game's override in RetroArch, Yasaburō leaves that file alone. When a line goes
+  from the list or the switch goes off, only our lines go from the file.
+- SNES games with a chip of their own never get rewind, whatever is listed.
+- With any override active, RetroArch does not write settings changed in its menu to
+  retroarch.cfg. In a listed game they have to be saved with Quick Menu > Overrides.
+
 RetroArch 1.22.2 targets SDK 28 with `requestLegacyExternalStorage` and gets the storage
 permissions from `pm install -g`, so it reads `/storage/<uuid>` like it reads the games.
 Settings > Emulator files checks what is in that folder.
@@ -449,8 +474,8 @@ its library the way Daijishou itself stores it, once, before it first runs:
   `cores.lock`. Platforms and players are the official ones (same uniqueId and player
   names), so Daijishou's own "update platforms" keeps working on them. A core the
   official file doesn't list (ClownMDEmu, and MAME 2003-Plus on the FBNeo arcade
-  platform) gets a player copied from the platform's first RetroArch player. nds and bios
-  get no platform: we ship nothing that plays them.
+  platform) gets a player copied from the platform's first RetroArch player. bios gets
+  no platform.
 - `daijishou/schema.sql`: Daijishou's Room schema (version 17, identity hash) exactly as
   its `DaijishouDatabase_Impl.createAllTables` makes it.
 - post-fs-data (`gameconsole-setup early`, run with `exec_start` before

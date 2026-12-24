@@ -20,10 +20,10 @@
     <string name="charging_warning">Konsol diğer portundan şarj olurken bunu asla kullanmayın. Önce şarj cihazını çıkarın.</string>
     <string name="charging_refused">Konsol şarj oluyor. Konsol diğer portundan şarj olurken bunu asla kullanmayın. Önce şarj cihazını çıkarın.</string>
     <string name="charging_toast">BUNU YAPMAYIN! Şarj ile USB istemcisini asla aynı anda kullanmayın.</string>
-    <string name="channel_on">Bilgisayara bağlı</string>
-    <string name="channel_alert">USB modu kapatıldı</string>
-    <string name="notification_on_title">USB portu: bilgisayara bağlı</string>
-    <string name="notification_alert_title">USB modu kapatıldı</string>
+    <string name="channel_on">USB Cihaz Emülatörü</string>
+    <string name="channel_alert">USB Cihaz Emülatörü uyarıları</string>
+    <string name="notification_on_title">USB Cihaz Emülatörü</string>
+    <string name="notification_alert_title">USB Cihaz Emülatörü durdu</string>
     <string name="notification_alert_text">Bir şarj cihazı takıldı, bu yüzden OTG portu aksesuarlara geri döndü. Şarj ile USB istemcisini asla aynı anda kullanmayın.</string>
 
     <string name="usb_mode_functions">USB\'yi şunun için kullan</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Bilgisayar</string>
     <!-- USB drive -->
     <string name="usb_drive_title">USB sürücüsü</string>
-    <string name="usb_drive_intro">Kartlar ve eMMC için: Bilgisayarınız seçilen depolamayı bir USB bellek olarak görür. Android önce depolamayı serbest bırakır ve kullanan uygulamalar kapanır. Aşağıdaki Durdur ile Android\'e geri verin veya yeniden başlatın.</string>
+    <string name="usb_drive_intro">Bilgisayarınız seçilen depolamayı bir USB sürücü olarak görür. Android önce depolamayı ayırır, bu yüzden onu kullanan uygulamalar kapanır. Durdurmak ve depolamayı Android\'e geri vermek için Start + Select\'i basılı tutun.</string>
     <string name="usb_drive_cable">USB-A - USB-C kablosu, USB-C - USB-C kablosundan daha sık çalışır.</string>
     <string name="usb_drive_easyroms">EASYROMS (SD yuvası %1$d)</string>
     <string name="usb_drive_slot">SD yuvası %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Eminim</string>
     <string name="usb_drive_countdown">Eminim (%1$d)</string>
     <string name="usb_drive_sharing">Bilgisayarla paylaşılıyor: %1$s</string>
-    <string name="usb_drive_eject">Önce bilgisayardan çıkarın, ardından burada durdurun.</string>
+    <string name="usb_drive_eject">Durdurmak için Start + Select\'i basılı tutmadan önce sürücüyü bilgisayarınızda çıkarın.</string>
     <string name="usb_drive_stop">Durdur ve Android\'e geri ver</string>
     <string name="usb_drive_working">Depolama bilgisayara veriliyor veya Android\'e geri döndürülüyor</string>
     <string name="usb_drive_failed">Bu depolama paylaşılamadı. Meşgul olabilir veya kaldırılmış olabilir.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Disk görüntüsü</string>
-    <string name="usb_drive_image_hint">EASYROMS/isos içinden bir .iso veya .img dosyası paylaşın. EASYROMS, Android’de kullanılabilir kalır.</string>
+    <string name="usb_drive_image_hint">ISO ya da disk imajlarını EASYROMS/isos içine koyun ya da burada bir disk imajı oluşturun. Bilgisayarınızın bunu CD/DVD ya da USB sürücü olarak görüp görmeyeceğini seçin.</string>
     <string name="usb_drive_image_empty">.iso veya .img dosyalarını EASYROMS’un en üst düzeyindeki isos klasörüne koyun.</string>
     <string name="usb_drive_image_unavailable">Disk görüntüsü paylaşmak için EASYROMS, Android’de bağlı olmalıdır.</string>
     <string name="usb_drive_image_names">En fazla 91 karakterlik basit dosya adları kullanın (A-Z, a-z, 0-9, boşluk, nokta, kısa çizgi ve alt çizgi). Bir harf veya rakamla başlayın ve art arda iki nokta kullanmayın.</string>
@@ -139,17 +139,17 @@
     <string name="controller_xinput_summary">Windows oyunları için varsayılan. Xbox 360 kumanda protokolünü kullanır.</string>
     <string name="controller_gamepad_summary">Düğmeleri, iki çubuğu ve D-pad\'i olan standart bir USB gamepad.</string>
     <string name="controller_keyboard_summary">D-pad ve düğmelerle tam bir PC klavyesinde yaz. Sol çubuk: fare işaretçisi.</string>
-    <string name="controller_about">Konsolu bilgisayar için USB kumandası olarak kullan.</string>
-    <string name="controller_battery">Kumanda modunda konsol pilini kullanır. Önce diğer porttaki şarj cihazını çıkar.</string>
-    <string name="controller_busy">Kumanda modunu başlatmadan önce USB sürücü modunu durdur.</string>
+    <string name="controller_about">Konsolu bilgisayar için USB oyun kumandası olarak kullanın.</string>
+    <string name="controller_battery">Kumanda modunda konsol pilinden çalışır. Önce diğer porttaki şarj cihazının fişini çekin.</string>
+    <string name="controller_busy">Önce mevcut USB Cihaz Emülatörü oturumunu durdurun.</string>
     <string name="controller_active">Kumanda modu - %1$s</string>
     <string name="controller_exit">Durdurmak için Select + Start düğmelerini 2 saniye basılı tut. Power da durdurur. Fn veya Select + L1, Guide\'dır.</string>
     <string name="controller_connected">Bağlandı</string>
     <string name="controller_disconnected">Bağlı değil - USB veri kablosu tak.</string>
     <string name="controller_preparing">Kumanda hazırlanıyor</string>
     <string name="controller_stopped">Kumanda durduruldu. Kontroller Android\'e geri döndü.</string>
-    <string name="controller_failed">Kumanda modu başarısız oldu. USB moduna dönüp tekrar dene.</string>
-    <string name="controller_stop">Kumanda modunu durdur</string>
+    <string name="controller_failed">USB Cihaz Emülatörü başlatılamadı. Emülatöre dönüp tekrar deneyin.</string>
+    <string name="controller_stop">USB Cihaz Emülatörünü durdur</string>
     <string name="controller_brightness">Ekran parlaklığı (ses düğmeleri)</string>
     <string name="keyboard_layout">Klavye etiketleri (bilgisayar düzeniyle eşleştir)</string>
     <string name="keyboard_layout_us">İngilizce (ABD QWERTY)</string>
@@ -168,7 +168,7 @@
     <string name="keyboard_wheel_down">Aşağı kaydır ↓</string>
     <string name="keyboard_legend">D-pad: seç · A: tuşu basılı tut · B: Bksp · X: Boşluk · Y / Start: Enter\nSol çubuk: işaretçi · Sağ çubuk: kaydır · L2 / R2: sol / sağ · Çubuk tıklaması: orta\nSelect + A / B / X: sol / sağ / orta · Select + çubuk: kaydır\nKlavyenin altındaki tuşlara tıkla: sürüklemeyi aç/kapat · Ses: parlaklık</string>
     <string name="usb_device_title">USB cihazı</string>
-    <string name="usb_device_about">Tek bir USB kablosu üzerinden bilgisayarın göreceği işlevleri seç. MTP ve PTP yukarıdaki Android cihaz modunu kullanır.</string>
+    <string name="usb_device_about">Konsolun bilgisayar için USB oyun kumandası, klavye, sürücü ve daha fazlası gibi davranmasını sağlayın.</string>
     <string name="usb_device_preset">Hızlı seçim</string>
     <string name="usb_device_pc">PC kurulumu</string>
     <string name="usb_device_input">Klavye ve fare</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Depolama hedefi</string>
     <string name="usb_device_pick_storage">Kullanılabilir bir sürücü veya disk görüntüsü seç.</string>
     <string name="usb_device_start">Başlat</string>
-    <string name="usb_device_session">USB cihazı oturumunu aç</string>
+    <string name="usb_device_session">USB Cihaz Emülatörünü aç</string>
     <string name="usb_device_controllers_conflict">Aynı anda yalnızca bir kumanda türü kullanılabilir.</string>
     <string name="usb_device_endpoint_limit">Bu birleşim USB endpoint veya FIFO bütçesini aşıyor.</string>
     <string name="usb_device_empty">En az bir USB işlevi seç.</string>
     <string name="usb_device_debugging_off">Önce Geliştirici seçeneklerinde USB hata ayıklamayı aç.</string>
     <string name="usb_device_policy_unavailable">USB işlev doğrulaması kullanılamıyor. Ayarlar\'ı yeniden başlattıktan sonra tekrar dene.</string>
     <string name="usb_device_boot_hint">PC\'yi yeniden başlat ve buradaki klavyede önyükleme menüsü tuşuna (genellikle F12, F11, Esc veya F8) bas.</string>
-    <string name="usb_device_failed">USB cihazı oturumu başarısız oldu. Durdur, kabloyu ve depolamayı kontrol et, sonra tekrar dene.</string>
+    <string name="usb_device_failed">USB Cihaz Emülatörü başlatılamadı. Nedeni aşağıda gösterilir.</string>
     <string name="usb_device_preparing">USB cihazı hazırlanıyor</string>
     <string name="usb_device_stop">Durdur</string>
     <string name="usb_device_exit">Durdurmak için Select + Start düğmelerini 2 saniye basılı tut. Ekran açıkken Power da durdurur.</string>
@@ -264,32 +264,32 @@
     <string name="usb_device_network_conflict">Bir ağ protokolü seç: NCM veya RNDIS.</string>
     <string name="usb_webusb_title">Bağlanınca Chrome\'da bağlantı göster</string>
     <string name="usb_webusb_summary">WebUSB bildirimleri olan bilgisayarlarda andr36oid web sitesini göster.</string>
-    <string name="usb_virtual_create">Sanal sürücü oluştur</string>
+    <string name="usb_virtual_create">Bir disk imajı oluştur</string>
     <string name="usb_virtual_summary">EASYROMS/isos içinde bir görüntü oluşturup biçimlendir, ardından yazılabilir USB bellek olarak paylaş.</string>
-    <string name="usb_virtual_manage">Disk görüntüleri ve sanal sürücüler</string>
+    <string name="usb_virtual_manage">Disk imajları</string>
     <string name="usb_virtual_name">Ad (.img eklenir)</string>
     <string name="usb_virtual_size">GB cinsinden özel boyut</string>
     <string name="usb_virtual_sizes">1 GB|4 GB|8 GB|16 GB|32 GB|64 GB|Özel boyut</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Birim etiketi</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">1 GB ayrıldıktan sonra %1$d GB\'a kadar kullanılabilir. Boyutlar 1 GB = 1024 × 1024 × 1024 bayt kullanır; en fazla 1024 GB.</string>
     <string name="usb_virtual_fat32">FAT32: TV\'ler, araç teypleri ve konsollarla en geniş uyumluluk; tek tek dosyalar 4 GB\'tan küçük olmalı.</string>
     <string name="usb_virtual_exfat">exFAT: modern Windows, macOS ve Linux sistemlerinde büyük dosyalar.</string>
     <string name="usb_virtual_ntfs">NTFS: büyük dosyalar, çoğunlukla Windows PC\'ler için.</string>
     <string name="usb_virtual_ext4">ext4: yerel Linux depolaması; Windows ve çoğu TV bunu açamaz.</string>
-    <string name="usb_virtual_allocation">exFAT veya FAT\'te her bayt ayrılmalıdır; bu nedenle büyük bir görüntü birkaç dakika sürebilir. Bitene kadar konsolun gücünü açık tut.</string>
+    <string name="usb_virtual_allocation">FAT veya exFAT\'ta yer anında ayrılmaz, yazılarak doldurulur. Büyük imajlar daha uzun sürer; konsolun güç almaya devam etmesini sağlayın.</string>
     <string name="usb_virtual_bad_name">Bir harf veya rakamla başla. Yalnızca İngilizce harfler, rakamlar, boşluklar, noktalar, kısa çizgiler veya alt çizgiler kullan; en fazla 87 karakter. Art arda iki nokta veya sonda boşluk ya da nokta kullanma.</string>
-    <string name="usb_virtual_bad_label">Harf, rakam, boşluk, kısa çizgi veya alt çizgi kullan. Sınırlar: FAT32 11, exFAT 15, NTFS 32, ext4 16 karakter.</string>
+    <string name="usb_virtual_bad_label">İngilizce harfler, rakamlar, boşluklar, kısa çizgiler veya alt çizgiler kullanın. FAT32 1-11 karakter gerektirir ve boşlukla başlayamaz; exFAT 15, NTFS 32 ve ext4 16 karaktere izin verir.</string>
     <string name="usb_virtual_bad_size">EASYROMS\'ta en az 1 GB boş bırakacak şekilde 1 ile 1024 GB arasında tam sayı seç. Boş alan değişmiş olabilir; yenile ve tekrar dene.</string>
     <string name="usb_virtual_fat_limit">EASYROMS, 4 GB veya daha büyük tek bir görüntüyü tutamayan FAT32 ile biçimlendirilmiş. Daha küçük bir görüntü seç veya exFAT kartı kullan.</string>
     <string name="usb_virtual_exists">Bu görüntü adı zaten var. Başka bir ad seç.</string>
     <string name="usb_virtual_unavailable">Görüntü oluşturmadan, onarmadan veya silmeden önce yazılabilir bir EASYROMS kartı bağla.</string>
-    <string name="usb_virtual_working">Sanal sürücü üzerinde çalışılıyor</string>
-    <string name="usb_virtual_allocate">Görüntü alanı ayrılıyor</string>
+    <string name="usb_virtual_working">Disk imajı oluşturuluyor</string>
+    <string name="usb_virtual_allocate">Alan ayrılıyor</string>
     <string name="usb_virtual_partition">Bölüm tablosu yazılıyor</string>
-    <string name="usb_virtual_format">Sürücü biçimlendiriliyor</string>
-    <string name="usb_virtual_flush">Görüntü karta kaydediliyor</string>
+    <string name="usb_virtual_format">Biçimlendiriliyor</string>
+    <string name="usb_virtual_flush">Disk imajı karta kaydediliyor</string>
     <string name="usb_virtual_validate">Görüntü ve boş alan kontrol ediliyor</string>
     <string name="usb_virtual_done">Görüntü işlemi tamamlandı</string>
     <string name="usb_virtual_cancelled">Görüntü işlemi iptal edildi</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Önce önemli dosyaları yedekle. Onarım bu görüntüyü değiştirebilir. Başka bir uygulama tarafından paylaşılmamalı, açılmamalı veya bağlanmamalı. Buradaki NTFS onarımı yalnızca yaygın hataları düzeltir; Windows chkdsk yine gerekebilir. Onarımı iptal etmek dosya sisteminin yeniden kontrol edilmesini gerektirebilir.</string>
     <string name="usb_virtual_delete">Görüntüyü sil</string>
     <string name="usb_virtual_delete_confirm">Bu görüntü ve içindeki tüm dosyalar kalıcı olarak silinsin mi? Başka bir uygulama tarafından paylaşılmamalı, açılmamalı veya bağlanmamalı.</string>
-    <string name="usb_virtual_layout">Onarım; 1 MiB\'te başlayan tek MBR bölümü ve FAT32, exFAT, NTFS veya ext4 dosya sistemi olan sanal sürücüleri destekler.</string>
+    <string name="usb_virtual_layout">Onarım; 1 MiB\'de başlayan tek bir MBR bölümü ve FAT32, exFAT, NTFS veya ext4 dosya sistemi içeren disk imajlarını destekler.</string>
     <string name="usb_virtual_changed">Görüntü değişti. Tekrar denemeden önce listeyi yenile.</string>
     <string name="usb_virtual_recovery">Yarım kalan işlem güvenli şekilde temizlenemedi. Yazılabilir EASYROMS kartını yeniden takıp yenile. Paylaşımı durdur ve görüntüyü kullanan uygulamaları kapat.</string>
     <string name="usb_charging_title">Şarj cihazını çıkarın</string>

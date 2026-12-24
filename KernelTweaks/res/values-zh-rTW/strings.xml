@@ -128,6 +128,10 @@
     <string name="kt_input_nearest_step">充電器輸入電流：選最接近的檔位</string>
     <string name="kt_input_nearest_step_what">電源晶片只支援幾種輸入電流上限（如 450、850 或 1500 mA）。平常會選較低的檔位，例如要求 800 mA 時會選 450 mA。開啟後會選最接近的檔位，因此 800 mA 會選到 850 mA。下次接上充電器時生效。</string>
     <string name="kt_input_nearest_step_why">如果用正常的充電器仍充得很慢或無法充電，可試試這項設定。關閉時會照原本的方式充電。</string>
+    <string name="kt_battery_stay_on" formatted="false">電量 0% 時繼續運作</string>
+    <string name="kt_battery_stay_on_what" formatted="false">電池顯示 0% 時，Android 不再關閉掌機。</string>
+    <string name="kt_battery_stay_on_why" formatted="false">建議保持關閉。掌機會一直運作到沒電，然後突然斷電：未儲存的內容會遺失，SD 卡上的遊戲和存檔可能損壞，這樣過度放電也會永久損耗電池。只有當掌機在電池真正耗盡之前很久就顯示 0% 時，才有意義。</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">確定嗎？電量為 0% 時，掌機隨時可能斷電，沒有提醒，也不會儲存。這可能損壞 SD 卡上的檔案，包括遊戲和存檔，還會損耗電池。如果要使用，請經常儲存，並盡快充電。</string>
     <string name="kt_sleep_console">睡眠期間的核心記錄</string>
     <string name="kt_sleep_console_y">睡眠時暫停</string>
     <string name="kt_sleep_console_n">繼續記錄</string>
@@ -163,6 +167,9 @@
     <string name="kt_boot_boost">開機時維持最高時脈</string>
     <string name="kt_boot_boost_what">讓處理器以最高時脈運作，直到 Android 完成啟動。</string>
     <string name="kt_boot_boost_why">可加快開機。若開機時太熱或自行重新啟動，請關閉此功能。</string>
+    <string name="kt_boot_anim_half">開機動畫使用 30 畫格</string>
+    <string name="kt_boot_anim_half_what">以相同速度只顯示開機動畫一半的畫格。從遊戲系統返回時同樣適用。</string>
+    <string name="kt_boot_anim_half_why">處理器的工作較少，掌機開機會稍快。動畫看起來比較不流暢。原本就較慢的動畫不受影響。</string>
     <string name="kt_perf_metrics_off">停用效能資料收集</string>
     <string name="kt_perf_metrics_off_what">關閉效能資訊浮層與電源選單的圖表，並停止在背景讀取其資料（畫格率、CPU、溫度、電量、記憶體與 SD 卡）。</string>
     <string name="kt_perf_metrics_off_why">省下收集資料用掉的一點處理時間，高負載遊戲可能因此多跑幾格。停用後就看不到遊戲的效能數據。</string>
@@ -179,10 +186,10 @@
     <string name="kt_zram_100" formatted="false">100% 的記憶體</string>
     <string name="kt_zram_algorithm">壓縮記憶體演算法</string>
     <string name="kt_zram_algorithm_what">決定壓縮記憶體採用哪種壓縮方式。</string>
-    <string name="kt_zram_algorithm_why">LZ4 最快，也是一般的選擇。LZO 壓得更小。Deflate 能存下最多應用程式，但每次切換應用程式都會多花一些處理時間。</string>
+    <string name="kt_zram_algorithm_why">LZ4 最快，也是一般的選擇。LZO 壓得更小。Zstd 能存下最多應用程式，但每次切換應用程式都會多花一些處理時間。</string>
     <string name="kt_zram_lz4">LZ4（最快）</string>
     <string name="kt_zram_lzo">LZO（較省空間）</string>
-    <string name="kt_zram_deflate">Deflate（最省空間）</string>
+    <string name="kt_zram_zstd">Zstd（最省空間）</string>
     <string name="kt_cache_pressure">檔案快取清理</string>
     <string name="kt_cache_pressure_what">決定核心多快清除近期存取過的檔案與資料夾快取。</string>
     <string name="kt_cache_pressure_why">調低可加快再次瀏覽大型 ROM 資料夾。調高可更快釋出記憶體給遊戲使用。</string>
@@ -288,6 +295,10 @@
     <string name="kt_cma_default">核心預設（<xliff:g id="size">%1$s</xliff:g>）</string>
     <string name="kt_cma_size_what">開機時為螢幕、圖形處理和影片解碼預留的記憶體（CMA）。其餘空間留給應用程式。</string>
     <string name="kt_cma_size_why">調低可給遊戲和應用程式更多空間，對 1 GB 和 512 MB 的掌機有幫助。調得太低可能無法播放影片或啟動某些模擬器。遇到這種情況請改回預設值。</string>
+    <string name="kt_kmalloc_small">精簡核心記憶體</string>
+    <string name="kt_kmalloc_small_what">核心中的小量資料每份只占 64 位元組，而不是 128 位元組，可為遊戲和應用程式騰出約 4 MB 記憶體。</string>
+    <string name="kt_kmalloc_small_why">除非 Wi-Fi、SD 卡或 USB 裝置開始出問題，否則請保持開啟。關閉後記憶體會照以前的方式使用，可以排除這個原因。</string>
+
     <string name="kt_cpu_idle">核心閒置時斷電</string>
     <string name="kt_cpu_idle_what">讓閒置核心進入更深的省電狀態。關閉時只會進入最淺的狀態。</string>
     <string name="kt_cpu_idle_why">若掌機無故卡住或在睡眠時卡住，可暫時關閉以排除核心閒置的問題。會多耗一些電。</string>
@@ -379,4 +390,11 @@
     <string name="kt_spk_amp_what">讓喇叭發聲的是哪個擴大器：聲音晶片內建的，還是電路板上獨立的。</string>
     <string name="kt_spk_amp_why">外觀相同的相容板卡在這方面可能不同。如果耳機有聲音但喇叭沒有，而且上面的兩項耳機設定都沒用，請試試另一個擴大器。下次開始播放聲音時生效。</string>
     <string name="kt_axis_flipped">已反轉</string>
+    <string name="kt_stick_xyswap">X、Y 軸對調</string>
+    <string name="kt_stick_xyswap_both">兩支搖桿</string>
+    <string name="kt_stick_xyswap_what">將所選搖桿的左右和上下方向對調。</string>
+    <string name="kt_stick_xyswap_why">如果搖桿往右推卻往上或往下移動，請使用這個選項。即使你已對調兩支搖桿，仍要選實際的那一支。請到「控制器測試」確認結果。</string>
+    <string name="kt_spk_keep_on">讓喇叭擴大機保持開啟</string>
+    <string name="kt_spk_keep_on_what">聲音之間讓擴大機持續運作，不會在靜音幾秒後關閉。</string>
+    <string name="kt_spk_keep_on_why">有些擴大機喚醒太慢，靜音後的第一聲按鍵音會消失。開啟後就聽得到，但掌機醒著時會一直有輕微嘶聲，也稍微耗電。睡眠時它會關閉，所以睡眠或重新啟動後的第一聲仍可能消失。耳機不受影響。</string>
 </resources>

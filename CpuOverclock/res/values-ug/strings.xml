@@ -102,4 +102,8 @@
     <string name="perf_cat_limits">سۈرئەت چېكى</string>
     <string name="perf_status">ھازىرقى CPU %1$s غىچە · %2$d°C</string>
     <string name="perf_status_no_temp">ھازىرقى CPU %1$s غىچە</string>
+    <string name="keep_question">بۇ سۈرئەت ھەر قوزغالغاندا ئىشلىتىلسۇنمۇ ياكى ئۈسكۈنە قايتا قوزغالغۇچىلا ئىشلىتىلسۇنمۇ؟ ھەر قوزغالغاندا ئىشلىتىلسە، تاماملانمىغان بىر قوزغىلىش ئۇنى قايتا تاقايدۇ.</string>
+    <string name="keep_every_boot">ھەر قوزغالغاندا</string>
+    <string name="keep_until_restart">قايتا قوزغالغۇچە</string>
+    <string name="keep_dropped">ھەر قوزغىلىشقا ساقلانغان سۈرئەت تاقالدى: ئۈسكۈنە بۇ سۈرئەت بىلەن قوزغىلىپ ئۇزاق ئۆتمەي قايتا قوزغالدى.</string>
 </resources>

@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Untuk pertanyaan di chat komunitas. Laporan masalah juga memuatnya.</string>
     <string name="usb_check_copied">Detail disalin</string>
     <string name="usb_check_about">Chip adalah ID perangkat (pembuat:model). Saat meminta bantuan, sebutkan chip-nya. Tekan A pada perangkat untuk melihat semua yang diketahui konsol tentangnya.</string>
+    <string name="usb_check_computer">Terhubung ke komputer</string>
+    <string name="usb_check_computer_summary">Kabel ke komputer berfungsi. Halaman ini mencantumkan aksesori yang terpasang di konsol, dan tidak ada.</string>
+    <string name="usb_check_radios_off">Didukung, tetapi driver Wi-Fi dan Bluetooth dinonaktifkan. Di Kernel Tweaks, atur Nonaktifkan radio saat boot ke Mati, lalu restart.</string>
 </resources>

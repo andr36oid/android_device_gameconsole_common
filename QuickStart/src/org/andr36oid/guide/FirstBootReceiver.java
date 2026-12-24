@@ -20,8 +20,8 @@ public class FirstBootReceiver extends BroadcastReceiver {
 
     private static final String PREFS = "guide";
     private static final String PREF_SHOWN = "shown";
-    // Job IDs are per UID, and every android.uid.system app shares one (the other andr36oid apps, LineageParts), so each app keeps to its own range
-    static final int JOB_SETUP_DONE = 3601;
+    // UID 1000 shares a job namespace. GameComfort owns 3601, Updater uses 36321 through 36323.
+    static final int JOB_SETUP_DONE = 36324;
 
     @Override
     public void onReceive(Context context, Intent intent) {

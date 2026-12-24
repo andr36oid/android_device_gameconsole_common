@@ -33,7 +33,7 @@
     <string name="capacity_setting">Capacidad</string>
     <string name="capacity_hint">Viene impresa en la batería. Un valor incorrecto hace que el porcentaje se desvíe.</string>
     <string name="capacity_reset">Restablecer a <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">El medidor de carga usa</string>
+    <string name="capacity">El porcentaje se basa en</string>
     <string name="measure_title">Medir capacidad</string>
     <string name="measure_summary">Averigua cuánto aguanta de verdad la batería: una carga completa y luego juega hasta que la consola se apague</string>
     <string name="measure_how">Así se averigua cuánta carga aguanta de verdad la batería, para que el porcentaje sea más preciso.\n\n1. Carga hasta que la consola diga que está llena.\n2. Desenchúfala y usa la consola como de costumbre hasta que se apague sola. Suspender y reiniciar está bien, pero no la cargues en medio.\n3. Cárgala y enciéndela de nuevo. El resultado aparecerá aquí.\n\nUna notificación muestra cuánto falta.</string>
@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Cuidado de la batería</string>
+    <string name="cx_deep_off_by_check">Desactivado: no pasó la comprobación</string>
+    <string name="cx_deep_off_by_check_help">La consola desactivó el sueño profundo por sí sola: tras una actualización, una prueba de reposo al arrancar no despertó sola. Ahora duerme de forma ligera hasta que vuelvas a activar aquí el sueño profundo.</string>
 </resources>

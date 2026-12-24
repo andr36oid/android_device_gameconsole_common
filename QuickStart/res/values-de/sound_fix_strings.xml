@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Kopfhörererkennung</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Umgedreht</string>
+    <string name="sf_hp_det_flip_what">Liest den Schalter der Kopfhörerbuchse andersherum.</string>
+    <string name="sf_spk_hp_force">Lautsprecher + Kopfhörer immer an</string>
+    <string name="sf_spk_hp_force_what">Spielt gleichzeitig über Lautsprecher und Kopfhörer ab.</string>
+    <string name="sf_spk_amp">Lautsprecherverstärker</string>
+    <string name="sf_spk_amp_auto">Nach den Dateien der Konsole</string>
+    <string name="sf_spk_amp_builtin">Eingebaut</string>
+    <string name="sf_spk_amp_external">Extern</string>
+    <string name="sf_spk_amp_what">Welcher Verstärker den Lautsprecher ansteuert: der im Soundchip oder ein eigener auf der Platine.</string>
+    <string name="sf_max_volume">Maximale Lautstärke</string>
+    <string name="sf_max_volume_what">Begrenzt die höchste Lautstärkestufe. Das obere Ende des Lautstärkereglers wird zum neuen Limit.</string>
+    <string name="sf_max_volume_full">Volle Lautstärke</string>
+    <string name="sf_max_volume_90" formatted="false">90 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_80" formatted="false">80 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_70" formatted="false">70 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_60" formatted="false">60 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_50" formatted="false">50 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_40" formatted="false">40 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_30" formatted="false">30 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_20" formatted="false">20 % der vollen Lautstärke</string>
+    <string name="sf_max_volume_10" formatted="false">10 % der vollen Lautstärke</string>
+    <string name="sf_power_chip_log">Log des Power-Management-Chips</string>
+    <string name="sf_power_chip_log_what">Lässt Lader, Ladestandsanzeige und Tonteil des Power-Management-Chips (RK817) loggen, was sie gerade tun.</string>
+    <string name="sf_on">An</string>
+    <string name="sf_off">Aus</string>
+    <string name="sf_spk_keep_on">Lautsprecherverstärker an lassen</string>
+    <string name="sf_spk_keep_on_what">Lässt den Verstärker zwischen den Tönen laufen, statt ihn nach ein paar Sekunden Stille abzuschalten.</string>
+    <string name="sf_main_body">Hier läuft eine kurze Melodie, um den Ton zu prüfen. Sie startet erst, wenn du sie abspielst.\n\nKlingt etwas falsch, wähle „Etwas stimmt nicht“. andr36oid probiert dann mit dir Korrekturen aus, eine nach der anderen.</string>
+    <string name="sf_sounds_good">Klingt gut</string>
+    <string name="sf_something_wrong">Etwas stimmt nicht</string>
+    <string name="sf_all_settings">Alle Toneinstellungen</string>
+    <string name="sf_symptoms_title">Was stimmt nicht?</string>
+    <string name="sf_symptoms_body">Wähle, was du hörst. andr36oid ändert eine Einstellung, spielt die Melodie noch mal und fragt, ob es besser ist. Nichts bleibt geändert, außer du sagst Ja.</string>
+    <string name="sf_sym_no_speaker">Kein Ton aus dem Lautsprecher</string>
+    <string name="sf_sym_no_headphones">Kein Ton in den Kopfhörern</string>
+    <string name="sf_sym_speaker_with_headphones">Lautsprecher spielt trotz Kopfhörer weiter</string>
+    <string name="sf_sym_no_sound">Gar kein Ton</string>
+    <string name="sf_sym_cut_off">Der Anfang eines Tons fehlt</string>
+    <string name="sf_sym_crackle">Knistern oder Brummen bei hoher Lautstärke</string>
+    <string name="sf_sym_hiss">Rauschen aus dem Lautsprecher</string>
+    <string name="sf_listen_speaker">Zieh alle Kopfhörer ab und hör auf den Lautsprecher.</string>
+    <string name="sf_listen_headphones">Steck Kopfhörer ein und hör hinein.</string>
+    <string name="sf_listen_both">Hör mit eingesteckten Kopfhörern. Zieh sie dann ab: Der Lautsprecher muss wieder spielen.</string>
+    <string name="sf_listen_any">Hör auf den Lautsprecher und, wenn du welche hast, auf Kopfhörer.</string>
+    <string name="sf_listen_cut_off">Die Melodie stoppt, wartet ein paar Sekunden und startet neu. Achte auf die ersten Töne.</string>
+    <string name="sf_listen_crackle">Dreh die Lautstärke mit den Lautstärketasten ganz auf und hör hin.</string>
+    <string name="sf_listen_hiss">Die Melodie ist aus. Hör ein paar Sekunden auf den Lautsprecher.</string>
+    <string name="sf_try_changed">Geändert: %1$s ist jetzt „%2$s“.</string>
+    <string name="sf_try_ask">Ist es besser?</string>
+    <string name="sf_try_count">Korrektur %1$d von %2$d</string>
+    <string name="sf_applying">Einstellung wird geändert...</string>
+    <string name="sf_better">Besser - behalten</string>
+    <string name="sf_not_better_next">Nicht besser - nächste probieren</string>
+    <string name="sf_not_better_last">Nicht besser - rückgängig</string>
+    <string name="sf_play_after_pause">Nach einer Pause abspielen</string>
+    <string name="sf_stop">Melodie stoppen</string>
+    <string name="sf_quiet">Ein paar Sekunden Stille...</string>
+    <string name="sf_kept">Behalten: %1$s ist jetzt „%2$s“. Stimmt noch etwas nicht?</string>
+    <string name="sf_undone">Rückgängig gemacht. Die Einstellung ist wieder wie vorher.</string>
+    <string name="sf_not_taken">Die Konsole hat diese Einstellung nicht übernommen.</string>
+    <string name="sf_tried_all">Keine Korrektur hat geholfen, darum ist alles wieder wie vorher. Vielleicht hat die Konsole selbst einen Fehler.\n\nFür einen Fehlerbericht schalte unter „Alle Toneinstellungen“ das Log des Power-Management-Chips ein.</string>
+    <string name="sf_no_setting">Diese Konsole hat keine Einstellung, die das beheben kann.</string>
+    <string name="sf_already_set">Die Einstellungen, die dabei helfen können, sind schon gesetzt. Hier gibt es nichts mehr auszuprobieren.</string>
+    <string name="sf_hiss_no_fix">Das Rauschen kommt vom Lautsprecherverstärker. andr36oid schaltet ihn schon ein paar Sekunden nach dem letzten Ton ab. Keine Einstellung hier macht es leiser.</string>
+    <string name="sf_pick_another">Anderes Problem wählen</string>
+    <string name="sf_back_to_check">Zurück zum Soundtest</string>
+    <string name="sf_move_on">Erst mal weiter</string>
+    <string name="sf_all_body">Alle Toneinstellungen von andr36oid. Wähle eine, um zu lesen, was sie tut, und einen anderen Wert auszuprobieren. Er bleibt nur, wenn du ihn behältst.\n\nY spielt die Melodie. Du findest sie auch unter Einstellungen › System › Kernel-Anpassungen.</string>
+    <string name="sf_not_on_console">Nicht auf dieser Konsole</string>
+    <string name="sf_default_mark">%1$s (Standard)</string>
+    <string name="sf_default_line">Standard auf dieser Konsole: %1$s</string>
+    <string name="sf_media_volume">Medienlautstärke</string>
+    <string name="sf_hp_det_flip_helps">Probier es, wenn der Lautsprecher stumm bleibt oder der Ton nie zu den Kopfhörern wechselt.</string>
+    <string name="sf_spk_hp_force_helps">Probier es, wenn gar kein Ton kommt oder die Kopfhörer nie Ton bekommen.</string>
+    <string name="sf_spk_amp_helps">Probier es, wenn Kopfhörer gehen, der Lautsprecher aber stumm bleibt.</string>
+    <string name="sf_spk_keep_on_helps">Probier es, wenn der erste Ton nach einer Pause abgeschnitten ist. Schalte es aus, wenn der Lautsprecher ständig rauscht.</string>
+    <string name="sf_max_volume_helps">Probier es, wenn lauter Ton knistert oder brummt.</string>
+    <string name="sf_power_chip_log_helps">Nur für einen Fehlerbericht. Es ändert den Ton nicht. Schalte es danach wieder aus.</string>
+    <string name="sf_try_changing">Wird geändert: %1$s auf „%2$s“...</string>
+    <string name="sf_undoing">Änderung wird rückgängig gemacht...</string>
+    <string name="sf_keep_ask">Spiel die Melodie und hör hin. Diese Änderung behalten?</string>
+    <string name="sf_keep">Behalten</string>
+    <string name="sf_undo">Rückgängig</string>
+    <string name="sf_kept_setting">Behalten: %1$s ist jetzt „%2$s“.</string>
+    <string name="sf_paused">Die Kernel-Anpassungen sind pausiert, darum kann sich hier nichts ändern. Schalte sie unter Einstellungen › System › Kernel-Anpassungen wieder ein.</string>
+    <string name="sf_scroll_hint">L1 und R1 blättern im Text</string>
+</resources>

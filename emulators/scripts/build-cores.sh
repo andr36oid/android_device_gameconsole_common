@@ -99,10 +99,27 @@ checkout() {
 build() {
 	local name=$1 kind=$2 path=$3 args=$4 src=$WORK/src/$1
 	local lib=$WORK/out/${name}_libretro_android.so
+	# __DATE__/__TIME__ (pcsx_rearmed prints them) follow the source commit,
+	# so a rebuild of the same commit gives the same bytes
+	local SOURCE_DATE_EPOCH
+	SOURCE_DATE_EPOCH=$(git -C "$src" log -1 --format=%ct)
+	export SOURCE_DATE_EPOCH
 	case $kind in
 	jni)
 		# args: extra make variables, comma separated (GLES3=1,...)
 		local vars=() libs
+		if [ "$name" = nestopia ]; then
+			# Preserve the checkout for later builds and source archives.
+			# Android.mk reads the revision from the original checkout.
+			local tree
+			tree=$(mktemp -d "$WORK/build/nestopia.XXXXXXXX") || return 1
+			tar -C "$src" --exclude=libretro/obj --exclude=libretro/libs -cf - source libretro intl palettes |
+				tar -C "$tree" -xf - || return 1
+			patch --batch --fuzz=0 -p1 -d "$tree" < "$HERE/scripts/cores/nestopia-ppu-bus.patch" || return 1
+			local -x GIT_DIR
+			GIT_DIR=$(realpath "$src/.git") || return 1
+			src=$tree
+		fi
 		[ "$args" != "-" ] && IFS=, read -r -a vars <<<"$args"
 		"$NDK/ndk-build" --no-print-directory -j"$JOBS" -C "$src/$path/jni" \
 			APP_ABI=$ABI APP_PLATFORM=android-$API_LEVEL APP_STL=c++_static "${vars[@]}" >"$WORK/log/$name.log" 2>&1 || return 1
@@ -153,7 +170,15 @@ recipe_hash() {
 	case $1 in
 	azahar)
 		local dir=$HERE/scripts/cores
-		cat "$dir/azahar.sh" "$dir/azahar-andr36oid.patch" "$dir/azahar-a36-options.patch" "$dir/azahar-a36-audio.patch" "$dir/azahar-a36-gpu.patch" "$dir/azahar-a36-pipe.patch" "$dir/azahar-a36-pipe2.patch" "$dir/azahar-a36-speed.patch" "$dir/azahar-a36-layout.patch" "$dir/azahar.profdata.xz" |
+		cat "$dir/azahar.sh" "$dir/azahar-andr36oid.patch" "$dir/azahar-a36-options.patch" "$dir/azahar-a36-audio.patch" "$dir/azahar-a36-gpu.patch" "$dir/azahar-a36-pipe.patch" "$dir/azahar-a36-pipe2.patch" "$dir/azahar-a36-speed.patch" "$dir/azahar-a36-layout.patch" "$dir/azahar-a36-mouse.patch" "$dir/azahar-a36-graphics-api.patch" "$dir/azahar-a36-sticks.patch" "$dir/azahar.profdata.xz" |
+			sha256sum | cut -d' ' -f1
+		;;
+	nestopia)
+		sha256sum "$HERE/scripts/cores/nestopia-ppu-bus.patch" | cut -d' ' -f1
+		;;
+	melondsds)
+		local dir=$HERE/scripts/cores
+		cat "$dir/melondsds.sh" "$dir/melondsds-dependencies.txt" "$dir/melondsds-api21.patch" "$dir/melondsds-tile-rows.patch" "$dir/melondsds.profdata.xz" |
 			sha256sum | cut -d' ' -f1
 		;;
 	esac

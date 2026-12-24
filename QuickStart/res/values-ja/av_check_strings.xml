@@ -28,4 +28,7 @@
     <string name="av_sound_ready">準備ができました。</string>
     <string name="av_sound_play">テスト音を再生</string>
     <string name="av_sound_play_again">もう一度再生</string>
+    <string name="av_chip_xyswap">X と Y を入れ替え</string>
+    <string name="av_xy_off">オフ</string>
+    <string name="av_xy_both">両方</string>
 </resources>

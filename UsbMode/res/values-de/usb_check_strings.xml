@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Für eine Frage im Community-Chat. Ein Problembericht enthält sie auch.</string>
     <string name="usb_check_copied">Details kopiert</string>
     <string name="usb_check_about">Der Chip ist die Kennung des Geräts (Hersteller:Modell). Nenne den Chip, wenn du um Hilfe bittest. Drück A auf einem Gerät, um alles zu sehen, was die Konsole darüber weiß.</string>
+    <string name="usb_check_computer">Mit einem Computer verbunden</string>
+    <string name="usb_check_computer_summary">Das Kabel zum Computer funktioniert. Diese Seite listet Zubehör auf, das an der Konsole steckt, und hier steckt keines.</string>
+    <string name="usb_check_radios_off">Unterstützt, aber die Treiber für Wi-Fi und Bluetooth sind ausgeschaltet. Setze unter Kernel-Tweaks „Funkmodule beim Start deaktivieren“ auf Aus und starte dann neu.</string>
 </resources>

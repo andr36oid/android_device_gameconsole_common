@@ -268,6 +268,46 @@ func (s *Setup) SeedCoreOptions() {
 	s.Log("seeded %s", f)
 }
 
+// nestopiaNTSC is the line our Nestopia build used to write as its default: the
+// Composite Video look of its Blargg NTSC filter.
+const nestopiaNTSC = `nestopia_blargg_ntsc_filter = "composite"`
+
+// NestopiaPicture: RetroArch copied the core's Composite Video default into
+// config/Nestopia/*.opt the first time a NES game ran, so NES alone looked blurry
+// (clone issue 22). Once per console, those files get plain pixels; a choice made
+// afterwards in the Quick Menu stays. Not while RetroArch runs: it writes the files
+// again when it closes, so the next start does it.
+func (s *Setup) NestopiaPicture() {
+	done := s.state("nestopia-picture")
+	if sys.Exists(done) || !sys.IsDir(s.raExt()) || s.RetroArchRunning() {
+		return
+	}
+	files, _ := filepath.Glob(s.raExt() + "/config/Nestopia/*.opt")
+	for _, f := range files {
+		data, err := os.ReadFile(f)
+		if err != nil || !strings.Contains(string(data), nestopiaNTSC) {
+			continue
+		}
+		owner, oerr := fsx.OwnerOf(f)
+		mode := os.FileMode(0o660)
+		if st, err := os.Stat(f); err == nil {
+			mode = st.Mode().Perm()
+		}
+		out := strings.ReplaceAll(string(data), nestopiaNTSC, `nestopia_blargg_ntsc_filter = "disabled"`)
+		if err := fsx.WriteFileAtomic(f, []byte(out)); err != nil {
+			s.Log("Nestopia: %s not changed: %v", f, err)
+			return
+		}
+		if oerr == nil {
+			_ = fsx.SetOwnerMode(f, owner, mode)
+		}
+		s.restorecon(false, f)
+		s.Log("Nestopia: sharp pixels in %s (was the Composite Video filter)", filepath.Base(f))
+	}
+	_ = os.MkdirAll(dirOf(done), 0o755)
+	_ = fsx.WriteFileAtomic(done, []byte("1\n"))
+}
+
 // SeedCores puts the bundled libretro cores into RetroArch's core folder, where both
 // RetroArch and Daijishou's RetroArch players look for them. Cores the user replaced
 // (e.g. with RetroArch's online updater) are kept. Each archive is unpacked once per
@@ -295,7 +335,7 @@ func (s *Setup) SeedCores() {
 		if !sys.IsFile(a) {
 			continue
 		}
-		sum, err := fsx.SHA1(a)
+		sum, err := s.archiveSum(a)
 		if err != nil {
 			continue
 		}
@@ -355,10 +395,12 @@ func (s *Setup) unpackCores(archive, sum, cores, own string, m manifest) {
 		}
 		f := baseOf(so)
 		dest := cores + "/" + f
-		// only overwrite what we put there ourselves
+		h, _ := fsx.SHA1(so)
+		// only overwrite what we put there ourselves. This very core is ours too: the power
+		// went off before its line was in the manifest.
 		if sys.Exists(dest) {
 			cur, _ := fsx.SHA1(dest)
-			if !m.has(cur, f) {
+			if !m.has(cur, f) && (cur == "" || cur != h) {
 				if !replaceForeignCore[f] {
 					s.Log("keeping user provided %s", f)
 					continue
@@ -383,7 +425,6 @@ func (s *Setup) unpackCores(archive, sum, cores, own string, m manifest) {
 		if st, err := os.Stat(dest); err == nil {
 			s.Progress.Wrote(st.Size())
 		}
-		h, _ := fsx.SHA1(dest)
 		_ = m.set(h, f)
 		s.Log("seeded %s", f)
 	}

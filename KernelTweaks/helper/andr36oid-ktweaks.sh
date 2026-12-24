@@ -67,6 +67,7 @@ sd1_readahead|plain||/sys/block/mmcblk0/queue/read_ahead_kb
 sd2_scheduler|bracket||/sys/block/mmcblk1/queue/scheduler
 sd2_readahead|plain||/sys/block/mmcblk1/queue/read_ahead_kb
 stick_invert|plain||/sys/devices/platform/odroidgo3-joypad/stick_invert
+stick_xyswap|plain||/sys/devices/platform/odroidgo3-joypad/stick_xyswap
 stick_swap|plain||/sys/devices/platform/odroidgo3-joypad/stick_swap
 stick_off|plain||/sys/devices/platform/odroidgo3-joypad/stick_off
 stick_sensitivity|plain||/sys/devices/platform/odroidgo3-joypad/stick_sensitivity
@@ -75,6 +76,7 @@ poll_interval|plain||/sys/devices/platform/odroidgo3-joypad/poll_interval
 hp_det_flip|plain||/sys/module/snd_soc_simple_card_utils/parameters/hp_det_flip
 spk_hp_force|plain||/sys/module/snd_soc_rk817/parameters/force_spk_hp
 spk_amp|plain||/sys/module/snd_soc_rk817/parameters/spk_amp
+spk_keep_on|plain||/sys/module/snd_soc_rk817/parameters/spk_keep_on
 tether_phone_mac|plain||/sys/module/rndis_host/parameters/phone_mac
 log_level|first||/proc/sys/kernel/printk
 panic_restart|plain||/proc/sys/kernel/panic
@@ -91,6 +93,7 @@ boot_log|boot||boot_log
 cma_size|boot||cma_size
 cpu_idle|boot||cpu_idle
 timer_tick|boot||timer_tick
+kmalloc_small|boot||kmalloc_small
 boot_timing|boot||boot_timing
 usb_autosuspend|boot||usb_autosuspend
 extra_rates|boot||extra_rates
@@ -105,9 +108,12 @@ builtin_emmc|boot||builtin_emmc
 emmc_speed|boot||emmc_speed
 emmc_power|boot||emmc_power
 boot_boost|boot||boot_boost
+boot_anim_half|boot||boot_anim_half
+battery_stay_on|prop||persist.andr36oid.battery.stay_on
 exact_fps|prop||persist.andr36oid.perf.exact_fps
 mem_compaction|prop||persist.andr36oid.mem.compaction
 mem_freezer|prop||persist.andr36oid.mem.freezer
+media_at_boot|prop||persist.andr36oid.mem.media_at_boot
 wireless_display|prop||sys.andr36oid.ktb.wireless_display
 '
 
@@ -301,6 +307,10 @@ boot_read() {
 		[ "$(arg_last cpuidle.off "$2")" = 1 ] && echo off || echo on ;;
 	timer_tick)
 		[ "$(arg_last nohz "$2")" = off ] && echo off || echo on ;;
+	kmalloc_small)
+		# only kernels that have the option
+		[ -e "$R/sys/module/slab_common/parameters/kmalloc_min" ] || return 0
+		[ "$(arg_last andr36oid.kmalloc_min "$2")" = 128 ] && echo off || echo on ;;
 	boot_timing)
 		arg_has initcall_debug "$2" ;;
 	usb_autosuspend)
@@ -323,6 +333,8 @@ boot_read() {
 		[ "$(arg_last fuse.disable "$2")" = 1 ] && echo off || echo on ;;
 	boot_boost)
 		[ "$(arg_last androidboot.andr36oid_boot_boost "$2")" = 0 ] && echo off || echo on ;;
+	boot_anim_half)
+		[ "$(arg_last androidboot.andr36oid_boot_anim_half "$2")" = 1 ] && echo on || echo off ;;
 	sd2_slot)
 		[ "$(arg_last dw_mmc_rockchip.second_slot "$2")" = 0 ] && echo off || echo on ;;
 	builtin_emmc)
@@ -393,6 +405,7 @@ boot_args() {
 	cma_size:*) echo "cma=$2M" ;;
 	cpu_idle:off) echo "cpuidle.off=1" ;;
 	timer_tick:off) echo "nohz=off" ;;
+	kmalloc_small:off) echo "andr36oid.kmalloc_min=128" ;;
 	boot_timing:1) echo "initcall_debug" ;;
 	usb_autosuspend:off) echo "usbcore.autosuspend=-1" ;;
 	extra_rates:none) ;;
@@ -408,6 +421,7 @@ boot_args() {
 	storage:fuse) echo "androidboot.storage_fuse=1" ;;
 	fuse:off) echo "fuse.disable=1" ;;
 	boot_boost:off) echo "androidboot.andr36oid_boot_boost=0" ;;
+	boot_anim_half:on) echo "androidboot.andr36oid_boot_anim_half=1" ;;
 	fuse:on) echo "fuse.disable=0" ;;
 	sd2_slot:off) echo "dw_mmc_rockchip.second_slot=0" ;;
 	builtin_emmc:on) echo "dw_mmc_rockchip.builtin_emmc=1" ;;
@@ -560,7 +574,7 @@ zram_read() {
 		fi
 		;;
 	algorithm)
-		# "lzo [lz4] deflate": the bracketed one is in use
+		# "lzo lzo-rle [lz4] zstd": the bracketed one is in use
 		v=$(bracket_value "$R$ZRAM/comp_algorithm")
 		echo "${v:-$(read_file "$R$ZRAM/comp_algorithm" 2>/dev/null)}"
 		;;
@@ -625,7 +639,7 @@ read_knob() {
 	thermal) set -- plain "$(thermal_path "$2")" ;;
 	prop)
 		v=$(command getprop "$2")
-		case "$2" in persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|sys.andr36oid.ktb.wireless_display)
+		case "$2" in persist.andr36oid.battery.stay_on|persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|persist.andr36oid.mem.media_at_boot|sys.andr36oid.ktb.wireless_display)
 			case "$v" in true|1|yes|on) v=true;; *) v=false;; esac ;;
 		esac
 		echo "${v:-0}"
@@ -690,7 +704,7 @@ write_knob() {
 		return
 		;;
 	prop)
-		case "$1" in persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer)
+		case "$1" in persist.andr36oid.battery.stay_on|persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|persist.andr36oid.mem.media_at_boot)
 			case "$v" in true|false) :;; *) return 1;; esac ;;
 		esac
 		kt_old=$(command getprop "$1")
@@ -724,7 +738,14 @@ selection_safe() {
         if [ -n "$once" ]; then want=$(kt_getprop "sys.andr36oid.kt.$key")
         else want=$(kt_getprop "persist.andr36oid.kt.$key"); fi
         if [ -z "$def" ]; then [ -z "$want" ] || return 1; continue; fi
+        # the Deep sleep switch decides, only a choice not handed on to it yet counts
+        if [ "$key" = sleep_type ]; then [ -z "$want" ] || [ "$scope" = "$key" ] || return 1; continue; fi
         [ -n "$want" ] || want=$def
+        # kernel bool params read back N/Y; old app versions saved 0/1 (clone #25)
+        case "$key:$want" in
+            spk_hp_force:1|tether_phone_mac:1) want=Y ;;
+            spk_hp_force:0|tether_phone_mac:0) want=N ;;
+        esac
         [ "$key" = storage ] && storage_next=$want
         [ "$key" = fuse ] && [ "$storage_next" = fuse ] && want=on
         [ "$scope" = "$key" ] && continue
@@ -819,6 +840,50 @@ wireless_display_boot() {
     [ "$saved" != true ]
 }
 
+# sleep_choice paused ; hands the sleep type picked in Kernel Tweaks on to the Deep sleep switch.
+# deep_sleep_auto_off says who switched it off: 1 the start check, 0 the player, 2 the player here.
+# Only a 2 comes back on with "Reset everything" (saved as "default") or while the tweaks are off.
+sleep_choice() {
+    local saved want off keep=
+    saved=$(kt_getprop persist.andr36oid.kt.sleep_type)
+    want=$saved
+    if [ "$1" = 1 ]; then
+        [ "$want" != s2idle ] || return 0
+        if [ -z "$want" ] && [ "$(kt_getprop persist.andr36oid.kt.paused)" = 1 ]; then
+            # Light sleep waits until they are switched on again
+            want=default
+            keep=s2idle
+        fi
+    fi
+    [ -n "$want" ] || return 0
+    off=$(command getprop persist.andr36oid.deep_sleep_auto_off)
+    case "$want:$off" in
+        deep:*|default:2)
+            want=deep
+            setprop persist.andr36oid.deep_sleep 1
+            # switched on again: the start check's "failed its check" note goes (FINDINGS S11)
+            setprop persist.andr36oid.deep_sleep_auto_off "" ;;
+        s2idle:*)
+            if [ "$(command getprop persist.andr36oid.deep_sleep)" != 0 ]; then
+                off=2
+                # it failed the start check here: Reset everything must not bring it back
+                case "$(read_file "$R/data/misc/andr36oid-sleep-check/result" 2>/dev/null)" in failed*) off=0 ;; esac
+            elif [ "$off" != 2 ]; then
+                off=0
+            fi
+            # the note first, the start check goes by it
+            setprop persist.andr36oid.deep_sleep_auto_off "$off"
+            setprop persist.andr36oid.deep_sleep 0 ;;
+        *) want= keep= ;;
+    esac
+    # a choice made meanwhile stays for the next run
+    if [ "$saved" != "$keep" ] && [ "$(command getprop persist.andr36oid.kt.sleep_type)" = "$saved" ]; then
+        setprop persist.andr36oid.kt.sleep_type "$keep"
+    fi
+    # tests run without init, which follows the property on a console
+    [ -z "$R" ] || [ -z "$want" ] || write_knob bracket "$want" /sys/power/mem_sleep 2>/dev/null
+}
+
 # apply_all paused [single-key|@boot] ; boot/reset/legacy/unknown always full
 apply_all() {
 	local selection="${2:-}" bad ordered=
@@ -851,6 +916,14 @@ apply_all() {
                 esac
             fi
             kt_publish sys.andr36oid.ktc.wireless_display "$(read_knob prop "$paths")"
+            continue ;;
+        sleep_type)
+            # One owner (FINDINGS S14): deep sleep is persist.andr36oid.deep_sleep, the Power switch, which init
+            # writes to mem_sleep at every start. A choice made here becomes that switch; it is not kept as a
+            # tweak of its own, so the two can no longer disagree after a restart. Both read the kernel.
+            sleep_choice "$1"
+            # shellcheck disable=SC2086
+            kt_publish sys.andr36oid.ktc.sleep_type "$(read_knob bracket $paths)"
             continue ;;
         mem_compaction|mem_freezer)
             if ! kt_kernel_510; then
@@ -888,6 +961,16 @@ apply_all() {
 			want=$(kt_getprop "persist.andr36oid.kt.$key")
 		fi
 		[ -n "$want" ] || want=$def
+		# Kernel "bool" module params take 0/1 but read back N/Y. Older app versions saved
+		# 0/1 for these two, so the readback check below always failed ("Couldn't set
+		# this, still Y") although the write worked (clone #25). Save them as the kernel
+		# spells them; only a saved choice can be 0/1, the boot default is already N/Y.
+		case "$key:$want" in
+			spk_hp_force:[01]|tether_phone_mac:[01])
+				if [ "$want" = 1 ]; then want=Y; else want=N; fi
+				if [ "$want" = "$def" ]; then setprop "persist.andr36oid.kt.$key" ""
+				else setprop "persist.andr36oid.kt.$key" "$want"; fi ;;
+		esac
 		# shellcheck disable=SC2086 # paths is a space separated list
 		cur=$(read_knob "$kind" $paths)
 		# storage comes before fuse in KNOBS: FUSE storage needs the FUSE driver, so
@@ -944,6 +1027,32 @@ any_set() {
 $KNOBS
 EOF
 	return 1
+}
+
+# The tutorial's sound check (QuickStart SoundCheck.java) notes a tweak it is trying in
+# persist.andr36oid.kt.trial as <key>|<saved choice before>[|more for the app]. The note is
+# cleared once the user keeps the change or it is undone. Still there at a start means the
+# try never ended (power off, crash): put the saved choice back before anything is applied.
+# Only the sound keys with their own values; anything else just drops the note.
+kt_trial_rollback() {
+	local t key before
+	t=$(getprop persist.andr36oid.kt.trial)
+	[ -n "$t" ] || return 0
+	# the bar quoted: mksh (Android's sh) reads a bare | in these patterns differently
+	case $t in *'|'*) key=${t%%'|'*}; before=${t#*'|'}; before=${before%%'|'*} ;; *) key='' before='' ;; esac
+	case "$key:$before" in
+	hp_det_flip: | hp_det_flip:[NY] | spk_hp_force: | spk_hp_force:[NY] | \
+	spk_keep_on: | spk_keep_on:[NY] | spk_amp: | spk_amp:-1 | spk_amp:[01] | \
+	max_volume: | max_volume:0 | max_volume:[1-9]0 | power_chip_log: | power_chip_log:[01])
+		setprop "persist.andr36oid.kt.$key" "$before"
+		log -t andr36oid-ktweaks "sound check try of $key did not end: back to '$before'" ;;
+	media_volume:)
+		# Android keeps the media volume itself: the sound check restores it when it opens
+		return 0 ;;
+	*)
+		log -t andr36oid-ktweaks "unknown sound check note dropped" ;;
+	esac
+	setprop persist.andr36oid.kt.trial ""
 }
 
 # 1 while the tweaks are switched off
@@ -1155,6 +1264,8 @@ if [ "$1" = profiles ]; then
 	exit $?
 fi
 
+# before the snapshot, so the boot run sees the saved choice it puts back
+[ "$1" = boot ] && kt_trial_rollback
 kt_snapshot
 paused=$(is_paused)
 
@@ -1185,9 +1296,13 @@ if [ "$1" = boot ]; then
 			# shellcheck disable=SC2086
 			v=$(read_knob "$kind" $paths 2>/dev/null)
 		fi
+		# init may have written the Deep sleep switch already: the default is deep sleep wherever the kernel has it
+		[ "$key" = sleep_type ] && case $(read_file "$R$paths" 2>/dev/null) in *deep*) v=deep ;; esac
 		# a persist property still has the saved tweak after a restart; its default is unset
 		[ "$kind" = prop ] && case $paths in
-			persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|sys.andr36oid.ktb.wireless_display) v=false ;;
+			persist.andr36oid.battery.stay_on|persist.andr36oid.perf.exact_fps|persist.andr36oid.mem.compaction|persist.andr36oid.mem.freezer|sys.andr36oid.ktb.wireless_display) v=false ;;
+			# init goes by it at a start (mediaserver.rc), so this is what this start has
+			persist.andr36oid.mem.media_at_boot) kt_publish sys.andr36oid.ktb.media_at_boot "$v"; v=false ;;
 			persist.*) v=0 ;; esac
 		[ -n "$v" ] && kt_publish "sys.andr36oid.ktd.$key" "$v"
 	done <<EOF
@@ -1242,9 +1357,15 @@ while :; do
                 continue
             fi ;;
     esac
+	before=$(kt_getprop sys.andr36oid.kt.done)
 	apply_all "$paused" "$selection"
 	kt_flush
 	setprop sys.andr36oid.kt.done "$req"
+	# Tell the launcher only about a change someone asked for. A run of the saved values
+	# (the Wi-Fi driver loading at start) changes nothing it shows, and the call would start
+	# the Kernel Tweaks app and a Java VM for it in the middle of the start-up.
+	if [ "$req" != "$before" ]; then
                 /system/bin/content call --uri content://org.andr36oid.kerneltweaks.launcher --method changed >/dev/null 2>&1 || true
+	fi
 	[ "$(kt_getprop sys.andr36oid.kt.request)" = "$req" ] && break
 done

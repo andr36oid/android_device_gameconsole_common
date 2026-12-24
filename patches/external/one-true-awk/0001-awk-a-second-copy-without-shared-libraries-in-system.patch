@@ -1,0 +1,34 @@
+From fb7820911241548d081d4c0f4197a9e6d349be59 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Tue, 22 Dec 2026 22:10:47 +0000
+Subject: [PATCH] awk: a second copy without shared libraries in
+ /system/bin/andr36oid-tools
+
+---
+ Android.bp | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/Android.bp b/Android.bp
+index 8cf0d9a..f0fdbda 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -65,3 +65,16 @@ cc_binary_host {
+     name: "one-true-awk",
+     defaults: ["awk-defaults"],
+ }
++
++// awk without shared libraries, see toybox_andr36oid in external/toybox
++cc_binary {
++    name: "awk_andr36oid",
++    stem: "awk",
++    relative_install_path: "andr36oid-tools",
++    defaults: ["awk-defaults"],
++    static_libs: [
++        "libc",
++        "libm",
++    ],
++    static_executable: true,
++}
+-- 
+2.43.0
+

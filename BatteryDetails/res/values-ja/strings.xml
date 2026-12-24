@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> 分</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> 時間 <xliff:g id="minutes">%2$d</xliff:g> 分</string>
     <string name="limit_title">バッテリーのいたわり</string>
+    <string name="cx_deep_off_by_check">オフ - 起動時のテストに失敗</string>
+    <string name="cx_deep_off_by_check_help">コンソールがディープスリープを自動でオフにしました。アップデートの後、起動時のテスト用スリープが自力で復帰しませんでした。ここで再びディープスリープをオンにするまで、浅いスリープで休みます。</string>
 </resources>

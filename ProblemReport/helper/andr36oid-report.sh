@@ -77,6 +77,8 @@ START_BUILD=$DIR/start-build
 START_PENDING=${REPORT_START_PENDING:-/dev/andr36oid-report.pending}
 # Separate from app/startlog work and locks; /dev clears on a kernel reboot.
 TIMING_WORK=${REPORT_TIMING_WORK:-/dev/andr36oid-boottiming}
+# seconds between that snapshot and writing it out (the service's timeout_period is longer)
+TIMING_SETTLE=${REPORT_TIMING_SETTLE:-90}
 BOOT=
 BOOT_RW=
 BOOT_MOUNTED=
@@ -228,10 +230,10 @@ trigger_file() {
 	local f n
 	for f in "$BOOT"/*; do
 		[ -f "$f" ] || continue
-		# shellcheck disable=SC2018,SC2019 # ASCII file names
-		n=$(printf '%s' "${f##*/}" | tr 'A-Z' 'a-z')
+		n=${f##*/}
+		# no program per file: this runs while Android starts
 		case $n in
-		make-report | make-report.* | make_report | make_report.* | "make report"*)
+		[Mm][Aa][Kk][Ee][-_][Rr][Ee][Pp][Oo][Rr][Tt] | [Mm][Aa][Kk][Ee][-_][Rr][Ee][Pp][Oo][Rr][Tt].* | [Mm][Aa][Kk][Ee]" "[Rr][Ee][Pp][Oo][Rr][Tt]*)
 			echo "$f"
 			return 0
 			;;
@@ -423,6 +425,65 @@ rom_counts() {
 	echo "files at the top: $top"
 }
 
+# subsystem_file <file> : what a file in a subsystem folder is, from its first
+# bytes (no name): a whole-card image, a bare file system, or something else
+subsystem_file() {
+	local kind
+	kind=$(timeout 5 /system/bin/andr36oid-nsrun probe "$1" 2>/dev/null </dev/null)
+	if [ -z "$kind" ] || [ "$kind" = unknown ]; then
+		case $(timeout 5 od -An -tx1 -j510 -N2 "$1" 2>/dev/null </dev/null | tr -d ' \n') in
+		55aa) kind="whole-card image" ;;
+		*) kind=unknown ;;
+		esac
+	fi
+	echo "$kind"
+}
+
+# subsystem_info ; game systems beside Android: every card's subsystem folders
+# with the type, size and content of each file (no names), and the end of the
+# subsystem's own logs (cleaned like every other file)
+subsystem_info() {
+	local m d f n ext
+	echo "Subsystem folders on each card: folder, then each file's ending, size and content (no names)"
+	for m in /mnt/media_rw/* /data/media/0; do
+		[ -d "$m/subsystem" ] || continue
+		echo "== card ${m##*/}: $(df -h "$m" 2>/dev/null | awk 'NR == 2 { print $2 " size, " $4 " free" }')"
+		for d in "$m/subsystem" "$m"/subsystem/*; do
+			[ -d "$d" ] || continue
+			n=${d#"$m"/}
+			echo "$n/"
+			for f in "$d"/*; do
+				[ -f "$f" ] || continue
+				case ${f##*/} in
+				*.img) ext=.img ;;
+				*.xz | *.xz.[0-9]*) ext=.xz ;;
+				*.7z | *.7z.[0-9]* | *.zip | *.gz | *.rar) ext=archive ;;
+				*.meta) ext=.meta ;;
+				*.part | *.partial) ext=partial ;;
+				*) ext=other ;;
+				esac
+				echo "  $ext $(stat -c %s "$f" 2>/dev/null) bytes, $(subsystem_file "$f")"
+			done
+		done
+	done
+	echo
+	for f in release.txt subsystem.log broker.log release-install.log container-import.log; do
+		[ -f "/data/local/tmp/portmaster/$f" ] && [ ! -L "/data/local/tmp/portmaster/$f" ] || continue
+		echo "== $f (end)"
+		tail -n 200 "/data/local/tmp/portmaster/$f" 2>/dev/null
+		echo
+	done
+	# Native ports can write arbitrary output. Bound bytes as well as lines,
+	# skip links and hide guest paths and the port name before normal cleanup.
+	for f in pmn.log port.log guard.log last-error last-rc session.mode; do
+		[ -f "/data/local/tmp/portmaster-native/$f" ] && [ ! -L "/data/local/tmp/portmaster-native/$f" ] || continue
+		echo "== portmaster-native/$f (end)"
+		tail -c 65536 "/data/local/tmp/portmaster-native/$f" 2>/dev/null | tail -n 200 |
+			sed -E 's#session: port=.* mode=#session: port=<hidden> mode=#; s#/roms[0-9]*/.*#/roms/<hidden>#'
+		echo
+	done
+}
+
 # scrub_rules ; sed -E rules that take personal things out of every file:
 # Wi-Fi network names and keys, e-mail addresses (accounts), serial numbers, the
 # device and host name, the last half of MAC addresses, and every path or
@@ -495,6 +556,8 @@ devices.txt   USB devices, input devices (buttons, sticks) and their events,
 apps.txt      installed apps and versions, open screens, memory use, Magisk
               modules, system settings (global, system), the first start's setup log
 roms.txt      how many files are in each ROM folder on EASYROMS
+subsystem.txt the game systems' folders on each card (type and size of each
+              file, no names), install logs, broker and native port logs
 start-log-*   the logs of a start that didn't finish, if one was saved
               while BOOT couldn't be written
 emmc-boot/    andr36oid installed on the built-in eMMC: the start logs and
@@ -873,6 +936,9 @@ boottiming_mode() {
 	# Keep original kernel timestamps; no dmesg -T wall-clock conversion. Bound
 	# both the read time and storage even on a noisy kernel. Errors stay visible.
 	timeout 10 dmesg 2>&1 | tail -c 2097152 >"$TIMING_WORK/kernel.tmp"
+	# The snapshot is taken; the rest (seconds of text filtering and a BOOT mount) waits until
+	# the home screen is up and the start's other work is done.
+	[ "$mode" != android ] || sleep "$TIMING_SETTLE"
 	{
 		echo "andr36oid boot timing"
 		echo "Saved: $(date -u)"
@@ -1228,6 +1294,7 @@ run apps.txt 10 tail -n 300 /data/misc/gameconsole/gameconsole-emu.log
 run apps.txt 10 settings list global
 run apps.txt 10 settings list system
 rom_counts >"$WORK/roms.txt"
+subsystem_info >"$WORK/subsystem.txt"
 
 step 8 saving
 scrub_rules >"$DIR/scrub.sed"

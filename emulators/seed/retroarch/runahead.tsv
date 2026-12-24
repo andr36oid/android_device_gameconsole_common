@@ -1,2 +1,16 @@
-# Verified per-game preemptive frames. The table starts empty pending console measurements.
-# fingerprint/board/panel, system, RetroArch core display name, exact ROM filename, lowercase SHA-256, evidence (tab-separated)
+# One preemptive frame (a frame less input lag) for single games measured to keep full speed with it, per console.
+# Yasaburō turns it on for these games when they start, see GameRunAhead and GameOverride there.
+# console, system, core, ROM file, its SHA-256 in lower case, what was measured (tab-separated)
+#   console, system, core: as in rewind.tsv
+#   ROM file: region, punctuation and a leading number do not count; the SHA-256 (of the ROM inside a zip) decides
+# Only add what was measured. Measured 2026-12-22 at 1296 MHz with rewind off. Kirby Super Star (SNES, SA-1) held
+# full speed as well and is left out: games with a chip of their own have little to spare.
+rk3326/640x480	nes	FCEUmm	045 Kirby's Adventure.nes	34afcebaf04d57a42c2436fb95b933c7841e1621f1dc3be482380baef33ec3d8	BigNug: 119 to 123 frames in 2 s, 32 % of a core
+rk3326/640x480	nes	Nestopia	045 Kirby's Adventure.nes	34afcebaf04d57a42c2436fb95b933c7841e1621f1dc3be482380baef33ec3d8	BigNug: 122 to 124 frames in 2 s, 58 % of a core
+rk3326/640x480	gb	Gambatte	020 The Legend of Zelda-Link's Awakening.gb	ed42628d5cd8c73a6f8c6a8965f19674876a4fa04e616834e26b81b35963ad87	BigNug: 121 to 123 frames in 2 s, 21 % of a core
+rk3326/640x480	gbc	Gambatte	017 Legend of Zelda,The-Oracle of Ages.gbc	0b56b78a9e45452e98c33edd111234931f1e034dc097f6f23082eb8db6055474	BigNug: 119 to 123 frames in 2 s, 22 % of a core
+rk3326/640x480	gba	mGBA	013 Sonic Advance 3.gba	91b06f40c35b3b7b87dc353e1385847da73a441968ce630a331902098b7a7ba6	BigNug: 122 to 123 frames in 2 s, 60 % of a core
+rk3326/640x480	gba	gpSP	013 Sonic Advance 3.gba	91b06f40c35b3b7b87dc353e1385847da73a441968ce630a331902098b7a7ba6	BigNug: 120 to 123 frames in 2 s, 30 % of a core
+rk3326/640x480	master	Genesis Plus GX	000 Sonic the Hedgehog 2.sms	402b1c89b120a23c6057caf3d014f0e3074732264353c4a0e725d245b522e561	BigNug: 100 to 103 frames in 2 s (a 50 Hz game), 22 % of a core
+rk3326/720x720	nes	FCEUmm	045 Kirby's Adventure.nes	34afcebaf04d57a42c2436fb95b933c7841e1621f1dc3be482380baef33ec3d8	R36 Ultra: 123 to 126 frames in 2 s, 38 % of a core
+rk3326/720x720	nes	Nestopia	045 Kirby's Adventure.nes	34afcebaf04d57a42c2436fb95b933c7841e1621f1dc3be482380baef33ec3d8	R36 Ultra: 123 to 124 frames in 2 s, 64 % of a core

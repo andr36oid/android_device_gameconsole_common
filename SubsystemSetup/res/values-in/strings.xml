@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subsystem_title">andr36oid Subsystem for Linux</string>
-    <string name="subsystem_summary">Siapkan dan buka dArkOSen, EmulationStation, dan PortMaster</string>
+    <string name="subsystem_summary">Siapkan dan buka Linux, EmulationStation, dan PortMaster</string>
     <string name="subsystem_about_title">Cara kerjanya</string>
-    <string name="subsystem_about">Fitur ini menjalankan dArkOSen, dan mungkin firmware kustom lainnya, dalam lingkungan terpisah dan terisolasi, mirip Docker. Layanan latar belakang Android yang berat akan dihentikan terlebih dahulu, sehingga semua aplikasi Android yang sedang terbuka akan ditutup selama fitur ini berjalan. Kecepatannya seharusnya mendekati saat firmware kustom dijalankan sendiri, tetapi fitur ini menggunakan kernel andr36oid, jadi beberapa hal mungkin tidak berfungsi persis seperti yang diharapkan. Partisi EASYROMS Anda, atau partisi data jika Anda memilih untuk tidak membuat EASYROMS, akan dipasang di dalam firmware kustom sebagai /roms.</string>
+    <string name="subsystem_about">Ini menjalankan sistem gim Linux di lingkungan terpisah dan terkurung, mirip Docker. Dengan serah terima penuh, layanan latar belakang Android yang berat dihentikan lebih dulu, sehingga semua aplikasi Android yang terbuka ditutup selama ini berjalan. Kecepatannya seharusnya mendekati saat sistem gim dijalankan di perangkat kerasnya sendiri, tetapi ini memakai kernel andr36oid, jadi beberapa hal mungkin tidak berjalan persis seperti yang diharapkan. Partisi EASYROMS Anda, atau partisi data jika Anda memilih tidak membuat EASYROMS, dipasang di dalam sistem Linux sebagai /roms.</string>
     <string name="subsystem_status">Status</string>
     <string name="subsystem_checking">Memeriksa</string>
-    <string name="subsystem_installed">Image dArkOSen ditemukan</string>
-    <string name="subsystem_missing">Belum ada image dArkOSen. Lihat langkah penyiapan di bawah.</string>
+    <string name="subsystem_installed">Image Linux rootfs ditemukan. Siap dijalankan.</string>
+    <string name="subsystem_missing">Belum ada image Linux. Salin image sistem gim ke kartu gim Anda, atau pilih image dalam mode Lanjutan.</string>
     <string name="subsystem_setup">Langkah penyiapan</string>
     <string name="subsystem_step_image">1. Salin image</string>
-    <string name="subsystem_step_image_summary">Buka drive EASYROMS (game) di kartu game Anda. Buat folder bernama subsystem/darkosen/ lalu masukkan file .img dArkOSen ke dalamnya. Jika image dikompresi, ekstrak terlebih dahulu.</string>
+    <string name="subsystem_step_image_summary">Buka drive EASYROMS (gim) di kartu gim Anda. Buat folder bernama subsystem/darkosen/ lalu masukkan file .img sistem gim ke dalamnya. Jika image dikompresi, ekstrak dulu.</string>
     <string name="subsystem_step_ports">2. Tambahkan port dan mainkan</string>
     <string name="subsystem_step_ports_summary">Letakkan port di folder ports/ pada kartu yang sama. Buka EmulationStation atau PortMaster di bawah. Keluar dari subsistem untuk kembali ke Android.</string>
     <string name="subsystem_open_es">Buka EmulationStation</string>
-    <string name="subsystem_open_es_summary">Jelajahi dan mainkan port di dArkOSen</string>
+    <string name="subsystem_open_es_summary">Jelajahi dan mainkan port Linux Anda</string>
     <string name="subsystem_open_pm">Buka PortMaster</string>
-    <string name="subsystem_open_pm_summary">Kelola port di dArkOSen</string>
-    <string name="subsystem_launch_disabled">Instal image dArkOSen terlebih dahulu. Lihat langkah penyiapan di atas.</string>
-    <string name="subsystem_launch_checking">Menunggu pemeriksaan image. Lihat langkah penyiapan di atas.</string>
+    <string name="subsystem_open_pm_summary">Pasang dan kelola port Linux</string>
+    <string name="subsystem_launch_disabled">Siapkan image Linux sebelum membuka. Lihat langkah penyiapan di atas.</string>
+    <string name="subsystem_launch_checking">Menunggu pemeriksaan image Linux. Lihat langkah penyiapan di atas.</string>
     <string name="subsystem_launch_failed">Tidak dapat meminta subsistem untuk dijalankan. Coba lagi.</string>
     <string name="subsystem_scan_failed">Tidak dapat meminta pemeriksaan image. Tutup halaman ini lalu coba lagi.</string>
     <string name="subsystem_get_image">Dapatkan image</string>
-    <string name="subsystem_download_offline">Offline. Di komputer, salin file .img dArkOSen ke subsystem/darkosen/ pada drive EASYROMS (game).</string>
+    <string name="subsystem_download_offline">Offline. Di komputer, salin file .img sistem gim ke subsystem/darkosen/ di drive EASYROMS (gim).</string>
     <string name="subsystem_download_unavailable">Unduhan belum tersedia</string>
-    <string name="subsystem_download_online">Unduh image dArkOSen ke subsystem/darkosen/ pada kartu game EASYROMS Anda</string>
+    <string name="subsystem_download_online">Unduh image sistem gim ke subsystem/darkosen/ di penyimpanan gim Anda (penyimpanan internal jika tidak ada partisi EASYROMS)</string>
     <string name="subsystem_download_no_card">Pasang kartu game EASYROMS untuk mengunduh. Anda juga dapat menyalin file .img ke subsystem/darkosen/ pada kartu menggunakan komputer.</string>
     <string name="subsystem_download_failed">Tidak dapat mengunduh ke kartu game. Salin file .img ke subsystem/darkosen/ di EASYROMS menggunakan komputer.</string>
     <string name="subsystem_download_started">Unduhan image dimulai. Lihat Downloads untuk melihat progres.</string>
     <string name="subsystem_download_pending">Unduhan image sedang berlangsung. Lihat Downloads untuk melihat progres.</string>
-    <string name="subsystem_download_complete">Image selesai diunduh. Memeriksa dArkOSen.</string>
+    <string name="subsystem_download_complete">Image selesai diunduh. Memeriksa image.</string>
     <string name="subsystem_download_exists">darkosen.img sudah ada di kartu game. Periksa file tersebut sebelum mengunduh lagi.</string>
     <string name="subsystem_home">Subsistem Linux</string>
     <string name="subsystem_welcome">Linux di konsol genggam Anda</string>
@@ -46,7 +46,7 @@
     <string name="subsystem_refresh">Segarkan</string>
     <string name="subsystem_offline_first">Anda dapat menyelesaikan penyiapan sepenuhnya secara offline. Salin file .img yang telah diekstrak menggunakan komputer, masukkan kartu, lalu pilih Periksa lagi. Unduhan hanya ditawarkan saat perangkat ini terhubung ke Internet.</string>
     <string name="subsystem_ready_title">Siap untuk Linux</string>
-    <string name="subsystem_ready_body">Image Linux Anda telah ditemukan. Selesaikan penyiapan untuk memilih EmulationStation atau PortMaster.\n\nDengan pengalihan penuh, peluncuran akan menutup aplikasi Android dan menyerahkan layar kepada Linux. Simpan pekerjaan Anda di Android terlebih dahulu. Keluar dari Linux untuk kembali ke Android.</string>
+    <string name="subsystem_ready_body">Image Linux Anda telah ditemukan. Selesaikan penyiapan untuk mem-boot rootfs, atau langsung jalankan EmulationStation atau PortMaster.\n\nDengan serah terima penuh, saat dijalankan aplikasi Android akan ditutup dan layar diserahkan ke Linux. Simpan dulu pekerjaan Anda di Android. Keluar dari Linux untuk kembali ke Android.</string>
     <string name="subsystem_launch">Jalankan Linux</string>
     <string name="subsystem_launch_target">Target peluncuran</string>
     <string name="subsystem_settings">Setelan</string>
@@ -57,7 +57,7 @@
     <string name="subsystem_target_pm">PortMaster</string>
     <string name="subsystem_setting_failed">Tidak dapat menyimpan setelan. Coba lagi.</string>
     <string name="subsystem_advanced">Mode lanjutan</string>
-    <string name="subsystem_advanced_body">Pilih image rootfs Linux yang kompatibel dan cara image tersebut berbagi konsol dengan Android. Image lain harus mendukung kernel andr36oid dan subsistem ini.\n\nBiarkan Android tetap berjalan untuk melihat log boot tanpa menyerahkan layar kepada Linux. Ini berguna untuk pemecahan masalah; aplikasi Linux grafis mungkin memerlukan pengalihan penuh.</string>
+    <string name="subsystem_advanced_body">Pilih image rootfs Linux yang kompatibel dan cara image itu berbagi konsol dengan Android. Image lain harus mendukung kernel andr36oid dan subsistem ini.\n\nBiarkan Android tetap berjalan untuk melihat log boot tanpa menyerahkan layar kepada Linux. Ini berguna untuk pemecahan masalah; aplikasi Linux grafis mungkin memerlukan pengalihan penuh.</string>
     <string name="subsystem_rootfs">Image rootfs</string>
     <string name="subsystem_automatic_image">Gunakan deteksi otomatis</string>
     <string name="subsystem_choose_image">Pilih image rootfs</string>
@@ -74,7 +74,7 @@
     <string name="subsystem_hold_seconds">%1$d dtk</string>
     <string name="subsystem_selected_image_ready">Image rootfs yang dipilih siap.</string>
     <string name="subsystem_image_invalid">Image yang dipilih tidak tersedia. Pilih file .img yang dapat dibaca dan tidak kosong di penyimpanan yang terpasang, dengan jalur tidak lebih dari 91 byte UTF-8.</string>
-    <string name="subsystem_picker_body">Jelajahi kartu game EASYROMS, SD2, USB, atau folder subsystem di penyimpanan yang terpasang. Pilih file .img yang telah diekstrak dan tidak kosong. Image terkompresi dan unduhan yang belum selesai disembunyikan.\n\nJalur lengkap harus sesuai dengan batas properti sistem sebesar 91 byte UTF-8. Kembali akan naik satu folder; dari daftar penyimpanan, Anda akan kembali ke mode lanjutan.</string>
+    <string name="subsystem_picker_body">Jelajahi kartu game EASYROMS, SD2, USB, atau folder subsistem di penyimpanan yang terpasang. Pilih file .img yang telah diekstrak dan tidak kosong. Image terkompresi dan unduhan yang belum selesai disembunyikan.\n\nJalur lengkap harus sesuai dengan batas properti sistem sebesar 91 byte UTF-8. Kembali naik satu folder; di daftar penyimpanan, kembali ke mode lanjutan.</string>
     <string name="subsystem_picker_no_storage">Tidak ada penyimpanan yang dapat dibaca. Masukkan kartu game, SD2, atau penyimpanan USB Anda, lalu segarkan.</string>
     <string name="subsystem_picker_empty">Tidak ada image yang memenuhi syarat di sini. Buka folder, kembali, atau salin file .img yang telah diekstrak dan tidak kosong ke sini, lalu segarkan.</string>
     <string name="subsystem_picker_unavailable">Lokasi ini tidak lagi dapat dibaca. Kembali dan pilih penyimpanan yang terpasang.</string>
@@ -82,8 +82,8 @@
     <string name="subsystem_picker_folder">Buka folder: %1$s</string>
     <string name="subsystem_picker_image">Pilih image: %1$s</string>
     <string name="subsystem_scan_waiting">Masih menunggu pemeriksaan image. Masukkan kartu Anda dan pilih Periksa lagi. Jika terus berlanjut, layanan subsistem mungkin tidak tersedia.</string>
-    <string name="subsystem_download_image">Unduh image dArkOSen</string>
-    <string name="subsystem_download_confirm">Unduh image dArkOSen yang tidak terkompresi ke kartu game EASYROMS Anda? Ini dapat menggunakan banyak data dan memerlukan waktu beberapa menit. Image yang ada akan dipertahankan. Unduhan tetap berjalan jika Anda meninggalkan aplikasi ini; kembali ke sini untuk menyelesaikan pemeriksaannya.</string>
+    <string name="subsystem_download_image">Unduh image sistem gim</string>
+    <string name="subsystem_download_confirm">Unduh image sistem gim yang tidak terkompresi ke kartu game EASYROMS Anda? Ini dapat memakai banyak data dan memerlukan waktu beberapa menit. Image yang ada akan dipertahankan. Unduhan tetap berjalan jika Anda meninggalkan aplikasi ini; kembali ke sini untuk menyelesaikan pemeriksaannya.</string>
     <string name="subsystem_download_partial">File darkosen.img.download yang belum selesai sudah ada di kartu game. Periksa atau hapus menggunakan pengelola file sebelum mencoba lagi.</string>
     <string name="subsystem_download_progress">Mengunduh image - %1$d%%</string>
     <string name="subsystem_boot_log">Konsol boot Linux</string>
@@ -100,14 +100,14 @@
     <string name="subsystem_follow_log">Ikuti log</string>
     <string name="subsystem_warning_label">Peringatan penting</string>
     <string name="subsystem_warning_before">Sebelum melanjutkan</string>
-    <string name="subsystem_update_warning_title">Jangan pernah memperbarui dArkOSen dari dalamnya</string>
-    <string name="subsystem_update_warning_body">dArkOSen berjalan sebagai sistem tamu di atas andr36oid, bukan pada perangkat kerasnya sendiri. Pembaru bawaan dan skrip pemutakhirannya menganggap bahwa keduanya memiliki kendali atas seluruh perangkat, sehingga tidak aman digunakan di sini. Jika Anda menjalankannya dari dalam dArkOSen, keduanya akan menulis ke lokasi yang salah dan dapat merusak instalasi dArkOSen, atau bahkan merusak sistem Android Anda sehingga konsol tidak dapat melakukan boot.\n\nJangan gunakan opsi Perbarui, Tingkatkan, atau pembaruan online apa pun di dalam dArkOSen, EmulationStation, atau PortMaster.\n\nUntuk memperbarui dArkOSen dengan aman, keluar ke Android, matikan perangkat, lalu ganti file .img dArkOSen pada partisi penyimpanan dengan versi baru. Itulah satu-satunya cara memperbarui yang didukung.</string>
-    <string name="subsystem_update_warning_ack">Saya mengerti dan tidak akan memperbarui dArkOSen dari dalamnya.</string>
-    <string name="rel_title">Versi dArkOSen</string>
-    <string name="rel_note">Dapatkan dArkOSen atau versi yang lebih baru melalui Wi-Fi</string>
-    <string name="rel_get">Unduh dArkOSen</string>
+    <string name="subsystem_update_warning_title">Jangan pernah memperbarui sistem gim dari dalamnya</string>
+    <string name="subsystem_update_warning_body">Sistem gim berjalan sebagai tamu di atas andr36oid, bukan di perangkat kerasnya sendiri. Pembaru bawaan dan skrip pemutakhirannya menganggap mereka memiliki seluruh perangkat, jadi tidak aman di sini. Jika Anda menjalankannya dari dalam sistem gim, mereka menulis ke tempat yang salah dan bisa merusak sistem gim, atau bahkan merusak sistem Android Anda sehingga konsol tidak bisa dinyalakan.\n\nJangan gunakan opsi Perbarui, Tingkatkan, atau pembaruan daring apa pun di dalam sistem gim, EmulationStation, atau PortMaster.\n\nUntuk memperbarui sistem gim dengan aman, keluar ke Android, matikan konsol, lalu ganti file .img-nya di partisi penyimpanan dengan versi baru. Itu satu-satunya cara pembaruan yang didukung.</string>
+    <string name="subsystem_update_warning_ack">Saya mengerti, dan saya tidak akan memperbarui sistem gim dari dalamnya.</string>
+    <string name="rel_title">Versi sistem gim</string>
+    <string name="rel_note">Dapatkan sistem gim atau versi yang lebih baru melalui Wi-Fi</string>
+    <string name="rel_get">Unduh sistem gim</string>
     <string name="rel_get_note">Tidak perlu image: konsol akan mengambilnya melalui Wi-Fi</string>
-    <string name="rel_none">dArkOSen belum terpasang</string>
+    <string name="rel_none">Sistem gim belum terpasang</string>
     <string name="rel_installed">Terpasang: %1$s</string>
     <string name="rel_own">Terpasang: image Anda sendiri</string>
     <string name="rel_name_revision">%1$s (revisi %2$d)</string>
@@ -126,16 +126,16 @@
     <string name="rel_install">Pasang</string>
     <string name="rel_update">Perbarui</string>
     <string name="rel_install_note">Game dan simpanan Anda tetap ada</string>
-    <string name="rel_keep">Pembaruan mengganti dArkOSen saja. Game, simpanan, dan setelan di kartu game tetap ada.</string>
-    <string name="rel_confirm_title">Pasang dArkOSen %1$s?</string>
+    <string name="rel_keep">Pembaruan hanya mengganti sistem gim itu sendiri. Gim, simpanan, dan setelan di kartu gim tetap ada.</string>
+    <string name="rel_confirm_title">Pasang versi %1$s?</string>
     <string name="rel_confirm">Unduhan berukuran %1$s. Kartu game memerlukan ruang kosong %2$s selama proses berlangsung.
 
 %3$s
 
 Proses ini memerlukan waktu. Biarkan konsol menyala dan dekat dengan Wi-Fi.</string>
-    <string name="rel_to_partition">dArkOSen ditulis ke bagian tersendiri pada kartu sistem.</string>
-    <string name="rel_to_card">dArkOSen disimpan sebagai file di kartu game.</string>
-    <string name="rel_working">Memasang dArkOSen %1$s</string>
+    <string name="rel_to_partition">Sistem gim ditulis ke bagian tersendiri pada kartu sistem.</string>
+    <string name="rel_to_card">Sistem gim disimpan sebagai file di kartu gim.</string>
+    <string name="rel_working">Memasang versi %1$s</string>
     <string name="rel_step_download">Mengunduh</string>
     <string name="rel_step_check">Memeriksa dan mengekstrak</string>
     <string name="rel_step_write">Menulis</string>
@@ -147,8 +147,8 @@ Proses ini memerlukan waktu. Biarkan konsol menyala dan dekat dengan Wi-Fi.</str
     <string name="rel_continue">Lanjutkan</string>
     <string name="rel_cancel_confirm">Hentikan pemasangan? Data yang sudah diunduh akan disimpan untuk percobaan berikutnya.</string>
     <string name="rel_done">Selesai</string>
-    <string name="rel_result_ok">dArkOSen %1$s terpasang</string>
-    <string name="rel_result_failed">dArkOSen %1$s tidak terpasang</string>
+    <string name="rel_result_ok">Versi %1$s terpasang</string>
+    <string name="rel_result_failed">Versi %1$s tidak terpasang</string>
     <string name="rel_ok">Semuanya siap dimainkan.</string>
     <string name="rel_ok_card">Semuanya siap dimainkan. Versi ini tidak muat di bagiannya pada kartu sistem, jadi disimpan sebagai file di kartu game.</string>
     <string name="rel_e_battery">Baterai di bawah 30%. Sambungkan pengisi daya lalu coba lagi.</string>
@@ -156,12 +156,14 @@ Proses ini memerlukan waktu. Biarkan konsol menyala dan dekat dengan Wi-Fi.</str
     <string name="rel_e_space">Ruang kosong di kartu game tidak cukup.</string>
     <string name="rel_e_card">Kartu game tidak ada atau tidak dapat ditulisi.</string>
     <string name="rel_e_system">Versi ini memerlukan andr36oid yang lebih baru. Perbarui sistem terlebih dahulu.</string>
-    <string name="rel_e_busy">dArkOSen sedang digunakan atau tugas lain sedang berjalan. Coba lagi setelah selesai.</string>
+    <string name="rel_e_busy">Sistem gim sedang digunakan atau tugas lain sedang berjalan. Coba lagi setelah selesai.</string>
     <string name="rel_e_stopped">Pemasangan dihentikan. Versi sebelumnya masih tersedia.</string>
+    <string name="rel_e_first_stopped">Pemasangan dihentikan.</string>
+    <string name="rel_e_first_setup">Pemasangan tidak dapat diselesaikan. Buka log untuk melihat detailnya.</string>
     <string name="rel_e_power">Konsol tidak dapat terus menyala, jadi tidak ada yang diubah.</string>
     <string name="rel_e_exists">File dengan nama yang sama sudah ada di kartu game. Pindahkan atau ganti namanya lalu coba lagi.</string>
     <string name="rel_e_setup">Versi baru tidak dimulai dengan benar. Versi sebelumnya dipulihkan.</string>
-    <string name="rel_e_partition">Bagian dArkOSen pada kartu sistem tidak dapat digunakan. Versi baru tetap sebagai file di kartu game.</string>
+    <string name="rel_e_partition">Bagian sistem gim pada kartu sistem tidak dapat digunakan. Versi baru tetap sebagai file di kartu gim.</string>
     <string name="rel_e_other">Terjadi kesalahan. Detailnya ada di log.</string>
     <string name="ss_prestage_title">Menyiapkan subsistem</string>
     <string name="ss_prestage_summary">Memulai game dan port lebih cepat. Menggunakan sebagian memori Android saat Anda tidak bermain.</string>
@@ -279,5 +281,6 @@ Proses ini memerlukan waktu. Biarkan konsol menyala dan dekat dengan Wi-Fi.</str
     <string name="ct_release_replace_title">Ganti %1$s dengan %2$s?</string>
     <string name="ct_release_replace_text">%1$s dan pengaturannya sendiri akan dihapus setelah %2$s diunduh dan diperiksa. Game, simpanan, dan berkas BIOS di kartu game tetap ada.</string>
   <string name="asl_daijishou_cores">Izinkan launcher memulai game di sistem game (Main di dArkOS)</string>
-  <string name="asl_daijishou_disabled">Memulai game di sistem game sedang nonaktif. Aktifkan di tab andr36oid: buka dArkOS, tekan B, lalu Settings. Atau pilih aplikasi lain.</string>
+  <string name="asl_daijishou_disabled">Memulai game di sistem game sedang nonaktif. Aktifkan di tab andr36oid: buka dArkOS, tekan B, lalu Setelan. Atau pilih aplikasi lain.</string>
+    <string name="ct_import_card_image">Ini adalah image kartu sistem gim utuh, bukan root filesystem untuk kontainer latar belakang. Untuk memainkannya, salin ke kartu gim di folder subsystem/darkosen, lalu pilih Cari lagi.</string>
 </resources>

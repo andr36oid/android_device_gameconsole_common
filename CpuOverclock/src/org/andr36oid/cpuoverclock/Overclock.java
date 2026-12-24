@@ -93,6 +93,12 @@ final class Overclock {
     }
 
     boolean setOn(boolean on) {
+        // Like a profile or the GPU/memory choice: end Game Turbo's hold for this game first,
+        // else its stop() skips the CPU (the maximum no longer matches) and leaves the minimum
+        // at 1296 MHz after the game.
+        if (!GameTurbo.userChange(mContext)) {
+            return false;
+        }
         try {
             final PerformanceProfiles profiles = new PerformanceProfiles(mContext);
             if (on) {

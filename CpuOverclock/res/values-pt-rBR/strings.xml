@@ -125,4 +125,8 @@
     <string name="perf_cat_limits">Limite de velocidade</string>
     <string name="perf_status">Em execução: CPU até %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">Em execução: CPU até %1$s</string>
+    <string name="keep_question">Usar essa velocidade em toda inicialização, ou só até o console reiniciar? Em toda inicialização: se uma inicialização não terminar, ela é desligada de novo.</string>
+    <string name="keep_every_boot">Em toda inicialização</string>
+    <string name="keep_until_restart">Até reiniciar</string>
+    <string name="keep_dropped">A velocidade mantida para toda inicialização foi desligada: o console reiniciou logo depois de uma inicialização com ela.</string>
 </resources>

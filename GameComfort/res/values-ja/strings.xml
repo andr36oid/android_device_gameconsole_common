@@ -111,4 +111,16 @@
     <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
     <string name="wifi_off_in_games">ゲーム中はWi-Fiオフ</string>
     <string name="wifi_off_in_games_summary">バッテリーを節約します。ランチャーに戻るとWi-Fiが再び有効になり、Remote Control、Cast、ホットスポットを使用中はオンのままになります。</string>
+    <string name="game_mode_level">モード</string>
+    <string-array name="game_mode_level_entries"><item>オフ</item>
+        <item>静か</item>
+        <item>安定</item>
+        <item>最大</item></string-array>
+    <string-array name="game_mode_level_summaries"><item>オフ - 自動モードを含め、ゲームの中では何も変わりません</item>
+        <item>静か - ゲームモードの間は通知を出しません</item>
+        <item>安定 - 静かと同じで、どのゲームでもクロックは少なくとも標準の速さを保ちます。選んだオーバークロックはそれより高くなることがあります</item>
+        <item>最大 - 安定と同じで、ゲームの中では GPU とメモリを最高速度に保ちます。選んだオーバークロックも含みます</item></string-array>
+    <string name="first_start_busy">andr36oid はまだアプリの準備をしています。数分間は動作が遅く感じられますが、そのあとは本来の速さで動きます。</string>
+    <string name="game_not_loaded">%1$s を読み込めません。ファイルが壊れているか不完全、または BIOS ファイルがない可能性があります。</string>
+    <string name="game_not_loaded_arcade">%1$s を読み込めません。アーケードゲームには、このエミュレーター用に作られたセットが必要です: %2$s。</string>
 </resources>

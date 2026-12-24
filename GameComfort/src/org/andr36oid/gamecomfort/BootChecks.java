@@ -96,6 +96,7 @@ final class BootChecks {
         step("app compilation", () -> AppCompileJob.schedule(context));
         step("battery check", () -> BatteryBootCheck.start(context));
         step("boot eligibility", () -> BootEligibility.run(context, root));
+        step("helper jobs", () -> HelperJobs.run(context));
     }
 
     static boolean isShownByUser(Context context, ComponentName entry) {

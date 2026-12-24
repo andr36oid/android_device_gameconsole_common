@@ -7,4 +7,11 @@
     <string name="setup_apps_next">Instalar</string>
     <string name="setup_apps_space">Estes apps ocupam por enquanto 2 GB do seu cartão SD. Depois de instalados, a próxima inicialização devolve esse espaço ao Android e os que você não escolher somem do cartão, então escolha agora tudo o que quiser.</string>
     <string name="setup_apps_by">por %1$s</string>
+    <string name="setup_apps_get_body">Copie para a raiz do EASYROMS ou para Download o ZIP de apps do andr36oid que corresponde à sua versão. Ou conecte-se ao Wi-Fi para baixá-lo. Você pode escolher quais apps instalar. Se pular esta etapa, abra depois Configurações &gt; Guia de início rápido e aperte Y.</string>
+    <string name="setup_apps_get">Obter os apps (%1$s)</string>
+    <string name="setup_apps_skip">Pular</string>
+    <string name="setup_apps_getting">Obtendo e verificando os apps. Você pode voltar mais tarde.</string>
+    <string name="setup_apps_get_failed">Não foi possível obter os apps. Verifique o ZIP ou o Wi-Fi e tente de novo. O download será retomado.</string>
+    <string name="setup_apps_not_started">Não foi possível iniciar. Tente de novo.</string>
+    <string name="guide_get_apps">Y - Obter os apps</string>
 </resources>

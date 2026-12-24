@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Чихэвч таних</string>
+    <string name="sf_hp_det_normal">Хэвийн</string>
+    <string name="sf_hp_det_flipped">Урвуулсан</string>
+    <string name="sf_hp_det_flip_what">Чихэвчийн оролтын унтраалгыг урвуу утгаар уншина.</string>
+    <string name="sf_spk_hp_force">Чанга яригч + чихэвч байнга асаалттай</string>
+    <string name="sf_spk_hp_force_what">Чанга яригч, чихэвчээр зэрэг тоглуулна.</string>
+    <string name="sf_spk_amp">Чанга яригчийн өсгөгч</string>
+    <string name="sf_spk_amp_auto">Консолын файлын дагуу</string>
+    <string name="sf_spk_amp_builtin">Суурилуулсан</string>
+    <string name="sf_spk_amp_external">Гадаад</string>
+    <string name="sf_spk_amp_what">Чанга яригчийг аль өсгөгч ажиллуулахыг сонгоно: дууны чип доторх уу, эсвэл самбар дээрх тусдаа өсгөгч үү.</string>
+    <string name="sf_max_volume">Дууны дээд түвшин</string>
+    <string name="sf_max_volume_what">Дууны хамгийн чанга шатыг бууруулна. Гулсуурын дээд үзүүр шинэ хязгаар болно.</string>
+    <string name="sf_max_volume_full">Дээд түвшин</string>
+    <string name="sf_max_volume_90" formatted="false">Дээд түвшний 90%</string>
+    <string name="sf_max_volume_80" formatted="false">Дээд түвшний 80%</string>
+    <string name="sf_max_volume_70" formatted="false">Дээд түвшний 70%</string>
+    <string name="sf_max_volume_60" formatted="false">Дээд түвшний 60%</string>
+    <string name="sf_max_volume_50" formatted="false">Дээд түвшний 50%</string>
+    <string name="sf_max_volume_40" formatted="false">Дээд түвшний 40%</string>
+    <string name="sf_max_volume_30" formatted="false">Дээд түвшний 30%</string>
+    <string name="sf_max_volume_20" formatted="false">Дээд түвшний 20%</string>
+    <string name="sf_max_volume_10" formatted="false">Дээд түвшний 10%</string>
+    <string name="sf_power_chip_log">Тэжээлийн чипийн бүртгэл</string>
+    <string name="sf_power_chip_log_what">Тэжээлийн чипийн (RK817) цэнэглэгч, цэнэг хэмжигч, дууны хэсэг үйлдлээ бүртгэнэ.</string>
+    <string name="sf_on">Асаалттай</string>
+    <string name="sf_off">Унтраалттай</string>
+    <string name="sf_spk_keep_on">Чанга яригчийн өсгөгчийг асаалттай байлгах</string>
+    <string name="sf_spk_keep_on_what">Хэдэн секунд чимээгүй болоход өсгөгчийг унтраахын оронд дуу хоорондын завсарт ч ажиллуулсаар байлгана.</string>
+    <string name="sf_main_body">Дууг шалгахын тулд богино ая тоглуулна. Таныг эхлүүлэх хүртэл юу ч дуугарахгүй.\n\nДуу буруу сонсогдвол «Асуудал байна»-г сонгоно уу. andr36oid тантай хамт засваруудыг нэг нэгээр нь туршина.</string>
+    <string name="sf_sounds_good">Дуу сайн байна</string>
+    <string name="sf_something_wrong">Асуудал байна</string>
+    <string name="sf_all_settings">Дууны бүх тохиргоо</string>
+    <string name="sf_symptoms_title">Юу болохгүй байна?</string>
+    <string name="sf_symptoms_body">Сонссон зүйлээ сонгоно уу. andr36oid нэг тохиргоог өөрчилж, аяыг дахин тоглуулаад сайжирсан эсэхийг асууна. Та тийм гэхгүй бол юу ч өөрчлөгдсөн хэвээр үлдэхгүй.</string>
+    <string name="sf_sym_no_speaker">Чанга яригчаас дуу гарахгүй байна</string>
+    <string name="sf_sym_no_headphones">Чихэвчнээс дуу гарахгүй байна</string>
+    <string name="sf_sym_speaker_with_headphones">Чихэвч залгасан ч чанга яригч дуугарсаар байна</string>
+    <string name="sf_sym_no_sound">Огт дуу гарахгүй байна</string>
+    <string name="sf_sym_cut_off">Дууны эхлэл тасарч байна</string>
+    <string name="sf_sym_crackle">Чанга үед шаржигнах, дүнгэнэх</string>
+    <string name="sf_sym_hiss">Чанга яригч шуугиж байна</string>
+    <string name="sf_listen_speaker">Чихэвчээ салгаад чанга яригчийг сонсоно уу.</string>
+    <string name="sf_listen_headphones">Чихэвч залгаад сонсоно уу.</string>
+    <string name="sf_listen_both">Чихэвч залгаатай сонсоно уу. Дараа нь салгана уу: чанга яригч дахин дуугарах ёстой.</string>
+    <string name="sf_listen_any">Чанга яригчийг, чихэвч байвал түүнийг ч сонсоно уу.</string>
+    <string name="sf_listen_cut_off">Ая зогсож, хэдэн секунд хүлээгээд дахин эхэлнэ. Эхний аялгууг нь сонсоно уу.</string>
+    <string name="sf_listen_crackle">Дууны товчоор дууг хамгийн их болгоод сонсоно уу.</string>
+    <string name="sf_listen_hiss">Ая унтарсан байна. Чанга яригчийг хэдэн секунд сонсоно уу.</string>
+    <string name="sf_try_changed">Өөрчиллөө: %1$s одоо «%2$s» байна.</string>
+    <string name="sf_try_ask">Сайжирсан уу?</string>
+    <string name="sf_try_count">Засвар %1$d / %2$d</string>
+    <string name="sf_applying">Тохиргоог өөрчилж байна...</string>
+    <string name="sf_better">Сайжирсан - үлдээх</string>
+    <string name="sf_not_better_next">Сайжраагүй - дараагийнхыг турших</string>
+    <string name="sf_not_better_last">Сайжраагүй - буцаах</string>
+    <string name="sf_play_after_pause">Завсарласны дараа тоглуулах</string>
+    <string name="sf_stop">Аяыг зогсоох</string>
+    <string name="sf_quiet">Хэдэн секунд чимээгүй...</string>
+    <string name="sf_kept">Үлдээлээ: %1$s одоо «%2$s» байна. Өөр асуудал байна уу?</string>
+    <string name="sf_undone">Буцаалаа. Тохиргоо өмнөх шигээ боллоо.</string>
+    <string name="sf_not_taken">Консол энэ тохиргоог хүлээж авсангүй.</string>
+    <string name="sf_tried_all">Аль ч засвар тусалсангүй, тиймээс бүгдийг өмнөх байдалд нь буцаалаа. Консол өөрөө гэмтэлтэй байж магадгүй.\n\nАлдааны тайланд зориулж «Дууны бүх тохиргоо» хэсэгт тэжээлийн чипийн бүртгэлийг асаана уу.</string>
+    <string name="sf_no_setting">Энэ консолд үүнийг засах тохиргоо алга.</string>
+    <string name="sf_already_set">Тус болох тохиргоонууд аль хэдийн тохируулагдсан байна. Энд өөр турших зүйл алга.</string>
+    <string name="sf_hiss_no_fix">Шуугиан чанга яригчийн өсгөгчөөс гарч байна. andr36oid дуу дууссанаас хэдэн секундын дараа түүнийг аль хэдийн унтраадаг. Энд байгаа ямар ч тохиргоо үүнийг намсгахгүй.</string>
+    <string name="sf_pick_another">Өөр асуудал сонгох</string>
+    <string name="sf_back_to_check">Дууны шалгалт руу буцах</string>
+    <string name="sf_move_on">Одоохондоо үргэлжлүүлэх</string>
+    <string name="sf_all_body">andr36oid-ийн дууны бүх тохиргоо. Аль нэгийг сонгож юу хийдгийг уншаад өөр утга туршина уу. Та үлдээхгүй бол хэвээрээ буцна.\n\nY аяыг тоглуулна. Эдгээрийг «Тохиргоо › Систем › Цөмийн тохиргоо» хэсгээс ч олно.</string>
+    <string name="sf_not_on_console">Энэ консолд байхгүй</string>
+    <string name="sf_default_mark">%1$s (өгөгдмөл)</string>
+    <string name="sf_default_line">Энэ консолын өгөгдмөл: %1$s</string>
+    <string name="sf_media_volume">Медиагийн дуу</string>
+    <string name="sf_hp_det_flip_helps">Чанга яригч дуугарахгүй, эсвэл дуу чихэвч рүү огт шилжихгүй бол туршаад үзээрэй.</string>
+    <string name="sf_spk_hp_force_helps">Огт дуу гарахгүй, эсвэл чихэвчнээс дуу гарахгүй бол туршаад үзээрэй.</string>
+    <string name="sf_spk_amp_helps">Чихэвч ажиллаж байхад чанга яригч дуугарахгүй бол туршаад үзээрэй.</string>
+    <string name="sf_spk_keep_on_helps">Чимээгүйн дараах эхний дуу тасардаг бол туршаад үзээрэй. Чанга яригч байнга шуугивал унтраана уу.</string>
+    <string name="sf_max_volume_helps">Чанга дуу шаржигнах, дүнгэнэх үед туршаад үзээрэй.</string>
+    <string name="sf_power_chip_log_helps">Зөвхөн алдааны тайланд зориулсан. Дууг өөрчлөхгүй. Дууссаны дараа дахин унтраана уу.</string>
+    <string name="sf_try_changing">Өөрчилж байна: %1$s-ийг «%2$s» болгож...</string>
+    <string name="sf_undoing">Өөрчлөлтийг буцааж байна...</string>
+    <string name="sf_keep_ask">Аяыг тоглуулаад сонсоно уу. Энэ өөрчлөлтийг үлдээх үү?</string>
+    <string name="sf_keep">Үлдээх</string>
+    <string name="sf_undo">Буцаах</string>
+    <string name="sf_kept_setting">Үлдээлээ: %1$s одоо «%2$s» байна.</string>
+    <string name="sf_paused">Цөмийн тохиргоо түр зогссон тул энд юу ч өөрчлөгдөхгүй. «Тохиргоо › Систем › Цөмийн тохиргоо» хэсгээс дахин асаана уу.</string>
+    <string name="sf_scroll_hint">L1, R1 текстийг гүйлгэнэ</string>
+</resources>

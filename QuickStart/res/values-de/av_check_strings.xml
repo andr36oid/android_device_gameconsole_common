@@ -28,4 +28,7 @@
     <string name="av_sound_ready">Bereit, wenn du es bist.</string>
     <string name="av_sound_play">Testmelodie abspielen</string>
     <string name="av_sound_play_again">Noch mal abspielen</string>
+    <string name="av_chip_xyswap">X und Y tauschen</string>
+    <string name="av_xy_off">Aus</string>
+    <string name="av_xy_both">Beide</string>
 </resources>

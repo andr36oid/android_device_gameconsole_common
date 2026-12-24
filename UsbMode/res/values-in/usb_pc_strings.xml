@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">Menunggu PC membagikan internetnya</string>
+    <string name="usb_pc_connected">Terhubung - %1$s</string>
+    <string name="usb_pc_title">Internet dari PC ini</string>
+    <string name="usb_pc_summary">Gunakan komputer Windows untuk terhubung ke internet lewat USB.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Koneksi Jaringan > adaptor internet Anda > Properti > Berbagi > izinkan berbagi dan pilih adaptor baru.</string>
+    <string name="usb_pc_cable">Cabut aksesori USB, termasuk adaptor Wi-Fi. Setelah Anda memilih Mulai, hubungkan port OTG ke PC dengan kabel data.</string>
+    <string name="usb_pc_stop">Kembali membiarkan koneksi tetap berjalan. Untuk menghentikan, tahan Select + Start selama 2 detik, cabut kabel, atau gunakan notifikasi.</string>
+    <string name="usb_pc_failed">Tidak dapat menyambungkan adaptor jaringan USB. Periksa port OTG dan coba lagi.</string>
+</resources>

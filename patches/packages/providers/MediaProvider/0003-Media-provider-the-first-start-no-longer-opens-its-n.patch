@@ -1,0 +1,73 @@
+From c5417b0cd9f2c822d70bf5c473b76c0b90ab9840 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Sat, 5 Dec 2026 21:10:48 +0000
+Subject: [PATCH] Media provider: the first start no longer opens its new
+ databases twice (crash, external.db left without indexes); missing indexes
+ are created again on open
+
+---
+ .../providers/media/DatabaseHelper.java        | 18 ++++++++++++++++++
+ .../providers/media/MediaUpgradeReceiver.java  | 11 +++++++++++
+ 2 files changed, 29 insertions(+)
+
+diff --git a/src/com/android/providers/media/DatabaseHelper.java b/src/com/android/providers/media/DatabaseHelper.java
+index d48726b..3d815a0 100644
+--- a/src/com/android/providers/media/DatabaseHelper.java
++++ b/src/com/android/providers/media/DatabaseHelper.java
+@@ -377,6 +377,16 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
+             } finally {
+                 mSchemaLock.writeLock().unlock();
+             }
++        } else if (!hasIndexes(db)) {
++            // andr36oid: a first start that crashed between dropping and re-creating the
++            // indexes (see MediaUpgradeReceiver) left this database without any. Put them back.
++            Log.w(TAG, "No indexes in " + mName + ", creating them again");
++            mSchemaLock.writeLock().lock();
++            try {
++                createLatestIndexes(db, mInternal);
++            } finally {
++                mSchemaLock.writeLock().unlock();
++            }
+         }
+         Log.v(TAG, "onOpen() finished for " + mName);
+     }
+@@ -1070,6 +1080,14 @@ public class DatabaseHelper extends SQLiteOpenHelper implements AutoCloseable {
+                 + " BEGIN SELECT _DELETE(" + deleteArg + "); END");
+     }
+ 
++    /** Whether the database has at least one index of ours (not SQLite's automatic ones). */
++    private static boolean hasIndexes(SQLiteDatabase db) {
++        try (Cursor c = db.query("sqlite_master", new String[] {"name"},
++                "type is 'index' AND name NOT LIKE 'sqlite_%'", null, null, null, null, "1")) {
++            return c.getCount() > 0;
++        }
++    }
++
+     private static void makePristineIndexes(SQLiteDatabase db) {
+         // drop all indexes
+         Cursor c = db.query("sqlite_master", new String[] {"name"}, "type is 'index'",
+diff --git a/src/com/android/providers/media/MediaUpgradeReceiver.java b/src/com/android/providers/media/MediaUpgradeReceiver.java
+index 5864b78..ea77eea 100644
+--- a/src/com/android/providers/media/MediaUpgradeReceiver.java
++++ b/src/com/android/providers/media/MediaUpgradeReceiver.java
+@@ -55,6 +55,17 @@ public class MediaUpgradeReceiver extends BroadcastReceiver {
+         }
+         prefs.edit().putInt(PREF_DB_VERSION, dbVersion).commit();
+ 
++        // andr36oid: on the very first start there is nothing to upgrade. The provider is
++        // creating its databases right now, on its own thread and with its own helper. A
++        // second helper opened here on the same new file also reads version 0 (the version is
++        // read before the write lock is taken), builds the schema a second time, and the two
++        // then collide while they re-create the indexes: the process crashed with "database
++        // is locked" or "index image_id_index already exists" and external.db stayed without
++        // indexes. Seen on 3 of 5 fresh starts of a slow console.
++        if (prefVersion == 0) {
++            return;
++        }
++
+         try {
+             File dbDir = context.getDatabasePath("foo").getParentFile();
+             String[] files = dbDir.list();
+-- 
+2.43.0
+

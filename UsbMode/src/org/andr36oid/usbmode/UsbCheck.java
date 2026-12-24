@@ -22,6 +22,8 @@ final class UsbCheck {
         WIFI_OFF,
         /** a driver exists for it, but it did not take the device */
         NOT_STARTED,
+        /** a Wi-Fi or Bluetooth driver exists, but Kernel Tweaks keeps radio drivers from loading */
+        RADIOS_OFF,
         /** seen, but never set up (usually not enough power on the port) */
         NO_POWER,
         /** starts as a driver CD; usb-storage switches it in a moment */
@@ -60,6 +62,15 @@ final class UsbCheck {
      * @param wifiOn   whether Wi-Fi is switched on
      */
     static Result check(UsbScan.Device d, UsbTable t, Map<String, String> wifiIds, boolean wifiOn) {
+        return check(d, t, wifiIds, wifiOn, false);
+    }
+
+    /**
+     * @param radiosOff Kernel Tweaks > Disable radios at boot is on (module.no_radios=1):
+     *                  the kernel refuses every Wi-Fi and Bluetooth driver this start
+     */
+    static Result check(UsbScan.Device d, UsbTable t, Map<String, String> wifiIds, boolean wifiOn,
+            boolean radiosOff) {
         final Result r = new Result();
         r.dev = d;
         final String id = d.id();
@@ -95,6 +106,7 @@ final class UsbCheck {
 
         String wifiMissing = null;          // Wi-Fi module for a part nobody took
         boolean wifiBound = false, otherMissing = false, vendorUnknown = false;
+        boolean btMissing = false;          // a Bluetooth part nobody took
         boolean onlyBluetoothBound = true;
         final List<String> kinds = new ArrayList<>();
         for (UsbScan.Iface i : d.ifaces) {
@@ -121,6 +133,7 @@ final class UsbCheck {
                     if (r.chip == null) r.chip = chipOf(t, m);
                 } else {
                     otherMissing = true;
+                    if ("bluetooth".equals(kind)) btMissing = true;
                 }
                 for (String mod : m) addOnce(r.missing, mod);
                 if (kind != null) kinds.add(kind);
@@ -133,11 +146,15 @@ final class UsbCheck {
         if (wifiMissing != null && !wifiBound) {
             r.kind = "wifi";
             final boolean halLoads = wifiIds == null || wifiIds.containsKey(id);
-            r.status = halLoads && !wifiOn ? Status.WIFI_OFF : Status.NOT_STARTED;
+            if (radiosOff) {
+                r.status = Status.RADIOS_OFF;
+            } else {
+                r.status = halLoads && !wifiOn ? Status.WIFI_OFF : Status.NOT_STARTED;
+            }
             return r;
         }
         if (otherMissing && r.bound.isEmpty()) {
-            r.status = Status.NOT_STARTED;
+            r.status = radiosOff && btMissing ? Status.RADIOS_OFF : Status.NOT_STARTED;
             return r;
         }
         if (!r.bound.isEmpty()) {

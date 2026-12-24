@@ -7,4 +7,11 @@
     <string name="setup_apps_next">Pasang</string>
     <string name="setup_apps_space">Aplikasi ini sementara memakai 2 GB ruang di kartu SD Anda. Setelah pemasangan selesai, ruang ini akan diberikan ke Android saat konsol dinyalakan lagi. Aplikasi yang tidak dipilih juga akan dihapus dari kartu, jadi pilih semua aplikasi yang Anda inginkan sekarang.</string>
     <string name="setup_apps_by">oleh %1$s</string>
+    <string name="setup_apps_get_body">Salin ZIP aplikasi andr36oid yang sesuai ke direktori utama EASYROMS atau ke Download. Atau sambungkan ke Wi-Fi untuk mengunduhnya. Anda bisa memilih aplikasi yang akan dipasang. Jika Anda melewati langkah ini, nanti buka Setelan &gt; Panduan mulai cepat lalu tekan Y.</string>
+    <string name="setup_apps_get">Dapatkan aplikasi (%1$s)</string>
+    <string name="setup_apps_skip">Lewati</string>
+    <string name="setup_apps_getting">Mengambil dan memeriksa aplikasi. Anda bisa kembali lagi nanti.</string>
+    <string name="setup_apps_get_failed">Tidak dapat mengambil aplikasi. Periksa ZIP atau Wi-Fi, lalu coba lagi. Unduhan akan dilanjutkan.</string>
+    <string name="setup_apps_not_started">Tidak dapat memulai. Coba lagi.</string>
+    <string name="guide_get_apps">Y - Dapatkan aplikasi</string>
 </resources>

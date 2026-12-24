@@ -142,6 +142,10 @@
     <string name="kt_input_nearest_step">Ladegerät-Eingang: nächster Schritt</string>
     <string name="kt_input_nearest_step_what">Der Stromchip kennt nur wenige Eingangsstromgrenzen (450, 850 oder 1500 mA und mehr). Normalerweise nimmt die Konsole die Stufe unter dem Wunschwert, aus 800 mA werden also 450 mA. Mit „An“ nimmt sie stattdessen die nächste Stufe, aus 800 mA werden 850 mA. Wirkt beim nächsten Anstecken eines Ladegeräts.</string>
     <string name="kt_input_nearest_step_why">Probier es aus, wenn deine Konsole an einem guten Ladegerät sehr langsam oder gar nicht lädt. „Aus“ ist so, wie die Konsole schon immer geladen hat.</string>
+    <string name="kt_battery_stay_on" formatted="false">Bei 0 % weiterlaufen</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Android schaltet die Konsole nicht mehr aus, wenn der Akku 0 % anzeigt.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Lass das besser aus. Die Konsole läuft, bis der Strom weg ist, und geht dann einfach aus: Was nicht gespeichert ist, ist verloren, Spiele und Spielstände auf der SD-Karte können kaputtgehen, und so tiefes Entladen schadet dem Akku auf Dauer. Sinnvoll ist es nur, wenn deine Konsole 0 % anzeigt, lange bevor der Akku wirklich leer ist.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Bist du sicher? Bei 0 % kann die Konsole jederzeit ausgehen, ohne Warnung und ohne zu speichern. Das kann Dateien auf der SD-Karte beschädigen, auch Spiele und Spielstände, und es verschleißt den Akku. Wenn du das nutzt, speichere oft und lade so bald wie möglich.</string>
     <string name="kt_sleep_console">Kernel-Log im Ruhezustand</string>
     <string name="kt_sleep_console_y">Pausiert im Ruhezustand</string>
     <string name="kt_sleep_console_n">Läuft weiter</string>
@@ -182,6 +186,9 @@
     <string name="kt_boot_boost">Voller Takt beim Start</string>
     <string name="kt_boot_boost_what">Lässt den Prozessor mit seinem höchsten Takt laufen, bis Android vollständig gestartet ist.</string>
     <string name="kt_boot_boost_why">Die Konsole startet schneller. Schalte ihn aus, wenn sie dabei zu warm wird oder neu startet.</string>
+    <string name="kt_boot_anim_half">Startanimation mit 30 Bildern</string>
+    <string name="kt_boot_anim_half_what">Zeigt nur halb so viele Bilder der Startanimation, bei gleichem Tempo. Das gilt auch bei der Rückkehr aus einem Spielsystem.</string>
+    <string name="kt_boot_anim_half_why">Die Konsole startet etwas schneller, weil der Prozessor weniger zu tun hat. Die Bewegung wirkt weniger flüssig. Animationen, die ohnehin langsamer laufen, bleiben gleich.</string>
     <string name="kt_perf_metrics_off">Leistungsmessung deaktivieren</string>
     <string name="kt_perf_metrics_off_what">Schaltet das Leistungs-Overlay und die Diagramme im Ausschaltmenü ab und beendet das Auslesen der Werte dahinter (Bildrate, Prozessor, Temperatur, Akku, Speicher und SD-Karte) im Hintergrund.</string>
     <string name="kt_perf_metrics_off_why">Spart die kleine Rechenzeit, die das Auslesen kostet, und hilft, in anspruchsvollen Spielen die letzten Bilder herauszuholen. Ohne Anzeige siehst du aber nicht, was ein Spiel gerade tut.</string>
@@ -199,10 +206,10 @@
     <string name="kt_zram_100" formatted="false">100 % vom RAM</string>
     <string name="kt_zram_algorithm">Packmethode des komprimierten Speichers</string>
     <string name="kt_zram_algorithm_what">Wie der komprimierte Speicher das Gespeicherte packt.</string>
-    <string name="kt_zram_algorithm_why">LZ4 ist am schnellsten und meist die beste Wahl. LZO packt etwas enger. Deflate passt die meisten Apps hinein, kostet aber bei jedem App-Wechsel Prozessorzeit.</string>
+    <string name="kt_zram_algorithm_why">LZ4 ist am schnellsten und meist die beste Wahl. LZO packt etwas enger. Zstd passt die meisten Apps hinein, kostet aber bei jedem App-Wechsel Prozessorzeit.</string>
     <string name="kt_zram_lz4">LZ4 (am schnellsten)</string>
     <string name="kt_zram_lzo">LZO (kleiner)</string>
-    <string name="kt_zram_deflate">Deflate (am kleinsten)</string>
+    <string name="kt_zram_zstd">Zstd (am kleinsten)</string>
 
     <string name="kt_cache_pressure">Aufräumen des Dateicaches</string>
     <string name="kt_cache_pressure_what">Wie schnell der Kernel vergisst, welche Dateien und Ordner er kürzlich angesehen hat.</string>
@@ -326,6 +333,10 @@
     <string name="kt_cma_size_what">Wie viel Speicher beim Start für Bildschirm, Grafik und Videodekodierung reserviert wird (CMA). Der Rest bleibt für Apps.</string>
     <string name="kt_cma_size_why">Weniger gibt Spielen und Apps mehr Platz, was auf Konsolen mit 1 GB oder 512 MB hilft. Zu wenig, und Videos oder manche Emulatoren starten nicht mehr. Passiert das, geh zurück zum Standard.</string>
 
+    <string name="kt_kmalloc_small">Kompakter Kernel-Speicher</string>
+    <string name="kt_kmalloc_small_what">Gibt kleinen Daten im Kernel je 64 statt 128 Byte. Das macht etwa 4 MB für Spiele und Apps frei.</string>
+    <string name="kt_kmalloc_small_why">Lass es an, außer WLAN, SD-Karte oder ein USB-Gerät spinnt plötzlich. Ausgeschaltet ist das als Ursache ausgeschlossen, und der Speicher wird wie früher genutzt.</string>
+
     <string name="kt_cpu_idle">Kerne im Leerlauf abschalten</string>
     <string name="kt_cpu_idle_what">Lässt Kerne im Leerlauf in einen tieferen Stromsparzustand gehen. Aus hält sie im leichtesten.</string>
     <string name="kt_cpu_idle_why">Friert die Konsole zufällig oder im Ruhezustand ein, schließt das Ausschalten die Leerlaufzustände als Ursache aus. Kostet etwas Akku.</string>
@@ -426,4 +437,11 @@
     <string name="kt_spk_amp_what">Welcher Verstärker den Lautsprecher ansteuert: der im Soundchip oder ein eigener auf der Platine.</string>
     <string name="kt_spk_amp_why">Baugleiche Klonplatinen unterscheiden sich hier. Wenn die Kopfhörer funktionieren, der Lautsprecher aber stumm bleibt und keine der beiden Kopfhörereinstellungen oben hilft, probier den anderen Verstärker. Gilt ab dem nächsten Ton.</string>
     <string name="kt_axis_flipped">Umgedreht</string>
+    <string name="kt_stick_xyswap">X und Y tauschen</string>
+    <string name="kt_stick_xyswap_both">Beide Sticks</string>
+    <string name="kt_stick_xyswap_what">Tauscht links/rechts und oben/unten am gewählten Stick.</string>
+    <string name="kt_stick_xyswap_why">Nimm das, wenn der Stick nach rechts dich nach oben oder unten bewegt. Wähle den echten Stick, auch wenn du die beiden Sticks getauscht hast. Prüfe das Ergebnis im Controller-Test.</string>
+    <string name="kt_spk_keep_on">Verstärker eingeschaltet lassen</string>
+    <string name="kt_spk_keep_on_what">Der Verstärker läuft zwischen den Tönen weiter, statt nach ein paar Sekunden Stille auszugehen.</string>
+    <string name="kt_spk_keep_on_why">Manche Verstärker brauchen so lange zum Aufwachen, dass der erste Ton nach einer Pause verloren geht. Mit dieser Option kommt dieser erste Ton an, aber ein leises Rauschen bleibt, solange die Konsole wach ist, und das kostet etwas mehr Akku. Beim Schlafen geht es aus, daher kann der erste Ton nach dem Schlafen oder einem Neustart trotzdem fehlen. Kopfhörer funktionieren wie bisher.</string>
 </resources>

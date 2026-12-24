@@ -266,13 +266,27 @@ func (c catalogCache) fingerprint(p map[string]string) (string, error) {
 			return "", e
 		}
 	}
+	// A system may live in a folder of its own beside subsystem/darkosen.
+	parents := []string{"/data/media/0/subsystem"}
 	dirs := []string{"/data/media/0/subsystem/darkosen", "/data/subsystem/darkosen"}
 	volumes, e := os.ReadDir(c.path("/mnt/media_rw"))
 	if e != nil && !os.IsNotExist(e) {
 		return "", e
 	}
 	for _, v := range volumes {
+		parents = append(parents, "/mnt/media_rw/"+v.Name()+"/subsystem")
 		dirs = append(dirs, "/mnt/media_rw/"+v.Name()+"/subsystem/darkosen")
+	}
+	for _, parent := range parents {
+		folders, e := os.ReadDir(c.path(parent))
+		if e != nil && !os.IsNotExist(e) {
+			return "", e
+		}
+		for _, folder := range folders {
+			if folder.IsDir() && !strings.EqualFold(folder.Name(), "darkosen") {
+				dirs = append(dirs, parent+"/"+folder.Name())
+			}
+		}
 	}
 	for _, dir := range dirs {
 		if e = track(dir, 1); e != nil {

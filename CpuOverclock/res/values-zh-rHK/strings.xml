@@ -116,4 +116,8 @@
     <string name="perf_cat_limits">頻率上限</string>
     <string name="perf_status">目前：CPU 最高 %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">目前：CPU 最高 %1$s</string>
+    <string name="keep_question">每次開機都使用這個速度，還是只用至掌機重新啟動為止？若選擇每次開機，一旦某次開機未能完成，就會再次關閉。</string>
+    <string name="keep_every_boot">每次開機</string>
+    <string name="keep_until_restart">直至重新啟動</string>
+    <string name="keep_dropped">「每次開機」的速度已關閉：掌機以它開機後不久便重新啟動了。</string>
 </resources>

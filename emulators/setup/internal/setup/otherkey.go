@@ -23,7 +23,8 @@ func (s *Setup) replacementPending(pkg string) string {
 	return s.state("otherkey/" + pkg + "/pending")
 }
 
-// Keep the backup and its original ownership until restoration succeeds.
+// Keep the backup and its original ownership until restoration succeeds. One that isn't
+// complete goes at once: the app still has its files, and the storage is probably full.
 func (s *Setup) replaceOtherKey(t install, args []string) bool {
 	pkg := t.marker
 	where, _ := s.R.Run("pm", "path", pkg)
@@ -44,15 +45,18 @@ func (s *Setup) replaceOtherKey(t install, args []string) bool {
 		oldUID, oldGID := owner(data)
 		if err := copyTree(data, filepath.Join(keep, "data")); err != nil {
 			s.Log("could not copy %s's data aside (%v), not replacing it", pkg, err)
+			_ = os.RemoveAll(keep)
 			return false
 		}
 		if err := copyTree(media, filepath.Join(keep, "media")); err != nil {
 			s.Log("could not copy %s's files aside (%v), not replacing it", pkg, err)
+			_ = os.RemoveAll(keep)
 			return false
 		}
 
 		if err := fsx.WriteFileAtomic(s.replacementPending(pkg), []byte(fmt.Sprintf("%d %d\n", oldUID, oldGID))); err != nil {
 			s.Log("cannot record replacement of %s: %v", pkg, err)
+			_ = os.RemoveAll(keep)
 			return false
 		}
 	}

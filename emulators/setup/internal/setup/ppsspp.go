@@ -2,6 +2,7 @@ package setup
 
 import (
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -97,7 +98,29 @@ func (s *Setup) seedPPSSPP(pkg string) {
 	}
 	_ = fsx.SetOwnerMode(ms, owner, 0o600)
 	s.restorecon(true, files)
+	s.ppForget(pkg)
 	s.Log("%s keeps its data in %s", pkg, ppExtPublic(pkg))
+}
+
+// ppForget: the app's files are new (first start, or its data was deleted), so what is done once per memory stick
+// is due again. Without this the seed's buttons stayed as they are in the seed: Cross and Circle the other way round.
+func (s *Setup) ppForget(pkg string) {
+	marks, _ := filepath.Glob(s.state("ppsspp-*"))
+	for _, m := range marks {
+		b, err := os.ReadFile(m)
+		if err != nil {
+			continue
+		}
+		keep := ""
+		for _, l := range splitLines(string(b)) {
+			if l != "" && !strings.HasPrefix(l, s.ppExt(pkg)+"/") {
+				keep += l + "\n"
+			}
+		}
+		if keep != string(b) {
+			_ = fsx.WriteFileAtomic(m, []byte(keep))
+		}
+	}
 }
 
 // ppsspp memory stick as root sees it, "" if unknown or not a folder.
@@ -253,6 +276,75 @@ var ppCPUSpeedRe = regexp.MustCompile(`^CPUSpeed *=.*$`)
 func (s *Setup) PPSSPPGameConfigs() {
 	for _, pkg := range ppPkgs {
 		s.ppssppGameConfigs(pkg)
+		s.ppssppPresets(pkg, "jit", ppJITGames, "CPU", "CPUCore", "3", "1")
+		s.ppssppPresets(pkg, "force30", ppForce30Games, "Graphics", "Force30FPS", "False", "True")
+		if pkg == ppPkg { // measured on 1.x only
+			s.ppssppPresets(pkg, "wipeout-force30", ppWipEoutGames, "Graphics", "Force30FPS", "False", "True")
+		}
+		s.ppssppGameButtons(pkg)
+		s.ppssppHardwareLinesOnce(pkg)
+	}
+}
+
+// ppssppHardwareLinesOnce: owner 2026-12-19 (DavPSP round), Vulkan hardware lines on by default. A console that
+// ran PPSSPP 1.x before keeps the False 1.x wrote into ppsspp.ini (the option was not in its menu, nobody chose
+// it), and game configs copied from it carry the same. Turned on once per memory stick (State/ppsspp-hwlines);
+// a later choice by the player stays.
+func (s *Setup) ppssppHardwareLinesOnce(pkg string) {
+	root := s.ppMemstick(pkg)
+	if root == "" {
+		return
+	}
+	dir := root + "/PSP/SYSTEM"
+	done := s.state("ppsspp-hwlines")
+	if b, err := os.ReadFile(done); err == nil {
+		for _, l := range splitLines(string(b)) {
+			if l == dir {
+				return
+			}
+		}
+	}
+	global := dir + "/ppsspp.ini"
+	b, err := os.ReadFile(global)
+	if err != nil {
+		return
+	}
+	// Wait for PPSSPP to finish its initial setup.
+	if _, _, ok := ppSetting(splitLines(string(b)), "CPU", "CPUCore"); !ok {
+		return
+	}
+	owner, err := fsx.OwnerOf(global)
+	if err != nil {
+		return
+	}
+	files := []string{global}
+	if games, err := filepath.Glob(dir + "/*_ppsspp.ini"); err == nil {
+		files = append(files, games...)
+	}
+	for _, file := range files {
+		data, err := os.ReadFile(file)
+		if err != nil {
+			continue
+		}
+		lines := splitLines(string(data))
+		if v, _, ok := ppSetting(lines, "Graphics", "VulkanHardwareLines"); !ok || !strings.EqualFold(v, "False") {
+			continue
+		}
+		lines = ppSet(lines, "Graphics", "VulkanHardwareLines", "True")
+		if err := fsx.WriteFileAtomic(file, []byte(strings.Join(lines, "\n")+"\n")); err != nil {
+			s.Log("PPSSPP hardware lines for %s failed: %v", file, err)
+			return
+		}
+		if err := fsx.SetOwnerMode(file, owner, 0o660); err != nil {
+			return
+		}
+		s.restorecon(false, file)
+		s.Log("PPSSPP %s: VulkanHardwareLines = True (once, owner default)", filepath.Base(file))
+	}
+	f, err := os.OpenFile(done, os.O_WRONLY|os.O_APPEND|os.O_CREATE, 0o600)
+	if err == nil {
+		_, _ = f.WriteString(dir + "\n")
+		f.Close()
 	}
 }
 
@@ -294,6 +386,7 @@ func (s *Setup) ppssppGameConfigs(pkg string) {
 	if err != nil {
 		return
 	}
+	lines = ppButtons(sysDir, ppInherited(lines))
 	data := []byte(strings.Join(lines, "\n") + "\n")
 	for _, id := range ppSlowCPUGames {
 		dest := sysDir + "/" + id + "_ppsspp.ini"
@@ -311,6 +404,255 @@ func (s *Setup) ppssppGameConfigs(pkg string) {
 	f, err := os.OpenFile(done, os.O_WRONLY|os.O_APPEND|os.O_CREATE, 0o600)
 	if err == nil {
 		_, _ = f.WriteString(sysDir + "\n")
+		f.Close()
+	}
+}
+
+// Retail Chains of Olympus and Ghost of Sparta IDs from the existing PSP compatibility list.
+var ppJITGames = []string{
+	"UCAS40198", "UCUS98653", "UCES00842", "ULJM05438", "ULJM05348", "UCKS45084",
+	"NPUG80325", "NPEG00023", "NPHG00027", "NPHG00028", "NPJH50170", "UCET00844",
+	"UCUS98737", "UCAS40323", "NPHG00092", "NPEG00044", "NPEG00045", "NPJG00120",
+	"NPUG80508", "UCJS10114", "UCES01401", "UCES01473",
+}
+
+// Retail discs measured below full speed on the Ultra. Keep the list disc-specific.
+var ppForce30Games = []string{"UCES00842", "NPHG00092", "ULUS10160"}
+
+// WipEout Pure (US), measured on the Ultra with a steered drive: 49 % of full speed without frame skipping, 90 % with the
+// automatic frame skipping of our seed, 99 % with Force 30 FPS as well, which also shows more pictures.
+// A preset of its own, because consoles that already had "force30" never run that one again.
+var ppWipEoutGames = []string{"UCUS98612"}
+
+// ppSetting returns the effective value and the line to edit, or the end of
+// the section when the key is absent. A negative index means no section.
+func ppSetting(lines []string, section, key string) (string, int, bool) {
+	in, value, at, found := false, "", -1, false
+	for i, l := range lines {
+		t := strings.TrimSpace(strings.TrimPrefix(l, "\ufeff"))
+		if strings.HasPrefix(t, "[") {
+			in = strings.EqualFold(t, "["+section+"]")
+		}
+		if !in {
+			continue
+		}
+		if !found {
+			at = i + 1
+		}
+		k, v, ok := strings.Cut(t, "=")
+		if ok && strings.EqualFold(strings.TrimSpace(k), key) {
+			value, at, found = strings.TrimSpace(v), i, true
+		}
+	}
+	return value, at, found
+}
+
+func ppSet(lines []string, section, key, value string) []string {
+	_, i, found := ppSetting(lines, section, key)
+	if i < 0 {
+		lines = append(lines, "["+section+"]")
+		i = len(lines)
+	}
+	if !found {
+		lines = append(lines, "")
+		copy(lines[i+1:], lines[i:])
+	}
+	lines[i] = key + " = " + value
+	return lines
+}
+
+// An absent game key follows the global unlock switch until the player overrides it.
+func ppInherited(lines []string) []string {
+	for {
+		_, at, exists := ppSetting(lines, "Graphics", "UnlockFrameRate")
+		if !exists {
+			return lines
+		}
+		lines = append(lines[:at], lines[at+1:]...)
+	}
+}
+
+// The buttons PPSSPP 1.x and 2.0 write when nobody chose any (Core/KeyMapDefaults.cpp, the pad's part).
+const ppStockButtons = `Up = 10-4033,10-19
+Down = 10-4032,10-20
+Left = 10-4031,10-21
+Right = 10-4030,10-22
+Circle = 10-97
+Cross = 10-96
+Square = 10-99
+Triangle = 10-100
+Start = 10-108
+Select = 10-109
+L = 10-102
+R = 10-103
+An.Up = 10-4003
+An.Down = 10-4002
+An.Left = 10-4001
+An.Right = 10-4000
+Fast-forward = 10-4036,10-105,10-4044
+Pause = 10-4034,10-104,10-4046`
+
+// ppButtonLines: where the lines under [ControlMapping] begin and end, -1 without that section.
+func ppButtonLines(lines []string) (int, int) {
+	from := -1
+	for i, l := range lines {
+		l = strings.TrimSpace(strings.TrimPrefix(l, "\ufeff"))
+		if from >= 0 && strings.HasPrefix(l, "[") {
+			return from, i
+		}
+		if strings.EqualFold(l, "[ControlMapping]") {
+			from = i + 1
+		}
+	}
+	return from, len(lines)
+}
+
+// ppButtons: PPSSPP takes a game's buttons from its game file too, and its own default ones when the file has none
+// (KeyMap::LoadFromIni): Cross and Circle change places and the Select combinations are gone. So the file gets the
+// console's present buttons.
+func ppButtons(dir string, game []string) []string {
+	if at, _ := ppButtonLines(game); at >= 0 {
+		return game
+	}
+	b, err := os.ReadFile(dir + "/controls.ini")
+	if err != nil {
+		return game
+	}
+	own := splitLines(string(b))
+	at, end := ppButtonLines(own)
+	if at < 0 {
+		return game
+	}
+	return append(append(game, "[ControlMapping]"), own[at:end]...)
+}
+
+// ppssppGameButtons: the game files written here before 2026-12-23 had no buttons. One that was not played yet gets them
+// now. One that was played has PPSSPP's own defaults, line by line: those are replaced once per memory stick
+// (State/ppsspp-gamebuttons), anything the player changed stays.
+func (s *Setup) ppssppGameButtons(pkg string) {
+	root := s.ppMemstick(pkg)
+	if root == "" {
+		return
+	}
+	dir := root + "/PSP/SYSTEM"
+	if !sys.IsFile(dir + "/controls.ini") {
+		return
+	}
+	done := s.state("ppsspp-gamebuttons")
+	if b, err := os.ReadFile(done); err == nil {
+		for _, l := range splitLines(string(b)) {
+			if l == dir {
+				return
+			}
+		}
+	}
+	for _, list := range [][]string{ppSlowCPUGames, ppJITGames, ppForce30Games, ppWipEoutGames} {
+		for _, id := range list {
+			file := dir + "/" + id + "_ppsspp.ini"
+			b, err := os.ReadFile(file)
+			if err != nil {
+				continue
+			}
+			game := splitLines(string(b))
+			if at, end := ppButtonLines(game); at >= 0 {
+				if strings.TrimSpace(strings.Join(game[at:end], "\n")) != ppStockButtons {
+					continue
+				}
+				game = append(append([]string{}, game[:at-1]...), game[end:]...)
+			}
+			text := strings.Join(ppButtons(dir, game), "\n") + "\n"
+			if text == string(b) {
+				continue
+			}
+			owner, err := fsx.OwnerOf(file)
+			if err != nil {
+				return
+			}
+			if err := fsx.WriteFileAtomic(file, []byte(text)); err != nil {
+				s.Log("PPSSPP: buttons for %s failed, next boot: %v", id, err)
+				return
+			}
+			_ = fsx.SetOwnerMode(file, owner, 0o660)
+			s.restorecon(false, file)
+			s.Log("%s %s has the console's buttons", pkg, id)
+		}
+	}
+	f, err := os.OpenFile(done, os.O_WRONLY|os.O_APPEND|os.O_CREATE, 0o600)
+	if err == nil {
+		_, _ = f.WriteString(dir + "\n")
+		f.Close()
+	}
+}
+
+// One upgrade per memory stick. Respect non-default global choices,
+// explicit game overrides, and changes or deletions after the first pass.
+func (s *Setup) ppssppPresets(pkg, name string, games []string, section, key, def, value string) {
+	root := s.ppMemstick(pkg)
+	if root == "" {
+		return
+	}
+	dir := root + "/PSP/SYSTEM"
+	done := s.state("ppsspp-preset-" + name)
+	if b, err := os.ReadFile(done); err == nil {
+		for _, l := range splitLines(string(b)) {
+			if l == dir {
+				return
+			}
+		}
+	}
+	global := dir + "/ppsspp.ini"
+	b, err := os.ReadFile(global)
+	if err != nil {
+		return
+	}
+	lines := splitLines(string(b))
+	v, _, exists := ppSetting(lines, section, key)
+	// Wait for PPSSPP to finish its initial setup.
+	if _, _, ok := ppSetting(lines, "CPU", "CPUCore"); !ok {
+		return
+	}
+	owner, err := fsx.OwnerOf(global)
+	if err != nil {
+		return
+	}
+	if !exists || strings.EqualFold(v, def) {
+		for _, id := range games {
+			file := dir + "/" + id + "_ppsspp.ini"
+			data, err := os.ReadFile(file)
+			fresh := os.IsNotExist(err)
+			if fresh {
+				data = b
+			} else if err != nil {
+				return
+			}
+			game := splitLines(string(data))
+			if fresh {
+				game = ppInherited(game)
+			}
+			old, _, ok := ppSetting(game, section, key)
+			if ok && !strings.EqualFold(old, def) {
+				continue
+			}
+			game = ppSet(game, section, key, value)
+			if key == "Force30FPS" {
+				// Let an inherited Unlock override a default cap, while preserving manual choices.
+				game = ppSet(game, "Graphics", "Force30FPSPreset", "True")
+			}
+			game = ppButtons(dir, game)
+			if err := fsx.WriteFileAtomic(file, []byte(strings.Join(game, "\n")+"\n")); err != nil {
+				s.Log("PPSSPP preset for %s failed: %v", id, err)
+				return
+			}
+			if err := fsx.SetOwnerMode(file, owner, 0o660); err != nil {
+				return
+			}
+			s.restorecon(false, file)
+			s.Log("%s %s %s = %s", pkg, id, key, value)
+		}
+	}
+	f, err := os.OpenFile(done, os.O_WRONLY|os.O_APPEND|os.O_CREATE, 0o600)
+	if err == nil {
+		_, _ = f.WriteString(dir + "\n")
 		f.Close()
 	}
 }

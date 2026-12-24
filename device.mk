@@ -33,6 +33,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.bootanim.play_sound=0
 # Faster Linux switch (owner pick 2026-12-13): keep the subsystem's mounts staged while Android is idle.
 # Ultra: entry 25.5 s cold -> 13.0 s warm, no measurable memory cost; a choice in Subsystem settings stays.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.andr36oid.subsystem.prestage=1
+# Bounded vdc waits and no optional post-clean-unmount fsck on user power-off.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.shutdown_budget=1
 
 # Experimental, fresh cards only. Validate every kernel in the declared image
 # set before compiling a system which can request a compression-feature format.
@@ -109,13 +111,16 @@ PRODUCT_SOONG_NAMESPACES := device/gameconsole/common packages/apps/Bluetooth pa
 PRODUCT_PROPERTY_OVERRIDES += \
 	ro.config.max_starting_bg=4 
 
+# dalvik.vm.heapgrowthlimit and heapsize depend on the RAM size: set on early-init in
+# init.rk30board.rc (andr36oid-memprofile.sh), 128m/256m on 1 GB.
 PRODUCT_PROPERTY_OVERRIDES += \
     	dalvik.vm.heapstartsize=8m \
     	dalvik.vm.heaptargetutilization=0.75 \
     	dalvik.vm.heapminfree=512k \
-    	dalvik.vm.heapmaxfree=2m \
-    	dalvik.vm.heapgrowthlimit=128m \
-    	dalvik.vm.heapsize=256m
+    	dalvik.vm.heapmaxfree=2m
+
+PRODUCT_COPY_FILES += \
+    	$(LOCAL_PATH)/memprofile/andr36oid-memprofile.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-memprofile.sh
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -266,7 +271,10 @@ PRODUCT_PACKAGES += \
 	fsck.erofs \
 	andr36oid-erofs-support \
 	andr36oid-direct \
-	andr36oid-wifi-start
+	andr36oid-wifi-start \
+	toybox_andr36oid \
+	toolbox_andr36oid \
+	awk_andr36oid
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-boot.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-boot.sh \
 	$(LOCAL_PATH)/PortMaster/broker/andr36oid-attempts.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-attempts.sh \
@@ -959,13 +967,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 #PRODUCT_PROPERTY_OVERRIDES += \
 #	ro.lmk.use_psi=true	\
 
-# lmkd (PSI mode) with the values it picks for ro.config.low_ram devices:
-# kill a cached app once 30% of the page cache is refaulting (default 100%),
-# since page cache reloads from the SD card stall the game in front, and
-# react to 200ms partial stalls instead of 70ms so short hiccups don't kill.
+# lmkd (PSI mode): react to 200ms partial stalls instead of 70ms so short hiccups
+# don't kill. On 1 GB consoles it also kills a cached app once 30% of the page cache
+# is refaulting (default 100%), since page cache reloads from the SD card stall the
+# game in front: ro.lmk.thrashing_limit(_decay) depend on the RAM size and are set on
+# early-init in init.rk30board.rc (andr36oid-memprofile.sh).
 PRODUCT_PROPERTY_OVERRIDES += \
-	ro.lmk.thrashing_limit=30 \
-	ro.lmk.thrashing_limit_decay=50 \
 	ro.lmk.psi_partial_stall_ms=200
 
 
@@ -1089,12 +1096,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_DISABLE_SCUDO := true
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
-# Android Go low-RAM mode. Android 11 has no PRODUCT_VENDOR_PROPERTIES, so
-# this used to be dropped silently; it must go in PRODUCT_PROPERTY_OVERRIDES.
+# Android Go low-RAM mode (ro.config.low_ram) on 1 GB consoles only: set on early-init in
+# init.rk30board.rc by RAM size (andr36oid-memprofile.sh), so it is not in build.prop.
 # Trade-offs: no multi-window/PiP or bubbles, system_server windows
 # draw in software, apps that check isLowRamDevice() use less memory.
-PRODUCT_PROPERTY_OVERRIDES += \
-     ro.config.low_ram=true
 
 # No memory group per app process (low_ram turns them on by default): 90-odd groups
 # of about 17 KB each. Apps then go to /acct/uid_*/pid_* (cpuacct) for killing and
@@ -1252,6 +1257,12 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.lazy_zygote32=1
 # The native watcher samples battery history; Java remains the fallback if unavailable.
 PRODUCT_PRODUCT_PROPERTIES += persist.andr36oid.ram.boot_batterydetails=1
 
+# Start receivers with nothing to do on this console stay off (GameComfort BootEligibility,
+# checked at every start): USB mode's console link while no USB device is plugged in, eMMC
+# Installation on consoles without a built-in eMMC that is switched on. When one is needed
+# again, GameComfort switches it back on and runs it in the same start. 0 turns a gate off.
+PRODUCT_PRODUCT_PROPERTIES += persist.andr36oid.ram.boot3_usbmode=1 persist.andr36oid.ram.boot3_emmc=1
+
 # One cached-helper pass at five minutes, separately switchable from the early trim.
 PRODUCT_PRODUCT_PROPERTIES += persist.andr36oid.boot_trim_helpers=1
 
@@ -1274,7 +1285,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/PortMaster/background/andr36oid-background.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/andr36oid-background.rc \
     $(LOCAL_PATH)/PortMaster/broker/andr36oid-container-catalog.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-container-catalog.sh
 
-# Mainline U-Boot proper, using C11's vendor first-stage loader and trust.
+# Mainline U-Boot proper, using C11's vendor first-stage loader. The trust (no OP-TEE since
+# 2026-12-20) ships here too: an update writes it over the older trust with OP-TEE.
 ANDR36OID_OTA_CLASSIC_SWITCH ?= true
 ifneq ($(ANDR36OID_OTA_CLASSIC_SWITCH),true)
 ifneq ($(ANDR36OID_OTA_CLASSIC_SWITCH),false)
@@ -1284,7 +1296,8 @@ endif
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.andr36oid.ota.classic_switch=$(ANDR36OID_OTA_CLASSIC_SWITCH)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootloader/classic/uboot.img:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-bootloader/classic/uboot.img \
-    $(LOCAL_PATH)/bootloader/classic/manifest.json:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-bootloader/classic/manifest.json
+    $(LOCAL_PATH)/bootloader/classic/manifest.json:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-bootloader/classic/manifest.json \
+    device/gameconsole/r36s/bootloader/trust.img:$(TARGET_COPY_OUT_SYSTEM)/etc/andr36oid-bootloader/classic/trust.img
 
 # Avoid boot-time shader priming competing with the first visible frames.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += service.sf.prime_shader_cache=0

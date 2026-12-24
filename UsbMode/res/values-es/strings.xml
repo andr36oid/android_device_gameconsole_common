@@ -20,10 +20,10 @@
     <string name="charging_warning">Nunca lo uses mientras la consola se carga por su otro puerto. Desconecta antes el cargador.</string>
     <string name="charging_refused">La consola se está cargando. Nunca lo uses mientras la consola se carga por su otro puerto. Desconecta antes el cargador.</string>
     <string name="charging_toast">¡NO HAGAS ESTO! Nunca cargues y uses el modo cliente USB a la vez.</string>
-    <string name="channel_on">Conectada a un ordenador</string>
-    <string name="channel_alert">Modo USB desactivado</string>
-    <string name="notification_on_title">Puerto USB: conectado a un ordenador</string>
-    <string name="notification_alert_title">Modo USB desactivado</string>
+    <string name="channel_on">Dispositivo USB</string>
+    <string name="channel_alert">Avisos del dispositivo USB</string>
+    <string name="notification_on_title">Dispositivo USB</string>
+    <string name="notification_alert_title">Dispositivo USB detenido</string>
     <string name="notification_alert_text">Se ha conectado un cargador, así que el puerto OTG ha vuelto al modo de accesorios. Nunca cargues y uses el modo cliente USB a la vez.</string>
 
     <string name="usb_mode_functions">Usar USB para</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Ordenador</string>
     <!-- USB drive -->
     <string name="usb_drive_title">Unidad USB</string>
-    <string name="usb_drive_intro">Para tarjetas y eMMC: Tu ordenador ve el almacenamiento elegido como una memoria USB. Android lo deja libre primero y las aplicaciones que lo usan se cierran. Devuélvelo con Detener abajo o reinicia.</string>
+    <string name="usb_drive_intro">Tu ordenador ve el almacenamiento elegido como una unidad USB. Android lo libera primero, así que las apps que lo usan se cierran. Mantén pulsados Start + Select para detener y devolver el almacenamiento a Android.</string>
     <string name="usb_drive_cable">Un cable USB-A a USB-C funciona más veces que uno USB-C a USB-C.</string>
     <string name="usb_drive_easyroms">EASYROMS (ranura SD %1$d)</string>
     <string name="usb_drive_slot">Ranura SD %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Estoy seguro</string>
     <string name="usb_drive_countdown">Estoy seguro (%1$d)</string>
     <string name="usb_drive_sharing">Compartiendo: %1$s con el ordenador</string>
-    <string name="usb_drive_eject">Expúlsalo primero en el ordenador y luego detén aquí.</string>
+    <string name="usb_drive_eject">Expulsa la unidad en el ordenador antes de mantener pulsados Start + Select para detener.</string>
     <string name="usb_drive_stop">Detener y devolverlo a Android</string>
     <string name="usb_drive_working">Compartiendo el almacenamiento con el ordenador o devolviéndolo a Android</string>
     <string name="usb_drive_failed">No se ha podido compartir este almacenamiento. Puede estar ocupado o haberse retirado.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Imagen de disco</string>
-    <string name="usb_drive_image_hint">Comparte un archivo .iso o .img de EASYROMS/isos. EASYROMS sigue disponible en Android.</string>
+    <string name="usb_drive_image_hint">Pon imágenes ISO o de disco en EASYROMS/isos, o crea aquí una imagen de disco. Elige si tu ordenador la ve como CD/DVD o como unidad USB.</string>
     <string name="usb_drive_image_empty">Coloca archivos .iso o .img en la carpeta isos, en la raíz de EASYROMS.</string>
     <string name="usb_drive_image_unavailable">EASYROMS debe estar montado en Android para compartir una imagen de disco.</string>
     <string name="usb_drive_image_names">Usa nombres de archivo sencillos (A-Z, a-z, 0-9, espacios, puntos, guiones y guiones bajos), de hasta 91 caracteres. Empieza por una letra o un número y evita dos puntos seguidos.</string>
@@ -140,15 +140,15 @@
     <string name="controller_gamepad_summary">Un gamepad USB estándar con botones, dos sticks y cruceta.</string>
     <string name="controller_keyboard_summary">Escribe con un teclado de PC completo usando la cruceta y los botones. Stick izquierdo: puntero del ratón.</string>
     <string name="controller_about">Usa la consola como mando USB para un ordenador.</string>
-    <string name="controller_battery">La consola funciona con su batería en modo de mando. Desconecta primero el cargador del otro puerto.</string>
-    <string name="controller_busy">Detén el modo de unidad USB antes de iniciar el modo de mando.</string>
+    <string name="controller_battery">La consola funciona con su batería mientras emula USB. Desconecta antes el cargador del otro puerto.</string>
+    <string name="controller_busy">Detén primero la sesión actual del dispositivo USB.</string>
     <string name="controller_active">Modo de mando - %1$s</string>
     <string name="controller_exit">Mantén Select + Start durante 2 segundos para detenerlo. Power también lo detiene. Fn, o Select + L1, es Guide.</string>
     <string name="controller_connected">Conectado</string>
     <string name="controller_disconnected">No conectado - conecta un cable USB de datos.</string>
     <string name="controller_preparing">Preparando el mando</string>
     <string name="controller_stopped">Mando detenido. Los controles vuelven a Android.</string>
-    <string name="controller_failed">El modo de mando ha fallado. Vuelve al modo USB y vuelve a intentarlo.</string>
+    <string name="controller_failed">El dispositivo USB no pudo iniciarse. Vuelve al emulador e inténtalo de nuevo.</string>
     <string name="controller_stop">Detener el modo de mando</string>
     <string name="controller_brightness">Brillo de la pantalla (botones de volumen)</string>
     <string name="keyboard_layout">Etiquetas del teclado (coinciden con la distribución del ordenador)</string>
@@ -168,7 +168,7 @@
     <string name="keyboard_wheel_down">Desplazar ↓</string>
     <string name="keyboard_legend">Cruceta: elegir · A: mantener tecla · B: Retroceso · X: Espacio · Y / Start: Intro\nStick izquierdo: puntero · Stick derecho: desplazamiento · L2 / R2: izquierda / derecha · Clic del stick: central\nSelect + A / B / X: izquierda / derecha / central · Select + stick: desplazamiento\nPulsa las teclas bajo el teclado: alternar arrastre · Volumen: brillo</string>
     <string name="usb_device_title">Dispositivo USB</string>
-    <string name="usb_device_about">Elige las funciones que verá el ordenador a través de un cable USB. MTP y PTP usan el modo de dispositivo Android de arriba.</string>
+    <string name="usb_device_about">Haz que la consola actúe como mando, teclado, unidad y más para un ordenador a través de USB.</string>
     <string name="usb_device_preset">Elección rápida</string>
     <string name="usb_device_pc">Configuración para PC</string>
     <string name="usb_device_input">Teclado y ratón</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Destino del almacenamiento</string>
     <string name="usb_device_pick_storage">Elige una unidad o imagen de disco disponible.</string>
     <string name="usb_device_start">Iniciar</string>
-    <string name="usb_device_session">Abrir sesión de dispositivo USB</string>
+    <string name="usb_device_session">Abrir dispositivo USB</string>
     <string name="usb_device_controllers_conflict">Solo se puede usar un tipo de mando a la vez.</string>
     <string name="usb_device_endpoint_limit">Esta combinación supera el presupuesto de puntos finales USB o FIFO.</string>
     <string name="usb_device_empty">Elige al menos una función USB.</string>
     <string name="usb_device_debugging_off">Activa primero la depuración USB en Opciones de desarrollador.</string>
     <string name="usb_device_policy_unavailable">La validación de funciones USB no está disponible. Vuelve a intentarlo después de reiniciar Ajustes.</string>
     <string name="usb_device_boot_hint">Reinicia el PC y pulsa en el teclado la tecla del menú de arranque (normalmente F12, F11, Esc o F8).</string>
-    <string name="usb_device_failed">La sesión del dispositivo USB ha fallado. Deténla, comprueba el cable y el almacenamiento y vuelve a intentarlo.</string>
+    <string name="usb_device_failed">El dispositivo USB no pudo iniciarse. El motivo aparece abajo.</string>
     <string name="usb_device_preparing">Preparando el dispositivo USB</string>
     <string name="usb_device_stop">Detener</string>
     <string name="usb_device_exit">Mantén Select + Start durante 2 segundos para detenerlo. Power también lo detiene mientras la pantalla está encendida.</string>
@@ -264,32 +264,32 @@
     <string name="usb_device_network_conflict">Elige un protocolo de red: NCM o RNDIS.</string>
     <string name="usb_webusb_title">Mostrar un enlace en Chrome al conectar</string>
     <string name="usb_webusb_summary">Mostrar el sitio web de andr36oid en ordenadores con notificaciones WebUSB.</string>
-    <string name="usb_virtual_create">Crear una unidad virtual</string>
+    <string name="usb_virtual_create">Crear una imagen de disco</string>
     <string name="usb_virtual_summary">Crea y formatea una imagen en EASYROMS/isos y compártela como un dispositivo USB escribible.</string>
-    <string name="usb_virtual_manage">Imágenes de disco y unidades virtuales</string>
+    <string name="usb_virtual_manage">Imágenes de disco</string>
     <string name="usb_virtual_name">Nombre (se añade .img)</string>
     <string name="usb_virtual_size">Tamaño personalizado en GB</string>
     <string name="usb_virtual_sizes">1 GB|4 GB|8 GB|16 GB|32 GB|64 GB|Tamaño personalizado</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Etiqueta del volumen</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">Hasta %1$d GB disponibles después de reservar 1 GB. Los tamaños usan 1 GB = 1024 × 1024 × 1024 bytes; máximo 1024 GB.</string>
     <string name="usb_virtual_fat32">FAT32: máxima compatibilidad con televisores, equipos de coche y consolas; cada archivo debe ser menor de 4 GB.</string>
     <string name="usb_virtual_exfat">exFAT: archivos grandes en sistemas modernos Windows, macOS y Linux.</string>
     <string name="usb_virtual_ntfs">NTFS: archivos grandes, principalmente para PC con Windows.</string>
     <string name="usb_virtual_ext4">ext4: almacenamiento nativo de Linux; Windows y la mayoría de televisores no pueden abrirlo.</string>
-    <string name="usb_virtual_allocation">En exFAT o FAT hay que asignar cada byte, por lo que una imagen grande puede tardar varios minutos. Mantén la consola encendida hasta que termine.</string>
+    <string name="usb_virtual_allocation">En FAT o exFAT el espacio se escribe poco a poco, en vez de reservarse al instante. Las imágenes grandes tardan más; mantén la consola encendida.</string>
     <string name="usb_virtual_bad_name">Empieza por una letra o un número. Usa solo letras inglesas, números, espacios, puntos, guiones o guiones bajos, hasta 87 caracteres. No uses dos puntos seguidos ni termines en espacio o punto.</string>
-    <string name="usb_virtual_bad_label">Usa letras, números, espacios, guiones o guiones bajos. Límites: FAT32 11, exFAT 15, NTFS 32, ext4 16 caracteres.</string>
+    <string name="usb_virtual_bad_label">Usa letras latinas, números, espacios, guiones o guiones bajos. FAT32 admite de 1 a 11 caracteres y no puede empezar por espacio; exFAT admite 15, NTFS 32 y ext4 16 caracteres.</string>
     <string name="usb_virtual_bad_size">Elige un número entero de 1 a 1024 GB que deje al menos 1 GB libre en EASYROMS. El espacio libre puede haber cambiado; actualiza y vuelve a intentarlo.</string>
     <string name="usb_virtual_fat_limit">EASYROMS está formateado como FAT32 y no puede contener una imagen individual de 4 GB o más. Elige una imagen más pequeña o usa una tarjeta exFAT.</string>
     <string name="usb_virtual_exists">Ya existe una imagen con ese nombre. Elige otro.</string>
     <string name="usb_virtual_unavailable">Monta una tarjeta EASYROMS escribible antes de crear, reparar o eliminar imágenes.</string>
-    <string name="usb_virtual_working">Trabajando en la unidad virtual</string>
-    <string name="usb_virtual_allocate">Asignando espacio para la imagen</string>
+    <string name="usb_virtual_working">Creando la imagen de disco</string>
+    <string name="usb_virtual_allocate">Reservando espacio</string>
     <string name="usb_virtual_partition">Escribiendo la tabla de particiones</string>
-    <string name="usb_virtual_format">Formateando la unidad</string>
-    <string name="usb_virtual_flush">Guardando la imagen en la tarjeta</string>
+    <string name="usb_virtual_format">Formateando</string>
+    <string name="usb_virtual_flush">Guardando la imagen de disco en la tarjeta</string>
     <string name="usb_virtual_validate">Comprobando la imagen y el espacio libre</string>
     <string name="usb_virtual_done">Operación de imagen completada</string>
     <string name="usb_virtual_cancelled">Operación de imagen cancelada</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Haz una copia de seguridad de los archivos importantes primero. La reparación puede cambiar esta imagen. No debe estar compartida, abierta ni montada por otra aplicación. La reparación NTFS solo corrige errores habituales; puede que Windows chkdsk siga siendo necesario. Cancelar la reparación puede dejar el sistema de archivos necesitando otra comprobación.</string>
     <string name="usb_virtual_delete">Eliminar imagen</string>
     <string name="usb_virtual_delete_confirm">¿Eliminar permanentemente esta imagen y todos sus archivos? No debe estar compartida, abierta ni montada por otra aplicación.</string>
-    <string name="usb_virtual_layout">La reparación admite unidades virtuales con una partición MBR que empiece en 1 MiB y un sistema de archivos FAT32, exFAT, NTFS o ext4.</string>
+    <string name="usb_virtual_layout">La reparación admite imágenes de disco con una partición MBR que empiece en 1 MiB y un sistema de archivos FAT32, exFAT, NTFS o ext4.</string>
     <string name="usb_virtual_changed">La imagen ha cambiado. Actualiza la lista antes de volver a intentarlo.</string>
     <string name="usb_virtual_recovery">No se pudo limpiar de forma segura una operación interrumpida. Vuelve a insertar la tarjeta EASYROMS escribible y actualiza. Detén la compartición y cierra cualquier aplicación que use la imagen.</string>
     <string name="usb_charging_title">Desconecta el cargador</string>

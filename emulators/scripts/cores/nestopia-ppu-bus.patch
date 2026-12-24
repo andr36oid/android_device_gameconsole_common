@@ -1,0 +1,118 @@
+--- a/source/core/NstPpu.hpp
++++ b/source/core/NstPpu.hpp
+@@ -411,11 +411,11 @@
+ 				};
+ 
+ 				uint address;
++				uint readAddress;
+ 				uint pattern;
+ 				uint latch;
+ 				uint buffer;
+ 				uint busData;
+-				uint octalLatch;
+ 				Core::Io::Line line;
+ 			};
+ 
+--- a/source/core/NstPpu.cpp
++++ b/source/core/NstPpu.cpp
+@@ -177,7 +177,7 @@
+ 				io.latch = 0;
+ 				io.buffer = Io::BUFFER_GARBAGE;
+ 				io.busData = 0;
+-				io.octalLatch = 0;
++				io.readAddress = 0;
+ 
+ 				regs.status = 0;
+ 				regs.ctrl[0] = 0;
+@@ -199,7 +199,7 @@
+ 			{
+ 				io.buffer = 0;
+ 				io.busData = 0;
+-				io.octalLatch = 0;
++				io.readAddress = 0;
+ 
+ 				regs.status = 0;
+ 				regs.ctrl[0] = 0;
+@@ -249,6 +249,7 @@
+ 			scanline_sleep = 0;
+ 
+ 			io.address = 0;
++			io.readAddress &= 0xFF; // An unacknowledged reset keeps the low latch.
+ 			io.pattern = 0;
+ 			io.line.Unset();
+ 
+@@ -759,7 +760,9 @@
+ 		{
+ 			NST_ASSERT( address <= 0x3FFF );
+ 			io.address = address;
+-			io.octalLatch = address & 0xFF;
++			// Keep the full latched read beside the issued address. A $2007
++			// conflict can replace its low byte without changing the address pins.
++			io.readAddress = address;
+ 
+ 			if (io.line)
+ 				io.line.Toggle( io.address, GetCycles() );
+@@ -791,7 +794,7 @@
+ 
+ 		NST_FORCE_INLINE void Ppu::FetchName()
+ 		{
+-			const uint address = (io.address & 0xFF00) | io.octalLatch;
++			const uint address = io.readAddress;
+ 
+ 			io.busData = nmt.FetchName( address );
+ 			io.pattern = io.busData << 4 | scroll.address >> 12 | (regs.ctrl[0] << 8 & 0x1000);
+@@ -804,7 +807,7 @@
+ 
+ 		NST_FORCE_INLINE void Ppu::FetchAttribute()
+ 		{
+-			const uint address = (io.address & 0xFF00) | io.octalLatch;
++			const uint address = io.readAddress;
+ 
+ 			io.busData = nmt.FetchAttribute( address );
+ 			tiles.attribute = io.busData >> ((scroll.address & 0x2) | (scroll.address >> 4 & 0x4));
+@@ -817,13 +820,13 @@
+ 
+ 		NST_FORCE_INLINE uint Ppu::FetchSpPattern()
+ 		{
+-			io.busData = chr.FetchPattern( (io.address & 0xFF00) | io.octalLatch );
++			io.busData = chr.FetchPattern( io.readAddress );
+ 			return io.busData;
+ 		}
+ 
+ 		NST_FORCE_INLINE void Ppu::FetchBgPattern0()
+ 		{
+-			const uint pattern = chr.FetchPattern( (io.address & 0xFF00) | io.octalLatch );
++			const uint pattern = chr.FetchPattern( io.readAddress );
+ 			io.busData = pattern;
+ 
+ 			tiles.pattern[1] = pattern >> 0 & 0x55;
+@@ -832,7 +835,7 @@
+ 
+ 		NST_FORCE_INLINE void Ppu::FetchBgPattern1()
+ 		{
+-			const uint pattern = chr.FetchPattern( (io.address & 0xFF00) | io.octalLatch );
++			const uint pattern = chr.FetchPattern( io.readAddress );
+ 			io.busData = pattern;
+ 
+ 			tiles.fetched = 1;
+@@ -1339,9 +1342,9 @@
+ 				Update( cycles.one * PPU_DATA_READ_DELAY );
+ 
+ 				if (((cycles.hClock + PPU_ALE_PARITY) & 1) == 0)
+-					io.octalLatch = io.busData;
++					io.readAddress = (io.address & 0x3F00) | io.busData;
+ 
+-				const uint bus = (io.address & 0x3F00) | io.octalLatch;
++				const uint bus = io.readAddress;
+ 
+ 				io.buffer = (bus >= 0x2000 ? nmt.FetchName( bus ) : chr.FetchPattern( bus ));
+ 				io.busData = io.buffer;
+@@ -2882,7 +2885,7 @@
+ 						 * Nestopia opened the address and never read it; only something
+ 						 * sampling the bus can tell.
+ 						*/
+-						io.busData = nmt.FetchName( (io.address & 0xFF00) | io.octalLatch );
++						io.busData = nmt.FetchName( io.readAddress );
+ 
+ 						if (hBlankHook)
+ 							hBlankHook.Execute();

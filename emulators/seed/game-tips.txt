@@ -74,9 +74,18 @@ SUPER NINTENDO (RetroArch, Snes9x 2010)
   console too. If the sound crackles, the emulator skips a frame.
 
 
+NINTENDO DS (RetroArch, melonDS DS)
+- DS games run below full speed on this chip: about half speed in most
+  games, a bit faster in Pokémon battles, slower in Mario Kart DS. Games
+  where timing matters little (Pokémon, puzzle and turn-based games) play
+  best.
+- If you install DraStic yourself, it is used first: it is much faster.
+- The right stick moves the stylus and R2 touches the screen. L2 + X swaps
+  stacked and side-by-side screens, hold L2 + B to blow into the
+  microphone, L2 + Y closes the lid.
+
+
 NOT SUPPORTED
-- Nintendo DS: the fast DS emulator (DraStic) is closed and can't come with
-  the console. Others are too slow on this chip.
 - Sega Saturn: not included. A few 2D games would run, most 3D games don't.
 - PlayStation 2, GameCube, Wii: far too heavy.
 
@@ -172,9 +181,18 @@ SUPER NINTENDO (RetroArch, Snes9x 2010)
   imagen.
 
 
+NINTENDO DS (RetroArch, melonDS DS)
+- Los juegos de DS van más lentos de lo normal en este chip: a la mitad de
+  velocidad en la mayoría, algo más rápido en los combates de Pokémon y más
+  lento en Mario Kart DS. Los juegos donde el ritmo importa poco (Pokémon,
+  puzles, juegos por turnos) son los que mejor se juegan.
+- Si instalas DraStic por tu cuenta, se usa primero: es mucho más rápido.
+- El stick derecho mueve el lápiz y R2 toca la pantalla. L2 + X cambia
+  entre pantallas una encima de otra y lado a lado, mantén L2 + B para
+  soplar al micrófono, L2 + Y cierra la tapa.
+
+
 NO COMPATIBLES
-- Nintendo DS: el emulador rápido de DS (DraStic) es cerrado y no puede
-  venir con la consola. Los demás son demasiado lentos para este chip.
 - Sega Saturn: no incluido. Algunos juegos 2D irían, la mayoría de los 3D
   no.
 - PlayStation 2, GameCube, Wii: muchísimo más pesados de lo que la consola
@@ -266,9 +284,19 @@ SUPER NINTENDO (RetroArch, Snes9x 2010)
   console original. Se o som chiar, o emulador pula um quadro.
 
 
+NINTENDO DS (RetroArch, melonDS DS)
+- Os jogos de DS rodam abaixo da velocidade normal neste chip: mais ou
+  menos na metade na maioria, um pouco mais rápido nas batalhas de Pokémon
+  e mais lento em Mario Kart DS. Jogos em que o ritmo importa pouco
+  (Pokémon, quebra-cabeças, jogos por turnos) são os que rodam melhor.
+- Se você instalar o DraStic por conta própria, ele é usado primeiro: é
+  bem mais rápido.
+- O analógico direito move a caneta e R2 toca a tela. L2 + X alterna entre
+  telas empilhadas e lado a lado, segure L2 + B para soprar no microfone,
+  L2 + Y fecha a tampa.
+
+
 NÃO SUPORTADOS
-- Nintendo DS: o emulador rápido de DS (DraStic) é fechado e não pode vir
-  com o console. Os outros são lentos demais neste chip.
 - Sega Saturn: não incluído. Alguns jogos 2D rodariam, a maioria dos 3D
   não.
 - PlayStation 2, GameCube, Wii: pesados demais, de longe.

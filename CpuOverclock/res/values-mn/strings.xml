@@ -108,4 +108,8 @@ zenmode-adri-ийн R36 Tuner Next дээр суурилсан.</string>
     <string name="perf_cat_limits">Хурдны хязгаар</string>
     <string name="perf_status">Одоо: CPU %1$s хүртэл · %2$d°C</string>
     <string name="perf_status_no_temp">Одоо: CPU %1$s хүртэл</string>
+    <string name="keep_question">Энэ хурдыг асах бүрд хэрэглэх үү, эсвэл консол дахин асах хүртэл л үү? Асах бүрд хэрэглэвэл, дуусаагүй нэг асаалт түүнийг дахин унтраана.</string>
+    <string name="keep_every_boot">Асах бүрд</string>
+    <string name="keep_until_restart">Дахин асах хүртэл</string>
+    <string name="keep_dropped">Асах бүрийн хурдыг унтраалаа: консол энэ хурдаар ассаны дараахан дахин аслаа.</string>
 </resources>

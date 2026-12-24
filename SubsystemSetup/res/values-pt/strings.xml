@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subsystem_title">andr36oid Subsystem for Linux</string>
-    <string name="subsystem_summary">Configurar e abrir dArkOSen, EmulationStation e PortMaster</string>
+    <string name="subsystem_summary">Configurar e abrir o Linux, o EmulationStation e o PortMaster</string>
     <string name="subsystem_about_title">Como funciona</string>
-    <string name="subsystem_about">Isto executa o dArkOSen e, possivelmente, outro firmware personalizado num ambiente separado e isolado, um pouco como o Docker. Os serviços Android em segundo plano que mais recursos consomem são parados primeiro, pelo que todas as aplicações Android abertas são fechadas enquanto isto estiver a funcionar. A velocidade deverá ser próxima da obtida ao executar o firmware personalizado por si só, mas é utilizado o kernel do andr36oid, pelo que algumas coisas poderão não funcionar exatamente como esperado. A sua partição EASYROMS, ou a partição de dados caso tenha optado por não criar a partição EASYROMS, é montada no firmware personalizado como /roms.</string>
+    <string name="subsystem_about">Isto executa um sistema de jogos Linux num ambiente separado e isolado, um pouco como o Docker. Com a passagem total, o sistema de jogos assume a consola inteira: os serviços pesados do Android em segundo plano são parados primeiro, por isso todas as aplicações Android abertas são fechadas enquanto ele corre. A velocidade deve ser próxima da de correr o sistema no seu próprio hardware, mas usa o kernel do andr36oid, por isso algumas coisas podem não se comportar exatamente como esperado. A sua partição EASYROMS, ou a partição de dados se escolheu não criar a EASYROMS, fica montada dentro do sistema Linux como /roms.</string>
     <string name="subsystem_status">Estado</string>
     <string name="subsystem_checking">A verificar</string>
-    <string name="subsystem_installed">Imagem dArkOSen encontrada</string>
-    <string name="subsystem_missing">Ainda não existe uma imagem dArkOSen. Consulte os passos de configuração abaixo.</string>
+    <string name="subsystem_installed">Imagem Linux encontrada. Pronta a arrancar.</string>
+    <string name="subsystem_missing">Ainda não há nenhuma imagem Linux. Copie uma imagem de sistema de jogos para o seu cartão de jogos, ou escolha uma imagem no modo Avançado.</string>
     <string name="subsystem_setup">Passos de configuração</string>
     <string name="subsystem_step_image">1. Copiar a imagem</string>
-    <string name="subsystem_step_image_summary">Abra a unidade EASYROMS (jogos) no seu cartão de jogos. Crie uma pasta com o nome subsystem/darkosen/ e coloque lá o ficheiro .img do dArkOSen. Se a imagem estiver comprimida, extraia-a primeiro.</string>
+    <string name="subsystem_step_image_summary">Abra a unidade EASYROMS (jogos) no seu cartão de jogos. Crie uma pasta com o nome subsystem/darkosen/ e coloque lá o ficheiro .img do sistema de jogos. Se a imagem estiver comprimida, extraia-a primeiro.</string>
     <string name="subsystem_step_ports">2. Adicionar ports e jogar</string>
     <string name="subsystem_step_ports_summary">Coloque os ports na pasta ports/ do mesmo cartão. Abra o EmulationStation ou o PortMaster abaixo. Saia do subsistema para regressar ao Android.</string>
     <string name="subsystem_open_es">Abrir EmulationStation</string>
-    <string name="subsystem_open_es_summary">Navegar pelos ports e jogar no dArkOSen</string>
+    <string name="subsystem_open_es_summary">Navegar pelos ports Linux e jogar</string>
     <string name="subsystem_open_pm">Abrir PortMaster</string>
-    <string name="subsystem_open_pm_summary">Gerir ports no dArkOSen</string>
-    <string name="subsystem_launch_disabled">Instale primeiro a imagem dArkOSen. Consulte os passos de configuração acima.</string>
-    <string name="subsystem_launch_checking">A aguardar pela verificação da imagem. Consulte os passos de configuração acima.</string>
-    <string name="subsystem_launch_failed">Não foi possível solicitar o arranque do subsistema. Tente novamente.</string>
-    <string name="subsystem_scan_failed">Não foi possível solicitar a verificação da imagem. Feche esta página e tente novamente.</string>
+    <string name="subsystem_open_pm_summary">Instalar e gerir ports Linux</string>
+    <string name="subsystem_launch_disabled">Configure primeiro uma imagem Linux antes de arrancar. Veja os passos de configuração acima.</string>
+    <string name="subsystem_launch_checking">A aguardar a verificação da imagem Linux. Veja os passos de configuração acima.</string>
+    <string name="subsystem_launch_failed">Não foi possível pedir o arranque do subsistema. Tente novamente.</string>
+    <string name="subsystem_scan_failed">Não foi possível pedir a verificação da imagem. Feche esta página e tente novamente.</string>
     <string name="subsystem_get_image">Obter a imagem</string>
-    <string name="subsystem_download_offline">Offline. Num computador, copie o ficheiro .img do dArkOSen para subsystem/darkosen/ na unidade EASYROMS (jogos).</string>
+    <string name="subsystem_download_offline">Offline. Num computador, copie o ficheiro .img do sistema de jogos para subsystem/darkosen/ na unidade EASYROMS (jogos).</string>
     <string name="subsystem_download_unavailable">Transferência ainda não disponível</string>
-    <string name="subsystem_download_online">Transfira a imagem dArkOSen para subsystem/darkosen/ no seu cartão de jogos EASYROMS</string>
+    <string name="subsystem_download_online">Transfira a imagem do sistema de jogos para subsystem/darkosen/ no seu armazenamento de jogos (armazenamento interno quando não há partição EASYROMS)</string>
     <string name="subsystem_download_no_card">Monte o cartão de jogos EASYROMS para fazer a transferência. Também pode copiar o ficheiro .img para subsystem/darkosen/ no cartão utilizando um computador.</string>
     <string name="subsystem_download_failed">Não foi possível transferir para o cartão de jogos. Copie o ficheiro .img para subsystem/darkosen/ em EASYROMS utilizando um computador.</string>
-    <string name="subsystem_download_started">Transferência da imagem iniciada. Consulte Downloads para ver o progresso.</string>
-    <string name="subsystem_download_pending">Transferência da imagem em curso. Consulte Downloads para ver o progresso.</string>
-    <string name="subsystem_download_complete">Imagem transferida. A procurar dArkOSen.</string>
+    <string name="subsystem_download_started">Transferência da imagem iniciada. Consulte Transferências para ver o progresso.</string>
+    <string name="subsystem_download_pending">Transferência da imagem em curso. Consulte Transferências para ver o progresso.</string>
+    <string name="subsystem_download_complete">Imagem transferida. A verificar a imagem.</string>
     <string name="subsystem_download_exists">darkosen.img já existe no cartão de jogos. Verifique o ficheiro antes de transferir novamente.</string>
     <string name="subsystem_home">Subsistema Linux</string>
     <string name="subsystem_welcome">Linux na sua consola portátil</string>
@@ -46,7 +46,7 @@
     <string name="subsystem_refresh">Atualizar</string>
     <string name="subsystem_offline_first">Pode concluir a configuração totalmente offline. Copie um ficheiro .img extraído com um computador, insira o cartão e escolha Verificar novamente. A transferência só é disponibilizada quando este dispositivo tem ligação à Internet.</string>
     <string name="subsystem_ready_title">Pronto para Linux</string>
-    <string name="subsystem_ready_body">A sua imagem Linux foi encontrada. Conclua a configuração para escolher o EmulationStation ou o PortMaster.\n\nCom a transferência total, o arranque fecha as aplicações Android e entrega o ecrã ao Linux. Guarde primeiro o seu trabalho no Android. Saia do Linux para regressar ao Android.</string>
+    <string name="subsystem_ready_body">A sua imagem Linux foi encontrada. Conclua a configuração para arrancar o rootfs, ou abra diretamente o EmulationStation ou o PortMaster.\n\nCom a passagem total, abrir fecha as aplicações Android e entrega o ecrã ao Linux. Guarde primeiro o seu trabalho no Android. Saia do Linux para voltar ao Android.</string>
     <string name="subsystem_launch">Arrancar o Linux</string>
     <string name="subsystem_launch_target">Alvo de arranque</string>
     <string name="subsystem_settings">Definições</string>
@@ -57,13 +57,13 @@
     <string name="subsystem_target_pm">PortMaster</string>
     <string name="subsystem_setting_failed">Não foi possível guardar a definição. Tente novamente.</string>
     <string name="subsystem_advanced">Modo avançado</string>
-    <string name="subsystem_advanced_body">Escolha uma imagem rootfs Linux compatível e a forma como partilha a consola com o Android. As outras imagens têm de suportar o kernel do andr36oid e este subsistema.\n\nMantenha o Android em execução para consultar o registo de arranque sem entregar o ecrã ao Linux. Isto é útil para resolver problemas; as aplicações Linux gráficas podem exigir a transferência total.</string>
+    <string name="subsystem_advanced_body">Escolha uma imagem rootfs Linux compatível e a forma como partilha a consola com o Android. As outras imagens têm de suportar o kernel do andr36oid e este subsistema.\n\nMantenha o Android em execução para consultar o registo de arranque sem entregar o ecrã ao Linux. Isto é útil para resolver problemas; as aplicações Linux gráficas podem exigir a passagem total.</string>
     <string name="subsystem_rootfs">Imagem rootfs</string>
     <string name="subsystem_automatic_image">Utilizar deteção automática</string>
     <string name="subsystem_choose_image">Escolher imagem rootfs</string>
     <string name="subsystem_games_card">Cartão de jogos EASYROMS</string>
     <string name="subsystem_display_mode">Ecrã e Android</string>
-    <string name="subsystem_full_handoff">Transferência total (entregar o ecrã)</string>
+    <string name="subsystem_full_handoff">Passagem total (o sistema de jogos assume a consola inteira)</string>
     <string name="subsystem_keep_android">Manter o Android em execução</string>
     <string name="subsystem_handoff_explainer">O Linux assumirá o controlo do ecrã. Os serviços Android em segundo plano serão parados e as suas aplicações Android abertas serão fechadas. Guarde o seu trabalho antes de continuar. Saia do Linux para regressar ao Android.</string>
     <string name="subsystem_headless_explainer">O Android permanece no ecrã. Inicie para ver a consola de arranque do Linux em direto. Este modo não entrega o ecrã a aplicações Linux gráficas.</string>
@@ -82,8 +82,8 @@
     <string name="subsystem_picker_folder">Abrir pasta: %1$s</string>
     <string name="subsystem_picker_image">Selecionar imagem: %1$s</string>
     <string name="subsystem_scan_waiting">A aguardar pela verificação da imagem. Insira o cartão e escolha Verificar novamente. Se isto continuar, o serviço do subsistema poderá estar indisponível.</string>
-    <string name="subsystem_download_image">Transferir imagem dArkOSen</string>
-    <string name="subsystem_download_confirm">Transferir uma imagem dArkOSen não comprimida para o seu cartão de jogos EASYROMS? Isto pode utilizar muitos dados e demorar vários minutos. As imagens existentes serão mantidas. A transferência continua se sair desta aplicação; regresse aqui para concluir a verificação.</string>
+    <string name="subsystem_download_image">Transferir uma imagem do sistema de jogos</string>
+    <string name="subsystem_download_confirm">Transferir uma imagem do sistema de jogos não comprimida para o teu cartão de jogos EASYROMS? Pode usar muitos dados e demorar vários minutos. As imagens existentes são mantidas. A transferência continua se saíres desta app; volta aqui para concluir a verificação.</string>
     <string name="subsystem_download_partial">Já existe no cartão de jogos um ficheiro incompleto darkosen.img.download. Verifique-o ou remova-o com um gestor de ficheiros antes de tentar novamente.</string>
     <string name="subsystem_download_progress">A transferir imagem - %1$d%%</string>
     <string name="subsystem_boot_log">Consola de arranque Linux</string>
@@ -100,14 +100,14 @@
     <string name="subsystem_follow_log">Seguir registo</string>
     <string name="subsystem_warning_label">Aviso importante</string>
     <string name="subsystem_warning_before">Antes de continuar</string>
-    <string name="subsystem_update_warning_title">Nunca atualize o dArkOSen a partir do seu interior</string>
-    <string name="subsystem_update_warning_body">O dArkOSen é executado como convidado sobre o andr36oid, e não no seu próprio hardware. O atualizador integrado e os scripts de atualização pressupõem que têm controlo total do dispositivo, pelo que não são seguros neste ambiente. Se os executar a partir do dArkOSen, escreverão nos locais errados e poderão destruir a instalação do dArkOSen ou até corromper o seu sistema Android, deixando a consola sem conseguir arrancar.\n\nNão utilize nenhuma opção de Atualizar, Atualizar a versão ou Atualização online dentro do dArkOSen, do EmulationStation ou do PortMaster.\n\nPara atualizar o dArkOSen em segurança, saia para o Android, desligue o dispositivo e substitua o ficheiro .img do dArkOSen na partição de armazenamento pela nova versão. Esta é a única forma de atualização suportada.</string>
-    <string name="subsystem_update_warning_ack">Compreendo e não atualizarei o dArkOSen a partir do seu interior.</string>
-    <string name="rel_title">Versão do dArkOSen</string>
-    <string name="rel_note">Obter o dArkOSen ou uma versão mais recente por Wi-Fi</string>
-    <string name="rel_get">Transferir o dArkOSen</string>
+    <string name="subsystem_update_warning_title">Nunca atualize um sistema de jogos a partir de dentro dele</string>
+    <string name="subsystem_update_warning_body">O sistema de jogos corre como convidado por cima do andr36oid, e não no seu próprio hardware. O atualizador integrado e os scripts de atualização pressupõem que controlam o dispositivo inteiro, por isso não são seguros aqui. Se os executar a partir do sistema de jogos, escrevem nos sítios errados e podem destruir o sistema de jogos, ou até corromper o seu Android e deixar a consola sem conseguir arrancar.\n\nNão use nenhuma opção de Atualizar, Atualizar a versão ou atualização online dentro do sistema de jogos, do EmulationStation ou do PortMaster.\n\nPara atualizar um sistema de jogos em segurança, saia para o Android, desligue a consola e substitua o seu ficheiro .img na partição de armazenamento pela nova versão. Esta é a única forma de atualização suportada.</string>
+    <string name="subsystem_update_warning_ack">Compreendo, e não vou atualizar um sistema de jogos a partir de dentro dele.</string>
+    <string name="rel_title">Versão do sistema de jogos</string>
+    <string name="rel_note">Obter o sistema de jogos ou uma versão mais recente por Wi-Fi</string>
+    <string name="rel_get">Transferir o sistema de jogos</string>
     <string name="rel_get_note">Não é necessária uma imagem: a consola obtém-na por Wi-Fi</string>
-    <string name="rel_none">O dArkOSen não está instalado</string>
+    <string name="rel_none">O sistema de jogos não está instalado</string>
     <string name="rel_installed">Instalado: %1$s</string>
     <string name="rel_own">Instalado: imagem própria</string>
     <string name="rel_name_revision">%1$s (revisão %2$d)</string>
@@ -126,16 +126,16 @@
     <string name="rel_install">Instalar</string>
     <string name="rel_update">Atualizar</string>
     <string name="rel_install_note">Os seus jogos e gravações são mantidos</string>
-    <string name="rel_keep">A atualização substitui apenas o dArkOSen. Os jogos, gravações e definições do cartão de jogos permanecem.</string>
-    <string name="rel_confirm_title">Instalar o dArkOSen %1$s?</string>
+    <string name="rel_keep">A atualização substitui apenas o sistema de jogos. Os jogos, gravações e definições do cartão de jogos mantêm-se.</string>
+    <string name="rel_confirm_title">Instalar a versão %1$s?</string>
     <string name="rel_confirm">A transferência tem %1$s. Durante o processo, o cartão de jogos precisa de %2$s livres.
 
 %3$s
 
 Isto demora algum tempo. Mantenha a consola ligada e perto do Wi-Fi.</string>
-    <string name="rel_to_partition">O dArkOSen é escrito na sua própria parte do cartão do sistema.</string>
-    <string name="rel_to_card">O dArkOSen é guardado como ficheiro no cartão de jogos.</string>
-    <string name="rel_working">A instalar o dArkOSen %1$s</string>
+    <string name="rel_to_partition">O sistema de jogos é escrito na sua própria parte do cartão do sistema.</string>
+    <string name="rel_to_card">O sistema de jogos é guardado como ficheiro no cartão de jogos.</string>
+    <string name="rel_working">A instalar a versão %1$s</string>
     <string name="rel_step_download">A transferir</string>
     <string name="rel_step_check">A verificar e a descomprimir</string>
     <string name="rel_step_write">A escrever</string>
@@ -147,8 +147,8 @@ Isto demora algum tempo. Mantenha a consola ligada e perto do Wi-Fi.</string>
     <string name="rel_continue">Continuar</string>
     <string name="rel_cancel_confirm">Parar a instalação? O que já foi transferido será mantido para a próxima tentativa.</string>
     <string name="rel_done">Concluído</string>
-    <string name="rel_result_ok">O dArkOSen %1$s está instalado</string>
-    <string name="rel_result_failed">O dArkOSen %1$s não foi instalado</string>
+    <string name="rel_result_ok">A versão %1$s está instalada</string>
+    <string name="rel_result_failed">A versão %1$s não foi instalada</string>
     <string name="rel_ok">Está tudo pronto para jogar.</string>
     <string name="rel_ok_card">Está tudo pronto para jogar. Esta versão não coube na sua parte do cartão do sistema, por isso está guardada como ficheiro no cartão de jogos.</string>
     <string name="rel_e_battery">A bateria está abaixo de 30%. Ligue o carregador e tente novamente.</string>
@@ -156,12 +156,14 @@ Isto demora algum tempo. Mantenha a consola ligada e perto do Wi-Fi.</string>
     <string name="rel_e_space">Não há espaço livre suficiente no cartão de jogos.</string>
     <string name="rel_e_card">O cartão de jogos está em falta ou não permite escrita.</string>
     <string name="rel_e_system">Esta versão precisa de um andr36oid mais recente. Atualize primeiro o sistema.</string>
-    <string name="rel_e_busy">O dArkOSen está a ser usado ou há outra tarefa em execução. Tente novamente quando terminar.</string>
+    <string name="rel_e_busy">O sistema de jogos está em uso ou outra tarefa está em execução. Tenta outra vez quando terminar.</string>
     <string name="rel_e_stopped">A instalação foi parada. A versão anterior continua disponível.</string>
+    <string name="rel_e_first_stopped">A instalação foi parada.</string>
+    <string name="rel_e_first_setup">Não foi possível concluir a instalação. Consulte o registo para mais detalhes.</string>
     <string name="rel_e_power">Não foi possível manter a consola ativa, por isso nada foi alterado.</string>
     <string name="rel_e_exists">Já existe um ficheiro com o mesmo nome no cartão de jogos. Mova-o ou mude-lhe o nome e tente novamente.</string>
     <string name="rel_e_setup">A nova versão não arrancou corretamente. A versão anterior foi reposta.</string>
-    <string name="rel_e_partition">Não é possível usar a parte do dArkOSen no cartão do sistema. A nova versão fica como ficheiro no cartão de jogos.</string>
+    <string name="rel_e_partition">A parte do sistema de jogos no cartão do sistema não pode ser usada. A nova versão fica como ficheiro no cartão de jogos.</string>
     <string name="rel_e_other">Ocorreu um problema. O registo contém os detalhes.</string>
     <string name="ss_prestage_title">Manter o subsistema pronto</string>
     <string name="ss_prestage_summary">Inicia jogos e ports mais depressa. Usa alguma memória do Android quando não está a jogar.</string>
@@ -279,5 +281,6 @@ Isto demora algum tempo. Mantenha a consola ligada e perto do Wi-Fi.</string>
     <string name="ct_release_replace_title">Substituir %1$s por %2$s?</string>
     <string name="ct_release_replace_text">%1$s e as suas definições próprias são removidas quando %2$s estiver transferido e verificado. Os seus jogos, gravações e ficheiros BIOS no cartão de jogos mantêm-se.</string>
   <string name="asl_daijishou_cores">Permitir que o launcher inicie jogos no sistema de jogo (Jogar no dArkOS)</string>
-  <string name="asl_daijishou_disabled">Iniciar jogos no sistema de jogo está desligado. Ativa-o no separador andr36oid: abre dArkOS, carrega em B e depois Settings. Ou escolhe outra aplicação.</string>
+  <string name="asl_daijishou_disabled">Iniciar jogos no sistema de jogo está desligado. Ativa-o no separador andr36oid: abre dArkOS, carrega em B e depois Configurações. Ou escolhe outra aplicação.</string>
+    <string name="ct_import_card_image">Isto é uma imagem completa de cartão de sistema de jogos, não um sistema de ficheiros raiz para um contentor em segundo plano. Para jogar, copie-a para o cartão de jogos na pasta subsystem/darkosen e depois escolha Procurar de novo.</string>
 </resources>

@@ -6,4 +6,11 @@
     <string name="setup_apps_next">Суулгах</string>
     <string name="setup_apps_space">Эдгээр апп SD картанд түр 2 GB эзэлнэ. Суулгасны дараа дараагийн асаалтаар зайг Android-д буцааж өгч, сонгоогүй аппыг картаас арилгана. Хэрэгтэй бүхнээ одоо сонгоорой.</string>
     <string name="setup_apps_by">бүтээсэн: %1$s</string>
+    <string name="setup_apps_get_body">Тохирох andr36oid аппуудын ZIP файлыг EASYROMS-ын үндсэн хавтас эсвэл Download руу хуулна уу. Эсвэл Wi-Fi-д холбогдож татна уу. Суулгах аппаа сонгож болно. Үүнийг алгасвал дараа нь «Тохиргоо &gt; Хурдан эхлэх заавар»-ыг нээж Y дарна уу.</string>
+    <string name="setup_apps_get">Аппуудыг авах (%1$s)</string>
+    <string name="setup_apps_skip">Алгасах</string>
+    <string name="setup_apps_getting">Аппуудыг авч, шалгаж байна. Дараа эргэж ирж болно.</string>
+    <string name="setup_apps_get_failed">Аппуудыг авч чадсангүй. ZIP файл эсвэл Wi-Fi-аа шалгаад дахин оролдоно уу. Таталт үргэлжилнэ.</string>
+    <string name="setup_apps_not_started">Эхлүүлж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="guide_get_apps">Y - Аппуудыг авах</string>
 </resources>

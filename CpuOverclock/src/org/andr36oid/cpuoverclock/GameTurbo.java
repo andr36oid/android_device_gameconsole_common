@@ -23,10 +23,22 @@ final class GameTurbo {
     static final int NOT_HANDLED = -1, OK = 1, FAILED = 0;
     private static final String PREFS = "game_turbo_session";
     private static final String AFFINITY_PROP = "sys.andr36oid.gameaffinity.package";
+    /** The lowest CPU clock held while a game runs, read by the power HAL (common/power/Power.cpp). */
+    private static final String FLOOR_PROP = "sys.andr36oid.cpu_floor";
+    /** The CPU minimum the power HAL saved when its running boost began, empty when none runs. */
+    private static final String BOOST_MIN_PROP = "sys.andr36oid.boost_min";
     private GameTurbo() { }
 
     static boolean enabled(Context c) {
-        return Settings.Global.getInt(c.getContentResolver(), ENABLED, 1) != 0;
+        return level(c) != 0;
+    }
+
+    /**
+     * The clock part of Game mode (owner 2026-12-19, GameComfort writes it): 0 none (Off, Quiet), 1 Steady (stock held as
+     * a floor, a chosen overclock may rise above it), 2 Max (Steady with GPU and memory held at their top).
+     */
+    static int level(Context c) {
+        return Settings.Global.getInt(c.getContentResolver(), ENABLED, 1);
     }
 
     static synchronized void foreground(Context c, String pkg) {
@@ -36,10 +48,13 @@ final class GameTurbo {
         String before = p.getString("pkg", "");
         String requested = pkg == null ? "" : pkg;
         SharedPreferences.Editor edit = p.edit().putString("pkg", requested);
-        int enabled = enabled(c) ? 1 : 0;
-        if (!before.equals(requested) || p.getInt("enabled", -1) != enabled) edit.remove("veto");
+        int enabled = level(c);
+        boolean changed = p.getInt("enabled", -1) != enabled;
+        if (!before.equals(requested) || changed) edit.remove("veto");
         edit.putInt("enabled", enabled);
         if (!edit.commit()) return;
+        // Steady and Max hold different clocks: a running hold ends and starts again with the new level
+        if (changed && p.getBoolean("active", false)) session(c, boot()).stop();
         // Nothing to bring back after a restart: all of this belongs to the running one. A
         // receiver switched on here at every game start, and off again at the next boot, made
         // Android load the permission controller both times (its roles follow such changes).
@@ -50,6 +65,16 @@ final class GameTurbo {
         }
         affinity(c, requested);
         PerformanceProfiles.updateTile(c);
+    }
+
+    /** Puts a held clock back when something wrote over it (the launch boost ending); nothing while Turbo holds none. */
+    static synchronized void settle(Context c) {
+        if (prefs(c).getBoolean("active", false)) intercept(c);
+    }
+
+    static synchronized boolean restorePending(Context c) {
+        SharedPreferences p = prefs(c);
+        return p.getBoolean("active", false) && p.getString("pkg", "").isEmpty();
     }
 
     /** True while Turbo holds the clocks for this game, or when it has nothing to do for it. */
@@ -124,6 +149,23 @@ final class GameTurbo {
             public void write(String path, String value) throws IOException {
                 Files.write(Paths.get(path), value.getBytes(StandardCharsets.UTF_8));
             }
+            public long minBeforeBoost() {
+                try { return SystemProperties.getLong(BOOST_MIN_PROP, -1); } catch (RuntimeException e) { return -1; }
+            }
+            public long profileMax(int device) throws IOException {
+                int max = PerformanceProfiles.inEffect(c).gameClockMaximum(device);
+                if (max <= 0) throw new IOException("Missing profile clock table for " + device);
+                return max;
+            }
+            public boolean usesLowestMinimum(int device) {
+                return PerformanceProfiles.inEffect(c).get() != PerformanceProfiles.PERFORMANCE
+                        && (device != 2 || !ProfileCommandReceiver.isMemoryHeld(c));
+            }
+            public void warn(String message) { Log.w("GameTurbo", message); }
+            public void releaseFloor() {
+                // 2026-12-20 Ultra: left set after a game's exit, the HAL put 1296 MHz back at every later boost
+                try { SystemProperties.set(FLOOR_PROP, ""); } catch (RuntimeException e) { Log.w("GameTurbo", "Floor property unavailable", e); }
+            }
         }, new StockClockSession.Journal() {
             public StockClockSession.Snapshot load() {
                 if (!p.getBoolean("active", false)) return null;
@@ -143,9 +185,14 @@ final class GameTurbo {
                             .putLong("max" + i, snapshot.max[i]).putLong("target" + i, snapshot.target[i])
                             .putString("gov" + i, snapshot.governor[i]);
                 }
-                return e.commit();
+                if (!e.commit()) return false;
+                // The power HAL puts this floor back when its launch boost ends (it boosts to the same top)
+                try {
+                    SystemProperties.set(FLOOR_PROP, snapshot != null ? Long.toString(snapshot.target[0]) : "");
+                } catch (RuntimeException ex) { Log.w("GameTurbo", "Floor property unavailable", ex); }
+                return true;
             }
-        }, boot);
+        }, boot, level(c) >= 2);
     }
     private static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); }
     private static String stamp(Context c) {
@@ -153,7 +200,7 @@ final class GameTurbo {
         return p.getInt("profile", PerformanceProfiles.BALANCED) + ":" + p.getInt("cpu_cap_khz", 0)
                 + ":" + ProfileCommandReceiver.isMemoryHeld(c);
     }
-    private static String boot() {
+    static String boot() {
         try { return new String(Files.readAllBytes(Paths.get("/proc/sys/kernel/random/boot_id")), StandardCharsets.UTF_8).trim(); }
         catch (IOException e) { return "unknown"; }
     }

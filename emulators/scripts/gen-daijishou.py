@@ -126,6 +126,7 @@ CORE_EXTENSIONS = {
     'sameduck': 'bin|duck|zip|7z',
     '81': 'p|tzx|t81|zip|7z',
     'azahar': '3ds|cci|cxi|cia|3dsx|zcci|zcia',
+    'melondsds': 'nds|ids|dsi|zip|7z',
 }
 
 

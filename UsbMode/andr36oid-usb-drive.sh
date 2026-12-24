@@ -357,6 +357,7 @@ validate_functions() {
 lease() {
 	[ "$(prop request)" = start ] && [ "$(cat "$OTG")" = "$expected_role" ] || return 1
 	! charging || return 1
+	if [ "${pc_mode:-0}" = 1 ]; then [ "$(prop target)" = internet ]; return; fi
 	if has_function 262144; then
 		[ "$(prop flipper_tick)" != 0 ] && [ "$(prop flipper_pid)" = "$owner" ] &&
 		[ "$(prop flipper_start)" = "$owner_start" ] || return 1
@@ -1036,6 +1037,7 @@ prepare_state() {
 	chmod 0755 "$STATE"
 	boot_id=$(cat "$BOOT_ID") || return 1
 	if [ "$(cat "$STATE/boot_id" 2>/dev/null)" != "$boot_id" ]; then
+		rm -f "$STATE/pc/owned"
 		# A full restart has fresh configfs and vold; never replay old disk IDs.
 		rm -f "$STATE/owned" "$STATE/restore" "$STATE/rescan" "$STATE/product" "$STATE/os_desc" "$STATE/role" "$STATE/controller" "$STATE/storage" "$STATE"/controller-* "$STATE"/backlight-* "$STATE"/level-backlight-*
 	fi
@@ -1093,10 +1095,132 @@ change_disc() {
 	setprop "$P.change" 'done'
 }
 
+# The PC supplies DHCP. Keep this single-function gadget outside the drive
+# lease: the subsystem needs the storage lock and can stop the Android UI.
+pc_protocol() {
+	case $1 in
+	2048) protocol=ncm ;;
+	32768) protocol=rndis ;;
+	*) return 1 ;;
+	esac
+}
+
+pc_admit() {
+	[ "$(prop request)" = start ] && [ "$(prop target)" = internet ] || return 1
+	pc_protocol "$(prop functions)" || return 1
+	[ "$(getprop sys.usb.configfs)" = 1 ] && ! charging || return 1
+	for marker in owned restore controller storage virtual pc/owned; do
+		[ ! -e "$STATE/$marker" ] || return 1
+	done
+	[ ! -d "$F" ] || return 1
+	expected_role=$(cat "$OTG") || return 1
+	case $expected_role in host|peripheral|otg) ;; *) return 1 ;; esac
+}
+
+pc_configure() {
+	local dir="$G/functions/$protocol.pc"
+	mkfun "$dir" || return 1
+	# Set the name before linking. usb36N matches EthernetTracker and avoids
+	# both tethering downstream names and the usual USB Ethernet dongle names.
+	put "$dir/ifname" 'usb36%d' || return 1
+	put "$dir/dev_addr" 02:36:00:00:01:01 || return 1
+	put "$dir/host_addr" 02:36:00:00:01:02 || return 1
+	if [ "$protocol" = rndis ]; then
+		put "$G/idProduct" 0xd442 || return 1
+		put "$dir/os_desc/interface.rndis/compatible_id" RNDIS || return 1
+		put "$dir/os_desc/interface.rndis/sub_compatible_id" 5162001 || return 1
+		put "$G/os_desc/use" 1 || return 1
+	else
+		put "$G/idProduct" 0xd441 || return 1
+		put "$G/os_desc/use" 0 || return 1
+	fi
+	ln -s "$dir" "$G/configs/b.1/f1"
+}
+
+pc_close() {
+	local dir tries clean=1
+	setprop "$P.pc_iface" ''
+	if [ -e "$STATE/owned" ]; then
+		[ "$(getprop sys.usb.configfs)" = 2 ] && [ "$(prop gated)" = 1 ] || regate_android || return 1
+		unbind_udc && remove_links || return 1
+		for dir in "$G/functions/ncm.pc" "$G/functions/rndis.pc"; do
+			tries=0
+			while [ -d "$dir" ] && ! rmdir "$dir"; do
+				tries=$((tries+1))
+				if [ "$tries" -ge 20 ]; then clean=0; break; fi
+				sleep 0.1
+			done
+		done
+		restore_android "$clean" && [ "$clean" = 1 ] || return 1
+	fi
+	setprop "$P.controller" 0
+}
+
+pc_finish() {
+	status stopping
+	setprop "$P.request" stop
+	step pc_close || result=error
+	status "$result"
+}
+
+pc_run() {
+	local iface
+	step gate_android && step unbind_udc && step remove_links &&
+		step pc_configure && step device_role && step bind_udc || return 1
+	iface=$(cat "$G/functions/$protocol.pc/ifname") || return 1
+	case ${iface#usb36} in ''|*[!0-9]*) return 1 ;; esac
+	[ "$iface" != "${iface#usb36}" ] || return 1
+	setprop "$P.pc_iface" "$iface" || return 1
+	status sharing
+	"$CONTROLLER" --pc-watch &
+	local watcher=$! seen=0 ticks=0
+	while lease && [ "$(getprop sys.usb.configfs)" = 2 ]; do
+		if ! kill -0 "$watcher" 2>/dev/null; then wait "$watcher"; return $?; fi
+		case $(cat /sys/class/android_usb/android0/state) in
+		CONNECTED|CONFIGURED) seen=1; ticks=0 ;;
+		DISCONNECTED) if [ "$seen" = 1 ]; then
+			ticks=$((ticks+1))
+			[ "$ticks" -lt 8 ] || break
+		fi ;;
+		esac
+		sleep 0.25
+	done
+	setprop "$P.request" stop
+	wait "$watcher"
+}
+
+pc_request() {
+	local target=internet pc_mode=1 result=idle protocol expected_role owner
+	status preparing
+	setprop "$P.error" ''
+	owner=$(prop owner)
+	case $owner in ''|*[!0-9]*) owner=0 ;; esac
+	if ! pc_admit || [ ! -r "/proc/$owner/stat" ] || ! mkdir -p "$STATE/pc"; then
+		fail pc_admit || true
+		setprop "$P.request" stop
+		status error
+		return
+	fi
+	local STATE="$STATE/pc"
+	: >"$STATE/session.log"
+	trap 'pc_finish; exit 0' HUP INT TERM
+	if ! setprop "$P.controller" 1 || ! step pc_run; then
+		[ "$(prop request)" = start ] && result=error
+	fi
+	pc_finish
+	trap 'virtual_abort; result=idle; finish_request; setprop "$P.vactive" 0; exit 0' HUP INT TERM
+}
+
+pc_recover() {
+	local STATE="$STATE/pc" result=idle
+	pc_finish
+}
+
 handle_request() {
     error=
     setprop "$P.detail" ''
     setprop "$P.vdetail" ''
+    if [ "$(prop target)" = internet ]; then pc_request; return; fi
     # Do this before taking the shared lock; the broker takes that same lock.
     if [ "$(getprop sys.andr36oid.subsystem.prestaged)" = 1 ]; then
         setprop sys.andr36oid.subsystem.prestage_block usb
@@ -1147,6 +1271,7 @@ handle_request() {
 # starts it again on the next request (see init.rk30board.rc), so an idle
 # console no longer pays for a five-times-a-second getprop loop.
 parked() {
+	[ ! -e "$STATE/pc/owned" ] || return 1
 	[ ! -d "$STATE/virtual" ] && [ ! -e "$STATE/owned" ] && [ ! -e "$STATE/restore" ] &&
 		[ ! -e "$STATE/controller" ] && [ ! -d "$F" ] || return 1
 	case $(prop request) in start|create|repair|delete|rename) return 1 ;; esac
@@ -1167,7 +1292,9 @@ main() {
 	fi
 	setprop "$P.vactive" 0
 	# A helper restart recovers the old session, never its old start request.
-	if [ -e "$STATE/owned" ] || [ -e "$STATE/restore" ] || [ -e "$STATE/controller" ] || [ -d "$F" ]; then
+	if [ -e "$STATE/pc/owned" ]; then
+		pc_recover
+	elif [ -e "$STATE/owned" ] || [ -e "$STATE/restore" ] || [ -e "$STATE/controller" ] || [ -d "$F" ]; then
 		result=idle
 		finish_request
 	else
@@ -1186,6 +1313,11 @@ main() {
 				virtual_recover || true
 				virtual_ticks=0
 			fi
+		fi
+		if [ -e "$STATE/pc/owned" ]; then
+			sleep 2
+			pc_recover
+			continue
 		fi
 		if [ "$(prop scan)" = start ]; then
 			virtual_recover || true

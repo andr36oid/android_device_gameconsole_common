@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subsystem_intro">Exécutez un système Linux sur votre console à côté d’andr36oid. dArkOSen inclut EmulationStation et PortMaster. Copiez vos ports sur la carte de jeux, jouez-y dans le sous-système, puis quittez-le pour revenir à Android.</string>
+    <string name="subsystem_intro">Faites tourner un système Linux sur votre console aux côtés d\'andr36oid. Les systèmes de jeu ont leur propre menu de jeux et PortMaster. Copiez vos ports sur la carte de jeux, jouez-les dans le sous-système, puis quittez pour revenir à Android.</string>
     <string name="subsystem_open_os">Démarrer le rootfs</string>
     <string name="subsystem_open_os_summary">Démarrer le frontend de l’image comme elle démarre normalement</string>
     <string name="subsystem_open_init">Démarrer le rootfs (init natif)</string>
     <string name="subsystem_open_init_summary">Expérimental : démarrer le système propre de l’image. L’affichage peut ne pas être pris en charge.</string>
     <string name="subsystem_home_body">Démarrez le rootfs pour lancer Linux comme d’habitude, ou ouvrez directement EmulationStation ou PortMaster inclus. Ces lancements utilisent l’image détectée automatiquement. Le transfert complet donne l’écran à Linux et ferme vos applications Android. Enregistrez votre travail avant de lancer.\n\nUtilisez les étapes de configuration pour préparer votre carte de jeux, ou le mode avancé pour d’autres images Linux et une console de démarrage en direct. Choisissez ce qui démarre au démarrage dans Paramètres Android &gt; Système &gt; Démarrer le sous-système par défaut.</string>
-    <string name="subsystem_ports_note">dArkOSen inclut déjà PortMaster. Il vous suffit de copier vos ports sur la carte de jeux. Cet assistant vérifie la présence d’une image rootfs, mais pas vos ports.</string>
+    <string name="subsystem_ports_note">Les systèmes de jeu incluent déjà PortMaster. Il vous suffit de copier vos ports sur la carte de jeux. Cet assistant vérifie l\'image rootfs, mais pas vos ports.</string>
     <string name="subsystem_settings_body">Une fois une image Linux trouvée, choisissez ce qui démarre dans Paramètres Android &gt; Système &gt; Démarrer le sous-système par défaut. Choisissez-y EmulationStation ou PortMaster comme cible par défaut. Utilisez ici le mode avancé pour choisir une image ou modifier la façon dont Linux partage la console avec Android.</string>
     <string name="subsystem_boot_summary">Choisissez Android ou Linux au démarrage, ainsi que l’application Linux à ouvrir</string>
     <string name="subsystem_boot_override">Votre console démarrera dans le sous-système Linux. Maintenez START enfoncé pendant la mise sous tension pour démarrer Android à la place.</string>
     <string name="subsystem_boot_android_override">Votre console démarrera dans Android. Maintenez START enfoncé pendant la mise sous tension pour démarrer le sous-système Linux à la place.</string>
     <string name="subsystem_target_os">Démarrer le rootfs</string>
     <string name="subsystem_target_init">Démarrage avec init natif (expérimental)</string>
-    <string name="subsystem_init_warning">Le démarrage avec init natif est expérimental. Il démarre le système propre de l’image au lieu de lancer directement un frontend, comme le firmware démarre sur son propre matériel. Certaines images, dont dArkOSen, peuvent ne pas prendre l’affichage et laisser l’écran noir. Dans ce cas, maintenez le bouton d’alimentation pour forcer un redémarrage. Utilisez un lancement normal, sauf pour tester cette fonction.</string>
+    <string name="subsystem_init_warning">Le démarrage init natif est expérimental. Il démarre le propre démarrage de l\'image au lieu de lancer directement une interface, comme le fait le micrologiciel sur son propre matériel. Certaines images peuvent ne pas prendre l\'écran et laisser un écran noir. Si cela arrive, maintenez le bouton marche/arrêt pour forcer un redémarrage. Utilisez un lancement normal sauf si vous testez cette fonction.</string>
     <string name="subsystem_cleanup_failed">Le nettoyage de Linux a échoué. Une récupération ou un redémarrage est nécessaire ; consultez le journal de session.</string>
     <string name="asl_recover">Réessayer le nettoyage de Linux</string>
     <string name="subsystem_step_portmaster">2. Installer PortMaster</string>
     <string name="subsystem_step_portmaster_summary">Utilisez le script officiel Install.Full.PortMaster.sh pour installer PortMaster dans tools/PortMaster/ sur la même carte. L’installateur complet est recommandé, car il fonctionne hors ligne.</string>
-    <string name="subsystem_image_picker">Image dArkOSen active</string>
+    <string name="subsystem_image_picker">Image de système de jeu active</string>
     <string name="subsystem_image_automatic">Automatique</string>
     <string name="subsystem_image_none">Aucun fichier .img dans subsystem/darkosen/ sur la carte de jeux</string>
     <string name="subsystem_image_missing">L’image sélectionnée est absente. Insérez sa carte ou choisissez une autre image.</string>
@@ -31,7 +31,7 @@
     <string name="subsystem_image_fallback">La copie optimisée est indisponible ou obsolète. Utilisation de l’originale.</string>
     <string name="subsystem_prefer_erofs">Utiliser la copie optimisée si elle est disponible</string>
     <string name="subsystem_prefer_erofs_summary">Désactivez cette option pour exécuter l’image originale sélectionnée.</string>
-    <string name="subsystem_optimize">Optimiser l’image dArkOSen</string>
+    <string name="subsystem_optimize">Optimiser l\'image du système de jeu</string>
     <string name="subsystem_optimize_summary">Créez une copie compressée plus rapide de %1$s. L’originale reste disponible.</string>
     <string name="subsystem_optimize_time">Prévoyez environ 10 à 30 minutes. Laissez la carte de jeux insérée et branchez l’alimentation.</string>
     <string name="subsystem_optimize_preparing">Vérification de l’image sélectionnée et de l’espace libre</string>
@@ -51,7 +51,7 @@
     <string name="subsystem_optimize_exists">Une sortie portant ce nom existe déjà. Sélectionnez-la ou renommez-la, puis réessayez.</string>
     <string name="subsystem_optimize_failed">Impossible de terminer l’optimisation. L’image originale reste disponible.</string>
     <string name="subsystem_optimize_source_changed">L’image originale a changé. Vérifiez-la avant de réessayer.</string>
-    <string name="subsystem_optimize_invalid">Ce fichier n’est pas une image dArkOSen prise en charge.</string>
+    <string name="subsystem_optimize_invalid">Ce fichier n\'est pas une image de système de jeu prise en charge.</string>
     <string name="subsystem_optimize_tool_missing">Les outils d’optimisation sont indisponibles dans cette version du système.</string>
     <string name="subsystem_optimize_mkfs_failed">Impossible de créer l’image compressée. L’originale reste disponible.</string>
     <string name="subsystem_optimize_verify_failed">La vérification de l’image compressée a échoué. L’originale reste disponible.</string>
@@ -62,7 +62,7 @@
     <string name="subsystem_optimize_name_too_long">Le nom de l’image est trop long pour une copie optimisée. Raccourcissez-le et sélectionnez à nouveau l’image.</string>
     <string name="subsystem_launch_no_ack">Le service de lancement n’a pas confirmé la demande. Réessayez.</string>
     <string name="asl_es">EmulationStation</string>
-    <string name="asl_optimize_benefit">L’optimisation réduit dArkOSen et accélère son lancement. L’image est reconditionnée en EROFS compressé, prend beaucoup moins de place sur la carte et lance les jeux et les ports nettement plus vite.</string>
+    <string name="asl_optimize_benefit">L\'optimisation réduit le système de jeu et le fait démarrer plus vite. L\'image est reconditionnée en EROFS compressé : elle prend beaucoup moins de place sur votre carte, et les jeux et ports démarrent nettement plus vite.</string>
     <string name="asl_phase_preparing">Préparation de l’image</string>
     <string name="asl_phase_building">Conversion en EROFS</string>
     <string name="asl_phase_verifying">Vérification de l’image convertie</string>
@@ -71,9 +71,7 @@
     <string name="asl_op_written">%1$s écrits</string>
     <string name="asl_op_detail">%1$s - %2$s s</string>
     <string name="asl_perf_note">Définissez d’abord votre profil de performances et l’overclocking dans Android. Le sous-système conserve les réglages CPU et GPU d’Android et n’en applique pas d’autres ; les jeux utilisent donc les réglages choisis avant l’entrée.</string>
-    <string name="asl_daijishou_cores">Autoriser les cœurs dArkOSen de Daijishou (sélectionner le lecteur alternatif)</string>
-    <string name="asl_daijishou_tools">Afficher les outils dArkOSen dans Daijishou (PortMaster, shaders, outils de thème)</string>
-    <string name="asl_daijishou_disabled">Activez les cœurs dArkOSen de Daijishou dans les paramètres du sous-système, puis sélectionnez RetroArch (dArkOSen). RetroArch Android est le lecteur par défaut.</string>
+    <string name="asl_daijishou_tools">Afficher les outils du système de jeu dans Daijishou (PortMaster, shaders, outils de thème)</string>
     <string name="ss_brand">Sous-système Linux andr36oid</string>
     <string name="ss_checking">Vérification</string>
     <string name="ss_not_setup">Non configuré</string>
@@ -81,7 +79,7 @@
     <string name="ss_play">Jouer</string>
     <string name="ss_play_note">Ouvrir EmulationStation ou RetroArch</string>
     <string name="ss_setup">Configuration</string>
-    <string name="ss_setup_note">Préparer dArkOSen pour son premier lancement</string>
+    <string name="ss_setup_note">Préparer le système de jeu pour son premier démarrage</string>
     <string name="ss_optimize">Optimiser l’image</string>
     <string name="ss_optimize_note">Utiliser moins d’espace et démarrer les jeux plus vite</string>
     <string name="ss_optimized_note">L’image sélectionnée possède une copie optimisée</string>
@@ -92,14 +90,14 @@
     <string name="ss_logs">Journaux et état</string>
     <string name="ss_logs_note">Console de démarrage, vérifications d’image et récupération</string>
     <string name="ss_view_log">Afficher le journal</string>
-    <string name="ss_progress">Démarrage de dArkOSen</string>
+    <string name="ss_progress">Démarrage du système de jeu</string>
     <string name="ss_progress_note">Vous pouvez quitter cet écran et revenir voir la progression.</string>
     <string name="ss_phase_waiting">Attente du service du sous-système</string>
     <string name="ss_phase_scan">Vérification des images</string>
     <string name="ss_phase_select">Changement de l’image active</string>
     <string name="ss_phase_stop">Retour vers Android</string>
     <string name="ss_phase_run">Préparation de la session Linux</string>
-    <string name="ss_running">dArkOSen est en cours d’exécution</string>
+    <string name="ss_running">Le système de jeu fonctionne</string>
     <string name="ss_loading_timeout">La vérification de l’image prend plus de temps que prévu. Nouvelle tentative automatique ; vérifiez la carte ou consultez les journaux.</string>
     <string name="ss_image_summary">%1$s - %2$s</string>
     <string name="ss_image_sizes">Originale %1$s - Optimisée %2$s</string>
@@ -181,7 +179,7 @@
     <string name="ss_extract_saving_description">Finalisation et suppression de l’archive.</string>
     <string name="ss_extract_done">Extraction terminée</string>
     <string name="ss_extract_done_description">L’image de la version est prête. Continuez la configuration pour l’utiliser.</string>
-    <string name="ss_extract_error_archive">Ce fichier n’est pas une archive de version dArkOSen valide.</string>
+    <string name="ss_extract_error_archive">Ce fichier n\'est pas une archive de version de système de jeu valide.</string>
     <string name="ss_extract_error_incomplete">L’archive est incomplète. Certaines parties sont manquantes.</string>
     <string name="ss_extract_error_failed">Échec de l’extraction. L’archive est peut-être endommagée.</string>
     <string name="subsystem_exit_hold">Maintien Select + Start pour quitter le jeu</string>

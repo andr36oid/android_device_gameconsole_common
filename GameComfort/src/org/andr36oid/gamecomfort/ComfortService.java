@@ -34,6 +34,7 @@ public class ComfortService extends Service {
 
     private Banner mBanner;
     private NoteBanner mNoteBanner;
+    private FirstStartNote mFirstStartNote;
     private GameWatcher mGameWatcher;
     private BatteryForecast mBatteryForecast;
     private boolean mWatchingBattery;
@@ -67,6 +68,8 @@ public class ComfortService extends Service {
         mBanner = new Banner(this);
         mNoteBanner = new NoteBanner(this, mBanner);
         mNoteBanner.start();
+        mFirstStartNote = new FirstStartNote(this, mBanner);
+        mFirstStartNote.start();
         mBatteryForecast = new BatteryForecast(this);
         mGameWatcher = new GameWatcher(this, mBatteryForecast);
     }
@@ -120,6 +123,7 @@ public class ComfortService extends Service {
         mGameWatcher.stop();
         mBatteryForecast.stop();
         mNoteBanner.stop();
+        mFirstStartNote.stop();
         mBanner.hide();
         super.onDestroy();
     }

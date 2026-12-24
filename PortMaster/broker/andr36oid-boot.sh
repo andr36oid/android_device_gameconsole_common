@@ -32,7 +32,7 @@ boot_container_label() {
     if label=$(printf '%s\n' "$1" | "$helper" descriptor-label); then printf '%s\n' "$label"; return 0; fi
   fi
   case "$(field "$1" system)" in
-    darkos) name=dArkOS ;; darkosre) name=dArkOSRE ;; darkosen) name=dArkOSen ;;
+    darkos) name=dArkOS ;; darkosre) name=dArkOSRE ;; darkosen) name=dArkOSen ;; davos) name=DavOS ;;
     arkos) name=ArkOS ;; arkos4clone) name=ArkOS4Clone ;; darkos4clone) name=dArkOS4Clone ;;
     mustardos) name=MustardOS ;;
     openwrt) name=OpenWrt ;; debian) name=Debian ;; *) name='the chosen container' ;;
@@ -82,6 +82,17 @@ boot_wait_storage() {
   [ "${A36_DIRECT_BOOT:-0}" != 1 ] || return 0
   local info selected tries=0 id
   selected=${1-$(getprop "$SELECT_PROP")}
+  # Even a prepared LINUX partition cannot supply an Android-only mapping.
+  # No extra delay for the original single-card, default boot.
+  local need=normal
+  if mount_second_sd "$(getprop sys.andr36oid.easyroms.dev)"; then need=sd2; fi
+  if [ "$need" = sd2 ] || [ -e "$CONTROL/mounts-v1.json" ]; then
+    while [ "$tries" -lt 30 ]; do
+      if [ "$(getprop sys.andr36oid.easyroms.ready)" = 1 ] &&
+         "$DIRECT_HELPER" mounts ready "$need" "$tries" 2>/dev/null; then break; fi
+      sleep 1; tries=$((tries+1))
+    done
+  fi
   # LINUX on the boot card is independent of vold mounting a games card.
   # Geometry alone does not prove that the reserved partition holds a system.
   if command -v prepared_probe >/dev/null && prepared_probe cached &&

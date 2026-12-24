@@ -142,6 +142,10 @@
     <string name="kt_input_nearest_step">Entrada do carregador: passo mais próximo</string>
     <string name="kt_input_nearest_step_what">O chip de energia só aceita alguns limites de corrente de entrada (450, 850 ou 1500 mA e mais). Normalmente a consola escolhe o passo abaixo do que pede, por isso 800 mA passa a 450 mA. Com \"Ativado\", escolhe o passo mais próximo, por isso 800 mA passa a 850 mA. Entra em vigor da próxima vez que um carregador for ligado.</string>
     <string name="kt_input_nearest_step_why">Experimente se a consola carregar muito devagar ou nada com um bom carregador. \"Desativado\" é como a consola sempre carregou.</string>
+    <string name="kt_battery_stay_on" formatted="false">Continuar a 0%</string>
+    <string name="kt_battery_stay_on_what" formatted="false">O Android deixa de desligar a consola quando a bateria mostra 0%.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">É melhor deixar isto desativado. A consola funciona até ficar sem energia e depois desliga-se de repente: perde-se o que não estiver guardado, os jogos e os dados guardados no cartão SD podem ficar danificados, e descarregar tanto a bateria desgasta-a para sempre. Só faz sentido se a sua consola mostrar 0% muito antes de a bateria estar mesmo vazia.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Tem a certeza? A 0% a consola pode desligar-se a qualquer momento, sem aviso e sem guardar. Isso pode danificar os ficheiros do cartão SD, incluindo jogos e dados guardados, e desgasta a bateria. Se usar isto, guarde muitas vezes e carregue a consola o mais depressa possível.</string>
     <string name="kt_sleep_console">Registo do kernel durante a suspensão</string>
     <string name="kt_sleep_console_y">Em pausa durante o sono</string>
     <string name="kt_sleep_console_n">Continua a funcionar</string>
@@ -182,6 +186,9 @@
     <string name="kt_boot_boost">Velocidade máxima durante o arranque</string>
     <string name="kt_boot_boost_what">Faz o processador funcionar à velocidade máxima até o Android terminar o arranque.</string>
     <string name="kt_boot_boost_why">A consola arranca mais depressa. Desative se ficar demasiado quente ou reiniciar durante o arranque.</string>
+    <string name="kt_boot_anim_half">Animação de arranque a 30 imagens</string>
+    <string name="kt_boot_anim_half_what">Mostra metade das imagens da animação de arranque, à mesma velocidade. Também se aplica ao regressar de um sistema de jogos.</string>
+    <string name="kt_boot_anim_half_why">A consola arranca um pouco mais depressa, porque o processador tem menos trabalho. O movimento parece menos fluido. As animações que já são mais lentas não mudam.</string>
     <string name="kt_perf_metrics_off">Desativar as métricas de desempenho</string>
     <string name="kt_perf_metrics_off_what">Desliga a sobreposição de desempenho e os gráficos do menu de energia, e deixa de ler em segundo plano os números por trás deles (taxa de imagens, CPU, temperatura, bateria, memória e cartão SD).</string>
     <string name="kt_perf_metrics_off_why">Poupa o pouco tempo de processador que as leituras gastam, útil para espremer as últimas imagens num jogo pesado. Sem isto não há números para ver o que o jogo está a fazer.</string>
@@ -199,10 +206,10 @@
     <string name="kt_zram_100" formatted="false">100% da RAM</string>
     <string name="kt_zram_algorithm">Empacotamento da memória comprimida</string>
     <string name="kt_zram_algorithm_what">Como a memória comprimida empacota o que guarda.</string>
-    <string name="kt_zram_algorithm_why">LZ4 é o mais rápido e a escolha habitual. LZO empacota um pouco mais apertado. Deflate cabe mais aplicações, mas custa tempo de processador em cada troca de aplicação.</string>
+    <string name="kt_zram_algorithm_why">LZ4 é o mais rápido e a escolha habitual. LZO empacota um pouco mais apertado. Zstd cabe mais aplicações, mas custa tempo de processador em cada troca de aplicação.</string>
     <string name="kt_zram_lz4">LZ4 (mais rápido)</string>
     <string name="kt_zram_lzo">LZO (mais compacto)</string>
-    <string name="kt_zram_deflate">Deflate (o mais compacto)</string>
+    <string name="kt_zram_zstd">Zstd (o mais compacto)</string>
 
     <string name="kt_cache_pressure">Limpeza da cache de ficheiros</string>
     <string name="kt_cache_pressure_what">Com que rapidez o kernel esquece quais ficheiros e pastas viu recentemente.</string>
@@ -326,6 +333,10 @@
     <string name="kt_cma_size_what">Quanta memória é reservada no arranque para o ecrã, os gráficos e a descodificação de vídeo (CMA). O resto fica para as aplicações.</string>
     <string name="kt_cma_size_why">Menos dá mais espaço aos jogos e aplicações, o que ajuda em consolas de 1 GB e 512 MB. Se for pouco demais, os vídeos ou alguns emuladores não arrancam. Se isso acontecer, volte à predefinição.</string>
 
+    <string name="kt_kmalloc_small">Memória compacta do kernel</string>
+    <string name="kt_kmalloc_small_what">Dá aos dados pequenos do kernel 64 bytes em vez de 128. Isto liberta cerca de 4 MB para jogos e aplicações.</string>
+    <string name="kt_kmalloc_small_why">Deixe ativado, a não ser que o Wi-Fi, o cartão SD ou um dispositivo USB comece a falhar. Ao desativar, exclui esta causa e a memória é usada como antes.</string>
+
     <string name="kt_cpu_idle">Desligar núcleos inativos</string>
     <string name="kt_cpu_idle_what">Deixa os núcleos inativos entrar num estado de poupança de energia mais profundo. Desativado mantém-nos no mais leve.</string>
     <string name="kt_cpu_idle_why">Se a consola congelar ao acaso ou em suspensão, desativar isto exclui os estados de inatividade. Gasta alguma bateria.</string>
@@ -426,4 +437,11 @@
     <string name="kt_spk_amp_what">Qual o amplificador que alimenta o altifalante: o que está dentro do chip de som ou um separado na placa.</string>
     <string name="kt_spk_amp_why">As placas clone que parecem iguais diferem aqui. Se os auscultadores funcionarem mas o altifalante ficar mudo, e nenhuma das duas definições de auscultadores acima ajudar, experimente o outro amplificador. Tem efeito a partir do próximo som.</string>
     <string name="kt_axis_flipped">Invertido</string>
+    <string name="kt_stick_xyswap">Trocar X e Y</string>
+    <string name="kt_stick_xyswap_both">Os dois manípulos</string>
+    <string name="kt_stick_xyswap_what">Troca esquerda/direita e cima/baixo no manípulo escolhido.</string>
+    <string name="kt_stick_xyswap_why">Usa isto se empurrar o manípulo para a direita te mover para cima ou para baixo. Escolhe o manípulo físico mesmo que tenhas trocado os dois. Confirma o resultado no Teste de comando.</string>
+    <string name="kt_spk_keep_on">Manter o amplificador do altifalante ligado</string>
+    <string name="kt_spk_keep_on_what">Deixa o amplificador a funcionar entre sons, em vez de o desligar depois de alguns segundos de silêncio.</string>
+    <string name="kt_spk_keep_on_why">Alguns amplificadores acordam tão devagar que se perde o primeiro estalido depois de um silêncio. Com isto ligado, esse primeiro som toca, mas fica um chiado baixo enquanto a consola estiver acordada, e gasta um pouco mais de bateria. Desliga-se enquanto a consola dorme, por isso o primeiro som depois de uma suspensão ou de um reinício ainda pode perder-se. Os auscultadores funcionam como antes.</string>
 </resources>

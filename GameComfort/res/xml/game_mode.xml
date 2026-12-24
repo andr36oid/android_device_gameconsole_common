@@ -14,21 +14,13 @@
         android:summary="@string/game_mode_automatic_summary"
         android:title="@string/game_mode_automatic" />
 
-    <!-- Removed when the performance profiles aren't installed -->
+    <!-- Not saved here: GameMode.level, set in code. Removed when the performance profiles aren't installed -->
     <ListPreference
-        android:key="game_mode_profile"
-        android:defaultValue="-1"
-        android:entries="@array/game_mode_profile_entries"
-        android:entryValues="@array/game_mode_profile_values"
-        android:summary="%s"
-        android:title="@string/game_mode_profile" />
-
-    <!-- Removed with the profile list, the performance profiles app does the work -->
-    <SwitchPreference
-        android:key="game_mode_steady_memory"
-        android:defaultValue="true"
-        android:summary="@string/game_mode_steady_memory_summary"
-        android:title="@string/game_mode_steady_memory" />
+        android:key="game_mode_level"
+        android:persistent="false"
+        android:entries="@array/game_mode_level_entries"
+        android:entryValues="@array/game_mode_level_values"
+        android:title="@string/game_mode_level" />
 
     <!-- Not saved here: Settings.Global andr36oid_wifi_off_in_games, read by GameWatcher -->
     <SwitchPreference

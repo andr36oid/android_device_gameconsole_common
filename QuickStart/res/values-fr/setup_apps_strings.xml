@@ -7,4 +7,11 @@
     <string name="setup_apps_next">Installer</string>
     <string name="setup_apps_space">Ces applis occupent temporairement 2 Go sur votre carte SD. Après leur installation, le prochain démarrage rend cet espace à Android et supprime de la carte les applis non sélectionnées. Choisissez donc maintenant toutes celles que vous souhaitez installer.</string>
     <string name="setup_apps_by">par %1$s</string>
+    <string name="setup_apps_get_body">Copiez à la racine d’EASYROMS ou dans Download le ZIP des applis qui correspond à votre version d’andr36oid. Ou connectez-vous au Wi-Fi pour le télécharger. Vous pouvez choisir les applis à installer. Si vous ignorez cette étape, ouvrez plus tard Paramètres &gt; Guide de démarrage rapide et appuyez sur Y.</string>
+    <string name="setup_apps_get">Obtenir les applis (%1$s)</string>
+    <string name="setup_apps_skip">Ignorer</string>
+    <string name="setup_apps_getting">Récupération et vérification des applis. Vous pouvez revenir plus tard.</string>
+    <string name="setup_apps_get_failed">Impossible de récupérer les applis. Vérifiez le ZIP ou le Wi-Fi, puis réessayez. Le téléchargement reprendra.</string>
+    <string name="setup_apps_not_started">Impossible de démarrer. Réessayez.</string>
+    <string name="guide_get_apps">Y - Obtenir les applis</string>
 </resources>

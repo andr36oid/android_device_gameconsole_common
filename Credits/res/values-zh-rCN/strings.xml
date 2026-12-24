@@ -14,7 +14,7 @@
     <string name="credits_on_youtube">YouTube 频道</string>
 
     <string name="credits_based_on">基于以下人员的前期工作</string>
-    <string name="credits_djparentx">来自 dArkOSen 的 Linux 5.10 内核</string>
+    <string name="credits_djparentx">来自 DavOS 的 Linux 5.10 内核，以及 DavPSP</string>
     <string name="credits_lineageos">自由开源的 Android ROM</string>
     <string name="credits_android">由 Google 开发</string>
     <string name="credits_bfi">插入黑帧，作者 PakoVM</string>
@@ -23,8 +23,7 @@
     <string name="credits_yabasanshiro">Saturn 模拟器，作者 pirry 和 devMiyax</string>
     <string name="credits_azahar">3DS 模拟器，作者 Azahar 团队，Citra 的延续</string>
     <string name="credits_pocketnative">将 3DS 游戏重新编译后在主机上原生运行，作者 whovian64</string>
-    <string name="credits_deadstation">基于 PPSSPP 的 PSP 模拟器，作者 tyrannotorus</string>
-    <string name="credits_deadcast">基于 Flycast 的 Dreamcast 模拟器，作者 tyrannotorus</string>
+    <string name="credits_tyrannotorus">Deadstation（PSP，基于 PPSSPP）和 Deadcast（Dreamcast，基于 Flycast）</string>
     <string name="credits_gammaos">创意与灵感，来自 TheGammaSqueeze</string>
     <string name="credits_fpsmeter">性能浮窗测量游戏帧率的方法，来自 rdevz-ph</string>
 

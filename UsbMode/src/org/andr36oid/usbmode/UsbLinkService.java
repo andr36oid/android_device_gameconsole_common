@@ -52,8 +52,9 @@ public class UsbLinkService extends Service {
         }
         @Override public void onLost(Network network) { mHandler.post(() -> { if (!mAlive) return; clearRoute(); mAddress = ""; show(); }); }
     };
-    private boolean peer() {
-        final UsbManager manager = getSystemService(UsbManager.class);
+    private static boolean peer(Context context) {
+        final UsbManager manager = context.getSystemService(UsbManager.class);
+        if (manager == null) return false;
         for (UsbDevice device : manager.getDeviceList().values()) {
             if (UsbPeer.matches(device.getVendorId(),device.getProductId(),device.getManufacturerName(),
                     device.getProductName())) return true;
@@ -72,7 +73,7 @@ public class UsbLinkService extends Service {
     }
     private final Runnable mPoll = new Runnable() {
         @Override public void run() {
-            if (!peer()) { stopSelf(); return; }
+            if (!peer(UsbLinkService.this)) { stopSelf(); return; }
             show();
             final String iface = peerInterface();
             if (!mRequested && !iface.isEmpty()) {
@@ -108,6 +109,9 @@ public class UsbLinkService extends Service {
     public static class BootReceiver extends Receiver {}
     public static class Receiver extends BroadcastReceiver {
         @Override public void onReceive(Context context, Intent intent) {
+            // Nothing plugged in that could be another console (every start, and most USB
+            // devices): no service, and no notification flashing up
+            if (!peer(context)) return;
             context.startForegroundService(new Intent(context,UsbLinkService.class));
         }
     }

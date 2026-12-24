@@ -19,6 +19,7 @@ public class GameModeFragment extends PreferenceFragment
     private SwitchPreference mNow;
     private SwitchPreference mAutomatic;
     private SwitchPreference mWifiOff;
+    private android.preference.ListPreference mLevel;
     private Preference mContinueNow;
 
     @Override
@@ -40,9 +41,12 @@ public class GameModeFragment extends PreferenceFragment
             startActivity(new Intent(getActivity(), ContinueActivity.class));
             return true;
         });
+        mLevel = (android.preference.ListPreference) findPreference("game_mode_level");
+        mLevel.setOnPreferenceChangeListener(this);
         if (!hasProfiles()) {
-            getPreferenceScreen().removePreference(findPreference(GameMode.KEY_PROFILE));
-            getPreferenceScreen().removePreference(findPreference(GameMode.KEY_STEADY_MEMORY));
+            // without the performance profiles there are no clocks to hold: Off and Quiet only
+            mLevel.setEntries(java.util.Arrays.copyOf(mLevel.getEntries(), 2));
+            mLevel.setEntryValues(java.util.Arrays.copyOf(mLevel.getEntryValues(), 2));
         }
     }
 
@@ -61,6 +65,7 @@ public class GameModeFragment extends PreferenceFragment
         super.onResume();
         // The tile or automatic mode may have switched it in the meantime.
         mNow.setChecked(GameMode.isActive(getActivity()));
+        showLevel(GameMode.level(getActivity()));
         mWifiOff.setChecked(GameWifiSwitch.settingOn(getActivity()));
         showContinue(Continue.cached(getActivity()));
         // Look again, the game may have changed since
@@ -99,9 +104,20 @@ public class GameModeFragment extends PreferenceFragment
         }
     }
 
+    private void showLevel(String level) {
+        mLevel.setValue(level);
+        final int at = java.util.Arrays.asList(GameMode.LEVELS).indexOf(level);
+        mLevel.setSummary(getResources().getStringArray(R.array.game_mode_level_summaries)[Math.max(at, 0)]);
+    }
+
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         final Context context = getActivity();
+        if (preference == mLevel) {
+            if (GameMode.setLevel(context, (String) newValue)) showLevel((String) newValue);
+            mNow.setChecked(GameMode.isActive(context));
+            return false;
+        }
         final boolean on = (Boolean) newValue;
         if (preference == mNow) {
             GameMode.setActive(context, on, false);

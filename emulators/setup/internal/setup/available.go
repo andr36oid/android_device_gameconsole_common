@@ -35,6 +35,8 @@ type coreInfo struct {
 	SystemID            string   `json:"systemid,omitempty"`
 	Database            []string `json:"database,omitempty"`
 	SupportedExtensions []string `json:"supported_extensions,omitempty"`
+	// RetroArch hands zip and 7z to such a core as they are; Yasaburo then accepts only its own extensions
+	BlockExtract bool `json:"block_extract,omitempty"`
 }
 
 // readCoreInfo reads a libretro info file: key = "value" lines, lists split at "|".
@@ -82,6 +84,8 @@ func readCoreInfo(path string) (coreInfo, bool) {
 			ci.Database = list(value)
 		case "supported_extensions":
 			ci.SupportedExtensions = list(value)
+		case "block_extract":
+			ci.BlockExtract = value == "true"
 		}
 	}
 	return ci, true

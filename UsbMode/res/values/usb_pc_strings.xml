@@ -1,0 +1,12 @@
+<resources>
+    <string name="usb_pc_wait">Waiting for the PC to share its internet</string>
+    <string name="usb_pc_connected">Connected - %1$s</string>
+    <string name="usb_pc_title">Internet from this PC</string>
+    <string name="usb_pc_summary">Use a Windows computer to get online over USB.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Network Connections > your internet adapter > Properties > Sharing > allow sharing and pick the new adapter.</string>
+    <string name="usb_pc_cable">Unplug USB accessories, including Wi-Fi adapters. After you select Start, connect the OTG port to the PC with a data cable.</string>
+    <string name="usb_pc_stop">Back leaves the connection running. To stop, hold Select + Start for 2 seconds, unplug the cable or use the notification.</string>
+    <string name="usb_pc_failed">Could not connect the USB network adapter. Check the OTG port and try again.</string>
+</resources>

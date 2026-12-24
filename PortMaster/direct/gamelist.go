@@ -68,12 +68,11 @@ type listGame struct {
 }
 
 type gameList struct {
-	raw        []byte // the file
-	data       []byte // the same, but <gameList/> opened
-	end        int    // where </gameList> starts
-	games      map[string]*listGame
-	duplicates map[string]bool
-	count      int
+	raw   []byte // the file
+	data  []byte // the same, but <gameList/> opened
+	end   int    // where </gameList> starts
+	games map[string]*listGame
+	count int
 }
 
 var errList = errors.New("not a game list this can edit")
@@ -89,6 +88,13 @@ func listRelative(path, folder string) string {
 		p = t
 	}
 	if strings.HasPrefix(p, "/") {
+		if strings.HasPrefix(folder, "/") {
+			root, _, _ := strings.Cut(folder[1:], "/")
+			if !collectionMountPrefix("/"+root) || !mountPathOK(folder[1:]) || !strings.HasPrefix(p, folder+"/") {
+				return ""
+			}
+			return listRelative("./"+p[len(folder)+1:], "")
+		}
 		rel, ok := strings.CutPrefix(p, "/")
 		if !ok || folder == "" || !contentSafe(folder) || !contentSafe(rel) {
 			return ""
@@ -114,7 +120,7 @@ func parseList(data []byte, folder string) (*gameList, error) {
 		return nil, errList
 	}
 	raw := data
-	l := &gameList{raw: raw, data: data, end: -1, games: map[string]*listGame{}, duplicates: map[string]bool{}}
+	l := &gameList{raw: raw, data: data, end: -1, games: map[string]*listGame{}}
 	d := xml.NewDecoder(bytes.NewReader(data))
 	d.Strict = false // a bare & is common in lists, and EmulationStation reads it
 	var g *listGame
@@ -167,9 +173,6 @@ func parseList(data []byte, folder string) (*gameList, error) {
 				g.span.to = int(d.InputOffset())
 				// the decoder reports both halves of <game/> at one place
 				if key := listKey(path, folder); key != "" && g.firstAt > 0 {
-					if l.games[key] != nil {
-						l.duplicates[key] = true
-					}
 					l.games[key] = g // EmulationStation takes the last one too
 				}
 				l.count++
@@ -307,11 +310,11 @@ type listPeer struct {
 	Base *listMark `json:"base,omitempty"`
 }
 
-// mergeList returns the marks both copies should have. Higher play counts and newer
-// times win. A favourite follows the side that changed it. EmulationStation never
-// lowers a count or a time and drops a <game> that has only its default name left:
-// a list that lost counts was replaced (a scraper, an old backup), and then what it
-// lacks means nothing.
+// mergeList returns the marks both copies should have. What each side played since the
+// base adds up, and the newer time wins. A favourite follows the side that changed it.
+// EmulationStation never lowers a count or a time and drops a <game> that has only its
+// default name left: a list that lost counts was replaced (a scraper, an old backup), and
+// then what it lacks means nothing.
 func mergeList(l *gameList, peers map[string]listPeer) map[string]listMark {
 	counted, lost, favs, gone := 0, 0, 0, 0
 	at := func(k string) listMark {
@@ -358,6 +361,9 @@ func mergeList(l *gameList, peers map[string]listPeer) map[string]listMark {
 			}
 		}
 		r.mergeMetadata(m, p.Mark, base, replaced || l == nil || l.count == 0 || less(m, base))
+		if p.Base != nil {
+			r.addPlays(m, p.Mark, base)
+		}
 		if l != nil && l.games[k] != nil {
 			for i, field := range pictureFields(&r) {
 				if l.games[k].elsewhere[i] {
@@ -396,39 +402,22 @@ func putMarks(path, folder string, peers []listPeer) (map[string]listMark, error
 		}
 		byKey[k], names[k] = p, name
 	}
-	request := listTimeRequest(byKey)
-	changed := false
-	if request != "" && l != nil {
-		var published bool
-		if published, changed = timeAlreadyPublished(path, request, l.raw); published {
-			want := make(map[string]listMark, len(byKey))
-			for k := range byKey {
-				want[k] = listMark{}
-				if g := l.games[k]; g != nil {
-					want[k] = g.mark
-				}
-			}
-			return want, nil
-		}
-	}
 	want := mergeList(l, byKey)
-	if changed {
-		largerTimes(want, l, byKey)
+	addOnce(want, l, byKey, playsInList(path, l, byKey))
+	update, e := prepareListMarks(folder, l, want, names)
+	if e != nil {
+		return want, e
 	}
-	return want, writeMarksTransaction(path, folder, l, want, names, request)
+	return want, update.publish(path, folder, want, playsSent(byKey))
 }
 
 // Write the already merged marks, without merging counters a second time.
 func writeMarks(path, folder string, l *gameList, want map[string]listMark, names map[string]string) error {
-	return writeMarksTransaction(path, folder, l, want, names, "")
-}
-
-func writeMarksTransaction(path, folder string, l *gameList, want map[string]listMark, names map[string]string, request string) error {
 	update, e := prepareListMarks(folder, l, want, names)
 	if e != nil {
 		return e
 	}
-	return update.publish(path, folder, want, request)
+	return update.publish(path, folder, want, playsKept(path, update.before))
 }
 
 type listUpdate struct {
@@ -436,11 +425,11 @@ type listUpdate struct {
 	count         int
 }
 
-func (u listUpdate) publish(path, folder string, want map[string]listMark, request string) error {
+func (u listUpdate) publish(path, folder string, want map[string]listMark, plays map[string]sentPlays) error {
 	if bytes.Equal(u.after, u.before) {
 		return nil
 	}
-	return saveListTransaction(path, folder, u.before, u.after, u.count, want, request)
+	return saveListTransaction(path, folder, u.before, u.after, u.count, want, plays)
 }
 
 func prepareListMarks(folder string, l *gameList, want map[string]listMark, names map[string]string) (listUpdate, error) {
@@ -506,6 +495,7 @@ func fileOwner(st fs.FileInfo) (int, int) {
 type settler struct {
 	state, control  string
 	roms            map[string]string // "/roms" -> the card's folder
+	out             map[string]bool   // those whose card isn't there now: known by name, never written
 	mounts          string            // /proc/mounts
 	collectionRoot  string            // guest root, for a broker-owned settle
 	collectionPhase string            // entry or return, when the broker owns the lock
@@ -519,7 +509,22 @@ func (s *settler) cardFolder(path string) string {
 	if len(parts) != 2 || !contentSafe(parts[1]) || s.roms["/"+parts[0]] == "" {
 		return ""
 	}
-	dir := filepath.Join(s.roms["/"+parts[0]], parts[1])
+	best := "/" + parts[0]
+	for prefix := range s.roms {
+		if len(prefix) > len(best) && mountUnder(path, prefix) {
+			best = prefix
+		}
+	}
+	if s.out[best] {
+		return ""
+	}
+	dir := filepath.Join(s.roms[best], strings.TrimPrefix(path, best))
+	if s.mounts == "/proc/mounts" {
+		root, rel := collectionRootFolder(dir)
+		if _, err := mountInspect(mountCard{path: root}, rel); err != nil {
+			return ""
+		}
+	}
 	if st, e := os.Stat(dir); e != nil || !st.IsDir() {
 		return ""
 	}
@@ -545,12 +550,17 @@ func systemPaths(file string) map[string]string {
 }
 
 // rescueList puts a list back that EmulationStation was replacing when the power
-// went: it moves gamelist.xml to .old and then .tmp to gamelist.xml.
-func rescueList(path string) error {
-	if _, e := os.Lstat(path); !os.IsNotExist(e) {
+// went: it moves gamelist.xml to .old and then .tmp to gamelist.xml, without fsync. On a
+// FAT card either rename can be the one that is lost, and the new list can come back
+// empty. A .old alone is also what a deleted list leaves behind: only with cut.
+func rescueList(path string, cut bool) error {
+	_, noTmp := os.Lstat(path + ".tmp")
+	if _, noOld := os.Lstat(path + ".old"); noTmp != nil && noOld != nil {
 		return nil
 	}
-	if _, e := os.Lstat(path + ".tmp"); e != nil {
+	if empty, e := listIsEmpty(path); e == nil && !empty || e != nil && !os.IsNotExist(e) {
+		return nil // also a damaged one: it may hold what the user wrote
+	} else if e != nil && noTmp != nil && !cut {
 		return nil
 	}
 	for _, from := range []string{path + ".tmp", path + ".old"} {
@@ -743,7 +753,14 @@ func syncPrivate(private, dir, folder string, base map[string]listMark) (map[str
 	} else {
 		want = mergeList(own, fromCard)
 		if sameBaseline && (ownHash != journal.PrivateBefore || cardHash != journal.CardBefore) {
-			largerTimes(want, own, fromCard)
+			// what both sides gained may be in either list already
+			all := make(map[string]playTotal, len(fromCard))
+			for k, p := range fromCard {
+				if p.Base != nil {
+					all[k] = p.Mark.plays()
+				}
+			}
+			addOnce(want, own, fromCard, all)
 		}
 	}
 	cardWant := make(map[string]listMark, len(want))
@@ -780,7 +797,7 @@ func syncPrivate(private, dir, folder string, base map[string]listMark) (map[str
 	if e != nil {
 		return base, e
 	}
-	if !replaying && privateTimeAdvanced(want, base) {
+	if !replaying && privatePlaysAdvanced(want, base) {
 		journal = privateTime{
 			Card: cardPath, Base: baseHash, PrivateBefore: ownHash, PrivateAfter: listDigest(privateUpdate.after),
 			CardBefore: cardHash, CardAfter: listDigest(cardUpdate.after),
@@ -789,13 +806,134 @@ func syncPrivate(private, dir, folder string, base map[string]listMark) (map[str
 			return base, e
 		}
 	}
-	if e := privateUpdate.publish(private, folder, want, ""); e != nil {
+	if e := privateUpdate.publish(private, folder, want, nil); e != nil {
 		return base, e
 	}
-	if e := cardUpdate.publish(cardPath, folder, cardWant, ""); e != nil {
+	if e := cardUpdate.publish(cardPath, folder, cardWant, playsKept(cardPath, cardUpdate.before)); e != nil {
 		return base, e
 	}
 	return want, nil
+}
+
+// oldLists tells a list that a cut session lost from one the user deleted. Both leave
+// EmulationStation's gamelist.xml.old alone in the folder, but only the first one is new
+// since the settle at that session's start.
+type oldLists struct {
+	Session bool              `json:"session"` // one began and no settle followed yet
+	Old     map[string]string `json:"old"`     // folder -> the .old it had at the last settle
+	Roms    []string          `json:"roms"`    // the cards of that session, until each was looked at
+}
+
+// listIsEmpty: no bytes, or only the zeroes that a power cut leaves. A list is read for it
+// up to its first text only: this looks at every folder on the cards.
+func listIsEmpty(path string) (bool, error) {
+	f, e := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	if e != nil {
+		return false, e
+	}
+	defer f.Close()
+	part := make([]byte, 4096)
+	for {
+		n, e := f.Read(part)
+		if len(bytes.Trim(part[:n], "\x00")) > 0 {
+			return false, nil
+		}
+		if e == io.EOF {
+			return true, nil
+		}
+		if e != nil {
+			return false, e
+		}
+	}
+}
+
+func oldListID(path string) string {
+	st, e := os.Lstat(path + ".old")
+	if e != nil || !st.Mode().IsRegular() {
+		return ""
+	}
+	return fmt.Sprintf("%d:%d", st.Size(), st.ModTime().Unix())
+}
+
+// rescueLists looks through the system folders of every card.
+func (s *settler) rescueLists(note func(string, error)) {
+	file := filepath.Join(s.control, "gamelists", "old-lists")
+	var last oldLists
+	if b, e := os.ReadFile(file); e == nil {
+		_ = json.Unmarshal(b, &last)
+	}
+	now := oldLists{Session: s.collectionPhase == "entry", Old: map[string]string{}}
+	// Power was cut: a session began and did not come back. After a normal end a missing list was deleted.
+	cut := last.Session && s.collectionPhase != "return"
+	seen := map[string]bool{}
+	one := func(path string) {
+		dir := s.cardFolder(path)
+		if dir == "" || seen[dir] {
+			return
+		}
+		seen[dir] = true
+		list := filepath.Join(dir, "gamelist.xml")
+		old := oldListID(list)
+		note(list, rescueList(list, cut && old != "" && old != last.Old[path]))
+		if old = oldListID(list); old != "" {
+			now.Old[path] = old
+		}
+	}
+	later := func(prefix string) { // this card is looked at when it is back
+		if !last.Session {
+			return
+		}
+		now.Session = true
+		now.Roms = append(now.Roms, prefix)
+		for path, old := range last.Old {
+			if path == prefix || strings.HasPrefix(path, prefix+"/") {
+				now.Old[path] = old
+			}
+		}
+	}
+	for prefix, card := range s.roms {
+		if s.out[prefix] {
+			later(prefix)
+			continue
+		} else if !collectionMountPrefix(prefix) {
+			one(prefix)
+		} else if dirs, e := os.ReadDir(card); e != nil {
+			later(prefix)
+			continue
+		} else {
+			for _, entry := range dirs {
+				if entry.IsDir() {
+					one(prefix + "/" + entry.Name())
+				}
+			}
+		}
+		if s.collectionPhase == "entry" {
+			now.Roms = append(now.Roms, prefix)
+		}
+	}
+	for _, prefix := range last.Roms {
+		if _, here := s.roms[prefix]; !here {
+			later(prefix)
+		}
+	}
+	sort.Strings(now.Roms)
+	if b, e := json.Marshal(now); e == nil {
+		note(file, contentAtomic(file, b, 0600))
+	}
+}
+
+// gamelistLedger is where a container's bases are kept; native is its .../FAMILY/GENERATION/native1.
+func gamelistLedger(control, native string) string {
+	one := filepath.Dir(native)
+	return filepath.Join(control, "gamelists", filepath.Base(filepath.Dir(one))+"-"+filepath.Base(one)+".json")
+}
+
+func readBases(ledger string) map[string]map[string]listMark {
+	bases := map[string]map[string]listMark{}
+	if b, e := os.ReadFile(ledger); e == nil {
+		json.Unmarshal(b, &bases)
+	}
+	return bases
 }
 
 var privateGamelistViews = map[string]string{
@@ -814,12 +952,7 @@ func (s *settler) run() error {
 		}
 	}
 	note("collections", s.syncCollections())
-	for _, card := range s.roms {
-		lists, _ := filepath.Glob(filepath.Join(card, "*", "gamelist.xml.tmp"))
-		for _, l := range lists {
-			note(l, rescueList(strings.TrimSuffix(l, ".tmp")))
-		}
-	}
+	s.rescueLists(note)
 	containers, _ := filepath.Glob(filepath.Join(s.state, "images", "*", "*", "native1"))
 	for _, c := range containers {
 		view, systems := s.upperView(filepath.Join(c, "upper")), systemPaths(filepath.Join(c, "upper/etc/emulationstation/es_systems.cfg"))
@@ -834,6 +967,9 @@ func (s *settler) run() error {
 			dir := s.cardFolder(path)
 			if dir == "" {
 				return "", ""
+			}
+			if strings.HasPrefix(path, "/roms") {
+				return filepath.Join(dir, "gamelist.xml"), filepath.Clean(path)
 			}
 			return filepath.Join(dir, "gamelist.xml"), listFolder(dir)
 		}
@@ -857,17 +993,16 @@ func (s *settler) run() error {
 				}
 			}
 		}
-		bases := map[string]map[string]listMark{}
-		ledger := filepath.Join(s.control, "gamelists", filepath.Base(filepath.Dir(filepath.Dir(c)))+"-"+filepath.Base(filepath.Dir(c))+".json")
-		if b, e := os.ReadFile(ledger); e == nil {
-			json.Unmarshal(b, &bases)
-		}
+		ledger := gamelistLedger(s.control, c)
+		bases := readBases(ledger)
 		for rel, private := range privateGamelistViews {
 			dir := s.cardFolder("/roms/" + rel)
 			if dir == "" {
 				continue
 			}
-			base, e := syncPrivate(filepath.Join(c, "content", private, "gamelist.xml"), dir, rel, bases[rel])
+			own := filepath.Join(c, "content", private, "gamelist.xml")
+			note(own, rescueList(own, false))
+			base, e := syncPrivate(own, dir, rel, bases[rel])
 			note(dir, e)
 			if base != nil {
 				bases[rel] = base
@@ -958,11 +1093,68 @@ func settleWithLocks(args []string) (bool, error) {
 }
 
 func settleOnce(args []string) error {
-	s := &settler{state: args[0], control: args[1], roms: map[string]string{}, mounts: "/proc/mounts",
+	s := &settler{state: args[0], control: args[1], roms: map[string]string{}, out: map[string]bool{}, mounts: "/proc/mounts",
 		log: func(f string, a ...any) { fmt.Fprintf(os.Stderr, f+"\n", a...) }, easyROMs: prop("sys.andr36oid.easyroms.id")}
 	if len(args) == 4 {
 		s.collectionRoot = args[2]
 		s.collectionPhase = args[3]
+	}
+	// A changed settings file or stale card path cannot authorize writing
+	// the prior game's lists to a new (or unmounted) source.
+	saved, err := os.ReadFile(filepath.Join(s.state, "roms-plan.json"))
+	if err == nil {
+		var record mountRecord
+		if json.Unmarshal(saved, &record) != nil || len(record.Views) == 0 {
+			return syscall.ESTALE
+		}
+		rules, rev, e := mountConfig(filepath.Join(s.control, mountFile))
+		if e != nil || rev != record.Revision {
+			return syscall.ESTALE
+		}
+		direct := ""
+		for _, v := range record.Views {
+			if strings.HasPrefix(v.Path, "/mnt/andr36oid-direct/") {
+				direct, _ = collectionRootFolder(v.Path)
+			}
+		}
+		data, e := os.ReadFile("/proc/self/mountinfo")
+		if e != nil {
+			return e
+		}
+		cards := mountInventory(data, "/sys", s.easyROMs, direct)
+		current := mountPlan(cards, rules.Rules)
+		current.Revision = rev
+		same := current.Status == "ok" && current.record(false).matches(record, "")
+		if !same && len(args) == 4 {
+			return syscall.ESTALE
+		}
+		for _, v := range record.Views {
+			root, _, _ := strings.Cut(strings.TrimPrefix(v.Target, "/"), "/")
+			if !collectionMountPrefix("/" + root) {
+				continue
+			}
+			s.roms[v.Target] = v.Path
+			if same {
+				continue
+			}
+			// Android asks between sessions: its cards are mounted anew by then, and others came or went
+			path, e := v.again(cards)
+			if e != nil {
+				return e
+			}
+			if path != "" {
+				s.roms[v.Target] = path
+			} else {
+				s.out[v.Target] = true
+			}
+		}
+		return s.run()
+	}
+	if !os.IsNotExist(err) {
+		return err
+	}
+	if _, err := os.Lstat(filepath.Join(s.control, mountFile)); !os.IsNotExist(err) {
+		return syscall.ESTALE
 	}
 	b, _ := os.ReadFile(filepath.Join(s.state, "roms-map"))
 	for _, line := range strings.Split(string(b), "\n") {
@@ -971,10 +1163,32 @@ func settleOnce(args []string) error {
 			continue
 		}
 		// a session started before Android mounts the card elsewhere
-		if _, e := os.Stat(from); e != nil {
-			from = "/mnt/media_rw/" + filepath.Base(from)
+		if !collectionMountPrefix(to) {
+			continue
 		}
-		s.roms[to] = from
+		root, folder := collectionRootFolder(from)
+		if folder != "" {
+			continue
+		}
+		if strings.HasPrefix(root, "/mnt/andr36oid-direct/") {
+			if _, e := os.Stat(root); e != nil {
+				root = "/mnt/media_rw/" + filepath.Base(root)
+			}
+		}
+		if root != "/data/media/0" {
+			table, _ := os.ReadFile("/proc/self/mountinfo")
+			ok := false
+			for _, card := range mountInventory(table, "/sys", s.easyROMs, root) {
+				if card.path == root {
+					ok = true
+				}
+			}
+			if !ok && (to == "/roms" || len(args) == 4) {
+				return syscall.ESTALE
+			}
+			s.out[to] = !ok
+		}
+		s.roms[to] = root
 	}
 	return s.run()
 }

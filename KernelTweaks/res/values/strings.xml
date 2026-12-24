@@ -145,6 +145,10 @@
     <string name="kt_input_nearest_step">Charger input: nearest step</string>
     <string name="kt_input_nearest_step_what">The power chip only takes a few input current limits (450, 850 or 1500 mA and more). Normally the console picks the step below what it asks for, so 800 mA becomes 450 mA. On picks the nearest step instead, so 800 mA becomes 850 mA. Takes effect the next time a charger is plugged in.</string>
     <string name="kt_input_nearest_step_why">Try it if your console charges very slowly or not at all on a good charger. Off is how the console has always charged.</string>
+    <string name="kt_battery_stay_on" formatted="false">Keep running at 0%</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Android no longer switches the console off when the battery shows 0%.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Better leave this off. The console runs until the power is gone and then simply cuts out: whatever isn\'t saved is lost, games and saves on your SD card can break, and emptying the battery this far wears it out for good. It only makes sense if your console shows 0% long before the battery is really empty.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Are you sure? At 0% the console can cut out at any moment, without a warning and without saving. That can damage the files on your SD card, including games and saves, and it wears out the battery. If you use this, save often and charge as soon as you can.</string>
     <string name="kt_sleep_console">Kernel log during sleep</string>
     <string name="kt_sleep_console_y">Paused while asleep</string>
     <string name="kt_sleep_console_n">Keeps running</string>
@@ -195,6 +199,9 @@
     <string name="kt_boot_boost">Full clock while starting</string>
     <string name="kt_boot_boost_what">Runs the processor at its top clock until Android has finished starting.</string>
     <string name="kt_boot_boost_why">The console starts faster. Turn it off if it gets too warm or restarts while starting.</string>
+    <string name="kt_boot_anim_half">Boot animation at 30 frames</string>
+    <string name="kt_boot_anim_half_what">Shows half the frames of the boot animation, at the same speed. This also applies when you come back from a game system.</string>
+    <string name="kt_boot_anim_half_why">The console starts a little faster, because the processor has less to do. The movement looks less smooth. Animations that are slower anyway stay the same.</string>
     <string name="kt_boot_ram_oc">Faster memory while starting</string>
     <string name="kt_boot_ram_oc_summary">Runs the memory at 928 MHz until Android has started, about 3 seconds sooner. Works from the next start.</string>
     <string name="kt_boot_ram_oc_failed">Switched off because a start with it did not finish. You can try again here.</string>
@@ -216,10 +223,10 @@
     <string name="kt_zram_100" formatted="false">100% of RAM</string>
     <string name="kt_zram_algorithm">Compressed memory packing</string>
     <string name="kt_zram_algorithm_what">How compressed memory packs what it holds.</string>
-    <string name="kt_zram_algorithm_why">LZ4 is the quickest and the usual choice. LZO packs a little tighter. Deflate fits the most apps but costs processor time at every app switch.</string>
+    <string name="kt_zram_algorithm_why">LZ4 is the quickest and the usual choice. LZO packs a little tighter. Zstd fits the most apps but costs processor time at every app switch.</string>
     <string name="kt_zram_lz4">LZ4 (fastest)</string>
     <string name="kt_zram_lzo">LZO (smaller)</string>
-    <string name="kt_zram_deflate">Deflate (smallest)</string>
+    <string name="kt_zram_zstd">Zstd (smallest)</string>
 
     <string name="kt_cache_pressure">File cache cleanup</string>
     <string name="kt_cache_pressure_what">How quickly the kernel forgets which files and folders it looked at recently.</string>
@@ -256,6 +263,10 @@
     <string name="kt_axis_ry">Right stick up/down</string>
     <string name="kt_stick_invert_what">Turns a stick direction around, on top of what this console\'s screen file already does.</string>
     <string name="kt_stick_invert_why">Some clones wire a stick the other way round, so pushing right moves left or up moves down. Tick the direction that\'s backwards. Check in the controller test that it\'s right now.</string>
+    <string name="kt_stick_xyswap">Swap X and Y</string>
+    <string name="kt_stick_xyswap_both">Both sticks</string>
+    <string name="kt_stick_xyswap_what">Swaps left/right and up/down on the selected stick.</string>
+    <string name="kt_stick_xyswap_why">Use this if pushing the stick right moves you up or down. Pick the physical stick even if you have swapped the two sticks. Check the result in Controller test.</string>
     <string name="kt_stick_swap">Swap sticks</string>
     <string name="kt_stick_swap_off">Normal</string>
     <string name="kt_stick_swap_on">Swapped</string>
@@ -312,6 +323,9 @@
     <string name="kt_spk_amp_external">External</string>
     <string name="kt_spk_amp_what">Which amplifier drives the speaker: the one inside the sound chip or a separate one on the board.</string>
     <string name="kt_spk_amp_why">Clone boards that look the same differ here. If headphones work but the speaker stays silent, and neither headphone setting above helps, try the other amplifier. It counts from the next sound that starts.</string>
+    <string name="kt_spk_keep_on">Keep the speaker amplifier on</string>
+    <string name="kt_spk_keep_on_what">Leaves the amplifier running between sounds instead of switching it off after a few seconds of silence.</string>
+    <string name="kt_spk_keep_on_why">Some amplifiers wake up so slowly that the first click after a silence is lost. With this on that first sound plays, but a quiet hiss stays for as long as the console is awake, and it uses a little more battery. It goes off while the console sleeps, so the first sound after a sleep or a restart can still be lost. Headphones work as before.</string>
 
     <!-- Crashes and logs -->
     <string name="kt_log_level">Kernel log detail</string>
@@ -360,6 +374,10 @@
     <string name="kt_cma_default">Kernel default (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size_what">How much memory is set aside at start for the screen, graphics and video decoding (CMA). The rest is left for apps.</string>
     <string name="kt_cma_size_why">Less gives games and apps more room, which helps on 1 GB and 512 MB consoles. Too little and videos or some emulators fail to start. If that happens, go back to the default.</string>
+
+    <string name="kt_kmalloc_small">Compact kernel memory</string>
+    <string name="kt_kmalloc_small_what">Gives small pieces of data inside the kernel 64 bytes each instead of 128. This frees about 4 MB for games and apps.</string>
+    <string name="kt_kmalloc_small_why">Leave it on unless Wi-Fi, the SD card or a USB device started acting up. Turning it off rules this out, and the memory is used as before.</string>
 
     <string name="kt_cpu_idle">Core power-down when idle</string>
     <string name="kt_cpu_idle_what">Lets idle cores go into a deeper power-saving state. Off keeps them in the lightest one.</string>

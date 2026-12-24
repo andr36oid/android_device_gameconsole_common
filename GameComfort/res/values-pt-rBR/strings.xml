@@ -117,4 +117,16 @@
     <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
     <string name="wifi_off_in_games">Wi-Fi desligado em jogos</string>
     <string name="wifi_off_in_games_summary">Economiza bateria. O Wi-Fi volta no launcher e fica ligado enquanto o Remote Control, o Cast ou o ponto de acesso estiverem em uso.</string>
+    <string name="game_mode_level">Modo</string>
+    <string-array name="game_mode_level_entries"><item>Desligado</item>
+        <item>Silencioso</item>
+        <item>Estável</item>
+        <item>Máximo</item></string-array>
+    <string-array name="game_mode_level_summaries"><item>Desligado - nada muda nos jogos, inclusive no modo automático</item>
+        <item>Silencioso - sem notificações enquanto o Modo de jogo está ativado</item>
+        <item>Estável - Silencioso, e em todo jogo os clocks ficam pelo menos na velocidade original de fábrica; um overclock escolhido pode ir mais alto</item>
+        <item>Máximo - Estável, e a GPU e a memória ficam na velocidade máxima nos jogos, inclusive com um overclock escolhido</item></string-array>
+    <string name="first_start_busy">O andr36oid ainda está preparando seus apps. Pode parecer lento por alguns minutos, depois roda na velocidade máxima.</string>
+    <string name="game_not_loaded">Não foi possível carregar %1$s. O arquivo pode estar danificado ou incompleto, ou falta um arquivo de BIOS.</string>
+    <string name="game_not_loaded_arcade">Não foi possível carregar %1$s. Jogos de arcade precisam do set feito para este emulador: %2$s.</string>
 </resources>

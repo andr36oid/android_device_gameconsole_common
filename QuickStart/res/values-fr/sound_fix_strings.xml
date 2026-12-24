@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Détection du casque</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Inversé</string>
+    <string name="sf_hp_det_flip_what">Lit l\'interrupteur de la prise casque à l\'envers.</string>
+    <string name="sf_spk_hp_force">Haut-parleur + casque toujours actifs</string>
+    <string name="sf_spk_hp_force_what">Joue sur le haut-parleur et le casque en même temps.</string>
+    <string name="sf_spk_amp">Amplificateur du haut-parleur</string>
+    <string name="sf_spk_amp_auto">Selon les fichiers de la console</string>
+    <string name="sf_spk_amp_builtin">Intégré</string>
+    <string name="sf_spk_amp_external">Externe</string>
+    <string name="sf_spk_amp_what">Quel amplificateur fait fonctionner le haut-parleur : celui de la puce audio ou un autre sur la carte.</string>
+    <string name="sf_max_volume">Volume maximal</string>
+    <string name="sf_max_volume_what">Réduit le niveau de volume le plus élevé. Le haut du curseur de volume devient la nouvelle limite.</string>
+    <string name="sf_max_volume_full">Volume maximal</string>
+    <string name="sf_max_volume_90" formatted="false">90 % du volume maximal</string>
+    <string name="sf_max_volume_80" formatted="false">80 % du volume maximal</string>
+    <string name="sf_max_volume_70" formatted="false">70 % du volume maximal</string>
+    <string name="sf_max_volume_60" formatted="false">60 % du volume maximal</string>
+    <string name="sf_max_volume_50" formatted="false">50 % du volume maximal</string>
+    <string name="sf_max_volume_40" formatted="false">40 % du volume maximal</string>
+    <string name="sf_max_volume_30" formatted="false">30 % du volume maximal</string>
+    <string name="sf_max_volume_20" formatted="false">20 % du volume maximal</string>
+    <string name="sf_max_volume_10" formatted="false">10 % du volume maximal</string>
+    <string name="sf_power_chip_log">Journal de la puce d\'alimentation</string>
+    <string name="sf_power_chip_log_what">Laisse les parties chargeur, jauge de batterie et son de la puce d\'alimentation (RK817) journaliser ce qu\'elles font.</string>
+    <string name="sf_on">Activé</string>
+    <string name="sf_off">Désactivé</string>
+    <string name="sf_spk_keep_on">Garder l\'amplificateur du haut-parleur allumé</string>
+    <string name="sf_spk_keep_on_what">Laisse l\'amplificateur en marche entre les sons, au lieu de l\'éteindre après quelques secondes de silence.</string>
+    <string name="sf_main_body">Une courte mélodie sert à tester le son. Rien ne joue tant que tu ne la lances pas.\n\nSi quelque chose sonne mal, choisis « Quelque chose ne va pas ». andr36oid essaie alors des corrections avec toi, une par une.</string>
+    <string name="sf_sounds_good">Le son est bon</string>
+    <string name="sf_something_wrong">Quelque chose ne va pas</string>
+    <string name="sf_all_settings">Tous les réglages du son</string>
+    <string name="sf_symptoms_title">Qu\'est-ce qui ne va pas ?</string>
+    <string name="sf_symptoms_body">Choisis ce que tu entends. andr36oid change un réglage, rejoue la mélodie et te demande si c\'est mieux. Rien ne reste changé sans ton oui.</string>
+    <string name="sf_sym_no_speaker">Pas de son du haut-parleur</string>
+    <string name="sf_sym_no_headphones">Pas de son dans le casque</string>
+    <string name="sf_sym_speaker_with_headphones">Le haut-parleur joue encore avec le casque branché</string>
+    <string name="sf_sym_no_sound">Aucun son du tout</string>
+    <string name="sf_sym_cut_off">Le début d\'un son est coupé</string>
+    <string name="sf_sym_crackle">Grésillement ou bourdonnement fort</string>
+    <string name="sf_sym_hiss">Le haut-parleur souffle</string>
+    <string name="sf_listen_speaker">Débranche tout casque et écoute le haut-parleur.</string>
+    <string name="sf_listen_headphones">Branche un casque et écoute-le.</string>
+    <string name="sf_listen_both">Écoute avec le casque branché. Puis débranche-le : le haut-parleur doit rejouer.</string>
+    <string name="sf_listen_any">Écoute le haut-parleur, et un casque si tu en as un.</string>
+    <string name="sf_listen_cut_off">La mélodie s\'arrête, attend quelques secondes et repart. Écoute ses premières notes.</string>
+    <string name="sf_listen_crackle">Monte le volume au maximum avec les boutons de volume et écoute.</string>
+    <string name="sf_listen_hiss">La mélodie est coupée. Écoute le haut-parleur quelques secondes.</string>
+    <string name="sf_try_changed">Modifié : %1$s est maintenant « %2$s ».</string>
+    <string name="sf_try_ask">C\'est mieux ?</string>
+    <string name="sf_try_count">Correction %1$d sur %2$d</string>
+    <string name="sf_applying">Modification du réglage...</string>
+    <string name="sf_better">Mieux - garder</string>
+    <string name="sf_not_better_next">Pas mieux - essayer la suivante</string>
+    <string name="sf_not_better_last">Pas mieux - annuler</string>
+    <string name="sf_play_after_pause">Jouer après une pause</string>
+    <string name="sf_stop">Arrêter la mélodie</string>
+    <string name="sf_quiet">Quelques secondes de silence...</string>
+    <string name="sf_kept">Gardé : %1$s est maintenant « %2$s ». Autre chose ne va pas ?</string>
+    <string name="sf_undone">Annulé. Le réglage est revenu comme avant.</string>
+    <string name="sf_not_taken">La console n\'a pas pris ce réglage.</string>
+    <string name="sf_tried_all">Aucune correction n\'a aidé, donc tout est revenu comme avant. La console elle-même a peut-être un défaut.\n\nPour un rapport de problème, active le journal de la puce d\'alimentation dans Tous les réglages du son.</string>
+    <string name="sf_no_setting">Cette console n\'a aucun réglage qui puisse corriger ça.</string>
+    <string name="sf_already_set">Les réglages qui peuvent aider sont déjà en place. Il n\'y a rien d\'autre à essayer ici.</string>
+    <string name="sf_hiss_no_fix">Le souffle vient de l\'amplificateur du haut-parleur. andr36oid l\'éteint déjà quelques secondes après chaque son. Aucun réglage ici ne le réduit.</string>
+    <string name="sf_pick_another">Choisir un autre problème</string>
+    <string name="sf_back_to_check">Retour au test du son</string>
+    <string name="sf_move_on">Continuer pour l\'instant</string>
+    <string name="sf_all_body">Tous les réglages du son d\'andr36oid. Choisis-en un pour lire ce qu\'il fait et essayer une autre valeur. Elle ne reste que si tu la gardes.\n\nY joue la mélodie. Tu les retrouves dans Paramètres › Système › Ajustements du noyau.</string>
+    <string name="sf_not_on_console">Absent sur cette console</string>
+    <string name="sf_default_mark">%1$s (par défaut)</string>
+    <string name="sf_default_line">Par défaut sur cette console : %1$s</string>
+    <string name="sf_media_volume">Volume des médias</string>
+    <string name="sf_hp_det_flip_helps">À essayer si le haut-parleur reste muet, ou si le son ne passe jamais au casque.</string>
+    <string name="sf_spk_hp_force_helps">À essayer s\'il n\'y a aucun son, ou si le casque ne reçoit jamais de son.</string>
+    <string name="sf_spk_amp_helps">À essayer si le casque marche mais que le haut-parleur reste muet.</string>
+    <string name="sf_spk_keep_on_helps">À essayer si le premier son après un silence est coupé. Désactive-le si le haut-parleur souffle tout le temps.</string>
+    <string name="sf_max_volume_helps">À essayer si le son fort grésille ou bourdonne.</string>
+    <string name="sf_power_chip_log_helps">Seulement pour un rapport de problème. Ça ne change pas le son. Désactive-le une fois fini.</string>
+    <string name="sf_try_changing">Modification : %1$s sur « %2$s »...</string>
+    <string name="sf_undoing">Annulation du changement...</string>
+    <string name="sf_keep_ask">Joue la mélodie et écoute. Garder ce changement ?</string>
+    <string name="sf_keep">Garder</string>
+    <string name="sf_undo">Annuler</string>
+    <string name="sf_kept_setting">Gardé : %1$s est maintenant « %2$s ».</string>
+    <string name="sf_paused">Les ajustements du noyau sont en pause, donc rien ne peut changer ici. Réactive-les dans Paramètres › Système › Ajustements du noyau.</string>
+    <string name="sf_scroll_hint">L1 et R1 font défiler le texte</string>
+</resources>

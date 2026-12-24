@@ -6,4 +6,11 @@
     <string name="setup_apps_next">インストール</string>
     <string name="setup_apps_space">これらのアプリは、今のところ SDカードの 2 GB を使います。インストールすると、次回の起動時にその領域がAndroidに返され、選ばなかったアプリはカードから削除されます。そのため、必要なものは今すべて選んでください。</string>
     <string name="setup_apps_title">インストールするアプリ</string>
+    <string name="setup_apps_get_body">このバージョンに合う andr36oid アプリの ZIP を、EASYROMS の直下か Download にコピーしてください。または、Wi-Fi に接続してダウンロードしてください。インストールするアプリは選べます。スキップした場合は、あとで「設定 &gt; クイックスタートガイド」を開いて Y を押してください。</string>
+    <string name="setup_apps_get">アプリを入手（%1$s）</string>
+    <string name="setup_apps_skip">スキップ</string>
+    <string name="setup_apps_getting">アプリを入手して確認しています。あとで戻ってくることもできます。</string>
+    <string name="setup_apps_get_failed">アプリを入手できませんでした。ZIP か Wi-Fi を確認して、もう一度お試しください。ダウンロードは続きから再開します。</string>
+    <string name="setup_apps_not_started">開始できませんでした。もう一度お試しください。</string>
+    <string name="guide_get_apps">Y - アプリを入手</string>
 </resources>

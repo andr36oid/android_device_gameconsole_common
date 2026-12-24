@@ -415,6 +415,8 @@ This takes a while. Keep the console on and near your Wi-Fi.</string>
   <string name="rel_e_system">This version needs a newer andr36oid. Update the system first.</string>
   <string name="rel_e_busy">The game system is in use or another task is running. Try again when it has finished.</string>
   <string name="rel_e_stopped">The installation was stopped. The version you had is still in place.</string>
+  <string name="rel_e_first_stopped">The installation was stopped.</string>
+  <string name="rel_e_first_setup">Setup could not finish the installation. Open the log for details.</string>
   <string name="rel_e_power">The console could not be kept awake, so nothing was changed.</string>
   <string name="rel_e_exists">A file with the same name is already on the games card. Move or rename it and try again.</string>
   <string name="rel_e_setup">The new version did not start correctly. The version you had is back in place.</string>
@@ -493,6 +495,7 @@ This takes a while. Keep the console on and near your Wi-Fi.</string>
     <string name="ct_import_confirm">Add this root filesystem as a background container? A private copy will be kept in internal storage. The original file is kept.</string>
     <string name="ct_background_unavailable">This build cannot run background containers yet.</string>
     <string name="ct_import_failed">The container could not be added. Open Boot logs for details.</string>
+    <string name="ct_import_card_image">This is a whole game system card image, not a root filesystem for a background container. To play it, copy it to the games card into the folder subsystem/darkosen, then choose Look again.</string>
     <string name="ct_update_available">Update available: %1$s</string>
     <string name="ct_download_title">System downloads</string>
     <string name="ct_download_note">Get a system or update it over Wi-Fi.</string>

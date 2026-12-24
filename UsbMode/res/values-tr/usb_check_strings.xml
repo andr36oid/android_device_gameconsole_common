@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Topluluk sohbetinde bir soru için. Sorun raporu da bunları içerir.</string>
     <string name="usb_check_copied">Ayrıntılar kopyalandı</string>
     <string name="usb_check_about">Çip, cihazın kimliğidir (üretici:model). Yardım isterken çipi yazın. Konsolun bir cihaz hakkında bildiği her şeyi görmek için üzerinde A\'ya basın.</string>
+    <string name="usb_check_computer">Bilgisayara bağlı</string>
+    <string name="usb_check_computer_summary">Bilgisayara giden kablo çalışıyor. Bu sayfa konsola takılı aksesuarları listeler ve hiç yok.</string>
+    <string name="usb_check_radios_off">Desteklenir, ama Wi-Fi ve Bluetooth sürücüleri kapalı. Kernel Ayarları\'nda, Açılışta radyoları devre dışı bırak seçeneğini Kapalı yapın, sonra yeniden başlatın.</string>
 </resources>

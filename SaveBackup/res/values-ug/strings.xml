@@ -166,7 +166,7 @@
     <string name="where_summary">زاپاسلار ئىككى جايغا ساقلىنىدۇ: ئىچكى ساقلىغۇچتىكى Backups/Saves ۋە EASYROMS/backups/saves. USB دىسكا چېتىلسا ئۇنىڭغىمۇ ساقلىنىدۇ. ئىككى جاي ئوخشاش SD كارتىدا، شۇڭا زاپاسنى ئاندا-ساندا PC ياكى USB دىسكىغا كۆچۈرۈڭ. RetroArch، PPSSPP ۋە ئويۇن يېنىدىكى ساقلانمىلار زاپاسلىنىدۇ.</string>
     <string name="settings_category">تەڭشەش</string>
     <string name="settings_backup">تەڭشەكلەرنى زاپاسلاش</string>
-    <string name="settings_backup_sub">قوزغاتقۇچ، ھايۋانلار، كۇنۇپكىلار، كۆرۈنۈش، RetroArch ۋە PPSSPP نى EASYROMS دا بىر ھۆججەت قىلىپ ساقلايدۇ. پارول، ۋاقىت ۋە ئېكران تەڭشەكلىرى كىرمەيدۇ.</string>
+    <string name="settings_backup_sub">قوزغاتقۇچ، كۇنۇپكىلار، كۆرۈنۈش، RetroArch ۋە PPSSPP نى EASYROMS دا بىر ھۆججەت قىلىپ ساقلايدۇ. پارول، ۋاقىت ۋە ئېكران تەڭشەكلىرى كىرمەيدۇ.</string>
     <string name="settings_restore">تەڭشەكلەرنى ئەسلىگە كەلتۈرۈش</string>
     <string name="settings_restore_sub">EASYROMS دىكى ھۆججەتتىن، ياكى باشقا كونسولدىكى ھۆججەتتىن</string>
     <string name="settings_restore_ask">بۇ كونسولنىڭ تەڭشەكلىرى EASYROMS دىكى تەڭشەكلەر بىلەن ئالماشتۇرۇلىدۇ، ئاندىن قايتا قوزغىلىدۇ. ئويۇن ساقلىمىلىرى ئۆزگەرمەيدۇ.</string>

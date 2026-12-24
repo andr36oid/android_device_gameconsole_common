@@ -25,7 +25,7 @@ EOF_REMOVAL_CARDS
   return 1
 }
 container_remove_finish() (
-  local id plan generation card uuid dev ino path tree current temporary record
+  local id plan generation card uuid dev ino path folder= tree current temporary record
   id=$1; valid_id "$id" || return 2
   plan="$CONTROL/removals/$id"
   [ -d "$plan" ] && [ ! -L "$plan" ] && [ -f "$plan/ready" ] || return 1
@@ -49,10 +49,12 @@ container_remove_finish() (
   fi
   while IFS="$(printf '\t')" read -r dev ino path; do
     [ -n "$path" ] || continue
-    [ "${path%/*}" = "$card/subsystem/darkosen" ] || return 1
+    case "$path" in "$card"/subsystem/*/*) ;; *) return 1 ;; esac
+    folder=${path%/*}
+    [ "${folder%/*}" = "$card/subsystem" ] && { [ ! -e "$folder" ] || [ "$(readlink -f "$folder")" = "$folder" ]; } || return 1
     if [ -e "$path" ] || [ -L "$path" ]; then "$SUPPORT" remove "$path" "$dev" "$ino" || return 1; fi
   done < "$plan/files"
-  [ -z "$card" ] || "$SUPPORT" fsync "$card/subsystem/darkosen" || return 1
+  [ -z "$folder" ] || [ ! -d "$folder" ] || "$SUPPORT" fsync "$folder" || return 1
   if [ -d "$tree" ]; then
     rm -rf "$tree" || return 1
     "$SUPPORT" fsync "$STATE/images" || return 1

@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -94,10 +95,10 @@ func readMatchingList(path string, old []byte) error {
 
 // saveList keeps the first backup and publishes a complete file by rename.
 func saveList(path, folder string, old, data []byte, games int, want map[string]listMark) error {
-	return saveListTransaction(path, folder, old, data, games, want, "")
+	return saveListTransaction(path, folder, old, data, games, want, playsKept(path, old))
 }
 
-func saveListTransaction(path, folder string, old, data []byte, games int, want map[string]listMark, request string) error {
+func saveListTransaction(path, folder string, old, data []byte, games int, want map[string]listMark, plays map[string]sentPlays) error {
 	check, e := parseList(data, folder)
 	if e != nil {
 		return e
@@ -150,8 +151,8 @@ func saveListTransaction(path, folder string, old, data []byte, games int, want 
 		return e
 	}
 	defer os.Remove(tmp)
-	if request != "" {
-		if e := recordTimePublish(dir, path, request, old, data, mode, uid, gid); e != nil {
+	if len(plays) > 0 {
+		if e := recordPublish(dir, path, plays, old, data, mode, uid, gid); e != nil {
 			return e
 		}
 	}
@@ -187,13 +188,45 @@ func listDigest(b []byte) string {
 	return hex.EncodeToString(h[:])
 }
 
-type timePublish struct {
-	Request string `json:"request"`
-	Before  string `json:"before"`
-	Output  string `json:"output"`
+// The launcher stores the new base after the list was written. When it stops in between it
+// sends the same plays again, perhaps with newer ones, so the plays each written list
+// already holds are noted next to it, before it is published.
+type listPublish struct {
+	Request string               `json:"request,omitempty"` // helpers before 2026-12-22: a digest of all peers
+	Before  string               `json:"before"`
+	Output  string               `json:"output"`
+	Games   map[string]sentPlays `json:"games,omitempty"`
 }
 
-const timePublishSuffix = ".andr36oid-time"
+type playTotal struct {
+	Count int    `json:"count"`
+	Last  string `json:"last,omitempty"`
+	Time  int64  `json:"time,omitempty"`
+}
+
+// sentPlays are the plays added for a peer that still had this base.
+type sentPlays struct {
+	Base playTotal `json:"base"`
+	Sent playTotal `json:"sent"`
+}
+
+const publishSuffix = ".andr36oid-time"
+
+func (m listMark) plays() playTotal { return playTotal{m.Count, m.Last, m.GameTime.Value} }
+
+func (p listPeer) played() bool {
+	return p.Base != nil && (p.Mark.Count > p.Base.Count || p.Mark.GameTime.Value > p.Base.GameTime.Value)
+}
+
+func playsSent(peers map[string]listPeer) map[string]sentPlays {
+	sent := map[string]sentPlays{}
+	for k, p := range peers {
+		if p.played() {
+			sent[k] = sentPlays{p.Base.plays(), p.Mark.plays()}
+		}
+	}
+	return sent
+}
 
 func listTimeRequest(peers map[string]listPeer) string {
 	for _, p := range peers {
@@ -205,55 +238,96 @@ func listTimeRequest(peers map[string]listPeer) string {
 	return ""
 }
 
-func timePublications(path string) []timePublish {
-	var journal []timePublish
-	if b, e := readListBytes(path+timePublishSuffix, 4096); e == nil {
+func listPublications(path string) []listPublish {
+	var journal []listPublish
+	if b, e := readListBytes(path+publishSuffix, listMax); e == nil {
 		_ = json.Unmarshal(b, &journal)
 	}
 	return journal
 }
 
-// timeAlreadyPublished: the list is as that request left it. changed: somebody edited it since.
-func timeAlreadyPublished(path, request string, raw []byte) (published, changed bool) {
-	revision := listDigest(raw)
-	known, before := false, false
-	for _, entry := range timePublications(path) {
-		if entry.Request != request {
+// playsInList returns, for each game whose plays were sent before, how many the list has
+// of them. When somebody edited the list since, it may have them all.
+func playsInList(path string, l *gameList, peers map[string]listPeer) map[string]playTotal {
+	journal := listPublications(path)
+	if len(journal) == 0 {
+		return nil
+	}
+	now, request := listRevision(l), ""
+	for _, entry := range journal {
+		if entry.Request != "" {
+			request = listTimeRequest(peers)
+		}
+	}
+	has := map[string]playTotal{}
+	for k, p := range peers {
+		if !p.played() {
 			continue
 		}
-		if entry.Output == revision {
-			return true, false
+		written, edited, before := false, false, false
+		for _, entry := range journal {
+			sent, known := entry.Games[k]
+			if known = known && sent.Base == p.Base.plays(); !known && request != "" && entry.Request == request {
+				sent.Sent, known = p.Mark.plays(), true
+			}
+			switch {
+			case !known:
+			case entry.Output == now:
+				has[k], written = sent.Sent, true
+			case entry.Before == now:
+				before = true
+			default:
+				edited = true
+			}
 		}
-		known = true
-		before = before || entry.Before == revision
+		if edited && !before && !written {
+			has[k] = p.Mark.plays()
+		}
 	}
-	return false, known && !before
+	return has
 }
 
-// largerTimes: what both sides gained may be in the list already, so the larger total, not the sum.
-func largerTimes(want map[string]listMark, l *gameList, peers map[string]listPeer) {
-	for k, m := range want {
-		if !m.GameTime.Set {
-			continue
-		}
-		m.GameTime.Value = peers[k].Mark.GameTime.Value
+// addOnce corrects merged marks for plays that are in the list already: only the peer's
+// newer ones are added to what the list has.
+func addOnce(want map[string]listMark, l *gameList, peers map[string]listPeer, has map[string]playTotal) {
+	for k, had := range has {
+		m, p, es := want[k], peers[k], listMark{}
 		if l != nil && l.games[k] != nil {
-			m.GameTime.Value = max(m.GameTime.Value, l.games[k].mark.GameTime.Value)
+			es = l.games[k].mark
 		}
-		if b := peers[k].Base; b != nil {
-			m.GameTime.Value = max(m.GameTime.Value, b.GameTime.Value)
+		count := addGain(int64(es.Count), int64(p.Mark.Count)-int64(had.Count), listCountMax)
+		m.Count = max(int(count), p.Mark.Count, p.Base.Count)
+		if m.GameTime.Set {
+			seconds := addGain(es.GameTime.Value, p.Mark.GameTime.Value-had.Time, math.MaxInt64)
+			m.GameTime.Value = max(seconds, p.Mark.GameTime.Value, p.Base.GameTime.Value)
 		}
 		want[k] = m
 	}
 }
 
-// Publish the receipt before the list. A retry applies that receipt only when
-// the list matches the recorded result. Keep the receipt of the currently
-// visible list as well, in case this transaction stops before its final rename.
-func recordTimePublish(dir *os.File, path, request string, before, after []byte, mode fs.FileMode, uid, gid int) error {
+// playsKept is what the list as it is now was noted to hold: an edit of ours for another
+// reason keeps it.
+func playsKept(path string, raw []byte) map[string]sentPlays {
+	journal := listPublications(path)
+	if len(journal) == 0 {
+		return nil
+	}
+	now := listDigest(raw)
+	for _, entry := range journal {
+		if entry.Output == now {
+			return entry.Games
+		}
+	}
+	return nil
+}
+
+// Publish the note before the list. It counts only when the list matches the recorded
+// result. Keep the note of the currently visible list as well, in case this transaction
+// stops before its final rename.
+func recordPublish(dir *os.File, path string, plays map[string]sentPlays, before, after []byte, mode fs.FileMode, uid, gid int) error {
 	previous := listDigest(before)
-	entries := []timePublish{{Request: request, Before: previous, Output: listDigest(after)}}
-	for _, entry := range timePublications(path) {
+	entries := []listPublish{{Before: previous, Output: listDigest(after), Games: plays}}
+	for _, entry := range listPublications(path) {
 		if entry.Output == previous {
 			entries = append(entries, entry)
 			break
@@ -263,7 +337,7 @@ func recordTimePublish(dir *os.File, path, request string, before, after []byte,
 	if e != nil {
 		return e
 	}
-	return replaceListFile(dir, path+timePublishSuffix, b, mode, uid, gid)
+	return replaceListFile(dir, path+publishSuffix, b, mode, uid, gid)
 }
 
 // A private/card pair has a separate baseline ledger. The two list renames
@@ -293,9 +367,9 @@ func privateBaseDigest(base map[string]listMark) string {
 	return listDigest(b)
 }
 
-func privateTimeAdvanced(want, base map[string]listMark) bool {
+func privatePlaysAdvanced(want, base map[string]listMark) bool {
 	for k, prior := range base {
-		if prior.GameTime.Set && want[k].GameTime.Value > prior.GameTime.Value {
+		if want[k].Count > prior.Count || prior.GameTime.Set && want[k].GameTime.Value > prior.GameTime.Value {
 			return true
 		}
 	}

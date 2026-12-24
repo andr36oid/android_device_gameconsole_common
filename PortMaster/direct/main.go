@@ -236,6 +236,8 @@ func main() {
 	}
 	var e error
 	switch os.Args[1] {
+	case "mounts":
+		e = mountCommand(os.Args[2:])
 	case "estheme-index":
 		e = esThemeIndex(os.Args[2:], os.Stdout)
 	case "estheme-extract":

@@ -31,7 +31,7 @@
     <string name="capacity_setting">Capacité</string>
     <string name="capacity_hint">Inscrite sur la batterie. Une valeur fausse fait dériver le pourcentage.</string>
     <string name="capacity_reset">Rétablir <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">La jauge utilise</string>
+    <string name="capacity">Le pourcentage se base sur</string>
     <string name="measure_title">Mesurer la capacité</string>
     <string name="measure_summary">Découvre ce que la batterie contient vraiment : une charge complète, puis jouez jusqu\'à ce que la console s\'éteigne</string>
     <string name="measure_how">Cela permet de savoir quelle charge la batterie contient vraiment, pour que le pourcentage soit plus précis.\n\n1. Chargez jusqu\'à ce que la console affiche « Chargée ».\n2. Débranchez et utilisez la console normalement jusqu\'à ce qu\'elle s\'éteigne toute seule. La mise en veille et les redémarrages ne posent pas de problème, mais ne la rechargez pas entre-temps.\n3. Rechargez-la puis rallumez-la. Le résultat s\'affiche ici.\n\nUne notification indique où en est la mesure.</string>
@@ -71,4 +71,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Préserver la batterie</string>
+    <string name="cx_deep_off_by_check">Désactivé - a échoué au test</string>
+    <string name="cx_deep_off_by_check_help">La console a désactivé le sommeil profond d\'elle-même : après une mise à jour, une veille de test au démarrage ne s\'est pas réveillée seule. Elle ne fait plus qu\'une veille légère jusqu\'à ce que vous réactiviez le sommeil profond ici.</string>
 </resources>

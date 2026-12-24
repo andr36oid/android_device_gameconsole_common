@@ -14,5 +14,5 @@ enum ReleaseSource {
     ReleaseSource(String system,String label,String repository){this.system=system;this.label=label;this.repository=repository;this.downloads="https://github.com/"+repository+"/releases/download/";}
     static ReleaseSource forSystem(String system){for(ReleaseSource source:values())if(source.system.equalsIgnoreCase(system))return source;return null;}
     static boolean explicitDefaultOnly(String system){return "arkos".equals(system)||"arkos4clone".equals(system)||"mustardos".equals(system);}
-    static String label(String system){ReleaseSource source=forSystem(system);return source==null?("openwrt".equals(system)?"OpenWrt":system):source.label;}
+    static String label(String system){if("davos".equals(system))return "DavOS";ReleaseSource source=forSystem(system);return source==null?("openwrt".equals(system)?"OpenWrt":system):source.label;}
 }

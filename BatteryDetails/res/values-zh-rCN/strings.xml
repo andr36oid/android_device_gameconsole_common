@@ -33,7 +33,7 @@
     <string name="capacity_setting">容量</string>
     <string name="capacity_hint">印在电池上。数值不对会导致电量百分比不准。</string>
     <string name="capacity_reset">重置为 <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">电量计当前使用</string>
+    <string name="capacity">百分比依据电量计的当前读数</string>
     <string name="measure_title">测量电池容量</string>
     <string name="measure_summary">测出电池真正能存多少电：充满一次，然后一直玩到掌机关机</string>
     <string name="measure_how">这样可以测出电池实际能充进多少电，让百分比更准确。\n\n1. 充电直到掌机显示已充满。\n2. 拔掉充电器，正常使用掌机，直到它自己关机。休眠和重启没关系，但中间不要充电。\n3. 充满电后重新开机，结果会显示在这里。\n\n通知会显示测量进度。</string>
@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> 分钟</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> 小时 <xliff:g id="minutes">%2$d</xliff:g> 分钟</string>
     <string name="limit_title">电池养护</string>
+    <string name="cx_deep_off_by_check">关闭 - 启动检查未通过</string>
+    <string name="cx_deep_off_by_check_help">掌机自行关闭了深度睡眠：更新后，启动时的测试睡眠没能自行唤醒。在这里重新开启深度睡眠之前，掌机会使用浅度睡眠。</string>
 </resources>

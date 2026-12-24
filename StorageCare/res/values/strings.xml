@@ -69,7 +69,7 @@
     <string name="about_thumbs">Box art and title pictures RetroArch downloaded for its game lists. Getting them back needs Wi-Fi.</string>
     <string name="about_shots">Screenshots from RetroArch, PPSSPP and Android. Camera and other pictures are not listed.</string>
     <string name="about_apks">App installers in Download and at the top of EASYROMS. Installed apps stay installed.</string>
-    <string name="about_dups">ROMs that are byte for byte the same as one in another folder. The copy shown under "same as" stays.</string>
+    <string name="about_dups">ROMs that are byte for byte the same as one in another folder. The copy shown under \"same as\" stays.</string>
     <string name="about_broken">These files are cut off, empty or miss a part, usually after a copy or download that stopped. Copy them to the card again, or remove them.</string>
     <string name="group_more">And %1$d smaller ones, not shown. Pick all or none decides for them.</string>
     <string name="pick_all">Pick all</string>

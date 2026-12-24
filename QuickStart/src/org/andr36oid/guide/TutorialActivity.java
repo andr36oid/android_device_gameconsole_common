@@ -10,7 +10,6 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.database.ContentObserver;
-import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -37,7 +36,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -193,11 +191,14 @@ public class TutorialActivity extends Activity {
     private boolean mMousePolling;
     private final float[] mStickAxes = new float[4];
 
-    // Sound check (issue #5): the looping tune, and the intended stick-fix values so a chip
-    // shows its new state right away, before the helper reports back
-    private MediaPlayer mSound;
+    // Sound check (issue #5): the step's own pages and the tune, while it is shown; and the
+    // intended stick-fix values so a chip shows its new state right away, before the helper
+    // reports back
+    private SoundCheck mSoundCheck;
     private boolean[] mStickFlags;
     private boolean mStickSwap;
+    private static final String XY_SWAP = "stick_xyswap";
+    private int mStickXY;
 
     /** Whether a tutorial is open in this process, on screen or not. */
     static boolean isAlive() {
@@ -269,7 +270,12 @@ public class TutorialActivity extends Activity {
         mCheckButton = findViewById(R.id.check_buttons);
         mNext = findViewById(R.id.next);
 
-        mBack.setOnClickListener(v -> goBack());
+        // On the sound check the Back button goes back a page there first, like B
+        mBack.setOnClickListener(v -> {
+            if (mSoundCheck == null || !mSoundCheck.onBack()) {
+                goBack();
+            }
+        });
         mSecondary.setOnClickListener(v -> {
             if (current().id == STEP_DONE) {
                 openGuide();
@@ -506,7 +512,9 @@ public class TutorialActivity extends Activity {
     protected void onPause() {
         mResumed = false;
         // Don't keep the sound-check clip looping when the wizard is backgrounded.
-        stopSound();
+        if (mSoundCheck != null) {
+            mSoundCheck.onPaused();
+        }
         super.onPause();
     }
 
@@ -625,15 +633,14 @@ public class TutorialActivity extends Activity {
         } else if (step.id == STEP_SOUND) {
             mSeenSound = true;
         }
-        // The sound check wants one of its three answers on a first start
+        // The sound check wants an answer on a first start ("sounds good", or "move on" after
+        // the fixes); SoundCheck has both
         mSecondary.setVisibility(step.id == STEP_SOUND && mustAnswer()
                 ? View.GONE : View.VISIBLE);
         startDetectors();
         updateState();
-        final View soundFirst = step.id == STEP_SOUND ? mExtra.findViewById(R.id.sound_play)
-                : null;
-        if (soundFirst != null) {
-            soundFirst.requestFocus();
+        if (mSoundCheck != null) {
+            mSoundCheck.focusFirst();
         } else {
             mNext.requestFocus();
         }
@@ -912,7 +919,18 @@ public class TutorialActivity extends Activity {
             // Y replays the tune; the up is swallowed so it isn't used again
             if (first) {
                 mSwallowUp.put(key, true);
-                replaySound();
+                if (mSoundCheck != null) mSoundCheck.replay();
+            }
+            return true;
+        }
+
+        if (current().id == STEP_SOUND
+                && (key == KeyEvent.KEYCODE_BUTTON_L1 || key == KeyEvent.KEYCODE_BUTTON_R1)) {
+            // Up and down move through the sound check's buttons, so L1 and R1 scroll the
+            // text on the left, in case it is longer than the screen
+            if (down) {
+                final int direction = key == KeyEvent.KEYCODE_BUTTON_L1 ? -1 : 1;
+                mTextScroll.smoothScrollBy(0, direction * mTextScroll.getHeight() / 3);
             }
             return true;
         }
@@ -931,7 +949,10 @@ public class TutorialActivity extends Activity {
         if (key == KeyEvent.KEYCODE_BUTTON_B || key == KeyEvent.KEYCODE_BACK) {
             if (first) {
                 mSwallowUp.put(key, true);
-                goBack();
+                // The sound check's own pages go back first (a fix being tried is undone)
+                if (mSoundCheck == null || !mSoundCheck.onBack()) {
+                    goBack();
+                }
             }
             return true;
         }
@@ -1006,7 +1027,8 @@ public class TutorialActivity extends Activity {
         final int id = current().id;
         return id == STEP_SOUND
                 || (id == STEP_STICKS
-                        && (KtApply.available("stick_invert") || KtApply.available("stick_swap")));
+                        && (KtApply.available("stick_invert") || KtApply.available("stick_swap")
+                                || KtApply.available(XY_SWAP)));
     }
 
     /**
@@ -1028,7 +1050,9 @@ public class TutorialActivity extends Activity {
         final Button chipX = controls.findViewById(R.id.chip_invert_x);
         final Button chipY = controls.findViewById(R.id.chip_invert_y);
         final Button chipSwap = controls.findViewById(R.id.chip_swap);
-        if (!haveInvert && !haveSwap) {
+        final boolean haveXY = KtApply.available(XY_SWAP);
+        final Button chipXY = controls.findViewById(R.id.chip_xyswap);
+        if (!haveInvert && !haveSwap && !haveXY) {
             // This console has no stick knobs: just the dots, as before
             controls.findViewById(R.id.stick_fix_hint).setVisibility(View.GONE);
             controls.findViewById(R.id.stick_chips).setVisibility(View.GONE);
@@ -1057,6 +1081,33 @@ public class TutorialActivity extends Activity {
         } else {
             chipSwap.setVisibility(View.GONE);
         }
+
+        if (haveXY) {
+            // The index is the kernel mask. Keep the selection while the helper catches up.
+            final String[] choices = {getString(R.string.av_xy_off), getString(R.string.button_left),
+                    getString(R.string.button_right), getString(R.string.av_xy_both)};
+            final String value = KtApply.current(XY_SWAP);
+            mStickXY = value.matches("[0-3]") ? Integer.parseInt(value) : 0;
+            updateXYChip(chipXY, choices);
+            chipXY.setOnClickListener(v -> new AlertDialog.Builder(this)
+                    .setTitle(R.string.av_chip_xyswap)
+                    .setSingleChoiceItems(choices, mStickXY, (dialog, which) -> {
+                        dialog.dismiss();
+                        mStickXY = which;
+                        KtApply.set(XY_SWAP, Integer.toString(which));
+                        updateXYChip(chipXY, choices);
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show());
+        } else {
+            chipXY.setVisibility(View.GONE);
+        }
+    }
+
+    private void updateXYChip(Button chip, String[] choices) {
+        chip.setText(getString(R.string.av_xy_state, getString(R.string.av_chip_xyswap),
+                choices[mStickXY]));
+        chip.setActivated(mStickXY != 0);
     }
 
     /** Whether either of the two flags of an axis pair differs from the kernel's default. */
@@ -1099,141 +1150,36 @@ public class TutorialActivity extends Activity {
         return sb.toString();
     }
 
-    /** Sound step: a button that starts the looping tune, and the three answers. */
+    /**
+     * Sound step: SoundCheck fills the right-hand side and, page by page, the text on the
+     * left. Every sound tweak is there, by problem and all together.
+     */
     private void buildSoundCheck() {
-        final View sound = getLayoutInflater().inflate(R.layout.tutorial_sound, mExtra, false);
-        mExtra.addView(sound);
-        sound.findViewById(R.id.option_speaker).setOnClickListener(v -> onHeardSpeaker());
-        sound.findViewById(R.id.option_hp).setOnClickListener(v -> onHeardHeadphones());
-        sound.findViewById(R.id.option_none).setOnClickListener(v -> onNoSound());
-        // Nothing plays until the user asks for it: no tune out of the blue in a quiet room
-        final Button play = sound.findViewById(R.id.sound_play);
-        final TextView status = sound.findViewById(R.id.sound_status);
-        final int[] answers = {R.id.option_speaker, R.id.option_hp, R.id.option_none};
-        for (int id : answers) {
-            sound.findViewById(id).setEnabled(false);
-        }
-        play.setOnClickListener(v -> {
-            replaySound();
-            status.setText(R.string.av_sound_playing);
-            play.setText(R.string.av_sound_play_again);
-            for (int id : answers) {
-                sound.findViewById(id).setEnabled(true);
+        mSoundCheck = new SoundCheck(this, mExtra, new SoundCheck.Host() {
+            @Override
+            public void showSoundText(CharSequence title, CharSequence body) {
+                mTitle.setText(title);
+                mBody.setText(body);
+                mTextScroll.scrollTo(0, 0);
+                // Once laid out: tell the sound check whether L1/R1 are needed to read it all
+                mTextScroll.post(() -> {
+                    final View text = mTextScroll.getChildAt(0);
+                    if (mSoundCheck != null && text != null) {
+                        mSoundCheck.setTextOverflows(text.getHeight() > mTextScroll.getHeight());
+                    }
+                });
             }
-            sound.findViewById(R.id.option_speaker).requestFocus();
+
+            @Override
+            public void soundAnswered() {
+                goNext();
+            }
+
+            @Override
+            public boolean isSoundResumed() {
+                return mResumed;
+            }
         });
-    }
-
-    /** Heard from the speaker: nothing to change. */
-    private void onHeardSpeaker() {
-        toast(R.string.av_sound_speaker_ok);
-        goNext();
-    }
-
-    /**
-     * Headphones: plug them in and confirm. Still nothing means the jack's detection is likely
-     * wired the other way on this clone, so flip it (hp_det_flip) and listen again.
-     */
-    private void onHeardHeadphones() {
-        new AlertDialog.Builder(this)
-                .setMessage(R.string.av_sound_hp_prompt)
-                .setPositiveButton(R.string.av_sound_hp_hear, (d, w) -> goNext())
-                .setNegativeButton(R.string.av_sound_hp_still, (d, w) -> {
-                    final boolean applied = KtApply.available("hp_det_flip");
-                    if (applied) {
-                        KtApply.set("hp_det_flip", "Y");
-                        replaySound();
-                    }
-                    confirmHearNow(applied ? R.string.av_sound_hp_fixed
-                            : R.string.av_sound_hp_no_fix, applied ? "hp_det_flip" : null);
-                })
-                .show();
-    }
-
-    /**
-     * No sound at all: drive the speaker and headphones together (spk_hp_force, the SPK_HP
-     * fallback) and replay. If it's still silent, go back to the default and move on.
-     */
-    private void onNoSound() {
-        final boolean applied = KtApply.available("spk_hp_force");
-        if (applied) {
-            KtApply.set("spk_hp_force", "1");
-            replaySound();
-        }
-        confirmHearNow(applied ? R.string.av_sound_force_applied : R.string.av_sound_no_knob,
-                applied ? "spk_hp_force" : null);
-    }
-
-    /**
-     * After applying an audio fix: yes moves on and keeps it; no puts the knob back to the
-     * default (so a wrong guess changes nothing) and moves on. B dismisses either way, so the
-     * user is never stuck.
-     */
-    private void confirmHearNow(int message, String appliedKey) {
-        // A speculative audio tweak was just applied; the user MUST confirm whether it
-        // helped. Make the dialog non-cancelable (and revert on any stray dismiss) so a
-        // Back press can't leave a wrong guess applied across reboots.
-        new AlertDialog.Builder(this)
-                .setMessage(message)
-                .setCancelable(false)
-                .setOnCancelListener(d -> {
-                    if (appliedKey != null) {
-                        KtApply.clear(appliedKey);
-                    }
-                    goNext();
-                })
-                .setPositiveButton(R.string.av_sound_hear_yes, (d, w) -> goNext())
-                .setNegativeButton(R.string.av_sound_hear_no, (d, w) -> {
-                    if (appliedKey != null) {
-                        KtApply.clear(appliedKey);
-                    }
-                    toast(R.string.av_sound_left_default);
-                    goNext();
-                })
-                .show();
-    }
-
-    private void toast(int message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-    }
-
-    private void startSound() {
-        stopSound();
-        try {
-            mSound = MediaPlayer.create(this, R.raw.sound_check);
-            if (mSound != null) {
-                mSound.setLooping(true);
-                mSound.start();
-            }
-        } catch (RuntimeException e) {
-            Log.w(TAG, "Couldn't play the sound check", e);
-        }
-    }
-
-    private void replaySound() {
-        if (mSound == null) {
-            startSound();
-            return;
-        }
-        try {
-            mSound.seekTo(0);
-            if (!mSound.isPlaying()) {
-                mSound.start();
-            }
-        } catch (RuntimeException e) {
-            startSound();
-        }
-    }
-
-    private void stopSound() {
-        if (mSound != null) {
-            try {
-                mSound.release();
-            } catch (RuntimeException e) {
-                // already gone
-            }
-            mSound = null;
-        }
     }
 
     // ---- FN, the shade and the power button: watched from the outside
@@ -1273,6 +1219,10 @@ public class TutorialActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
+        if (mSoundCheck != null) {
+            // Out of sight in the middle of trying a sound fix: it is undone, not kept
+            mSoundCheck.onHidden();
+        }
         // Not when the screen just went off: that's the power step
         if (mFirstStart || mInSetup || mCheckOpen || isFinishing() || !isInteractive()) {
             return;
@@ -1421,7 +1371,11 @@ public class TutorialActivity extends Activity {
         }
         mMousePolling = false;
         mHandler.removeCallbacks(mMousePoll);
-        stopSound();
+        if (mSoundCheck != null) {
+            // Leaving the step: no fix that is being tried stays behind
+            mSoundCheck.leave();
+            mSoundCheck = null;
+        }
     }
 
     private final Runnable mMousePoll = new Runnable() {

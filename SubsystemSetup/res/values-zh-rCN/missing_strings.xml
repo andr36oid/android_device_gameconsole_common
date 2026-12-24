@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subsystem_intro">在运行 andr36oid 的同时，在掌机上运行 Linux。dArkOSen 包含 EmulationStation 和 PortMaster。将移植游戏复制到游戏卡，在子系统中游玩，然后退出返回 Android。</string>
+    <string name="subsystem_intro">在运行 andr36oid 的同时，在掌机上运行一个 Linux 系统。游戏系统自带自己的游戏菜单和 PortMaster。把移植游戏复制到游戏卡，在子系统中游玩，然后退出返回 Android。</string>
     <string name="subsystem_open_os">启动 rootfs</string>
     <string name="subsystem_open_os_summary">按镜像通常的方式启动其自带前端</string>
     <string name="subsystem_open_init">启动 rootfs（原生 init）</string>
     <string name="subsystem_open_init_summary">实验性功能：启动镜像自带的启动程序。可能无法接管屏幕。</string>
     <string name="subsystem_home_body">启动 rootfs，以镜像通常的方式运行 Linux，或直接启动 EmulationStation 或附带的 PortMaster。这些启动方式使用自动检测到的镜像。完全交接会将屏幕交给 Linux，并关闭 Android 应用。启动前请保存工作。\n\n使用设置步骤准备游戏卡，或使用高级模式选择其他 Linux 镜像和实时启动控制台。在 Android 设置 &gt; 系统 &gt; 默认启动子系统中选择开机时启动的内容。</string>
-    <string name="subsystem_ports_note">dArkOSen 已包含 PortMaster。只需将移植游戏复制到游戏卡即可。此向导会检查 rootfs 镜像，但不会验证移植游戏。</string>
+    <string name="subsystem_ports_note">游戏系统已包含 PortMaster。你只需把移植游戏复制到游戏卡即可。此向导会检查 rootfs 镜像，但不会验证移植游戏。</string>
     <string name="subsystem_settings_body">找到 Linux 镜像后，在 Android 设置 &gt; 系统 &gt; 默认启动子系统中选择开机时启动的内容。在那里选择 EmulationStation 或 PortMaster 作为默认目标。在此处使用高级模式选择镜像，或更改 Linux 与 Android 共享主机的方式。</string>
     <string name="subsystem_boot_summary">选择开机时进入 Android 还是 Linux，以及要打开的 Linux 应用</string>
     <string name="subsystem_boot_override">掌机将启动 Linux 子系统。开机时按住 START 可改为启动 Android。</string>
     <string name="subsystem_boot_android_override">掌机将启动 Android。开机时按住 START 可改为启动 Linux 子系统。</string>
     <string name="subsystem_target_os">启动 rootfs</string>
     <string name="subsystem_target_init">原生 init 启动（实验性）</string>
-    <string name="subsystem_init_warning">原生 init 启动是实验性功能。它会启动镜像自带的启动程序，而不是直接启动前端，就像固件在其原生硬件上的启动方式一样。某些镜像（包括 dArkOSen）可能无法接管屏幕，导致黑屏。如果发生这种情况，请按住电源键强制重启。除非正在测试此功能，否则请使用普通启动。</string>
+    <string name="subsystem_init_warning">原生 init 启动是实验性功能。它会启动镜像自带的启动程序，而不是直接启动前端，就像固件在其原生硬件上的启动方式一样。某些镜像可能无法接管屏幕，导致黑屏。如果发生这种情况，请按住电源键强制重启。除非你正在测试此功能，否则请使用普通启动。</string>
     <string name="subsystem_provisioning">正在设置 dArkOSen</string>
     <string name="subsystem_cleanup_failed">Linux 清理失败。需要恢复或重启；请查看会话日志。</string>
     <string name="asl_recover">重试 Linux 清理</string>
     <string name="subsystem_step_portmaster">2. 安装 PortMaster</string>
     <string name="subsystem_step_portmaster_summary">使用官方 Install.Full.PortMaster.sh，将 PortMaster 安装到同一张卡的 tools/PortMaster/ 中。推荐使用完整安装程序，因为它支持离线运行。</string>
-    <string name="subsystem_image_picker">当前 dArkOSen 镜像</string>
+    <string name="subsystem_image_picker">当前使用的游戏系统镜像</string>
     <string name="subsystem_image_automatic">自动</string>
     <string name="subsystem_image_none">游戏卡的 subsystem/darkosen/ 中没有 .img 文件</string>
     <string name="subsystem_image_missing">所选镜像不存在。请插入对应的卡，或选择其他镜像。</string>
@@ -32,7 +32,7 @@
     <string name="subsystem_image_fallback">优化副本不可用或已过期。正在使用原始镜像。</string>
     <string name="subsystem_prefer_erofs">有可用优化副本时使用它</string>
     <string name="subsystem_prefer_erofs_summary">关闭后将运行所选的原始镜像。</string>
-    <string name="subsystem_optimize">优化 dArkOSen 镜像</string>
+    <string name="subsystem_optimize">优化游戏系统镜像</string>
     <string name="subsystem_optimize_summary">为 %1$s 创建更快的压缩副本。原始镜像会保留。</string>
     <string name="subsystem_optimize_time">大约需要 10 到 30 分钟。请保持游戏卡插入并接通电源。</string>
     <string name="subsystem_optimize_preparing">正在检查所选镜像和可用空间</string>
@@ -52,7 +52,7 @@
     <string name="subsystem_optimize_exists">已存在同名输出。请选择它，或重命名后重试。</string>
     <string name="subsystem_optimize_failed">无法完成优化。原始镜像仍然可用。</string>
     <string name="subsystem_optimize_source_changed">原始镜像已更改。请检查后重试。</string>
-    <string name="subsystem_optimize_invalid">此文件不是受支持的 dArkOSen 镜像。</string>
+    <string name="subsystem_optimize_invalid">此文件不是受支持的游戏系统镜像。</string>
     <string name="subsystem_optimize_tool_missing">此系统版本中没有可用的优化工具。</string>
     <string name="subsystem_optimize_mkfs_failed">无法创建压缩镜像。原始镜像仍然可用。</string>
     <string name="subsystem_optimize_verify_failed">压缩镜像验证失败。原始镜像仍然可用。</string>
@@ -63,7 +63,7 @@
     <string name="subsystem_optimize_name_too_long">镜像名称对于优化副本来说太长。请缩短名称后重新选择。</string>
     <string name="subsystem_launch_no_ack">启动服务未确认请求。请重试。</string>
     <string name="asl_es">EmulationStation</string>
-    <string name="asl_optimize_benefit">优化会缩小 dArkOSen 并加快启动。镜像会重新打包为压缩 EROFS，因此占用的卡空间大幅减少，游戏和移植游戏也会明显更快启动。</string>
+    <string name="asl_optimize_benefit">优化会缩小游戏系统并加快启动。镜像会重新打包为压缩 EROFS，因此占用的卡空间大幅减少，游戏和移植游戏也会明显更快地启动。</string>
     <string name="asl_phase_preparing">正在准备镜像</string>
     <string name="asl_phase_building">正在转换为 EROFS</string>
     <string name="asl_phase_verifying">正在验证转换后的镜像</string>
@@ -72,9 +72,7 @@
     <string name="asl_op_written">已写入 %1$s</string>
     <string name="asl_op_detail">%1$s - %2$s 秒</string>
     <string name="asl_perf_note">请先在 Android 中设置性能配置和超频。子系统会保留 Android 的 CPU 和 GPU 设置，不会应用自己的设置，因此游戏会使用进入前所选的设置。</string>
-    <string name="asl_daijishou_cores">允许 Daijishou 使用 dArkOSen 核心（选择备用播放器）</string>
-    <string name="asl_daijishou_tools">在 Daijishou 中显示 dArkOSen 工具（PortMaster、着色器、主题工具）</string>
-    <string name="asl_daijishou_disabled">请在子系统设置中启用 Daijishou 的 dArkOSen 核心，然后选择 RetroArch（dArkOSen）。Android RetroArch 是默认播放器。</string>
+    <string name="asl_daijishou_tools">在 Daijishou 中显示游戏系统工具（PortMaster、着色器、主题工具）</string>
     <string name="ss_brand">andr36oid Linux 子系统</string>
     <string name="ss_checking">正在检查</string>
     <string name="ss_not_setup">未设置</string>
@@ -82,7 +80,7 @@
     <string name="ss_play">游玩</string>
     <string name="ss_play_note">打开 EmulationStation 或 RetroArch</string>
     <string name="ss_setup">设置</string>
-    <string name="ss_setup_note">准备 dArkOSen 进行首次启动</string>
+    <string name="ss_setup_note">为首次启动准备游戏系统</string>
     <string name="ss_optimize">优化镜像</string>
     <string name="ss_optimize_note">减少空间占用并更快启动游戏</string>
     <string name="ss_optimized_note">所选镜像有优化副本</string>
@@ -93,14 +91,14 @@
     <string name="ss_logs">日志和状态</string>
     <string name="ss_logs_note">启动控制台、镜像检查和恢复</string>
     <string name="ss_view_log">查看日志</string>
-    <string name="ss_progress">正在启动 dArkOSen</string>
+    <string name="ss_progress">正在启动游戏系统</string>
     <string name="ss_progress_note">可以离开此页面，稍后回来查看进度。</string>
     <string name="ss_phase_waiting">正在等待子系统服务</string>
     <string name="ss_phase_scan">正在检查镜像</string>
     <string name="ss_phase_select">正在切换当前镜像</string>
     <string name="ss_phase_stop">正在返回 Android</string>
     <string name="ss_phase_run">正在准备 Linux 会话</string>
-    <string name="ss_running">dArkOSen 正在运行</string>
+    <string name="ss_running">游戏系统正在运行</string>
     <string name="ss_loading_timeout">镜像检查耗时超过平常。正在自动重试；请检查游戏卡或查看日志。</string>
     <string name="ss_image_summary">%1$s - %2$s</string>
     <string name="ss_image_sizes">原始 %1$s - 优化 %2$s</string>
@@ -182,7 +180,7 @@
     <string name="ss_extract_saving_description">正在完成并删除归档文件。</string>
     <string name="ss_extract_done">解压完成</string>
     <string name="ss_extract_done_description">版本镜像已就绪。继续设置即可使用。</string>
-    <string name="ss_extract_error_archive">该文件不是有效的 dArkOSen 版本归档文件。</string>
+    <string name="ss_extract_error_archive">这不是有效的游戏系统发行包。</string>
     <string name="ss_extract_error_incomplete">归档文件不完整。缺少部分分卷。</string>
     <string name="ss_extract_error_failed">解压失败。归档文件可能已损坏。</string>
     <string name="subsystem_exit_hold">按住 Select + Start 退出游戏</string>

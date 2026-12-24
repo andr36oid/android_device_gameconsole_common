@@ -93,12 +93,84 @@ public class SetupAppsActivity extends Activity {
         findViewById(R.id.all).setOnClickListener(v -> tickAll());
         findViewById(R.id.next).setOnClickListener(v -> done());
         findViewById(R.id.back).requestFocus();
+        if (splitRelease() && !new File(APPS, "andr36oid-apps.json").isFile()) {
+            offerApps();
+            return;
+        }
         // Reading 20 APKs takes a moment: off the main thread, with a spinner and
         // Continue off until the list is there (left early, nothing would be left out)
         new Thread(() -> {
             final List<App> apps = readApps();
             runOnUiThread(() -> show(apps));
         }, "SetupApps").start();
+    }
+
+    static boolean splitRelease() {
+        return !SystemProperties.get("ro.andr36oid.apps_sha256", "").isEmpty()
+                && APPS.isDirectory();
+    }
+
+    static boolean available(Activity activity) {
+        return splitRelease() && Settings.Global.getInt(activity.getContentResolver(),
+                SETTING_CHOSEN, 0) != 1;
+    }
+
+    private static final String FETCH = "sys.andr36oid.ota.fetch_state";
+    private android.widget.Button getApps;
+    private android.widget.TextView message;
+    private int polls;
+
+    private void offerApps() {
+        final boolean wizard = SetupPages.isPage(this);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(24), dp(16), dp(24), dp(16));
+        message = new android.widget.TextView(this);
+        message.setTextSize(16);
+        message.setText(R.string.setup_apps_get_body);
+        page.addView(message);
+        getApps = new android.widget.Button(this);
+        // the bytes of the release's apps ZIP
+        getApps.setText(getString(R.string.setup_apps_get,
+                android.text.format.Formatter.formatShortFileSize(this, 1_348_503_940L)));
+        getApps.setOnClickListener(v -> {
+            try {
+                SystemProperties.set(FETCH, "requested");
+                SystemProperties.set("sys.andr36oid.ota.fetch_apps", "1");
+                polls = 0;
+                watchFetch();
+            } catch (RuntimeException e) {
+                message.setText(R.string.setup_apps_not_started);
+            }
+        });
+        page.addView(getApps);
+        android.widget.Button skip = new android.widget.Button(this);
+        skip.setText(wizard ? R.string.setup_apps_skip : R.string.tutorial_back);
+        skip.setOnClickListener(v -> {
+            if (wizard) SetupPages.next(this);
+            else finish();
+        });
+        page.addView(skip);
+        setContentView(page);
+        getApps.requestFocus();
+        if ("working".equals(SystemProperties.get(FETCH))) watchFetch();
+    }
+
+    private void watchFetch() {
+        if (isFinishing() || isDestroyed()) return;
+        String state = SystemProperties.get(FETCH);
+        if ("done".equals(state) && new File(APPS, "andr36oid-apps.json").isFile()) {
+            recreate();
+        } else if (("requested".equals(state) && ++polls < 15)
+                || ("working".equals(state)
+                    && "running".equals(SystemProperties.get("init.svc.andr36oid-apps-fetch")))) {
+            getApps.setEnabled(false);
+            message.setText(R.string.setup_apps_getting);
+            getApps.postDelayed(this::watchFetch, 1000);
+        } else {
+            getApps.setEnabled(true);
+            message.setText(R.string.setup_apps_get_failed);
+        }
     }
 
     private List<App> readApps() {
@@ -359,7 +431,8 @@ public class SetupAppsActivity extends Activity {
             // They are installed at the next start then
             Log.w(TAG, "Couldn't start the install", e);
         }
-        SetupPages.next(this);
+        if (SetupPages.isPage(this)) SetupPages.next(this);
+        else finish();
     }
 
     private int dp(int dp) {

@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Para uma pergunta no chat da comunidade. O relatório de problema também os inclui.</string>
     <string name="usb_check_copied">Detalhes copiados</string>
     <string name="usb_check_about">O chip identifica o dispositivo (fabricante:modelo). Indique-o ao pedir ajuda. Prima A num dispositivo para ver todas as informações disponíveis na consola.</string>
+    <string name="usb_check_computer">Ligado a um computador</string>
+    <string name="usb_check_computer_summary">A ligação ao computador funciona. Esta página lista os acessórios ligados à consola, e não há nenhum.</string>
+    <string name="usb_check_radios_off">Suportado, mas os drivers de Wi-Fi e Bluetooth estão desligados. Em Ajustes do kernel, defina Desativar rádios no arranque como Desligado e reinicie.</string>
 </resources>

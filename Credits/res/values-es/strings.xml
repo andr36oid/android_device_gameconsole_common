@@ -14,7 +14,7 @@
     <string name="credits_on_youtube">en YouTube</string>
 
     <string name="credits_based_on">Basado en el trabajo previo de</string>
-    <string name="credits_djparentx">Kernel Linux 5.10 de dArkOSen</string>
+    <string name="credits_djparentx">Kernel Linux 5.10 de DavOS, y DavPSP</string>
     <string name="credits_lineageos">La ROM de Android libre y de código abierto</string>
     <string name="credits_android">de Google</string>
     <string name="credits_bfi">Inserción de fotograma negro, de PakoVM</string>
@@ -23,8 +23,7 @@
     <string name="credits_yabasanshiro">El emulador de Saturn, de pirry y devMiyax</string>
     <string name="credits_azahar">El emulador de 3DS, del equipo de Azahar, sucesor de Citra</string>
     <string name="credits_pocketnative">Ejecuta juegos de 3DS de forma nativa, recompilados para la consola, por whovian64</string>
-    <string name="credits_deadstation">El emulador de PSP basado en PPSSPP, de tyrannotorus</string>
-    <string name="credits_deadcast">El emulador de Dreamcast basado en Flycast, de tyrannotorus</string>
+    <string name="credits_tyrannotorus">Deadstation (PSP, basado en PPSSPP) y Deadcast (Dreamcast, basado en Flycast)</string>
     <string name="credits_gammaos">Ideas e inspiración, de TheGammaSqueeze</string>
     <string name="credits_fpsmeter">Cómo el overlay de rendimiento mide los FPS de los juegos, de rdevz-ph</string>
 

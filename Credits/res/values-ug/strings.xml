@@ -10,7 +10,7 @@
     <string name="credits_role_beta">سىناق نەشرىگە پىكىر</string>
     <string name="credits_on_youtube">YouTube دا</string>
     <string name="credits_based_on">تۆۋەندىكىلەرنىڭ ئىلگىرىكى ئىشلىرىغا تاياندى</string>
-    <string name="credits_djparentx">dArkOSen دىكى Linux 5.10 يادروسى</string>
+    <string name="credits_djparentx">DavOS دىكى Linux 5.10 يادروسى ۋە DavPSP</string>
     <string name="credits_lineageos">ئەركىن، ئوچۇق مەنبەلىك Android ROM</string>
     <string name="credits_android">Google ئىشلىگەن</string>
     <string name="credits_bfi">قارا رامكا قىستۇرۇش، PakoVM</string>
@@ -19,8 +19,7 @@
     <string name="credits_yabasanshiro">Saturn تەقلىدلىگۈچى، pirry ۋە devMiyax</string>
     <string name="credits_azahar">3DS تەقلىدلىگۈچى، Azahar گۇرۇپپىسى، Citra نىڭ داۋامى</string>
     <string name="credits_pocketnative">3DS ئويۇنلىرىنى ئويۇن ماشىنىسى ئۈچۈن قايتا تەرجىمە قىلىپ بىۋاسىتە ئىجرا قىلىدۇ، whovian64</string>
-    <string name="credits_deadstation">PPSSPP ئاساسىدىكى PSP تەقلىدلىگۈچى، tyrannotorus</string>
-    <string name="credits_deadcast">Flycast ئاساسىدىكى Dreamcast تەقلىدلىگۈچى، tyrannotorus</string>
+    <string name="credits_tyrannotorus">Deadstation (PSP، PPSSPP ئاساسىدا) ۋە Deadcast (Dreamcast، Flycast ئاساسىدا)</string>
     <string name="credits_gammaos">پىكىر ۋە ئىلھام، TheGammaSqueeze</string>
     <string name="credits_fpsmeter">ئېكراندىكى ئىقتىدار كۆرسەتكۈچىنىڭ ئويۇن FPS نى ئۆلچەش ئۇسۇلى، rdevz-ph</string>
     <string name="credits_example_music">ئۈلگە مۇزىكا ئىگىسى</string>

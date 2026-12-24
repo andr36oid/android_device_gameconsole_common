@@ -11,16 +11,17 @@ out=$(realpath -m "$2")
 : "${NDK:?}" "${JOBS:=4}"
 b=$src/.build-android
 flags='-march=armv8-a -mtune=cortex-a35 -mno-outline-atomics'
-# v2.7 exports every symbol, bundled glslang included. Upstream later added
-# shell/libretro/link.T (global: retro_*; local: *) for that; do the same here.
-mkdir -p "$b"
-printf '{\n   global: retro_*;\n   local: *;\n};\n' >"$b/link.T"
+# The fork's CMake links with shell/libretro/link.T (global: retro_*; local: *) since the upstream merge.
+# FLYCAST_A35*: the app's Cortex-A35 JIT (register-held cycle counter, the fight JIT paths) and the Mali
+# paths, as in the Flycast app. No PGO: the app's profile comes from NDK 28's clang, these cores use r27c.
+# AICA_DEFERRED: the sound chip on a core of its own, core option "Sound Chip on Its Own Core" (Auto).
 cmake -S "$src" -B "$b" -DCMAKE_BUILD_TYPE=Release \
-	-DCMAKE_SHARED_LINKER_FLAGS="-Wl,--version-script,$b/link.T" \
 	-DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
 	-DANDROID_PLATFORM=android-24 -DANDROID_ABI=arm64-v8a -DANDROID_STL=c++_static \
 	-DCMAKE_C_FLAGS="$flags" -DCMAKE_CXX_FLAGS="$flags" \
-	-DLIBRETRO=ON -DUSE_VULKAN=ON -DUSE_OPENMP=OFF
+	-DLIBRETRO=ON -DUSE_VULKAN=ON -DUSE_OPENMP=OFF \
+	-DFLYCAST_A35=ON -DFLYCAST_A35_FIGHT_JIT=ON -DFLYCAST_A35_REGISTER_CYCLES=ON -DFLYCAST_A35_MALI=ON \
+	-DFLYCAST_A35_AICA_DEFERRED=ON
 cmake --build "$b" --target flycast_libretro -j "$JOBS"
 so=$(find "$b" -maxdepth 2 -name 'flycast_libretro*.so' | head -n1)
 [ -n "$so" ]

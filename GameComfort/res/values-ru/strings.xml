@@ -118,4 +118,16 @@
     <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
     <string name="wifi_off_in_games">Wi-Fi выключен в играх</string>
     <string name="wifi_off_in_games_summary">Экономит заряд. Wi-Fi включается обратно в лаунчере и остаётся включённым, пока работают Remote Control, Cast или точка доступа.</string>
+    <string name="game_mode_level">Режим</string>
+    <string-array name="game_mode_level_entries"><item>Выкл.</item>
+        <item>Тихий</item>
+        <item>Стабильный</item>
+        <item>Макс</item></string-array>
+    <string-array name="game_mode_level_summaries"><item>Выкл. - в играх ничего не меняется, в том числе в «Авторежиме»</item>
+        <item>Тихий - без уведомлений, пока включён игровой режим</item>
+        <item>Стабильный - как «Тихий», и в каждой игре частоты не ниже штатной полной скорости; выбранный вами разгон может быть выше</item>
+        <item>Макс - как «Стабильный», и в играх графика и память работают на максимальной скорости, в том числе с выбранным разгоном</item></string-array>
+    <string name="first_start_busy">andr36oid ещё готовит приложения. Несколько минут всё может работать медленно, потом - на полной скорости.</string>
+    <string name="game_not_loaded">Не удалось загрузить %1$s. Возможно, файл повреждён или неполный, или не хватает файла BIOS.</string>
+    <string name="game_not_loaded_arcade">Не удалось загрузить %1$s. Аркадным играм нужен набор, сделанный для этого эмулятора: %2$s.</string>
 </resources>

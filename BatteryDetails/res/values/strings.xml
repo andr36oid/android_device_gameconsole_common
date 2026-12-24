@@ -74,4 +74,7 @@
     <!-- Durations -->
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
+    <!-- FINDINGS S11: the boot sleep check turned deep sleep off -->
+    <string name="cx_deep_off_by_check">Off - failed its check</string>
+    <string name="cx_deep_off_by_check_help">The console turned deep sleep off by itself: after an update, a test sleep at start did not wake up on its own. It sleeps lightly until you turn deep sleep on again here.</string>
 </resources>

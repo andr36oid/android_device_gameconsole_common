@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">供测试使用，默认关闭。欢迎反馈使用情况。</string>
     <string name="kt_exact_fps">精确帧率统计</string>
     <string name="kt_exact_fps_summary">性能浮窗逐帧统计游戏实际显示的画面，给出准确的帧率。</string>
+    <string name="kt_exact_fps_why">比较运行速度或设置时请开启：短暂卡顿和丢帧也会计入。仅在性能浮窗开启时有意义。它仍是实验功能，如果数字看起来不对，请再关闭。</string>
     <string name="kt_mem_compaction">压缩后台应用内存</string>
     <string name="kt_mem_compaction_summary">为当前游戏腾出内存。需要 5.10 内核。</string>
+    <string name="kt_mem_compaction_why">如果内存为 1 GB 或更少的掌机经常关闭应用，或游戏内存不足，可以试试。代价是离开应用时会占用一点处理器时间，返回时可能稍慢一些。</string>
     <string name="kt_mem_freezer">冻结后台应用</string>
     <string name="kt_mem_freezer_summary">后台应用会暂停运行，直到您切回该应用。需要 5.10 内核。</string>
+    <string name="kt_mem_freezer_why">如果您离开的应用在游戏背后一直耗电，请开启。代价是这类应用在您重新打开前无法同步或完成任何任务。工作时显示通知的应用（例如音乐播放器）会继续运行。</string>
     <string name="kt_tether_phone_mac">某些手机的 USB 网络共享修复</string>
     <string name="kt_tether_phone_mac_what">使用手机为掌机选择的网络地址，而不是随机地址。</string>
     <string name="kt_tether_phone_mac_why">适用于 USB 网络共享能连接但打不开网页的手机。如果网络共享正常，请保持关闭。更改后，拔下手机再重新插入。</string>
     <string name="kt_wireless_display">无线显示</string>
     <string name="kt_wireless_display_summary">通过 Wi-Fi Direct 投射掌机屏幕。会占用更多内存，重启后生效。</string>
+    <string name="kt_wireless_display_why">想不用线缆，把掌机画面显示在支持屏幕镜像（Miracast）的电视上时请开启。代价是即使没有投屏也会占用更多内存，而且并非所有电视或 Wi-Fi 适配器都支持。</string>
     <string name="kt_wireless_display_unsupported">此 Wi-Fi 网卡未报告支持 Wi-Fi Direct。</string>
+    <string name="kt_media_at_boot">启动时的媒体服务</string>
+    <string name="kt_media_at_boot_summary">关闭：播放视频和解码媒体的服务会在第一次需要时才启动，这样大约能多留出 10 MB 空间。开启：与以前一样，随掌机一起启动。重启后生效。</string>
+    <string name="kt_media_at_boot_why">如果开机后第一个视频要等一会儿才开始，或者某个视频应用播放有问题，请开启。代价是留给游戏的可用内存少约 10 MB。</string>
 </resources>

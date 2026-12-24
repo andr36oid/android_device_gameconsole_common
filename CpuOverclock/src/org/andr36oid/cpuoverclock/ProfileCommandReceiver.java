@@ -56,19 +56,36 @@ public class ProfileCommandReceiver extends BroadcastReceiver {
                 // The message comes as the game's task moves up; its window may not be in front
                 // yet, and then Turbo stands back with nobody asking again (2026-12-09: a 3DS game
                 // ran with the GPU at 400 instead of 520 MHz). Once more when it has settled.
+                final PendingResult later = goAsync();
+                final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
                 if (!GameTurbo.activeFor(context, pkg)) {
-                    final PendingResult later = goAsync();
-                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
-                        try {
-                            // another game was started in the meantime: that one counts
-                            if (pkg.equals(sGame)) GameTurbo.foreground(context, pkg);
-                        } finally {
-                            later.finish();
-                        }
-                    }, 1500);
+                    // another game was started in the meantime: that one counts
+                    main.postDelayed(() -> { if (pkg.equals(sGame)) GameTurbo.foreground(context, pkg); }, 1500);
                 }
+                // The power HAL's launch boost (up to 5 s, then a second more) ends by writing its
+                // earlier CPU minimum back, and a pin at the stock top looks like its own boost: the
+                // CPU floor was gone for the whole game (Ultra 2026-12-19, RetroArch: min 408 MHz with
+                // GPU and memory still held). Look again once the boost has run out; button boosts
+                // leave a pinned minimum alone (it is already at the top).
+                for (long at : new long[] {3500, 7500}) {
+                    main.postDelayed(() -> { if (pkg.equals(sGame)) GameTurbo.settle(context); }, at);
+                }
+                main.postDelayed(later::finish, 7600);
             } else if (ACTION_RESTORE.equals(intent.getAction())) {
+                sGame = "";
                 GameTurbo.foreground(context, "");
+                // A long game may have used both launch checks already. Retry
+                // only a pending exit, never re-admit the departed package.
+                if (GameTurbo.restorePending(context)) {
+                    final PendingResult later = goAsync();
+                    final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+                    for (long at : new long[] {250, 1500, 3500, 7500}) {
+                        main.postDelayed(() -> {
+                            if (sGame.isEmpty() && GameTurbo.restorePending(context)) GameTurbo.settle(context);
+                        }, at);
+                    }
+                    main.postDelayed(later::finish, 7600);
+                }
             }
             return;
         }

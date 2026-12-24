@@ -101,8 +101,13 @@ public class GuideActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final String version = android.os.SystemProperties.get("ro.andr36oid.version", "");
-        final TextView brand = text(version.isEmpty() ? "andr36oid" : "andr36oid " + version,
+        final TextView brand = text(SetupAppsActivity.available(this)
+                ? getString(R.string.guide_get_apps)
+                : version.isEmpty() ? "andr36oid" : "andr36oid " + version,
                 13, R.color.guide_dim);
+        if (SetupAppsActivity.available(this)) {
+            brand.setOnClickListener(v -> startActivity(new Intent(this, SetupAppsActivity.class)));
+        }
         header.addView(brand);
         return header;
     }
@@ -339,6 +344,12 @@ public class GuideActivity extends Activity {
         // Handled on both down and up, so their fallback keys (B is Back, A is center)
         // never get generated.
         switch (key) {
+            case KeyEvent.KEYCODE_BUTTON_Y:
+                if (!SetupAppsActivity.available(this)) break;
+                if (down && event.getRepeatCount() == 0) {
+                    startActivity(new Intent(this, SetupAppsActivity.class));
+                }
+                return true;
             case KeyEvent.KEYCODE_BUTTON_X:
                 // Try the buttons hands-on again
                 if (down && event.getRepeatCount() == 0) {

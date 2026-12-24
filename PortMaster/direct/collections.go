@@ -117,8 +117,9 @@ func parseCollectionFile(raw []byte, p *collectionPeer, mapping map[string]strin
 			continue
 		}
 		prefix, rel := collectionGuestPath(line)
-		if card := mapping[prefix]; card != "" && collectionGameOK(rel) {
-			games[card+"\t"+rel] = true
+		card, physical := collectionTranslate(mapping, prefix+"/"+rel)
+		if card != "" && collectionGameOK(rel) && collectionGameOK(physical) {
+			games[card+"\t"+physical] = true
 			f.canonical = f.canonical && line == prefix+"/"+rel
 		} else {
 			// Non-card guest paths cannot travel to another system. Keep their exact
@@ -236,17 +237,7 @@ func (p *collectionPeer) projection(name string, base collectionBase, present bo
 
 // cardLine is how this game system names a game on that card, from the mapping its list was read with.
 func (p *collectionPeer) cardLine(card, rel string) string {
-	for prefix, id := range p.mapping {
-		if id == card && prefix == "/roms" {
-			return prefix + "/" + rel
-		}
-	}
-	for prefix, id := range p.mapping {
-		if id == card {
-			return prefix + "/" + rel
-		}
-	}
-	return ""
+	return p.projectCardPath(card, rel, "")
 }
 
 func collectionFold(name string) string {
@@ -624,15 +615,7 @@ func (s *settler) collectionPeers(store collectionStorage, state collectionState
 					if mapping == nil || mounted && (s.collectionRoot == view || s.collectionRoot == "") {
 						mapping = store.mapping
 					}
-					// The native "SD2" tool exposes the primary games
-					// volume at /roms2 in the guest's private namespace.
-					if active && mapping["/roms"] != "" {
-						choice, _ := collectionRead(filepath.Join(view, "etc/emulationstation/.andr36oid-storage-choice"), 32)
-						if string(choice) == "sd2\n" {
-							mapping = maps.Clone(mapping)
-							mapping["/roms2"] = mapping["/roms"]
-						}
-					}
+					// The native SD2 switch uses the actual inherited secondary.
 					p := &collectionPeer{id: id, baseDir: collectionAt(home, "."), parts: []string{"collections"}, content: filepath.Join(c, "content"), dir: dir, home: home,
 						base: base, seen: seen, mapping: mapping, readNewMapping: active && s.collectionPhase == "return",
 						settings: settings, systems: systems, mounted: mounted, upperHome: filepath.Join(upperRoot, "home", user, ".emulationstation")}

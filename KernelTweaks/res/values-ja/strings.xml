@@ -24,10 +24,10 @@
     <string name="kt_zram_100" formatted="false">RAMの100%</string>
     <string name="kt_zram_algorithm">圧縮メモリのパッキング方式</string>
     <string name="kt_zram_algorithm_what">圧縮メモリが保存内容をどのように詰め込むかです。</string>
-    <string name="kt_zram_algorithm_why">LZ4が最も速く、一般的な選択です。LZOは少し小さく詰め込みます。Deflateは最も多くのアプリを収めますが、アプリを切り替えるたびにプロセッサー時間を使います。</string>
+    <string name="kt_zram_algorithm_why">LZ4が最も速く、一般的な選択です。LZOは少し小さく詰め込みます。Zstdは最も多くのアプリを収めますが、アプリを切り替えるたびにプロセッサー時間を使います。</string>
     <string name="kt_zram_lz4">LZ4（最速）</string>
     <string name="kt_zram_lzo">LZO（より小さい）</string>
-    <string name="kt_zram_deflate">Deflate（最小）</string>
+    <string name="kt_zram_zstd">Zstd（最小）</string>
 
     <string name="kt_cache_pressure">ファイルキャッシュの整理</string>
     <string name="kt_cache_pressure_what">カーネルが最近見たファイルやフォルダーを、どれくらい早く忘れるかです。</string>
@@ -48,6 +48,10 @@
     <string name="kt_cores">使用するコア</string>
     <string name="kt_cores_what">プロセッサーのコアをオフにします。最初のコアは常にオンのままです。</string>
     <string name="kt_cores_why">一部のクローンには、ときどき止まる不安定なコアがあります。コア数を減らしてコンソールが安定するなら、原因はそれです。また、スリープに入る際に止めるコアが減るので、スリープ中のフリーズを調べるときに役立ちます。ゲームの動作は遅くなります。</string>
+    <string name="kt_kmalloc_small">カーネルメモリの節約</string>
+    <string name="kt_kmalloc_small_what">カーネル内の小さなデータに、128バイトではなく64バイトずつ割り当てます。ゲームやアプリが使えるメモリが約4 MB増えます。</string>
+    <string name="kt_kmalloc_small_why">Wi-Fi、SDカード、USB機器の調子が悪くなったとき以外は、オンのままにしてください。オフにするとメモリの使い方が以前と同じになり、これが原因かどうかを確かめられます。</string>
+
     <string name="kt_cpu_idle">アイドル時にコアの電力を落とす</string>
     <string name="kt_cpu_idle_what">アイドル中のコアを、より深い省電力状態に入らせます。オフにすると、最も軽い状態のままになります。</string>
     <string name="kt_cpu_idle_why">コンソールがランダムに、またはスリープ中にフリーズする場合、これをオフにすると、アイドル状態が原因ではないと切り分けられます。バッテリーを少し消費します。</string>
@@ -121,6 +125,10 @@
     <string name="kt_input_nearest_step">充電器の入力: 最も近い段階</string>
     <string name="kt_input_nearest_step_what">電源管理チップは、限られた入力電流の上限しか扱えません（450、850、1500 mAなど）。通常、コンソールは要求値より下の段階を選ぶため、800 mAは450 mAになります。「オン」にすると、代わりに最も近い段階を選ぶので、800 mAは850 mAになります。次に充電器を接続したときに有効になります。</string>
     <string name="kt_input_nearest_step_why">良い充電器を使っているのに、コンソールの充電が非常に遅い、またはまったく充電されない場合に試してください。「オフ」は、コンソールがこれまで充電してきた方法です。</string>
+    <string name="kt_battery_stay_on" formatted="false">0%でも動作を続ける</string>
+    <string name="kt_battery_stay_on_what" formatted="false">バッテリーが0%になっても、Androidがコンソールの電源を切らなくなります。</string>
+    <string name="kt_battery_stay_on_why" formatted="false">オフのままをおすすめします。電力がなくなるまで動き続け、突然電源が落ちます。保存していない内容は失われ、SDカードのゲームやセーブデータが壊れることがあり、ここまで放電するとバッテリーが劣化して元に戻りません。バッテリーがまだ残っているのに0%と表示されるコンソールでのみ意味があります。</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">本当によろしいですか？0%では、警告も保存もなしに、いつでも電源が落ちる可能性があります。ゲームやセーブデータを含むSDカードのファイルが壊れることがあり、バッテリーも劣化します。使う場合は、こまめに保存し、できるだけ早く充電してください。</string>
     <string name="kt_intro">ハードウェアの問題を突き止めるための低レベルのスイッチです。主にクローン機のためのものです。変更はすぐに適用され、再起動後も残ります。Tweaksを有効にした状態で2回続けて起動に失敗すると、自動的にオフになります。</string>
     <string name="kt_legend">ドットの意味</string>
     <string name="kt_level_last_resort">最終手段: 他に効果がなかった場合にだけ試してください</string>
@@ -172,6 +180,9 @@
     <string name="kt_boot_boost">起動中は最高クロック</string>
     <string name="kt_boot_boost_what">Androidの起動が完了するまで、プロセッサーを最高クロックで動かします。</string>
     <string name="kt_boot_boost_why">コンソールの起動が速くなります。起動中に熱くなりすぎたり再起動したりする場合はオフにしてください。</string>
+    <string name="kt_boot_anim_half">起動アニメーションを30フレームで表示</string>
+    <string name="kt_boot_anim_half_what">起動アニメーションのフレーム数を半分にして、同じ速さで表示します。ゲームシステムから戻るときにも適用されます。</string>
+    <string name="kt_boot_anim_half_why">プロセッサーの負担が減るため、コンソールの起動が少し速くなります。動きのなめらかさは下がります。もともと遅いアニメーションは変わりません。</string>
     <string name="kt_perf_metrics_off">パフォーマンス指標の収集を無効にする</string>
     <string name="kt_perf_metrics_off_what">パフォーマンスのオーバーレイと、電源メニューのグラフをオフにし、その裏にある数値（フレームレート、CPU、温度、バッテリー、メモリ、SDカード）のバックグラウンドでの読み取りも止めます。</string>
     <string name="kt_perf_metrics_off_why">読み取りにかかる少しのプロセッサー時間を節約し、負荷の高いゲームで最後のフレームを絞り出すのに役立ちます。ただし、表示がなくなるので、ゲームが何をしているかは確認できなくなります。</string>
@@ -352,4 +363,11 @@
     <string name="kt_spk_amp_what">スピーカーを鳴らすアンプです。音声チップ内蔵のものか、基板上の別のアンプかを選びます。</string>
     <string name="kt_spk_amp_why">見た目が同じクローン基板でも、ここが異なることがあります。ヘッドホンは使えるのにスピーカーが無音で、上のヘッドホン設定をどちらにしても直らない場合は、もう一方のアンプを試してください。次の音から有効です。</string>
     <string name="kt_axis_flipped">反転</string>
+    <string name="kt_stick_xyswap">X と Y を入れ替え</string>
+    <string name="kt_stick_xyswap_both">両方のスティック</string>
+    <string name="kt_stick_xyswap_what">選んだスティックの左右と上下を入れ替えます。</string>
+    <string name="kt_stick_xyswap_why">スティックを右に倒すと上や下に動いてしまう場合に使ってください。2 つのスティックを入れ替えた場合でも、実際のスティックを選んでください。結果は「コントローラーテスト」で確認できます。</string>
+    <string name="kt_spk_keep_on">スピーカーのアンプを常にオン</string>
+    <string name="kt_spk_keep_on_what">無音が数秒続いても、アンプをオフにせず動かし続けます。</string>
+    <string name="kt_spk_keep_on_why">アンプによっては起動に時間がかかりすぎて、無音の後の最初の音が消えてしまうものがあります。これをオンにすると最初の音も鳴りますが、コンソールが起きている間は小さなノイズが続き、バッテリーも少し多く使います。スリープ中はオフになるため、スリープや再起動の後の最初の音は、やはり消えることがあります。ヘッドホンは以前と同じように動作します。</string>
 </resources>

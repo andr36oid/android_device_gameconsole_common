@@ -20,10 +20,10 @@
     <string name="charging_warning">Nunca use isto enquanto o console estiver carregando pela outra porta. Desconecte o carregador primeiro.</string>
     <string name="charging_refused">O console está carregando. Nunca use isto enquanto o console estiver carregando pela outra porta. Desconecte o carregador primeiro.</string>
     <string name="charging_toast">NÃO FAÇA ISSO! Nunca carregue e use o modo cliente USB ao mesmo tempo.</string>
-    <string name="channel_on">Conectado a um computador</string>
-    <string name="channel_alert">Modo USB desativado</string>
-    <string name="notification_on_title">Porta USB: conectada a um computador</string>
-    <string name="notification_alert_title">Modo USB desativado</string>
+    <string name="channel_on">Emulador de dispositivo USB</string>
+    <string name="channel_alert">Alertas do Emulador de dispositivo USB</string>
+    <string name="notification_on_title">Emulador de dispositivo USB</string>
+    <string name="notification_alert_title">Emulador de dispositivo USB parado</string>
     <string name="notification_alert_text">Um carregador foi conectado, então a porta OTG voltou para acessórios. Nunca carregue e use o modo cliente USB ao mesmo tempo.</string>
 
     <string name="usb_mode_functions">Usar USB para</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Computador</string>
     <!-- USB drive -->
     <string name="usb_drive_title">Unidade USB</string>
-    <string name="usb_drive_intro">Para cartões e eMMC: O computador vê o armazenamento escolhido como um pen drive USB. O Android o libera primeiro, e os apps que o usam são fechados. Devolva-o usando Parar abaixo ou reinicie.</string>
+    <string name="usb_drive_intro">O computador vê o armazenamento escolhido como um pen drive USB. O Android o desmonta primeiro, e os aplicativos que o usam são fechados. Segure Start + Select para parar e devolver o armazenamento ao Android.</string>
     <string name="usb_drive_cable">Um cabo USB-A para USB-C funciona mais vezes do que um cabo USB-C para USB-C.</string>
     <string name="usb_drive_easyroms">EASYROMS (slot SD %1$d)</string>
     <string name="usb_drive_slot">Slot SD %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Tenho certeza</string>
     <string name="usb_drive_countdown">Tenho certeza (%1$d)</string>
     <string name="usb_drive_sharing">Compartilhando: %1$s com o computador</string>
-    <string name="usb_drive_eject">Ejete-o primeiro no computador e depois pare aqui.</string>
+    <string name="usb_drive_eject">Ejete a unidade no computador antes de segurar Start + Select para parar.</string>
     <string name="usb_drive_stop">Parar e devolver ao Android</string>
     <string name="usb_drive_working">Passando o armazenamento para o computador ou devolvendo-o ao Android</string>
     <string name="usb_drive_failed">Não foi possível compartilhar este armazenamento. Ele pode estar ocupado ou ter sido removido.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Imagem de disco</string>
-    <string name="usb_drive_image_hint">Compartilhe um arquivo .iso ou .img de EASYROMS/isos. O EASYROMS continua disponível no Android.</string>
+    <string name="usb_drive_image_hint">Coloque imagens ISO ou de disco em EASYROMS/isos, ou crie uma imagem de disco aqui. Escolha se o computador vai ver como CD/DVD ou como pen drive USB.</string>
     <string name="usb_drive_image_empty">Coloque arquivos .iso ou .img na pasta isos, na raiz do EASYROMS.</string>
     <string name="usb_drive_image_unavailable">O EASYROMS precisa estar montado no Android para compartilhar uma imagem de disco.</string>
     <string name="usb_drive_image_names">Use nomes de arquivo simples (A-Z, a-z, 0-9, espaços, pontos, hífens e sublinhados), com até 91 caracteres. Comece com uma letra ou um número e evite dois pontos seguidos.</string>
@@ -141,15 +141,15 @@
     <string name="controller_keyboard_summary">Digite com um teclado de PC completo usando o D-pad e os botões. Analógico esquerdo: ponteiro do mouse.</string>
     <string name="controller_about">Use o console como controle USB para um computador.</string>
     <string name="controller_battery">O console usa a bateria no modo de controle. Desconecte primeiro o carregador da outra porta.</string>
-    <string name="controller_busy">Pare o modo de unidade USB antes de iniciar o modo de controle.</string>
+    <string name="controller_busy">Pare primeiro a sessão atual do Emulador de dispositivo USB.</string>
     <string name="controller_active">Modo de controle - %1$s</string>
     <string name="controller_exit">Segure Select + Start por 2 segundos para parar. Power também para. Fn, ou Select + L1, é Guide.</string>
     <string name="controller_connected">Conectado</string>
     <string name="controller_disconnected">Não conectado - conecte um cabo USB de dados.</string>
     <string name="controller_preparing">Preparando o controle</string>
     <string name="controller_stopped">Controle parado. Os controles voltaram para o Android.</string>
-    <string name="controller_failed">O modo de controle falhou. Volte ao modo USB e tente novamente.</string>
-    <string name="controller_stop">Parar o modo de controle</string>
+    <string name="controller_failed">O Emulador de dispositivo USB não conseguiu iniciar. Volte ao emulador e tente novamente.</string>
+    <string name="controller_stop">Parar o Emulador de dispositivo USB</string>
     <string name="controller_brightness">Brilho da tela (botões de volume)</string>
     <string name="keyboard_layout">Rótulos do teclado (correspondem ao layout do computador)</string>
     <string name="keyboard_layout_us">Inglês (QWERTY dos EUA)</string>
@@ -168,7 +168,7 @@
     <string name="keyboard_wheel_down">Rolar para baixo ↓</string>
     <string name="keyboard_legend">D-pad: escolher · A: segurar tecla · B: Backspace · X: Espaço · Y / Start: Enter\nAnalógico esquerdo: ponteiro · Analógico direito: rolar · L2 / R2: esquerda / direita · Clique do analógico: meio\nSelect + A / B / X: esquerda / direita / meio · Select + analógico: rolar\nClique nas teclas abaixo do teclado: alternar arrasto · Volume: brilho</string>
     <string name="usb_device_title">Dispositivo USB</string>
-    <string name="usb_device_about">Escolha as funções que o computador verá por um cabo USB. MTP e PTP usam o modo de dispositivo Android acima.</string>
+    <string name="usb_device_about">Faça o console funcionar como controle USB, teclado, unidade e mais para um computador.</string>
     <string name="usb_device_preset">Escolha rápida</string>
     <string name="usb_device_pc">Configuração do PC</string>
     <string name="usb_device_input">Teclado e mouse</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Destino do armazenamento</string>
     <string name="usb_device_pick_storage">Escolha uma unidade ou imagem de disco disponível.</string>
     <string name="usb_device_start">Iniciar</string>
-    <string name="usb_device_session">Abrir sessão do dispositivo USB</string>
+    <string name="usb_device_session">Abrir o Emulador de dispositivo USB</string>
     <string name="usb_device_controllers_conflict">Apenas um tipo de controle por vez.</string>
     <string name="usb_device_endpoint_limit">Esta combinação excede o limite de endpoints USB ou FIFO.</string>
     <string name="usb_device_empty">Escolha pelo menos uma função USB.</string>
     <string name="usb_device_debugging_off">Ative a depuração USB nas Opções do desenvolvedor primeiro.</string>
     <string name="usb_device_policy_unavailable">A validação das funções USB não está disponível. Tente novamente depois de reiniciar Configurações.</string>
     <string name="usb_device_boot_hint">Reinicie o PC e pressione no teclado a tecla do menu de inicialização (geralmente F12, F11, Esc ou F8).</string>
-    <string name="usb_device_failed">A sessão do dispositivo USB falhou. Pare, verifique o cabo e o armazenamento e tente novamente.</string>
+    <string name="usb_device_failed">O Emulador de dispositivo USB não conseguiu iniciar. O motivo aparece abaixo.</string>
     <string name="usb_device_preparing">Preparando o dispositivo USB</string>
     <string name="usb_device_stop">Parar</string>
     <string name="usb_device_exit">Segure Select + Start por 2 segundos para parar. Power também para enquanto a tela está ligada.</string>
@@ -264,15 +264,15 @@
     <string name="usb_device_network_conflict">Escolha um protocolo de rede: NCM ou RNDIS.</string>
     <string name="usb_webusb_title">Mostrar um link no Chrome ao conectar</string>
     <string name="usb_webusb_summary">Mostrar o site andr36oid em computadores com notificações WebUSB.</string>
-    <string name="usb_virtual_create">Criar uma unidade virtual</string>
+    <string name="usb_virtual_create">Criar uma imagem de disco</string>
     <string name="usb_virtual_summary">Crie e formate uma imagem em EASYROMS/isos e compartilhe-a como um pendrive USB gravável.</string>
-    <string name="usb_virtual_manage">Imagens de disco e unidades virtuais</string>
+    <string name="usb_virtual_manage">Imagens de disco</string>
     <string name="usb_virtual_name">Nome (.img é adicionado)</string>
     <string name="usb_virtual_size">Tamanho personalizado em GB</string>
     <string name="usb_virtual_sizes">1 GB|4 GB|8 GB|16 GB|32 GB|64 GB|Tamanho personalizado</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Rótulo do volume</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">Até %1$d GB disponíveis após reservar 1 GB. Os tamanhos usam 1 GB = 1024 × 1024 × 1024 bytes; máximo de 1024 GB.</string>
     <string name="usb_virtual_fat32">FAT32: maior compatibilidade com TVs, aparelhos de som automotivos e consoles; cada arquivo deve ser menor que 4 GB.</string>
     <string name="usb_virtual_exfat">exFAT: arquivos grandes em sistemas modernos Windows, macOS e Linux.</string>
@@ -280,16 +280,16 @@
     <string name="usb_virtual_ext4">ext4: armazenamento nativo do Linux; o Windows e a maioria das TVs não conseguem abri-lo.</string>
     <string name="usb_virtual_allocation">Em exFAT ou FAT, cada byte precisa ser alocado, então uma imagem grande pode levar vários minutos. Mantenha o console ligado até terminar.</string>
     <string name="usb_virtual_bad_name">Comece com uma letra ou número. Use apenas letras inglesas, números, espaços, pontos, hífens ou sublinhados, até 87 caracteres. Não use dois pontos seguidos nem termine com espaço ou ponto.</string>
-    <string name="usb_virtual_bad_label">Use letras, números, espaços, hífens ou sublinhados. Limites: FAT32 11, exFAT 15, NTFS 32, ext4 16 caracteres.</string>
+    <string name="usb_virtual_bad_label">Use letras, números, espaços, hífens ou sublinhados em inglês. O FAT32 aceita de 1 a 11 caracteres e não pode começar com espaço; o exFAT aceita 15, o NTFS 32 e o ext4 16 caracteres.</string>
     <string name="usb_virtual_bad_size">Escolha um número inteiro de 1 a 1024 GB que deixe pelo menos 1 GB livre no EASYROMS. O espaço livre pode ter mudado; atualize e tente novamente.</string>
     <string name="usb_virtual_fat_limit">EASYROMS está formatado como FAT32, que não pode conter uma única imagem de 4 GB ou mais. Escolha uma imagem menor ou use um cartão exFAT.</string>
     <string name="usb_virtual_exists">Já existe uma imagem com esse nome. Escolha outro nome.</string>
     <string name="usb_virtual_unavailable">Monte um cartão EASYROMS gravável antes de criar, reparar ou excluir imagens.</string>
-    <string name="usb_virtual_working">Trabalhando na unidade virtual</string>
-    <string name="usb_virtual_allocate">Alocando espaço da imagem</string>
+    <string name="usb_virtual_working">Criando a imagem de disco</string>
+    <string name="usb_virtual_allocate">Alocando espaço</string>
     <string name="usb_virtual_partition">Gravando a tabela de partições</string>
-    <string name="usb_virtual_format">Formatando a unidade</string>
-    <string name="usb_virtual_flush">Salvando a imagem no cartão</string>
+    <string name="usb_virtual_format">Formatando</string>
+    <string name="usb_virtual_flush">Salvando a imagem de disco no cartão</string>
     <string name="usb_virtual_validate">Verificando a imagem e o espaço livre</string>
     <string name="usb_virtual_done">Operação da imagem concluída</string>
     <string name="usb_virtual_cancelled">Operação da imagem cancelada</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Faça backup dos arquivos importantes primeiro. O reparo pode alterar esta imagem. Ela não pode estar compartilhada, aberta ou montada por outro aplicativo. O reparo NTFS aqui corrige apenas erros comuns; o Windows chkdsk ainda pode ser necessário. Cancelar o reparo pode deixar o sistema de arquivos precisando de outra verificação.</string>
     <string name="usb_virtual_delete">Excluir imagem</string>
     <string name="usb_virtual_delete_confirm">Excluir permanentemente esta imagem e todos os arquivos dentro dela? Ela não pode estar compartilhada, aberta ou montada por outro aplicativo.</string>
-    <string name="usb_virtual_layout">O reparo aceita unidades virtuais com uma partição MBR começando em 1 MiB e um sistema de arquivos FAT32, exFAT, NTFS ou ext4.</string>
+    <string name="usb_virtual_layout">O reparo aceita imagens de disco com uma partição MBR começando em 1 MiB e um sistema de arquivos FAT32, exFAT, NTFS ou ext4.</string>
     <string name="usb_virtual_changed">A imagem mudou. Atualize a lista antes de tentar novamente.</string>
     <string name="usb_virtual_recovery">Não foi possível limpar com segurança uma operação interrompida. Insira novamente o cartão EASYROMS gravável e atualize. Pare o compartilhamento e feche qualquer aplicativo que use a imagem.</string>
     <string name="usb_charging_title">Desconecte o carregador</string>

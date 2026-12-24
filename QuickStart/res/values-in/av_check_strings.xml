@@ -28,4 +28,7 @@
     <string name="av_sound_ready">Siap diputar.</string>
     <string name="av_sound_play">Putar melodi uji</string>
     <string name="av_sound_play_again">Putar lagi</string>
+    <string name="av_chip_xyswap">Tukar X dan Y</string>
+    <string name="av_xy_off">Mati</string>
+    <string name="av_xy_both">Keduanya</string>
 </resources>

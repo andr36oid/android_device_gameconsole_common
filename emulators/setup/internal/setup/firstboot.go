@@ -174,7 +174,7 @@ func (s *Setup) FirstBootRecord() {
 	if s.BootDev == "" || s.Settings.Get("global", "andr36oid_daijishou_ready") != "1" || !sys.Exists(s.state("preparation-library-ready")) {
 		return
 	}
-	if (sys.Exists(s.AutoapkDev) || len(s.apksOnAutoapk()) > 0) && !sys.Exists(s.AppsDoneFile) {
+	if !s.appsPending() && (sys.Exists(s.AutoapkDev) || len(s.apksOnAutoapk()) > 0) && !sys.Exists(s.AppsDoneFile) {
 		return
 	}
 	version, incremental := s.Props.Get("ro.andr36oid.version"), s.Props.Get("ro.product.build.version.incremental")

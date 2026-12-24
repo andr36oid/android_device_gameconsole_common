@@ -10,7 +10,9 @@
 # read-only /sys and no network or reboot capability. Before its init boots,
 # this writes a small set of replacements into the overlay (never the lower):
 #   - S89muos-data: no card partitions; /userdata is a folder of the overlay,
-#     the games card (/roms) is shown as the second card (/mnt/sdcard/ROMS);
+#     the games card (/roms) appears at /mnt/sdcard/ROMS, with a second card
+#     too: MustardOS keeps saves, history and favourites under that path;
+#     the first start's Install has no card to format and only ends the setup;
 #   - the model check: the port's model string is bound over the DT model
 #     file inside the guest only;
 #   - udev, sysctl, klogd and the port's own Wi-Fi/SSH are not started
@@ -133,11 +135,28 @@ mustardos_device_config() {
   return 0
 }
 
+# The games view hides the image's /roms/ports/PortMaster link. Provide
+# the first lookup used by ports instead, before S85 can remount root ro.
+# Keep the alias in the guest overlay, never in a card's tools folder.
+mustardos_portmaster_tools() {
+  local dir link
+  for dir in "$ROOT/opt" "$ROOT/opt/system" "$ROOT/opt/system/Tools"; do
+    [ ! -L "$dir" ] && ! mounted_at "$dir" || return 1
+    [ -d "$dir" ] || mkdir "$dir" || return 1
+  done
+  link="$dir/PortMaster"
+  [ ! -L "$link" ] && [ ! -e "$link" ] || return 0
+  ln -s ../../../mnt/mmc/MUOS/PortMaster "$link"
+}
+
 mustardos_prepare() {
   mustardos_rootfs || return 0
   log "MustardOS: preparing the port's init for this kernel"
   [ "$HANDOFF" = 1 ] || { log "MustardOS: needs the screen (handoff)"; return 1; }
   mustardos_panel_ok || return 1
+  # It starts with a volume (100) and a brightness of its own. Android keeps
+  # what it had: nothing is read back when the session ends.
+  : > "$STATE/levels.sampled" || return 1
 
   printf '%s\0' "$MUSTARDOS_MODEL" > "$ROOT/run/andr36oid-model" || return 1
   printf 'fstype=%s\n' overlay | mustardos_write /etc/default/muos-storage 0644 || return 1
@@ -146,7 +165,7 @@ mustardos_prepare() {
 #!/bin/sh
 $MUSTARDOS_MARK
 # No card partitions in the container: /userdata is a folder of the overlay,
-# /boot stays empty, the games card (/roms) is the second card.
+# /boot stays empty. Both canonical game roots remain available.
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 case "\${1:-}" in
  start)
@@ -157,11 +176,31 @@ case "\${1:-}" in
     if [ -r /run/andr36oid-model ] && ! grep -q ' /sys/firmware/devicetree/base/model ' /proc/mounts; then
         mount --bind /run/andr36oid-model /sys/firmware/devicetree/base/model || echo 'data: model not bound'
     fi
+    # The first start's Install leaves a request to format the card here and
+    # restarts. There is no card to format: only end the first-start setup.
+    port=/userdata/MUOS/port
+    if [ -f "\$port/install-storage" ]; then
+        mkdir -p "\$port/config/boot" && printf '0\n' > "\$port/config/boot/factory_reset" &&
+            rm -f "\$port/install-storage" && echo 'data: first-start setup done' ||
+            echo 'data: first-start setup could not be ended'
+        sync
+    fi
     if [ -d /roms ] && ! grep -q ' /mnt/sdcard ' /proc/mounts; then
         mkdir -p /mnt/sdcard
-        mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /mnt/sdcard &&
+        if mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /mnt/sdcard &&
             mkdir -p /mnt/sdcard/ROMS &&
-            mount --bind /roms /mnt/sdcard/ROMS || echo 'data: games card not shown'
+            mount --rbind /roms /mnt/sdcard/ROMS; then
+            # PortMaster writes scripts to ROMS/Ports but game data to
+            # sibling ports. Only the former survives this tmpfs.
+            for name in ports Ports; do
+                path=/mnt/sdcard/ROMS/\$name
+                [ ! -L "\$path" ] && [ -d "\$path" ] || continue
+                ln -s "ROMS/\$name" /mnt/sdcard/ports || echo 'data: ports alias unavailable'
+                break
+            done
+        else
+            echo 'data: games card not shown'
+        fi
     fi
     ;;
  stop)
@@ -199,10 +238,17 @@ EOF
     mustardos_write "/sbin/$verb" 0755 <<EOF || return 1
 #!/bin/sh
 $MUSTARDOS_MARK
-# Leave the system: stop the port's services, then end the session.
+# Leave the system: stop the port's services, then end the session. The
+# restart of the first start's Install only starts the services again.
 [ ! -e /run/.a36-mustardos-leaving ] || exit 0
 : > /run/.a36-mustardos-leaving
 verb=$verb
+if [ "\$verb" = reboot ] && [ -f /userdata/MUOS/port/install-storage ]; then
+    setsid /bin/sh -c '/usr/libexec/muos-rc stop; /usr/libexec/muos-rc start
+        rm -f /run/.a36-mustardos-leaving
+        /etc/init.d/S99muos-ui status || : > /run/.a36-session-exit' < /dev/null > /dev/null 2>&1 &
+    exit 0
+fi
 [ "\$verb" = reboot ] || printf '%s pid=%s parent=%s\n' "\$verb" "\$\$" "\$PPID" > /run/.a36-session-poweroff
 setsid /bin/sh -c '/usr/libexec/muos-rc stop > /dev/null 2>&1; sync; : > /run/.a36-session-exit' < /dev/null > /dev/null 2>&1 &
 exit 0

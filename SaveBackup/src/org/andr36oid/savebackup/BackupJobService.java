@@ -51,6 +51,8 @@ public class BackupJobService extends JobService {
     @Override
     public boolean onStartJob(JobParameters params) {
         if (!Prefs.auto(this)) return false;
+        // The start receiver is off while both jobs exist: each run looks after the other
+        Schedule.other(this, params.getJobId());
         final String reason = params.getJobId() == Schedule.JOB_DAILY ? dailyReason()
                 : sessionReason();
         if (reason == null || Helper.running()) {

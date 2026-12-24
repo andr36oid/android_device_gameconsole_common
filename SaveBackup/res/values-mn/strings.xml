@@ -166,7 +166,7 @@
     <string name="where_summary">Нөөц хуулбарыг дотоод сангийн Backups/Saves болон EASYROMS/backups/saves хавтаст хадгална. USB диск залгасан бол түүнд бас хадгална. Хоёр хавтас нэг SD картанд байдаг тул нөөцөө хааяа компьютер эсвэл USB диск рүү хуулаарай. RetroArch, PPSSPP-ийн хадгалалт болон тоглоомын файлтай нэг хавтаст байгаа хадгалалтыг нөөцөлнө.</string>
     <string name="settings_category">Тохиргоо</string>
     <string name="settings_backup">Тохиргоог нөөцлөх</string>
-    <string name="settings_backup_sub">Лаунчер, амьтад, товчлуур, харагдац, RetroArch ба PPSSPP-ийг EASYROMS дээр нэг файлаар хадгална. Нууц үг, цаг, дэлгэцийн тохиргоог оруулахгүй.</string>
+    <string name="settings_backup_sub">Лаунчер, товчлуур, харагдац, RetroArch ба PPSSPP-ийг EASYROMS дээр нэг файлаар хадгална. Нууц үг, цаг, дэлгэцийн тохиргоог оруулахгүй.</string>
     <string name="settings_restore">Тохиргоог сэргээх</string>
     <string name="settings_restore_sub">EASYROMS дээрх файлаас, эсвэл өөр консолын файлаас</string>
     <string name="settings_restore_ask">Энэ консолын тохиргоог EASYROMS-ийн тохиргоогоор солино, дараа нь дахин асна. Тоглоомын хадгалалт хэвээр үлдэнэ.</string>

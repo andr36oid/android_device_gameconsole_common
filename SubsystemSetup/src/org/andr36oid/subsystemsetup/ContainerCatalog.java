@@ -153,7 +153,7 @@ final class ContainerCatalog {
     }
 
     private static boolean validSystem(String value) {
-        return "darkos".equals(value) || "darkosre".equals(value) || "darkosen".equals(value)
+        return "darkos".equals(value) || "darkosre".equals(value) || "darkosen".equals(value) || "davos".equals(value)
                 || "arkos".equals(value) || "arkos4clone".equals(value) || "darkos4clone".equals(value)
                 || "mustardos".equals(value)
                 || "openwrt".equals(value) || "debian".equals(value) || "other".equals(value);
@@ -161,6 +161,7 @@ final class ContainerCatalog {
 
     private static String inferSystem(String name) {
         String lower = name.toLowerCase(Locale.ROOT);
+        if (lower.contains("davos")) return "davos";
         if (lower.contains("darkosen")) return "darkosen";
         if (lower.contains("darkosre")) return "darkosre";
         if (lower.contains("mustardos")) return "mustardos";
@@ -179,6 +180,7 @@ final class ContainerCatalog {
         switch (system) {
             case "darkos": name = "dArkOS"; break;
             case "darkosre": name = "dArkOSRE"; break;
+            case "davos": name = "DavOS"; break;
             case "darkosen": name = "dArkOSen"; break;
             case "arkos": name = "ArkOS"; break;
             case "arkos4clone": name = "ArkOS4Clone"; break;

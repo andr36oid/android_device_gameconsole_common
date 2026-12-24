@@ -207,12 +207,32 @@ func mergeGameTime(es, peer, base listValue[int64]) listValue[int64] {
 		// Totals before a first sync may include the same play history.
 		return listHas(max(es.Value, peer.Value, 0))
 	}
-	esGain := max(es.Value-base.Value, 0)
-	peerGain := max(peer.Value-base.Value, 0)
-	if esGain > math.MaxInt64-base.Value-peerGain {
-		return listHas(int64(math.MaxInt64))
+	return listHas(bothGains(es.Value, peer.Value, base.Value, math.MaxInt64))
+}
+
+// bothGains is the base and what each side added to it, never less than either has.
+func bothGains(es, peer, base, limit int64) int64 {
+	return addGain(max(es, base), peer-base, limit)
+}
+
+func addGain(total, gain, limit int64) int64 {
+	gain = max(gain, 0)
+	if total > limit-gain {
+		return limit
 	}
-	return listHas(base.Value + esGain + peerGain)
+	return total + gain
+}
+
+// The largest play count that readTag takes.
+const listCountMax = 1<<30 - 1
+
+// addPlays: the same count at the same moment on both sides is one play that was copied
+// over, not one on each.
+func (m *listMark) addPlays(es, peer, base listMark) {
+	if es.Last != "" && es.Last == peer.Last && es.Count == peer.Count {
+		return
+	}
+	m.Count = int(bothGains(int64(es.Count), int64(peer.Count), int64(base.Count), listCountMax))
 }
 
 func (m *listMark) mergeMetadata(es, peer, base listMark, replaced bool) {

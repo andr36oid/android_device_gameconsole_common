@@ -72,9 +72,7 @@
     <string name="asl_op_written">已寫入 %1$s</string>
     <string name="asl_op_detail">%1$s - %2$s s</string>
     <string name="asl_perf_note">請先在 Android 設定效能模式和超頻。子系統會沿用進入前在 Android 設定的 CPU 和 GPU 頻率，遊戲也會採用這些設定。</string>
-    <string name="asl_daijishou_cores">允許 Daijishou 使用遊戲系統核心（選擇替代播放器）</string>
     <string name="asl_daijishou_tools">在 Daijishou 顯示遊戲系統工具（PortMaster、着色器、主題工具）</string>
-    <string name="asl_daijishou_disabled">請在子系統設定啟用 Daijishou 遊戲系統核心，再選擇「RetroArch（遊戲系統）」。預設使用 Android 版 RetroArch。</string>
     <string name="ss_brand">andr36oid Linux 子系統</string>
     <string name="ss_checking">正在檢查</string>
     <string name="ss_not_setup">未設定</string>

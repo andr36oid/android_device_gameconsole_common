@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Para pruebas. Viene desactivado. Cuéntanos qué tal va.</string>
     <string name="kt_exact_fps">Contador exacto de FPS</string>
     <string name="kt_exact_fps_summary">El monitor de rendimiento cuenta cada fotograma que muestra el juego, sin hacer estimaciones.</string>
+    <string name="kt_exact_fps_why">Actívalo para comparar velocidades o ajustes: también cuentan los tirones cortos y los fotogramas perdidos. Solo sirve con el monitor de rendimiento activado. Aún es experimental, así que desactívalo si la cifra no parece correcta.</string>
     <string name="kt_mem_compaction">Comprimir memoria de apps en segundo plano</string>
     <string name="kt_mem_compaction_summary">Libera memoria para el juego abierto. Requiere el kernel 5.10.</string>
+    <string name="kt_mem_compaction_why">Pruébalo en una consola con 1 GB de memoria o menos si las apps se cierran a menudo o a un juego le falta memoria. A cambio, gasta un poco de CPU al salir de una app y volver a ella puede tardar un momento más.</string>
     <string name="kt_mem_freezer">Congelar apps en segundo plano</string>
     <string name="kt_mem_freezer_summary">Las apps en segundo plano dejan de usar la CPU hasta que vuelvas a ellas. Requiere el kernel 5.10.</string>
+    <string name="kt_mem_freezer_why">Actívalo si las apps que has dejado siguen gastando batería detrás de tu juego. A cambio, esas apps no pueden sincronizar ni terminar nada hasta que las vuelvas a abrir. Las apps que muestran una notificación mientras trabajan, como un reproductor de música, siguen funcionando.</string>
     <string name="kt_tether_phone_mac">Arreglo del USB compartido en algunos móviles</string>
     <string name="kt_tether_phone_mac_what">Usa la dirección de red que el móvil elige para la consola, en vez de una aleatoria.</string>
     <string name="kt_tether_phone_mac_why">Para móviles en los que el USB compartido conecta pero no carga ninguna página. Déjalo desactivado si funciona. Después de cambiarlo, desconecta el móvil y vuelve a conectarlo.</string>
     <string name="kt_wireless_display">Pantalla inalámbrica</string>
     <string name="kt_wireless_display_summary">Transmite la pantalla de la consola por Wi-Fi Direct. Usa más memoria y se aplica después de reiniciar.</string>
+    <string name="kt_wireless_display_why">Actívala para ver la consola, sin cables, en un televisor que permita duplicar pantallas (Miracast). A cambio, usa más memoria aunque no estés transmitiendo, y no funcionan todos los televisores ni adaptadores Wi-Fi.</string>
     <string name="kt_wireless_display_unsupported">Este adaptador Wi-Fi no indica que sea compatible con Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Servicios multimedia al iniciar</string>
+    <string name="kt_media_at_boot_summary">Desactivado: los servicios que reproducen vídeo y decodifican medios arrancan la primera vez que algo los necesita, y quedan unos 10 MB libres más. Activado: arrancan con la consola, como antes. Se aplica tras reiniciar.</string>
+    <string name="kt_media_at_boot_why">Actívalo si el primer vídeo después de arrancar tarda un momento en empezar o una app de vídeo no reproduce bien. A cambio, quedan unos 10 MB menos de memoria libre para tus juegos.</string>
 </resources>

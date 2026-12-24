@@ -54,6 +54,7 @@ direct_mount_card() {
   local dev info uuid path existing
   [ "$(getprop sys.andr36oid.easyroms.ready)" = 1 ] || return 1
   dev=$(getprop sys.andr36oid.easyroms.dev)
+  DIRECT_GAMES_DEV=$dev
   if [ -z "$dev" ]; then [ -d /data/media/0 ]; return $?; fi
   case "$dev" in mmcblk[0-9]*p[0-9]*) ;; *) return 1 ;; esac
   dev="/dev/block/$dev"
@@ -139,6 +140,36 @@ direct_recover_previous_boot() {
   direct_log "retired previous-boot session journal ($previous)"
 }
 
+# Only SD devices other than the actual games disk require vold. Android
+# can use either slot for userdata. Ignore soldered eMMC and USB here.
+mount_second_sd() {
+  local disk type games=$1 data
+  # A .noroms installation has no EASYROMS device. Exclude the userdata
+  # disk just as easyroms.sh does, even when it lacks partition seven.
+  if [ -z "$games" ]; then
+    case "$(getprop ro.boot.fstab_suffix)" in
+      ""|rk30board) data=/dev/block/platform/ff370000.dwmmc/by-name/userdata ;;
+      emmcsd) data=/dev/block/by-name/a36data ;;
+      *) data= ;;
+    esac
+    if [ -n "$data" ] && data=$(readlink -f "$data"); then
+      games=${data##*/}
+    fi
+  fi
+  for disk in /sys/block/mmcblk*; do
+    [ "${disk##*/}" != "${games%p*}" ] && [ -r "$disk/device/type" ] || continue
+    IFS= read -r type < "$disk/device/type" || continue
+    [ "$type" = SD ] && return 0
+  done
+  return 1
+}
+mount_needs_android() {
+  local path=
+  mount_second_sd "${DIRECT_GAMES_DEV:-}" && return 0
+  [ -e "$CONTROL/mounts-v1.json" ] || return 1
+  [ -z "${DIRECT_GAMES_DEV:-}" ] || path=$(direct_card_path) || return 0
+  ! "$DIRECT_HELPER" mounts early "" "" "$path"
+}
 direct_prepare() {
   # This init exec performs bounded admission only. The existing disabled init
   # service runs the session after the action queue resumes.
@@ -226,6 +257,12 @@ direct_prepare() {
   acquire_operation direct || { direct_late_fallback storage_busy; return $?; }
   direct_stamp storage_lock_ready
   if ! direct_mount_card; then release_operation; direct_late_fallback games_storage; return $?; fi
+  if mount_needs_android; then
+    # Return the direct-owned card before opening the Android gate. The
+    # bounded cleanup in the normal fallback will retry an incomplete job.
+    direct_release_card || direct_dirty games_volume_release
+    release_operation; direct_late_fallback android_storage; return $?
+  fi
   direct_stamp games_card_ready
   chosen=$(getprop "$BOOT_CONTAINER_PROP")
   [ "$saved" = subsystem ] || chosen=
@@ -248,7 +285,8 @@ direct_prepare() {
   direct_stamp decision_ready
   release_operation
   if [ "$(getprop sys.andr36oid.boottarget)" = subsystem ]; then
-    publish request run
+    # Not "request": init may see that one late, and would start once more after the session.
+    publish run_wanted 1
     setprop ctl.start andr36oid-subsystem
     direct_stamp session_dispatched
   else

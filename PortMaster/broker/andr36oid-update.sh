@@ -403,7 +403,8 @@ part_card_ok() {
   while IFS="$(printf '\t')" read -r dir uuid dev opts; do
     if [ "$dir" = "$PART_CARD" ] && [ "$(printf '%s' "$uuid" | tr '[:upper:]' '[:lower:]')" = "$PART_UUID" ]; then
       set_card "$dir" "$uuid" "$dev" "$opts"
-      [ "$PART_FILE" = "$IMAGE_DIR/${PART_FILE##*/}" ] && [ "$CARD_RW" = 1 ]; return $?
+      [ "$PART_FILE" = "$IMAGE_DIR/${PART_FILE##*/}" ] || continue
+      [ "$CARD_RW" = 1 ]; return $?
     fi
   done <<EOF_PART_CARDS
 $(image_cards)

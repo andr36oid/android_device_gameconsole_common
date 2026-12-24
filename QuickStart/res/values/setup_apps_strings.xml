@@ -9,4 +9,14 @@
     <!-- who made an app, under its description; %1$s is the name, with a GitHub icon
          before it when the name is a GitHub account -->
     <string name="setup_apps_by">by %1$s</string>
+    <!-- The same page while the card has no apps yet: copy or download their ZIP -->
+    <string name="setup_apps_get_body">Copy the matching andr36oid apps ZIP to the top of EASYROMS or to Download. Or connect to Wi-Fi to download it. You can choose which apps to install. If you skip this, open Settings &gt; Quick start guide and press Y later.</string>
+    <!-- %1$s is the size of the ZIP, like 1.3 GB -->
+    <string name="setup_apps_get">Get the apps (%1$s)</string>
+    <string name="setup_apps_skip">Skip</string>
+    <string name="setup_apps_getting">Getting and checking the apps. You can come back later.</string>
+    <string name="setup_apps_get_failed">Could not get the apps. Check the ZIP or Wi-Fi and try again. The download will resume.</string>
+    <string name="setup_apps_not_started">Could not start. Try again.</string>
+    <!-- At the top right of the quick start guide while the apps are not chosen yet: Y opens that page -->
+    <string name="guide_get_apps">Y - Get the apps</string>
 </resources>

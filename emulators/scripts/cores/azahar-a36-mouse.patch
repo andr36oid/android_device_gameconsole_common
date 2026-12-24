@@ -1,0 +1,117 @@
+--- a/src/citra_libretro/environment.cpp
++++ b/src/citra_libretro/environment.cpp
+@@ -25,6 +25,7 @@
+ #include "emu_window/libretro_window.h"
+ #include "environment.h"
+ #include "layout_hotkey.h"
++#include <atomic>
+ 
+ #ifdef HAVE_LIBRETRO_VFS
+ #include "streams/file_stream.h"
+@@ -44,6 +45,10 @@
+ static retro_hw_get_current_framebuffer_t framebuffer_cb;
+ static LayoutHotkey layout_hotkey;
+ static bool layout_pressed;
++// Relative motion is consumed once. A held button, unlike a delta, can
++// safely be sampled repeatedly by the ahead-frame worker.
++static std::atomic<int> mouse_dx{0};
++static std::atomic<int> mouse_dy{0};
+ static int16_t layout_l3;
+ 
+ static int16_t ReadInput(unsigned port, unsigned device, unsigned index, unsigned id) {
+@@ -107,11 +112,24 @@
+     return environ_cb(RETRO_ENVIRONMENT_SET_HW_SHARED_CONTEXT, NULL);
+ }
+ 
++void TakeMouseMotion(int& dx, int& dy) {
++    dx = mouse_dx.exchange(0, std::memory_order_relaxed);
++    dy = mouse_dy.exchange(0, std::memory_order_relaxed);
++}
++
+ void PollInput() {
+     if (FrameThread::OnEmuThread()) {
+         return; // RetroArch's thread polls, once per retro_run
+     }
+     input_poll_cb();
++    // Only the frontend thread may call RetroArch. Sum motion across polls
++    // when the game takes longer than one presentation interval.
++    if (settings.enable_mouse_touchscreen) {
++        const int dx = input_state_cb(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X);
++        const int dy = input_state_cb(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y);
++        if (dx) mouse_dx.fetch_add(dx, std::memory_order_relaxed);
++        if (dy) mouse_dy.fetch_add(dy, std::memory_order_relaxed);
++    }
+     layout_l3 = input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3);
+     layout_pressed |= layout_hotkey.Poll(layout_l3 != 0, [] {
+         return input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R) != 0;
+@@ -123,6 +141,8 @@
+ }
+ 
+ void ResetLayoutHotkey() {
++    mouse_dx.store(0, std::memory_order_relaxed);
++    mouse_dy.store(0, std::memory_order_relaxed);
+     layout_hotkey = {};
+     layout_pressed = false;
+     layout_l3 = 0;
+--- a/src/citra_libretro/environment.h
++++ b/src/citra_libretro/environment.h
+@@ -27,6 +27,7 @@
+ /// Calls back to LibRetro to poll input.
+ /// @see retro_input_poll_t
+ void PollInput();
++void TakeMouseMotion(int& dx, int& dy);
+ void ResetLayoutHotkey();
+ bool LayoutPressPending();
+ bool TakeLayoutPress();
+--- a/src/citra_libretro/input/mouse_tracker.cpp
++++ b/src/citra_libretro/input/mouse_tracker.cpp
+@@ -102,9 +102,10 @@
+     bool state = false;
+     bool wasMoved = false;
+ 
+-    if (LibRetro::settings.enable_mouse_touchscreen) {
+-        state |= LibRetro::CheckInput(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT);
+-    }
++    int dx, dy;
++    LibRetro::TakeMouseMotion(dx, dy);
++    const bool mouse = LibRetro::settings.enable_mouse_touchscreen &&
++                       LibRetro::CheckInput(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT);
+ 
+     if (LibRetro::settings.enable_touch_touchscreen) {
+         state |= LibRetro::CheckInput(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED);
+@@ -135,6 +136,25 @@
+         }
+     }
+ 
++    else if (LibRetro::settings.enable_mouse_touchscreen && layout.bottom_screen_enabled &&
++             (mouse || dx || dy)) {
++        // Captured Android mice (including joyMouse) have relative motion,
++        // never the absolute coordinates of RETRO_DEVICE_POINTER.
++        const int w = static_cast<int>(layout.bottom_screen.GetWidth());
++        const int h = static_cast<int>(layout.bottom_screen.GetHeight());
++        if (w > 0 && h > 0) {
++            if (!relative_started) {
++                x = w / 2;
++                y = h / 2;
++                relative_started = true;
++            }
++            OnMouseMove(std::clamp(dx, -w, w), std::clamp(dy, -h, h));
++            Restrict(0, 0, w - 1, h - 1);
++            state = mouse;
++            wasMoved = true;
++        }
++    }
++
+     if (LibRetro::settings.analog_function != LibRetro::CStickFunction::CStick) {
+         // Check right analog input
+         state |= LibRetro::CheckInput(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3);
+--- a/src/citra_libretro/input/mouse_tracker.h
++++ b/src/citra_libretro/input/mouse_tracker.h
+@@ -70,6 +70,7 @@
+ 
+     std::chrono::steady_clock::time_point last_moved;
+     bool isPressed;
++    bool relative_started = false;
+ 
+     Layout::FramebufferLayout framebuffer_layout;
+     std::unique_ptr<CursorRenderer> cursor_renderer;

@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Pour une question dans le chat de la communauté. Un rapport de problème les contient aussi.</string>
     <string name="usb_check_copied">Détails copiés</string>
     <string name="usb_check_about">La puce est l\'identifiant de l\'appareil (fabricant:modèle). Quand vous demandez de l\'aide, donnez la puce. Appuyez sur A sur un appareil pour voir tout ce que la console en sait.</string>
+    <string name="usb_check_computer">Connecté à un ordinateur</string>
+    <string name="usb_check_computer_summary">Le câble vers l\'ordinateur fonctionne. Cette page liste les accessoires branchés sur la console, et il n\'y en a aucun.</string>
+    <string name="usb_check_radios_off">Pris en charge, mais les pilotes Wi-Fi et Bluetooth sont désactivés. Dans Réglages du noyau, réglez Désactiver les radios au démarrage sur Désactivé, puis redémarrez.</string>
 </resources>

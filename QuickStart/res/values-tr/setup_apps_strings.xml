@@ -7,4 +7,11 @@
     <string name="setup_apps_next">Yükle</string>
     <string name="setup_apps_space">Bu uygulamalar geçici olarak SD kartınızda 2 GB yer kaplar. Kurulumdan sonraki açılışta bu alan Android’e geri verilir ve seçmediğiniz uygulamalar karttan silinir. Yüklemek istediğiniz tüm uygulamaları şimdi seçin.</string>
     <string name="setup_apps_by">%1$s tarafından</string>
+    <string name="setup_apps_get_body">Bu sürüme uygun andr36oid uygulama ZIP dosyasını EASYROMS’un en üst dizinine veya Download klasörüne kopyalayın. Ya da indirmek için Wi-Fi ağına bağlanın. Hangi uygulamaların yükleneceğini seçebilirsiniz. Bunu atlarsanız daha sonra Ayarlar &gt; Hızlı başlangıç kılavuzu bölümünü açıp Y’ye basın.</string>
+    <string name="setup_apps_get">Uygulamaları al (%1$s)</string>
+    <string name="setup_apps_skip">Atla</string>
+    <string name="setup_apps_getting">Uygulamalar alınıyor ve kontrol ediliyor. Daha sonra geri gelebilirsiniz.</string>
+    <string name="setup_apps_get_failed">Uygulamalar alınamadı. ZIP dosyasını veya Wi-Fi bağlantısını kontrol edip tekrar deneyin. İndirme kaldığı yerden devam eder.</string>
+    <string name="setup_apps_not_started">Başlatılamadı. Tekrar deneyin.</string>
+    <string name="guide_get_apps">Y - Uygulamaları al</string>
 </resources>

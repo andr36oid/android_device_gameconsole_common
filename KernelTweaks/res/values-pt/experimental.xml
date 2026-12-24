@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Para testes. Desativado por predefinição. Conte-nos o que observou.</string>
     <string name="kt_exact_fps">Contador exato de imagens</string>
     <string name="kt_exact_fps_summary">A sobreposição de desempenho conta cada imagem que o jogo mostra, sem estimativas.</string>
+    <string name="kt_exact_fps_why">Ative para comparar velocidades ou definições: as pequenas paragens e as imagens perdidas também contam. Só importa com a sobreposição de desempenho ligada. Ainda é experimental, por isso desligue se o número parecer errado.</string>
     <string name="kt_mem_compaction">Comprimir a memória das apps em segundo plano</string>
     <string name="kt_mem_compaction_summary">Liberta memória para o jogo aberto. Requer o kernel 5.10.</string>
+    <string name="kt_mem_compaction_why">Experimente numa consola com 1 GB de memória ou menos se as apps forem fechadas com frequência ou faltar memória a um jogo. Em troca, gasta um pouco de processador ao sair de uma app, e voltar a ela pode demorar mais um momento.</string>
     <string name="kt_mem_freezer">Congelar apps em segundo plano</string>
     <string name="kt_mem_freezer_summary">As apps em segundo plano deixam de usar o processador até voltar a abri-las. Requer o kernel 5.10.</string>
+    <string name="kt_mem_freezer_why">Ative se as apps que deixou continuarem a gastar bateria por trás do jogo. Em troca, essas apps não sincronizam nem terminam nada até as abrir de novo. As apps que mostram uma notificação enquanto trabalham, como um leitor de música, continuam a funcionar.</string>
     <string name="kt_tether_phone_mac">Correção do tethering USB para alguns telemóveis</string>
     <string name="kt_tether_phone_mac_what">Usa o endereço de rede que o telemóvel escolhe para a consola, em vez de um aleatório.</string>
     <string name="kt_tether_phone_mac_why">Para telemóveis em que o tethering USB liga, mas nenhuma página carrega. Deixe desativado se o tethering funcionar. Depois de o alterar, desligue o telemóvel e volte a ligá-lo.</string>
     <string name="kt_wireless_display">Ecrã sem fios</string>
     <string name="kt_wireless_display_summary">Transmite o ecrã da consola através de Wi-Fi Direct. Usa mais memória e só tem efeito depois de reiniciar.</string>
+    <string name="kt_wireless_display_why">Ative para ver a consola, sem cabos, num televisor com espelhamento de ecrã (Miracast). Em troca, usa mais memória mesmo sem transmitir, e nem todos os televisores ou adaptadores Wi-Fi funcionam.</string>
     <string name="kt_wireless_display_unsupported">Este adaptador Wi-Fi não indica suporte para Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Serviços de multimédia no arranque</string>
+    <string name="kt_media_at_boot_summary">Desligado: os serviços que reproduzem vídeos e descodificam multimédia só arrancam na primeira vez que algo precisa deles, o que deixa cerca de 10 MB livres a mais. Ligado: arrancam com a consola, como antes. Só tem efeito depois de reiniciar.</string>
+    <string name="kt_media_at_boot_why">Ative se o primeiro vídeo depois de arrancar demorar um momento a começar ou se uma app de vídeo tiver problemas a reproduzir. Em troca, ficam cerca de 10 MB a menos de memória livre para os jogos.</string>
 </resources>

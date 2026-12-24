@@ -26,9 +26,8 @@ on post-fs-data
 on property:init.svc.netd=running
     start andr36oid-background-net
 
-on shutdown
-    exec - root root system mount inet net_raw -- /system/bin/andr36oid-guest --bounded-exec 30 -- /system/bin/sh /system/bin/andr36oid-container-init.sh drain
-    stop andr36oid-background
+# The subsystem shutdown action drains imports and guests before stopping
+# this service. Do not separately drain here (rc import order can vary).
 
 service andr36oid-background-catalog /system/bin/sh /system/etc/andr36oid-subsystem.sh background-boot
     class core

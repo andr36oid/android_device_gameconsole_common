@@ -73,6 +73,12 @@ discard_previous_boot() {
   local old
   old=$(cat "$STATE/session.boot_id" 2>/dev/null) || return 0
   [ "$old" != "$(cat /proc/sys/kernel/random/boot_id)" ] || return 0
+  # Never signal old PIDs or trigger another recovery reboot for this
+  # journal. Keep the error and latch until a fresh session returns cleanly.
+  if [ -d "$STATE/storage-reboot" ]; then
+    log "restore: previous boot attempted storage recovery, continuing Android startup"
+    rm -f "$STATE/storage-rearm"
+  fi
   # A reboot has already released mounts, processes and GPU driver state.
   rm -f "$STATE/session.active" "$STATE/session.down" "$STATE/session.frozen" "$STATE/session.boot_id" \
         "$STATE/gpu.override" "$STATE/gpu.scheduler" "$STATE/gpu-assets.source" "$STATE/lower.loop" \
@@ -373,7 +379,53 @@ restart_net() {
   wait_svc netd running || log "netd slow to start"
 }
 
+# Android resets every public volume on a framework restart. Once the
+# guest and our lower bind are gone, let the subsystem release its card
+# binds before the boot-time scan and game list sync can take the locks.
+# Called with restore.flock. The latch lives on /data across reboots. Only
+# a later clean session rearms it, never an init/guardian recovery retry.
+storage_reboot() {
+  local reason ns
+  reason=$1
+  ns=$(cat "$STATE/inner.ns" 2>/dev/null) || ns=
+  fail "restore: $reason"
+  log "restore: remaining namespace=${ns:-none} prestaged=$(getprop sys.andr36oid.subsystem.prestaged)"
+  timeout -k 1 4 /system/bin/andr36oid-direct mounts holders "$ns" "$MNT" >>"$LOG" 2>&1 ||
+    log "restore: incomplete storage holder snapshot"
+  if ! mkdir -m 0700 "$STATE/storage-reboot" 2>/dev/null; then
+    log "restore: already attempted storage reboot or latch unavailable, no second reboot"
+    # A same-boot guardian may race the requested reboot. Leave its
+    # journal intact. After boot, allow Android to start normally.
+    [ -n "$(getprop sys.powerctl)" ] && return 0
+    return 1
+  fi
+  log "restore: storage held, requesting one recovery reboot"
+  if setprop sys.powerctl reboot; then return 0; fi
+  log "restore: reboot request failed, no repeat"
+  return 1
+}
+
+release_ready_stage() {
+  local attempt=1
+  [ "$(getprop sys.andr36oid.subsystem.prestaged)" = 1 ] || return 0
+  while [ "$attempt" -le 3 ]; do
+    if timeout -k 1 5 /system/bin/sh /system/etc/andr36oid-subsystem.sh unstage >>"$LOG" 2>&1 &&
+       [ "$(getprop sys.andr36oid.subsystem.prestaged)" = 0 ]; then
+      log "restore: subsystem mounts released on attempt $attempt"
+      return 0
+    fi
+    [ "$attempt" -lt 3 ] || break
+    sleep 0.5
+    attempt=$((attempt + 1))
+  done
+  [ "$(getprop sys.andr36oid.subsystem.prestaged)" = 1 ] || return 0
+  if storage_reboot "subsystem mounts still pending after $attempt attempts"; then return 77; fi
+  STORAGE_RECOVERY_FAILED=1
+  return 0
+}
+
 leave_down() {
+  release_ready_stage || return 77
   setprop ctl.start "$HWC"; wait_svc "$HWC" running || log "composer slow to start"
   timing down.composer-started
   start surfaceflinger
@@ -397,7 +449,7 @@ framework_restart() {
   stop zygote; stop zygote_secondary 2>/dev/null; stop surfaceflinger
   wait_svc surfaceflinger stopped
   setprop ctl.stop "$HWC"; wait_svc "$HWC" stopped
-  leave_down
+  leave_down || return 77
   n=0
   while [ "$n" -lt "$MAX_BOOT_WAIT" ]; do
     [ -n "$(pids_named system_server)" ] && return 0
@@ -445,7 +497,7 @@ enter_panvk() (
 
 # Idempotent. Called from the normal exit, the guardian, "stop" and "restore".
 restore() (
-  local mode frozen guard_stop
+  local mode frozen guard_stop rc STORAGE_RECOVERY_FAILED=0
   # The broker, guardian and init can all enter recovery. Hold the same
   # file lock through the driver switch and the restart of Android services.
   if ! flock -x 9; then
@@ -460,7 +512,12 @@ restore() (
   log "restore: begin"
   (stop_guard; timing restore.guard-stopped) &
   guard_stop=$!
-  kill_guest || log "restore: guest processes survived SIGKILL"
+  if ! kill_guest && ! kill_guest; then
+    # A surviving namespace still has its card mounts. Keep recovery state
+    # and take the existing last resort instead of racing vold's reset.
+    if storage_reboot "guest namespace survived two cleanup attempts"; then return 1; fi
+    STORAGE_RECOVERY_FAILED=1
+  fi
   timing restore.guest-cleared
   wait "$guard_stop"
   if [ -f "$STATE/session.down" ] || [ -f "$STATE/session.frozen" ]; then
@@ -493,10 +550,19 @@ restore() (
       release_session_lower
     else
       release_session_lower
-      framework_restart || { log "restore: framework did not return, rebooting"; setprop sys.powerctl reboot; }
+      framework_restart || {
+        rc=$?
+        [ "$rc" != 77 ] || return 1
+        if [ -d "$STATE/storage-reboot" ]; then
+          fail "restore: framework slow after recovery, no repeat reboot"
+          STORAGE_RECOVERY_FAILED=1
+        else
+          log "restore: framework did not return, rebooting"; setprop sys.powerctl reboot
+        fi
+      }
     fi
   elif [ -f "$STATE/session.down" ]; then
-    leave_down
+    leave_down || return 1
   elif [ "$mode" = freeze ]; then
     # Aborted between freeze steps: make sure nothing stays stopped.
     signal_file CONT "$STATE/frozen.hwc"; signal_file CONT "$STATE/frozen.sf"
@@ -508,6 +574,10 @@ restore() (
   rm -f "$STATE/session.active" "$STATE/session.boot_id" "$STATE/gpu-assets.source" \
         "$STATE/inner.pid" "$STATE/inner.ns" "$STATE/inner.started" "$STATE/abort" "$STATE/exit.low-memory" \
         "$STATE/guest.prepared" "$STATE/guest.go"
+  if [ "$STORAGE_RECOVERY_FAILED" = 0 ] && [ -f "$STATE/storage-rearm" ]; then
+    rmdir "$STATE/storage-reboot" 2>/dev/null || :
+    rm -f "$STATE/storage-rearm"
+  fi
   setprop sys.andr36oid.ports_changed 1 2>/dev/null
   state idle
   log "restore: done"
@@ -557,7 +627,7 @@ EOF
       # The subsystem's own images on the games card: single-filesystem images
       # at offset 0 (EROFS or ext4). dArkOS first, as in the subsystem.
       for line in darkos.img darkosre.img darkosen.erofs.img; do
-        for image in /mnt/media_rw/*/subsystem/darkosen/$line; do [ -f "$image" ] && break 2; done
+        for image in /mnt/media_rw/*/subsystem/darkosen/$line /mnt/media_rw/*/subsystem/*/$line; do [ -f "$image" ] && break 2; done
         image=
       done
     fi
@@ -591,19 +661,19 @@ EOF
   log "userland: image $image offset $offset on $loopdev"
 }
 
-games_source() {
-  local id easy
-  id=$(getprop sys.andr36oid.easyroms.id)
-  if [ -n "$id" ]; then
-    easy=$(awk -v dev="/dev/block/vold/$id" '$1==dev && $2 ~ "^/mnt/media_rw/" {print $2; exit}' /proc/mounts)
-    [ -n "$easy" ] && [ -d "$easy" ] && { echo "$easy"; return 0; }
-  fi
-  for easy in /mnt/media_rw/*; do
-    [ -d "$easy/ports" ] && { echo "$easy"; return 0; }
+games_source() (
+  # Serialize the initial snapshot with settings replacement. Once this
+  # lock is released the live PMN session lock excludes further edits.
+  # The preparation of a game system after a boot holds it for up to 20 s.
+  tries=0
+  until flock -n 8 8>&8; do
+    tries=$((tries + 1))
+    [ "$tries" -le 80 ] && [ ! -e "$STATE/abort" ] || { echo "Games storage busy"; return 1; }
+    sleep 0.5
   done
-  [ -d /data/media/0 ] && { echo /data/media/0; return 0; }
-  return 1
-}
+  [ "$tries" = 0 ] || log "waited for games storage: $tries half seconds"
+  /system/bin/andr36oid-direct mounts primary "$1" "$STATE" 2>>"$LOG"
+) 8>/data/misc/andr36oid-subsystem/operation.lock
 
 # The built-in pad as PortMaster's control.txt looks for it.
 link_pad() {
@@ -661,14 +731,11 @@ inner() {
     { fail "could not prepare guest devices and live input"; return 72; }
   link_pad
   timing inner.devices-and-input
-  # Games card -> /roms, executable in this namespace only.
-  games=$(cat "$STATE/games.source")
-  mkdir -p "$MNT/roms" 2>/dev/null
-  mount -o bind "$games" "$MNT/roms" || { fail "could not bind the games card"; return 73; }
-  # toybox passes the exfat options again on a remount and the driver refuses
-  # them; the subsystem's helper changes the mount flags only.
-  /system/bin/andr36oid-guest --remount-exec "$MNT/roms" 2>>"$LOG" ||
-    mount -o remount,bind,rw,exec "$MNT/roms" 2>>"$LOG" || log "/roms stayed noexec; ports that run binaries from the card will fail"
+  # Re-resolve after unshare and compare to the validated source used for
+  # the port check. All card binds die with this private namespace.
+  if ! games=$(/system/bin/andr36oid-direct mounts private "$MNT" "$STATE" 2>>"$LOG"); then
+    fail "${games:-games storage changed}"; return 73
+  fi
   if [ -d "$MNT/roms/tools" ] && [ -d "$MNT/opt/system/Tools" ]; then mount -o bind "$MNT/roms/tools" "$MNT/opt/system/Tools"; fi
   cp -r "$LIB/guest/." "$MNT/run/pmn/" || { fail "guest files missing in $LIB/guest"; return 74; }
   chmod -R 0755 "$MNT/run/pmn"
@@ -799,8 +866,14 @@ run_session() {
     if [ -f "$STATE/session.active" ]; then fail "a session is already running"; return 65; fi
     rmdir "$STATE/lock" 2>/dev/null; mkdir "$STATE/lock" || return 65
   fi
-  : > "$LOG"; chmod 0644 "$LOG"
-  rm -f "$STATE/last-error" "$STATE/abort" "$STATE/abort.tmp" "$STATE/exit.low-memory"
+  cat /proc/sys/kernel/random/boot_id > "$STATE/session.boot_id" || { rmdir "$STATE/lock"; return 65; }
+  if [ -d "$STATE/storage-reboot" ]; then
+    : > "$STATE/storage-rearm"
+  else
+    : > "$LOG"; rm -f "$STATE/last-error"
+  fi
+  chmod 0644 "$LOG"
+  rm -f "$STATE/abort" "$STATE/abort.tmp" "$STATE/exit.low-memory"
   rc=0
   timing session.begin
   state starting
@@ -809,7 +882,10 @@ run_session() {
     refuse_panvk panvk_device "PanVK GPU requirements are not met"
     return 68
   fi
-  games=$(games_source) || games=
+  if ! games=$(games_source "$port"); then
+    fail "${games:-games storage not found}"
+    rmdir "$STATE/lock"; setprop sys.andr36oid.pmn.error start; state idle; return 66
+  fi
   if [ "${PMN_GPU:-}" = panvk ]; then
     assets=$PANVK_ROOT
     if [ -n "$games" ] && ! panvk_files_present "$assets"; then
@@ -820,21 +896,20 @@ run_session() {
       return 68
     fi
   fi
-  [ -n "$games" ] || { fail "games storage not found"; rmdir "$STATE/lock"; state idle; return 66; }
+  [ -n "$games" ] || { fail "games storage not found"; rmdir "$STATE/lock"; setprop sys.andr36oid.pmn.error start; state idle; return 66; }
   echo "$games" > "$STATE/games.source"
   if [ "$port" != PM ] && [ "$port" != SELFTEST ] && [ ! -f "$games/ports/$port.sh" ]; then
-    fail "port script not found: $games/ports/$port.sh"; rmdir "$STATE/lock"; state idle; return 66
+    fail "port script not found: $games/ports/$port.sh"; rmdir "$STATE/lock"; setprop sys.andr36oid.pmn.error start; state idle; return 66
   fi
   timing userland.begin
-  mount_lower || { rmdir "$STATE/lock"; state idle; return 67; }
+  mount_lower || { rmdir "$STATE/lock"; setprop sys.andr36oid.pmn.error start; state idle; return 67; }
   timing userland.end
   if [ "${PMN_GPU:-}" = panvk ]; then
     printf '%s\n' "$assets" > "$STATE/gpu-assets.source"
   fi
 
-  levels_reset || { release_lower; rmdir "$STATE/lock" 2>/dev/null; state idle; return 68; }
+  levels_reset || { release_lower; rmdir "$STATE/lock" 2>/dev/null; setprop sys.andr36oid.pmn.error start; state idle; return 68; }
   rm -f "$STATE/session.mode" "$STATE/audio.ready" "$STATE/audio.changed" "$STATE/guard.pid"
-  cat /proc/sys/kernel/random/boot_id > "$STATE/session.boot_id"
   printf '%s\n' "$$" > "$STATE/session.active"
   trap 'restore; rmdir "$STATE/lock" 2>/dev/null; exit 130' INT TERM HUP
   arm_guardian
@@ -996,6 +1071,7 @@ case "$cmd" in
   stop) timing stop.request; echo stop > "$STATE/abort"; sleep 3; restore; exit $? ;;
   restore) restore "${2:-}"; exit $? ;;
   restore-orphaned)
+    discard_previous_boot
     owner=$(cat "$STATE/session.active" 2>/dev/null)
     case "$owner" in ''|*[!0-9]*) exit 0 ;; esac
     kill -0 "$owner" 2>/dev/null && exit 0

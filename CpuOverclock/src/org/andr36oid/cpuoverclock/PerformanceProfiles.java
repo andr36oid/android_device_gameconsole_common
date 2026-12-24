@@ -176,12 +176,7 @@ final class PerformanceProfiles {
         final int turbo = GameTurbo.intercept(mContext);
         if (turbo != GameTurbo.NOT_HANDLED) return turbo == GameTurbo.OK;
         final int profile = get();
-        // Balanced without a cap is what the kernel starts with, so boot only has to write
-        // anything else (and put the tile in once). A memory hold left over from a game
-        // is dropped at boot.
-        BootStart.set(mContext, profile != BALANCED || getCpuCap() > 0
-                || ProfileCommandReceiver.isMemoryHeld(mContext)
-                || !prefs().getBoolean(PREF_TILE_ADDED, false));
+        updateBootStart(profile);
         boolean ok = true;
 
         final int[] cpu = readFrequencies(POLICY + "scaling_available_frequencies");
@@ -227,22 +222,106 @@ final class PerformanceProfiles {
             }
         }
 
-        final int[] dmc = oc.allowed(DMC, readFrequencies(DMC + "available_frequencies"));
-        if (dmc.length > 0) {
-            try {
-                // The kernel refuses a max below the min: the min to the lowest first
-                write(DMC_MIN, 0);
-                write(DMC + "max_freq", dmc[dmc.length - 1]);
-                // 0 means the lowest; the memory clock then scales with the load again.
-                final boolean hold = profile == PERFORMANCE
-                        || ProfileCommandReceiver.isMemoryHeld(mContext);
-                write(DMC_MIN, hold ? dmc[dmc.length - 1] : 0);
-            } catch (IOException e) {
-                // Older builds don't let the system user write it; the CPU and GPU still count.
-                Log.w(TAG, "Couldn't set the memory speed", e);
+        // A profile callback queued before a RAM choice must use the newly published speed.
+        synchronized (GameTurbo.class) {
+            final int[] dmc = oc.allowed(DMC, readAvailable(DMC));
+            if (dmc.length > 0) {
+                try {
+                    writeRam(dmc[dmc.length - 1], holdMemory(profile));
+                } catch (IOException e) {
+                    // Older systems can still apply the CPU and GPU parts of a profile.
+                    Log.w(TAG, "Couldn't set the memory speed", e);
+                }
             }
         }
         return ok;
+    }
+
+    void updateBootStart(int profile) {
+        // Balanced without a cap is what the kernel starts with, so boot only has to write
+        // anything else (and put the tile in once). A memory hold left over from a game
+        // is dropped at boot.
+        BootStart.set(mContext, profile != BALANCED || getCpuCap() > 0
+                || ProfileCommandReceiver.isMemoryHeld(mContext) || GpuRamOverclock.hasKept(mContext)
+                || !prefs().getBoolean(PREF_TILE_ADDED, false));
+    }
+
+    private boolean holdMemory(int profile) {
+        return profile == PERFORMANCE || ProfileCommandReceiver.isMemoryHeld(mContext);
+    }
+
+    private static void writeRam(int top, boolean hold) throws IOException {
+        write(DMC_MIN, 0);
+        write(DMC + "max_freq", top);
+        // Zero lets the governor scale back down when idle.
+        write(DMC_MIN, hold ? top : 0);
+    }
+
+    private static int readLimit(String path) throws IOException {
+        int[] values = readFrequencies(path);
+        if (values.length != 1 || values[0] <= 0) throw new IOException("Missing " + path);
+        return values[0];
+    }
+
+    /** Explicit choices must reach devfreq before any preference changes. Check the
+     * effective policy, since cur_freq can be idle or rounded by the DDR firmware. */
+    boolean applyRam(int hz, int previous, SharedPreferences.Editor keep) {
+        int[] available = readAvailable(DMC);
+        int[] speeds = GpuRamOverclock.getSpeeds(DMC);
+        if (speeds.length == 0 || available.length == 0) return false;
+        int stock = GpuRamOverclock.getStockMax(speeds, available);
+        if (stock <= 0 || (hz != 0 && (Arrays.binarySearch(speeds, hz) < 0
+                || Arrays.binarySearch(available, hz) < 0))) return false;
+        int top = hz == 0 ? stock : hz;
+        boolean hold = holdMemory(get());
+        try {
+            int oldMax = readLimit(DMC + "max_freq");
+            int oldMin = readLimit(DMC_MIN);
+            // Do not push past an existing cap or remember it as the normal ceiling.
+            if (oldMin > oldMax || (top > oldMax && oldMax < Math.max(stock, previous))) {
+                return false;
+            }
+            try {
+                writeRam(top, hold);
+                if (readLimit(DMC + "max_freq") == top
+                        && readLimit(DMC_MIN) == (hold ? top : available[0])
+                        && keep.commit()) return true;
+                Log.w(TAG, "RAM limits or saved choice did not take effect");
+            } catch (IOException | SecurityException e) {
+                Log.w(TAG, "Could not apply RAM limits", e);
+            }
+            // Restore each independently, including a partial write on a read-only node.
+            restoreRam(DMC + "max_freq", oldMax);
+            restoreRam(DMC_MIN, oldMin);
+        } catch (IOException | SecurityException e) {
+            Log.w(TAG, "Could not read RAM limits", e);
+        }
+        return false;
+    }
+
+    private static void restoreRam(String path, int hz) {
+        try {
+            write(path, hz);
+        } catch (IOException | SecurityException e) {
+            Log.w(TAG, "Could not restore " + path, e);
+        }
+    }
+
+    /** Same ceilings as apply(), before kernel cooling limits. Never applies a profile. */
+    int gameClockMaximum(int device) {
+        if (device == 0) {
+            Overclock oc = new Overclock(mContext);
+            if (oc.isOn()) return oc.getChosenSpeed();
+            int[] cpu = readFrequencies(POLICY + "scaling_available_frequencies");
+            if (cpu.length == 0) return 0;
+            int max = profileCpuMax(cpu, get());
+            int cap = getCpuCap();
+            return cap > 0 ? Math.min(max, atMost(cpu, cap)) : max;
+        }
+        String dev = device == 1 ? GPU : DMC;
+        int[] speeds = new GpuRamOverclock(mContext).allowed(dev, readAvailable(dev));
+        if (speeds.length == 0) return 0;
+        return device == 1 && get() == BATTERY_SAVER ? speeds[0] : speeds[speeds.length - 1];
     }
 
     /** The highest CPU speed a profile allows without the overclock and the cap, in kHz. */

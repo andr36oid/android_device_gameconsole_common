@@ -1,5 +1,5 @@
 package: org.ppsspp.ppsspp
-version_code: 119030200
+version_code: 119030500
 author: github:hrydgard
 description:
   en: "PSP emulator, plays PlayStation Portable games"

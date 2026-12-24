@@ -43,7 +43,7 @@ prepared_devices() {
 # partition. A missing BOOT record is usable only when every byte is zero.
 prepared_slot_info() (
   local pin_rc=0 info distribution
-  prepared_pin_manifest || pin_rc=$?
+  [ "${PREPARED_KNOWN:-0}" = 1 ] || prepared_pin_manifest || pin_rc=$?
   case "$pin_rc" in
     0)
       info=$("$SUPPORT" partition-describe "$PREPARED_DIR/manifest.json") || exit 1
@@ -76,6 +76,8 @@ prepared_native_error() {
 }
 prepared_probe() {
   local mode=${1:-cached} info description child start rc=0 pin_rc=0
+  # One scan asks four times, a second each, and holds the locks all along.
+  [ "${PREPARED_KNOWN:-0}" != 1 ] || return 0
   PREPARED_INFO=
   if ! prepared_devices; then publish prepared 0; return 1; fi
   mkdir -p "$PREPARED_DIR/cache" "$STATE"; chmod 0700 "$PREPARED_DIR" "$PREPARED_DIR/cache"

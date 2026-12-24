@@ -6,4 +6,11 @@
     <string name="setup_apps_next">ئورنات</string>
     <string name="setup_apps_space">بۇ ئەپلەر ھازىر SD كارتىڭىزدا 2 GB ئورۇن ئىگىلەيدۇ. ئورنىتىپ بولغاندىن كېيىن، كېيىنكى قوزغىلىشتا بۇ بوشلۇق Android قا قايتۇرۇلىدۇ ۋە تاللانمىغان ئەپلەر كارتىدىن ئۆچۈرۈلىدۇ. شۇڭا كېرەكلىكلىرىنى ھازىر تاللاڭ.</string>
     <string name="setup_apps_by">ئىشلىگۈچى: %1$s</string>
+    <string name="setup_apps_get_body">ماس كېلىدىغان andr36oid ئەپلىرىنىڭ ZIP ھۆججىتىنى EASYROMS نىڭ تۈپ قىسقۇچىغا ياكى Download غا كۆچۈرۈڭ. ياكى Wi-Fi غا ئۇلىنىپ چۈشۈرۈڭ. ئورنىتىدىغان ئەپلەرنى تاللىيالايسىز. ئاتلىسىڭىز، كېيىن «تەڭشەكلەر &gt; تېز باشلاش قوللانمىسى»نى ئېچىپ Y نى بېسىڭ.</string>
+    <string name="setup_apps_get">ئەپلەرگە ئېرىش (%1$s)</string>
+    <string name="setup_apps_skip">ئاتلا</string>
+    <string name="setup_apps_getting">ئەپلەر ئېلىنىۋاتىدۇ ۋە تەكشۈرۈلۈۋاتىدۇ. كېيىن قايتىپ كەلسىڭىز بولىدۇ.</string>
+    <string name="setup_apps_get_failed">ئەپلەرگە ئېرىشەلمىدى. ZIP نى ياكى Wi-Fi نى تەكشۈرۈپ قايتا سىناڭ. چۈشۈرۈش داۋاملىشىدۇ.</string>
+    <string name="setup_apps_not_started">باشلىيالمىدى. قايتا سىناڭ.</string>
+    <string name="guide_get_apps">Y - ئەپلەرگە ئېرىش</string>
 </resources>

@@ -85,6 +85,9 @@ public class NativePortActivity extends Activity {
                     case "panvk_files":
                         showFailure(R.string.native_port_vulkan_files_missing);
                         return;
+                    case "start":
+                        showFailure(R.string.native_port_start_failed);
+                        return;
                 }
             }
             if(seenBusy||now-requested>8000) {

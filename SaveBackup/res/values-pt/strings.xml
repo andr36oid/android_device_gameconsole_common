@@ -155,7 +155,7 @@
     </string-array>
     <string name="settings_category">Definições</string>
     <string name="settings_backup">Guardar cópia das definições</string>
-    <string name="settings_backup_sub">Lançador, mascotes, botões, aspeto, RetroArch e PPSSPP, num único ficheiro no EASYROMS. Sem palavras-passe, relógios nem definições de ecrã.</string>
+    <string name="settings_backup_sub">Lançador, botões, aspeto, RetroArch e PPSSPP, num único ficheiro no EASYROMS. Sem palavras-passe, relógios nem definições de ecrã.</string>
     <string name="settings_restore">Restaurar definições</string>
     <string name="settings_restore_sub">A partir do ficheiro no EASYROMS, ou também de outra consola</string>
     <string name="settings_restore_ask">As definições desta consola serão substituídas pelas do EASYROMS e depois a consola reinicia. As gravações de jogos mantêm-se.</string>

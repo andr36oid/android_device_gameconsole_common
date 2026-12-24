@@ -124,4 +124,8 @@
     <string name="perf_cat_limits">Limite de vitesse</string>
     <string name="perf_status">En cours : CPU jusqu’à %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">En cours : CPU jusqu’à %1$s</string>
+    <string name="keep_question">Utiliser cette vitesse à chaque démarrage, ou seulement jusqu\'au prochain redémarrage ? À chaque démarrage : un démarrage qui n\'aboutit pas la désactive à nouveau.</string>
+    <string name="keep_every_boot">À chaque démarrage</string>
+    <string name="keep_until_restart">Jusqu\'au redémarrage</string>
+    <string name="keep_dropped">La vitesse conservée pour chaque démarrage a été désactivée : la console a redémarré peu après un démarrage avec elle.</string>
 </resources>

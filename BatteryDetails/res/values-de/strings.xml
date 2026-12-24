@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Akkuschonung</string>
+    <string name="cx_deep_off_by_check">Aus - hat die Prüfung nicht bestanden</string>
+    <string name="cx_deep_off_by_check_help">Die Konsole hat den Tiefschlaf von selbst ausgeschaltet: Nach einem Update ist eine Testruhe beim Start nicht von allein aufgewacht. Die Konsole schläft jetzt nur leicht, bis du den Tiefschlaf hier wieder einschaltest.</string>
 </resources>

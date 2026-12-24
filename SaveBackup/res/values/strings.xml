@@ -224,7 +224,7 @@
     <string name="sync_label_internal">Game saves on internal storage</string>
     <string name="settings_category">Settings</string>
     <string name="settings_backup">Back up settings</string>
-    <string name="settings_backup_sub">Launcher, pets, buttons, look, RetroArch and PPSSPP, as one file on EASYROMS. Without passwords, clocks and screen settings.</string>
+    <string name="settings_backup_sub">Launcher, buttons, look, RetroArch and PPSSPP, as one file on EASYROMS. Without passwords, clocks and screen settings.</string>
     <string name="settings_restore">Restore settings</string>
     <string name="settings_restore_sub">From the file on EASYROMS, also one from another console</string>
     <string name="settings_restore_ask">The settings on this console are replaced by the ones from EASYROMS, then it restarts. Save games stay as they are.</string>

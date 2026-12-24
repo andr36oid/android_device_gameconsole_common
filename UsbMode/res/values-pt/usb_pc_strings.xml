@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">A aguardar que o PC partilhe a sua internet</string>
+    <string name="usb_pc_connected">Ligado - %1$s</string>
+    <string name="usb_pc_title">Internet deste PC</string>
+    <string name="usb_pc_summary">Use um computador Windows para ficar online por USB.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Ligações de rede > o seu adaptador de internet > Propriedades > Partilha > permita a partilha e escolha o novo adaptador.</string>
+    <string name="usb_pc_cable">Desligue os acessórios USB, incluindo adaptadores Wi-Fi. Depois de escolher Iniciar, ligue a porta OTG ao PC com um cabo de dados.</string>
+    <string name="usb_pc_stop">Voltar deixa a ligação a funcionar. Para parar, mantenha Select + Start premidos durante 2 segundos, desligue o cabo ou use a notificação.</string>
+    <string name="usb_pc_failed">Não foi possível ligar o adaptador de rede USB. Verifique a porta OTG e tente novamente.</string>
+</resources>

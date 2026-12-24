@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Deteksi headphone</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Dibalik</string>
+    <string name="sf_hp_det_flip_what">Membaca saklar jack headphone secara terbalik.</string>
+    <string name="sf_spk_hp_force">Speaker + headphone selalu aktif</string>
+    <string name="sf_spk_hp_force_what">Memutar lewat speaker dan headphone sekaligus.</string>
+    <string name="sf_spk_amp">Amplifier speaker</string>
+    <string name="sf_spk_amp_auto">Sesuai file konsol</string>
+    <string name="sf_spk_amp_builtin">Bawaan</string>
+    <string name="sf_spk_amp_external">Eksternal</string>
+    <string name="sf_spk_amp_what">Amplifier mana yang menggerakkan speaker: yang ada di dalam chip suara atau amplifier terpisah di papan.</string>
+    <string name="sf_max_volume">Volume maksimum</string>
+    <string name="sf_max_volume_what">Menurunkan langkah volume paling keras. Ujung atas slider volume menjadi batas baru.</string>
+    <string name="sf_max_volume_full">Volume penuh</string>
+    <string name="sf_max_volume_90" formatted="false">90% dari volume penuh</string>
+    <string name="sf_max_volume_80" formatted="false">80% dari volume penuh</string>
+    <string name="sf_max_volume_70" formatted="false">70% dari volume penuh</string>
+    <string name="sf_max_volume_60" formatted="false">60% dari volume penuh</string>
+    <string name="sf_max_volume_50" formatted="false">50% dari volume penuh</string>
+    <string name="sf_max_volume_40" formatted="false">40% dari volume penuh</string>
+    <string name="sf_max_volume_30" formatted="false">30% dari volume penuh</string>
+    <string name="sf_max_volume_20" formatted="false">20% dari volume penuh</string>
+    <string name="sf_max_volume_10" formatted="false">10% dari volume penuh</string>
+    <string name="sf_power_chip_log">Log chip daya</string>
+    <string name="sf_power_chip_log_what">Membiarkan bagian charger, pengukur baterai, dan suara dari chip daya (RK817) mencatat apa yang sedang dilakukannya.</string>
+    <string name="sf_on">Aktif</string>
+    <string name="sf_off">Nonaktif</string>
+    <string name="sf_spk_keep_on">Biarkan amplifier speaker tetap menyala</string>
+    <string name="sf_spk_keep_on_what">Membiarkan amplifier tetap jalan di antara suara, alih-alih mematikannya setelah beberapa detik hening.</string>
+    <string name="sf_main_body">Di sini diputar melodi pendek untuk memeriksa suara. Tidak ada yang berbunyi sampai kamu memutarnya.\n\nKalau ada yang terdengar salah, pilih \"Ada yang salah\". andr36oid lalu mencoba perbaikan bersamamu, satu per satu.</string>
+    <string name="sf_sounds_good">Suaranya bagus</string>
+    <string name="sf_something_wrong">Ada yang salah</string>
+    <string name="sf_all_settings">Semua setelan suara</string>
+    <string name="sf_symptoms_title">Apa yang salah?</string>
+    <string name="sf_symptoms_body">Pilih apa yang kamu dengar. andr36oid mengubah satu setelan, memutar melodi lagi, lalu bertanya apakah lebih baik. Tidak ada yang tetap berubah kecuali kamu bilang ya.</string>
+    <string name="sf_sym_no_speaker">Speaker tidak bersuara</string>
+    <string name="sf_sym_no_headphones">Headphone tidak bersuara</string>
+    <string name="sf_sym_speaker_with_headphones">Speaker tetap bunyi saat headphone terpasang</string>
+    <string name="sf_sym_no_sound">Tidak ada suara sama sekali</string>
+    <string name="sf_sym_cut_off">Awal suara terpotong</string>
+    <string name="sf_sym_crackle">Kresek atau dengung saat keras</string>
+    <string name="sf_sym_hiss">Speaker berdesis</string>
+    <string name="sf_listen_speaker">Cabut headphone dan dengarkan speaker.</string>
+    <string name="sf_listen_headphones">Pasang headphone dan dengarkan.</string>
+    <string name="sf_listen_both">Dengarkan dengan headphone terpasang. Lalu cabut: speaker harus berbunyi lagi.</string>
+    <string name="sf_listen_any">Dengarkan speaker, dan headphone kalau kamu punya.</string>
+    <string name="sf_listen_cut_off">Melodi berhenti, menunggu beberapa detik, lalu mulai lagi. Dengarkan nada-nada pertamanya.</string>
+    <string name="sf_listen_crackle">Naikkan volume sampai penuh dengan tombol volume, lalu dengarkan.</string>
+    <string name="sf_listen_hiss">Melodi sudah mati. Dengarkan speaker selama beberapa detik.</string>
+    <string name="sf_try_changed">Diubah: %1$s sekarang \"%2$s\".</string>
+    <string name="sf_try_ask">Lebih baik?</string>
+    <string name="sf_try_count">Perbaikan %1$d dari %2$d</string>
+    <string name="sf_applying">Mengubah setelan...</string>
+    <string name="sf_better">Lebih baik - simpan</string>
+    <string name="sf_not_better_next">Tidak lebih baik - coba berikutnya</string>
+    <string name="sf_not_better_last">Tidak lebih baik - urungkan</string>
+    <string name="sf_play_after_pause">Putar setelah jeda</string>
+    <string name="sf_stop">Hentikan melodi</string>
+    <string name="sf_quiet">Hening beberapa detik...</string>
+    <string name="sf_kept">Disimpan: %1$s sekarang \"%2$s\". Ada lagi yang salah?</string>
+    <string name="sf_undone">Diurungkan. Setelan kembali seperti semula.</string>
+    <string name="sf_not_taken">Konsol tidak menerima setelan ini.</string>
+    <string name="sf_tried_all">Tidak ada perbaikan yang membantu, jadi semua kembali seperti semula. Mungkin konsolnya sendiri yang rusak.\n\nUntuk laporan masalah, nyalakan log chip daya di Semua setelan suara.</string>
+    <string name="sf_no_setting">Konsol ini tidak punya setelan yang bisa memperbaikinya.</string>
+    <string name="sf_already_set">Setelan yang bisa membantu sudah terpasang. Tidak ada lagi yang bisa dicoba di sini.</string>
+    <string name="sf_hiss_no_fix">Desis itu berasal dari amplifier speaker. andr36oid sudah mematikannya beberapa detik setelah suara berakhir. Tidak ada setelan di sini yang membuatnya lebih pelan.</string>
+    <string name="sf_pick_another">Pilih masalah lain</string>
+    <string name="sf_back_to_check">Kembali ke cek suara</string>
+    <string name="sf_move_on">Lanjut dulu</string>
+    <string name="sf_all_body">Semua setelan suara di andr36oid. Pilih satu untuk membaca fungsinya dan mencoba nilai lain. Nilai itu hanya tetap kalau kamu simpan.\n\nY memutar melodi. Kamu juga bisa menemukannya di Setelan › Sistem › Penyesuaian Kernel.</string>
+    <string name="sf_not_on_console">Tidak ada di konsol ini</string>
+    <string name="sf_default_mark">%1$s (default)</string>
+    <string name="sf_default_line">Default di konsol ini: %1$s</string>
+    <string name="sf_media_volume">Volume media</string>
+    <string name="sf_hp_det_flip_helps">Coba ini kalau speaker tetap diam, atau suara tidak pernah pindah ke headphone.</string>
+    <string name="sf_spk_hp_force_helps">Coba ini kalau tidak ada suara sama sekali, atau headphone tidak pernah bersuara.</string>
+    <string name="sf_spk_amp_helps">Coba ini kalau headphone berfungsi tapi speaker tetap diam.</string>
+    <string name="sf_spk_keep_on_helps">Coba ini kalau suara pertama setelah hening terpotong. Matikan kalau speaker terus berdesis.</string>
+    <string name="sf_max_volume_helps">Coba ini kalau suara keras terdengar kresek atau berdengung.</string>
+    <string name="sf_power_chip_log_helps">Hanya untuk laporan masalah. Ini tidak mengubah suara. Matikan lagi setelah selesai.</string>
+    <string name="sf_try_changing">Mengubah: %1$s menjadi \"%2$s\"...</string>
+    <string name="sf_undoing">Mengurungkan perubahan...</string>
+    <string name="sf_keep_ask">Putar melodinya dan dengarkan. Simpan perubahan ini?</string>
+    <string name="sf_keep">Simpan</string>
+    <string name="sf_undo">Urungkan</string>
+    <string name="sf_kept_setting">Disimpan: %1$s sekarang \"%2$s\".</string>
+    <string name="sf_paused">Penyesuaian Kernel sedang dijeda, jadi tidak ada yang bisa berubah di sini. Nyalakan lagi di Setelan › Sistem › Penyesuaian Kernel.</string>
+    <string name="sf_scroll_hint">L1 dan R1 menggulir teks</string>
+</resources>

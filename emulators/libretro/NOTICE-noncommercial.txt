@@ -9,8 +9,8 @@ Do not sell devices or images that contain them.
 ================================================================================
 snes9x2010  (LicenseRef-snes9x)
 source: https://github.com/andr36oid/snes9x2010.git
-commit: 689b712b27736075d791e080c996b17e0fb5c819
-sha256: 374b566f1ad4ec932a82baed845c97d3a417519aac5c02657d9d7b101eaa015d
+commit: e6fa7cb7e5a83297e4f6b3e5a5ac248b364eb708
+sha256: 4c154ad87b2b9884cee84345803b2368180894d6457974bb74c9edaa760a172a
 ================================================================================
   Snes9x - Portable Super Nintendo Entertainment System (TM) emulator.
   (c) Copyright 1996 - 2002  Gary Henderson (gary.henderson@ntlworld.com),
@@ -147,9 +147,9 @@ sha256: 374b566f1ad4ec932a82baed845c97d3a417519aac5c02657d9d7b101eaa015d
 
 ================================================================================
 genesis_plus_gx  (LicenseRef-gpgx)
-source: https://github.com/libretro/Genesis-Plus-GX.git
-commit: c2838c7dc4236fc2fe94e5dbd08b41486067918e
-sha256: 422fa17f8535cffc9c03b29624c3e24fe99cb836e20e012b6e7934238f2100cb
+source: https://github.com/andr36oid/Genesis-Plus-GX.git
+commit: f4204236bb657751e49c6cb24070570fe2d1a80e
+sha256: 0c4597e17df4a9cfd2bb06c2cd3ee0263a7c203ce1b72b4719b32e9e7dd110e4
 ================================================================================
 Unless otherwise explicitly stated, all code in Genesis Plus GX is released
 under the following license:

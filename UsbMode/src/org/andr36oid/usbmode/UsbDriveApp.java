@@ -7,7 +7,12 @@ public class UsbDriveApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        UsbDriveControl.stop();
+        // The network-only gadget survives a game system stopping Android.
+        if (UsbDriveControl.pcActive()) {
+            startForegroundService(new android.content.Intent(this, UsbModeService.class));
+        } else {
+            UsbDriveControl.stop();
+        }
         UsbDeviceLock.restore(this);
     }
 }

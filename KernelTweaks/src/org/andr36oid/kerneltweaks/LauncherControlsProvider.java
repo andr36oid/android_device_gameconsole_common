@@ -17,7 +17,7 @@ public final class LauncherControlsProvider extends ContentProvider {
   if("capabilities".equals(method)){Bundle out=new Bundle();out.putBoolean("single_requests",KernelTweaksFragment.singleHelperAvailable());return out;}
   if("request".equals(method)&&"boot_log".equals(key)){if(!KernelTweaksFragment.singleHelperAvailable())throw new IllegalStateException("Kernel helper absent");KernelTweaksFragment.requestSingleChange("boot_log");return Bundle.EMPTY;}
   if("changed".equals(method)){getContext().getContentResolver().notifyChange(Uri.parse("content://org.andr36oid.kerneltweaks.launcher"),null);return Bundle.EMPTY;}
-  if("snapshot".equals(method))return snapshot();
+  if("snapshot".equals(method))return snapshot(extras!=null&&extras.getBoolean("tiles_only"));
   Bundle before=snapshot(),item=before.getBundle(key);
   if(item==null)for(String name:before.keySet())if(name.startsWith("page.")){ArrayList<Bundle> rows=before.getParcelableArrayList(name);if(rows!=null)for(Bundle row:rows)if(key.equals(row.getString("key")))item=row;}
   if(item==null)throw new IllegalArgumentException("Unavailable control");
@@ -45,7 +45,7 @@ public final class LauncherControlsProvider extends ContentProvider {
   b.append(getContext().getString(t.atBoot?R.string.kt_doc_boot_option:t.systemSetting?R.string.kt_doc_property:R.string.kt_doc_file,t.file));return b.toString();}
  
  private List<Tweak> available(){List<Tweak> result=new ArrayList<>();for(Tweaks.Category category:Tweaks.all())for(Tweak tweak:category.tweaks)if(tweak.availableOnKernel(System.getProperty("os.version",""))&&(tweak.requiredNode==null||new java.io.File(tweak.requiredNode).exists())&&!SystemProperties.get(tweak.defaultProp(),"").isEmpty())result.add(tweak);return result;}
- private String direct(Tweak t){if(t.atBoot||t.key.equals("zram_size")||!t.file.startsWith("/sys/")&&!t.file.startsWith("/proc/"))return "";try(java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.FileReader(t.file))){String line=reader.readLine();if(line==null)return "";line=line.trim();int left=line.indexOf('['),right=line.indexOf(']');return left>=0&&right>left?line.substring(left+1,right):line;}catch(java.io.IOException|SecurityException e){return "";}}
+ static String direct(Tweak t){if(t.atBoot||t.key.equals("zram_size")||!t.file.startsWith("/sys/")&&!t.file.startsWith("/proc/"))return "";try(java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.FileReader(t.file))){String line=reader.readLine();if(line==null)return "";line=line.trim();int left=line.indexOf('['),right=line.indexOf(']');return left>=0&&right>left?line.substring(left+1,right):line;}catch(java.io.IOException|SecurityException e){return "";}}
  private String current(Tweak t){String value=direct(t);if(value.isEmpty())value=t.kind==Tweak.SWITCH&&t.atBoot?SystemProperties.get("sys.andr36oid.ktb."+t.key,"false"):SystemProperties.get(t.currentProp(),"");if(value.isEmpty())value=SystemProperties.get(t.defaultProp(),"");if(Arrays.asList(t.values).contains("0")&&Arrays.asList(t.values).contains("1")){if(value.equals("Y"))value="1";else if(value.equals("N"))value="0";}return value;}
  private String label(Tweak t,String value){
   if(t.kind==Tweak.AXES)return Tweaks.axesLabel(getContext(),value,SystemProperties.get(t.defaultProp(),""));if(t.kind==Tweak.STICKS)return Tweaks.sticksLabel(getContext(),value,SystemProperties.get(t.defaultProp(),""));
@@ -55,7 +55,10 @@ public final class LauncherControlsProvider extends ContentProvider {
   if(t.key.equals("storage")){if(value.equals("sdcardfs"))return s(R.string.cx_sdcardfs);if(value.equals("fuse"))return s(R.string.cx_fuse);}
   return t.label(getContext(),value).replaceAll("(?<=\\d)%"," %");
  }
- private Bundle snapshot(){Bundle out=new Bundle();List<Tweak> supported=available();if(supported.isEmpty())return out;boolean single=KernelTweaksFragment.singleHelperAvailable();
+ private Bundle snapshot(){return snapshot(false);}
+ // A tile read must expose the same controls, including the board-dependent stick swap.
+ // Only the two large option lists (and the card scan for profiles) wait for a page open.
+ private Bundle snapshot(boolean tilesOnly){Bundle out=new Bundle();List<Tweak> supported=available();if(supported.isEmpty())return out;boolean single=KernelTweaksFragment.singleHelperAvailable();
   String paused=SystemProperties.get("persist.andr36oid.kt.paused","");boolean enabled=!"1".equals(paused)&&!"crash".equals(paused);out.putBundle("kernel_tweaks",item("kernel_tweaks","kernel",R.string.cx_tweaks,s(enabled?R.string.cx_on:R.string.cx_off),"page"));
   int saved=0;for(Tweak t:supported)if(!SystemProperties.get(t.prop(),"").isEmpty())saved++;Bundle profiles=item("kernel_profiles","kernel",R.string.cx_profiles,getContext().getResources().getQuantityString(R.plurals.cx_saved,saved,saved),"page");profiles.putString("target","kernel_profiles");profiles.putString("short_value",getContext().getResources().getQuantityString(R.plurals.cx_saved_short,saved,saved));out.putBundle("kernel_profiles",profiles);
   ArrayList<Bundle> rows=new ArrayList<>();
@@ -63,8 +66,30 @@ public final class LauncherControlsProvider extends ContentProvider {
   Bundle use=toggle("kernel_enabled","kernel",R.string.kt_use,enabled);use.putString("help",s("crash".equals(paused)?R.string.kt_paused_crash:R.string.kt_use_off));rows.add(use);
   String storageNext=null;for(Tweak t:supported)if(t.key.equals("storage")){String want=SystemProperties.get(t.prop(),"");storageNext=want.isEmpty()?current(t):want;}
   for(Tweaks.Category category:Tweaks.all())for(Tweak t:category.tweaks)if(supported.stream().anyMatch(candidate->candidate.key.equals(t.key))){
+   if(tilesOnly&&!Tweaks.XY_SWAP.equals(t.key))continue;
    String now=current(t),want=SystemProperties.get(t.prop(),"");String selected=t.atBoot&&enabled&&!want.isEmpty()?want:now;
-   String part="kernel."+category.title,caption=s(category.title),help=doc(t),mark="level:"+t.level;boolean restart=t.atBoot&&!selected.equals(now);
+   String part="kernel."+category.title,caption=s(category.title),help=doc(t),mark="level:"+t.level;boolean restart=t.atBoot; // a boot-time tweak always needs a restart, the first change included
+   if(Tweaks.XY_SWAP.equals(t.key)){
+    String shown=!enabled&&!want.isEmpty()?want:now;
+    int mask=Tweaks.xyMask(shown);
+    String summary=enabled?label(t,shown):getContext().getString(R.string.kt_paused_value,label(t,shown));
+    Bundle tile=item(t.key,"buttons",t.title,summary,"page");
+    tile.putString("help",help);
+    out.putBundle(t.key,tile);
+    ArrayList<Bundle> sides=new ArrayList<>();
+    for(int side=0;side<2;side++){
+     int title=side==0?R.string.kt_stick_sens_left_title:R.string.kt_stick_sens_right_title;
+     Bundle row=toggle("tweak_"+t.key+"#"+side,part,title,(mask&(1<<side))!=0);
+     if(!enabled)row.putString("value",getContext().getString(R.string.kt_paused_value,row.getString("value")));
+     finish(row,caption,help,mark,restart);
+     sides.add(row);
+     Bundle full=new Bundle(row);
+     full.putString("label",s(t.title)+" - "+s(title));
+     rows.add(full);
+    }
+    out.putParcelableArrayList("page."+t.key,sides);
+    continue;
+   }
    if(t.kind==Tweak.AXES){
     boolean[] def=Tweaks.axes(SystemProperties.get(t.defaultProp(),"")),cur=Tweaks.axes(selected);if(def==null||cur==null)continue;
     for(int n=0;n<Tweaks.AXIS_NAMES.length;n++){Bundle row=toggle("tweak_"+t.key+"#"+n,part,t.title,cur[n]!=def[n]);row.putString("label",s(t.title)+" - "+s(Tweaks.AXIS_NAMES[n]));row.putString("value",s(cur[n]!=def[n]?R.string.kt_axis_flipped:R.string.kt_stick_normal));finish(row,caption,help,mark,restart);rows.add(row);}
@@ -79,10 +104,11 @@ public final class LauncherControlsProvider extends ContentProvider {
    Bundle row;
    if(t.key.equals("fuse")&&"fuse".equals(storageNext)){row=item("tweak_"+t.key,part,t.title,label(t,"on"),"info");}
    else{ArrayList<String> offered=new ArrayList<>(Arrays.asList(t.values));if(!offered.contains(selected))offered.add(selected);String[] values=offered.toArray(new String[0]),labels=new String[values.length],confirms=new String[values.length];
-    for(int n=0;n<labels.length;n++){labels[n]=label(t,values[n]);confirms[n]=t.confirm!=0&&!values[n].equals(selected)?s(t.confirm):"";}
+    for(int n=0;n<labels.length;n++){labels[n]=label(t,values[n]);confirms[n]=t.warning(values[n],selected)!=0?s(t.confirm):"";}
     row=choice("tweak_"+t.key,part,t.title,selected,values,labels);row.putStringArray("confirms",confirms);row.putBoolean("danger",t.level==Tweak.RISKY);}
    row.putString("value",label(t,selected));finish(row,caption,help,mark,restart);rows.add(row);
   }
+  if(tilesOnly){out.putBoolean("deferred_kernel_pages",true);return out;}
   out.putParcelableArrayList("page.kernel_tweaks",rows);out.putParcelableArrayList("page.kernel_profiles",profileRows(supported));return out;
  }
  private void apply(String key,String value){
@@ -92,10 +118,18 @@ public final class LauncherControlsProvider extends ContentProvider {
   String base=key,sub=null;int hash=key.indexOf('#');if(hash>0){base=key.substring(0,hash);sub=key.substring(hash+1);}
   for(Tweak t:available())if(base.equals("tweak_"+t.key)){
    String next;
-   if(t.kind==Tweak.AXES){boolean[] def=Tweaks.axes(SystemProperties.get(t.defaultProp(),"")),cur=Tweaks.axes(wanted(t));if(def==null||cur==null||sub==null)throw new IllegalArgumentException("Unavailable axis");int n=Integer.parseInt(sub);cur[n]="1".equals(value)?!def[n]:def[n];next=Tweaks.axesValue(cur);}
+   if(Tweaks.XY_SWAP.equals(t.key)){
+    if(!"0".equals(sub)&&!"1".equals(sub))throw new IllegalArgumentException("Invalid stick");
+    int bit="0".equals(sub)?1:2;
+    // Merge with the last request even if the kernel helper has not applied it yet.
+    // Clearing the last bit stores an empty property while sysfs may still show the old bit.
+    int mask=Tweaks.xyMask(SystemProperties.get(t.prop(),""));
+    next=Integer.toString("1".equals(value)?(mask|bit):(mask&~bit));
+   }
+   else if(t.kind==Tweak.AXES){boolean[] def=Tweaks.axes(SystemProperties.get(t.defaultProp(),"")),cur=Tweaks.axes(wanted(t));if(def==null||cur==null||sub==null)throw new IllegalArgumentException("Unavailable axis");int n=Integer.parseInt(sub);cur[n]="1".equals(value)?!def[n]:def[n];next=Tweaks.axesValue(cur);}
    else if(t.kind==Tweak.STICKS){int[] v=Tweaks.sticks(wanted(t));if(v==null)v=Tweaks.sticks(SystemProperties.get(t.defaultProp(),""));if(v==null||sub==null||!Arrays.asList(t.values).contains(value))throw new IllegalArgumentException("Unavailable stick");v[Integer.parseInt(sub)]=Integer.parseInt(value);next=Tweaks.sticksValue(v[0],v[1]);}
    else{if(!Arrays.asList(t.values).contains(value)){if(value.equals(current(t)))return;throw new IllegalArgumentException("Unsupported tweak choice");}next=value;}
-   String def=SystemProperties.get(t.defaultProp(),"");SystemProperties.set(t.prop(),next.equals(def)?"":next);KernelTweaksFragment.requestChange(t.key);return;}
+   String def=SystemProperties.get(t.defaultProp(),"");SystemProperties.set(t.prop(),next.equals(def)&&!"sleep_type".equals(t.key)?"":next);KernelTweaksFragment.requestChange(t.key);return;}
   throw new IllegalArgumentException("Unavailable tweak");
  }
  // ---- profiles in Yasaburo (owner 2026-12-14: nothing opens the app). The card scan runs the helper, so it is kept a minute.

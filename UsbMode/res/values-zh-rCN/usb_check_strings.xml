@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">用于在社区群里提问。问题报告中也包含这些信息。</string>
     <string name="usb_check_copied">已复制详细信息</string>
     <string name="usb_check_about">芯片是设备的 ID（厂商:型号）。求助时请提供芯片。在设备上按 A 可查看掌机了解到的全部信息。</string>
+    <string name="usb_check_computer">已连接到电脑</string>
+    <string name="usb_check_computer_summary">到电脑的线缆工作正常。此页面会列出接在掌机上的配件，目前没有任何配件。</string>
+    <string name="usb_check_radios_off">支持，但 Wi-Fi 和蓝牙驱动器已关闭。在内核调整中把“启动时禁用无线设备”设为关闭，然后重启。</string>
 </resources>

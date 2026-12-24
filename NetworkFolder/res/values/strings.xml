@@ -2,7 +2,7 @@
 <resources>
     <string name="app_title">Network folder</string>
     <string name="app_summary">A shared folder of a PC or NAS on this console</string>
-    <string name="intro">The shared folder shows up as "Network" in the internal storage, for all apps. Large games load slowly over Wi-Fi. When the PC is off, the folder is empty.</string>
+    <string name="intro">The shared folder shows up as \"Network\" in the internal storage, for all apps. Large games load slowly over Wi-Fi. When the PC is off, the folder is empty.</string>
     <string name="connect">Connect</string>
     <string name="disconnect">Disconnect</string>
     <string name="state_on">Connected</string>

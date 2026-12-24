@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">PC интернэтээ хуваалцахыг хүлээж байна</string>
+    <string name="usb_pc_connected">Холбогдсон - %1$s</string>
+    <string name="usb_pc_title">Энэ PC-ийн интернэт</string>
+    <string name="usb_pc_summary">Windows компьютероор USB-ээр интернэтэд орно.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Сүлжээний холболт > интернэтийн адаптер > Шинж чанар > Хуваалцах > зөвшөөрч, шинэ адаптерийг сонгоно.</string>
+    <string name="usb_pc_cable">Wi-Fi адаптер зэрэг USB хэрэгслийг салгана уу. Эхлүүлэх сонгосны дараа OTG портыг PC-тэй өгөгдлийн кабелиар холбоно.</string>
+    <string name="usb_pc_stop">Буцахад холболт үргэлжилнэ. Зогсоохын тулд Select + Start-ийг 2 секунд дарах, кабель салгах эсвэл мэдэгдлийг ашиглана.</string>
+    <string name="usb_pc_failed">USB сүлжээний адаптерийг холбож чадсангүй. OTG портоо шалгаад дахин оролдоно уу.</string>
+</resources>

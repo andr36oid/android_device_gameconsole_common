@@ -2,7 +2,7 @@
 <resources>
     <string name="asl_dashboard">遊戲系統總覽</string>
     <string name="asl_install">設定遊戲系統</string>
-    <string name="asl_missing">將解壓後的遊戲系統 .img 檔案複製到 EASYROMS、內部儲存空間或 SD2 的 subsystem/darkosen 資料夾。未經測試的映像檔未必可用。其他 Linux 發行版請用「Linux 進階設定」。</string>
+    <string name="asl_missing">將解壓後的遊戲系統 .img 檔案複製到 EASYROMS、內部儲存空間或 SD2 的 subsystem/darkosen 資料夾。未經測試的映像檔未必可用。其他 Linux 發行版請用「進階模式」。</string>
     <string name="asl_setup_body">映像檔已就緒。首次設定會準備共享資料夾和系統覆蓋層。完成後會返回此頁，您可選擇何時進入 Linux。</string>
     <string name="asl_start_setup">開始首次設定</string>
     <string name="asl_images">選擇遊戲系統映像檔</string>

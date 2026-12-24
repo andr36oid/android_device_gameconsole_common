@@ -78,6 +78,20 @@ on property:init.svc.andr36oid-usb-drive=stopped && property:sys.andr36oid.usbdr
     start andr36oid-usb-drive
 
 on early-init
+    # Memory profile by RAM size (2 GB consoles; 1 GB ones keep the values below).
+    # Here, not later: logd and lmkd start on "on init" and read ro.config.low_ram and
+    # ro.lmk.* once at start; swappiness is written on "on init"; zygote reads dalvik.vm.*
+    # when it starts (zygote-start). zram (75%, lz4) is the same for both. ro. values can
+    # be set only once, so they are not in build.prop; the script sets ro.andr36oid.mem.* on 2 GB
+    # consoles and the defaults after ":-" are the 1 GB values (also if it fails).
+    exec u:r:su:s0 root root -- /system/bin/sh /system/etc/andr36oid-memprofile.sh ${ro.boot.andr36oid_memprofile:-auto}
+    setprop ro.config.low_ram ${ro.andr36oid.mem.low_ram:-true}
+    setprop ro.lmk.thrashing_limit ${ro.andr36oid.mem.thrashing_limit:-30}
+    setprop ro.lmk.thrashing_limit_decay ${ro.andr36oid.mem.thrashing_limit_decay:-50}
+    setprop dalvik.vm.heapgrowthlimit ${ro.andr36oid.mem.heapgrowthlimit:-128m}
+    setprop dalvik.vm.heapsize ${ro.andr36oid.mem.heapsize:-256m}
+    setprop ro.andr36oid.mem.profile 1g
+
     setprop sys.andr36oid.subsystem.direct 0
     # The persistent boot choice is read after /data. Do not let a class_start
     # expose Android or take DRM/audio before that choice has been admitted.
@@ -140,8 +154,9 @@ on init
     write /proc/sys/vm/min_free_kbytes 12288
 
     # Prefer swapping anon pages to zram over dropping file cache.
-    # 4.19 caps swappiness at 100, anything higher is rejected.
-    write /proc/sys/vm/swappiness 100
+    # 4.19 caps swappiness at 100, anything higher is rejected. 2 GB consoles: see
+    # andr36oid-memprofile.sh.
+    write /proc/sys/vm/swappiness ${ro.andr36oid.mem.swappiness:-100}
     write /proc/sys/vm/page-cluster  0
     write /sys/block/zram0/comp_algorithm lz4
 
@@ -663,6 +678,17 @@ on property:persist.andr36oid.sleep_mode=*
 on property:persist.andr36oid.sleep_wakeup=*
     write /sys/module/rockchip_pm_config/parameters/sleep_wakeup ${persist.andr36oid.sleep_wakeup}
 
+# The Deep sleep page saved the whole wake mask, so a console that flipped "Wake by USB" on an
+# image with the old default (0x85, CLUSTER + GPIO + USB) kept 0x85 or 0x5 for good, over the
+# DTB's 0x4. On 5.10 the CLUSTER bit makes deep sleep come straight back (suspend loop, battery
+# drained overnight). Those two values never came from a choice on the 0x4 images: go back to
+# the DTB's value. "default" means the DTB's value on 4.19 too.
+on property:persist.andr36oid.sleep_wakeup=0x85
+    setprop persist.andr36oid.sleep_wakeup default
+
+on property:persist.andr36oid.sleep_wakeup=0x5
+    setprop persist.andr36oid.sleep_wakeup default
+
 # Settings > Display > Status light ("default" = the DTB's). A new colour table resets
 # the other settings in the driver, so they are written again after it.
 on property:persist.andr36oid.led.table=*
@@ -813,7 +839,7 @@ on shutdown
     # its database on /data and its log on /cache open. Both then fail to unmount, and
     # the next start may spend 25 s checking /data (measured on an R36 Ultra: start
     # 90 s, 65 s with the daemon gone).
-    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 120 -- /system/bin/toybox pkill -9 magiskd
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 2 --isolated /system/bin/toybox pkill -9 magiskd
 
 # Kernel Tweaks > Storage layer set to FUSE (androidboot.storage_fuse=1 from
 # kernel-tweaks.txt): Android's own FUSE storage again. Runs after the action above.
@@ -872,6 +898,19 @@ on property:sys.boot_completed=1
 on property:sys.boot_completed=1 && property:persist.andr36oid.mem.extra_free_kbytes=*
     write /proc/sys/vm/extra_free_kbytes ${persist.andr36oid.mem.extra_free_kbytes}
 
+# 2 GB consoles keep up to 32 closed apps in memory instead of 16. On BigNug it was this
+# count, not a lack of memory, that closed apps (20-app session: 0 lmkd kills, 14 "cached
+# #17" kills by ActivityManager, with 900 MiB still available). The value is stored in
+# the settings database on the card (device_config), so a 1 GB console that finds our
+# value removes it again. Runs as shell: device_config fails from a root su shell.
+on property:sys.boot_completed=1 && property:ro.andr36oid.mem.profile=2g
+    exec_background u:r:shell:s0 shell shell -- /system/bin/device_config put activity_manager max_cached_processes 64
+    setprop persist.andr36oid.mem.max_cached_set 1
+
+on property:sys.boot_completed=1 && property:ro.andr36oid.mem.profile=1g && property:persist.andr36oid.mem.max_cached_set=1
+    exec_background u:r:shell:s0 shell shell -- /system/bin/device_config delete activity_manager max_cached_processes
+    setprop persist.andr36oid.mem.max_cached_set 0
+
 # The card wait owns a 180 s countdown plus 20 s shutdown. The outer service
 # deadline also covers a stuck helper; Android must not continue without /data.
 service andr36oid-data-guard /system/bin/andr36oid-guest --bounded-exec 240 -- /system/bin/andr36oid-datacard
@@ -889,3 +928,23 @@ on property:sys.boot_completed=1
 # A restart the user asks for in those 20 s is not a failed start.
 on shutdown && property:persist.andr36oid.boot_ram_oc.state=settling
     setprop persist.andr36oid.boot_ram_oc.state ""
+
+# The same for GPU and memory speeds kept for every start (CpuOverclock, GpuRamOverclock):
+# switching the console off in its first five minutes is not a failed start.
+on shutdown && property:persist.sys.andr36oid.oc_keep_trying=*
+    setprop persist.sys.andr36oid.oc_keep_trying ""
+
+# No network device on this console: no Wi-Fi adapter or chip, no USB Ethernet, no USB link
+# to a PC (UsbWifiHotplugService sets sys.andr36oid.net_present). The SSH server only costs
+# memory then; it starts again when a device is plugged in. The Wi-Fi HAL and wificond stay:
+# without them Android's Wi-Fi waits forever while Wi-Fi is switched on, which it is by
+# default, and every question to it takes 4 seconds.
+on property:sys.andr36oid.net_present=0
+    stop andr36oid-sshd
+
+# Started again while there is none (at the end of the start): stopped again
+on property:sys.andr36oid.net_present=0 && property:init.svc.andr36oid-sshd=running
+    stop andr36oid-sshd
+
+on property:sys.andr36oid.net_present=1 && property:persist.andr36oid.ssh=1 && property:sys.boot_completed=1
+    start andr36oid-sshd

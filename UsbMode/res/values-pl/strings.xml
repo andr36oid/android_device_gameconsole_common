@@ -20,10 +20,10 @@
     <string name="charging_warning">Nigdy nie używaj tego, gdy konsola ładuje się przez drugi port. Najpierw odłącz ładowarkę.</string>
     <string name="charging_refused">Konsola się ładuje. Nigdy nie używaj tego, gdy konsola ładuje się przez drugi port. Najpierw odłącz ładowarkę.</string>
     <string name="charging_toast">NIE RÓB TEGO! Nigdy nie ładuj konsoli i nie używaj trybu klienta USB jednocześnie.</string>
-    <string name="channel_on">Połączono z komputerem</string>
-    <string name="channel_alert">Tryb USB wyłączony</string>
-    <string name="notification_on_title">Port USB: połączono z komputerem</string>
-    <string name="notification_alert_title">Tryb USB wyłączony</string>
+    <string name="channel_on">Emulator urządzenia USB</string>
+    <string name="channel_alert">Alerty emulatora urządzenia USB</string>
+    <string name="notification_on_title">Emulator urządzenia USB</string>
+    <string name="notification_alert_title">Emulator urządzenia USB zatrzymany</string>
     <string name="notification_alert_text">Podłączono ładowarkę, więc port OTG wrócił do akcesoriów. Nigdy nie ładuj konsoli i nie używaj trybu klienta USB jednocześnie.</string>
 
     <string name="usb_mode_functions">Użyj USB do</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Komputer</string>
     <!-- USB drive -->
     <string name="usb_drive_title">Dysk USB</string>
-    <string name="usb_drive_intro">Dla kart i eMMC: Komputer widzi wybrany nośnik jako pamięć USB. Android najpierw go zwalnia, a używające go aplikacje zostają zamknięte. Zwróć go przyciskiem Zatrzymaj poniżej albo uruchom ponownie.</string>
+    <string name="usb_drive_intro">Komputer widzi wybraną pamięć jako dysk USB. Android najpierw ją odmontowuje, więc aplikacje z niej korzystające się zamykają. Aby zatrzymać i oddać pamięć Androidowi, przytrzymaj START + SELECT.</string>
     <string name="usb_drive_cable">Kabel USB-A-USB-C działa częściej niż kabel USB-C-USB-C.</string>
     <string name="usb_drive_easyroms">EASYROMS (gniazdo SD %1$d)</string>
     <string name="usb_drive_slot">Gniazdo SD %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Wiem, co robię</string>
     <string name="usb_drive_countdown">Wiem, co robię (%1$d)</string>
     <string name="usb_drive_sharing">Udostępnianie: %1$s komputerowi</string>
-    <string name="usb_drive_eject">Najpierw wysuń go na komputerze, a potem zatrzymaj tutaj.</string>
+    <string name="usb_drive_eject">Najpierw wysuń dysk na komputerze, a potem przytrzymaj START + SELECT, aby zatrzymać tutaj.</string>
     <string name="usb_drive_stop">Zatrzymaj i zwróć Androidowi</string>
     <string name="usb_drive_working">Udostępnianie nośnika komputerowi lub zwracanie go Androidowi</string>
     <string name="usb_drive_failed">Nie udało się udostępnić tego nośnika. Może być zajęty lub został odłączony.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Obraz dysku</string>
-    <string name="usb_drive_image_hint">Udostępnij jeden plik .iso lub .img z EASYROMS/isos. EASYROMS pozostaje dostępne w Androidzie.</string>
+    <string name="usb_drive_image_hint">Umieść obrazy ISO lub dysków w EASYROMS/isos albo utwórz tutaj obraz dysku. Wybierz, czy komputer ma widzieć go jako CD/DVD, czy jako dysk USB.</string>
     <string name="usb_drive_image_empty">Umieść pliki .iso lub .img w folderze isos w głównym katalogu EASYROMS.</string>
     <string name="usb_drive_image_unavailable">Aby udostępnić obraz dysku, EASYROMS musi być zamontowane w Androidzie.</string>
     <string name="usb_drive_image_names">Używaj prostych nazw plików (A-Z, a-z, 0-9, spacje, kropki, łączniki i podkreślenia), do 91 znaków. Zacznij od litery lub cyfry i unikaj dwóch kropek z rzędu.</string>
@@ -132,24 +132,24 @@
     <string name="flipper_title">Emulator Flipper</string>
     <string name="flipper_summary">Otwórz samodzielny emulator; USB oprogramowania układowego nie jest jeszcze dostępne</string>
     <string name="flipper_missing">Zainstaluj kompilację emulatora Flipper dla R36S, aby użyć tego wpisu</string>
-    <string name="controller_title">Tryb kontrolera</string>
+    <string name="controller_title">Emulator urządzenia USB</string>
     <string name="controller_xinput">Xbox 360 (XInput)</string>
     <string name="controller_gamepad">Gamepad (HID)</string>
     <string name="controller_keyboard">Klawiatura i mysz</string>
     <string name="controller_xinput_summary">Domyślny dla gier Windows. Używa protokołu kontrolera Xbox 360.</string>
     <string name="controller_gamepad_summary">Standardowy gamepad USB z przyciskami, dwiema gałkami i krzyżakiem.</string>
     <string name="controller_keyboard_summary">Pisz na pełnej klawiaturze PC za pomocą krzyżaka i przycisków. Lewa gałka: wskaźnik myszy.</string>
-    <string name="controller_about">Używaj konsoli jako kontrolera USB komputera.</string>
-    <string name="controller_battery">W trybie kontrolera konsola działa z baterii. Najpierw odłącz ładowarkę z drugiego portu.</string>
-    <string name="controller_busy">Zatrzymaj tryb dysku USB przed uruchomieniem trybu kontrolera.</string>
+    <string name="controller_about">Użyj konsoli jako pada USB dla komputera.</string>
+    <string name="controller_battery">Podczas emulacji USB konsola działa na baterii. Najpierw odłącz ładowarkę od drugiego portu.</string>
+    <string name="controller_busy">Najpierw zatrzymaj bieżącą sesję emulatora urządzenia USB.</string>
     <string name="controller_active">Tryb kontrolera - %1$s</string>
     <string name="controller_exit">Przytrzymaj Select + Start przez 2 sekundy, aby zatrzymać. Power również zatrzymuje tryb. Fn lub Select + L1 to Guide.</string>
     <string name="controller_connected">Połączono</string>
     <string name="controller_disconnected">Nie połączono - podłącz kabel USB do transmisji danych.</string>
     <string name="controller_preparing">Przygotowywanie kontrolera</string>
     <string name="controller_stopped">Kontroler zatrzymany. Sterowanie wróciło do Androida.</string>
-    <string name="controller_failed">Tryb kontrolera nie powiódł się. Wróć do trybu USB i spróbuj ponownie.</string>
-    <string name="controller_stop">Zatrzymaj tryb kontrolera</string>
+    <string name="controller_failed">Nie udało się uruchomić emulatora urządzenia USB. Wróć do emulatora i spróbuj ponownie.</string>
+    <string name="controller_stop">Zatrzymaj emulator urządzenia USB</string>
     <string name="controller_brightness">Jasność ekranu (przyciski głośności)</string>
     <string name="keyboard_layout">Etykiety klawiatury (zgodne z układem komputera)</string>
     <string name="keyboard_layout_us">Angielski (amerykański QWERTY)</string>
@@ -167,8 +167,8 @@
     <string name="keyboard_wheel_up">Przewiń w górę ↑</string>
     <string name="keyboard_wheel_down">Przewiń w dół ↓</string>
     <string name="keyboard_legend">Krzyżak: wybierz · A: przytrzymaj klawisz · B: Backspace · X: spacja · Y / Start: Enter\nLewa gałka: wskaźnik · Prawa gałka: przewijanie · L2 / R2: lewo / prawo · Kliknięcie gałki: środek\nSelect + A / B / X: lewo / prawo / środek · Select + gałka: przewijanie\nKliknięcie klawiszy pod klawiaturą: przełącz przeciąganie · Głośność: jasność</string>
-    <string name="usb_device_title">Urządzenie USB</string>
-    <string name="usb_device_about">Wybierz funkcje widoczne dla komputera przez jeden kabel USB. MTP i PTP używają powyższego trybu urządzenia Androida.</string>
+    <string name="usb_device_title">Emulator urządzenia USB</string>
+    <string name="usb_device_about">Zamień konsolę w pada USB, klawiaturę, dysk i nie tylko dla komputera.</string>
     <string name="usb_device_preset">Szybki wybór</string>
     <string name="usb_device_pc">Konfiguracja PC</string>
     <string name="usb_device_input">Klawiatura i mysz</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Docelowa pamięć</string>
     <string name="usb_device_pick_storage">Wybierz dostępny dysk lub obraz płyty.</string>
     <string name="usb_device_start">Uruchom</string>
-    <string name="usb_device_session">Otwórz sesję urządzenia USB</string>
+    <string name="usb_device_session">Otwórz sesję emulatora urządzenia USB</string>
     <string name="usb_device_controllers_conflict">Jednocześnie można używać tylko jednego typu kontrolera.</string>
     <string name="usb_device_endpoint_limit">Ta kombinacja przekracza limit punktów końcowych USB lub FIFO.</string>
     <string name="usb_device_empty">Wybierz co najmniej jedną funkcję USB.</string>
     <string name="usb_device_debugging_off">Najpierw włącz debugowanie USB w opcjach programistycznych.</string>
     <string name="usb_device_policy_unavailable">Weryfikacja funkcji USB jest niedostępna. Spróbuj ponownie po ponownym uruchomieniu Ustawień.</string>
     <string name="usb_device_boot_hint">Uruchom ponownie PC i naciśnij na podłączonej klawiaturze klawisz menu rozruchu (często F12, F11, Esc lub F8).</string>
-    <string name="usb_device_failed">Sesja urządzenia USB nie powiodła się. Zatrzymaj ją, sprawdź kabel i pamięć, a potem spróbuj ponownie.</string>
+    <string name="usb_device_failed">Nie udało się uruchomić sesji emulatora urządzenia USB. Przyczyna jest pokazana poniżej.</string>
     <string name="usb_device_preparing">Przygotowywanie urządzenia USB</string>
     <string name="usb_device_stop">Zatrzymaj</string>
     <string name="usb_device_exit">Przytrzymaj Select + Start przez 2 sekundy, aby zatrzymać. Power również zatrzymuje tryb, gdy ekran jest włączony.</string>
@@ -264,29 +264,29 @@
     <string name="usb_device_network_conflict">Wybierz jeden protokół sieciowy: NCM lub RNDIS.</string>
     <string name="usb_webusb_title">Pokaż link w Chrome po podłączeniu</string>
     <string name="usb_webusb_summary">Pokaż stronę andr36oid na komputerach z powiadomieniami WebUSB.</string>
-    <string name="usb_virtual_create">Utwórz dysk wirtualny</string>
+    <string name="usb_virtual_create">Utwórz obraz dysku</string>
     <string name="usb_virtual_summary">Utwórz i sformatuj obraz w EASYROMS/isos, a następnie udostępnij go jako zapisywalny pendrive USB.</string>
-    <string name="usb_virtual_manage">Obrazy płyt i dyski wirtualne</string>
+    <string name="usb_virtual_manage">Obrazy dysków</string>
     <string name="usb_virtual_name">Nazwa (dodawane jest .img)</string>
     <string name="usb_virtual_size">Niestandardowy rozmiar w GB</string>
     <string name="usb_virtual_sizes">1 GB|4 GB|8 GB|16 GB|32 GB|64 GB|Niestandardowy rozmiar</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Etykieta woluminu</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">Dostępne do %1$d GB po zarezerwowaniu 1 GB. Rozmiary używają 1 GB = 1024 × 1024 × 1024 bajtów; maksymalnie 1024 GB.</string>
     <string name="usb_virtual_fat32">FAT32: najszersza zgodność z telewizorami, sprzętem samochodowym i konsolami; pojedyncze pliki muszą mieć mniej niż 4 GB.</string>
     <string name="usb_virtual_exfat">exFAT: duże pliki w nowoczesnych systemach Windows, macOS i Linux.</string>
     <string name="usb_virtual_ntfs">NTFS: duże pliki, głównie dla komputerów z Windows.</string>
     <string name="usb_virtual_ext4">ext4: natywna pamięć Linuksa; Windows i większość telewizorów nie może jej otworzyć.</string>
-    <string name="usb_virtual_allocation">W exFAT lub FAT każdy bajt musi zostać przydzielony, więc duży obraz może tworzyć się kilka minut. Nie wyłączaj konsoli do zakończenia.</string>
+    <string name="usb_virtual_allocation">Na FAT lub exFAT miejsce jest zapisywane, a nie zarezerwowane od razu. Duże obrazy powstają dłużej; nie wyłączaj konsoli.</string>
     <string name="usb_virtual_bad_name">Zacznij od litery lub cyfry. Używaj tylko angielskich liter, cyfr, spacji, kropek, myślników lub podkreśleń, maksymalnie 87 znaków. Bez dwóch kropek z rzędu oraz końcowej spacji lub kropki.</string>
-    <string name="usb_virtual_bad_label">Używaj liter, cyfr, spacji, myślników lub podkreśleń. Limity: FAT32 11, exFAT 15, NTFS 32, ext4 16 znaków.</string>
+    <string name="usb_virtual_bad_label">Używaj liter alfabetu łacińskiego, cyfr, spacji, myślników lub podkreśleń. FAT32 - od 1 do 11 znaków, nie może zaczynać się od spacji; exFAT - do 15, NTFS - do 32, ext4 - do 16 znaków.</string>
     <string name="usb_virtual_bad_size">Wybierz liczbę całkowitą od 1 do 1024 GB, pozostawiającą co najmniej 1 GB wolnego miejsca w EASYROMS. Wolne miejsce mogło się zmienić; odśwież i spróbuj ponownie.</string>
     <string name="usb_virtual_fat_limit">EASYROMS jest sformatowane jako FAT32, które nie może pomieścić pojedynczego obrazu o rozmiarze 4 GB lub większym. Wybierz mniejszy obraz albo użyj karty exFAT.</string>
     <string name="usb_virtual_exists">Obraz o tej nazwie już istnieje. Wybierz inną nazwę.</string>
     <string name="usb_virtual_unavailable">Zamontuj zapisywalną kartę EASYROMS przed tworzeniem, naprawianiem lub usuwaniem obrazów.</string>
-    <string name="usb_virtual_working">Praca nad dyskiem wirtualnym</string>
-    <string name="usb_virtual_allocate">Przydzielanie miejsca na obraz</string>
+    <string name="usb_virtual_working">Tworzenie obrazu dysku</string>
+    <string name="usb_virtual_allocate">Przydzielanie miejsca</string>
     <string name="usb_virtual_partition">Zapisywanie tablicy partycji</string>
     <string name="usb_virtual_format">Formatowanie dysku</string>
     <string name="usb_virtual_flush">Zapisywanie obrazu na karcie</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Najpierw zarchiwizuj ważne pliki. Naprawa może zmienić ten obraz. Nie może być udostępniony, otwarty ani zamontowany przez inną aplikację. Naprawa NTFS tutaj usuwa tylko typowe błędy; nadal może być potrzebne narzędzie chkdsk systemu Windows. Anulowanie naprawy może pozostawić system plików wymagający ponownego sprawdzenia.</string>
     <string name="usb_virtual_delete">Usuń obraz</string>
     <string name="usb_virtual_delete_confirm">Trwale usunąć ten obraz i wszystkie zawarte w nim pliki? Nie może być udostępniony, otwarty ani zamontowany przez inną aplikację.</string>
-    <string name="usb_virtual_layout">Naprawa obsługuje dyski wirtualne z jedną partycją MBR zaczynającą się od 1 MiB i systemem plików FAT32, exFAT, NTFS lub ext4.</string>
+    <string name="usb_virtual_layout">Naprawa obsługuje obrazy dysków z jedną partycją MBR zaczynającą się od 1 MiB i systemem plików FAT32, exFAT, NTFS lub ext4.</string>
     <string name="usb_virtual_changed">Obraz się zmienił. Odśwież listę przed ponowną próbą.</string>
     <string name="usb_virtual_recovery">Nie można było bezpiecznie posprzątać przerwanej operacji. Włóż ponownie zapisywalną kartę EASYROMS i odśwież. Zatrzymaj udostępnianie i zamknij aplikacje używające obrazu.</string>
     <string name="usb_charging_title">Odłącz ładowarkę</string>

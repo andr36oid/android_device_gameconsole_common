@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.andr36oid.apkinstall"
+    android:versionCode="31"
     android:sharedUserId="android.uid.system">
 
     <application
@@ -19,16 +20,9 @@
             android:theme="@style/Invisible">
         </activity>
 
+        <!-- Started by andr36oid-apkinstall.sh at a start that finds an APK on EASYROMS -->
         <service
             android:name=".CheckService"
             android:exported="false" />
-
-        <receiver
-            android:name=".BootReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

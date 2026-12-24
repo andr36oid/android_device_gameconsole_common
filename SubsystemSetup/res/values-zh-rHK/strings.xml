@@ -157,6 +157,8 @@
     <string name="rel_e_system">此版本需要更新的 andr36oid。請先更新系統。</string>
     <string name="rel_e_busy">遊戲系統或其他工作正在運行。請等工作完成後再試。</string>
     <string name="rel_e_stopped">安裝已停止，原有版本已保留。</string>
+    <string name="rel_e_first_stopped">安裝已停止。</string>
+    <string name="rel_e_first_setup">未能完成安裝。請開啟記錄查看詳情。</string>
     <string name="rel_e_power">無法讓掌機保持喚醒，沒有作出任何變更。</string>
     <string name="rel_e_exists">遊戲記憶卡已有同名檔案。請移動檔案或重新命名後再試。</string>
     <string name="rel_e_setup">新版本未能正常啟動，已還原原有版本。</string>
@@ -278,5 +280,6 @@
     <string name="ct_release_replace_title">用 %2$s 取代 %1$s？</string>
     <string name="ct_release_replace_text">%2$s 下載並檢查完成後，%1$s 及其本身的設定會被刪除。遊戲、存檔和遊戲記憶卡上的 BIOS 檔案會保留。</string>
   <string name="asl_daijishou_cores">容許啟動器在遊戲系統內啟動遊戲（在 dArkOS 內玩）</string>
-  <string name="asl_daijishou_disabled">在遊戲系統內啟動遊戲的功能已關閉。請在 andr36oid 分頁開啟 dArkOS，按 B，再到 Settings 開啟。或選擇其他模擬器。</string>
+  <string name="asl_daijishou_disabled">在遊戲系統內啟動遊戲的功能已關閉。請在 andr36oid 分頁開啟 dArkOS，按 B，再到 設定 開啟。或選擇其他模擬器。</string>
+    <string name="ct_import_card_image">這是整張遊戲系統卡的映像檔，不是供背景容器使用的根檔案系統。如要遊玩，請複製到遊戲記憶卡的 subsystem/darkosen 資料夾，再選擇「重新搜尋」。</string>
 </resources>

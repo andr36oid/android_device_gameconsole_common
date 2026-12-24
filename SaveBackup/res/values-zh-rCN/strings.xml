@@ -144,7 +144,7 @@
     </string-array>
     <string name="settings_category">设置</string>
     <string name="settings_backup">备份设置</string>
-    <string name="settings_backup_sub">启动器、宠物、按键、外观、RetroArch 和 PPSSPP 的设置，合并为 EASYROMS 上的一个文件。不含密码、时钟和屏幕设置。</string>
+    <string name="settings_backup_sub">启动器、按键、外观、RetroArch 和 PPSSPP 的设置，合并为 EASYROMS 上的一个文件。不含密码、时钟和屏幕设置。</string>
     <string name="settings_restore">恢复设置</string>
     <string name="settings_restore_sub">来自 EASYROMS 上的文件，也可以使用其他主机的文件</string>
     <string name="settings_restore_ask">本机设置将替换为 EASYROMS 上的设置，然后重新启动。存档保持不变。</string>

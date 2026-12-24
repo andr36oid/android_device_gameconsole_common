@@ -155,9 +155,15 @@ public class DeepSleepFragment extends PreferenceFragment {
 
     static void saveBit(String prop, long[] value, int bit, boolean on) {
         if (value == null) return;
-        final long v = on ? value[0] | (1L << bit) : value[0] & ~(1L << bit);
+        // The wake mask has one switch (USB): build it on the DTB's value, not on the current one,
+        // so an older image's default (0x85 with the CLUSTER bit) is never saved for good.
+        // Without the CLUSTER bit (bit 0): init turns a saved 0x85 or 0x5 back into "default", so
+        // on a DTB with 0x85 the switch flipped straight back (and CLUSTER makes 5.10 wake at once).
+        final long base = WAKEUP_PROP.equals(prop) ? value[1] & ~1L : value[0];
+        final long v = on ? base | (1L << bit) : base & ~(1L << bit);
         value[0] = v;
-        SystemProperties.set(prop, "0x" + Long.toHexString(v));
+        // Same as the DTB: save "default", so a later image's DTB value applies again.
+        SystemProperties.set(prop, v == value[1] ? "default" : "0x" + Long.toHexString(v));
         android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.deepsleep.launcher"), null);
     }
 

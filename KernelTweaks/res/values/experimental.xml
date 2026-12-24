@@ -3,14 +3,21 @@
     <string name="kt_experimental_summary">For testers. Off by default. Tell us what you see.</string>
     <string name="kt_exact_fps">Exact frame counter</string>
     <string name="kt_exact_fps_summary">The performance overlay counts every frame a game shows, instead of estimating.</string>
+    <string name="kt_exact_fps_why">Turn it on to compare speeds or settings: short stutters and dropped frames are counted too. It only matters while the performance overlay is on. It is still experimental, so switch it off again if the number looks wrong.</string>
     <string name="kt_mem_compaction">Compress memory of background apps</string>
     <string name="kt_mem_compaction_summary">Frees memory for the game in front. Needs the 5.10 kernel.</string>
+    <string name="kt_mem_compaction_why">Try it on a console with 1 GB of memory or less if apps keep getting closed or a game runs short of memory. The cost: a little processor time when you leave an app, and coming back to it can take a moment longer.</string>
+    <string name="kt_media_at_boot">Media services at start</string>
+    <string name="kt_media_at_boot_summary">Off: the services that play videos and decode media start the first time something needs them, which leaves about 10 MB more free. On: they start with the console, as before. Takes effect after a restart.</string>
+    <string name="kt_media_at_boot_why">Turn it on if the first video after a start takes a moment to begin, or a video app has trouble playing. The cost: about 10 MB less free memory for your games.</string>
     <string name="kt_mem_freezer">Freeze background apps</string>
     <string name="kt_mem_freezer_summary">Background apps get no processor time until you return to them. Needs the 5.10 kernel.</string>
+    <string name="kt_mem_freezer_why">Turn it on if apps you have left keep using the battery behind your game. The cost: such an app cannot sync or finish anything until you open it again. Apps that show a notification while they work, like a music player, keep running.</string>
     <string name="kt_tether_phone_mac">USB tethering fix for some phones</string>
     <string name="kt_tether_phone_mac_what">Uses the network address the phone picks for the console, instead of a random one.</string>
     <string name="kt_tether_phone_mac_why">For phones where USB tethering connects but no page loads. Leave it off if tethering works. After changing it, unplug the phone and plug it in again.</string>
     <string name="kt_wireless_display">Wireless display</string>
     <string name="kt_wireless_display_summary">Cast the console screen over Wi-Fi Direct. Uses more memory and takes effect after a restart.</string>
+    <string name="kt_wireless_display_why">Turn it on to see the console on a TV that offers screen mirroring (Miracast), without a cable. The cost: more memory is used even when you are not casting, and not every TV or Wi-Fi adapter works.</string>
     <string name="kt_wireless_display_unsupported">This Wi-Fi adapter does not report Wi-Fi Direct support.</string>
 </resources>

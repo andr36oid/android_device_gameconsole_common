@@ -50,7 +50,7 @@ func descriptorValidate(data []byte, id string) error {
 		return len(v) <= limit && len(v)%2 == 0 && descriptorHex.MatchString(v)
 	}
 	if fields["format"] != "1" || fields["id"] != id || !descriptorID.MatchString(fields["generation"]) ||
-		!oneOf("system", "darkos", "darkosre", "darkosen", "arkos", "arkos4clone", "darkos4clone", "mustardos", "openwrt", "debian", "other") ||
+		!oneOf("system", "darkos", "darkosre", "darkosen", "davos", "arkos", "arkos4clone", "darkos4clone", "mustardos", "openwrt", "debian", "other") ||
 		!descriptorVersion.MatchString(fields["version"]) || !oneOf("transport", "file", "partition") ||
 		!oneOf("default", "0", "1") || !oneOf("boot", "0", "1") || !oneOf("kind", "fullscreen", "background") ||
 		!hexOK("source_path_hex", 8192) || !hexOK("name_hex", 512) {
@@ -135,8 +135,12 @@ func descriptorCache(args []string, input io.Reader) error {
 	// Legacy own images can discover their version later from the staged root.
 	// That external versions file is deliberately outside this formatting cache.
 	// Keep the complete writer for those records so a new .VERSION is visible.
+	localName := args[4]
 	explicitVersion := false
 	for _, line := range strings.Split(string(release), "\n") {
+		if strings.HasPrefix(line, "source_name=") {
+			localName = strings.TrimPrefix(line, "source_name=")
+		}
 		if strings.HasPrefix(line, "darkosen=") && len(strings.TrimPrefix(line, "darkosen=")) != 0 {
 			explicitVersion = true
 		}
@@ -145,6 +149,10 @@ func descriptorCache(args []string, input io.Reader) error {
 		return errors.New("descriptor version needs fresh discovery")
 	}
 	values := append(append([]string{}, args[2:]...), string(release), string(b))
+	// Invalidate only guesses made before local DavOS support.
+	if args[5] == "file" && strings.Contains(strings.ToLower(localName), "davos") {
+		values = append(values, "local-davos-1")
+	}
 	encoded, _ := json.Marshal(values)
 	sum := sha256.Sum256(encoded)
 	key := fmt.Sprintf("2:%x\n", sum)
@@ -209,6 +217,8 @@ func descriptorLabel(reader io.Reader) error {
 		name = "dArkOS"
 	case "darkosre":
 		name = "dArkOSRE"
+	case "davos":
+		name = "DavOS"
 	case "darkosen":
 		name = "dArkOSen"
 	case "arkos":

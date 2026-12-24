@@ -36,4 +36,7 @@
     <string name="usb_check_copy_summary">جامائەت سۆھبىتىدە سوئال سوراشقا. تەپسىلات مەسىلە دوكلاتىغىمۇ كىرىدۇ.</string>
     <string name="usb_check_copied">تەپسىلات كۆچۈرۈلدى</string>
     <string name="usb_check_about">«ئۆزەك» ئۈسكۈنىنىڭ ID سى (ئىشلىگۈچى:مودېل). ياردەم سورىغاندا ئۆزەكنى ئېيتىڭ. ئۈسكۈنە ھەققىدىكى بارلىق ئۇچۇرنى كۆرۈش ئۈچۈن ئۇنىڭدا A نى بېسىڭ.</string>
+    <string name="usb_check_computer">كومپيۇتېرغا ئۇلاندى</string>
+    <string name="usb_check_computer_summary">كومپيۇتېرغا بارىدىغان سىم ئىشلەۋاتىدۇ. بۇ بەت ئۈسكۈنىگە چېتىلغان قوشۇمچە جابدۇقلارنى كۆرسىتىدۇ، ھازىر ھېچقايسىسى يوق.</string>
+    <string name="usb_check_radios_off">قوللايدۇ، لېكىن Wi-Fi ۋە Bluetooth قوزغاتقۇچلىرى تاقاق. يادرو تەڭشەكلىرىدە «قوزغالغاندا سىمسىز قوزغاتقۇچنى چەكلە»نى تاقاپ، ئاندىن قايتا قوزغىتىڭ.</string>
 </resources>

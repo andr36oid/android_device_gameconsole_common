@@ -155,7 +155,7 @@
     </string-array>
     <string name="settings_category">Configurações</string>
     <string name="settings_backup">Fazer backup das configurações</string>
-    <string name="settings_backup_sub">Launcher, bichinhos, botões, aparência, RetroArch e PPSSPP, em um único arquivo no EASYROMS. Sem senhas, relógios nem configurações de tela.</string>
+    <string name="settings_backup_sub">Launcher, botões, aparência, RetroArch e PPSSPP, em um único arquivo no EASYROMS. Sem senhas, relógios nem configurações de tela.</string>
     <string name="settings_restore">Restaurar configurações</string>
     <string name="settings_restore_sub">Do arquivo no EASYROMS, ou também de outro console</string>
     <string name="settings_restore_ask">As configurações deste console serão substituídas pelas do EASYROMS e depois ele reinicia. Os jogos salvos continuam como estão.</string>

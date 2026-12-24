@@ -26,8 +26,8 @@ abstract class GpuRamTile extends TileService {
         if (GpuRamOverclock.getSpeeds(device()).length == 0) {
             return;
         }
-        oc.setChosen(device(), oc.getChosen(device()) > 0 ? 0 : oc.getLastOrLowest(device()));
-        if (!new PerformanceProfiles(this).apply()) {
+        final int hz = oc.getChosen(device()) > 0 ? 0 : oc.getLastOrLowest(device());
+        if (!oc.applyChoice(device(), hz, new PerformanceProfiles(this))) {
             Toast.makeText(this, R.string.gpu_ram_failed, Toast.LENGTH_SHORT).show();
         }
         updateTile();

@@ -52,7 +52,7 @@ service andr36oid-boottiming /system/bin/sh /system/etc/andr36oid-report.sh boot
     oneshot
     priority 10
     ioprio be 7
-    timeout_period 90
+    timeout_period 240
 
 on property:sys.andr36oid.boot_success=1
     start andr36oid-boottiming

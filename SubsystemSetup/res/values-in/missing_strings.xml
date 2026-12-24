@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subsystem_intro">Jalankan sistem Linux di konsol bersama andr36oid. dArkOSen menyertakan EmulationStation dan PortMaster. Salin port ke kartu gim, mainkan di subsistem, lalu keluar untuk kembali ke Android.</string>
+    <string name="subsystem_intro">Jalankan sistem Linux di konsol bersama andr36oid. Sistem gim membawa menu gim dan PortMaster sendiri. Salin port Anda ke kartu gim, mainkan di subsistem, lalu keluar untuk kembali ke Android.</string>
     <string name="subsystem_open_os">Boot rootfs</string>
     <string name="subsystem_open_os_summary">Mulai frontend bawaan image seperti biasanya</string>
     <string name="subsystem_open_init">Boot rootfs (init native)</string>
     <string name="subsystem_open_init_summary">Eksperimental: boot startup bawaan image. Layar mungkin tidak diambil alih.</string>
     <string name="subsystem_home_body">Boot rootfs untuk menjalankan Linux seperti biasa, atau buka langsung EmulationStation atau PortMaster yang disertakan. Peluncuran ini memakai image yang terdeteksi otomatis. Pengambilalihan penuh memberikan layar kepada Linux dan menutup aplikasi Android Anda. Simpan pekerjaan sebelum memulai.\n\nGunakan langkah penyiapan untuk menyiapkan kartu gim, atau mode lanjutan untuk image Linux lain dan konsol boot langsung. Pilih yang dimulai saat boot di Setelan Android &gt; Sistem &gt; Boot ke subsistem secara default.</string>
-    <string name="subsystem_ports_note">dArkOSen sudah menyertakan PortMaster. Anda hanya perlu menyalin port ke kartu gim. Wizard ini memeriksa image rootfs, tetapi tidak memverifikasi port Anda.</string>
+    <string name="subsystem_ports_note">Sistem gim sudah menyertakan PortMaster. Anda hanya perlu menyalin port ke kartu gim. Wizard ini memeriksa image rootfs, tetapi tidak memverifikasi port Anda.</string>
     <string name="subsystem_settings_body">Setelah image Linux ditemukan, pilih yang dimulai saat boot di Setelan Android &gt; Sistem &gt; Boot ke subsistem secara default. Pilih EmulationStation atau PortMaster sebagai target default di sana. Gunakan mode lanjutan di sini untuk memilih image atau mengubah cara Linux berbagi konsol dengan Android.</string>
     <string name="subsystem_boot_summary">Pilih Android atau Linux saat mulai dan aplikasi Linux yang dibuka</string>
     <string name="subsystem_boot_override">Konsol akan mulai di subsistem Linux. Tahan START saat menyalakan untuk melakukan boot Android.</string>
     <string name="subsystem_boot_android_override">Konsol akan mulai di Android. Tahan START saat menyalakan untuk melakukan boot subsistem Linux.</string>
     <string name="subsystem_target_os">Boot rootfs</string>
     <string name="subsystem_target_init">Boot init native (eksperimental)</string>
-    <string name="subsystem_init_warning">Boot init native bersifat eksperimental. Ini mem-boot startup bawaan image, bukan langsung menjalankan frontend, seperti firmware melakukan boot di perangkat aslinya. Beberapa image, termasuk dArkOSen, mungkin gagal mengambil alih layar dan membuatnya hitam. Jika terjadi, tahan tombol daya untuk memaksa mulai ulang. Gunakan peluncuran normal kecuali sedang menguji ini.</string>
+    <string name="subsystem_init_warning">Boot init native bersifat eksperimental. Ini mem-boot startup bawaan image, bukan langsung menjalankan frontend, seperti firmware melakukan boot di perangkat aslinya. Beberapa image mungkin gagal mengambil alih layar dan membuatnya hitam. Jika terjadi, tahan tombol daya untuk memaksa restart. Gunakan peluncuran normal kecuali Anda sedang menguji ini.</string>
     <string name="subsystem_cleanup_failed">Pembersihan Linux gagal. Pemulihan atau mulai ulang diperlukan; lihat log sesi.</string>
     <string name="asl_recover">Coba lagi membersihkan Linux</string>
     <string name="subsystem_step_portmaster">2. Instal PortMaster</string>
     <string name="subsystem_step_portmaster_summary">Gunakan Install.Full.PortMaster.sh resmi untuk memasang PortMaster ke tools/PortMaster/ di kartu yang sama. Installer lengkap disarankan karena bekerja offline.</string>
-    <string name="subsystem_image_picker">Image dArkOSen aktif</string>
+    <string name="subsystem_image_picker">Image sistem gim aktif</string>
     <string name="subsystem_image_automatic">Otomatis</string>
     <string name="subsystem_image_none">Tidak ada file .img di subsystem/darkosen/ pada kartu gim</string>
     <string name="subsystem_image_missing">Image yang dipilih tidak ada. Masukkan kartunya atau pilih image lain.</string>
@@ -31,7 +31,7 @@
     <string name="subsystem_image_fallback">Salinan teroptimasi tidak tersedia atau sudah usang. Menggunakan yang asli.</string>
     <string name="subsystem_prefer_erofs">Gunakan salinan teroptimasi jika tersedia</string>
     <string name="subsystem_prefer_erofs_summary">Nonaktifkan untuk menjalankan image asli yang dipilih.</string>
-    <string name="subsystem_optimize">Optimalkan image dArkOSen</string>
+    <string name="subsystem_optimize">Optimalkan image sistem gim</string>
     <string name="subsystem_optimize_summary">Buat salinan terkompresi yang lebih cepat dari %1$s. Yang asli tetap tersedia.</string>
     <string name="subsystem_optimize_time">Sediakan sekitar 10 hingga 30 menit. Biarkan kartu gim terpasang dan sambungkan daya.</string>
     <string name="subsystem_optimize_preparing">Memeriksa image yang dipilih dan ruang kosong</string>
@@ -51,7 +51,7 @@
     <string name="subsystem_optimize_exists">Output dengan nama ini sudah ada. Pilih atau ganti namanya lalu coba lagi.</string>
     <string name="subsystem_optimize_failed">Gagal menyelesaikan optimasi. Image asli masih tersedia.</string>
     <string name="subsystem_optimize_source_changed">Image asli berubah. Periksa sebelum mencoba lagi.</string>
-    <string name="subsystem_optimize_invalid">File ini bukan image dArkOSen yang didukung.</string>
+    <string name="subsystem_optimize_invalid">File ini bukan image sistem gim yang didukung.</string>
     <string name="subsystem_optimize_tool_missing">Alat optimasi tidak tersedia dalam build sistem ini.</string>
     <string name="subsystem_optimize_mkfs_failed">Gagal membuat image terkompresi. Yang asli masih tersedia.</string>
     <string name="subsystem_optimize_verify_failed">Image terkompresi gagal diverifikasi. Yang asli masih tersedia.</string>
@@ -62,7 +62,7 @@
     <string name="subsystem_optimize_name_too_long">Nama image terlalu panjang untuk salinan teroptimasi. Pendekkan nama lalu pilih lagi.</string>
     <string name="subsystem_launch_no_ack">Layanan peluncuran tidak mengakui permintaan. Coba lagi.</string>
     <string name="asl_es">EmulationStation</string>
-    <string name="asl_optimize_benefit">Optimasi mengecilkan dArkOSen dan membuatnya lebih cepat dimulai. Image dikemas ulang sebagai EROFS terkompresi, memakai jauh lebih sedikit ruang di kartu, dan gim serta port mulai jauh lebih cepat.</string>
+    <string name="asl_optimize_benefit">Optimasi memperkecil sistem gim dan membuatnya lebih cepat dimulai. Image dikemas ulang sebagai EROFS terkompresi, sehingga memakai jauh lebih sedikit ruang di kartu, dan gim serta port mulai jauh lebih cepat.</string>
     <string name="asl_phase_preparing">Menyiapkan image</string>
     <string name="asl_phase_building">Mengonversi ke EROFS</string>
     <string name="asl_phase_verifying">Memverifikasi image hasil konversi</string>
@@ -71,9 +71,7 @@
     <string name="asl_op_written">%1$s ditulis</string>
     <string name="asl_op_detail">%1$s - %2$s dtk</string>
     <string name="asl_perf_note">Atur profil performa dan overclock di Android terlebih dahulu. Subsistem mempertahankan setelan CPU dan GPU Android dan tidak menerapkan setelannya sendiri, jadi gim berjalan dengan pilihan sebelum Anda masuk.</string>
-    <string name="asl_daijishou_cores">Izinkan core dArkOSen Daijishou (pilih pemutar alternatif)</string>
-    <string name="asl_daijishou_tools">Tampilkan alat dArkOSen di Daijishou (PortMaster, shader, alat tema)</string>
-    <string name="asl_daijishou_disabled">Aktifkan core dArkOSen Daijishou di setelan subsistem, lalu pilih RetroArch (dArkOSen). RetroArch Android adalah pemutar default.</string>
+    <string name="asl_daijishou_tools">Tampilkan alat sistem gim di Daijishou (PortMaster, shader, alat tema)</string>
     <string name="ss_brand">Subsistem Linux andr36oid</string>
     <string name="ss_checking">Memeriksa</string>
     <string name="ss_not_setup">Belum disiapkan</string>
@@ -81,7 +79,7 @@
     <string name="ss_play">Mainkan</string>
     <string name="ss_play_note">Buka EmulationStation atau RetroArch</string>
     <string name="ss_setup">Penyiapan</string>
-    <string name="ss_setup_note">Siapkan dArkOSen untuk peluncuran pertama</string>
+    <string name="ss_setup_note">Siapkan sistem gim untuk peluncuran pertama</string>
     <string name="ss_optimize">Optimalkan image</string>
     <string name="ss_optimize_note">Gunakan lebih sedikit ruang dan mulai gim lebih cepat</string>
     <string name="ss_optimized_note">Image yang dipilih memiliki salinan teroptimasi</string>
@@ -92,14 +90,14 @@
     <string name="ss_logs">Log dan kesehatan</string>
     <string name="ss_logs_note">Konsol boot, pemeriksaan image, dan pemulihan</string>
     <string name="ss_view_log">Lihat log</string>
-    <string name="ss_progress">Memulai dArkOSen</string>
+    <string name="ss_progress">Memulai sistem gim</string>
     <string name="ss_progress_note">Anda dapat meninggalkan layar ini dan kembali untuk melihat kemajuan.</string>
     <string name="ss_phase_waiting">Menunggu layanan subsistem</string>
     <string name="ss_phase_scan">Memeriksa image</string>
     <string name="ss_phase_select">Mengganti image aktif</string>
     <string name="ss_phase_stop">Kembali ke Android</string>
     <string name="ss_phase_run">Menyiapkan sesi Linux</string>
-    <string name="ss_running">dArkOSen sedang berjalan</string>
+    <string name="ss_running">Sistem gim sedang berjalan</string>
     <string name="ss_loading_timeout">Pemeriksaan image berlangsung lebih lama dari biasanya. Mencoba lagi otomatis; periksa kartu gim atau lihat Log.</string>
     <string name="ss_image_summary">%1$s - %2$s</string>
     <string name="ss_image_sizes">Asli %1$s - Teroptimasi %2$s</string>
@@ -181,7 +179,7 @@
     <string name="ss_extract_saving_description">Menyelesaikan dan menghapus arsip.</string>
     <string name="ss_extract_done">Ekstraksi selesai</string>
     <string name="ss_extract_done_description">Image rilis siap. Lanjutkan penyiapan untuk menggunakannya.</string>
-    <string name="ss_extract_error_archive">File itu bukan arsip rilis dArkOSen yang valid.</string>
+    <string name="ss_extract_error_archive">File itu bukan arsip rilis sistem gim yang valid.</string>
     <string name="ss_extract_error_incomplete">Arsip tidak lengkap. Beberapa bagian terpisah hilang.</string>
     <string name="ss_extract_error_failed">Ekstraksi gagal. Arsip mungkin rusak.</string>
     <string name="subsystem_exit_hold">Tahan Select + Start untuk keluar dari gim</string>

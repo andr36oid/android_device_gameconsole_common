@@ -271,6 +271,8 @@ public class DetailsFragment extends PreferenceFragment {
         }
         if (mDeepSleep != null) {
             mDeepSleep.setChecked(DeepSleep.chosen());
+            // the start check turned it off (FINDINGS S11): say why, under the switch
+            if (DeepSleep.offByCheck()) mDeepSleep.setSummaryOff(R.string.cx_deep_off_by_check_help);
         }
         if (mCapacity != null) {
             final int mah = Capacity.chosenMah();

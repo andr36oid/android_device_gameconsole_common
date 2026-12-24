@@ -117,4 +117,8 @@
     <string name="perf_cat_limits">Limit prędkości</string>
     <string name="perf_status">Teraz działa: CPU do %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">Teraz działa: CPU do %1$s</string>
+    <string name="keep_question">Stosować tę częstotliwość przy każdym uruchomieniu, czy tylko do następnego restartu konsoli? Przy każdym uruchomieniu: jeśli start się nie zakończy, podkręcanie wyłączy się ponownie.</string>
+    <string name="keep_every_boot">Każdy start</string>
+    <string name="keep_until_restart">Do restartu</string>
+    <string name="keep_dropped">Podkręcenie zachowywane dla każdego startu zostało wyłączone: konsola zrestartowała się wkrótce po starcie z nim.</string>
 </resources>

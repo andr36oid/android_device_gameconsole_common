@@ -35,10 +35,9 @@ final class Schedule {
 
     /** Schedules or cancels the jobs to match the switch. */
     static void update(Context c) {
-        // Only needed at boot (to check the jobs) while automatic backups are on
-        BootStart.set(c, Prefs.auto(c));
         final JobScheduler js = c.getSystemService(JobScheduler.class);
         if (!Prefs.auto(c)) {
+            BootStart.set(c, false);
             js.cancel(JOB_DAILY);
             js.cancel(JOB_SESSION);
             return;
@@ -47,6 +46,23 @@ final class Schedule {
         final JobInfo pending = js.getPendingJob(JOB_SESSION);
         // also replaces the periodic job of older versions
         if (pending == null || pending.isPeriodic()) session(c);
+        // Android keeps both jobs across restarts (persisted), and each run schedules the next
+        // and checks the other (BackupJobService). The start receiver is only needed until
+        // they are there; GameComfort's start check switches it on again if one goes missing.
+        BootStart.set(c, !scheduled(js));
+    }
+
+    /** Both jobs are waiting with Android. */
+    static boolean scheduled(JobScheduler js) {
+        return js.getPendingJob(JOB_DAILY) != null && js.getPendingJob(JOB_SESSION) != null;
+    }
+
+    /** Called from each run: puts the other job back if it went missing. */
+    static void other(Context c, int running) {
+        if (!Prefs.auto(c)) return;
+        final JobScheduler js = c.getSystemService(JobScheduler.class);
+        if (running == JOB_DAILY && js.getPendingJob(JOB_SESSION) == null) session(c);
+        if (running == JOB_SESSION && js.getPendingJob(JOB_DAILY) == null) daily(c, 0);
     }
 
     /** The next look for a closed game, in about 30 minutes of awake time. */

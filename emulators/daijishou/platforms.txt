@@ -6,7 +6,7 @@
 # first: RetroArch cores by name (cores.lock), or app:<package> for an emulator app.
 # On the console the first one that is there becomes the platform's default player.
 #
-# Folders without a player we ship (nds) and bios get no platform.
+# The bios folder gets no platform.
 nes,famicom                        NintendoEntertainmentSystem.json        nestopia,fceumm,quicknes
 fds                 FamicomDiskSystem.json                  nestopia,fceumm
 snes,sfc,snes-hacks,snesmsu1       SuperNintendoEntertainmentSystem.json   snes9x2010,snes9x2005,snes9x
@@ -14,6 +14,7 @@ n64                 Nintendo64.json                         mupen64plus_next_gle
 gb                                 NintendoGameBoy.json                    gambatte,sameboy,mgba
 gbc                                NintendoGameBoyColor.json               gambatte,sameboy,mgba
 gba                 NintendoGameBoyAdvance.json             mgba,gpsp
+nds                 NintendoDS.json                         app:com.dsemu.drastic,melondsds,app:me.magnum.melonds
 genesis,megadrive   SegaGenesis.json                        genesis_plus_gx,picodrive,clownmdemu
 mastersystem        SegaMasterSystem.json                   genesis_plus_gx,gearsystem,picodrive
 gamegear            SegaGameGear.json                       genesis_plus_gx,gearsystem,picodrive

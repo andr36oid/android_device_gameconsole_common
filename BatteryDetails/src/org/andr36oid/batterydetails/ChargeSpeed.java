@@ -47,12 +47,15 @@ final class ChargeSpeed {
         return valid(ma) ? ma : 0;
     }
 
-    static void choose(int ma) {
+    /** Stores the choice; false when the system refused it (the caller says it failed). */
+    static boolean choose(int ma) {
         try {
             SystemProperties.set(PROPERTY, Integer.toString(valid(ma) ? ma : 0));
             android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
+            return true;
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot store the charging speed", e);
+            return false;
         }
     }
 

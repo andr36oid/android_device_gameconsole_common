@@ -116,7 +116,7 @@
     <string name="notification_title">正在備份存檔</string>
     <string name="settings_category">設定</string>
     <string name="settings_backup">備份設定</string>
-    <string name="settings_backup_sub">啟動器、寵物、按鍵、外觀、RetroArch 和 PPSSPP 的設定，合併成 EASYROMS 上的一個檔案。不包括密碼、時鐘和螢幕設定。</string>
+    <string name="settings_backup_sub">啟動器、按鍵、外觀、RetroArch 和 PPSSPP 的設定，合併成 EASYROMS 上的一個檔案。不包括密碼、時鐘和螢幕設定。</string>
     <string name="settings_restore">還原設定</string>
     <string name="settings_restore_sub">來自 EASYROMS 上的檔案，也可以用其他主機的檔案</string>
     <string name="settings_restore_ask">本機的設定會被 EASYROMS 上的設定取代，然後重新開機。遊戲存檔維持不變。</string>

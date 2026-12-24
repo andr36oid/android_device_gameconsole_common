@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="asl_dashboard">dArkOSen ダッシュボード</string>
-  <string name="asl_install">dArkOSen を設定</string>
-  <string name="asl_missing">dArkOSen 10152026 の展開済み .img を、EASYROMS、内部ストレージ、SD2 の subsystem/darkosen にコピーしてください。新しいイメージは動く可能性がありますが未検証です。他の Linux は詳細設定から選べます。</string>
+  <string name="asl_dashboard">ゲームシステムのダッシュボード</string>
+  <string name="asl_install">ゲームシステムをセットアップ</string>
+  <string name="asl_missing">展開済みのゲームシステムの .img ファイルを、EASYROMS、内部ストレージ、または SD2 の subsystem/darkosen にコピーしてください。まだ検証していないイメージは動かないことがあります。他の Linux を使う場合は、詳細モードを選んでください。</string>
   <string name="asl_setup_body">初期設定で共有フォルダとシステム変更用の領域を準備します。完了するとここに戻り、好きなタイミングで Linux を起動できます。</string>
   <string name="asl_start_setup">初期設定を実行</string>
-  <string name="asl_images">dArkOSen イメージを選択</string>
+  <string name="asl_images">ゲームシステムのイメージを選択</string>
   <string name="asl_change">イメージを変更するとシステムの変更内容と EmulationStation 設定がリセットされます。ゲームとセーブデータは共有ストレージに残ります。以前のイメージに戻したときに設定を復元したい場合は、変更内容を保持してください。</string>
   <string name="asl_keep_overlay">各イメージの変更内容を保持</string>
   <string name="asl_storage">ストレージ使用量</string>
   <string name="asl_health">状態と前回の起動ログ</string>
   <string name="asl_config">設定</string>
-  <string name="asl_optimize">dArkOSen を最適化</string>
+  <string name="asl_optimize">ゲームシステムを最適化</string>
   <string name="asl_optimize_body">選択したイメージの圧縮 EROFS コピーを作成します。検証済みコピーを常に優先します。既定では検証後に元のイメージを削除しますが、保持することもできます。数分かかる場合があります。電源に接続したままにしてください。</string>
   <string name="asl_keep_original">元のイメージを保持</string>
   <string name="asl_launch_icon">アプリ一覧に EmulationStation を表示</string>
@@ -33,7 +33,7 @@
   <string name="asl_sync_note">ROM フォルダは両方のシステムで利用できます。同期はお気に入りとプレイ履歴を統合し、不足する説明や画像を取り込みます。RetroArch 同期は任意で、コントローラ設定は含みません。</string>
   <string name="asl_native_help">標準操作には対応する andr36oid ゲストモードカーネルが必要です。汎用 Linux イメージは通常の入力インターフェースを維持します。</string>
   <string name="asl_empty">利用できるイメージがありません</string>
-  <string name="asl_launch_confirm">Android での作業を保存してください。Linux が画面を使用し、終了すると Android に戻ります。</string>
+  <string name="asl_launch_confirm">続行する前に、Android での作業を保存してください。Linux が画面を使い、終了すると Android に戻ります。</string>
   <string name="asl_op_progress">%1$s - %2$s 書き込み済み - %3$s 秒</string>
   <string name="asl_sync_favorite">お気に入り</string>
   <string name="asl_sync_playcount">プレイ回数</string>

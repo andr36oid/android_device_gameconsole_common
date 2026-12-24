@@ -20,10 +20,10 @@
     <string name="charging_warning">Никогда не используйте это, пока консоль заряжается через другой порт. Сначала отключите зарядное устройство.</string>
     <string name="charging_refused">Консоль заряжается. Никогда не используйте это, пока консоль заряжается через другой порт. Сначала отключите зарядное устройство.</string>
     <string name="charging_toast">НЕ ДЕЛАЙТЕ ТАК! Никогда не заряжайте консоль одновременно с режимом USB-клиента.</string>
-    <string name="channel_on">Подключено к компьютеру</string>
-    <string name="channel_alert">Режим USB выключен</string>
-    <string name="notification_on_title">Порт USB: подключён к компьютеру</string>
-    <string name="notification_alert_title">Режим USB выключен</string>
+    <string name="channel_on">Эмулятор USB-устройства</string>
+    <string name="channel_alert">Оповещения эмулятора USB-устройства</string>
+    <string name="notification_on_title">Эмулятор USB-устройства</string>
+    <string name="notification_alert_title">Эмулятор USB-устройства остановлен</string>
     <string name="notification_alert_text">Подключено зарядное устройство, поэтому порт OTG вернулся к аксессуарам. Никогда не заряжайте консоль одновременно с режимом USB-клиента.</string>
 
     <string name="usb_mode_functions">Режим работы USB</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Компьютер</string>
     <!-- USB drive -->
     <string name="usb_drive_title">USB-накопитель</string>
-    <string name="usb_drive_intro">Для карт и eMMC: Компьютер видит выбранное хранилище как USB-накопитель. Android сначала освобождает его, а приложения, использующие его, закрываются. Верните его кнопкой «Остановить» ниже или перезапустите консоль.</string>
+    <string name="usb_drive_intro">Компьютер видит выбранное хранилище как USB-накопитель. Android сначала отключает его, поэтому приложения, которые им пользуются, закрываются. Чтобы остановить и вернуть хранилище Android, удерживайте START + SELECT.</string>
     <string name="usb_drive_cable">Кабель USB-A - USB-C работает чаще, чем кабель USB-C - USB-C.</string>
     <string name="usb_drive_easyroms">EASYROMS (слот SD %1$d)</string>
     <string name="usb_drive_slot">Слот SD %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Я уверен</string>
     <string name="usb_drive_countdown">Я уверен (%1$d)</string>
     <string name="usb_drive_sharing">Открывается доступ: %1$s для компьютера</string>
-    <string name="usb_drive_eject">Сначала извлеките его на компьютере, затем остановите здесь.</string>
+    <string name="usb_drive_eject">Сначала извлеките диск на компьютере, затем удерживайте START + SELECT, чтобы остановить здесь.</string>
     <string name="usb_drive_stop">Остановить и вернуть Android</string>
     <string name="usb_drive_working">Передаём хранилище компьютеру или возвращаем Android</string>
     <string name="usb_drive_failed">Не удалось открыть доступ к этому хранилищу. Возможно, оно занято или было извлечено.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Образ диска</string>
-    <string name="usb_drive_image_hint">Откройте доступ к одному файлу .iso или .img из EASYROMS/isos. EASYROMS остаётся доступным в Android.</string>
+    <string name="usb_drive_image_hint">Поместите образы ISO или дисков в EASYROMS/isos либо создайте образ диска здесь. Выберите, будет ли компьютер видеть его как CD/DVD или как USB-накопитель.</string>
     <string name="usb_drive_image_empty">Поместите файлы .iso или .img в папку isos в корне EASYROMS.</string>
     <string name="usb_drive_image_unavailable">Для доступа к образу диска EASYROMS должен быть смонтирован в Android.</string>
     <string name="usb_drive_image_names">Используйте простые имена файлов (A-Z, a-z, 0-9, пробелы, точки, дефисы и подчёркивания) длиной до 91 символа. Начинайте с буквы или цифры и избегайте двух точек подряд.</string>
@@ -132,24 +132,24 @@
     <string name="flipper_title">Эмулятор Flipper</string>
     <string name="flipper_summary">Открыть отдельный эмулятор; USB прошивки пока недоступен</string>
     <string name="flipper_missing">Установите сборку эмулятора Flipper для R36S, чтобы использовать этот пункт</string>
-    <string name="controller_title">Режим контроллера</string>
+    <string name="controller_title">Эмулятор USB-устройства</string>
     <string name="controller_xinput">Xbox 360 (XInput)</string>
     <string name="controller_gamepad">Геймпад (HID)</string>
     <string name="controller_keyboard">Клавиатура и мышь</string>
     <string name="controller_xinput_summary">По умолчанию для игр Windows. Использует протокол контроллера Xbox 360.</string>
     <string name="controller_gamepad_summary">Стандартный USB-геймпад с кнопками, двумя стиками и крестовиной.</string>
     <string name="controller_keyboard_summary">Печатайте на полной клавиатуре ПК с помощью крестовины и кнопок. Левый стик: указатель мыши.</string>
-    <string name="controller_about">Используйте консоль как USB-контроллер для компьютера.</string>
-    <string name="controller_battery">В режиме контроллера консоль работает от аккумулятора. Сначала отключите зарядное устройство от другого порта.</string>
-    <string name="controller_busy">Остановите режим USB-диска перед запуском режима контроллера.</string>
+    <string name="controller_about">Используйте консоль как USB-геймпад для компьютера.</string>
+    <string name="controller_battery">Во время эмуляции USB консоль работает от батареи. Сначала отключите зарядное устройство от другого порта.</string>
+    <string name="controller_busy">Сначала остановите текущий сеанс эмулятора USB-устройства.</string>
     <string name="controller_active">Режим контроллера - %1$s</string>
     <string name="controller_exit">Удерживайте Select + Start 2 секунды для остановки. Power тоже останавливает режим. Fn или Select + L1 - это Guide.</string>
     <string name="controller_connected">Подключено</string>
     <string name="controller_disconnected">Не подключено - подключите USB-кабель для передачи данных.</string>
     <string name="controller_preparing">Подготовка контроллера</string>
     <string name="controller_stopped">Контроллер остановлен. Управление снова доступно в Android.</string>
-    <string name="controller_failed">Не удалось запустить режим контроллера. Вернитесь в режим USB и повторите попытку.</string>
-    <string name="controller_stop">Остановить режим контроллера</string>
+    <string name="controller_failed">Не удалось запустить эмулятор USB-устройства. Вернитесь в эмулятор и попробуйте снова.</string>
+    <string name="controller_stop">Остановить эмулятор USB-устройства</string>
     <string name="controller_brightness">Яркость экрана (кнопки громкости)</string>
     <string name="keyboard_layout">Подписи клавиш (соответствуют раскладке компьютера)</string>
     <string name="keyboard_layout_us">Английская (американская QWERTY)</string>
@@ -167,8 +167,8 @@
     <string name="keyboard_wheel_up">Прокрутка вверх ↑</string>
     <string name="keyboard_wheel_down">Прокрутка вниз ↓</string>
     <string name="keyboard_legend">Крестовина: выбрать · A: удерживать клавишу · B: Backspace · X: Пробел · Y / Start: Enter\nЛевый стик: указатель · Правый стик: прокрутка · L2 / R2: влево / вправо · Нажатие стика: средняя кнопка\nSelect + A / B / X: левая / правая / средняя · Select + стик: прокрутка\nНажатие клавиш под клавиатурой: включить перетаскивание · Громкость: яркость</string>
-    <string name="usb_device_title">USB-устройство</string>
-    <string name="usb_device_about">Выберите функции, которые компьютер увидит через один USB-кабель. MTP и PTP используют расположенный выше режим устройства Android.</string>
+    <string name="usb_device_title">Эмулятор USB-устройства</string>
+    <string name="usb_device_about">Сделайте консоль USB-геймпадом, клавиатурой, накопителем и не только для компьютера.</string>
     <string name="usb_device_preset">Быстрый выбор</string>
     <string name="usb_device_pc">Настройка ПК</string>
     <string name="usb_device_input">Клавиатура и мышь</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Накопитель назначения</string>
     <string name="usb_device_pick_storage">Выберите доступный диск или образ диска.</string>
     <string name="usb_device_start">Запустить</string>
-    <string name="usb_device_session">Открыть сеанс USB-устройства</string>
+    <string name="usb_device_session">Открыть сеанс эмулятора USB-устройства</string>
     <string name="usb_device_controllers_conflict">Одновременно можно использовать только один тип контроллера.</string>
     <string name="usb_device_endpoint_limit">Эта комбинация превышает лимит USB-конечных точек или FIFO.</string>
     <string name="usb_device_empty">Выберите хотя бы одну функцию USB.</string>
     <string name="usb_device_debugging_off">Сначала включите отладку по USB в параметрах разработчика.</string>
     <string name="usb_device_policy_unavailable">Проверка функций USB недоступна. Повторите попытку после перезапуска настроек.</string>
     <string name="usb_device_boot_hint">Перезапустите ПК и нажмите на клавиатуре клавишу меню загрузки (обычно F12, F11, Esc или F8).</string>
-    <string name="usb_device_failed">Не удалось запустить сеанс USB-устройства. Остановите его, проверьте кабель и накопитель, затем повторите попытку.</string>
+    <string name="usb_device_failed">Не удалось запустить сеанс эмулятора USB-устройства. Причина показана ниже.</string>
     <string name="usb_device_preparing">Подготовка USB-устройства</string>
     <string name="usb_device_stop">Остановить</string>
     <string name="usb_device_exit">Удерживайте Select + Start 2 секунды для остановки. Power тоже останавливает режим, пока экран включён.</string>
@@ -264,29 +264,29 @@
     <string name="usb_device_network_conflict">Выберите один сетевой протокол: NCM или RNDIS.</string>
     <string name="usb_webusb_title">Показывать ссылку в Chrome при подключении</string>
     <string name="usb_webusb_summary">Показывать сайт andr36oid на компьютерах с уведомлениями WebUSB.</string>
-    <string name="usb_virtual_create">Создать виртуальный диск</string>
+    <string name="usb_virtual_create">Создать образ диска</string>
     <string name="usb_virtual_summary">Создайте и отформатируйте образ в EASYROMS/isos, затем предоставьте его как записываемый USB-накопитель.</string>
-    <string name="usb_virtual_manage">Образы дисков и виртуальные диски</string>
+    <string name="usb_virtual_manage">Образы дисков</string>
     <string name="usb_virtual_name">Имя (добавится .img)</string>
     <string name="usb_virtual_size">Произвольный размер в ГБ</string>
     <string name="usb_virtual_sizes">1 ГБ|4 ГБ|8 ГБ|16 ГБ|32 ГБ|64 ГБ|Произвольный размер</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Метка тома</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">Доступно до %1$d ГБ после резервирования 1 ГБ. Размеры используют 1 ГБ = 1024 × 1024 × 1024 байта; максимум 1024 ГБ.</string>
     <string name="usb_virtual_fat32">FAT32: максимальная совместимость с телевизорами, автомагнитолами и консолями; отдельные файлы должны быть меньше 4 ГБ.</string>
     <string name="usb_virtual_exfat">exFAT: большие файлы в современных системах Windows, macOS и Linux.</string>
     <string name="usb_virtual_ntfs">NTFS: большие файлы, в основном для ПК с Windows.</string>
     <string name="usb_virtual_ext4">ext4: собственное хранилище Linux; Windows и большинство телевизоров не могут его открыть.</string>
-    <string name="usb_virtual_allocation">В exFAT или FAT нужно выделить каждый байт, поэтому создание большого образа может занять несколько минут. Не выключайте консоль до завершения.</string>
+    <string name="usb_virtual_allocation">В FAT или exFAT место выделяется записью, а не сразу. Большие образы создаются дольше; не выключайте консоль.</string>
     <string name="usb_virtual_bad_name">Начните с буквы или цифры. Используйте только английские буквы, цифры, пробелы, точки, дефисы или подчёркивания, не более 87 символов. Не ставьте две точки подряд и не заканчивайте имя пробелом или точкой.</string>
-    <string name="usb_virtual_bad_label">Используйте буквы, цифры, пробелы, дефисы или подчёркивания. Ограничения: FAT32 - 11, exFAT - 15, NTFS - 32, ext4 - 16 символов.</string>
+    <string name="usb_virtual_bad_label">Используйте латинские буквы, цифры, пробелы, дефисы или подчёркивания. FAT32 - от 1 до 11 символов и не может начинаться с пробела; exFAT - до 15, NTFS - до 32, ext4 - до 16 символов.</string>
     <string name="usb_virtual_bad_size">Выберите целое число от 1 до 1024 ГБ, оставляющее на EASYROMS не менее 1 ГБ свободного места. Свободное место могло измениться; обновите список и повторите попытку.</string>
     <string name="usb_virtual_fat_limit">EASYROMS отформатирован в FAT32, который не поддерживает один образ размером 4 ГБ или больше. Выберите образ меньше или используйте карту exFAT.</string>
     <string name="usb_virtual_exists">Образ с таким именем уже существует. Выберите другое имя.</string>
     <string name="usb_virtual_unavailable">Подключите записываемую карту EASYROMS перед созданием, восстановлением или удалением образов.</string>
-    <string name="usb_virtual_working">Работа с виртуальным диском</string>
-    <string name="usb_virtual_allocate">Выделение места под образ</string>
+    <string name="usb_virtual_working">Создание образа диска</string>
+    <string name="usb_virtual_allocate">Выделение места</string>
     <string name="usb_virtual_partition">Запись таблицы разделов</string>
     <string name="usb_virtual_format">Форматирование диска</string>
     <string name="usb_virtual_flush">Сохранение образа на карту</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Сначала создайте резервную копию важных файлов. Восстановление может изменить этот образ. Он не должен быть открыт, подключён или предоставлен другой программе. Восстановление NTFS здесь исправляет только распространённые ошибки; может потребоваться Windows chkdsk. Отмена восстановления может оставить файловую систему требующей новой проверки.</string>
     <string name="usb_virtual_delete">Удалить образ</string>
     <string name="usb_virtual_delete_confirm">Навсегда удалить этот образ и все файлы в нём? Он не должен быть открыт, подключён или предоставлен другой программе.</string>
-    <string name="usb_virtual_layout">Восстановление поддерживает виртуальные диски с одним разделом MBR, начинающимся с 1 МиБ, и файловой системой FAT32, exFAT, NTFS или ext4.</string>
+    <string name="usb_virtual_layout">Восстановление работает с образами дисков с одним разделом MBR, который начинается с 1 МиБ, и файловыми системами FAT32, exFAT, NTFS или ext4.</string>
     <string name="usb_virtual_changed">Образ изменился. Обновите список перед новой попыткой.</string>
     <string name="usb_virtual_recovery">Не удалось безопасно очистить прерванную операцию. Вставьте обратно записываемую карту EASYROMS и обновите список. Остановите общий доступ и закройте приложения, использующие образ.</string>
     <string name="usb_charging_title">Отключите зарядное устройство</string>

@@ -126,4 +126,8 @@
     <string name="perf_cat_limits">Geschwindigkeitslimit</string>
     <string name="perf_status">Läuft gerade: CPU bis %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">Läuft gerade: CPU bis %1$s</string>
+    <string name="keep_question">Diese Geschwindigkeit bei jedem Start verwenden oder nur bis zum nächsten Neustart? Bei jedem Start: Ein Start, der nicht fertig wird, schaltet sie wieder aus.</string>
+    <string name="keep_every_boot">Bei jedem Start</string>
+    <string name="keep_until_restart">Bis zum Neustart</string>
+    <string name="keep_dropped">Die dauerhaft gespeicherte Geschwindigkeit wurde ausgeschaltet: Die Konsole ist kurz nach einem Start damit neu gestartet.</string>
 </resources>

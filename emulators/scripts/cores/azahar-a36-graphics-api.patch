@@ -1,0 +1,23 @@
+--- a/src/citra_libretro/core_settings.cpp
++++ b/src/citra_libretro/core_settings.cpp
+@@ -362,7 +362,9 @@
+ #ifdef ENABLE_OPENGL
+             { "OpenGL", "OpenGL" },
+ #endif
++#ifdef ENABLE_SOFTWARE_RENDERER
+             { "Software", "Software" },
++#endif
+             { nullptr, nullptr }
+         },
+         "auto"
+@@ -1240,8 +1242,10 @@
+ }
+ 
+ static Settings::GraphicsAPI GetGraphicsAPI(const std::string& name) {
++#ifdef ENABLE_SOFTWARE_RENDERER
+     if (name == "Software")
+         return Settings::GraphicsAPI::Software;
++#endif
+ #ifdef ENABLE_VULKAN
+     if (name == "Vulkan")
+         return Settings::GraphicsAPI::Vulkan;

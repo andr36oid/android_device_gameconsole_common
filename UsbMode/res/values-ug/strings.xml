@@ -19,10 +19,10 @@
     <string name="usb_charging_body">ئۈسكۈنە تەڭ ۋاقىتتا توك قاچىلاپ USB ئۈسكۈنىسى بولالمايدۇ. توكلىغۇچ چېتىلسا USB ئېغىزى قوشۇمچە ئۈسكۈنە ھالىتىگە مەجبۇرىي قايتىدۇ، شۇڭا بۇ ھالەت قوزغالمايدۇ.\n\nداۋاملاشتۇرۇش ئۈچۈن توكلىغۇچنى چىقىرىڭ. بۇ قېتىم ئۈسكۈنە توكداندا ئىشلەيدۇ.</string>
     <string name="usb_charging_wait">توكلىغۇچنىڭ چىقىرىلىشىنى كۈتۈۋاتىدۇ</string>
     <string name="charging_toast">بۇنداق قىلماڭ! توك قاچىلىغاندا USB ئۈسكۈنە ھالىتىنى ئىشلەتمەڭ.</string>
-    <string name="channel_on">USB ئۈسكۈنە تەقلىدلىگۈچى</string>
-    <string name="channel_alert">USB ئۈسكۈنە تەقلىدلىگۈچ ئاگاھلىرى</string>
-    <string name="notification_on_title">USB ئۈسكۈنە تەقلىدلىگۈچى</string>
-    <string name="notification_alert_title">USB ئۈسكۈنە تەقلىدلىگۈچى توختىدى</string>
+    <string name="channel_on">‏USB ئۈسكۈنە تەقلىدلىگۈچى</string>
+    <string name="channel_alert">‏USB ئۈسكۈنە تەقلىدلىگۈچ ئاگاھلىرى</string>
+    <string name="notification_on_title">‏USB ئۈسكۈنە تەقلىدلىگۈچى</string>
+    <string name="notification_alert_title">‏USB ئۈسكۈنە تەقلىدلىگۈچى توختىدى</string>
     <string name="notification_alert_text">توكلىغۇچ چېتىلدى، OTG ئېغىزى قوشۇمچە ئۈسكۈنە ھالىتىگە قايتتى. توك قاچىلىغاندا USB ئۈسكۈنە ھالىتىنى ھەرگىز ئىشلەتمەڭ.</string>
     <string name="usb_mode_functions">USB نىڭ رولى</string>
     <string name="usb_mode_failed">USB ئېغىز ھالىتىنى ئالماشتۇرغىلى بولمىدى</string>
@@ -63,7 +63,7 @@
     <string name="usb_drive_android_card">بۇ كارتىدا Android رايونلىرى بار.</string>
     <string name="usb_drive_sd">SD</string>
     <string name="usb_drive_image_title">دىسكا تەسۋىرى</string>
-    <string name="usb_drive_image_hint">ISO ياكى دىسكا تەسۋىرلىرىنى EASYROMS/isos قا قويۇڭ ياكى بۇ يەردە تەسۋىر قۇرۇڭ. كومپيۇتېر ئۇنى CD/DVD ياكى USB دىسكا دەپ كۆرسۇن، تاللاڭ.</string>
+    <string name="usb_drive_image_hint">‏ISO ياكى دىسكا تەسۋىرلىرىنى EASYROMS/isos قا قويۇڭ ياكى بۇ يەردە تەسۋىر قۇرۇڭ. كومپيۇتېر ئۇنى CD/DVD ياكى USB دىسكا دەپ كۆرسۇن، تاللاڭ.</string>
     <string name="usb_drive_image_empty">.iso ياكى .img ھۆججىتىنى EASYROMS نىڭ تۈپ قىسقۇچىدىكى isos قا قويۇڭ.</string>
     <string name="usb_drive_image_unsupported">بۇ دىسكا تەسۋىرلىرىنىڭ فورماتىنى ئۈسكۈنە بىۋاسىتە ھەمبەھرىلىيەلمەيدۇ. ئاۋۋال ئاددىي .img غا ئايلاندۇرۇڭ: <xliff:g id="names">%1$s</xliff:g></string>
     <string name="usb_drive_image_unavailable">تەسۋىرنى ھەمبەھرىلەش ئۈچۈن EASYROMS Android تا باغلانغان بولۇشى كېرەك.</string>
@@ -78,7 +78,7 @@
     <string name="usb_drive_image_ro_hint">«USB دىسكا قىلىپ»قا تەسىر قىلىدۇ. CD/DVD ھەمىشە پەقەت ئوقۇلىدۇ.</string>
     <string name="usb_drive_image_volume_ro">EASYROMS ئوقۇشقىلا بولىدىغان ھالەتتە باغلانغان.</string>
     <string name="usb_drive_image_cd_size">بۇ تەسۋىرنى ھازىرقى چوڭلۇقىدا ئۈسكۈنە CD/DVD قىلىپ ھەمبەھرىلىيەلمەيدۇ. «USB دىسكا قىلىپ»نى تاللاڭ.</string>
-    <string name="controller_title">USB ئۈسكۈنە تەقلىدلىگۈچى</string>
+    <string name="controller_title">‏USB ئۈسكۈنە تەقلىدلىگۈچى</string>
     <string name="controller_xinput">Xbox 360 (XInput)</string>
     <string name="controller_gamepad">كونتروللىغۇچ (HID)</string>
     <string name="controller_keyboard">ھەرپتاختا ۋە چاشقىنەك</string>
@@ -86,7 +86,7 @@
     <string name="controller_gamepad_summary">كۇنۇپكا، ئىككى تاياقچە ۋە D-pad بار ئادەتتىكى USB كونتروللىغۇچ.</string>
     <string name="controller_keyboard_summary">D-pad ۋە كۇنۇپكىلار بىلەن تولۇق PC ھەرپتاختىسىدا يېزىڭ. سول تاياقچە: چاشقىنەك كۆرسەتكۈچى.</string>
     <string name="controller_about">ئۈسكۈنىنى كومپيۇتېرغا USB كونتروللىغۇچ قىلىپ ئىشلەت.</string>
-    <string name="controller_battery">USB تەقلىدلەش جەريانىدا ئۈسكۈنە توكداندا ئىشلەيدۇ. ئاۋۋال باشقا ئېغىزدىكى توكلىغۇچنى چىقىرىڭ.</string>
+    <string name="controller_battery">‏USB تەقلىدلەش جەريانىدا ئۈسكۈنە توكداندا ئىشلەيدۇ. ئاۋۋال باشقا ئېغىزدىكى توكلىغۇچنى چىقىرىڭ.</string>
     <string name="controller_busy">ئاۋۋال نۆۋەتتىكى USB ئۈسكۈنە تەقلىدلەشنى توختىتىڭ.</string>
     <string name="controller_active">USB ئۈسكۈنە تەقلىدلىگۈچى - %1$s</string>
     <string name="controller_exit">توختىتىش ئۈچۈن Select + Start نى 2 سېكۇنت بېسىپ تۇرۇڭ. Power مۇ توختىتىدۇ. Fn ياكى Select + L1 نىڭ رولى Guide.</string>
@@ -94,8 +94,8 @@
     <string name="controller_disconnected">ئۇلانمىغان - USB سانلىق مەلۇمات سىمىنى چېتىڭ.</string>
     <string name="controller_preparing">كونتروللىغۇچ تەييارلىنىۋاتىدۇ</string>
     <string name="controller_stopped">كونتروللىغۇچ توختىدى. كونترول Android قا قايتتى.</string>
-    <string name="controller_failed">USB ئۈسكۈنە تەقلىدلىگۈچى قوزغالمىدى. تەقلىدلىگۈچكە قايتىپ سىناڭ.</string>
-    <string name="controller_stop">USB ئۈسكۈنە تەقلىدلىگۈچىنى توختات</string>
+    <string name="controller_failed">‏USB ئۈسكۈنە تەقلىدلىگۈچى قوزغالمىدى. تەقلىدلىگۈچكە قايتىپ سىناڭ.</string>
+    <string name="controller_stop">‏USB ئۈسكۈنە تەقلىدلىگۈچىنى توختات</string>
     <string name="controller_brightness">ئېكران يورۇقلۇقى (ئاۋاز كۇنۇپكىسى)</string>
     <string name="keyboard_layout">ھەرپتاختا بەلگىلىرى (كومپيۇتېرغا ماسلاڭ)</string>
     <string name="keyboard_layout_us">ئىنگلىزچە (US QWERTY)</string>
@@ -114,7 +114,7 @@
     <string name="keyboard_wheel_down">ئاستىغا سىيرى ↓</string>
     <string name="keyboard_legend_keys">D-pad: تاللا · A: بېسىپ تۇر · B: Bksp · X: Space · Y / Start: Enter\nئاۋاز كۇنۇپكىسى: يورۇقلۇق</string>
     <string name="keyboard_legend">D-pad: تاللا · A: بېسىپ تۇر · B: Bksp · X: Space · Y / Start: Enter\nسول تاياقچە: كۆرسەتكۈچ · ئوڭ تاياقچە: سىيرىش · L2 / R2: سول / ئوڭ · تاياقچە بېسىش: ئوتتۇرا\nSelect + A / B / X: سول / ئوڭ / ئوتتۇرا · Select + تاياقچە: سىيرىش\nھەرپتاختا ئاستىدىكى چېكىش كۇنۇپكىلىرى: سۆرەشنى ئاچ/تاقا · ئاۋاز: يورۇقلۇق</string>
-    <string name="usb_device_title">USB ئۈسكۈنە تەقلىدلىگۈچى</string>
+    <string name="usb_device_title">‏USB ئۈسكۈنە تەقلىدلىگۈچى</string>
     <string name="usb_device_title_setting">USB ئۈسكۈنە تەقلىدلىگۈچى (دەسلەپكى سىناق)</string>
     <string name="usb_device_about">ئۈسكۈنىنى كومپيۇتېرغا USB كونتروللىغۇچ، ھەرپتاختا، دىسكا ۋە باشقا ئۈسكۈنە قىلىپ ئىشلەت.</string>
     <string name="usb_device_preset">تېز تاللاش</string>
@@ -129,14 +129,14 @@
     <string name="usb_device_target">ساقلىغۇچ نىشانى</string>
     <string name="usb_device_pick_storage">ئىشلەتكىلى بولىدىغان دىسكا ياكى تەسۋىر تاللاڭ.</string>
     <string name="usb_device_start">باشلا</string>
-    <string name="usb_device_session">USB ئۈسكۈنە تەقلىدلىگۈچىنى ئاچ</string>
+    <string name="usb_device_session">‏USB ئۈسكۈنە تەقلىدلىگۈچىنى ئاچ</string>
     <string name="usb_device_controllers_conflict">بىر قېتىمدا پەقەت بىر خىل كونتروللىغۇچ.</string>
     <string name="usb_device_endpoint_limit">بۇ بىرىكمە USB ئۇلىنىش نۇقتىسى ياكى FIFO چېكىدىن ئاشتى.</string>
     <string name="usb_device_empty">كەم دېگەندە بىر USB ئىقتىدارىنى تاللاڭ.</string>
     <string name="usb_device_debugging_off">ئاۋۋال «ئىجادكار تاللانمىلىرى»دىن USB سازلاشنى ئېچىڭ.</string>
     <string name="usb_device_policy_unavailable">USB ئىقتىدارىنى دەلىللىگىلى بولمايدۇ. «تەڭشەكلەر»نى قايتا قوزغىتىپ سىناڭ.</string>
     <string name="usb_device_boot_hint">PC نى قايتا قوزغىتىپ، بۇ ھەرپتاختىدا قوزغىلىش تىزىملىكى كۇنۇپكىسىنى بېسىڭ (كۆپىنچە F12، F11، Esc ياكى F8).</string>
-    <string name="usb_device_failed">USB ئۈسكۈنە تەقلىدلىگۈچى قوزغالمىدى. سەۋەبى تۆۋەندە.</string>
+    <string name="usb_device_failed">‏USB ئۈسكۈنە تەقلىدلىگۈچى قوزغالمىدى. سەۋەبى تۆۋەندە.</string>
     <string name="usb_device_preparing">USB ئۈسكۈنە تەقلىدلىگۈچى تەييارلىنىۋاتىدۇ</string>
     <string name="usb_stage_validate">تەڭشەك تەكشۈرۈلۈۋاتىدۇ</string>
     <string name="usb_stage_save">ھازىرقى ھالەت ساقلىنىۋاتىدۇ</string>
@@ -294,7 +294,7 @@
     <string name="usb_virtual_exfat">exFAT: يېڭى Windows، macOS ۋە Linux تا چوڭ ھۆججەتلەرگە.</string>
     <string name="usb_virtual_ntfs">NTFS: چوڭ ھۆججەتلەرگە، ئاساسەن Windows كومپيۇتېرىغا.</string>
     <string name="usb_virtual_ext4">ext4: Linux نىڭ ئۆز ساقلىغۇچ فورماتى. Windows ۋە كۆپىنچە TV ئاچالمايدۇ.</string>
-    <string name="usb_virtual_allocation">FAT ياكى exFAT تا ئورۇن دەرھال ئايرىلماي، يېزىپ تولدۇرۇلىدۇ. چوڭ تەسۋىرگە ئۇزاقراق كېتىدۇ، ئۈسكۈنىنى ئۆچۈرمەڭ.</string>
+    <string name="usb_virtual_allocation">‏FAT ياكى exFAT تا ئورۇن دەرھال ئايرىلماي، يېزىپ تولدۇرۇلىدۇ. چوڭ تەسۋىرگە ئۇزاقراق كېتىدۇ، ئۈسكۈنىنى ئۆچۈرمەڭ.</string>
     <string name="usb_virtual_bad_name">ھەرپ ياكى سان بىلەن باشلاڭ. پەقەت ئىنگلىزچە ھەرپ، سان، بوشلۇق، چېكىت، سىزىقچە ياكى ئاستى سىزىق ئىشلىتىڭ، 87 ھەرپ-بەلگىگىچە. ئۇدا چېكىت ياكى ئاخىرىدا بوشلۇق ياكى چېكىت بولمىسۇن.</string>
     <string name="usb_virtual_bad_label">ئىنگلىزچە ھەرپ، سان، بوشلۇق، سىزىقچە ياكى ئاستى سىزىق ئىشلىتىڭ. FAT32 غا 1-11 ھەرپ-بەلگە كېرەك، بوشلۇق بىلەن باشلانمايدۇ. exFAT قا 15، NTFS قا 32، ext4 كە 16 ھەرپ-بەلگە بولىدۇ.</string>
     <string name="usb_virtual_bad_size">1 دىن 1024 GB غىچە پۈتۈن سان تاللاڭ، EASYROMS تا كەم دېگەندە 1 GB بوش قالسۇن. بوش ئورۇن ئۆزگەرگەن بولۇشى مۇمكىن، يېڭىلاپ قايتا سىناڭ.</string>

@@ -311,7 +311,7 @@ func (s *Setup) SeedCheats() {
 	// a run cut off while unpacking
 	_ = os.RemoveAll(tmp)
 
-	sum, err := fsx.SHA1(archive)
+	sum, err := s.archiveSum(archive)
 	if err != nil {
 		return
 	}

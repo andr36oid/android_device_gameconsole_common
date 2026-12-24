@@ -49,9 +49,20 @@ final class Banner {
 
     /** A notification's line, with its own icon; same strip, same time on screen. */
     void showNote(android.graphics.drawable.Drawable icon, CharSequence text) {
+        showNote(icon, text, SHOW_MS);
+    }
+
+    /** A whole sentence, never cut; false when another line is up. */
+    boolean showHint(android.graphics.drawable.Drawable icon, CharSequence text, long durationMs) {
+        if (!showNote(icon, text, durationMs)) return false;
+        ((TextView) mView.findViewById(R.id.text)).setMaxLines(Integer.MAX_VALUE);
+        return true;
+    }
+
+    private boolean showNote(android.graphics.drawable.Drawable icon, CharSequence text, long durationMs) {
         if (mView != null) {
             // A battery warning or an earlier line is up: it keeps its time.
-            return;
+            return false;
         }
         mView = LayoutInflater.from(mContext).inflate(R.layout.note_banner, null);
         ((TextView) mView.findViewById(R.id.text)).setText(text);
@@ -62,7 +73,8 @@ final class Banner {
             image.setVisibility(View.GONE);
         }
         mWindowManager.addView(mView, layoutParams());
-        mHandler.postDelayed(mHide, SHOW_MS);
+        mHandler.postDelayed(mHide, durationMs);
+        return true;
     }
 
     void hide() {

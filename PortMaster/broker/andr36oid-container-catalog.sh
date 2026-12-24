@@ -83,6 +83,7 @@ background_ensure() {
   local id record generation cached temporary rc
   id=$1; record=$(container_descriptor "$id") || return 1
   [ "$(field "$record" kind)" = background ] && [ "$(field "$record" bg_removed)" != 1 ] || return 2
+  [ "$(field "$record" system)" != davos ] || return 2
   generation=$(field "$record" generation)
   if [ -f "$BG_HOME/containers/$id/descriptor" ]; then
     cached=$(sed -n 's/^catalog_generation=//p' "$BG_HOME/containers/$id/descriptor")
@@ -132,6 +133,7 @@ background_import() (
   source=$("$BG_NS" unhex "$source_hex") || return 2
   case "$source" in /*) :;; *) return 2;; esac
   [ -f "$source" ] || return 2
+  if container_local_davos "" "${source##*/}"; then return 2; fi
   mkdir -p "$BG_HOME" "$CONTROL/containers" || return 1
   exec 8>"$BG_HOME/catalog.lock"; flock -n 8 8>&8 || return 3
   [ ! -e "$CONTROL/containers/$id.conf" ] && [ ! -L "$CONTROL/containers/$id.conf" ] && [ ! -e "$BG_HOME/containers/$id" ] || return 3

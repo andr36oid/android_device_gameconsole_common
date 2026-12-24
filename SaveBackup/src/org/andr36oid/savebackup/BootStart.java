@@ -5,9 +5,11 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 
 /**
- * Switches the boot receiver off while nothing needs it at boot. Otherwise Android starts
- * this app at every boot (about 5 MB and some CPU while the home screen loads) only for it
- * to find nothing to do. The manifest leaves the receiver on, so a new install runs it once.
+ * Switches the boot receiver off while nothing needs it at boot: automatic backups are off, or
+ * both jobs are already waiting with Android (they are kept across restarts). Otherwise Android
+ * starts this app at every boot (about 5 MB and some CPU while the home screen loads) only for
+ * it to find nothing to do. The manifest leaves the receiver on, so a new install runs it once,
+ * and GameComfort's start check switches it on again when a job went missing.
  */
 final class BootStart {
 

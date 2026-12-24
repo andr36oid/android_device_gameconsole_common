@@ -58,7 +58,7 @@ F_SOY="Experimental/Soy-Panel5 Experimental/Soy-Panel5-253x Experimental/Soy-Pan
 # EE boards, stick mux enable on GPIO2_B4 (K36 style). This is a wiring
 # family, not a whole-board equivalence: K36S uses SDIO for onboard Wi-Fi,
 # while EE-K36-Panel4 retains the second SD slot (clone-9 V12 without Wi-Fi).
-F_EE_B4="Experimental/EE-K36-Panel1 Experimental/Kinhank-K36 Experimental/EE-K36-Panel4 Experimental/RX6H Experimental/EE-V12-Var2 Experimental/K36S Experimental/R36T Experimental/XF35H Experimental/R36-Max Experimental/S600 Experimental/R39-Max Experimental/T16-Max Experimental/XF40H Experimental/OkRoll-Mux"
+F_EE_B4="Experimental/EE-K36-Panel1 Experimental/Kinhank-K36 Experimental/EE-K36-Panel4 Experimental/RX6H Experimental/EE-V12-Var2 Experimental/K36S Experimental/R36T Experimental/XF35H Experimental/R36-Max Experimental/R36T-Max Experimental/S600 Experimental/R39-Max Experimental/T16-Max Experimental/XF40H Experimental/OkRoll-Mux"
 # ... and on GPIO2_B3 (G80 style)
 F_EE_B3="Devices/EE-G80-Panel8 Experimental/EE-V12-Var1-Panel8 Experimental/EE-V12-Var1-Panel8-B Experimental/EE-V12-Var1-Panel3 Experimental/EE-G80-Panel9 Experimental/EE-V12-Var3-Panel3 Experimental/EE-V12-Var3-PanelA Experimental/R36-Ultra Experimental/R36-Ultra-X"
 
@@ -382,6 +382,11 @@ installed_folder() {
 # A direct-SARADC console cannot use the R36S resistor/mux heuristics.
 # Identity describes the installed DT, not an independent hardware measurement.
 model_folder() {
+	# GO3 has a mux but is outside the R36S resistor and pin families.
+	if [ "$MODEL" = "Powkiddy RGB10 Max 2" ]; then
+		echo "Experimental/RGB10-Max-2"
+		return
+	fi
 	# The final GRC802 uses a mux; older direct-ADC DTs still need identity
 	# fallback. A mux-equipped DT must use the wiring family checks below.
 	[ "$DT_WIRING" = unknown ] || return 0
@@ -795,6 +800,8 @@ console_name() {
 	Experimental/Soy-*) echo "Clone Soy Sauce" ;;
 	Experimental/R36-Ultra) echo "R36 Ultra" ;;
 	Experimental/R36-Max) echo "R36 Max" ;;
+	Experimental/R36T-Max) echo "R36T Max" ;;
+	Experimental/RGB10-Max-2) echo "Powkiddy RGB10 Max 2" ;;
 	Experimental/R39-Max) echo "R39 Max" ;;
 	Experimental/T16-Max) echo "T16 Max" ;;
 	Experimental/*) echo "${FOLDER#Experimental/}" ;;

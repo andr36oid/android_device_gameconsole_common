@@ -8,6 +8,7 @@
 #
 #   sys.andr36oid.subsystem.port     = "ES" | "PM" | <port name or path>
 #   sys.andr36oid.subsystem.request  = "run"   (the trigger; broker clears it)
+#   sys.andr36oid.subsystem.run_wanted = "1" (init's note of a start not taken yet)
 #   sys.andr36oid.subsystem.rootfs   = absolute image path, or empty for dArkOSen
 #   sys.andr36oid.subsystem.handoff  = "1" (default) | "0" (Android stays up)
 #   sys.andr36oid.subsystem.session  = "running" | "ended" (broker output)
@@ -76,8 +77,22 @@ on property:sys.andr36oid.subsystem.rel_state=done && property:sys.boot_complete
 on property:init.svc.andr36oid-subsystem=stopped && property:sys.andr36oid.subsystem.session=ended && property:sys.boot_completed=1
     start andr36oid-esthemes
 
+# Noted in a property of its own: a choice, a scan or the quiet preparing that
+# empties "request" at that moment must not take the start with it.
 on property:sys.andr36oid.subsystem.request=run
+    setprop sys.andr36oid.subsystem.run_wanted 1
     start andr36oid-subsystem
+
+# A start asked for while the service still prepares a game system (the first
+# minute or two after a boot): init ignores "start" for a running service, so
+# the start waits and runs as soon as the preparation has ended.
+on property:init.svc.andr36oid-subsystem=stopped && property:sys.andr36oid.subsystem.run_wanted=1
+    start andr36oid-subsystem
+
+# The broker has taken all starts asked for until now. Cleared here too, because
+# init may note one of them only after the broker has cleared run_wanted itself.
+on property:sys.andr36oid.subsystem.run_taken=1
+    setprop sys.andr36oid.subsystem.run_wanted ""
 
 # scan: no display handoff; the broker just reports whether a dArkOSen image is
 # installed in sys.andr36oid.subsystem.image so the Settings page can show status.
@@ -85,6 +100,7 @@ on property:sys.andr36oid.subsystem.request=scan
     start andr36oid-subsystem-scan
 
 on property:sys.andr36oid.subsystem.request=stop
+    setprop sys.andr36oid.subsystem.run_wanted ""
     start andr36oid-subsystem-stop
 
 # Init may kill the broker's whole process group on a crash (including its
@@ -166,6 +182,17 @@ on property:sys.andr36oid.subsystem.request=unpack
     setprop sys.andr36oid.subsystem.request ""
     start andr36oid-subsystem-unpack
 
+service andr36oid-subsystem-mounts /system/bin/sh /system/etc/andr36oid-subsystem.sh mounts-prop
+    class late_start
+    user root
+    group root system mount
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.andr36oid.subsystem.request=mounts
+    start andr36oid-subsystem-mounts
+
 service andr36oid-subsystem-select /system/bin/sh /system/etc/andr36oid-subsystem.sh select-prop
     class late_start
     user root
@@ -177,17 +204,25 @@ service andr36oid-subsystem-select /system/bin/sh /system/etc/andr36oid-subsyste
 on property:sys.andr36oid.subsystem.request=select
     start andr36oid-subsystem-select
 
+# A second choice while the service still lists the systems after the first one
+# (up to 15 s): init ignores "start" for a running service and the choice was
+# lost (BigNug 2026-12-22). The broker clears the request when it takes it.
+on property:init.svc.andr36oid-subsystem-select=stopped && property:sys.andr36oid.subsystem.request=select
+    start andr36oid-subsystem-select
+
 # Optional resident mounts never retain a guest or a session wake lock.
-service andr36oid-subsystem-shutdown /system/bin/andr36oid-guest --bounded-exec 30 -- /system/bin/sh /system/etc/andr36oid-subsystem.sh shutdown
+# exec_start already waits. "shutdown critical" would start this again in
+# DoReboot, concurrently with vold and after the synchronous release.
+service andr36oid-subsystem-shutdown /system/bin/andr36oid-guest --bounded-exec 10 --isolated /system/bin/sh /system/etc/andr36oid-subsystem.sh shutdown
     user root
-    group root system mount
+    group root system mount inet net_raw
     seclabel u:r:shell:s0
     disabled
     oneshot
-    shutdown critical
 
 on shutdown
     exec_start andr36oid-subsystem-shutdown
+    stop andr36oid-background
 
 # Verify/decompress a downloaded EROFS release without handing off Android.
 service andr36oid-subsystem-release /system/bin/sh /system/etc/andr36oid-subsystem.sh install-release-prop

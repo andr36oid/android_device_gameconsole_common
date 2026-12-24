@@ -29,6 +29,24 @@ std::string readFreq(const char* path) {
     return ::android::base::Trim(value);
 }
 
+// Game mode Steady/Max (CpuOverclock's Game Turbo) holds this lowest clock while a game runs
+const char kFloorProp[] = "sys.andr36oid.cpu_floor";
+// The minimum saved when the running boost began, for Game mode starting inside it (empty when none runs)
+const char kBoostMinProp[] = "sys.andr36oid.boost_min";
+
+// The lowest clock to put back when a boost ends: the one saved at its start, or Game mode's floor
+// when that is higher. Game mode pins the stock top, the same value the launch boost writes, so
+// without this the end of the launch boost took the floor away for a few seconds (owner ruling
+// 2026-12-19: stock is a floor while a game runs).
+std::string restoreMin(const std::string& saved) {
+    const long floor = ::android::base::GetIntProperty<long>(kFloorProp, 0, 0, 10000000);
+    long khz;
+    if (floor > 0 && ::android::base::ParseInt(saved, &khz) && floor > khz) {
+        return std::to_string(floor);
+    }
+    return saved;
+}
+
 }  // namespace
 
 Power::Power() : mThread(&Power::run, this) {
@@ -49,6 +67,8 @@ void Power::boostUntil(Clock::time_point end) {
         if (!::android::base::WriteStringToFile(top, kMinFreq)) return;
         mSavedMin = current;
         mBoosted = top;
+        // Game mode starting inside this boost records the real minimum from here, not the boosted one
+        ::android::base::SetProperty(kBoostMinProp, current);
     }
     if (end > mEnd) mEnd = end;
     mWake.notify_one();
@@ -69,9 +89,10 @@ void Power::run() {
         // that lowered the top clock pulls the lowest one down with it: still ours.
         const std::string current = readFreq(kMinFreq);
         if (current == mBoosted || current == readFreq(kMaxFreq)) {
-            ::android::base::WriteStringToFile(mSavedMin, kMinFreq);
+            ::android::base::WriteStringToFile(restoreMin(mSavedMin), kMinFreq);
         }
         mSavedMin.clear();
+        ::android::base::SetProperty(kBoostMinProp, "");
     }
 }
 

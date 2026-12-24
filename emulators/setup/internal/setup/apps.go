@@ -71,14 +71,26 @@ func ymlGet(path, key string) string {
 
 // appsWait: the bundled apps still wait for the setup's choice.
 func (s *Setup) appsWait() bool {
-	if s.setupDone() {
+	if s.setupDone() && !s.splitApps() {
 		return false
 	}
 	return s.Settings.Get("global", settingAppsChosen) != "1"
 }
 
+// A split release starts with an empty volume. The flasher and the
+// installer publish the manifest only after writing every file.
+func (s *Setup) splitApps() bool {
+	return s.Props.Get("ro.andr36oid.apps_sha256") != ""
+}
+func (s *Setup) appsPending() bool {
+	return s.splitApps() && !sys.IsFile(s.Apps+"/andr36oid-apps.json")
+}
+
 // apksOnAutoapk lists AUTOAPK's APKs; none once it is gone.
 func (s *Setup) apksOnAutoapk() []string {
+	if s.appsPending() {
+		return nil
+	}
 	apks, _ := filepath.Glob(s.Apps + "/*.apk")
 	sort.Strings(apks)
 	var files []string
@@ -130,11 +142,14 @@ const magiskPkg = "com.topjohnwu.magisk"
 // page gets the same mark. A version that failed with the package's own error isn't
 // tried again.
 func (s *Setup) InstallAPKs() {
-	s.appsLeft = false
+	s.appsTried = false
+	// apps that arrive after this look ("Get the apps") are left for their own job
+	s.appsLeft = s.appsPending()
 	if !sys.IsDir(s.Apps) || len(s.apksOnAutoapk()) == 0 {
 		s.noteAutoapkProblem()
 		return
 	}
+	s.appsLeft = false
 	s.clearAutoapkProblem()
 	wait := s.appsWait()
 	skipRaw := s.Settings.Get("global", settingAppsSkip)
@@ -257,6 +272,7 @@ func (s *Setup) InstallAPKs() {
 		s.installOne(t)
 		s.Progress.Wrote(size)
 		s.Progress.Finish(size, true)
+		s.seedEmulator(t.marker)
 		if !sys.Exists(s.state("installed."+t.marker)) && !sys.Exists(s.state("failed."+t.marker)) {
 			s.appsLeft = true
 		}
@@ -264,6 +280,7 @@ func (s *Setup) InstallAPKs() {
 	if wait {
 		s.Log("the bundled apps wait for the setup's app page")
 	}
+	s.appsTried = !wait
 	s.pinMagiskUpdates()
 }
 
@@ -314,6 +331,8 @@ func (s *Setup) autoapkProblem() string {
 		return "AUTOAPK is on the card but isn't mounted (" + s.Apps + " doesn't exist)"
 	case !s.mountedAt(s.Apps):
 		return "AUTOAPK is on the card but nothing is mounted at " + s.Apps
+	case s.appsPending():
+		return ""
 	default:
 		return "AUTOAPK is mounted at " + s.Apps + " but holds no .apk files"
 	}
@@ -376,6 +395,7 @@ func (s *Setup) installOne(t install) {
 		}
 		_ = fsx.Touch(s.state("installed." + t.marker))
 		_ = os.Remove(s.state("failed." + t.marker))
+		_ = os.Remove(s.state("no-room." + t.marker))
 		return
 	}
 	if sys.Exists(s.replacementPending(t.marker)) {
@@ -385,9 +405,22 @@ func (s *Setup) installOne(t install) {
 	// Only the package's own failures ("Failure [INSTALL_...]") are kept. When Android's
 	// package service is gone (system_server restarting) or the console is shutting down
 	// (setup's "Shut down now"), the next start tries again.
-	if strings.Contains(out, "Failure [") && s.Props.Get("sys.shutdown.requested") == "" {
+	if strings.Contains(out, "Failure [") && s.Props.Get("sys.shutdown.requested") == "" && !s.noRoomYet(t.marker, out) {
 		_ = fsx.WriteLine(s.state("failed."+t.marker), t.version)
 	}
+}
+
+// noRoomYet: the storage is too full for the app. After the first setup people can make room,
+// so the next two starts try it again. Not for ever: AUTOAPK keeps its space until no app waits.
+func (s *Setup) noRoomYet(app, out string) bool {
+	tries := s.state("no-room." + app)
+	n := atoi(fsx.ReadTrim(tries)) + 1
+	if !strings.Contains(out, "INSTALL_FAILED_INSUFFICIENT_STORAGE") || n > 2 || s.installedVC(fsPkg) != "" {
+		_ = os.Remove(tries)
+		return false
+	}
+	_ = fsx.WriteLine(tries, strconv.FormatInt(n, 10))
+	return true
 }
 
 // AppsDone: after the installs and first-start settings, when nothing on AUTOAPK waits
@@ -422,12 +455,13 @@ func (s *Setup) AppsDone() {
 }
 
 // preparationReady: the setup screen waits until Daijishou's library and the chosen apps
-// (with their first-start settings) are ready, whichever comes last.
+// (with their first-start settings) are ready, whichever comes last. An app that could not
+// be installed now is no reason to wait: the next start tries it again.
 func (s *Setup) preparationReady() {
 	if !sys.Exists(s.state("preparation-library-ready")) {
 		return
 	}
-	if sys.IsDir(s.Apps) && len(s.apksOnAutoapk()) > 0 && !sys.Exists(s.AppsDoneFile) {
+	if sys.IsDir(s.Apps) && len(s.apksOnAutoapk()) > 0 && !sys.Exists(s.AppsDoneFile) && !s.appsTried {
 		s.Progress.Stage("apps")
 		return
 	}

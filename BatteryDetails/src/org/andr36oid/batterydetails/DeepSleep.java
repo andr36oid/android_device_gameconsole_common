@@ -18,6 +18,8 @@ final class DeepSleep {
     private static final String TAG = "BatteryDetails";
 
     static final String PROPERTY = "persist.andr36oid.deep_sleep";
+    /** Set by the boot sleep check when it turned deep sleep off (a start with it did not wake by itself). */
+    static final String AUTO_OFF = "persist.andr36oid.deep_sleep_auto_off";
 
     private static final String KNOB = "/sys/power/mem_sleep";
 
@@ -32,12 +34,22 @@ final class DeepSleep {
         return SystemProperties.getBoolean(PROPERTY, true);
     }
 
-    static void choose(boolean on) {
+    /** Deep sleep is off because the boot sleep check found it did not work, not because it was switched off. */
+    static boolean offByCheck() {
+        return !chosen() && SystemProperties.getBoolean(AUTO_OFF, false);
+    }
+
+    /** Stores the choice; false when the system refused it (the caller says it failed). */
+    static boolean choose(boolean on) {
         try {
             SystemProperties.set(PROPERTY, on ? "1" : "0");
+            // "0": switched off by hand, the check leaves it off with a new kernel too
+            SystemProperties.set(AUTO_OFF, on ? "" : "0");
             android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.batterydetails.launcher"), null);
+            return true;
         } catch (RuntimeException e) {
             Log.w(TAG, "Cannot store the deep sleep setting", e);
+            return false;
         }
     }
 }

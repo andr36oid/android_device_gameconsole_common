@@ -431,23 +431,33 @@ final class SubsystemBackend {
     }
 
     /**
-     * Release archives a user copied into the games card's subsystem/darkosen without
+     * Release archives a user copied into a folder of the games card's subsystem
+     * (subsystem/darkosen or one of its own, such as subsystem/davos) without
      * extracting them (split {@code *.7z.001}, a lone {@code *.7z}, a {@code *.zip}, or a
      * lone {@code *.img.xz} as legacy ArkOS ships it).
-     * The broker's unpack dispatch looks for the primary volume by bare name under a
-     * games card's subsystem/darkosen, so only that directory is offered, and only when
-     * no usable image is there yet (the broker refuses to overwrite one anyway).
+     * The broker's unpack dispatch looks for the primary volume by bare name,
+     * subsystem/darkosen first, so an equal name in a second folder is not offered.
+     * Neither is one whose image is there already (the broker never overwrites one).
      */
     List<Archive> archives() {
-        final List<Archive> out = new ArrayList<>();
         final File card = gamesCard();
-        if (card == null) return out;
-        final File dir = new File(card, "subsystem/darkosen");
-        if (!dir.isDirectory() || !dir.canRead()) return out;
-        if (new File(dir, PARTIAL_NAME).exists()) return out;
-        final File[] files = dir.listFiles();
-        if (files == null) return out;
         final Map<String, Archive> byDisplay = new LinkedHashMap<>();
+        if (card == null) return new ArrayList<>();
+        final File subsystem = new File(card, "subsystem"), first = new File(subsystem, "darkosen");
+        archives(first, byDisplay);
+        final File[] folders = subsystem.listFiles(File::isDirectory);
+        if (folders != null) {
+            java.util.Arrays.sort(folders);
+            for (File folder : folders) if (!folder.getName().equalsIgnoreCase("darkosen")) archives(folder, byDisplay);
+        }
+        return new ArrayList<>(byDisplay.values());
+    }
+
+    static void archives(File dir, Map<String, Archive> byDisplay) {
+        if (!dir.isDirectory() || !dir.canRead()) return;
+        if (new File(dir, PARTIAL_NAME).exists()) return;
+        final File[] files = dir.listFiles();
+        if (files == null) return;
         for (File file : files) {
             if (!file.isFile() || !file.canRead()) continue;
             final String name = file.getName();
@@ -466,14 +476,14 @@ final class SubsystemBackend {
                     || name.getBytes(StandardCharsets.UTF_8).length > SystemProperties.PROP_VALUE_MAX) continue;
             final long size = archiveSize(dir, name, lower);
             if (size <= 0) continue;
-            byDisplay.put(display, new Archive(name, display, size));
+            byDisplay.putIfAbsent(display, new Archive(name, display, size));
         }
-        out.addAll(byDisplay.values());
-        return out;
     }
 
     /** Same rule as the broker's unp_output_name: ArkOS-family archives get their own name. */
     static String unpackedName(String lower) {
+        if (lower.contains("davos")) return "davos.img";
+        if (lower.contains("davos")) return "davos.img";
         if (lower.contains("darkosen") || lower.contains("darkosre")) return IMAGE_NAME;
         if (lower.contains("mustardos")) return "mustardos.img";
         if (lower.startsWith("debian")) return "debian.img";

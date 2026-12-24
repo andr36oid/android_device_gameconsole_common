@@ -31,7 +31,7 @@
     <string name="capacity_setting">Kapasitas</string>
     <string name="capacity_hint">Tertera pada baterai. Nilai yang salah membuat persentase meleset.</string>
     <string name="capacity_reset">Reset ke <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">Pengukur baterai memakai</string>
+    <string name="capacity">Persentase dihitung berdasarkan</string>
     <string name="measure_title">Ukur kapasitas</string>
     <string name="measure_summary">Mencari tahu seberapa besar kapasitas baterai sebenarnya: isi penuh sekali, lalu main sampai konsol mati</string>
     <string name="measure_how">Ini untuk mencari tahu seberapa besar isi daya baterai yang sebenarnya, supaya persentasenya lebih akurat.\n\n1. Isi daya sampai konsol bilang penuh.\n2. Cabut charger dan pakai konsol seperti biasa sampai mati sendiri. Tidur dan restart tidak masalah, tapi jangan isi daya di tengah jalan.\n3. Isi daya lagi lalu nyalakan. Hasilnya muncul di sini.\n\nNotifikasi menunjukkan sudah sampai mana prosesnya.</string>
@@ -71,4 +71,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> mnt</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> j <xliff:g id="minutes">%2$d</xliff:g> mnt</string>
     <string name="limit_title">Perawatan baterai</string>
+    <string name="cx_deep_off_by_check">Mati - gagal pemeriksaan</string>
+    <string name="cx_deep_off_by_check_help">Konsol mematikan tidur dalam secara otomatis: setelah pembaruan, tes tidur saat mulai tidak bangun sendiri. Konsol tidur ringan sampai Anda mengaktifkan tidur dalam lagi di sini.</string>
 </resources>

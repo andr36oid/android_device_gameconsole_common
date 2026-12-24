@@ -101,4 +101,8 @@
     <string name="perf_cat_limits">速度制限</string>
     <string name="perf_status">現在実行中：CPU 最大 %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">現在実行中：CPU 最大 %1$s</string>
+    <string name="keep_question">この速度を起動のたびに使いますか、それともコンソールを再起動するまでだけ使いますか？ 起動のたびにする場合、起動が完了しなかったときは自動でオフに戻ります。</string>
+    <string name="keep_every_boot">起動のたびに</string>
+    <string name="keep_until_restart">再起動するまで</string>
+    <string name="keep_dropped">起動のたびに使う設定はオフになりました。その設定で起動した直後に、コンソールが再起動したためです。</string>
 </resources>

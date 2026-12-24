@@ -31,7 +31,7 @@
     <string name="capacity_setting">Pojemność</string>
     <string name="capacity_hint">Nadrukowana na baterii. Błędna wartość sprawia, że procent się rozjeżdża.</string>
     <string name="capacity_reset">Przywróć <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">Wskaźnik naładowania używa</string>
+    <string name="capacity">Procent jest liczony na podstawie</string>
     <string name="measure_title">Zmierz pojemność</string>
     <string name="measure_summary">Sprawdza, ile bateria naprawdę trzyma: jedno pełne ładowanie, potem graj, aż konsola się wyłączy</string>
     <string name="measure_how">Sprawdza, ile naprawdę ładunku mieści bateria, dzięki czemu procent będzie dokładniejszy.\n\n1. Ładuj, aż konsola pokaże pełne naładowanie.\n2. Odłącz ładowarkę i używaj konsoli jak zwykle, aż wyłączy się sama. Uśpienie i restarty są w porządku, ale nie ładuj w międzyczasie.\n3. Naładuj ją i włącz ponownie. Wynik pojawi się tutaj.\n\nPowiadomienie pokazuje, na jakim etapie jest pomiar.</string>
@@ -71,4 +71,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Ochrona baterii</string>
+    <string name="cx_deep_off_by_check">Wyłączony: nie przeszedł testu</string>
+    <string name="cx_deep_off_by_check_help">Konsola sama wyłączyła głęboki sen: po aktualizacji próbny sen przy starcie nie obudził się sam. Teraz śpi płytko, dopóki nie włączysz tu ponownie głębokiego snu.</string>
 </resources>

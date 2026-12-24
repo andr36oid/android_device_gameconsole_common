@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">テスト用で、初期状態ではオフです。試した結果をお知らせください。</string>
     <string name="kt_exact_fps">フレーム数を正確に計測</string>
     <string name="kt_exact_fps_summary">性能オーバーレイで推定値の代わりに、ゲームが表示したフレームを一つずつ数えます。</string>
+    <string name="kt_exact_fps_why">速さや設定を比べるときはオンにしてください。短いカクつきや落ちたフレームも数に反映されます。性能オーバーレイがオンの間だけ意味があります。まだ実験段階なので、数値がおかしいときはオフに戻してください。</string>
     <string name="kt_mem_compaction">バックグラウンドアプリのメモリを圧縮</string>
     <string name="kt_mem_compaction_summary">プレイ中のゲームに使えるメモリを増やします。カーネル 5.10 が必要です。</string>
+    <string name="kt_mem_compaction_why">メモリが 1 GB 以下の本体で、アプリがよく終了させられる、またはゲームのメモリが足りないときに試してください。その代わり、アプリを離れるときに少し CPU を使い、戻るときに少し時間がかかることがあります。</string>
     <string name="kt_mem_freezer">バックグラウンドアプリを一時停止</string>
     <string name="kt_mem_freezer_summary">アプリに戻るまで、バックグラウンドでは CPU を使いません。カーネル 5.10 が必要です。</string>
+    <string name="kt_mem_freezer_why">閉じたつもりのアプリがゲームの裏で電池を使い続けるときはオンにしてください。その代わり、そのアプリはもう一度開くまで同期や処理の続きができません。音楽プレーヤーのように、動作中に通知を表示するアプリは動き続けます。</string>
     <string name="kt_tether_phone_mac">一部のスマホ向けUSBテザリング修正</string>
     <string name="kt_tether_phone_mac_what">スマホがコンソール用に選んだネットワークアドレスを、ランダムなアドレスの代わりに使います。</string>
     <string name="kt_tether_phone_mac_why">USBテザリングはつながるのにページが開かないスマホ向けです。テザリングが動くならオフのままにしてください。変更後はスマホを抜いて、もう一度つないでください。</string>
     <string name="kt_wireless_display">ワイヤレスディスプレイ</string>
     <string name="kt_wireless_display_summary">Wi-Fi Directでコンソールの画面を映します。メモリを多く使い、再起動後に有効になります。</string>
+    <string name="kt_wireless_display_why">画面ミラーリング（Miracast）対応のテレビに、ケーブルなしで本体の画面を映したいときはオンにしてください。その代わり、映していないときもメモリを多く使います。また、すべてのテレビや Wi-Fi アダプターで使えるわけではありません。</string>
     <string name="kt_wireless_display_unsupported">このWi-FiアダプターはWi-Fi Directに対応していると報告していません。</string>
+    <string name="kt_media_at_boot">起動時のメディアサービス</string>
+    <string name="kt_media_at_boot_summary">オフ: 動画の再生やメディアのデコードを行うサービスは、必要になった最初の時点で起動します。その分、約 10 MB 多く空いたままになります。オン: 以前と同じく、コンソールの起動と同時に起動します。再起動後に反映されます。</string>
+    <string name="kt_media_at_boot_why">起動後の最初の動画がなかなか始まらない、または動画アプリがうまく再生できないときはオンにしてください。その代わり、ゲームに使える空きメモリが約 10 MB 減ります。</string>
 </resources>

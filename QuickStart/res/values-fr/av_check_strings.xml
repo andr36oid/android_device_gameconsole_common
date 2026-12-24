@@ -28,4 +28,7 @@
     <string name="av_sound_ready">Tout est prêt.</string>
     <string name="av_sound_play">Lancer la mélodie</string>
     <string name="av_sound_play_again">Rejouer la mélodie</string>
+    <string name="av_chip_xyswap">Inverser X et Y</string>
+    <string name="av_xy_off">Désactivé</string>
+    <string name="av_xy_both">Les deux</string>
 </resources>

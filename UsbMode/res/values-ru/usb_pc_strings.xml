@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">Ожидание, пока ПК передаст интернет</string>
+    <string name="usb_pc_connected">Подключено - %1$s</string>
+    <string name="usb_pc_title">Интернет с этого ПК</string>
+    <string name="usb_pc_summary">Подключитесь к интернету по USB через компьютер под Windows.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: «Сетевые подключения» > ваш адаптер интернета > «Свойства» > «Доступ»: разрешите общий доступ и выберите новый адаптер.</string>
+    <string name="usb_pc_cable">Отключите USB-аксессуары, в том числе адаптеры Wi-Fi. После выбора «Запустить» подключите порт OTG к ПК кабелем для передачи данных.</string>
+    <string name="usb_pc_stop">«Назад» оставляет соединение работающим. Чтобы остановить, удерживайте SELECT + START 2 секунды, отключите кабель или используйте уведомление.</string>
+    <string name="usb_pc_failed">Не удалось подключить USB-сетевой адаптер. Проверьте порт OTG и попробуйте ещё раз.</string>
+</resources>

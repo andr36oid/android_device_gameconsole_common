@@ -12,7 +12,7 @@ gb                Game Boy - RetroArch (Gambatte)
 gbc               Game Boy Color - RetroArch (Gambatte)
 gba               Game Boy Advance - RetroArch (mGBA, gpSP)
 n64               Nintendo 64 - RetroArch (Mupen64Plus-Next)
-nds               Nintendo DS - needs a DS emulator app or core
+nds               Nintendo DS - RetroArch (melonDS DS), or DraStic if installed
 3ds               Nintendo 3DS
 genesis           Sega Genesis - RetroArch (Genesis Plus GX, PicoDrive, ClownMDEmu)
 megadrive         Sega Mega Drive - RetroArch (Genesis Plus GX, PicoDrive, ClownMDEmu)

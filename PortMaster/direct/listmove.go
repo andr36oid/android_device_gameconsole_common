@@ -24,10 +24,7 @@ func gamelistMove(args []string) error {
 	if err != nil || l == nil || l.games[oldKey] == nil {
 		return err // No metadata to carry, or this rename was already applied.
 	}
-	if l.duplicates[oldKey] || l.duplicates[newKey] {
-		return errors.New("duplicate game path in list")
-	}
-	source := l.games[oldKey]
+	source := l.games[oldKey] // the last one of a game listed twice, as in EmulationStation and the merge
 	want := source.mark
 	count := l.count
 	var data []byte
@@ -38,7 +35,12 @@ func gamelistMove(args []string) error {
 		// The destination is the existing ES entry. Keep its non-shared
 		// children, adding source-only children before removing the old entry.
 		want = mergeList(l, map[string]listPeer{newKey: {Mark: source.mark}})[newKey]
+		// played under both names, for example first in a game system that saw the new file before us
 		previous := dest.mark
+		want.Count = source.mark.Count + previous.Count
+		if source.mark.GameTime.Set && previous.GameTime.Set {
+			want.GameTime.Value = source.mark.GameTime.Value + previous.GameTime.Value
+		}
 		for i, field := range pictureFields(&want) {
 			old := pictureFields(&previous)[i]
 			if field.Set && field.Value != "" && *field != *old &&
@@ -79,7 +81,12 @@ func gamelistMove(args []string) error {
 	if bytes.Equal(data, l.raw) {
 		return nil
 	}
-	return saveList(path, folder, l.raw, data, count, map[string]listMark{newKey: want})
+	plays := playsKept(path, l.raw)
+	if sent, ok := plays[oldKey]; ok {
+		delete(plays, oldKey)
+		plays[newKey] = sent
+	}
+	return saveListTransaction(path, folder, l.raw, data, count, map[string]listMark{newKey: want}, plays)
 }
 
 func listReplace(data []byte, span listSpan, replacement []byte) []byte {

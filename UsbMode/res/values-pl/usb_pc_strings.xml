@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">Czekanie, aż PC udostępni internet</string>
+    <string name="usb_pc_connected">Połączono - %1$s</string>
+    <string name="usb_pc_title">Internet z tego PC</string>
+    <string name="usb_pc_summary">Połącz się z internetem przez USB, używając komputera z Windows.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Połączenia sieciowe > twój adapter internetowy > Właściwości > Udostępnianie: zezwól na udostępnianie i wybierz nowy adapter.</string>
+    <string name="usb_pc_cable">Odłącz akcesoria USB, w tym adaptery Wi-Fi. Po wybraniu „Uruchom” podłącz port OTG do PC kablem do transmisji danych.</string>
+    <string name="usb_pc_stop">„Wstecz” zostawia połączenie działające. Aby zatrzymać, przytrzymaj SELECT + START przez 2 sekundy, odłącz kabel albo użyj powiadomienia.</string>
+    <string name="usb_pc_failed">Nie udało się połączyć adaptera sieci USB. Sprawdź port OTG i spróbuj ponownie.</string>
+</resources>

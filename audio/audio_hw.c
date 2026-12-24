@@ -44,6 +44,8 @@
 #include <audio_effects/effect_aec.h>
 #include <audio_route/audio_route.h> 
 
+#include "media_gain.h"
+
 #define CARD_OUT 0
 #define PORT_CODEC 0
 #define CARD_IN 0
@@ -91,6 +93,9 @@ struct alsa_audio_device {
     struct audio_route *audio_route;
     struct mixer *mixer;
     bool mic_mute;
+    struct media_gain media;
+    struct mixer_ctl *path;
+    int path_set;  /* "Playback Path" as the last routing left it, -1 before */
 };
 
 struct alsa_stream_in {
@@ -120,15 +125,51 @@ struct alsa_stream_out {
     unsigned int written;
 };
 
-static void select_devices(struct alsa_audio_device *adev)
+/* Something else switched the playback path, Android would stay silent until a restart */
+static bool path_lost(struct alsa_audio_device *adev)
+{
+    return adev->path && adev->path_set >= 0 &&
+           mixer_ctl_get_value(adev->path, 0) != adev->path_set;
+}
+
+static int select_devices(struct alsa_audio_device *adev, bool routing)
 {
     int headphones_on;
     int speaker_on;
     int headset_mic_on;
 
-    headphones_on = adev->out_devices & (AUDIO_DEVICE_OUT_WIRED_HEADSET |
-                                    AUDIO_DEVICE_OUT_WIRED_HEADPHONE);
-    speaker_on = adev->out_devices & AUDIO_DEVICE_OUT_SPEAKER;
+    struct media_gain *g = &adev->media;
+    const int local = AUDIO_DEVICE_OUT_SPEAKER | AUDIO_DEVICE_OUT_WIRED_HEADSET |
+                      AUDIO_DEVICE_OUT_WIRED_HEADPHONE;
+    int devices = adev->out_devices;
+    bool managed = g->enabled && devices && !(devices & ~local);
+    if (managed) {
+        devices = media_device(g, devices);
+        if (devices < 0)
+            return -EIO;
+    }
+    bool lost = path_lost(adev);
+    if (!routing && (!managed || devices == g->selected)) {
+        if (managed ? media_apply(g, devices) == 0 : !lost)
+            return 0;
+        lost = true;
+    }
+    if (lost) {
+        /*
+         * Set it again. audio_route writes only what it changed itself, so go through the reset state.
+         * Also when the same output is chosen anew: that alone wrote nothing, and "off" was then taken
+         * for the chosen path, silent until a restart.
+         */
+        ALOGW("Playback path is not the selected one, setting it again");
+        audio_route_reset(adev->audio_route);
+        audio_route_update_mixer(adev->audio_route);
+    }
+    if (g->enabled && devices != g->selected && media_write(g, 0) != 0)
+        return -EIO;
+
+    headphones_on = devices & (AUDIO_DEVICE_OUT_WIRED_HEADSET |
+                               AUDIO_DEVICE_OUT_WIRED_HEADPHONE);
+    speaker_on = devices & AUDIO_DEVICE_OUT_SPEAKER;
     headset_mic_on = adev->in_devices & AUDIO_DEVICE_IN_WIRED_HEADSET;
 
     audio_route_reset(adev->audio_route);
@@ -143,6 +184,10 @@ static void select_devices(struct alsa_audio_device *adev)
     audio_route_update_mixer(adev->audio_route);
 
     ALOGV("hp=%c speaker=%c headset-mic=%c", headphones_on ? 'y' : 'n', speaker_on ? 'y' : 'n', headset_mic_on ? 'y' : 'n');
+    g->selected = devices;
+    if (adev->path)
+        adev->path_set = mixer_ctl_get_value(adev->path, 0);
+    return managed ? media_apply(g, devices) : 0;
 }
 
 /* must be called with hw device and output stream mutexes locked */
@@ -284,11 +329,23 @@ static int out_set_parameters(struct audio_stream *stream, const char *kvpairs)
              adev->out_devices &= ~AUDIO_DEVICE_OUT_ALL;
              adev->out_devices |= val;
         }
-                    select_devices(adev);
+        if (select_devices(adev, true) != 0)
+            ret = -EIO;
         pthread_mutex_unlock(&out->lock);
         pthread_mutex_unlock(&adev->lock);
     }
 
+    int len = str_parms_get_str(parms, MEDIA_PARAM, value, sizeof(value));
+    if (len >= 0) {
+        pthread_mutex_lock(&adev->lock);
+        pthread_mutex_lock(&out->lock);
+        ret = (size_t)len < sizeof(value) ?
+              media_command(&adev->media, adev->mixer, value) : -EINVAL;
+        if (ret == 0)
+            ret = select_devices(adev, false);
+        pthread_mutex_unlock(&out->lock);
+        pthread_mutex_unlock(&adev->lock);
+    }
     str_parms_destroy(parms);
     return ret;
 }
@@ -296,6 +353,13 @@ static int out_set_parameters(struct audio_stream *stream, const char *kvpairs)
 static char * out_get_parameters(const struct audio_stream *stream, const char *keys)
 {
     ALOGV("out_get_parameters");
+    if (!strcmp(keys, MEDIA_PARAM)) {
+        struct alsa_audio_device *adev = ((const struct alsa_stream_out *)stream)->dev;
+        pthread_mutex_lock(&adev->lock);
+        bool enabled = adev->media.enabled;
+        pthread_mutex_unlock(&adev->lock);
+        return strdup(enabled ? MEDIA_PARAM "=1" : MEDIA_PARAM "=0");
+    }
     return strdup("");
 }
 
@@ -328,6 +392,11 @@ static ssize_t out_write(struct audio_stream_out *stream, const void* buffer,
      */
     pthread_mutex_lock(&adev->lock);
     pthread_mutex_lock(&out->lock);
+    if ((out->standby && select_devices(adev, false) != 0) || adev->media.failed) {
+        ret = -EIO;
+        pthread_mutex_unlock(&adev->lock);
+        goto exit;
+    }
     if (out->standby) {
         ret = start_output_stream(out);
         if (ret != 0) {
@@ -912,6 +981,9 @@ static int adev_open(const hw_module_t* module, const char* name,
         ALOGE("Unable to open the mixer, aborting.");
         return -EINVAL;
     }
+
+    adev->path = mixer_get_ctl_by_name(adev->mixer, "Playback Path");
+    adev->path_set = -1;
 
     adev->audio_route = audio_route_init(CARD_OUT, MIXER_XML_PATH);
     if (!adev->audio_route) {

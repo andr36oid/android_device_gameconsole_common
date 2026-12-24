@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_name_value" translatable="false">%1$s\n%2$s</string>
+    <string name="sf_current_mark" translatable="false">✓ %1$s</string>
+    <string name="sf_hp_det_flip">Headphone detection</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Flipped</string>
+    <string name="sf_hp_det_flip_what">Reads the headphone jack\'s switch the other way round.</string>
+    <string name="sf_spk_hp_force">Speaker + headphones always on</string>
+    <string name="sf_spk_hp_force_what">Plays through the speaker and headphones at the same time.</string>
+    <string name="sf_spk_amp">Speaker amplifier</string>
+    <string name="sf_spk_amp_auto">As the console\'s files say</string>
+    <string name="sf_spk_amp_builtin">Built-in</string>
+    <string name="sf_spk_amp_external">External</string>
+    <string name="sf_spk_amp_what">Which amplifier drives the speaker: the one inside the sound chip or a separate one on the board.</string>
+    <string name="sf_max_volume">Maximum volume</string>
+    <string name="sf_max_volume_what">Lowers the loudest volume step. The top of the volume slider becomes the new limit.</string>
+    <string name="sf_max_volume_full">Full volume</string>
+    <string name="sf_max_volume_90" formatted="false">90% of full volume</string>
+    <string name="sf_max_volume_80" formatted="false">80% of full volume</string>
+    <string name="sf_max_volume_70" formatted="false">70% of full volume</string>
+    <string name="sf_max_volume_60" formatted="false">60% of full volume</string>
+    <string name="sf_max_volume_50" formatted="false">50% of full volume</string>
+    <string name="sf_max_volume_40" formatted="false">40% of full volume</string>
+    <string name="sf_max_volume_30" formatted="false">30% of full volume</string>
+    <string name="sf_max_volume_20" formatted="false">20% of full volume</string>
+    <string name="sf_max_volume_10" formatted="false">10% of full volume</string>
+    <string name="sf_power_chip_log">Power chip log</string>
+    <string name="sf_power_chip_log_what">Lets the charger, battery gauge and sound parts of the power chip (RK817) log what they\'re doing.</string>
+    <string name="sf_on">On</string>
+    <string name="sf_off">Off</string>
+    <string name="sf_spk_keep_on">Keep the speaker amplifier on</string>
+    <string name="sf_spk_keep_on_what">Leaves the amplifier running between sounds instead of switching it off after a few seconds of silence.</string>
+    <string name="sf_main_body">This plays a short tune to check the sound. Nothing plays until you start it.\n\nIf something sounds wrong, pick \"Something is wrong\". andr36oid then tries fixes with you, one at a time.</string>
+    <string name="sf_sounds_good">Sounds good</string>
+    <string name="sf_something_wrong">Something is wrong</string>
+    <string name="sf_all_settings">All sound settings</string>
+    <string name="sf_symptoms_title">What is wrong?</string>
+    <string name="sf_symptoms_body">Pick what you hear. andr36oid changes one setting, plays the tune again and asks if it is better. Nothing stays changed unless you say yes.</string>
+    <string name="sf_sym_no_speaker">No sound from the speaker</string>
+    <string name="sf_sym_no_headphones">No sound in headphones</string>
+    <string name="sf_sym_speaker_with_headphones">Speaker still plays with headphones in</string>
+    <string name="sf_sym_no_sound">No sound at all</string>
+    <string name="sf_sym_cut_off">Start of a sound is cut off</string>
+    <string name="sf_sym_crackle">Crackling or buzzing when loud</string>
+    <string name="sf_sym_hiss">Hissing from the speaker</string>
+    <string name="sf_listen_speaker">Unplug any headphones and listen to the speaker.</string>
+    <string name="sf_listen_headphones">Plug in headphones and listen to them.</string>
+    <string name="sf_listen_both">Listen with headphones in. Then pull them out: the speaker must play again.</string>
+    <string name="sf_listen_any">Listen to the speaker, and to headphones if you have some.</string>
+    <string name="sf_listen_cut_off">The tune stops, waits a few seconds and starts again. Listen to its first notes.</string>
+    <string name="sf_listen_crackle">Turn the volume all the way up with the volume buttons and listen.</string>
+    <string name="sf_listen_hiss">The tune is off. Listen to the speaker for a few seconds.</string>
+    <string name="sf_try_changed">Changed: %1$s is now \"%2$s\".</string>
+    <string name="sf_try_ask">Is it better?</string>
+    <string name="sf_try_count">Fix %1$d of %2$d</string>
+    <string name="sf_applying">Changing the setting...</string>
+    <string name="sf_better">Better - keep it</string>
+    <string name="sf_not_better_next">Not better - try the next fix</string>
+    <string name="sf_not_better_last">Not better - undo it</string>
+    <string name="sf_play_after_pause">Play after a pause</string>
+    <string name="sf_stop">Stop the tune</string>
+    <string name="sf_quiet">Quiet for a few seconds...</string>
+    <string name="sf_kept">Kept: %1$s is now \"%2$s\". Anything else wrong?</string>
+    <string name="sf_undone">Undone. The setting is back as it was.</string>
+    <string name="sf_not_taken">The console did not take this setting.</string>
+    <string name="sf_tried_all">None of the fixes helped, so everything is back as it was. It may be a fault in the console itself.\n\nFor a problem report, turn on the power chip log in All sound settings.</string>
+    <string name="sf_no_setting">This console has no setting that can fix this.</string>
+    <string name="sf_already_set">The settings that can help with this are already in place. There is nothing else to try here.</string>
+    <string name="sf_hiss_no_fix">The hiss comes from the speaker amplifier. andr36oid already turns it off a few seconds after a sound ends. No setting here makes it quieter.</string>
+    <string name="sf_pick_another">Pick another problem</string>
+    <string name="sf_back_to_check">Back to the sound check</string>
+    <string name="sf_move_on">Move on for now</string>
+    <string name="sf_all_body">Every sound setting andr36oid has. Pick one to read what it does and to try another value. It stays only if you keep it.\n\nY plays the tune. You find these again in Settings › System › Kernel Tweaks.</string>
+    <string name="sf_not_on_console">Not on this console</string>
+    <string name="sf_default_mark">%1$s (default)</string>
+    <string name="sf_default_line">Default on this console: %1$s</string>
+    <string name="sf_media_volume">Media volume</string>
+    <string name="sf_hp_det_flip_helps">Try it when the speaker stays silent, or when sound never moves to the headphones.</string>
+    <string name="sf_spk_hp_force_helps">Try it when there is no sound at all, or when headphones never get sound.</string>
+    <string name="sf_spk_amp_helps">Try it when headphones work but the speaker stays silent.</string>
+    <string name="sf_spk_keep_on_helps">Try it when the first sound after a quiet moment is cut off. Turn it off if the speaker hisses all the time.</string>
+    <string name="sf_max_volume_helps">Try it when loud sound crackles or buzzes.</string>
+    <string name="sf_power_chip_log_helps">For a problem report only. It does not change the sound. Turn it off again when you are done.</string>
+    <string name="sf_try_changing">Changing: %1$s to \"%2$s\"...</string>
+    <string name="sf_undoing">Undoing the change...</string>
+    <string name="sf_keep_ask">Play the tune and listen. Keep this change?</string>
+    <string name="sf_keep">Keep it</string>
+    <string name="sf_undo">Undo it</string>
+    <string name="sf_kept_setting">Kept: %1$s is now \"%2$s\".</string>
+    <string name="sf_paused">Kernel Tweaks are paused, so nothing here can change. Switch them back on in Settings › System › Kernel Tweaks.</string>
+    <string name="sf_scroll_hint">L1 and R1 scroll the text</string>
+</resources>

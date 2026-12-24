@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.andr36oid.credits">
+    package="org.andr36oid.credits"
+    android:versionCode="32"
+    android:versionName="11">
 
     <!-- Lucid from the Music folder plays during the credits; granted at the first start
          by etc/default-permissions/andr36oid-credits.xml -->

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Wykrywanie słuchawek</string>
+    <string name="sf_hp_det_normal">Normalnie</string>
+    <string name="sf_hp_det_flipped">Odwrócone</string>
+    <string name="sf_hp_det_flip_what">Odczytuje przełącznik gniazda słuchawkowego na odwrót.</string>
+    <string name="sf_spk_hp_force">Głośnik + słuchawki zawsze włączone</string>
+    <string name="sf_spk_hp_force_what">Odtwarza dźwięk jednocześnie przez głośnik i słuchawki.</string>
+    <string name="sf_spk_amp">Wzmacniacz głośnika</string>
+    <string name="sf_spk_amp_auto">Zgodnie z plikami konsoli</string>
+    <string name="sf_spk_amp_builtin">Wbudowany</string>
+    <string name="sf_spk_amp_external">Zewnętrzny</string>
+    <string name="sf_spk_amp_what">Który wzmacniacz napędza głośnik: ten w układzie dźwiękowym czy osobny na płytce.</string>
+    <string name="sf_max_volume">Maksymalna głośność</string>
+    <string name="sf_max_volume_what">Obniża najwyższy poziom głośności. Górna część suwaka głośności staje się nowym limitem.</string>
+    <string name="sf_max_volume_full">Pełna głośność</string>
+    <string name="sf_max_volume_90" formatted="false">90% pełnej głośności</string>
+    <string name="sf_max_volume_80" formatted="false">80% pełnej głośności</string>
+    <string name="sf_max_volume_70" formatted="false">70% pełnej głośności</string>
+    <string name="sf_max_volume_60" formatted="false">60% pełnej głośności</string>
+    <string name="sf_max_volume_50" formatted="false">50% pełnej głośności</string>
+    <string name="sf_max_volume_40" formatted="false">40% pełnej głośności</string>
+    <string name="sf_max_volume_30" formatted="false">30% pełnej głośności</string>
+    <string name="sf_max_volume_20" formatted="false">20% pełnej głośności</string>
+    <string name="sf_max_volume_10" formatted="false">10% pełnej głośności</string>
+    <string name="sf_power_chip_log">Log układu zasilania</string>
+    <string name="sf_power_chip_log_what">Pozwala układowi zasilania (RK817) zapisywać, co robią jego części: ładowarka, miernik baterii i dźwięk.</string>
+    <string name="sf_on">Włączone</string>
+    <string name="sf_off">Wyłączone</string>
+    <string name="sf_spk_keep_on">Wzmacniacz głośnika zawsze włączony</string>
+    <string name="sf_spk_keep_on_what">Zostawia wzmacniacz włączony między dźwiękami, zamiast wyłączać go po kilku sekundach ciszy.</string>
+    <string name="sf_main_body">Tu gra krótka melodia, żeby sprawdzić dźwięk. Nic nie zagra, dopóki jej nie włączysz.\n\nJeśli coś brzmi źle, wybierz \"Coś jest nie tak\". andr36oid spróbuje wtedy z tobą poprawek, jednej po drugiej.</string>
+    <string name="sf_sounds_good">Brzmi dobrze</string>
+    <string name="sf_something_wrong">Coś jest nie tak</string>
+    <string name="sf_all_settings">Wszystkie ustawienia dźwięku</string>
+    <string name="sf_symptoms_title">Co jest nie tak?</string>
+    <string name="sf_symptoms_body">Wybierz, co słyszysz. andr36oid zmieni jedno ustawienie, zagra melodię jeszcze raz i zapyta, czy jest lepiej. Nic nie zostaje zmienione, jeśli nie powiesz tak.</string>
+    <string name="sf_sym_no_speaker">Brak dźwięku z głośnika</string>
+    <string name="sf_sym_no_headphones">Brak dźwięku w słuchawkach</string>
+    <string name="sf_sym_speaker_with_headphones">Głośnik gra mimo podłączonych słuchawek</string>
+    <string name="sf_sym_no_sound">Brak jakiegokolwiek dźwięku</string>
+    <string name="sf_sym_cut_off">Początek dźwięku jest ucięty</string>
+    <string name="sf_sym_crackle">Trzaski lub buczenie przy głośnym dźwięku</string>
+    <string name="sf_sym_hiss">Głośnik szumi</string>
+    <string name="sf_listen_speaker">Odłącz słuchawki i posłuchaj głośnika.</string>
+    <string name="sf_listen_headphones">Podłącz słuchawki i posłuchaj ich.</string>
+    <string name="sf_listen_both">Posłuchaj z podłączonymi słuchawkami. Potem je wyjmij: głośnik musi znowu zagrać.</string>
+    <string name="sf_listen_any">Posłuchaj głośnika, a jeśli masz, także słuchawek.</string>
+    <string name="sf_listen_cut_off">Melodia zatrzymuje się, czeka kilka sekund i zaczyna od nowa. Posłuchaj jej pierwszych nut.</string>
+    <string name="sf_listen_crackle">Podgłośnij do końca przyciskami głośności i posłuchaj.</string>
+    <string name="sf_listen_hiss">Melodia jest wyłączona. Posłuchaj głośnika przez kilka sekund.</string>
+    <string name="sf_try_changed">Zmieniono: %1$s to teraz \"%2$s\".</string>
+    <string name="sf_try_ask">Jest lepiej?</string>
+    <string name="sf_try_count">Poprawka %1$d z %2$d</string>
+    <string name="sf_applying">Zmieniam ustawienie...</string>
+    <string name="sf_better">Lepiej - zostaw</string>
+    <string name="sf_not_better_next">Nie lepiej - spróbuj następnej</string>
+    <string name="sf_not_better_last">Nie lepiej - cofnij</string>
+    <string name="sf_play_after_pause">Zagraj po przerwie</string>
+    <string name="sf_stop">Zatrzymaj melodię</string>
+    <string name="sf_quiet">Kilka sekund ciszy...</string>
+    <string name="sf_kept">Zostawiono: %1$s to teraz \"%2$s\". Coś jeszcze jest nie tak?</string>
+    <string name="sf_undone">Cofnięto. Ustawienie jest takie jak wcześniej.</string>
+    <string name="sf_not_taken">Konsola nie przyjęła tego ustawienia.</string>
+    <string name="sf_tried_all">Żadna poprawka nie pomogła, więc wszystko wróciło do poprzedniego stanu. Może to usterka samej konsoli.\n\nDo zgłoszenia problemu włącz log układu zasilania we Wszystkich ustawieniach dźwięku.</string>
+    <string name="sf_no_setting">Ta konsola nie ma ustawienia, które może to naprawić.</string>
+    <string name="sf_already_set">Ustawienia, które mogą pomóc, są już włączone. Nie ma tu nic więcej do wypróbowania.</string>
+    <string name="sf_hiss_no_fix">Szum pochodzi ze wzmacniacza głośnika. andr36oid już wyłącza go kilka sekund po końcu dźwięku. Żadne ustawienie tutaj go nie ściszy.</string>
+    <string name="sf_pick_another">Wybierz inny problem</string>
+    <string name="sf_back_to_check">Wróć do testu dźwięku</string>
+    <string name="sf_move_on">Na razie dalej</string>
+    <string name="sf_all_body">Wszystkie ustawienia dźwięku w andr36oid. Wybierz jedno, żeby przeczytać, co robi, i wypróbować inną wartość. Zostaje tylko, jeśli ją zostawisz.\n\nY gra melodię. Znajdziesz je też w Ustawienia › System › Dostosowania jądra.</string>
+    <string name="sf_not_on_console">Brak na tej konsoli</string>
+    <string name="sf_default_mark">%1$s (domyślnie)</string>
+    <string name="sf_default_line">Domyślnie na tej konsoli: %1$s</string>
+    <string name="sf_media_volume">Głośność multimediów</string>
+    <string name="sf_hp_det_flip_helps">Spróbuj, gdy głośnik milczy albo dźwięk nigdy nie przechodzi na słuchawki.</string>
+    <string name="sf_spk_hp_force_helps">Spróbuj, gdy nie ma żadnego dźwięku albo słuchawki nigdy nie grają.</string>
+    <string name="sf_spk_amp_helps">Spróbuj, gdy słuchawki działają, a głośnik milczy.</string>
+    <string name="sf_spk_keep_on_helps">Spróbuj, gdy pierwszy dźwięk po ciszy jest ucięty. Wyłącz, jeśli głośnik ciągle szumi.</string>
+    <string name="sf_max_volume_helps">Spróbuj, gdy głośny dźwięk trzeszczy lub buczy.</string>
+    <string name="sf_power_chip_log_helps">Tylko do zgłoszenia problemu. Nie zmienia dźwięku. Po wszystkim wyłącz z powrotem.</string>
+    <string name="sf_try_changing">Zmieniam: %1$s na \"%2$s\"...</string>
+    <string name="sf_undoing">Cofam zmianę...</string>
+    <string name="sf_keep_ask">Zagraj melodię i posłuchaj. Zostawić tę zmianę?</string>
+    <string name="sf_keep">Zostaw</string>
+    <string name="sf_undo">Cofnij</string>
+    <string name="sf_kept_setting">Zostawiono: %1$s to teraz \"%2$s\".</string>
+    <string name="sf_paused">Dostosowania jądra są wstrzymane, więc nic tu się nie zmieni. Włącz je ponownie w Ustawienia › System › Dostosowania jądra.</string>
+    <string name="sf_scroll_hint">L1 i R1 przewijają tekst</string>
+</resources>

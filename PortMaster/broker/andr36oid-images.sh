@@ -22,17 +22,19 @@ publish_pairs() {
   fi
 }
 
+# Splits in the shell itself: "read" from a here-document is a temporary file and one system
+# call for every letter, and a scan looks at a hundred records of 600 letters.
 field() {
-  local line key
-  key=$2
-  while IFS= read -r line; do
+  local line key="$2" IFS='
+'
+  case $- in *f*) set -- "$1" 1 ;; *) set -- "$1" ""; set -f ;; esac
+  for line in $1; do
     case "$line" in "$key="*)
       if [ -n "${KSH_VERSION:-}" ]; then print -r -- "${line#*=}"
       else printf '%s\n' "${line#*=}"; fi ;;
     esac
-  done <<EOF_FIELDS
-$1
-EOF_FIELDS
+  done
+  [ -n "$2" ] || set +f
 }
 valid_id() { [ "${#1}" = 64 ] && case "$1" in *[!0-9a-f]*) false;; *) true;; esac; }
 valid_job() { [ "${#1}" = 16 ] && case "$1" in *[!0-9a-f]*) false;; *) true;; esac; }
@@ -62,11 +64,21 @@ process_start() {
   echo "${20}"
 }
 OPERATION_LOCKED=0
-acquire_operation() {
+LOCKS_TAKEN=0 # 1: somebody else had them at the last try
+try_operation_locks() {
+  LOCKS_TAKEN=1
   exec 7>"${A36_STORAGE_LOCK:-/data/misc/andr36oid-storage.lock}"
   flock -n 7 7>&7 || { exec 7>&-; return 1; }
   exec 9>"$CONTROL/operation.lock"
   flock -n 9 9>&9 || { exec 7>&- 9>&-; return 1; }
+  LOCKS_TAKEN=0
+}
+acquire_operation() {
+  # Distinguish contention from a failed safety or recovery check.
+  if ! try_operation_locks; then
+    [ "$1" = prestage ] && [ "${2:-}" = unstage ] && return 2
+    return 1
+  fi
   # A crashed USB exporter can retain open backing files after its lock dies.
   # Require its recovery path to clear ownership before using the same storage.
   local usb=${A36_USB_STATE:-/data/misc/andr36oid-usb-drive} lun
@@ -88,7 +100,7 @@ acquire_operation() {
   esac
   case "$1" in run)
     if command -v prestage_blocked >/dev/null && prestage_blocked launch; then exec 7>&- 9>&-; OPERATION_LOCKED=0; return 1; fi ;;
-    scan|recover|prestage) : ;;
+    scan|recover|prestage|mounts) : ;;
     *)
       if [ -f "$STATE/prestage.ready" ] || [ -s "$STATE/session.mounts" ]; then
         prestage_unmount_locked || { exec 7>&- 9>&-; OPERATION_LOCKED=0; return 1; }
@@ -106,16 +118,55 @@ operation_free() {
   sh -c 'exec 7>"$1"; flock -n 7 7>&7 || exit 1; exec 9>"$2"; flock -n 9 9>&9 || exit 1' sh \
     "${A36_STORAGE_LOCK:-/data/misc/andr36oid-storage.lock}" "$CONTROL/operation.lock"
 }
-acquire_run() {
-  local waited=0
-  until operation_free; do
+# Everything a player asks for waits the same way: right after a start, a return or a switch
+# the advance preparation holds the locks for 20 s, and choosing another system in that time
+# was refused at once (BigNug 2026-12-22).
+acquire_run() { acquire_waiting run; }
+acquire_waiting() {
+  local waited=0 nameless=0 rc=1
+  while :; do
+    if operation_free; then
+      acquire_operation "$@" && rc=0 || rc=$?
+      # With the locks in hand a check refused it, and will again. Else somebody was quicker,
+      # maybe only for a moment: wait on.
+      if [ "$rc" = 0 ] || [ "$LOCKS_TAKEN" = 0 ]; then break; fi
+      rc=1
+    fi
+    [ -s "$CONTROL/waiting" ] || echo "$$" > "$CONTROL/waiting"
     waited=$((waited + 1))
-    [ "$waited" -lt 20 ] || return 1
+    # A catalog scan or the advance preparation ends on its own, but a scan can take 15 s: a
+    # start shortly after a return waited 5 s and was refused (R36XX 2026-12-21). Wait for
+    # those up to a minute; anything else (an installation, a USB export) still refuses.
+    if [ "$waited" -ge 20 ]; then
+      case "$(prop operation)" in
+        scan|prestage|mounts) ;;
+        # The moment between two owners, or the launcher's list sync, which gives no name: a
+        # start that had waited for a scan was refused just as the scan ended (2026-12-22).
+        '') nameless=$((nameless + 1)); [ "$nameless" -lt 20 ] || break ;;
+        *) break ;;
+      esac
+      [ "$waited" -lt 240 ] || break
+    fi
     sleep 0.25
   done
-  acquire_operation run
+  rm -f "$CONTROL/waiting"
+  return "$rc"
 }
-release_operation() { publish operation ""; exec 9>&- 7>&-; OPERATION_LOCKED=0; }
+# A scan stops for whoever waits above: the player pressed something, and the list from before
+# is still there. The note goes with the first look, so one left behind costs one scan at most.
+SCANNING=0; SCAN_LEFT=0
+scan_wanted_away() {
+  local pid=
+  [ "$SCANNING" = 1 ] && [ -s "$CONTROL/waiting" ] || return 1
+  IFS= read -r pid < "$CONTROL/waiting" || :
+  rm -f "$CONTROL/waiting"
+  [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null || return 1
+  SCAN_LEFT=1
+  if command -v log >/dev/null; then log 'scan: stops for a start or a choice'; fi
+  return 0
+}
+# What a scan knows about the partition holds as long as it has the locks.
+release_operation() { SCANNING=0; PREPARED_KNOWN=0; publish operation ""; exec 9>&- 7>&-; OPERATION_LOCKED=0; }
 operation_done() {
   local seq
   seq=$(prop done_seq)
@@ -125,22 +176,55 @@ operation_done() {
 
 # Exactly the SaveBackup/EASYROMS identity rule, accepting ro mounts for launch.
 # Canonical host paths only: no sdcardfs aliases and no duplicate volume entries.
+# A system may also live in a folder of its own (subsystem/davos/DavOS.img). Each
+# such folder is one more row of its card, named by the last mount option. These
+# rows come last, so equal file names keep meaning the one in subsystem/darkosen.
+image_row() {
+  local dir uuid dev opts folder
+  dir=$1; uuid=$2; dev=$3; opts=$4
+  [ "$5" = 0 ] || printf '%s\t%s\t%s\t%s\n' "$dir" "$uuid" "$dev" "$opts"
+  for folder in "$dir"/subsystem/*/; do
+    folder=${folder%/}
+    [ -d "$folder" ] && [ ! -L "$folder" ] || continue
+    case "${folder##*/}" in [dD][aA][rR][kK][oO][sS][eE][nN]|*[[:cntrl:],]*) continue ;; esac
+    set -- "$folder"/*.img
+    [ -f "$1" ] || continue
+    folders="$folders$dir	$uuid	$dev	$opts,a36dir=${folder##*/}
+"
+  done
+}
+# The cards' lines only: the shell reads a file letter by letter, half a second for the whole
+# table and far more with hotfixes in it.
+card_mounts() { grep ' /mnt/media_rw/' /proc/mounts; }
 image_cards() {
-  local dev dir fs opts rest internal=0
-  if command -v direct_image_cards >/dev/null; then direct_image_cards; fi
+  local dev dir fs opts rest base internal=0 folders=
+  if command -v direct_image_cards >/dev/null; then
+    while IFS="$(printf '\t')" read -r dir rest dev opts; do
+      [ -z "$dir" ] || image_row "$dir" "$rest" "$dev" "$opts" 1
+    done <<EOF_DIRECT
+$(direct_image_cards)
+EOF_DIRECT
+  fi
   # A no-games install uses internal storage even before its first image/folder
   # exists. Keep external games-card preference on ordinary installations.
   if [ "$(getprop sys.andr36oid.easyroms.ready)" = 1 ] &&
      [ -z "$(getprop sys.andr36oid.easyroms.id)" ] && [ -d /data/media/0 ]; then
-    printf '/data/media/0\tinternal\t/data\trw\n'; internal=1
+    image_row /data/media/0 internal /data rw 1; internal=1
   fi
   while read -r dev dir fs opts rest; do
     case "$dir" in /mnt/media_rw/*) ;; *) continue;; esac
-    [ -d "$dir/subsystem/darkosen" ] || continue
-    printf '%s\t%s\t%s\t%s\n' "$dir" "${dir##*/}" "$dev" "$opts"
-  done < /proc/mounts
-  [ "$internal" = 1 ] || [ ! -d /data/media/0/subsystem/darkosen ] || printf '/data/media/0\tinternal\t/data\trw\n'
+    [ -d "$dir/subsystem" ] || continue
+    base=1; [ -d "$dir/subsystem/darkosen" ] || base=0
+    image_row "$dir" "${dir##*/}" "$dev" "$opts" "$base"
+  done <<EOF_MOUNTED
+$(card_mounts)
+EOF_MOUNTED
+  if [ "$internal" = 0 ] && [ -d /data/media/0/subsystem ]; then
+    base=1; [ -d /data/media/0/subsystem/darkosen ] || base=0
+    image_row /data/media/0 internal /data rw "$base"
+  fi
   [ ! -d /data/subsystem/darkosen ] || printf '/data\tinternal-legacy\t/data\trw\n'
+  printf '%s' "$folders"
 }
 # The games card itself, also before its subsystem folder exists: a fresh card has
 # none, and the first download creates it there (only the release report uses this).
@@ -152,7 +236,9 @@ easyroms_card() {
     case "$dir" in /mnt/media_rw/*) ;; *) continue;; esac
     [ "$dev" = "/dev/block/vold/$id" ] || continue
     printf '%s\t%s\t%s\t%s\n' "$dir" "${dir##*/}" "$dev" "$opts"; return 0
-  done < /proc/mounts
+  done <<EOF_MOUNTED
+$(card_mounts)
+EOF_MOUNTED
 }
 # Prepare only the two subsystem-owned directories, never recursively change
 # the media root or user files. The app uses the emulated-storage alias;
@@ -172,7 +258,9 @@ prepare_internal_image_dir() {
 set_card() {
   CARD=$1; CARD_UUID=$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]'); CARD_DEV=$3
   CARD_RW=0; case ",$4," in *,rw,*) CARD_RW=1;; esac
-  IMAGE_DIR="$CARD/subsystem/darkosen"
+  IMAGE_FOLDER=darkosen
+  case "$4" in *,a36dir=*) IMAGE_FOLDER=${4##*,a36dir=} ;; esac
+  IMAGE_DIR="$CARD/subsystem/$IMAGE_FOLDER"
 }
 games_card() {
   local dir uuid dev opts found=1
@@ -465,6 +553,9 @@ publish_setup_state() {
   publish ready "$ready"
   publish format "${EFFECTIVE_FORMAT:-}"
 }
+write_overlay_bytes() {
+  du -sk "$STATE/images" "$STATE/upper" 2>/dev/null | awk '{sum+=$1} END {print sum*1024}' > "$STATE/overlay-bytes"; chmod 0644 "$STATE/overlay-bytes"
+}
 write_catalog() {
   local dir uuid dev opts names name info id record family gen original optimized ready containers=0
   mkdir -p "$STATE"; chmod 0755 "$STATE"
@@ -492,8 +583,12 @@ write_catalog() {
     names=$("$SUPPORT" list "$IMAGE_DIR") || continue
     while IFS= read -r name; do
       [ -n "$name" ] || continue
+      if scan_wanted_away; then rm -f "$STATE/images.tsv.tmp" ${CONTAINER_CATALOG_TMP:+"$CONTAINER_CATALOG_TMP"}; return 1; fi
+      id=$(selection_id "$CARD_UUID" "$name")
+      # The same file name in a second folder: resolving always finds the first.
+      if [ "$IMAGE_FOLDER" != darkosen ] && grep -q "^$id	" "$STATE/images.tsv.tmp"; then continue; fi
       info=$(candidate_probe "$IMAGE_DIR/$name") || continue
-      id=$(selection_id "$CARD_UUID" "$name"); family=$id; gen=$(field "$info" generation)
+      family=$id; gen=$(field "$info" generation)
       original=$(field "$info" size); optimized=0
       if [ "$(field "$info" format)" = erofs ]; then
         record=$(completion_record "$IMAGE_DIR/$name") || continue
@@ -519,7 +614,8 @@ EOF_NAMES
   done <<EOF_CARDS
 $(image_cards)
 EOF_CARDS
-  du -sk "$STATE/images" "$STATE/upper" 2>/dev/null | awk '{sum+=$1} END {print sum*1024}' > "$STATE/overlay-bytes"; chmod 0644 "$STATE/overlay-bytes"
+  # Seconds on a card with settings: a scan does it when nobody waits for the locks any more.
+  [ "$SCANNING" = 1 ] || write_overlay_bytes
   chmod 0644 "$STATE/images.tsv.tmp"; mv "$STATE/images.tsv.tmp" "$STATE/images.tsv"
   [ "$containers" != 1 ] || container_catalog_finish || return 1
   write_release_report
@@ -553,7 +649,8 @@ write_release_report() (
       internal-legacy) continue ;;
     esac
     set_card "$dir" "$uuid" "$dev" "$opts"
-    [ "$CARD_RW" = 1 ] || continue
+    # Downloads always go to subsystem/darkosen, never beside another system.
+    [ "$CARD_RW" = 1 ] && [ "$IMAGE_FOLDER" = darkosen ] || continue
     if [ -d "$IMAGE_DIR" ]; then
       [ "$(readlink -f "$IMAGE_DIR")" = "$IMAGE_DIR" ] || continue
       info=$("$SUPPORT" space "$IMAGE_DIR" 2>/dev/null) || continue
@@ -624,7 +721,8 @@ scan_managed_images() {
     release_operation
     return 0
   fi
-  if command -v prepared_probe >/dev/null; then prepared_probe verify || :; fi
+  SCANNING=1; SCAN_LEFT=0
+  if command -v prepared_probe >/dev/null && prepared_probe verify; then PREPARED_KNOWN=1; fi
   write_catalog || { release_operation; return 1; }
   local available=0
   resolve_selected_image && available=1
@@ -636,11 +734,12 @@ scan_managed_images() {
     timeout -k 1 2 "${DIRECT_HELPER:-/system/bin/andr36oid-direct}" catalog-cache save >/dev/null 2>&1 || :
   fi
   release_operation
+  write_overlay_bytes
 }
 
 # --- read-only lower and per-family writable state ----------------------------
 LOWER="$STATE/lower"; UPPER=; WORK=; LOOPDEV=""; MOUNTED=0
-mounted_at() { awk -v p="$1" '$2==p {found=1} END {exit !found}' /proc/mounts; }
+mounted_at() { awk -v p="$1" '{gsub(/\\040/," ",$2)} $2==p {found=1} END {exit !found}' /proc/mounts; }
 capture_legacy_evidence() {
   [ -d "$STATE/upper" ] && [ ! -e "$CONTROL/legacy-source-evidence" ] || return 0
   # Only the old broker's successful mount message establishes this evidence.
@@ -1037,9 +1136,10 @@ reconcile_journal() {
   # Card identity and canonical directory must agree before touching its files.
   src=$(field "$data" source); final=$(field "$data" final)
   while IFS="$(printf '\t')" read -r dir uuid dev opts; do
-    [ "$uuid" = "$(field "$data" card_uuid)" ] || continue
-    [ "${src%/*}" = "$dir/subsystem/darkosen" ] || continue
-    set_card "$dir" "$uuid" "$dev" "$opts"; found=1; break
+    # The journal keeps the card's name in lower case, as set_card makes it.
+    set_card "$dir" "$uuid" "$dev" "$opts"
+    [ "$CARD_UUID" = "$(field "$data" card_uuid)" ] && [ "${src%/*}" = "$IMAGE_DIR" ] || continue
+    found=1; break
   done <<EOF_CARDS
 $(image_cards)
 EOF_CARDS
@@ -1050,7 +1150,7 @@ EOF_CARDS
     return 0
   fi
   [ "$CARD_UUID" = "$(field "$data" card_uuid)" ] || return 0
-  [ "${src%/*}" = "$CARD/subsystem/darkosen" ] || return 0
+  [ "${src%/*}" = "$IMAGE_DIR" ] || return 0
   [ "$final" = "${src%.img}.erofs.img" ] || return 0
   # The final image may already be committed while source-loop cleanup is still
   # pending. Recover resources before marking such a journal permanently done.
@@ -1199,7 +1299,7 @@ optimize_worker() {
   local estimate identity
   local estimate_rc=0
   OPT_CAPTURE="$OPT_DIR/estimate"
-  opt_child "$SUPPORT" estimate "$OPT_SRC" "$IMAGE_DIR" || estimate_rc=$?
+  opt_child "$SUPPORT" estimate "$OPT_SRC" "$OPT_IMAGE_DIR" || estimate_rc=$?
   OPT_CAPTURE=
   estimate=$(cat "$OPT_DIR/estimate")
   opt_note "estimate: apparent_bytes=$(field "$estimate" apparent_bytes) allocated_bytes=$(field "$estimate" allocated_bytes) output_bound=$(field "$estimate" output_bound) required=$(field "$estimate" required)"
@@ -1311,6 +1411,7 @@ unp_inner_img() {
 # keeps the old darkosen.img name, so earlier unpacks behave exactly as before.
 unp_output_name() {
   case "$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')" in
+    *davos*) echo davos.img ;;
     *darkosen*|*darkosre*) echo darkosen.img ;;
     *mustardos*) echo mustardos.img ;;
     debian*) echo debian.img ;;
@@ -1393,7 +1494,7 @@ unpack_worker() {
   UNP_EXDIR=; UNP_DOWNLOAD=; UNP_PID=; WAKE=; UNP_TOTAL=
   trap 'unp_cleanup $?' EXIT
   trap 'UNP_ERROR=interrupted; exit 1' INT TERM HUP
-  if ! acquire_operation unpack; then
+  if ! acquire_waiting unpack; then
     publish opt_reject_error busy; publish opt_reject_job "$UNP_JOB"; operation_done busy; exit 1
   fi
   UNP_LOCKED=1
@@ -1403,7 +1504,7 @@ unpack_worker() {
   publish opt_job "$UNP_JOB"; publish opt_bytes 0; publish opt_elapsed 0
   unp_state preparing
 
-  case "$primary" in */subsystem/darkosen/*) ;; *) unp_fail invalid_archive ;; esac
+  case "$primary" in */subsystem/*/*) ;; *) unp_fail invalid_archive ;; esac
   case "$(printf '%s' "${primary##*/}" | tr '[:upper:]' '[:lower:]')" in
     *.7z.[0-9][0-9][0-9]|*.7z|*.zip|*.img.xz) ;;
     *) unp_fail invalid_archive ;;
@@ -1522,20 +1623,25 @@ prestage_blocked() {
   case "$(getprop sys.andr36oid.subsystem.prestage_block)" in ""|0) ;; *) return 0;; esac
   [ -n "$(getprop sys.powerctl)" ]
 }
-phase_clock() {
+# The time in PHASE_NOW and not as output: a $(...) copies this whole shell, about 50 ms on a console.
+phase_now() {
   local now idle seconds fraction
+  PHASE_NOW=
   IFS=' ' read -r now idle < /proc/uptime || return 1
   seconds=${now%.*}; fraction=${now#*.}
   # proc uptime has centiseconds. Avoid an awk process at every phase edge.
-  if [ "$seconds" = 0 ]; then fraction=${fraction#0}; now=$((fraction*10))
-  else now="${seconds}${fraction}0"; fi
-  if [ -n "${KSH_VERSION:-}" ]; then print -r -- "$now"
-  else printf '%s\n' "$now"; fi
+  if [ "$seconds" = 0 ]; then fraction=${fraction#0}; PHASE_NOW=$((fraction*10))
+  else PHASE_NOW="${seconds}${fraction}0"; fi
+}
+phase_clock() {
+  phase_now || return 1
+  if [ -n "${KSH_VERSION:-}" ]; then print -r -- "$PHASE_NOW"
+  else printf '%s\n' "$PHASE_NOW"; fi
 }
 phase() {
   local name=$1 before after rc; shift
   command -v attempt_phase_begin >/dev/null && attempt_phase_begin "$name"
-  before=$(phase_clock); "$@"; rc=$?; after=$(phase_clock)
+  phase_now; before=$PHASE_NOW; "$@"; rc=$?; phase_now; after=$PHASE_NOW
   command -v attempt_phase_end >/dev/null && attempt_phase_end "$name" "$rc"
   log "phase: $name  $((after-before))ms rc=$rc start_ms=$before end_ms=$after"
   return "$rc"
@@ -1579,7 +1685,10 @@ prestage_valid() {
     prepare_writable_state || return 1
     IMAGE_ID="$FAMILY:$GENERATION"
   fi
-  ROMS_SOURCE=$(awk 'NR==1 {print $1}' "$STATE/roms-map")
+  if [ -f "$STATE/roms-plan.json" ]; then
+    "$DIRECT_HELPER" mounts verify "$ROOT" "$STATE" || return 1
+  elif [ -e "$CONTROL/mounts-v1.json" ]; then return 1; fi
+  ROMS_SOURCE=$(awk -F '\t' 'NR==1 {print $1}' "$STATE/roms-map")
   old=$(cat "$STATE/prestage.ready")
   key=$(prestage_signature resolved) || return 1
   [ "$old" = "$key" ] || return 1
@@ -1596,6 +1705,9 @@ prestage_valid() {
     read -r loop dev ino offset extra < "$STATE/session.loop" || return 1
     [ -z "$extra" ] && "$SUPPORT" loop-owned "$loop" "$dev" "$ino" "$offset" || return 1
     LOOPDEV=$loop
+  fi
+  if [ -z "$IMAGE" ] && [ -f "$ROOT/roms.tar" ]; then
+    container_reuse_runtime || return 1
   fi
   BOUND=$(cat "$STATE/session.mounts"); MOUNTED=1
   return 0
@@ -1631,14 +1743,12 @@ prestage_unmount_locked() {
       "$GUEST" --cleanup-guest-loops "$ROOT" "$STATE/session.guest-loops" || return 1
     fi
   fi
-  if [ -f "$STATE/session.mounts" ]; then
-    BOUND=$(cat "$STATE/session.mounts")
-    while IFS= read -r b; do
-      [ -n "$b" ] || continue
-      if mounted_at "$b"; then umount "$b" 2>/dev/null || { log "prestage: busy mount $b; eviction refused"; rc=1; break; }; fi
-      forget_mount "$b" || { rc=1; break; }
-    done < "$STATE/session.mounts"
-  fi
+  # One pass over the journal: no mount-table scan, shell forks and /data
+  # journal rewrite for every retained mount (about 0.13 s each, 5 s for a
+  # dArkOSen stage on the Ultra, holding vold's card mount after a return).
+  # A crash leaves detached paths behind, which the next pass skips. Busy
+  # mounts are refused, never lazily detached behind vold.
+  release_recorded_session_mounts strict || return 1
   [ "$rc" = 0 ] || return 1
   release_session_loop || return 1
   rm -f "$STATE/session.mounts" "$STATE/session.restore-complete" "$CONTROL/mounted-image" "$STATE/prestage.boot"
@@ -1672,6 +1782,7 @@ stage_mounts() {
   fi
   printf '%s\n' "$(boot_id)" > "$STATE/prestage.boot" || return 1
   : > "$STATE/session.mounts" || return 1
+  rm -f "$STATE/roms-plan.json" "$STATE/roms-map" || return 1
   rm -f "$STATE/session.restore-complete"
   [ "${STAGE_ONLY:-0}" != 1 ] || setprop sys.andr36oid.subsystem.prestaged 1 || return 1
   WARM_STAGE=0
@@ -1690,32 +1801,97 @@ stage_mounts() {
   phase input-tags prime_udev
   STAGE_COMPLETE=1; WARM_STAGE=0
 }
+# A boot scan may own both locks until init stops services. After the
+# shutdown drain, acknowledge only an empty, never-started session.
+# Never touch the scan's operation, release a mount or discard a journal.
+shutdown_scan_empty() {
+  local resident session_state usb=${A36_USB_STATE:-/data/misc/andr36oid-usb-drive} file backing
+  case "${cmd:-}" in shutdown|shutdown-drained) ;; *) return 1 ;; esac
+  [ "${FORCE_SHUTDOWN:-0}" = 1 ] && [ "$(prop prestage_block)" = shutdown ] || return 1
+  case "$(getprop sys.powerctl)" in
+    reboot,userspace*) return 1 ;;
+    shutdown|shutdown,*|reboot|reboot,*) ;;
+    *) return 1 ;;
+  esac
+  [ "$(prop operation)" = scan ] &&
+    [ "$(getprop init.svc.andr36oid-subsystem-scan)" = running ] || return 1
+  session_state=$(prop session) && [ -z "$session_state" ] || return 1
+  resident=$(prop prestaged) || return 1
+  case "$resident" in ""|0) ;; *) return 1 ;; esac
+  for file in "$STATE/session.lock" "$STATE/session.mounts" "$STATE/session.loop" \
+      "$STATE/session.guest-loops" "$STATE/prestage.boot" "$STATE/prestage.ready" \
+      "$CONTROL/release-lifecycle/intent" "$usb/owned" "$usb/storage" "$usb/virtual"; do
+    [ ! -e "$file" ] || return 1
+  done
+  for file in /config/usb_gadget/*/functions/mass_storage.*/lun.*/file; do
+    [ -s "$file" ] || continue
+    backing=$(cat "$file") && [ -z "$backing" ] || return 1
+  done
+  awk -v r="$ROOT" -v l="$LOWER" '
+    $2 == r || $2 == l || index($2,r "/")==1 || index($2,l "/")==1 { exit 1 }
+    END { if (!NR) exit 1 }
+  ' /proc/mounts || return 1
+  [ "$(prop operation)" = scan ] && publish prestaged 0
+}
+
 prestage_command() {
-  [ "$1" != unstage ] || background_before_unstage || return 1
-  # vold resets each public volume separately. The return lock may already
-  # have passed to a catalog scan by the second call. Refusing an empty
-  # eviction then strands Android's old mounts across the framework reset.
-  if [ "$1" = unstage ] && [ "$(prop session)" = ended ] &&
-     [ ! -s "$STATE/session.mounts" ] &&
-     [ ! -s "$STATE/session.loop" ] && [ ! -f "$STATE/prestage.ready" ] &&
-     ! mounted_at "$ROOT" && ! mounted_at "$LOWER"; then
-    local owner
-    owner=$(prop operation) || return 1
-    case "$owner" in
-      # The returning broker holds the operation lock until framework
-      # readiness. Waiting on it here recreates the vold dependency cycle.
-      run) publish prestaged 0; return 0 ;;
-      scan|recover|"")
-        # Recovery may still own the flock after removing session.lock.
-        # Never bypass a recovery with a session left to reconcile.
-        if [ "$(prop prestage_block)" = vold ] && [ "$(prop prestaged)" = 0 ] &&
-           { [ "$owner" != recover ] || [ ! -e "$STATE/session.lock" ]; }; then
-          return 0
-        fi ;;
-    esac
+  # A full shutdown already drained imports and supervisors under the same
+  # launch block. Ordinary ejects still have to cancel imports.
+  [ "$1" != unstage ] || [ "${FORCE_SHUTDOWN:-0}" = 1 ] || background_before_unstage || return 1
+  local retries=0 owner session_state resident deadline=0 now
+  if [ "$1" = unstage ] && [ "$(prop prestage_block)" = vold ]; then
+    retries=16
   fi
-  [ "$1" != prestage ] || { prestage_enabled && ! prestage_blocked; } || return 0
-  acquire_operation prestage || return 1
+  # Recovery can finish and hand both locks straight to a scan or list
+  # sync while vold is waiting. Recheck the empty stage on every attempt.
+  # Never wait on the returning broker once it has released storage.
+  while :; do
+    if [ "$1" = unstage ] &&
+       [ ! -s "$STATE/session.mounts" ] && [ ! -s "$STATE/session.loop" ] &&
+       [ ! -f "$STATE/prestage.ready" ] && ! mounted_at "$ROOT" && ! mounted_at "$LOWER"; then
+      owner=$(prop operation) || return 1
+      session_state=$(prop session) || return 1
+      case "$owner" in
+        run)
+          if [ "$session_state" = ended ]; then publish prestaged 0; return 0; fi ;;
+        scan|recover|"")
+          # A native port may never have started a subsystem session.
+          # Recovery must drop its journal before we can pass it.
+          resident=$(prop prestaged) || return 1
+          # Like vold, default an unset flag to zero before the first session.
+          if [ "$(prop prestage_block)" = vold ] &&
+             { [ "$resident" = 0 ] || { [ -z "$resident$session_state" ] && [ "$owner" != recover ]; }; } &&
+             { [ -z "$session_state" ] || [ "$session_state" = ended ]; } &&
+             { [ ! -e "$STATE/session.lock" ] ||
+               { [ "$owner" != recover ] && [ "$session_state" = ended ]; }; }; then
+            return 0
+          fi ;;
+      esac
+    fi
+    [ "$1" != prestage ] || { prestage_enabled && ! prestage_blocked; } || return 0
+    acquire_operation prestage "$1" && break
+    [ "$?" = 2 ] || return 1
+    if [ "$1" = unstage ] && [ "${FORCE_SHUTDOWN:-0}" = 1 ]; then
+      shutdown_scan_empty && return 0
+      # The scan clears operation just before closing both locks. If it
+      # finished during the checks, try the normal locked path once more.
+      # An empty owner alone never authorizes release.
+      if owner=$(prop operation) && [ -z "$owner" ]; then
+        acquire_operation prestage "$1" && break
+        [ "$?" = 2 ] || return 1
+      fi
+    fi
+    # Include the repeated probes in the wait budget. A scan may itself
+    # need vold to mount EASYROMS. Leave time for the actual unmounts.
+    now=$(clock_seconds) || return 1
+    [ "$deadline" -ne 0 ] || deadline=$((now + 5))
+    if [ "$retries" -eq 0 ] || [ "$now" -ge "$deadline" ]; then
+      log "unstage: storage or operation lock busy, operation=$(prop operation)"
+      return 1
+    fi
+    retries=$((retries - 1))
+    sleep 0.25
+  done
   if [ -d "$STATE/session.lock" ]; then release_operation; return 1; fi
   SESSION_OWNED=1; DID_HANDOFF=0; STAGE_COMPLETE=0; PARKED_STAGE=0; STAGE_ONLY=1
   if [ "$1" = unstage ]; then

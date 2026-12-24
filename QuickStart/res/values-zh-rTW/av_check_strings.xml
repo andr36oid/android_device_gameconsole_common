@@ -28,4 +28,7 @@
     <string name="av_sound_ready">準備好就可以播放。</string>
     <string name="av_sound_play">播放測試音樂</string>
     <string name="av_sound_play_again">再播一次</string>
+    <string name="av_chip_xyswap">X、Y 軸對調</string>
+    <string name="av_xy_off">關</string>
+    <string name="av_xy_both">兩支</string>
 </resources>

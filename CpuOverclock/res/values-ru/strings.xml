@@ -124,4 +124,8 @@
     <string name="perf_cat_limits">Ограничение скорости</string>
     <string name="perf_status">Сейчас запущено: CPU до %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">Сейчас запущено: CPU до %1$s</string>
+    <string name="keep_question">Применять эту частоту при каждом запуске или только до перезапуска консоли? При каждом запуске: если запуск не завершится, разгон снова выключится.</string>
+    <string name="keep_every_boot">Каждый запуск</string>
+    <string name="keep_until_restart">До перезапуска</string>
+    <string name="keep_dropped">Разгон, сохранённый для каждого запуска, выключен: консоль перезапустилась вскоре после запуска с ним.</string>
 </resources>

@@ -39,6 +39,14 @@ final class Tweaks {
         Category summary(int text) {summary=text;return this;}
     }
 
+    static final String XY_SWAP = "stick_xyswap";
+    private static final String XY_NODE = "/sys/devices/platform/odroidgo3-joypad/" + XY_SWAP;
+
+    static int xyMask(String value) {
+        return value.length() == 1 && value.charAt(0) >= '0' && value.charAt(0) <= '3'
+                ? value.charAt(0) - '0' : 0;
+    }
+
     static final int[] AXIS_NAMES = {
         R.string.kt_axis_x, R.string.kt_axis_y, R.string.kt_axis_rx, R.string.kt_axis_ry,
     };
@@ -166,6 +174,14 @@ final class Tweaks {
                 .values("on", "off")
                 .labels(R.string.kt_on, R.string.kt_off)
                 .atBoot()
+                .level(Tweak.SAFE))
+            // Read by bootanimation (BootAnimation.cpp, playAnimation)
+            .add(Tweak.choice("boot_anim_half", R.string.kt_boot_anim_half,
+                    R.string.kt_boot_anim_half_what, R.string.kt_boot_anim_half_why,
+                    "androidboot.andr36oid_boot_anim_half=1")
+                .values("off", "on")
+                .labels(R.string.kt_off, R.string.kt_on)
+                .atBoot()
                 .level(Tweak.SAFE)));
 
         list.add(new Category(R.string.kt_cat_power, null, null, 0, 0)
@@ -181,6 +197,15 @@ final class Tweaks {
                     "/sys/module/rk817_charger/parameters/input_nearest_step")
                 .values("N", "Y")
                 .labels(R.string.kt_off, R.string.kt_on)
+                .level(Tweak.RISKY))
+            // BatteryService reads it each time the battery shows 0 % (issue_tracker #40)
+            .add(Tweak.choice("battery_stay_on", R.string.kt_battery_stay_on,
+                    R.string.kt_battery_stay_on_what, R.string.kt_battery_stay_on_why,
+                    "persist.andr36oid.battery.stay_on")
+                .values("false", "true")
+                .labels(R.string.kt_off, R.string.kt_on)
+                .systemSetting()
+                .confirm(R.string.kt_battery_stay_on_confirm, "true")
                 .level(Tweak.RISKY)));
 
         list.add(new Category(R.string.kt_cat_memory, null, null, 0, 0)
@@ -199,8 +224,8 @@ final class Tweaks {
             .add(Tweak.choice("zram_algorithm", R.string.kt_zram_algorithm,
                     R.string.kt_zram_algorithm_what, R.string.kt_zram_algorithm_why,
                     "/sys/block/zram0/comp_algorithm")
-                .values("lz4", "lzo", "deflate")
-                .labels(R.string.kt_zram_lz4, R.string.kt_zram_lzo, R.string.kt_zram_deflate)
+                .values("lz4", "lzo", "zstd")
+                .labels(R.string.kt_zram_lz4, R.string.kt_zram_lzo, R.string.kt_zram_zstd)
                 .level(Tweak.SAFE))
             .add(Tweak.choice("cache_pressure", R.string.kt_cache_pressure,
                     R.string.kt_cache_pressure_what, R.string.kt_cache_pressure_why,
@@ -228,6 +253,13 @@ final class Tweaks {
             .add(Tweak.axes("stick_invert", R.string.kt_stick_invert,
                     R.string.kt_stick_invert_what, R.string.kt_stick_invert_why,
                     "/sys/devices/platform/odroidgo3-joypad/stick_invert")
+                .level(Tweak.LAST_RESORT))
+            .add(Tweak.choice(XY_SWAP, R.string.kt_stick_xyswap,
+                    R.string.kt_stick_xyswap_what, R.string.kt_stick_xyswap_why, XY_NODE)
+                .whenPresent(XY_NODE)
+                .values("0", "1", "2", "3")
+                .labels(R.string.kt_stick_normal, R.string.kt_stick_sens_left_title,
+                        R.string.kt_stick_sens_right_title, R.string.kt_stick_xyswap_both)
                 .level(Tweak.LAST_RESORT))
             .add(Tweak.choice("stick_swap", R.string.kt_stick_swap,
                     R.string.kt_stick_swap_what, R.string.kt_stick_swap_why,
@@ -260,7 +292,7 @@ final class Tweaks {
                 .values("N", "Y")
                 .labels(R.string.kt_hp_det_normal, R.string.kt_hp_det_flipped)
                 .level(Tweak.LAST_RESORT))
-            .add(onOff("spk_hp_force", R.string.kt_spk_hp_force,
+            .add(onOffBool("spk_hp_force", R.string.kt_spk_hp_force,
                     R.string.kt_spk_hp_force_what, R.string.kt_spk_hp_force_why,
                     "/sys/module/snd_soc_rk817/parameters/force_spk_hp")
                 .level(Tweak.LAST_RESORT))
@@ -270,6 +302,10 @@ final class Tweaks {
                 .values("-1", "0", "1")
                 .labels(R.string.kt_spk_amp_auto, R.string.kt_spk_amp_builtin, R.string.kt_spk_amp_external)
                 .level(Tweak.LAST_RESORT))
+            .add(onOffBool("spk_keep_on", R.string.kt_spk_keep_on,
+                    R.string.kt_spk_keep_on_what, R.string.kt_spk_keep_on_why,
+                    "/sys/module/snd_soc_rk817/parameters/spk_keep_on")
+                .level(Tweak.SAFE))
             .add(Tweak.choice("max_volume", R.string.kt_max_volume,
                     R.string.kt_max_volume_what, R.string.kt_max_volume_why,
                     "sys.andr36oid.max_volume")
@@ -306,6 +342,13 @@ final class Tweaks {
                 .unit(R.string.kt_unit_mb)
                 .atBoot()
                 .level(Tweak.RISKY))
+            .add(Tweak.choice("kmalloc_small", R.string.kt_kmalloc_small,
+                    R.string.kt_kmalloc_small_what, R.string.kt_kmalloc_small_why,
+                    "andr36oid.kmalloc_min=128")
+                .values("on", "off")
+                .labels(R.string.kt_on, R.string.kt_off)
+                .atBoot()
+                .level(Tweak.SAFE))
             .add(Tweak.choice("cpu_idle", R.string.kt_cpu_idle,
                     R.string.kt_cpu_idle_what, R.string.kt_cpu_idle_why, "cpuidle.off=1")
                 .values("on", "off")
@@ -432,24 +475,37 @@ final class Tweaks {
         list.add(new Category(R.string.kt_cat_experimental,null,null,0,0)
             .summary(R.string.kt_experimental_summary)
             .add(Tweak.toggle("wireless_display", R.string.kt_wireless_display,
-                    R.string.kt_wireless_display_summary, "sys.andr36oid.ktb.wireless_display")
+                    R.string.kt_wireless_display_summary, R.string.kt_wireless_display_why, "sys.andr36oid.ktb.wireless_display")
                 .kernel510Only().atBoot().level(Tweak.LAST_RESORT))
-            .add(onOff("tether_phone_mac", R.string.kt_tether_phone_mac,
+            .add(onOffBool("tether_phone_mac", R.string.kt_tether_phone_mac,
                     R.string.kt_tether_phone_mac_what, R.string.kt_tether_phone_mac_why,
                     "/sys/module/rndis_host/parameters/phone_mac")
                 .level(Tweak.LAST_RESORT))
-            .add(Tweak.toggle("exact_fps",R.string.kt_exact_fps,R.string.kt_exact_fps_summary,
+            .add(Tweak.toggle("exact_fps",R.string.kt_exact_fps,R.string.kt_exact_fps_summary, R.string.kt_exact_fps_why,
                     "persist.andr36oid.perf.exact_fps").level(Tweak.SAFE))
-            .add(Tweak.toggle("mem_compaction",R.string.kt_mem_compaction,R.string.kt_mem_compaction_summary,
+            .add(Tweak.toggle("mem_compaction",R.string.kt_mem_compaction,R.string.kt_mem_compaction_summary, R.string.kt_mem_compaction_why,
                     "persist.andr36oid.mem.compaction").kernel510Only().atBoot().level(Tweak.LAST_RESORT))
-            .add(Tweak.toggle("mem_freezer",R.string.kt_mem_freezer,R.string.kt_mem_freezer_summary,
-                    "persist.andr36oid.mem.freezer").kernel510Only().atBoot().level(Tweak.LAST_RESORT)));
+            .add(Tweak.toggle("mem_freezer",R.string.kt_mem_freezer,R.string.kt_mem_freezer_summary, R.string.kt_mem_freezer_why,
+                    "persist.andr36oid.mem.freezer").kernel510Only().atBoot().level(Tweak.LAST_RESORT))
+            .add(Tweak.toggle("media_at_boot",R.string.kt_media_at_boot,R.string.kt_media_at_boot_summary, R.string.kt_media_at_boot_why,
+                    "persist.andr36oid.mem.media_at_boot").atBoot().level(Tweak.SAFE)));
         return list;
     }
 
     private static Tweak onOff(String key, int title, int what, int why, String file) {
         return Tweak.choice(key, title, what, why, file)
             .values("0", BOOL01_ON)
+            .labels(R.string.kt_off, R.string.kt_on);
+    }
+
+    /**
+     * Off/on for a kernel "bool" module parameter. The kernel takes 0/1 but always reads
+     * back N/Y, so a 0/1 choice never matches its readback: the helper reports
+     * "Couldn't set this, still Y" even when the write worked.
+     */
+    private static Tweak onOffBool(String key, int title, int what, int why, String file) {
+        return Tweak.choice(key, title, what, why, file)
+            .values("N", "Y")
             .labels(R.string.kt_off, R.string.kt_on);
     }
 

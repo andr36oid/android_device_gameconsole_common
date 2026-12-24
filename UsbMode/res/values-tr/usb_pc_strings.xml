@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">Bilgisayarın internetini paylaşması bekleniyor</string>
+    <string name="usb_pc_connected">Bağlı - %1$s</string>
+    <string name="usb_pc_title">Bu PC\'den internet</string>
+    <string name="usb_pc_summary">USB üzerinden internete bağlanmak için bir Windows bilgisayar kullanın.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Ağ Bağlantıları > internet bağdaştırıcınız > Özellikler > Paylaşım > paylaşıma izin verin ve yeni bağdaştırıcıyı seçin.</string>
+    <string name="usb_pc_cable">Wi-Fi adaptörleri dahil USB aksesuarlarını çıkarın. Başlat\'ı seçtikten sonra, OTG portunu bir veri kablosuyla PC\'ye bağlayın.</string>
+    <string name="usb_pc_stop">Geri, bağlantının çalışmaya devam etmesini sağlar. Durdurmak için Select + Start\'ı 2 saniye basılı tutun, kabloyu çıkarın ya da bildirimi kullanın.</string>
+    <string name="usb_pc_failed">USB ağ bağdaştırıcısı bağlanamadı. OTG portunu kontrol edip tekrar deneyin.</string>
+</resources>

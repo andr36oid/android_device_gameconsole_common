@@ -37,7 +37,7 @@ import java.util.concurrent.Executors;
 
 /** The hub and conditional wizard share the tutorial's page and Back/Next pattern. */
 public class UsbDriveActivity extends Activity {
-    private static final int HUB = 0, CONNECT = 1, IMAGES = 2, CREATE = 3, PROGRESS = 4, SESSION = 5, CHARGING = 6;
+    private static final int HUB = 0, CONNECT = 1, IMAGES = 2, CREATE = 3, PROGRESS = 4, SESSION = 5, CHARGING = 6, PC = 7, PC_SESSION = 8;
     private static final class Work {
         final Handler handler = new Handler(Looper.getMainLooper());
         final ExecutorService executor = Executors.newFixedThreadPool(2);
@@ -235,7 +235,8 @@ public class UsbDriveActivity extends Activity {
             mWork.request.cancel(); mWork.creation.waiting = false; mCancelling = true;
             UsbDriveControl.stop(); return;
         }
-        if (mPage == CHARGING) open(CONNECT);
+        if (mPage == PC_SESSION) { finish(); return; }
+        if (mPage == PC || mPage == CHARGING) open(CONNECT);
         else if (mPage == CONNECT && mIndex > 0) { mIndex--; mFocus = ""; render(); }
         else if (mPage == CREATE && mCreateIndex > 0) { mCreateIndex--; mFocus = ""; render(); }
         else if (mPage == CREATE) open(IMAGES);
@@ -244,6 +245,10 @@ public class UsbDriveActivity extends Activity {
     }
     private void skipForward() {
         if (!mNext.isEnabled()) return;
+        if (mPage == PC_SESSION) {
+            if (UsbDriveControl.pcActive()) UsbDriveControl.stop();
+            return;
+        }
         if (mPage == CONNECT) {
             if (step() == UsbWizard.REVIEW) { mCompanion = ""; start(); }
             else { mIndex++; mFocus = ""; render(); }
@@ -332,6 +337,22 @@ public class UsbDriveActivity extends Activity {
         });
     }
     private void refresh() {
+        if (UsbDriveControl.pcActive()) {
+            if (mPage != PC_SESSION) open(PC_SESSION);
+            String status = PcNetwork.status(this);
+            if (!status.equals(mLive)) {
+                mLive = status;
+                mBody.setText(status + "\n\n" + getString(R.string.usb_pc_guide)
+                        + "\n\n" + getString(R.string.usb_pc_stop));
+            }
+            return;
+        }
+        if (mPage == PC_SESSION) {
+            open(HUB);
+            if ("error".equals(UsbDriveControl.state())) {
+                details(getString(R.string.usb_pc_title), getString(R.string.usb_pc_failed));
+            }
+        }
         if (mPage == CHARGING) {
             // Once the charger is out, leave this page (so later ticks don't re-enter) and pick
             // the start back up where Start left off.
@@ -463,6 +484,15 @@ public class UsbDriveActivity extends Activity {
             mNext.setVisibility(View.GONE);
             mBack.setText(android.R.string.cancel);
             mNote.setText(R.string.usb_charging_wait);
+        } else if (mPage == PC) {
+            page(R.string.usb_pc_title, getString(R.string.usb_pc_cable));
+            mNext.setVisibility(View.GONE);
+            row("ncm", getString(R.string.usb_pc_ncm), "", true, () -> confirmPc(UsbFunctions.NETWORK));
+            row("rndis", getString(R.string.usb_pc_rndis), "", true, () -> confirmPc(UsbFunctions.RNDIS));
+        } else if (mPage == PC_SESSION) {
+            page(R.string.usb_pc_title, getString(R.string.usb_pc_wait));
+            mLive = "";
+            mNext.setText(R.string.usb_device_stop);
         } else hub();
         // On the preset list the header rides at the top of the list so it scrolls away as the
         // user moves down; elsewhere the explanation stays put in its own region above the choices.
@@ -620,6 +650,27 @@ public class UsbDriveActivity extends Activity {
         if (!mUiError.isEmpty()) status = mUiError;
         if (!status.isEmpty()) mNote.setText(status);
     }
+    private void confirmPc(int protocol) {
+        if (UsbDriveControl.busy() || mWork.request.pending()) return;
+        if (mUsbMode.chargingBlocksDevice()) {
+            details(getString(R.string.usb_pc_title), getString(R.string.charging_refused));
+            return;
+        }
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.usb_pc_title)
+                .setMessage(R.string.usb_pc_guide)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.usb_device_start, (dialog, which) -> {
+                    if (UsbDriveControl.busy() || !mUsbMode.isSupported()) return;
+                    if (mUsbMode.chargingBlocksDevice()) {
+                        android.widget.Toast.makeText(this, R.string.charging_refused,
+                                android.widget.Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    UsbDriveControl.startInternet(this, protocol);
+                    open(PC_SESSION);
+                }).create());
+    }
+
     private void roles() {
         page(R.string.usb_device_preset, getString(R.string.usb_wizard_role_summary));
         mHeaderInList = true;
@@ -636,6 +687,10 @@ public class UsbDriveActivity extends Activity {
         for (int i = 0; i < UsbWizard.ROLES.length; i++) {
             final String role = UsbWizard.ROLES[i];
             if ("music".equals(role)) continue; // MIDI pulled from the release (kernel f_midi fixed-name node leak)
+            if ("wired".equals(role)) {
+                choice("internet", getString(R.string.usb_pc_title), getString(R.string.usb_pc_summary),
+                        false, mUsbMode.isSupported(), R.drawable.ic_usecase_wired, () -> open(PC));
+            }
             if ("custom".equals(role)) divider();
             choice(role, getString(titles[i]), getString(descriptions[i]), role.equals(mPreset), true, icons[i], () -> {
                 chooseRole(role); skipForward();

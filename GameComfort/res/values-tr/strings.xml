@@ -119,4 +119,16 @@
     <!-- Game mode setting: Wi-Fi is switched off while a game is in front -->
     <string name="wifi_off_in_games">Oyunlarda Wi-Fi kapalı</string>
     <string name="wifi_off_in_games_summary">Pil tasarrufu sağlar. Wi-Fi başlatıcıda yeniden açılır ve Remote Control, Cast ya da hotspot kullanımdayken açık kalır.</string>
+    <string name="game_mode_level">Mod</string>
+    <string-array name="game_mode_level_entries"><item>Kapalı</item>
+        <item>Sessiz</item>
+        <item>Dengeli</item>
+        <item>Maks</item></string-array>
+    <string-array name="game_mode_level_summaries"><item>Kapalı - Otomatik mod dahil, oyunlarda hiçbir şey değişmez</item>
+        <item>Sessiz - Oyun modu açıkken bildirim yok</item>
+        <item>Dengeli - Sessiz, ve her oyunda saatler en azından fabrika hızında kalır; seçilen bir overclock daha yükseğe çıkabilir</item>
+        <item>Maks - Dengeli, ve oyunlarda GPU ile bellek en yüksek hızda kalır, seçilen overclock dahil</item></string-array>
+    <string name="first_start_busy">andr36oid uygulamalarını hâlâ hazırlıyor. Birkaç dakika yavaş gelebilir, sonra tam hızda çalışır.</string>
+    <string name="game_not_loaded">%1$s yüklenemiyor. Dosya bozuk veya eksik olabilir ya da bir BIOS dosyası yoktur.</string>
+    <string name="game_not_loaded_arcade">%1$s yüklenemiyor. Arcade oyunları bu emülatör için hazırlanmış seti ister: %2$s.</string>
 </resources>

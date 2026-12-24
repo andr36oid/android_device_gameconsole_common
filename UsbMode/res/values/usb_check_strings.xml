@@ -10,12 +10,15 @@
     <string name="usb_check_plugged_in">Plugged in now</string>
     <string name="usb_check_none">Nothing is plugged in</string>
     <string name="usb_check_none_summary">Plug the device into the OTG port, with an OTG adapter or a hub. This page updates by itself.</string>
+    <string name="usb_check_computer">Connected to a computer</string>
+    <string name="usb_check_computer_summary">The cable to the computer works. This page lists accessories plugged into the console, and there are none.</string>
     <string name="usb_check_port_device">The OTG port is set to connect to a computer (USB mode). Accessories don\'t work until you switch it back.</string>
 
     <!-- What the console found out about one device -->
     <string name="usb_check_works">Works</string>
     <string name="usb_check_wifi_off">Supported. Turn on Wi-Fi to use it.</string>
     <string name="usb_check_not_started">Supported, but its driver did not start. Unplug it and plug it back in.</string>
+    <string name="usb_check_radios_off">Supported, but Wi-Fi and Bluetooth drivers are switched off. In Kernel Tweaks, set Disable radios at boot to Off, then restart.</string>
     <string name="usb_check_no_power">Seen, but it did not start. It may need more power than the port gives. Try a hub with its own power supply.</string>
     <string name="usb_check_cd_mode">In driver-CD mode. The console switches it by itself in a few seconds. If this stays, unplug it and plug it back in.</string>
     <string name="usb_check_cd_unknown">In driver-CD mode, and the console doesn\'t know how to switch it (chip <xliff:g id="chip_id" example="0bda:1a2b">%1$s</xliff:g>).</string>

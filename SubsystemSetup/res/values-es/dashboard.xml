@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="asl_dashboard">Panel de dArkOSen</string>
-  <string name="asl_install">Configurar dArkOSen</string>
-  <string name="asl_missing">Copia el archivo .img extraído de dArkOSen 10152026 a subsystem/darkosen en EASYROMS, el almacenamiento interno o SD2. Las imágenes más recientes podrían funcionar, pero no se han probado. Usa los ajustes avanzados para otra distribución Linux.</string>
+  <string name="asl_dashboard">Panel del sistema de juego</string>
+  <string name="asl_install">Configurar el sistema de juego</string>
+  <string name="asl_missing">Copia el archivo .img extraído del sistema de juego a subsystem/darkosen en EASYROMS, en el almacenamiento interno o en SD2. Las imágenes que no hemos probado podrían no funcionar. Para otra distribución Linux, usa el modo avanzado.</string>
   <string name="asl_setup_body">La imagen está lista para la configuración inicial. Se prepararán las carpetas compartidas y los cambios del sistema. Al terminar volverás aquí y podrás elegir cuándo entrar en Linux.</string>
   <string name="asl_start_setup">Iniciar configuración</string>
-  <string name="asl_images">Elegir imagen de dArkOSen</string>
+  <string name="asl_images">Elegir imagen del sistema de juego</string>
   <string name="asl_change">Cambiar de imagen restablece los cambios del sistema y los ajustes de EmulationStation. Los juegos y partidas guardadas permanecen en el almacenamiento compartido. Conserva los cambios existentes si quieres recuperarlos al volver a esa imagen.</string>
   <string name="asl_keep_overlay">Conservar los cambios de cada imagen</string>
   <string name="asl_storage">Uso de almacenamiento</string>
   <string name="asl_health">Estado y registro del último inicio</string>
   <string name="asl_config">Configuración</string>
-  <string name="asl_optimize">Optimizar dArkOSen</string>
+  <string name="asl_optimize">Optimizar el sistema de juego</string>
   <string name="asl_optimize_body">Crea una copia EROFS comprimida de la imagen seleccionada. Siempre se prefiere la copia verificada. Por defecto se elimina el original tras verificarla; puedes conservarlo. Puede tardar varios minutos. Mantén la consola conectada a la corriente.</string>
   <string name="asl_keep_original">Conservar imagen original</string>
   <string name="asl_launch_icon">Mostrar EmulationStation en la lista de aplicaciones</string>
@@ -33,7 +33,7 @@
   <string name="asl_sync_note">Las carpetas de ROM están disponibles en ambos sistemas. La sincronización combina favoritos e historial e importa descripciones e imágenes que faltan. La sincronización de RetroArch es opcional y excluye los controles.</string>
   <string name="asl_native_help">Los controles nativos requieren el kernel andr36oid compatible con modo invitado. Las imágenes Linux genéricas conservan su interfaz de entrada normal.</string>
   <string name="asl_empty">No hay imágenes disponibles</string>
-  <string name="asl_launch_confirm">Guarda tu trabajo en Android. Linux tomará la pantalla; al salir volverás a Android.</string>
+  <string name="asl_launch_confirm">Guarda tu trabajo en Android antes de continuar. Al salir de Linux volverás a Android.</string>
   <string name="asl_op_progress">%1$s - %2$s escritos - %3$s segundos</string>
   <string name="asl_sync_favorite">Favoritos</string>
   <string name="asl_sync_playcount">Número de partidas</string>

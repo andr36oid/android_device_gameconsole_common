@@ -33,7 +33,7 @@
     <string name="capacity_setting">Capacidade</string>
     <string name="capacity_hint">Vem impressa na bateria. Valores errados fazem a porcentagem sair do lugar.</string>
     <string name="capacity_reset">Voltar para <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">Medidor usa</string>
+    <string name="capacity">A porcentagem é baseada em</string>
     <string name="measure_title">Medir capacidade</string>
     <string name="measure_summary">Descubre quanto a bateria realmente guarda: uma carga completa e depois jogue até o console desligar</string>
     <string name="measure_how">Isso descobre quanta carga a bateria realmente guarda, para a porcentagem ficar mais precisa.\n\n1. Carregue até o console dizer que está cheio.\n2. Desconecte e use o console normalmente até ele desligar sozinho. Suspensão e reinícios são tranquilos, mas não carregue no meio do caminho.\n3. Carregue e ligue de novo. O resultado aparece aqui.\n\nUma notificação mostra quanto falta.</string>
@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Cuidados com a bateria</string>
+    <string name="cx_deep_off_by_check">Desligado - falhou no teste</string>
+    <string name="cx_deep_off_by_check_help">O console desligou o modo de suspensão profunda por conta própria: depois de uma atualização, um teste de suspensão no início não acordou sozinho. Ele fica em suspensão leve até você ligar a suspensão profunda de novo aqui.</string>
 </resources>

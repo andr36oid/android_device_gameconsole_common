@@ -117,9 +117,21 @@ func (c *djConsole) run() {
 	c.s.SeedDaijishou()
 }
 
+// checklibPath finds the library checker: A36_CHECKLIB, the repo copy, or the tooling copy (the
+// tests moved out of the repo on 11-12).
+func checklibPath() string {
+	if p := os.Getenv("A36_CHECKLIB"); p != "" {
+		return p
+	}
+	if _, err := os.Stat(emu + "/tests/checklib.py"); err == nil {
+		return emu + "/tests/checklib.py"
+	}
+	return "/andr36oid/tooling/tests/device/gameconsole/common/emulators/tests/checklib.py"
+}
+
 func (c *djConsole) checklib() error {
 	s := c.s
-	out, err := exec.Command("python3", emu+"/tests/checklib.py", s.djSeed(), s.Base+"/daijishou/schema.sql",
+	out, err := exec.Command("python3", checklibPath(), s.djSeed(), s.Base+"/daijishou/schema.sql",
 		s.djDB(), s.djPrefs(), s.URIGrants, s.easyroms, s.raData()+"/cores", c.apps).CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("checklib: %s", out)

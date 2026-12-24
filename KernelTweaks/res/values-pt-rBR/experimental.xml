@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Para quem quer testar. Desativado por padrão. Conte como foi.</string>
     <string name="kt_exact_fps">Contador exato de quadros</string>
     <string name="kt_exact_fps_summary">A sobreposição de desempenho conta cada quadro exibido pelo jogo, sem estimar.</string>
+    <string name="kt_exact_fps_why">Ative para comparar velocidades ou configurações: pequenas travadas e quadros perdidos também contam. Só importa com a sobreposição de desempenho ligada. Ainda é experimental, então desative se o número parecer errado.</string>
     <string name="kt_mem_compaction">Comprimir memória de apps em segundo plano</string>
     <string name="kt_mem_compaction_summary">Libera memória para o jogo em primeiro plano. Requer o kernel 5.10.</string>
+    <string name="kt_mem_compaction_why">Experimente em um console com 1 GB de memória ou menos se os apps são fechados com frequência ou falta memória para um jogo. Em troca, gasta um pouco de processador ao sair de um app, e voltar a ele pode demorar um pouco mais.</string>
     <string name="kt_mem_freezer">Congelar apps em segundo plano</string>
     <string name="kt_mem_freezer_summary">Apps em segundo plano ficam sem usar o processador até você voltar a eles. Requer o kernel 5.10.</string>
+    <string name="kt_mem_freezer_why">Ative se os apps que você deixou continuarem gastando bateria por trás do jogo. Em troca, esses apps não sincronizam nem terminam nada até você abri-los de novo. Apps que mostram uma notificação enquanto trabalham, como um player de música, continuam rodando.</string>
     <string name="kt_tether_phone_mac">Correção do tethering USB para alguns celulares</string>
     <string name="kt_tether_phone_mac_what">Usa o endereço de rede que o celular escolhe para o console, em vez de um aleatório.</string>
     <string name="kt_tether_phone_mac_why">Para celulares em que o tethering USB conecta, mas nenhuma página carrega. Deixe desativado se o tethering funcionar. Depois de mudar, desconecte o celular e conecte de novo.</string>
     <string name="kt_wireless_display">Tela sem fio</string>
     <string name="kt_wireless_display_summary">Transmite a tela do console pelo Wi-Fi Direct. Usa mais memória e vale depois de reiniciar.</string>
+    <string name="kt_wireless_display_why">Ative para ver o console, sem cabos, em uma TV com espelhamento de tela (Miracast). Em troca, usa mais memória mesmo sem transmitir, e nem toda TV ou adaptador Wi-Fi funciona.</string>
     <string name="kt_wireless_display_unsupported">Este adaptador Wi-Fi não informa suporte a Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Serviços de mídia na inicialização</string>
+    <string name="kt_media_at_boot_summary">Desligado: os serviços que reproduzem vídeos e decodificam mídia só iniciam na primeira vez que algo precisa deles, o que deixa cerca de 10 MB livres a mais. Ligado: iniciam junto com o console, como antes. Tem efeito depois de reiniciar.</string>
+    <string name="kt_media_at_boot_why">Ative se o primeiro vídeo depois de ligar demorar um pouco para começar ou se um app de vídeo tiver problemas para reproduzir. Em troca, sobram cerca de 10 MB a menos de memória livre para os jogos.</string>
 </resources>

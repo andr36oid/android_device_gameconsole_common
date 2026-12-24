@@ -141,6 +141,10 @@
     <string name="kt_input_nearest_step">Input charger: langkah terdekat</string>
     <string name="kt_input_nearest_step_what">Chip daya hanya menerima beberapa batas arus masuk (450, 850 atau 1500 mA dan seterusnya). Biasanya konsol memilih langkah di bawah permintaannya, jadi 800 mA menjadi 450 mA. Saat Aktif, konsol memilih langkah terdekat, jadi 800 mA menjadi 850 mA. Berlaku saat charger berikutnya dicolokkan.</string>
     <string name="kt_input_nearest_step_why">Coba ini jika konsol mengisi daya sangat lambat atau tidak sama sekali dengan charger yang bagus. Nonaktif adalah cara konsol selalu mengisi daya.</string>
+    <string name="kt_battery_stay_on" formatted="false">Tetap menyala di 0%</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Android tidak lagi mematikan konsol saat baterai menunjukkan 0%.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Sebaiknya biarkan nonaktif. Konsol menyala sampai dayanya habis lalu mati begitu saja: yang belum disimpan hilang, game dan simpanan di kartu SD bisa rusak, dan mengosongkan baterai sejauh ini membuatnya aus selamanya. Ini hanya masuk akal jika konsolmu menunjukkan 0% jauh sebelum baterai benar-benar kosong.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Yakin? Di 0% konsol bisa mati kapan saja, tanpa peringatan dan tanpa menyimpan. Itu bisa merusak file di kartu SD, termasuk game dan simpanan, dan membuat baterai cepat aus. Kalau memakainya, sering-seringlah menyimpan dan segera isi daya.</string>
     <string name="kt_sleep_console">Log kernel saat tidur</string>
     <string name="kt_sleep_console_y">Dijeda saat tidur</string>
     <string name="kt_sleep_console_n">Tetap berjalan</string>
@@ -181,6 +185,9 @@
     <string name="kt_boot_boost">Kecepatan penuh saat menyala</string>
     <string name="kt_boot_boost_what">Menjalankan prosesor pada kecepatan tertingginya sampai Android selesai menyala.</string>
     <string name="kt_boot_boost_why">Konsol menyala lebih cepat. Nonaktifkan jika konsol terlalu panas atau restart saat menyala.</string>
+    <string name="kt_boot_anim_half">Animasi booting 30 frame</string>
+    <string name="kt_boot_anim_half_what">Menampilkan separuh frame animasi booting dengan kecepatan yang sama. Ini juga berlaku saat kembali dari sistem gim.</string>
+    <string name="kt_boot_anim_half_why">Konsol menyala sedikit lebih cepat karena prosesor bekerja lebih ringan. Gerakannya terlihat kurang mulus. Animasi yang memang lebih lambat tidak berubah.</string>
     <string name="kt_perf_metrics_off">Nonaktifkan pengumpulan metrik performa</string>
     <string name="kt_perf_metrics_off_what">Mematikan overlay performa dan grafik di menu daya, serta menghentikan pembacaan angka di baliknya (frame rate, CPU, suhu, baterai, memori, dan kartu SD) di latar belakang.</string>
     <string name="kt_perf_metrics_off_why">Menghemat sedikit waktu prosesor yang dipakai untuk pembacaan, berguna untuk memeras frame terakhir di game berat. Tanpa ini tidak ada angka untuk melihat apa yang dilakukan game.</string>
@@ -198,10 +205,10 @@
     <string name="kt_zram_100" formatted="false">100% dari RAM</string>
     <string name="kt_zram_algorithm">Pengemasan memori terkompresi</string>
     <string name="kt_zram_algorithm_what">Cara memori terkompresi mengemas data yang disimpannya.</string>
-    <string name="kt_zram_algorithm_why">LZ4 paling cepat dan pilihan yang biasa. LZO mengemas sedikit lebih rapat. Deflate memuat aplikasi paling banyak, tetapi memakan waktu prosesor di setiap perpindahan aplikasi.</string>
+    <string name="kt_zram_algorithm_why">LZ4 paling cepat dan pilihan yang biasa. LZO mengemas sedikit lebih rapat. Zstd memuat aplikasi paling banyak, tetapi memakan waktu prosesor di setiap perpindahan aplikasi.</string>
     <string name="kt_zram_lz4">LZ4 (tercepat)</string>
     <string name="kt_zram_lzo">LZO (lebih kecil)</string>
-    <string name="kt_zram_deflate">Deflate (paling kecil)</string>
+    <string name="kt_zram_zstd">Zstd (paling kecil)</string>
 
     <string name="kt_cache_pressure">Pembersihan cache file</string>
     <string name="kt_cache_pressure_what">Seberapa cepat kernel melupakan file dan folder yang baru saja dilihat.</string>
@@ -325,6 +332,10 @@
     <string name="kt_cma_size_what">Seberapa banyak memori yang disisihkan saat menyala untuk layar, grafis, dan decoding video (CMA). Sisanya untuk aplikasi.</string>
     <string name="kt_cma_size_why">Lebih sedikit memberi game dan aplikasi lebih banyak ruang, yang membantu di konsol 1 GB dan 512 MB. Terlalu sedikit dan video atau beberapa emulator gagal jalan. Jika itu terjadi, kembalikan ke default.</string>
 
+    <string name="kt_kmalloc_small">Memori kernel ringkas</string>
+    <string name="kt_kmalloc_small_what">Memberi data kecil di dalam kernel 64 byte, bukan 128. Ini membebaskan sekitar 4 MB untuk game dan aplikasi.</string>
+    <string name="kt_kmalloc_small_why">Biarkan aktif, kecuali Wi-Fi, kartu SD, atau perangkat USB mulai bermasalah. Menonaktifkannya menyingkirkan kemungkinan ini, dan memori dipakai seperti sebelumnya.</string>
+
     <string name="kt_cpu_idle">Mematikan inti saat menganggur</string>
     <string name="kt_cpu_idle_what">Membiarkan inti yang menganggur masuk ke mode hemat daya yang lebih dalam. Nonaktif membuatnya tetap di mode paling ringan.</string>
     <string name="kt_cpu_idle_why">Jika konsol membeku secara acak atau saat tidur, menonaktifkan ini menyingkirkan mode menganggur sebagai penyebab. Memakan sedikit baterai.</string>
@@ -425,4 +436,11 @@
     <string name="kt_spk_amp_what">Amplifier mana yang menggerakkan speaker: yang ada di dalam chip suara atau amplifier terpisah di papan.</string>
     <string name="kt_spk_amp_why">Papan klon yang tampak sama bisa berbeda di sini. Jika headphone berfungsi tetapi speaker tetap diam, dan kedua setelan headphone di atas tidak membantu, coba amplifier yang lain. Berlaku mulai suara berikutnya.</string>
     <string name="kt_axis_flipped">Dibalik</string>
+    <string name="kt_stick_xyswap">Tukar X dan Y</string>
+    <string name="kt_stick_xyswap_both">Kedua stik</string>
+    <string name="kt_stick_xyswap_what">Menukar kiri/kanan dan atas/bawah pada stik yang dipilih.</string>
+    <string name="kt_stick_xyswap_why">Gunakan ini jika mendorong stik ke kanan membuat Anda bergerak ke atas atau bawah. Pilih stik fisik meskipun Anda sudah menukar kedua stik. Periksa hasilnya di Tes kontroler.</string>
+    <string name="kt_spk_keep_on">Biarkan penguat speaker tetap menyala</string>
+    <string name="kt_spk_keep_on_what">Membiarkan penguat tetap berjalan di antara suara, alih-alih mematikannya setelah beberapa detik senyap.</string>
+    <string name="kt_spk_keep_on_why">Beberapa penguat bangun begitu lambat sehingga bunyi klik pertama setelah senyap hilang. Dengan opsi ini aktif, bunyi pertama itu terdengar, tetapi desis halus tetap ada selama konsol bangun, dan memakai baterai sedikit lebih banyak. Opsi ini mati saat konsol tidur, jadi bunyi pertama setelah tidur atau restart masih bisa hilang. Headphone berfungsi seperti biasa.</string>
 </resources>

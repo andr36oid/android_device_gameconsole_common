@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subsystem_intro">andr36oid ile birlikte konsolunuzda bir Linux sistemi çalıştırın. dArkOSen, EmulationStation ve PortMaster içerir. Portlarınızı oyun kartına kopyalayın, alt sistemde oynayın ve Android’e dönmek için çıkın.</string>
+    <string name="subsystem_intro">andr36oid ile birlikte konsolunuzda bir Linux sistemi çalıştırın. Oyun sistemleri kendi oyun menüsünü ve PortMaster\'ı getirir. Portlarınızı oyun kartına kopyalayın, alt sistemde oynayın, ardından Android\'e dönmek için çıkın.</string>
     <string name="subsystem_open_os">Rootfs’i başlat</string>
     <string name="subsystem_open_os_summary">İmajın kendi ön yüzünü normalde açıldığı şekilde başlatın</string>
     <string name="subsystem_open_init">Rootfs’i başlat (yerel init)</string>
     <string name="subsystem_open_init_summary">Deneysel: imajın kendi başlangıcını başlatın. Ekranı devralamayabilir.</string>
     <string name="subsystem_home_body">Linux’u normal şekilde başlatmak için rootfs’i başlatın veya EmulationStation ya da dahil edilen PortMaster’ı doğrudan açın. Bu başlatmalar otomatik algılanan imajı kullanır. Tam devretme Linux’a ekranı verir ve Android uygulamalarınızı kapatır. Başlatmadan önce çalışmanızı kaydedin.\n\nOyun kartınızı hazırlamak için kurulum adımlarını, diğer Linux imajları ve canlı açılış konsolu için Gelişmiş modu kullanın. Android Ayarları &gt; Sistem &gt; Alt sistemi varsayılan olarak başlat bölümünde açılışta neyin başlayacağını seçin.</string>
-    <string name="subsystem_ports_note">dArkOSen, PortMaster’ı zaten içerir. Portlarınızı oyun kartına kopyalamanız yeterlidir. Bu sihirbaz bir rootfs imajını kontrol eder, portlarınızı doğrulamaz.</string>
+    <string name="subsystem_ports_note">Oyun sistemleri zaten PortMaster\'ı içerir. Portlarınızı oyun kartına kopyalamanız yeterlidir. Bu sihirbaz bir rootfs imajını kontrol eder, portlarınızı doğrulamaz.</string>
     <string name="subsystem_settings_body">Bir Linux imajı bulunduğunda Android Ayarları &gt; Sistem &gt; Alt sistemi varsayılan olarak başlat bölümünde açılışta neyin başlayacağını seçin. Burada EmulationStation veya PortMaster’ı varsayılan hedef olarak seçin. Bir imaj seçmek veya Linux’un konsolu Android ile paylaşma şeklini değiştirmek için Gelişmiş modu kullanın.</string>
     <string name="subsystem_boot_summary">Başlangıçta Android veya Linux’u ve açılacak Linux uygulamasını seçin</string>
     <string name="subsystem_boot_override">Konsolunuz Linux alt sisteminde başlayacak. Android’i başlatmak için açılış sırasında START düğmesini basılı tutun.</string>
     <string name="subsystem_boot_android_override">Konsolunuz Android’de başlayacak. Linux alt sistemini başlatmak için açılış sırasında START düğmesini basılı tutun.</string>
     <string name="subsystem_target_os">Rootfs’i başlat</string>
     <string name="subsystem_target_init">Yerel init ile açılış (deneysel)</string>
-    <string name="subsystem_init_warning">Yerel init ile açılış deneyseldir. Bir ön yüzü doğrudan başlatmak yerine imajın kendi başlangıcını, donanımındaki üretici yazılımı gibi başlatır. dArkOSen dahil bazı imajlar ekranı devralamayabilir ve ekran siyah kalabilir. Bu durumda yeniden başlatmayı zorlamak için güç düğmesini basılı tutun. Test etmiyorsanız normal başlatmayı kullanın.</string>
+    <string name="subsystem_init_warning">Yerel init ile açılış deneyseldir. Bir ön yüzü doğrudan başlatmak yerine imajın kendi başlangıç betiğini çalıştırır; tıpkı firmware\'in kendi donanımında açılması gibi. Bazı imajlar ekranı devralamayabilir ve ekranı siyah bırakabilir. Bu olursa yeniden başlatmak için güç düğmesini basılı tutun. Bunu test etmiyorsanız normal başlatmayı kullanın.</string>
     <string name="subsystem_cleanup_failed">Linux temizliği başarısız oldu. Kurtarma veya yeniden başlatma gerekiyor; oturum günlüğüne bakın.</string>
     <string name="asl_recover">Linux temizliğini yeniden dene</string>
     <string name="subsystem_step_portmaster">2. PortMaster’ı yükle</string>
     <string name="subsystem_step_portmaster_summary">PortMaster’ı aynı karttaki tools/PortMaster/ konumuna yüklemek için resmi Install.Full.PortMaster.sh dosyasını kullanın. Çevrim dışı çalıştığı için tam yükleyici önerilir.</string>
-    <string name="subsystem_image_picker">Etkin dArkOSen imajı</string>
+    <string name="subsystem_image_picker">Etkin oyun sistemi imajı</string>
     <string name="subsystem_image_automatic">Otomatik</string>
     <string name="subsystem_image_none">Oyun kartındaki subsystem/darkosen/ konumunda .img dosyası yok</string>
     <string name="subsystem_image_missing">Seçilen imaj eksik. Kartını takın veya başka bir imaj seçin.</string>
@@ -31,7 +31,7 @@
     <string name="subsystem_image_fallback">Optimize edilmiş kopya kullanılamıyor veya eski. Orijinal kullanılıyor.</string>
     <string name="subsystem_prefer_erofs">Kullanılabilir olduğunda optimize edilmiş kopyayı kullan</string>
     <string name="subsystem_prefer_erofs_summary">Seçilen orijinal imajı çalıştırmak için kapatın.</string>
-    <string name="subsystem_optimize">dArkOSen imajını optimize et</string>
+    <string name="subsystem_optimize">Oyun sistemi imajını optimize et</string>
     <string name="subsystem_optimize_summary">%1$s için daha hızlı, sıkıştırılmış bir kopya oluşturun. Orijinal kullanılabilir kalır.</string>
     <string name="subsystem_optimize_time">Yaklaşık 10-30 dakika ayırın. Oyun kartını takılı bırakın ve güce bağlayın.</string>
     <string name="subsystem_optimize_preparing">Seçilen imaj ve boş alan kontrol ediliyor</string>
@@ -51,7 +51,7 @@
     <string name="subsystem_optimize_exists">Bu adda bir çıktı zaten var. Seçin veya yeniden adlandırıp tekrar deneyin.</string>
     <string name="subsystem_optimize_failed">Optimizasyon tamamlanamadı. Orijinal imaj hâlâ kullanılabilir.</string>
     <string name="subsystem_optimize_source_changed">Orijinal imaj değişti. Tekrar denemeden önce kontrol edin.</string>
-    <string name="subsystem_optimize_invalid">Bu dosya desteklenen bir dArkOSen imajı değil.</string>
+    <string name="subsystem_optimize_invalid">Bu dosya desteklenen bir oyun sistemi imajı değil.</string>
     <string name="subsystem_optimize_tool_missing">Optimizasyon araçları bu sistem derlemesinde kullanılamıyor.</string>
     <string name="subsystem_optimize_mkfs_failed">Sıkıştırılmış imaj oluşturulamadı. Orijinal hâlâ kullanılabilir.</string>
     <string name="subsystem_optimize_verify_failed">Sıkıştırılmış imaj doğrulamadan geçemedi. Orijinal hâlâ kullanılabilir.</string>
@@ -62,7 +62,7 @@
     <string name="subsystem_optimize_name_too_long">İmaj adı optimize edilmiş kopya için çok uzun. Adı kısaltıp yeniden seçin.</string>
     <string name="subsystem_launch_no_ack">Başlatma hizmeti isteği onaylamadı. Tekrar deneyin.</string>
     <string name="asl_es">EmulationStation</string>
-    <string name="asl_optimize_benefit">Optimizasyon dArkOSen’i küçültür ve daha hızlı başlatır. İmaj sıkıştırılmış EROFS olarak yeniden paketlenir, kartta çok daha az yer kaplar ve oyunlar ile portlar fark edilir biçimde daha hızlı başlar.</string>
+    <string name="asl_optimize_benefit">Optimizasyon oyun sistemini küçültür ve daha hızlı başlatır. İmaj sıkıştırılmış EROFS olarak yeniden paketlenir; kartta çok daha az yer kaplar ve oyunlar ile portlar gözle görülür biçimde daha hızlı başlar.</string>
     <string name="asl_phase_preparing">İmaj hazırlanıyor</string>
     <string name="asl_phase_building">EROFS’a dönüştürülüyor</string>
     <string name="asl_phase_verifying">Dönüştürülen imaj doğrulanıyor</string>
@@ -71,9 +71,7 @@
     <string name="asl_op_written">%1$s yazıldı</string>
     <string name="asl_op_detail">%1$s - %2$s sn</string>
     <string name="asl_perf_note">Önce Android’de performans profilinizi ve hız aşırtmayı ayarlayın. Alt sistem Android’in CPU ve GPU ayarlarını korur ve kendi ayarlarını uygulamaz; oyunlar girişten önce seçtiğiniz ayarlarla çalışır.</string>
-    <string name="asl_daijishou_cores">Daijishou dArkOSen çekirdeklerine izin ver (alternatif oynatıcıyı seç)</string>
-    <string name="asl_daijishou_tools">dArkOSen araçlarını Daijishou’da göster (PortMaster, gölgelendiriciler, tema araçları)</string>
-    <string name="asl_daijishou_disabled">Alt sistem ayarlarında Daijishou dArkOSen çekirdeklerini etkinleştirin, ardından RetroArch (dArkOSen) seçin. Varsayılan oynatıcı Android RetroArch’tır.</string>
+    <string name="asl_daijishou_tools">Oyun sistemi araçlarını Daijishou\'da göster (PortMaster, shader\'lar, tema araçları)</string>
     <string name="ss_brand">andr36oid Linux alt sistemi</string>
     <string name="ss_checking">Kontrol ediliyor</string>
     <string name="ss_not_setup">Ayarlanmadı</string>
@@ -81,7 +79,7 @@
     <string name="ss_play">Oyna</string>
     <string name="ss_play_note">EmulationStation veya RetroArch’ı aç</string>
     <string name="ss_setup">Kurulum</string>
-    <string name="ss_setup_note">dArkOSen’i ilk başlatmaya hazırla</string>
+    <string name="ss_setup_note">Oyun sistemini ilk başlatma için hazırla</string>
     <string name="ss_optimize">İmajı optimize et</string>
     <string name="ss_optimize_note">Daha az yer kullan ve oyunları daha hızlı başlat</string>
     <string name="ss_optimized_note">Seçilen imajın optimize edilmiş bir kopyası var</string>
@@ -92,14 +90,14 @@
     <string name="ss_logs">Günlükler ve durum</string>
     <string name="ss_logs_note">Açılış konsolu, imaj kontrolleri ve kurtarma</string>
     <string name="ss_view_log">Günlüğü görüntüle</string>
-    <string name="ss_progress">dArkOSen başlatılıyor</string>
+    <string name="ss_progress">Oyun sistemi başlatılıyor</string>
     <string name="ss_progress_note">Bu ekrandan ayrılıp ilerlemeyi görmek için geri dönebilirsiniz.</string>
     <string name="ss_phase_waiting">Alt sistem hizmeti bekleniyor</string>
     <string name="ss_phase_scan">İmajlar kontrol ediliyor</string>
     <string name="ss_phase_select">Etkin imaj değiştiriliyor</string>
     <string name="ss_phase_stop">Android’e dönülüyor</string>
     <string name="ss_phase_run">Linux oturumu hazırlanıyor</string>
-    <string name="ss_running">dArkOSen çalışıyor</string>
+    <string name="ss_running">Oyun sistemi çalışıyor</string>
     <string name="ss_loading_timeout">İmaj kontrolü normalden uzun sürüyor. Otomatik olarak yeniden deneniyor; kartınızı kontrol edin veya günlükleri açın.</string>
     <string name="ss_image_summary">%1$s - %2$s</string>
     <string name="ss_image_sizes">Orijinal %1$s - Optimize %2$s</string>
@@ -181,7 +179,7 @@
     <string name="ss_extract_saving_description">Sonlandırılıyor ve arşiv kaldırılıyor.</string>
     <string name="ss_extract_done">Çıkarma tamamlandı</string>
     <string name="ss_extract_done_description">Sürüm imajı hazır. Kullanmak için kuruluma devam edin.</string>
-    <string name="ss_extract_error_archive">Bu dosya geçerli bir dArkOSen sürüm arşivi değil.</string>
+    <string name="ss_extract_error_archive">Bu dosya geçerli bir oyun sistemi sürüm arşivi değil.</string>
     <string name="ss_extract_error_incomplete">Arşiv eksik. Bazı bölünmüş parçalar yok.</string>
     <string name="ss_extract_error_failed">Çıkarma başarısız oldu. Arşiv bozuk olabilir.</string>
     <string name="subsystem_exit_hold">Oyundan çıkmak için Select + Start basılı tutma</string>

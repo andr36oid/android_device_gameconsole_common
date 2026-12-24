@@ -17,6 +17,8 @@ public class ProfileReceiver extends BroadcastReceiver {
         }
         final PerformanceProfiles profiles = new PerformanceProfiles(context);
         ProfileCommandReceiver.clearMemoryHold(context);
+        // GPU and memory speeds the player kept for every boot, with their guard
+        GpuRamOverclock.restoreAtBoot(context);
         profiles.apply();
         profiles.addTileOnce();
         if (profiles.getCpuCap() > 0) {

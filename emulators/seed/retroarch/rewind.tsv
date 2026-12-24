@@ -1,3 +1,21 @@
-# Rewind on hold L2: light systems verified to keep full speed with rewind on, per console.
-# The table starts empty pending console measurements; add one line per verified system.
-# fingerprint/board/panel	system  (tab-separated; the system name is the game file's extension, e.g. nes, snes, gb, gba)
+# Rewind while Select and L2 are held: systems and cores measured to keep full speed with rewind on, per console.
+# Yasaburō turns it on for these games when they start, see GameRewind and GameOverride there.
+# console, system, core (tab-separated)
+#   console: ro.board.platform and the screen, longer side first. Nothing of the build, so a line holds for the next image
+#   system:  Yasaburō's name of it (master is Master System, tg16 is PC Engine)
+#   core:    RetroArch's name of the core, as in its config folder
+# SNES games with a chip of their own (Super FX, SA-1, DSP) never get it, whatever is listed here.
+# Only add what was measured. Measured 2026-12-22 at 1296 MHz with a 20 MB buffer, 5 x 2 s of play:
+# BigNug (R36S Panel 4, 640x480), a state every frame and every 2nd (used)
+rk3326/640x480	nes	FCEUmm
+rk3326/640x480	nes	Nestopia
+rk3326/640x480	gb	Gambatte
+rk3326/640x480	gbc	Gambatte
+rk3326/640x480	snes	Snes9x 2010
+rk3326/640x480	gba	mGBA
+rk3326/640x480	gba	gpSP
+rk3326/640x480	master	Genesis Plus GX
+# R36 Ultra (720x720). Game Boy only with a state every frame, which costs more than what is used
+rk3326/720x720	nes	FCEUmm
+rk3326/720x720	nes	Nestopia
+rk3326/720x720	gb	Gambatte

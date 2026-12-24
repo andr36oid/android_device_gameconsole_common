@@ -141,6 +141,10 @@
     <string name="kt_input_nearest_step">充电器输入：最接近的档位</string>
     <string name="kt_input_nearest_step_what">电源芯片只支持几个输入电流档位（450、850、1500 mA 等）。通常掌机会选比请求值低的那一档，所以 800 mA 会变成 450 mA。开启后，掌机改选最接近的档位，所以 800 mA 会变成 850 mA。下次插入充电器时生效。</string>
     <string name="kt_input_nearest_step_why">如果掌机用好充电器充电很慢甚至不充电，可以试试。关闭就是掌机一直以来的充电方式。</string>
+    <string name="kt_battery_stay_on" formatted="false">电量 0% 时继续运行</string>
+    <string name="kt_battery_stay_on_what" formatted="false">电池显示 0% 时，Android 不再关闭掌机。</string>
+    <string name="kt_battery_stay_on_why" formatted="false">建议保持关闭。掌机会一直运行到没电，然后突然断电：未保存的内容会丢失，SD 卡上的游戏和存档可能损坏，这样过度放电还会永久损耗电池。只有当掌机在电池真正耗尽之前很久就显示 0% 时，才有意义。</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">确定吗？电量为 0% 时，掌机随时可能断电，没有提醒，也不会保存。这可能损坏 SD 卡上的文件，包括游戏和存档，还会损耗电池。如果要使用，请经常保存，并尽快充电。</string>
     <string name="kt_sleep_console">睡眠期间的内核日志</string>
     <string name="kt_sleep_console_y">睡眠时暂停</string>
     <string name="kt_sleep_console_n">继续运行</string>
@@ -181,6 +185,9 @@
     <string name="kt_boot_boost">启动时保持最高频率</string>
     <string name="kt_boot_boost_what">让处理器以最高频率运行，直到 Android 完成启动。</string>
     <string name="kt_boot_boost_why">掌机启动得更快。如果启动时过热或自动重启，请关闭此项。</string>
+    <string name="kt_boot_anim_half">开机动画使用 30 帧</string>
+    <string name="kt_boot_anim_half_what">以相同的速度只显示开机动画一半的帧。从游戏系统返回时同样有效。</string>
+    <string name="kt_boot_anim_half_why">处理器的工作更少，掌机启动会稍快一些。动画看起来不那么流畅。本来就较慢的动画不受影响。</string>
     <string name="kt_perf_metrics_off">关闭性能指标收集</string>
     <string name="kt_perf_metrics_off_what">关闭性能浮层和电源菜单中的图表，并停止在后台读取它们所依据的数值（帧率、CPU、温度、电池、内存和 SD 卡）。</string>
     <string name="kt_perf_metrics_off_why">省下读取数据所占用的一点处理器时间，适合在大型游戏中榨取最后几帧。关闭后就看不到数值，无法了解游戏在做什么。</string>
@@ -198,10 +205,10 @@
     <string name="kt_zram_100" formatted="false">100% 的内存</string>
     <string name="kt_zram_algorithm">压缩内存打包方式</string>
     <string name="kt_zram_algorithm_what">压缩内存如何打包它所保存的内容。</string>
-    <string name="kt_zram_algorithm_why">LZ4 最快，也是通常的选择。LZO 打包得稍紧凑。Deflate 能容纳的应用最多，但每次切换应用都会占用处理器时间。</string>
+    <string name="kt_zram_algorithm_why">LZ4 最快，也是通常的选择。LZO 打包得稍紧凑。Zstd 能容纳的应用最多，但每次切换应用都会占用处理器时间。</string>
     <string name="kt_zram_lz4">LZ4（最快）</string>
     <string name="kt_zram_lzo">LZO（更小）</string>
-    <string name="kt_zram_deflate">Deflate（最小）</string>
+    <string name="kt_zram_zstd">Zstd（最小）</string>
 
     <string name="kt_cache_pressure">文件缓存清理</string>
     <string name="kt_cache_pressure_what">内核忘记最近查看过哪些文件和文件夹的速度。</string>
@@ -220,7 +227,7 @@
     <string name="kt_scheduler_deadline">排序（mq-deadline）</string>
     <string name="kt_scheduler_none">先到先发（none）</string>
     <string name="kt_scheduler_what">内核在发送读写请求到卡之前，是先排序和合并，还是直接按原样发送。</string>
-    <string name="kt_scheduler_why">排序能在大文件复制时保持系统流畅。“先到先发”开销更小，在好卡上可能更快。在便宜或假冒存储卡上，排序通常是更安全的选择。</string>
+    <string name="kt_scheduler_why">“排序”能在大文件复制时保持系统流畅。“先到先发”开销更小，在好卡上可能更快。在便宜或假冒的存储卡上，通常“排序”是更安全的选择。</string>
 
     <string name="kt_sd1_readahead">系统卡：预读</string>
     <string name="kt_sd2_readahead">第二张卡：预读</string>
@@ -289,7 +296,7 @@
     <string name="kt_panic_restart">内核崩溃后重启</string>
     <string name="kt_panic_never">从不，停留在崩溃画面</string>
     <string name="kt_panic_restart_what">内核崩溃后，掌机等待多久才会自己重启。</string>
-    <string name="kt_panic_restart_why">快速重启能让您更快回到游戏，而问题报告里仍然会保留崩溃日志。“从不”会让掌机一直冻结在那里，让您能看出它是崩溃而不是单纯卡死，但您需要长按电源键才能关机。</string>
+    <string name="kt_panic_restart_why">快速重启能让你更快回到游戏，问题报告里仍然会保留崩溃日志。“从不”会让掌机一直冻结在那里，这样你能看出它是崩溃而不是卡死，但需要长按电源键才能关机。</string>
 
     <string name="kt_oops_panic">将驱动错误当作崩溃处理</string>
     <string name="kt_oops_panic_what">驱动遇到严重错误（oops）时，内核通常会跳过它继续运行。开启此项会改为重启掌机。</string>
@@ -324,6 +331,10 @@
     <string name="kt_cma_default">内核默认 (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size_what">启动时为屏幕、图形和视频解码预留多少内存（CMA）。剩下的留给应用。</string>
     <string name="kt_cma_size_why">少一些能给游戏和应用更多空间，对 1 GB 和 512 MB 内存的掌机有帮助。太少的话视频或某些模拟器会无法启动。如果出现这种情况，就改回默认值。</string>
+
+    <string name="kt_kmalloc_small">精简内核内存</string>
+    <string name="kt_kmalloc_small_what">内核中的小块数据每份只占 64 字节，而不是 128 字节，可为游戏和应用腾出约 4 MB 内存。</string>
+    <string name="kt_kmalloc_small_why">除非 Wi-Fi、SD 卡或 USB 设备开始出问题，否则请保持开启。关闭后内存按以前的方式使用，可以排除这个原因。</string>
 
     <string name="kt_cpu_idle">空闲核心断电</string>
     <string name="kt_cpu_idle_what">让空闲的核心进入更深的省电状态。关闭后它们只停留在最浅的状态。</string>
@@ -425,4 +436,11 @@
     <string name="kt_spk_amp_what">让扬声器发声的是哪个功放：声音芯片内置的，还是电路板上单独的。</string>
     <string name="kt_spk_amp_why">外观看起来相同的仿制板卡在这里可能不同。如果耳机有声音而扬声器没声音，并且上面的两个耳机设置都没用，请尝试另一个功放。从下一次开始播放的声音起生效。</string>
     <string name="kt_axis_flipped">已反转</string>
+    <string name="kt_stick_xyswap">交换 X 和 Y</string>
+    <string name="kt_stick_xyswap_both">两个摇杆</string>
+    <string name="kt_stick_xyswap_what">交换所选摇杆的左右与上下方向。</string>
+    <string name="kt_stick_xyswap_why">如果把摇杆往右推时，画面却向上或向下移动，请使用此项。即使你交换过两个摇杆，也请选择实际的那个摇杆。可在“手柄测试”中检查结果。</string>
+    <string name="kt_spk_keep_on">保持扬声器功放开启</string>
+    <string name="kt_spk_keep_on_what">无声数秒后，功放不会自动关闭，而是在声音之间持续运行。</string>
+    <string name="kt_spk_keep_on_why">有些功放唤醒得太慢，无声之后的第一下声音会丢失。开启此项后，第一下声音就能播放，但只要掌机处于唤醒状态，就会持续有轻微的嘶嘶声，并且多耗一点电量。掌机睡眠时它会关闭，因此睡眠或重启之后的第一下声音仍可能丢失。耳机的表现与以前相同。</string>
 </resources>

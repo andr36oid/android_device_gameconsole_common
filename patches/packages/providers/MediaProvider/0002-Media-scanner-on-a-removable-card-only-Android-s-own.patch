@@ -1,0 +1,50 @@
+From 0a17689249259441f1e23e16b5b902ee79e675f3 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Fri, 4 Dec 2026 15:06:19 +0000
+Subject: [PATCH] Media scanner: on a removable card only Android's own media
+ folders are walked
+
+---
+ .../media/scan/ModernMediaScanner.java        | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/src/com/android/providers/media/scan/ModernMediaScanner.java b/src/com/android/providers/media/scan/ModernMediaScanner.java
+index 66b3023..0a09425 100644
+--- a/src/com/android/providers/media/scan/ModernMediaScanner.java
++++ b/src/com/android/providers/media/scan/ModernMediaScanner.java
+@@ -170,6 +170,11 @@ public class ModernMediaScanner implements MediaScanner {
+     private static final Pattern PATTERN_REMOVABLE = Pattern.compile(
+             "(?i)^/storage/(?!emulated(?:/|$)|self(?:/|$))[^/]+/.+$");
+ 
++    // The same, inside one of Android's own media folders: /storage/1234-ABCD/Music/...
++    private static final Pattern PATTERN_REMOVABLE_MEDIA = Pattern.compile(
++            "(?i)^/storage/[^/]+/(?:Music|Podcasts|Ringtones|Alarms|Notifications|Pictures"
++                    + "|Movies|Download|DCIM|Documents|Audiobooks)(?:/.*)?$");
++
+     private static final Pattern PATTERN_YEAR = Pattern.compile("([1-9][0-9][0-9][0-9])");
+ 
+     private static final Pattern PATTERN_ALBUM_ART = Pattern.compile(
+@@ -1446,9 +1451,17 @@ public class ModernMediaScanner implements MediaScanner {
+         // all. Only while cards are read through sdcardfs: with FUSE, folder listings for apps
+         // are built from the rows a walk creates.
+         if (PATTERN_REMOVABLE.matcher(dir.getAbsolutePath()).matches()
+-                && !SystemProperties.getBoolean("persist.sys.fuse", true)
+-                && FileUtils.isDirectoryHidden(dir)) {
+-            return false;
++                && !SystemProperties.getBoolean("persist.sys.fuse", true)) {
++            if (FileUtils.isDirectoryHidden(dir)) {
++                return false;
++            }
++            // A card here is a game card: thousands of game files and box art in folders of
++            // its own. Walking them took a core for a quarter of an hour on the RK3326 and
++            // heated it into throttling, for rows nobody reads. Only Android's own media
++            // folders on the card are walked.
++            if (!PATTERN_REMOVABLE_MEDIA.matcher(dir.getAbsolutePath()).matches()) {
++                return false;
++            }
+         }
+         return true;
+     }
+-- 
+2.43.0
+

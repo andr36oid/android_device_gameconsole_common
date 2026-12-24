@@ -43,6 +43,8 @@ public class UsbModeService extends Service {
         }
     };
 
+    private static final String STOP_PC = "org.andr36oid.usbmode.STOP_PC";
+    private String mPcStatus;
     private UsbMode mUsbMode;
     private boolean mRegistered, mIdleStop;
     private String mLocalInterface = "";
@@ -86,7 +88,10 @@ public class UsbModeService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         mIdleStop = false;
-        if (intent == null) UsbDriveControl.stop();
+        if (intent == null && !UsbDriveControl.pcActive()) UsbDriveControl.stop();
+        if (intent != null && STOP_PC.equals(intent.getAction()) && UsbDriveControl.pcActive()) {
+            UsbDriveControl.stop();
+        }
         startForeground(ID_ON, ongoing());
         if (UsbDriveControl.busy() && !mWakeLock.isHeld()) mWakeLock.acquire();
         if (!mRegistered) {
@@ -107,7 +112,7 @@ public class UsbModeService extends Service {
         mHandler.removeCallbacks(mPoll);
         clearLink();
         // Idle teardown may arrive after the next create-and-use request was submitted.
-        if (!mIdleStop) UsbDriveControl.stop();
+        if (!mIdleStop && !UsbDriveControl.pcActive()) UsbDriveControl.stop();
         if (mWakeLock.isHeld()) mWakeLock.release();
         if (mRegistered) {
             unregisterReceiver(mReceiver);
@@ -122,6 +127,19 @@ public class UsbModeService extends Service {
     }
 
     private void check() {
+        if (UsbDriveControl.pcActive()) {
+            if (mUsbMode.chargingBlocksDevice()) UsbDriveControl.stop();
+            String status = PcNetwork.status(this);
+            if (!status.equals(mPcStatus)) {
+                mPcStatus = status;
+                getSystemService(NotificationManager.class).notify(ID_ON, ongoing());
+            }
+            return;
+        }
+        if (mPcStatus != null) {
+            mPcStatus = null;
+            getSystemService(NotificationManager.class).notify(ID_ON, ongoing());
+        }
         if (UsbDriveControl.working()) return;
         link();
         if (!UsbDriveControl.busy() && mWakeLock.isHeld()) mWakeLock.release();
@@ -158,11 +176,22 @@ public class UsbModeService extends Service {
 
     private PendingIntent openScreen() {
         return PendingIntent.getActivity(this, 0, new Intent(this,
-                UsbDriveControl.busy() && !UsbDriveControl.working() ? ControllerSessionActivity.class : UsbDriveActivity.class)
+                UsbDriveControl.busy() && !UsbDriveControl.working() && !UsbDriveControl.pcActive() ? ControllerSessionActivity.class : UsbDriveActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE);
     }
 
     private Notification ongoing() {
+        if (UsbDriveControl.pcActive()) {
+            PendingIntent stop = PendingIntent.getService(this, 0,
+                    new Intent(this, UsbModeService.class).setAction(STOP_PC), PendingIntent.FLAG_IMMUTABLE);
+            return new Notification.Builder(this, CHANNEL_ON)
+                    .setSmallIcon(R.drawable.ic_usb_device_emulator)
+                    .setContentTitle(getString(R.string.usb_pc_title))
+                    .setContentText(mPcStatus == null ? getString(R.string.usb_pc_wait) : mPcStatus)
+                    .setContentIntent(openScreen())
+                    .addAction(new Notification.Action.Builder(null, getString(R.string.usb_device_stop), stop).build())
+                    .setOnlyAlertOnce(true).setOngoing(true).setShowWhen(false).build();
+        }
         final boolean working = UsbDriveControl.working();
         return new Notification.Builder(this, CHANNEL_ON)
                 .setSmallIcon(R.drawable.ic_usb_device_emulator)

@@ -28,4 +28,7 @@
     <string name="av_sound_hear_yes">Тийм, сонсогдож байна</string>
     <string name="av_sound_hear_no">Юу ч сонсогдохгүй</string>
     <string name="av_sound_left_default">Дууны өгөгдмөл тохиргоог үлдээлээ. Дараа нь «Тохиргоо › Систем › Цөмийн тохиргоо» хэсгээс өөрчилж болно.</string>
+    <string name="av_chip_xyswap">X, Y тэнхлэгийг солих</string>
+    <string name="av_xy_off">Үгүй</string>
+    <string name="av_xy_both">Хоёул</string>
 </resources>

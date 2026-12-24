@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Zum Testen. Standardmäßig aus. Sag uns, was dir auffällt.</string>
     <string name="kt_exact_fps">Exakter Bildzähler</string>
     <string name="kt_exact_fps_summary">Das Leistungs-Overlay zählt jedes angezeigte Bild des Spiels, statt die Bildrate zu schätzen.</string>
+    <string name="kt_exact_fps_why">Schalte ihn ein, um Tempo oder Einstellungen zu vergleichen: Auch kurze Ruckler und ausgelassene Bilder zählen mit. Er wirkt nur, solange das Leistungs-Overlay an ist. Er ist noch experimentell - schalte ihn wieder aus, wenn die Zahl nicht stimmen kann.</string>
     <string name="kt_mem_compaction">Speicher von Hintergrund-Apps komprimieren</string>
     <string name="kt_mem_compaction_summary">Schafft Speicher fürs laufende Spiel. Braucht den 5.10-Kernel.</string>
+    <string name="kt_mem_compaction_why">Probiere es auf einer Konsole mit höchstens 1 GB Speicher, wenn Apps ständig beendet werden oder einem Spiel der Speicher ausgeht. Dafür kostet das Verlassen einer App etwas Rechenzeit, und die Rückkehr kann einen Moment länger dauern.</string>
     <string name="kt_mem_freezer">Hintergrund-Apps einfrieren</string>
     <string name="kt_mem_freezer_summary">Hintergrund-Apps bekommen erst wieder Rechenzeit, wenn du zu ihnen wechselst. Braucht den 5.10-Kernel.</string>
+    <string name="kt_mem_freezer_why">Schalte es ein, wenn verlassene Apps hinter deinem Spiel weiter Akku verbrauchen. Dafür kann eine solche App erst wieder synchronisieren oder etwas fertigstellen, wenn du sie öffnest. Apps, die beim Arbeiten eine Benachrichtigung zeigen, etwa ein Musikplayer, laufen weiter.</string>
     <string name="kt_tether_phone_mac">USB-Tethering für manche Handys reparieren</string>
     <string name="kt_tether_phone_mac_what">Nutzt die Netzwerkadresse, die das Handy für die Konsole auswählt, statt einer zufälligen.</string>
     <string name="kt_tether_phone_mac_why">Für Handys, bei denen USB-Tethering zwar verbindet, aber keine Seite lädt. Lass es aus, wenn Tethering funktioniert. Zieh das Handy nach der Änderung ab und steck es wieder an.</string>
     <string name="kt_wireless_display">Drahtloses Display</string>
     <string name="kt_wireless_display_summary">Überträgt den Konsolenbildschirm per Wi-Fi Direct. Braucht mehr Speicher und wirkt erst nach einem Neustart.</string>
+    <string name="kt_wireless_display_why">Schalte es ein, um die Konsole ohne Kabel auf einem Fernseher mit Bildschirmspiegelung (Miracast) zu sehen. Dafür wird auch ohne Übertragung mehr Speicher belegt, und nicht jeder Fernseher oder WLAN-Adapter funktioniert.</string>
     <string name="kt_wireless_display_unsupported">Dieser WLAN-Adapter meldet keine Unterstützung für Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Medien-Dienste beim Start</string>
+    <string name="kt_media_at_boot_summary">Aus: Die Dienste, die Videos abspielen und Medien dekodieren, starten erst, wenn etwas sie braucht. Dadurch bleiben etwa 10 MB mehr frei. An: Die Dienste starten wie bisher mit der Konsole. Wirkt nach einem Neustart.</string>
+    <string name="kt_media_at_boot_why">Schalte es ein, wenn das erste Video nach einem Start etwas braucht, bis es läuft, oder eine Video-App Probleme hat. Dafür bleiben etwa 10 MB weniger Speicher für deine Spiele frei.</string>
 </resources>

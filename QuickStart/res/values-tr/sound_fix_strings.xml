@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Kulaklık algılama</string>
+    <string name="sf_hp_det_normal">Normal</string>
+    <string name="sf_hp_det_flipped">Çevrildi</string>
+    <string name="sf_hp_det_flip_what">Kulaklık jakının anahtarını ters okur.</string>
+    <string name="sf_spk_hp_force">Hoparlör + kulaklık her zaman açık</string>
+    <string name="sf_spk_hp_force_what">Hoparlörden ve kulaklıktan aynı anda çalar.</string>
+    <string name="sf_spk_amp">Hoparlör amplifikatörü</string>
+    <string name="sf_spk_amp_auto">Konsol dosyalarına göre</string>
+    <string name="sf_spk_amp_builtin">Dahili</string>
+    <string name="sf_spk_amp_external">Harici</string>
+    <string name="sf_spk_amp_what">Hoparlörü hangi amplifikatörün çalıştırdığı: ses çipinin içindeki mi, yoksa kart üzerindeki ayrı bir amplifikatör mü.</string>
+    <string name="sf_max_volume">Maksimum ses düzeyi</string>
+    <string name="sf_max_volume_what">En yüksek ses düzeyini düşürür. Ses seviyesi kaydırıcısının üst ucu yeni sınır olur.</string>
+    <string name="sf_max_volume_full">Tam ses düzeyi</string>
+    <string name="sf_max_volume_90" formatted="false">%90 tam ses düzeyi</string>
+    <string name="sf_max_volume_80" formatted="false">%80 tam ses düzeyi</string>
+    <string name="sf_max_volume_70" formatted="false">%70 tam ses düzeyi</string>
+    <string name="sf_max_volume_60" formatted="false">%60 tam ses düzeyi</string>
+    <string name="sf_max_volume_50" formatted="false">%50 tam ses düzeyi</string>
+    <string name="sf_max_volume_40" formatted="false">%40 tam ses düzeyi</string>
+    <string name="sf_max_volume_30" formatted="false">%30 tam ses düzeyi</string>
+    <string name="sf_max_volume_20" formatted="false">%20 tam ses düzeyi</string>
+    <string name="sf_max_volume_10" formatted="false">%10 tam ses düzeyi</string>
+    <string name="sf_power_chip_log">Güç çipi logu</string>
+    <string name="sf_power_chip_log_what">Güç çipinin (RK817) şarj, pil göstergesi ve ses kısımlarının ne yaptığını kaydetmesine izin verir.</string>
+    <string name="sf_on">Açık</string>
+    <string name="sf_off">Kapalı</string>
+    <string name="sf_spk_keep_on">Hoparlör amplifikatörünü açık tut</string>
+    <string name="sf_spk_keep_on_what">Amplifikatörü birkaç saniyelik sessizlikten sonra kapatmak yerine sesler arasında da çalışır halde bırakır.</string>
+    <string name="sf_main_body">Sesi denetlemek için kısa bir melodi çalınır. Sen başlatana kadar hiçbir şey çalmaz.\n\nBir şey yanlış geliyorsa \"Bir sorun var\" seçeneğini seç. andr36oid seninle birlikte düzeltmeleri tek tek dener.</string>
+    <string name="sf_sounds_good">Ses iyi</string>
+    <string name="sf_something_wrong">Bir sorun var</string>
+    <string name="sf_all_settings">Tüm ses ayarları</string>
+    <string name="sf_symptoms_title">Sorun ne?</string>
+    <string name="sf_symptoms_body">Ne duyduğunu seç. andr36oid bir ayarı değiştirir, melodiyi yeniden çalar ve daha iyi olup olmadığını sorar. Sen evet demedikçe hiçbir şey değişmiş kalmaz.</string>
+    <string name="sf_sym_no_speaker">Hoparlörden ses gelmiyor</string>
+    <string name="sf_sym_no_headphones">Kulaklıktan ses gelmiyor</string>
+    <string name="sf_sym_speaker_with_headphones">Kulaklık takılıyken hoparlör çalıyor</string>
+    <string name="sf_sym_no_sound">Hiç ses yok</string>
+    <string name="sf_sym_cut_off">Sesin başı kesiliyor</string>
+    <string name="sf_sym_crackle">Yüksek seste cızırtı veya uğultu</string>
+    <string name="sf_sym_hiss">Hoparlörden hışırtı geliyor</string>
+    <string name="sf_listen_speaker">Kulaklıkları çıkar ve hoparlörü dinle.</string>
+    <string name="sf_listen_headphones">Kulaklık tak ve dinle.</string>
+    <string name="sf_listen_both">Kulaklık takılıyken dinle. Sonra çıkar: hoparlör yeniden çalmalı.</string>
+    <string name="sf_listen_any">Hoparlörü dinle, kulaklığın varsa onu da.</string>
+    <string name="sf_listen_cut_off">Melodi durur, birkaç saniye bekler ve yeniden başlar. İlk notalarını dinle.</string>
+    <string name="sf_listen_crackle">Ses tuşlarıyla sesi sonuna kadar aç ve dinle.</string>
+    <string name="sf_listen_hiss">Melodi kapalı. Hoparlörü birkaç saniye dinle.</string>
+    <string name="sf_try_changed">Değişti: %1$s artık \"%2$s\".</string>
+    <string name="sf_try_ask">Daha iyi mi?</string>
+    <string name="sf_try_count">Düzeltme %1$d / %2$d</string>
+    <string name="sf_applying">Ayar değiştiriliyor...</string>
+    <string name="sf_better">Daha iyi - kalsın</string>
+    <string name="sf_not_better_next">Değişmedi - sonrakini dene</string>
+    <string name="sf_not_better_last">Değişmedi - geri al</string>
+    <string name="sf_play_after_pause">Kısa bir aradan sonra çal</string>
+    <string name="sf_stop">Melodiyi durdur</string>
+    <string name="sf_quiet">Birkaç saniye sessizlik...</string>
+    <string name="sf_kept">Kaldı: %1$s artık \"%2$s\". Başka sorun var mı?</string>
+    <string name="sf_undone">Geri alındı. Ayar eskisi gibi.</string>
+    <string name="sf_not_taken">Konsol bu ayarı almadı.</string>
+    <string name="sf_tried_all">Hiçbir düzeltme işe yaramadı, bu yüzden her şey eskisi gibi. Sorun konsolun kendisinde olabilir.\n\nSorun raporu için Tüm ses ayarları bölümünde güç çipi logunu aç.</string>
+    <string name="sf_no_setting">Bu konsolda bunu düzeltebilecek bir ayar yok.</string>
+    <string name="sf_already_set">Yardımcı olabilecek ayarlar zaten açık. Burada denenecek başka bir şey yok.</string>
+    <string name="sf_hiss_no_fix">Hışırtı hoparlör amplifikatöründen geliyor. andr36oid onu ses bittikten birkaç saniye sonra zaten kapatıyor. Buradaki hiçbir ayar onu kısmaz.</string>
+    <string name="sf_pick_another">Başka bir sorun seç</string>
+    <string name="sf_back_to_check">Ses testine dön</string>
+    <string name="sf_move_on">Şimdilik devam et</string>
+    <string name="sf_all_body">andr36oid\'in tüm ses ayarları. Ne yaptığını okumak ve başka bir değer denemek için birini seç. Değer yalnızca sen tutarsan kalır.\n\nY melodiyi çalar. Bunları Ayarlar › Sistem › Çekirdek Düzenlemeleri bölümünde de bulursun.</string>
+    <string name="sf_not_on_console">Bu konsolda yok</string>
+    <string name="sf_default_mark">%1$s (varsayılan)</string>
+    <string name="sf_default_line">Bu konsolda varsayılan: %1$s</string>
+    <string name="sf_media_volume">Medya sesi</string>
+    <string name="sf_hp_det_flip_helps">Hoparlör sessiz kalıyorsa veya ses hiç kulaklığa geçmiyorsa dene.</string>
+    <string name="sf_spk_hp_force_helps">Hiç ses yoksa veya kulaklığa hiç ses gelmiyorsa dene.</string>
+    <string name="sf_spk_amp_helps">Kulaklık çalışıyor ama hoparlör sessiz kalıyorsa dene.</string>
+    <string name="sf_spk_keep_on_helps">Sessizlikten sonraki ilk ses kesiliyorsa dene. Hoparlör sürekli hışırdıyorsa kapat.</string>
+    <string name="sf_max_volume_helps">Yüksek ses cızırdıyor veya uğulduyorsa dene.</string>
+    <string name="sf_power_chip_log_helps">Sadece sorun raporu için. Sesi değiştirmez. İşin bitince yeniden kapat.</string>
+    <string name="sf_try_changing">Değiştiriliyor: %1$s, \"%2$s\" yapılıyor...</string>
+    <string name="sf_undoing">Değişiklik geri alınıyor...</string>
+    <string name="sf_keep_ask">Melodiyi çal ve dinle. Bu değişiklik kalsın mı?</string>
+    <string name="sf_keep">Kalsın</string>
+    <string name="sf_undo">Geri al</string>
+    <string name="sf_kept_setting">Kaldı: %1$s artık \"%2$s\".</string>
+    <string name="sf_paused">Çekirdek Düzenlemeleri duraklatıldı, bu yüzden burada hiçbir şey değişemez. Ayarlar › Sistem › Çekirdek Düzenlemeleri bölümünden yeniden aç.</string>
+    <string name="sf_scroll_hint">L1 ve R1 metni kaydırır</string>
+</resources>

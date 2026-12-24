@@ -16,9 +16,23 @@ public class LaunchPortActivity extends Activity {
             startActivity(new Intent(this,SubsystemSetupActivity.class)
                     .putExtra(SubsystemSetupActivity.EXTRA_LAUNCH,spec)
                     .putExtra(SubsystemSetupActivity.EXTRA_PORT_LAUNCH,true)
+                    .putExtra(SubsystemSetupActivity.EXTRA_PORT_SOURCE,portSource(getIntent()))
                     .putExtra(SubsystemSetupActivity.EXTRA_LAUNCH_TOKEN,SubsystemSetupActivity.mintLaunchToken()));
         }
         finish();
+    }
+
+    // Keep only the identity of the selected games root. The broker matches
+    // this against its active mapping, including custom folders.
+    static String portSource(Intent intent) {
+        String raw=intent.getStringExtra("ROM");
+        if(raw==null&&intent.getData()!=null)raw=intent.getData().getPath();
+        if(raw==null)return "";
+        String parent=new File(raw.trim()).getParent();
+        if(parent==null||!parent.endsWith("/ports"))return "";
+        String prefix=parent.startsWith("/storage/")?"/storage/":"/mnt/media_rw/";
+        if(!parent.startsWith(prefix)||parent.length()<=prefix.length()+6)return "";
+        return parent.substring(prefix.length(),parent.length()-6);
     }
 
     /** Same ROM-extra / VIEW URI and basename protocol as SubsystemBridge. */

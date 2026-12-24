@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.gameconsole.joymouse"
+    android:versionCode="31"
     android:sharedUserId="android.uid.system">
 
     <!-- Only the joyMouse daemon (root) may ask for the mode toast. -->

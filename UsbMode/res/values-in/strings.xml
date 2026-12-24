@@ -20,10 +20,10 @@
     <string name="charging_warning">Jangan pernah gunakan ini saat konsol sedang diisi daya dari port lainnya. Cabut charger dulu.</string>
     <string name="charging_refused">Konsol sedang diisi daya. Jangan pernah gunakan ini saat konsol sedang diisi daya dari port lainnya. Cabut charger dulu.</string>
     <string name="charging_toast">JANGAN LAKUKAN INI! Jangan pernah mengisi daya dan memakai klien USB bersamaan.</string>
-    <string name="channel_on">Terhubung ke komputer</string>
-    <string name="channel_alert">Mode USB dinonaktifkan</string>
-    <string name="notification_on_title">Port USB: terhubung ke komputer</string>
-    <string name="notification_alert_title">Mode USB dinonaktifkan</string>
+    <string name="channel_on">Emulator Perangkat USB</string>
+    <string name="channel_alert">Peringatan Emulator Perangkat USB</string>
+    <string name="notification_on_title">Emulator Perangkat USB</string>
+    <string name="notification_alert_title">Emulator Perangkat USB berhenti</string>
     <string name="notification_alert_text">Charger dicolokkan, jadi port OTG kembali ke mode aksesori. Jangan pernah mengisi daya dan memakai klien USB bersamaan.</string>
 
     <string name="usb_mode_functions">Gunakan USB untuk</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Komputer</string>
     <!-- USB drive -->
     <string name="usb_drive_title">Drive USB</string>
-    <string name="usb_drive_intro">Untuk kartu dan eMMC: Komputer Anda melihat penyimpanan yang dipilih sebagai flash drive USB. Android melepaskannya terlebih dahulu, dan aplikasi yang menggunakannya akan ditutup. Kembalikan dengan tombol Hentikan di bawah, atau mulai ulang.</string>
+    <string name="usb_drive_intro">Komputer Anda melihat penyimpanan yang dipilih sebagai drive USB. Android melepaskannya terlebih dahulu, sehingga aplikasi yang memakainya akan ditutup. Tahan Start + Select untuk menghentikan dan mengembalikan penyimpanan ke Android.</string>
     <string name="usb_drive_cable">Kabel USB-A ke USB-C lebih sering berfungsi daripada kabel USB-C ke USB-C.</string>
     <string name="usb_drive_easyroms">EASYROMS (slot SD %1$d)</string>
     <string name="usb_drive_slot">Slot SD %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Saya yakin</string>
     <string name="usb_drive_countdown">Saya yakin (%1$d)</string>
     <string name="usb_drive_sharing">Membagikan: %1$s dengan komputer</string>
-    <string name="usb_drive_eject">Keluarkan dari komputer terlebih dahulu, lalu hentikan di sini.</string>
+    <string name="usb_drive_eject">Keluarkan drive di komputer Anda sebelum menahan Start + Select untuk berhenti.</string>
     <string name="usb_drive_stop">Hentikan dan kembalikan ke Android</string>
     <string name="usb_drive_working">Memberikan penyimpanan ke komputer atau mengembalikannya ke Android</string>
     <string name="usb_drive_failed">Tidak dapat membagikan penyimpanan ini. Mungkin sedang digunakan atau telah dilepas.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Citra disk</string>
-    <string name="usb_drive_image_hint">Bagikan satu file .iso atau .img dari EASYROMS/isos. EASYROMS tetap tersedia di Android.</string>
+    <string name="usb_drive_image_hint">Taruh image ISO atau disk di EASYROMS/isos, atau buat image disk di sini. Pilih apakah komputer Anda melihatnya sebagai CD/DVD atau drive USB.</string>
     <string name="usb_drive_image_empty">Letakkan file .iso atau .img di folder isos pada direktori utama EASYROMS.</string>
     <string name="usb_drive_image_unavailable">EASYROMS harus terpasang di Android untuk membagikan citra disk.</string>
     <string name="usb_drive_image_names">Gunakan nama file sederhana (A-Z, a-z, 0-9, spasi, titik, tanda hubung, dan garis bawah), maksimal 91 karakter. Awali dengan huruf atau angka dan hindari dua titik berurutan.</string>
@@ -141,15 +141,15 @@
     <string name="controller_keyboard_summary">Mengetik dengan keyboard PC lengkap memakai D-pad dan tombol. Stik kiri: penunjuk mouse.</string>
     <string name="controller_about">Gunakan konsol sebagai pengontrol USB untuk komputer.</string>
     <string name="controller_battery">Konsol menggunakan baterainya dalam mode pengontrol. Cabut pengisi daya dari port lain terlebih dahulu.</string>
-    <string name="controller_busy">Hentikan mode drive USB sebelum memulai mode pengontrol.</string>
+    <string name="controller_busy">Hentikan sesi Emulator Perangkat USB yang sedang berjalan terlebih dahulu.</string>
     <string name="controller_active">Mode pengontrol - %1$s</string>
     <string name="controller_exit">Tahan Select + Start selama 2 detik untuk berhenti. Power juga menghentikannya. Fn, atau Select + L1, adalah Guide.</string>
     <string name="controller_connected">Terhubung</string>
     <string name="controller_disconnected">Tidak terhubung - colokkan kabel data USB.</string>
     <string name="controller_preparing">Menyiapkan pengontrol</string>
     <string name="controller_stopped">Pengontrol dihentikan. Kontrol kembali ke Android.</string>
-    <string name="controller_failed">Mode pengontrol gagal. Kembali ke mode USB dan coba lagi.</string>
-    <string name="controller_stop">Hentikan mode pengontrol</string>
+    <string name="controller_failed">Emulator Perangkat USB tidak dapat dimulai. Kembali ke emulator dan coba lagi.</string>
+    <string name="controller_stop">Hentikan Emulator Perangkat USB</string>
     <string name="controller_brightness">Kecerahan layar (tombol volume)</string>
     <string name="keyboard_layout">Label keyboard (sesuaikan dengan tata letak komputer)</string>
     <string name="keyboard_layout_us">Inggris (QWERTY AS)</string>
@@ -168,7 +168,7 @@
     <string name="keyboard_wheel_down">Gulir ↓</string>
     <string name="keyboard_legend">D-pad: pilih · A: tahan tombol · B: Bksp · X: Spasi · Y / Start: Enter\nStik kiri: penunjuk · Stik kanan: gulir · L2 / R2: kiri / kanan · Klik stik: tengah\nSelect + A / B / X: kiri / kanan / tengah · Select + stik: gulir\nKlik tombol di bawah keyboard: alihkan seret · Volume: kecerahan</string>
     <string name="usb_device_title">Perangkat USB</string>
-    <string name="usb_device_about">Pilih fungsi yang terlihat oleh komputer melalui satu kabel USB. MTP dan PTP menggunakan mode perangkat Android di atas.</string>
+    <string name="usb_device_about">Jadikan konsol berfungsi sebagai pengontrol USB, keyboard, drive, dan lainnya untuk komputer.</string>
     <string name="usb_device_preset">Pilihan cepat</string>
     <string name="usb_device_pc">Penyiapan PC</string>
     <string name="usb_device_input">Keyboard &amp; mouse</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Target penyimpanan</string>
     <string name="usb_device_pick_storage">Pilih drive atau citra cakram yang tersedia.</string>
     <string name="usb_device_start">Mulai</string>
-    <string name="usb_device_session">Buka sesi perangkat USB</string>
+    <string name="usb_device_session">Buka Emulator Perangkat USB</string>
     <string name="usb_device_controllers_conflict">Hanya satu jenis pengontrol pada satu waktu.</string>
     <string name="usb_device_endpoint_limit">Kombinasi ini melampaui anggaran endpoint USB atau FIFO.</string>
     <string name="usb_device_empty">Pilih setidaknya satu fungsi USB.</string>
     <string name="usb_device_debugging_off">Aktifkan debugging USB di Opsi pengembang terlebih dahulu.</string>
     <string name="usb_device_policy_unavailable">Validasi fungsi USB tidak tersedia. Coba lagi setelah memulai ulang Setelan.</string>
     <string name="usb_device_boot_hint">Mulai ulang PC dan tekan tombol menu boot (biasanya F12, F11, Esc, atau F8) pada keyboard di sini.</string>
-    <string name="usb_device_failed">Sesi perangkat USB gagal. Hentikan, periksa kabel dan penyimpanan, lalu coba lagi.</string>
+    <string name="usb_device_failed">Emulator Perangkat USB tidak dapat dimulai. Alasannya ditampilkan di bawah.</string>
     <string name="usb_device_preparing">Menyiapkan perangkat USB</string>
     <string name="usb_device_stop">Hentikan</string>
     <string name="usb_device_exit">Tahan Select + Start selama 2 detik untuk berhenti. Power juga menghentikannya saat layar menyala.</string>
@@ -264,15 +264,15 @@
     <string name="usb_device_network_conflict">Pilih satu protokol jaringan: NCM atau RNDIS.</string>
     <string name="usb_webusb_title">Tampilkan tautan di Chrome saat terhubung</string>
     <string name="usb_webusb_summary">Tampilkan situs web andr36oid di komputer dengan notifikasi WebUSB.</string>
-    <string name="usb_virtual_create">Buat drive virtual</string>
+    <string name="usb_virtual_create">Buat image disk</string>
     <string name="usb_virtual_summary">Buat dan format citra di EASYROMS/isos, lalu bagikan sebagai stik USB yang dapat ditulis.</string>
-    <string name="usb_virtual_manage">Citra cakram dan drive virtual</string>
+    <string name="usb_virtual_manage">Image disk</string>
     <string name="usb_virtual_name">Nama (.img akan ditambahkan)</string>
     <string name="usb_virtual_size">Ukuran kustom dalam GB</string>
     <string name="usb_virtual_sizes">1 GB|4 GB|8 GB|16 GB|32 GB|64 GB|Ukuran kustom</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Label volume</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">Tersedia hingga %1$d GB setelah menyisihkan 1 GB. Ukuran memakai 1 GB = 1024 × 1024 × 1024 byte; maksimum 1024 GB.</string>
     <string name="usb_virtual_fat32">FAT32: kompatibilitas terluas dengan TV, stereo mobil, dan konsol; setiap file harus lebih kecil dari 4 GB.</string>
     <string name="usb_virtual_exfat">exFAT: file besar pada sistem Windows, macOS, dan Linux modern.</string>
@@ -280,16 +280,16 @@
     <string name="usb_virtual_ext4">ext4: penyimpanan Linux asli; Windows dan sebagian besar TV tidak dapat membukanya.</string>
     <string name="usb_virtual_allocation">Pada exFAT atau FAT setiap byte harus dialokasikan, sehingga citra besar dapat memerlukan beberapa menit. Biarkan konsol menyala sampai selesai.</string>
     <string name="usb_virtual_bad_name">Mulai dengan huruf atau angka. Gunakan hanya huruf Inggris, angka, spasi, titik, tanda hubung, atau garis bawah, maksimal 87 karakter. Jangan gunakan dua titik berturut-turut atau akhiri dengan spasi atau titik.</string>
-    <string name="usb_virtual_bad_label">Gunakan huruf, angka, spasi, tanda hubung, atau garis bawah. Batas: FAT32 11, exFAT 15, NTFS 32, ext4 16 karakter.</string>
+    <string name="usb_virtual_bad_label">Gunakan huruf, angka, spasi, tanda hubung, atau garis bawah dari alfabet Inggris. FAT32 memerlukan 1-11 karakter dan tidak boleh diawali spasi; exFAT boleh 15, NTFS 32, dan ext4 16 karakter.</string>
     <string name="usb_virtual_bad_size">Pilih angka bulat dari 1 hingga 1024 GB yang menyisakan setidaknya 1 GB di EASYROMS. Ruang kosong mungkin berubah; segarkan dan coba lagi.</string>
     <string name="usb_virtual_fat_limit">EASYROMS diformat sebagai FAT32, yang tidak dapat menampung satu citra berukuran 4 GB atau lebih. Pilih citra yang lebih kecil atau gunakan kartu exFAT.</string>
     <string name="usb_virtual_exists">Nama citra itu sudah ada. Pilih nama lain.</string>
     <string name="usb_virtual_unavailable">Pasang kartu EASYROMS yang dapat ditulis sebelum membuat, memperbaiki, atau menghapus citra.</string>
-    <string name="usb_virtual_working">Mengerjakan drive virtual</string>
-    <string name="usb_virtual_allocate">Mengalokasikan ruang citra</string>
+    <string name="usb_virtual_working">Membuat image disk</string>
+    <string name="usb_virtual_allocate">Mengalokasikan ruang</string>
     <string name="usb_virtual_partition">Menulis tabel partisi</string>
-    <string name="usb_virtual_format">Memformat drive</string>
-    <string name="usb_virtual_flush">Menyimpan citra ke kartu</string>
+    <string name="usb_virtual_format">Memformat</string>
+    <string name="usb_virtual_flush">Menyimpan image disk ke kartu</string>
     <string name="usb_virtual_validate">Memeriksa citra dan ruang kosong</string>
     <string name="usb_virtual_done">Operasi citra selesai</string>
     <string name="usb_virtual_cancelled">Operasi citra dibatalkan</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Cadangkan file penting terlebih dahulu. Perbaikan dapat mengubah citra ini. Citra tidak boleh dibagikan, dibuka, atau dipasang oleh aplikasi lain. Perbaikan NTFS di sini hanya memperbaiki kesalahan umum; Windows chkdsk mungkin masih diperlukan. Membatalkan perbaikan dapat membuat sistem file perlu diperiksa lagi.</string>
     <string name="usb_virtual_delete">Hapus citra</string>
     <string name="usb_virtual_delete_confirm">Hapus citra ini dan semua file di dalamnya secara permanen? Citra tidak boleh dibagikan, dibuka, atau dipasang oleh aplikasi lain.</string>
-    <string name="usb_virtual_layout">Perbaikan mendukung drive virtual dengan satu partisi MBR mulai pada 1 MiB dan sistem file FAT32, exFAT, NTFS, atau ext4.</string>
+    <string name="usb_virtual_layout">Perbaikan mendukung image disk dengan satu partisi MBR yang dimulai pada 1 MiB dan sistem file FAT32, exFAT, NTFS, atau ext4.</string>
     <string name="usb_virtual_changed">Citra berubah. Segarkan daftar sebelum mencoba lagi.</string>
     <string name="usb_virtual_recovery">Operasi yang terputus tidak dapat dibersihkan dengan aman. Masukkan kembali kartu EASYROMS yang dapat ditulis, lalu segarkan. Hentikan pembagian dan tutup aplikasi yang menggunakan citra.</string>
     <string name="usb_charging_title">Cabut pengisi daya</string>

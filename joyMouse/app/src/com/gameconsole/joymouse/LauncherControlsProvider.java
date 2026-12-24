@@ -34,7 +34,7 @@ public final class LauncherControlsProvider extends ContentProvider {
  private Bundle restart(Bundle b){b.putBoolean("restart",true);return b;}
  
  private Bundle snapshot(){Bundle out=new Bundle();out.putBundle("mouse_mode",toggle("mouse_mode","controllers",R.string.cx_mouse,PropertyStore.isActive()));return out;}
- private void apply(String key,String value){if(!key.equals("mouse_mode"))throw new IllegalArgumentException("Unknown control");new PropertyStore(getContext()).putBoolean(PropertyStore.KEY_ACTIVE,"1".equals(value));}
+ private void apply(String key,String value){if(!key.equals("mouse_mode"))throw new IllegalArgumentException("Unknown control");boolean on="1".equals(value);new PropertyStore(getContext()).putBoolean(PropertyStore.KEY_ACTIVE,on);if(PropertyStore.isActive()!=on)throw new IllegalStateException("Mouse mode not stored");}
 
  public Cursor query(Uri u,String[] p,String s,String[] a,String o){return null;}
  public String getType(Uri u){return null;}

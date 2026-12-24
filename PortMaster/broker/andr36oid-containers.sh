@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # Container descriptors and private release content. Records are data, never sourced.
-container_valid_system() { case "$1" in darkos|darkosre|darkosen|arkos|arkos4clone|darkos4clone|mustardos|openwrt|debian|other) return 0 ;; *) return 1 ;; esac; }
+container_valid_system() { case "$1" in darkos|darkosre|darkosen|davos|arkos|arkos4clone|darkos4clone|mustardos|openwrt|debian|other) return 0 ;; *) return 1 ;; esac; }
 container_valid_hex() {
   [ "${#1}" -le "$2" ] && [ "$((${#1}%2))" = 0 ] && case "$1" in *[!0-9a-f]*) false ;; *) true ;; esac
 }
@@ -33,10 +33,42 @@ container_descriptor() {
   case "$(field "$record" retroarch_sync)" in ''|0|1) ;; *) return 1;; esac
   printf '%s\n' "$record"
 }
+# Only a local image. Optimize records carry version=1 (the schema), which
+# otherwise looks like a legacy release. Never reinterpret a release record.
+container_local_davos() {
+  local candidate="$2"
+  if [ -n "$1" ]; then
+    case "$1" in *source_name=*) ;; *) return 1;; esac
+    [ "$(field "$1" origin)" != release ] && [ -z "$(field "$1" darkosen)" ] || return 1
+    candidate=$(field "$1" source_name)
+  fi
+  case "$candidate" in *[Dd][Aa][Vv][Oo][Ss]*) return 0;; *) return 1;; esac
+}
+# A renamed local image: its mounted rootfs names itself (provisioning only).
+container_rootfs_davos() {
+  local path host=
+  [ -n "${ROOT:-}" ] && path=$(root_path "$ROOT" /etc/hostname) && [ -f "$path" ] || return 1
+  { IFS= read -r host < "$path"; } 2>/dev/null || :
+  [ "$host" = DavOS-R36 ]
+}
+# record, id, generation: only the row whose rootfs was seen in this launch.
+container_record_rootfs_davos() {
+  [ -n "${CONTAINER_ROOTFS_DAVOS_ID:-}" ] && [ "$CONTAINER_ROOTFS_DAVOS_ID" = "$2:$3" ] &&
+    [ "$(field "$1" origin)" != release ] && [ -z "$(field "$1" darkosen)" ]
+}
+# The one DavOS rule for graphics, naming and session policy: the descriptor,
+# a local file name, or the mounted rootfs's /etc/hostname.
+davos_rootfs() {
+  local source="${SOURCE:-${IMAGE:-}}"
+  [ "$(field "${CONTAINER_DESCRIPTOR:-}" system)" = davos ] && return 0
+  container_local_davos "${RECORD:-}" "${source##*/}" && return 0
+  container_rootfs_davos
+}
 container_system() {
   local system name
   system=$(field "$1" distribution | tr '[:upper:]' '[:lower:]')
   if container_valid_system "$system"; then printf '%s\n' "$system"; return 0; fi
+  if container_local_davos "$1" "$2"; then echo davos; return 0; fi
   # A legacy release record without distribution is always dArkOSen.
   if [ -n "$(field "$1" darkosen)" ] || [ -n "$(field "$1" version)" ]; then echo darkosen; return 0; fi
   name=$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]')
@@ -70,8 +102,16 @@ container_write_descriptor_unlocked() {
   local helper
   helper=${DIRECT_HELPER:-/system/bin/andr36oid-direct}
   if [ -x "$helper" ] && text=$(printf '%s\n' "$record" | "$helper" descriptor-cache read "$CONTROL/containers/$id.conf" "$id" "$generation" "$name" "$transport" "$path" 2>/dev/null); then
-    CONTAINER_DESCRIPTOR=$text
-    return 0
+    # A cached row from before the rootfs was seen cannot know its host name.
+    # One that says davos against the mounted rootfs is inferred again below.
+    case "$id:$generation" in
+      "${CONTAINER_ROOTFS_DAVOS_ID:-}") [ "$(field "$text" system)" = davos ] ;;
+      "${CONTAINER_ROOTFS_OTHER_ID:-}") [ "$(field "$text" system)" != davos ] ;;
+      *) true ;;
+    esac && {
+      CONTAINER_DESCRIPTOR=$text
+      return 0
+    }
   fi
   if [ -e "$CONTROL/containers/$id.conf" ] || [ -L "$CONTROL/containers/$id.conf" ]; then
     old=$(container_descriptor "$id") || return 1
@@ -101,6 +141,10 @@ container_write_descriptor_unlocked() {
   done <<EOF_OLD_DESCRIPTOR
 $old
 EOF_OLD_DESCRIPTOR
+  # An inherited davos label belongs to the generation it was seen in, and the
+  # mounted rootfs overrules it (a local name with DavOS in it still counts).
+  if [ "$old_system" = davos ] && [ "$transport" = file ] &&
+     { [ "$old_generation" != "$generation" ] || [ "${CONTAINER_ROOTFS_OTHER_ID:-}" = "$id:$generation" ]; }; then old_system=; fi
   system=$old_system
   explicit=$(field "$record" distribution | tr '[:upper:]' '[:lower:]')
   if [ -n "$explicit" ]; then
@@ -110,6 +154,8 @@ EOF_OLD_DESCRIPTOR
       # Another system replaced it on the partition: its name and choices went with it
       old_name_hex=; old_kind=; old_boot=; old_retroarch_sync=0
     fi
+  elif [ "$transport" = file ] && { container_local_davos "$record" "$name" || container_record_rootfs_davos "$record" "$id" "$generation"; }; then
+    system=davos
   elif [ -n "$(field "$record" darkosen)" ] || [ -n "$(field "$record" version)" ]; then system=darkosen
   else
     # Repair a filename guess written before these three ids were supported.
@@ -128,6 +174,7 @@ EOF_OLD_DESCRIPTOR
   version=$(container_version "$record" "$name" "$id" "$generation")
   if [ -z "$version" ] && [ "${old_generation}" = "$generation" ]; then version=${old_version}; fi
   kind=${old_kind}
+  [ "$system" != davos ] || kind=fullscreen
   [ -n "$kind" ] || { kind=fullscreen; [ "$system" != openwrt ] || kind=background; }
   name_hex=${old_name_hex}
   boot=${old_boot}; case "$boot" in 0|1) ;; *) boot=0 ;; esac
@@ -182,6 +229,7 @@ container_configure_unlocked() {
   record=$(container_descriptor "$1") || return 1
   [ ! -f "$CONTROL/removals/$1/ready" ] || return 1
   key=$2; value=$3
+  if [ "$key:$value" = kind:background ] && [ "$(field "$record" system)" = davos ]; then return 2; fi
   case "$key" in bg_network|bg_init|bg_cpu_shares|bg_pids|bg_stop_seconds|bg_removed)
     background_validate_setting "$key" "$value" || return 2;;
   *)
@@ -261,6 +309,7 @@ container_usable() {
   [ ! -f "$CONTROL/unusable/$1-$2" ]
 }
 container_catalog_begin() {
+  CONTAINER_CATALOG_BUSY=0
   CONTAINER_CATALOG_TMP=$(mktemp "$STATE/.containers.XXXXXX") || return 1
   printf '# containers=1\n' > "$CONTAINER_CATALOG_TMP"
 }
@@ -271,6 +320,7 @@ container_catalog_skip() {
 }
 container_catalog_add() {
   # The first six columns retain the legacy image row. New fields follow.
+  [ "${CONTAINER_CATALOG_BUSY:-0}" != 1 ] || return 1
   local id name location original optimized ready generation record path transport descriptor place status private_bytes content portmaster share_retroarch
   id=$1; name=$2; location=$3; original=$4; optimized=$5; ready=$6
   generation=$7; record=$8; path=$9; transport=${10}
@@ -284,7 +334,10 @@ container_catalog_add() {
     existing=$(container_descriptor "$id") || { container_catalog_skip "$id" descriptor_invalid; return 0; }
     [ "$(field "$existing" bg_removed)" != 1 ] || return 0
   fi
-  container_write_descriptor "$id" "$generation" "$record" "$name" "$transport" "$path" || { container_catalog_skip "$id" descriptor_unavailable; return 0; }
+  container_write_descriptor "$id" "$generation" "$record" "$name" "$transport" "$path" || {
+    [ "$?" != 3 ] || CONTAINER_CATALOG_BUSY=1
+    container_catalog_skip "$id" descriptor_unavailable; return 0
+  }
   descriptor=$CONTAINER_DESCRIPTOR
   if [ "$transport" = partition ]; then place=partition
   else case "$location" in /mnt/media_rw/*|/storage/*) place=games ;; *) place=internal ;; esac; fi
@@ -295,7 +348,10 @@ container_catalog_add() {
   portmaster=0
   if container_content_ready "$id" "$generation" &&
      { [ -f "$content/roms/tools/PortMaster.sh" ] || [ -f "$content/roms/tools/PortMaster/PortMaster.sh" ]; }; then portmaster=1; fi
-  container_configure "$id" portmaster "$portmaster" || return 1
+  container_configure "$id" portmaster "$portmaster" || {
+    [ "$?" != 3 ] || CONTAINER_CATALOG_BUSY=1
+    return 1
+  }
   private_bytes=$(cat "$content/size.bytes" 2>/dev/null) || private_bytes=0
   case "$private_bytes" in ''|*[!0-9]*) private_bytes=0 ;; esac
   share_retroarch=$(field "$descriptor" retroarch_sync)
@@ -308,6 +364,11 @@ container_catalog_add() {
 
 }
 container_catalog_finish() {
+  # A writer backed off for an import. Keep the last complete snapshot.
+  if [ "${CONTAINER_CATALOG_BUSY:-0}" = 1 ]; then
+    rm -f "$CONTAINER_CATALOG_TMP"
+    return 1
+  fi
   local selected default id flag temporary
   if command -v background_catalog_append >/dev/null; then background_catalog_append || return 1; fi
   selected=$(getprop "$SELECT_PROP")
@@ -427,13 +488,32 @@ container_inventory_cleanup() {
   release_session_loop || return 1
   rm -rf -- "$STATE"
 }
+# Btrfs rejects another loop for a mounted filesystem ID. Only borrow
+# this session's read-only lower, never the overlay or another generation.
+container_inventory_btrfs() {
+  local probe loop uuid
+  [ "$(cat "$CONTROL/mounted-image")" = "$FAMILY:$GENERATION:$ACTIVE_ID" ] || return 1
+  loop=$(awk -v path="$LOWER" '$2==path && $3=="btrfs" && ("," $4 ",") ~ /,ro,/ {print $1}' /proc/mounts)
+  case "$loop" in /dev/block/loop[0-9]*|/dev/loop[0-9]*) ;; *) return 1 ;; esac
+  probe=$("$SUPPORT" probe "$EFFECTIVE") || return 1
+  [ "$(field "$probe" format)" = btrfs ] && [ "$(field "$probe" generation)" = "$GENERATION" ] || return 1
+  uuid=$(field "$probe" fs_uuid | sed 's/^\(.\{8\}\)\(.\{4\}\)\(.\{4\}\)\(.\{4\}\)\(.\{12\}\)$/\1-\2-\3-\4-\5/')
+  [ "${#uuid}" = 36 ] && [ -e "/sys/fs/btrfs/$uuid/devices/${loop##*/}" ] || return 1
+  "$SUPPORT" loop-owned "$loop" "$(field "$probe" device)" "$(field "$probe" inode)" "$(field "$probe" offset)"
+}
 container_inventory_worker() {
   [ "${A36_OPT_PRIVATE:-0}" = 1 ] && valid_id "$1" && valid_id "$2" || return 2
-  local id expected inventory stage tar_path
+  local id expected inventory stage tar_path borrowed=
   id=$1; expected=$2
   inventory=$(container_inventory_path "$id" "$expected") || return 1
   container_inventory_ready "$id" "$expected" && return 0
   resolve_selected_image "$id" && [ "$FAMILY" = "$id" ] && [ "$GENERATION" = "$expected" ] || return 1
+  if [ "${SOURCE_TRANSPORT:-file}" = file ] && [ "$EFFECTIVE_FORMAT" = btrfs ] &&
+     [ "$EFFECTIVE" = "$SOURCE" ] && mounted_at "$LOWER" &&
+     [ "$(cut -d: -f1 "$CONTROL/mounted-image" 2>/dev/null)" = "$id" ]; then
+    container_inventory_btrfs || return 1
+    borrowed=$LOWER
+  fi
   mkdir -p "$CONTROL/content-inventories" && chmod 0700 "$CONTROL/content-inventories" || return 1
   [ "$(readlink -f "$CONTROL/content-inventories")" = "$CONTROL/content-inventories" ] || return 1
   stage=$(mktemp -d "$CONTROL/content-inventories/.stage.XXXXXX") || return 1
@@ -442,7 +522,13 @@ container_inventory_worker() {
   trap 'exit 143' TERM HUP INT
   mkdir "$LOWER" || return 1
   printf '%s\n%s\n%s\n' "$(boot_id)" "$$" "$(process_start $$)" > "$STATE/owner" || return 1
-  attach_lower "$EFFECTIVE" "$EFFECTIVE_FORMAT" content-inventory || return 1
+  if [ -n "$borrowed" ]; then
+    # The worker owns just this bind in its private namespace. Its loop
+    # journal stays empty, so normal cleanup cannot detach the session loop.
+    mount -o bind "$borrowed" "$LOWER" || return 1
+  else
+    attach_lower "$EFFECTIVE" "$EFFECTIVE_FORMAT" content-inventory || return 1
+  fi
   printf '# container=%s generation=%s assets=2\n' "$id" "$expected" > "$STATE/inventory" || return 1
   tar_path=$(root_path "$LOWER" /roms.tar) || return 1
   if [ -f "$tar_path" ]; then "$SUPPORT" content-tar-index "$tar_path" >> "$STATE/inventory" || return 1; fi
@@ -503,19 +589,26 @@ container_edit_request() {
     record=$(container_descriptor "$id") || return 1
     if [ "$(field "$record" kind)" = fullscreen ]; then
       [ -z "$value" ] || return 2
-      acquire_operation configure || return 1
+      acquire_waiting configure || return 1
       trap 'release_operation' EXIT
       container_remove "$id" || { release_operation; trap - EXIT; return 1; }
       publish select_error ""; operation_done done
       release_operation; trap - EXIT
-      scan_images; return $?
+      scan_images || : # it is removed already
+      return 0
     fi
   fi
   case "$action" in name_hex|kind|boot|memory_mb|cpu_percent|retroarch_sync|import|remove|background_start|background_stop|background_remove|bg_start|bg_stop|bg_remove|bg_network|bg_init|bg_cpu_shares|bg_pids|bg_stop_seconds) ;; *) return 2 ;; esac
   case "$action" in background_start) action=bg_start;; background_stop) action=bg_stop;; background_remove) action=bg_remove;; esac
   if [ "$action" = import ]; then
     local bg_import_rc=0
-    background_import "$id" "$value" || bg_import_rc=$?
+    # The select service has no stdout/stderr, so keep the refusal ("unknown root
+    # format", "not enough space ...") where the problem report and logcat see it.
+    background_import "$id" "$value" 2>"$STATE/container-import.log" || bg_import_rc=$?
+    if [ "$bg_import_rc" != 0 ]; then
+      log "container import failed: rc=$bg_import_rc $(tail -n 3 "$STATE/container-import.log" 2>/dev/null | tr '\n' ' ')"
+      /system/bin/log -p w -t andr36oid-subsystem "container import failed: rc=$bg_import_rc $(tail -n 1 "$STATE/container-import.log" 2>/dev/null)" 2>/dev/null || :
+    fi
     publish bg_error "$bg_import_rc"; publish bg_done_token "$token"
     if [ "$bg_import_rc" = 0 ] && [ "$(prop session)" != running ]; then scan_images || :; fi
     return 0
@@ -532,7 +625,7 @@ container_edit_request() {
     return 0
   fi
   case "$action" in bg_*) return 2;; esac
-  acquire_operation configure || return 1
+  acquire_waiting configure || return 1
   trap 'release_operation' EXIT
   record=$(container_descriptor "$id") || return 1
   if [ "$action" = kind ]; then
@@ -543,7 +636,7 @@ container_edit_request() {
   publish select_error ""
   operation_done done
   release_operation; trap - EXIT
-  scan_images
+  scan_images || : # the change is stored already
 }
 
 container_bind_assets() {
@@ -556,8 +649,189 @@ container_bind_assets() {
     remount_exec "$target" || return 1
   done
 }
+# bind_mount journals before it binds; a bind that failed must not stay there.
+container_bind_theme() {
+  bind_mount "$1" "$2" && return 0
+  mounted_at "$2" || forget_mount "$2"
+  return 1
+}
+# DavMP3 lists its shipped themes and the user's own in /roms/music/themes.
+# Show both for the session without copying DavOS files to the card (only an
+# empty themes folder is created there, once DavMP3 has made /roms/music).
+# The view is a tmpfs: a theme folder created inside it during the session is
+# not kept (copy own themes to the card's music/themes instead).
+# overlayfs refuses the case-insensitive card as a layer, so the folder gets a
+# view in /run with each theme bound in: the card's own first, then shipped
+# ones it lacks.
+container_bind_music_themes() {
+  local shipped themes view entry name lower names card
+  [ -n "${CONTAINER_CONTENT:-}" ] && davos_rootfs || return 0
+  shipped="$CONTAINER_CONTENT/roms/music/themes"
+  [ -d "$shipped" ] && [ ! -L "$shipped" ] && [ -d "$ROOT/roms" ] || return 0
+  # DavMP3 creates /roms/music on its first start; until then leave the card be.
+  [ -d "$ROOT/roms/music" ] && [ ! -L "$ROOT/roms/music" ] && [ ! -L "$ROOT/roms/music/themes" ] || return 0
+  view="$ROOT/run/andr36oid-music-themes"
+  if [ -z "${ROMS_SOURCE:-}" ] || [ ! "$ROOT/roms" -ef "$ROMS_SOURCE" ] || [ -e "$view" ] ||
+     ! mkdir -p "$ROOT/roms/music/themes" 2>/dev/null; then
+    log 'music themes: card folder unavailable; shipped DavMP3 themes not shown'; return 0
+  fi
+  # A case-insensitive card keeps the spelling that was looked up first, which
+  # may be neither ours nor the stored one. Ask the kernel: the mount table will
+  # say the same, and the journal must match it for a warm start and an unstage.
+  themes=$(readlink /proc/self/fd/0 < "$ROOT/roms/music/themes") || themes=
+  case "$themes" in "$ROOT"/roms/*) ;; *) log 'music themes: folder path unknown; shipped DavMP3 themes not shown'; return 0 ;; esac
+  mounted_at "$themes" && return 0
+  card="$ROMS_SOURCE/${themes#"$ROOT"/roms/}"
+  mkdir "$view" || return 0
+  names=
+  for entry in "$themes"/*; do
+    [ -d "$entry" ] && [ ! -L "$entry" ] || continue
+    name=${entry##*/}
+    mkdir "$view/$name" || return 0
+    names="$names/$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')/"
+  done
+  container_bind_theme "$view" "$themes" || { log 'music themes: could not prepare the themes view'; return 0; }
+  for entry in "$view"/*; do
+    [ -d "$entry" ] || continue
+    name=${entry##*/}
+    container_bind_theme "$card/$name" "$themes/$name" || log "music themes: could not show the card's $name"
+  done
+  for entry in "$shipped"/*; do
+    [ -d "$entry" ] && [ ! -L "$entry" ] || continue
+    name=${entry##*/}
+    lower=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')
+    case "$names" in *"/$lower/"*) continue ;; esac
+    mkdir "$view/$name" && container_bind_theme "$entry" "$themes/$name" || log "music themes: could not show $name"
+  done
+  log 'music themes: shipped DavMP3 themes shown beside the card'"'"'s own'
+  return 0
+}
+# The user's own tools: <card>/subsystem/<system>/tools, on any card or on internal
+# storage. Every entry becomes a link in the private Tools folder, as card ports do
+# in the ports view, so scripts find it under /opt/system/Tools, a tool can edit or
+# delete its entry without touching the card, and new files stay private. The card's
+# general /tools folder belongs to another system and stays hidden. Runs at every
+# session start, so files added to a parked stage show too. The folder is never
+# created here. The dArkOS family's images are in subsystem/darkosen, so its tools
+# may be there too, and any other folder that holds the started image counts as well.
+container_tools_folders() {
+  local folder= source="${SOURCE:-${IMAGE:-}}"
+  printf '%s\n' "$1"
+  case "$1" in darkosen) ;; darkos*) echo darkosen ;; esac
+  case "$source" in */subsystem/*/*) folder=${source%/*}; folder=${folder##*/} ;; esac
+  case "$folder" in ''|"$1"|darkosen) ;; *) printf '%s\n' "$folder" ;; esac
+}
+container_tools_cards() {
+  local source guest dir seen='|' media=${A36_MEDIA_RW:-/mnt/media_rw} internal=${A36_INTERNAL_MEDIA:-/data/media/0}
+  local folder folders; folders=$(container_tools_folders "$1"); set --
+  # The games storage of this session first, in the order of its rules.
+  while IFS="$(printf '\t')" read -r source guest; do
+    case "$source" in
+      "$media"/*) dir=${source#"$media"/}; set -- "$@" "$media/${dir%%/*}" ;;
+      "$DIRECT_CARD_BASE"/*) dir=${source#"$DIRECT_CARD_BASE"/}; set -- "$@" "$DIRECT_CARD_BASE/${dir%%/*}" ;;
+    esac
+  done < "$STATE/roms-map"
+  for dir in "$@" "$media"/* "$internal"; do
+    case "$seen" in *"|$dir|"*) continue ;; esac
+    seen="$seen$dir|"
+    [ -d "$dir/subsystem" ] && [ ! -L "$dir/subsystem" ] || continue
+    while IFS= read -r folder; do
+      [ -d "$dir/subsystem/$folder/tools" ] || continue
+      [ -L "$dir/subsystem/$folder" ] || [ -L "$dir/subsystem/$folder/tools" ] || printf '%s\n' "$dir/subsystem/$folder/tools"
+    done <<EOF_TOOLS_FOLDERS
+$folders
+EOF_TOOLS_FOLDERS
+  done
+}
+container_card_tools() {
+  [ -n "${CONTAINER_CONTENT:-}" ] && [ -s "$STATE/roms-map" ] || return 0
+  local tools="$CONTAINER_CONTENT/roms/tools" system card dir base source guest entry name n=0 count scripts found
+  local newline='
+'
+  [ -d "$tools" ] && [ ! -L "$tools" ] || return 0
+  # Links of the last session: the card or the folder may be gone.
+  # One readlink for all: a target ends in the name of its link.
+  set --
+  for entry in "$tools"/*; do
+    [ -L "$entry" ] || continue
+    case "$entry" in
+      *"$newline"*) case "$(readlink "$entry")" in /*/subsystem/*/tools/*|/run/andr36oid-system-tools/*) rm -f "$entry" ;; esac ;;
+      *) set -- "$@" "$entry" ;;
+    esac
+  done
+  if [ "$#" != 0 ]; then
+    dir=$(readlink "$@"); set --
+    while IFS= read -r entry; do
+      case "$entry" in
+        /*/subsystem/*/tools/*|/run/andr36oid-system-tools/*) [ ! -L "$tools/${entry##*/}" ] || set -- "$@" "$tools/${entry##*/}" ;;
+      esac
+    done <<EOF_TOOLS_LINKS
+$dir
+EOF_TOOLS_LINKS
+    [ "$#" = 0 ] || rm -f "$@"
+  fi
+  # Usually nobody has such a folder: stop before any process is started.
+  found=0
+  for dir in "${A36_MEDIA_RW:-/mnt/media_rw}"/*/subsystem/*/tools "$DIRECT_CARD_BASE"/*/subsystem/*/tools \
+      "${A36_INTERNAL_MEDIA:-/data/media/0}"/subsystem/*/tools; do [ ! -d "$dir" ] || found=1; done
+  [ "$found" = 1 ] || return 0
+  system=$(field "${CONTAINER_DESCRIPTOR:-}" system)
+  [ -n "$system" ] || system=$(field "$(container_descriptor "${FAMILY:-}")" system)
+  container_valid_system "$system" && [ "$system" != mustardos ] || return 0
+  while IFS= read -r dir; do
+    [ -n "$dir" ] || continue
+    card=${dir%/subsystem/*}; base=
+    # A card that is already in the session needs no mount of its own.
+    while IFS="$(printf '\t')" read -r source guest; do
+      [ -z "$base" ] && [ "$source" = "$card" ] &&
+        [ "$ROOT$guest${dir#"$card"}" -ef "$dir" ] && base="$guest${dir#"$card"}"
+    done < "$STATE/roms-map"
+    if [ -z "$base" ]; then
+      n=$((n+1)); base="/run/andr36oid-system-tools/$n"
+      # An earlier ES start of this session wrote its mounts from a subshell.
+      BOUND=$(cat "$STATE/session.mounts") || return 0
+      # A folder that was replaced while the stage was parked is mounted again.
+      if [ ! "$ROOT$base" -ef "$dir" ] && mounted_at "$ROOT$base"; then
+        umount "$ROOT$base" && forget_mount "$ROOT$base" || { log "tools: old folder still in use, $dir not shown"; continue; }
+      fi
+      if [ ! "$ROOT$base" -ef "$dir" ]; then
+        mkdir -p "$ROOT$base" && container_bind_theme "$dir" "$ROOT$base" && remount_exec "$ROOT$base" ||
+          { log "tools: could not show $dir"; continue; }
+      fi
+    fi
+    # Links and modes in one go: every process counts at a session start.
+    set --; count=0; scripts=0
+    for entry in "$dir"/*; do
+      [ -e "$entry" ] && [ ! -L "$entry" ] || continue
+      name=${entry##*/}
+      # PortMaster belongs to each system; its private launcher is adapted.
+      case "$name" in [Pp][Oo][Rr][Tt][Mm][Aa][Ss][Tt][Ee][Rr]|[Pp][Oo][Rr][Tt][Mm][Aa][Ss][Tt][Ee][Rr].[Ss][Hh]) continue ;; esac
+      if [ -e "$tools/$name" ] || [ -L "$tools/$name" ]; then
+        log "tools: $name is already in the Tools menu; the one in $dir is not shown"; continue
+      fi
+      case "$name" in *.sh|*.SH) [ -x "$entry" ] || scripts=1 ;; esac
+      set -- "$@" "$base/$name"; count=$((count+1))
+    done
+    [ "$count" = 0 ] || ln -s "$@" "$tools/" || log "tools: could not add every file of $dir"
+    # Internal storage has real modes, and copied files are not executable there.
+    [ "$scripts" = 0 ] || chmod a+rx "$dir"/*.[Ss][Hh] 2>/dev/null
+    log "tools: $count from $dir in the Tools menu"
+  done <<EOF_TOOLS_CARDS
+$(container_tools_cards "$system")
+EOF_TOOLS_CARDS
+  return 0
+}
+container_refresh_content() {
+  phase content-refresh "$DIRECT_HELPER" content-prepare "$CONTAINER_CONTENT" "$ROMS_SOURCE" "$CONTROL" "$FAMILY" "$GENERATION" "$ROOT/roms.tar" >>"$LOG" 2>&1
+}
 provision_container() {
   valid_id "$FAMILY" && valid_id "$GENERATION" || return 1
+  # Only this image's row may learn "DavOS" from its mounted rootfs.
+  CONTAINER_ROOTFS_DAVOS_ID=; CONTAINER_ROOTFS_OTHER_ID=
+  if [ "${SOURCE_TRANSPORT:-file}" = file ]; then
+    if container_rootfs_davos; then CONTAINER_ROOTFS_DAVOS_ID="$FAMILY:$GENERATION"
+    else CONTAINER_ROOTFS_OTHER_ID="$FAMILY:$GENERATION"; fi
+  fi
   phase content-descriptor container_write_descriptor "$FAMILY" "$GENERATION" "$RECORD" "${SOURCE##*/}" "${SOURCE_TRANSPORT:-file}" "$SOURCE" || return 1
   # A fresh scan/install publishes the catalog. Do not enumerate every root
   # twice during a selected-root launch: those scans used to take over a minute.
@@ -565,7 +839,7 @@ provision_container() {
   # subshell so other cards cannot replace the launch's resolver globals.
   if ! awk -F '\t' -v id="$FAMILY" -v generation="$GENERATION" \
       '$1==id && $19==generation {found=1} END {exit !found}' "$STATE/containers.tsv" 2>/dev/null; then
-    ( write_catalog ) || return 1
+    ( CONTAINER_ROOTFS_DAVOS_ID=; CONTAINER_ROOTFS_OTHER_ID=; write_catalog ) || return 1
   fi
   setprop sys.andr36oid.subsystem.provisioning 1 || return 1
   log 'Preparing private files for this container...'
@@ -573,10 +847,14 @@ provision_container() {
   phase container_prepare_inventories container_prepare_inventories || return 1
   phase container_legacy_owner container_legacy_owner || return 1
   if [ -n "${CONTAINER_CONTENT:-}" ]; then
-    phase content-refresh "$DIRECT_HELPER" content-prepare "$CONTAINER_CONTENT" "$ROMS_SOURCE" "$CONTROL" "$FAMILY" "$GENERATION" || return 1
+    container_refresh_content || return 1
     phase container_bind_mixed container_bind_mixed || return 1
+    # Card port links point into /run. Resolve them before display handoff,
+    # including a stage parked before its first guest session.
+    phase container_bind_runtime container_bind_runtime || return 1
   fi
   phase container_bind_assets container_bind_assets || return 1
+  phase container_bind_music_themes container_bind_music_themes
   # Native PortMaster detection is selected-root work, independent of the app's
   # full catalog refresh. Update the small descriptor now; the next scan renders
   # it with current running/size fields.
@@ -622,13 +900,24 @@ background_validate_setting() {
   return 2
 }
 
+# The caller can own storage while an import owns catalog and needs storage.
+# Allow short edits to finish, then yield to the import. Do not retry per row.
+container_lock_catalog() {
+  local retries=5
+  until flock -n 8 8>&8; do
+    [ "$retries" -gt 0 ] || return 3
+    retries=$((retries - 1))
+    sleep 0.1
+  done
+}
+
 container_write_descriptor() {
   local result lock_home
   lock_home=${BG_HOME:-$CONTROL/background-runtime}
   if [ "${BG_CATALOG_LOCKED:-0}" = 1 ]; then container_write_descriptor_unlocked "$@"; return $?; fi
   result=$(
     mkdir -p "$lock_home" || exit 1
-    exec 8>"$lock_home/catalog.lock"; flock 8 8>&8 || exit 1
+    exec 8>"$lock_home/catalog.lock"; container_lock_catalog || exit 3
     BG_CATALOG_LOCKED=1
     container_write_descriptor_unlocked "$@" || exit $?
     printf '%s\n' "$CONTAINER_DESCRIPTOR"
@@ -641,7 +930,7 @@ container_configure() {
     local lock_home
     lock_home=${BG_HOME:-$CONTROL/background-runtime}
     mkdir -p "$lock_home" || exit 1
-    exec 8>"$lock_home/catalog.lock"; flock 8 8>&8 || exit 1
+    exec 8>"$lock_home/catalog.lock"; container_lock_catalog || exit 3
     BG_CATALOG_LOCKED=1
     container_configure_unlocked "$@"
   )
@@ -711,6 +1000,20 @@ container_bind_mixed() {
   done
   bind_mount "$CONTAINER_CONTENT/ports-view" "$ROOT/roms/ports" || return 1
   remount_exec "$ROOT/roms/ports" || return 1
+}
+
+container_reuse_runtime() {
+  local content
+  content=$(container_content_path "$FAMILY" "$GENERATION") || return 1
+  # The journal mount check already ran. Reject older stages without runtime
+  # mounts and require the sources selected for this launch.
+  grep -Fxq "$ROOT/run/andr36oid-content" "$STATE/session.mounts" &&
+    grep -Fxq "$ROOT/run/andr36oid-shared-roms" "$STATE/session.mounts" &&
+    [ "$ROOT/run/andr36oid-content" -ef "$content" ] &&
+    [ "$ROOT/run/andr36oid-shared-roms" -ef "$ROMS_SOURCE" ] &&
+    [ "$ROOT/roms/ports" -ef "$content/ports-view" ] &&
+    [ -x "$ROOT/run/andr36oid-content-helper" ] || return 1
+  CONTAINER_CONTENT=$content
 }
 
 container_bind_runtime() {
@@ -832,7 +1135,7 @@ es_themes_request() {
       "$SUPPORT" namespace /system/bin/sh "$0" esthemes-worker scan "$id" "$generation" "" || result=1
       release_operation
     done <<EOF_ES_CATALOG
-$(awk -F '\t' '!/^[#]/ && $9=="fullscreen" && $6==1 && $7 ~ /^(darkos|darkosre|darkosen|arkos|arkos4clone|darkos4clone)$/ {print $1 "\t" $19}' "$catalog")
+$(awk -F '\t' '!/^[#]/ && $9=="fullscreen" && $6==1 && $7 ~ /^(darkos|darkosre|darkosen|davos|arkos|arkos4clone|darkos4clone)$/ {print $1 "\t" $19}' "$catalog")
 EOF_ES_CATALOG
   else
     id=${request%:*}; token=${request##*:}

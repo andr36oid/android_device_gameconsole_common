@@ -41,7 +41,10 @@ public final class LauncherControlsProvider extends ContentProvider {
    for(int choice:ChargeSpeed.CHOICES){if(choice==normal)continue;speeds.add(Integer.toString(choice));names.add(choice==0?getContext().getString(R.string.speed_default,normal,ChargeSpeed.batteryWatts(normal)):getContext().getString(R.string.speed_choice,choice,ChargeSpeed.batteryWatts(choice)));warnings.add(choice>normal?getContext().getString(R.string.speed_warning,choice,ChargeSpeed.batteryWatts(choice),ChargeSpeed.chargerAmps(choice),ChargeSpeed.chargerWatts(choice)):"");}
    Bundle speed=choice("charge_current","battery",R.string.cx_current,Integer.toString(ma),speeds.toArray(new String[0]),names.toArray(new String[0]));speed.putStringArray("confirms",warnings.toArray(new String[0]));speed.putString("value",(ma==0?normal:ma)+" mA");out.putBundle("charge_current",speed);
   }
-  if(DeepSleep.isSupported())out.putBundle("deep_sleep",toggle("deep_sleep","sleep",R.string.cx_deep,DeepSleep.chosen()));
+  if(DeepSleep.isSupported()){Bundle deep=toggle("deep_sleep","sleep",R.string.cx_deep,DeepSleep.chosen());
+   // switched off by the start check after a kernel update: the tile says so (FINDINGS S11)
+   if(DeepSleep.offByCheck()){deep.putString("value",s(R.string.cx_deep_off_by_check));deep.putString("help",s(R.string.cx_deep_off_by_check_help));}
+   out.putBundle("deep_sleep",deep);}
   if(Measure.isSupported()){
    int result=Measure.resultMah(getContext());
    if(Measure.state(getContext())==Measure.DONE&&result>0)out.putBundle("measured_capacity",launch("measured_capacity","battery",R.string.cx_capacity,result+" mAh",".DetailsActivity"));
@@ -55,7 +58,7 @@ public final class LauncherControlsProvider extends ContentProvider {
  static int healthPercent(int full,int design){return full>0&&design>0?Math.round(full*100f/design):-1;}
  /** Owner pick 2026-12-14: a warning once the battery holds less than 70 % of what it was made for. */
  static boolean worn(int percent){return percent>=0&&percent<70;}
- private void apply(String key,String value){switch(key){case "deep_sleep":DeepSleep.choose("1".equals(value));break;case "charge_current":ChargeSpeed.choose(Integer.parseInt(value));break;default:throw new IllegalArgumentException("Unsupported control");}}
+ private void apply(String key,String value){switch(key){case "deep_sleep":if(!DeepSleep.choose("1".equals(value)))throw new IllegalStateException("Not stored");break;case "charge_current":if(!ChargeSpeed.choose(Integer.parseInt(value)))throw new IllegalStateException("Not stored");break;default:throw new IllegalArgumentException("Unsupported control");}}
 
  public Cursor query(Uri u,String[] p,String s,String[] a,String o){return null;}
  public String getType(Uri u){return null;}

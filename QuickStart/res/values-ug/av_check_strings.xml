@@ -28,4 +28,7 @@
     <string name="av_sound_hear_yes">ھەئە، ئاڭلىدىم</string>
     <string name="av_sound_hear_no">يەنىلا ئاڭلانمىدى</string>
     <string name="av_sound_left_default">ئاۋاز كۆڭۈلدىكى تەڭشەكتە قالدى. كېيىن «تەڭشەكلەر › سىستېما › Kernel Tweaks»تىن ئۆزگەرتەلەيسىز.</string>
+    <string name="av_chip_xyswap">ئوق X بىلەن Y نى ئالماشتۇر</string>
+    <string name="av_xy_off">تاقاق</string>
+    <string name="av_xy_both">ھەر ئىككىسى</string>
 </resources>

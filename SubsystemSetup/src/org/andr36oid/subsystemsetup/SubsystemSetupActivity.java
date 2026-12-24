@@ -32,6 +32,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import org.andr36oid.hints.HintBar;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.io.File;
 import java.io.OutputStream;
 import java.io.RandomAccessFile;
@@ -55,6 +57,7 @@ public class SubsystemSetupActivity extends Activity {
     static final String P="sys.andr36oid.subsystem.";
     static final String SELECT="persist.sys.andr36oid.subsystem.selected";
     static final String EXTRA_LAUNCH="launch";
+    static final String EXTRA_PORT_SOURCE="port_source";
     static final String EXTRA_PORT_LAUNCH="port_launch";
     /** One-shot token proving an in-process entry (not a third-party app) sent the launch. */
     static final String EXTRA_LAUNCH_TOKEN="launch_token";
@@ -62,7 +65,7 @@ public class SubsystemSetupActivity extends Activity {
     static String mintLaunchToken(){String t=Long.toHexString(new java.security.SecureRandom().nextLong());sLaunchToken=t;return t;}
     private static boolean consumeLaunchToken(String t){String want=sLaunchToken;sLaunchToken=null;return want!=null&&want.equals(t);}
     private static final int SAVE_LOG=41;
-    private enum Screen { SPLASH, HOME, SETUP, PROGRESS, FAILED, LOGS, HISTORY, HISTORY_DETAIL, SETTINGS, IMAGES, CONTAINER, OPTIMIZE, SYNC, ADVANCED, PICKER, ADD, UPDATE, UPDATING }
+    private enum Screen { SPLASH, HOME, SETUP, PROGRESS, FAILED, LOGS, HISTORY, HISTORY_DETAIL, SETTINGS, IMAGES, CONTAINER, OPTIMIZE, SYNC, ADVANCED, STORAGE, FOLDERS, PICKER, ADD, UPDATE, UPDATING }
     private final Handler handler=new Handler(Looper.getMainLooper());
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Runnable poll=this::refresh;
@@ -149,8 +152,10 @@ public class SubsystemSetupActivity extends Activity {
         String value(String key) {String v=values.get(key);return v==null?"":v;}
         boolean ready() {return "1".equals(value("ready"))&&"1".equals(value("image"));}
         boolean available() {return "1".equals(value("image"));}
-        boolean busy() {String op=value("operation");return (!op.isEmpty()&&!"scan".equals(op))||"running".equals(value("session"));}
-        boolean working() {String request=value("request");return busy()||(!request.isEmpty()&&!"scan".equals(request));}
+        // Storage calls report progress in their own page, like the image scan.
+        private boolean foreground(String op) {return !op.isEmpty()&&!"scan".equals(op)&&!"mounts".equals(op);}
+        boolean busy() {return foreground(value("operation"))||"running".equals(value("session"));}
+        boolean working() {return busy()||foreground(value("request"));}
         boolean settled() {
             if(!stable||number(value("resolve_seq"))<=0||!value("resolve_seq").equals(value("resolve_guard")))return false;
             switch(value("resolve_state")) {
@@ -203,6 +208,7 @@ public class SubsystemSetupActivity extends Activity {
         host=findViewById(R.id.screen_host);statusText=findViewById(R.id.status_text);statusDot=findViewById(R.id.status_dot);
         if(saved!=null) {
             try {restoreScreen=Screen.valueOf(saved.getString("screen","HOME"));}catch(IllegalArgumentException ignored) { }
+            if(restoreScreen==Screen.FOLDERS)restoreScreen=Screen.STORAGE;
             if(restoreScreen==Screen.PICKER)restoreScreen=Screen.ADVANCED;
             advancedRootfs=saved.getString("advanced_rootfs","");advancedHandoff=saved.getBoolean("advanced_handoff",true);
             setupIndex=saved.getInt("setup_step",0);keepOriginal=saved.getBoolean("keep_original");
@@ -233,6 +239,10 @@ public class SubsystemSetupActivity extends Activity {
         observedDone=get(P+"done_seq");
         // Construct all screens exactly once. No route rebuilds in the polling path.
         buildSplash();buildHome();buildSetup();buildProgress();buildFailure();buildLogs();buildHistory();buildSettings();buildImages();buildContainer();buildOptimize();buildSync();buildAdvanced();buildPicker();buildAdd();buildUpdate();buildUpdating();
+        if(saved!=null&&saved.containsKey("games_draft")) {
+            storage.draft.restore(saved.getString("games_draft"));
+            storage.retained=true;
+        }
         switchScreen(Screen.SPLASH);
         // An active operation owns the storage lock, so do not issue a competing scan.
         Snapshot opening=Snapshot.read();
@@ -244,6 +254,7 @@ public class SubsystemSetupActivity extends Activity {
     }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if(storage.retained)out.putString("games_draft",storage.draft.snapshot().toString());
         out.putString("advanced_rootfs",advancedRootfs);out.putBoolean("advanced_handoff",advancedHandoff);
         out.putString("screen",screen.name());out.putInt("setup_step",setupIndex);out.putBoolean("keep_original",keepOriginal);
         out.putBoolean("pending",pending);out.putString("pending_verb",pendingVerb);out.putString("deferred_request",deferredRequest);out.putLong("requested_at",requestedAt);
@@ -257,6 +268,8 @@ public class SubsystemSetupActivity extends Activity {
     @Override protected void onPause() {resumed=false;handler.removeCallbacks(poll);handler.removeCallbacks(holdFire);holdTarget=null;super.onPause();}
     @Override protected void onDestroy() {handler.removeCallbacksAndMessages(null);io.shutdownNow();super.onDestroy();}
     @Override public void onBackPressed() {
+        if(screen==Screen.FOLDERS){storage.up();return;}
+        if(screen==Screen.STORAGE){storage.back();return;}
         if(screen==Screen.FAILED){closeFailure();return;}
         if(screen==Screen.SETUP&&setupIndex>0) {setupIndex--;updateSetup();return;}
         if(screen==Screen.PICKER&&!pickerPath.isEmpty()) {pickerUp();return;}
@@ -324,7 +337,8 @@ public class SubsystemSetupActivity extends Activity {
         // The update page reports its own failures; the worker's log is one press away there.
         if(relState.active)failed=false;
         if(pending&&(snapshot.busy()||!requestDone.equals(done)))pending=false;
-        if(pending&&SystemClock.elapsedRealtime()-requestedAt>30000) {pending=false;failed=true;}
+        // A start waits for a scan that is running, up to a minute.
+        if(pending&&SystemClock.elapsedRealtime()-requestedAt>70000) {pending=false;failed=true;}
         boolean cleanupFailed="cleanup_failed".equals(snapshot.value("session"));
         if(next.settled())cachedSnapshot=next;
         boolean scanFinished=scanWaiting&&next.settled()&&!scanBaseline.equals(next.value("resolve_seq"))&&
@@ -352,7 +366,7 @@ public class SubsystemSetupActivity extends Activity {
         // A game asked for while the broker was busy (Play right after switching the system) starts once it is free.
         if(initialResolved&&(failed||cleanupFailed)){launchTarget="";portLaunch=false;}
         if(initialResolved&&launchNow(launchTarget,snapshot.ready(),launchBusy(),relState.active)) {
-            String target=launchTarget;launchTarget="";portLaunch=false;launchFromOutside=true;launch(target,false);
+            String target=launchTarget;launchTarget="";launchFromOutside=true;launch(target,false);
             if(screen!=Screen.PROGRESS&&isBusy()){history.clear();switchScreen(Screen.PROGRESS);}
         }
         // No cached publication yet (or the opening operation ended before our
@@ -465,7 +479,9 @@ public class SubsystemSetupActivity extends Activity {
         if(next!=Screen.IMAGES)focusAdded=null;
         Page old=pages.get(screen);
         if(old!=null) {View focus=getCurrentFocus();if(focus!=null&&isInside(focus,old.root))old.focus=focus;old.root.setVisibility(View.GONE);}
+        Screen from=screen;
         screen=next;Page page=pages.get(next);page.root.setVisibility(View.VISIBLE);
+        storage.entered(next,from);
         if(next==Screen.LOGS) {
             hints.set("A",getString(R.string.ss_copy_save),"B",getString(R.string.andr36oid_hint_back));
             hints.setLeading(getString(R.string.ss_log_keys));
@@ -1285,7 +1301,32 @@ public class SubsystemSetupActivity extends Activity {
         if(!"1".equals(get(P+"background_available"))&&!new File("/system/bin/andr36oid-container-init.sh").isFile()){toast(R.string.ct_background_unavailable);return;}
         pickerPath="";pickerForContainer=true;open(Screen.PICKER);loadPicker();
     }
+    /**
+     * A whole-card image (a partition table first, no file system at its start) is a game system such as
+     * dArkOS4Clone, not a root filesystem: the background import refuses it every time (main tracker issue 31).
+     */
+    static boolean wholeCardImage(File file) {
+        try(RandomAccessFile in=new RandomAccessFile(file,"r")){
+            byte[] b=new byte[2048];in.readFully(b);
+            boolean table=(b[510]&0xff)==0x55&&(b[511]&0xff)==0xaa;
+            boolean erofs=(b[1024]&0xff)==0xe2&&(b[1025]&0xff)==0xe1&&(b[1026]&0xff)==0xf5&&(b[1027]&0xff)==0xe0;
+            boolean ext4=(b[1024+0x38]&0xff)==0x53&&(b[1024+0x39]&0xff)==0xef;
+            boolean squashfs=b[0]=='h'&&b[1]=='s'&&b[2]=='q'&&b[3]=='s';
+            return table&&!erofs&&!ext4&&!squashfs;
+        }catch(java.io.IOException|RuntimeException e){return false;}
+    }
     private void confirmRootImport(File file) {
+        if(!"other".equals(importSystem)){askRootImport(file);return;}
+        io.execute(()->{
+            boolean card=wholeCardImage(file);
+            handler.post(()->{
+                if(isDestroyed())return;
+                if(card)showDialog(new AlertDialog.Builder(this).setTitle(file.getName()).setMessage(R.string.ct_import_card_image).setPositiveButton(android.R.string.ok,null));
+                else askRootImport(file);
+            });
+        });
+    }
+    private void askRootImport(File file) {
         showDialog(new AlertDialog.Builder(this).setTitle(file.getName()).setMessage(R.string.ct_import_confirm)
             .setPositiveButton(R.string.ct_add,(dialog,which)->io.execute(()->{
                 try{String token=SubsystemBackend.importContainer(this,file,importSystem,"openwrt".equals(importSystem)?OpenWrtDownload.VERSION:"","openwrt".equals(importSystem)?"OpenWrt "+OpenWrtDownload.VERSION:file.getName());handler.post(()->{backgroundPending=true;backgroundToken=token;backgroundRequestedAt=SystemClock.elapsedRealtime();put(P+"container_edit",token);put(SubsystemBackend.REQUEST,"select");updateContainer();});}
@@ -1298,7 +1339,12 @@ public class SubsystemSetupActivity extends Activity {
             Map<ReleaseSource,ReleaseUpdate.Offer> offers=new EnumMap<>(ReleaseSource.class);
             Map<ReleaseSource,String> errors=new EnumMap<>(ReleaseSource.class);
             for(ReleaseSource source:ReleaseSource.values())try{ReleaseUpdate.Offer offer=release.check(source);if(offer!=null)offers.put(source,offer);else errors.put(source,"none");}
-                catch(java.io.IOException|RuntimeException error){errors.put(source,"offline");}
+                catch(java.io.IOException|RuntimeException error){
+                    // Say why in the log (a GitHub refusal reads "server answered 403"), and tell
+                    // no connection apart from a server that refused or broke the answer.
+                    String why=backend.online()?"server":"offline";
+                    android.util.Log.w("SubsystemSetup","Release check for "+source.name()+" failed ("+why+")",error);
+                    errors.put(source,why);}
             handler.post(()->{if(isDestroyed())return;sourceOffers.clear();sourceOffers.putAll(offers);sourceErrors.clear();sourceErrors.putAll(errors);sourcesChecking=false;updateAdd();});
         },"container-sources").start();
     }
@@ -1317,7 +1363,10 @@ public class SubsystemSetupActivity extends Activity {
     private void pickSource(ReleaseSource source) {
         if(sourcesChecking){toast(R.string.rel_checking);return;}
         releaseSource=source;Image existing=installedSystem(source);releaseContainerId=existing==null?"":existing.id;updateAdd();relOffer=sourceOffers.get(source);relChecked=relOffer!=null;
-        if(relOffer==null){checkSources();toast(R.string.ct_source_unavailable);return;}
+        if(relOffer==null){
+            String why=sourceErrors.get(source);checkSources();
+            toast("offline".equals(why)?R.string.rel_offline:"server".equals(why)?R.string.rel_server:"none".equals(why)?R.string.rel_nothing:R.string.ct_source_unavailable);
+            return;}
         if(!ReleaseUpdate.newer(relOffer,releaseInstalled())){toast(R.string.ct_already_current);return;}
         confirmRelease();
     }
@@ -1353,6 +1402,9 @@ public class SubsystemSetupActivity extends Activity {
         return revision>1?getString(R.string.rel_name_revision,date,revision):date;
     }
     private int releaseError(String code) {
+        return releaseError(code,false);
+    }
+    private int releaseError(String code, boolean hadPrevious) {
         switch(code) {
             case "battery":return R.string.rel_e_battery;
             case "download":case "download_invalid":case "unpack_failed":return R.string.rel_e_download;
@@ -1360,10 +1412,10 @@ public class SubsystemSetupActivity extends Activity {
             case "card_unavailable":return R.string.rel_e_card;
             case "incompatible_build":case "tool_missing":return R.string.rel_e_system;
             case "busy":case "recovery_pending":return R.string.ct_release_busy;
-            case "interrupted":return R.string.rel_e_stopped;
+            case "interrupted":return hadPrevious?R.string.rel_e_stopped:R.string.rel_e_first_stopped;
             case "power_hold":return R.string.rel_e_power;
             case "output_exists":return R.string.rel_e_exists;
-            case "setup_failed":return R.string.rel_e_setup;
+            case "setup_failed":return hadPrevious?R.string.rel_e_setup:R.string.rel_e_first_setup;
             case "partition_invalid":return R.string.ct_release_slot;
             default:return R.string.rel_e_other;
         }
@@ -1463,7 +1515,7 @@ public class SubsystemSetupActivity extends Activity {
         setText(relDetail,counted?getString(R.string.rel_bytes,size(Math.min(st.done,st.total)),size(st.total)):"");
         relDetail.setVisibility(st.finished?View.GONE:View.VISIBLE);
         relMessage.setVisibility(st.finished?View.VISIBLE:View.GONE);
-        if(st.finished)setText(relMessage,getString(!st.success?releaseError(st.error):"openwrt".equals(st.distribution)?R.string.ct_openwrt_ready:st.storedAsFile?R.string.ct_release_ok_card:R.string.rel_ok));
+        if(st.finished)setText(relMessage,getString(!st.success?releaseError(st.error,st.hadPrevious):"openwrt".equals(st.distribution)?R.string.ct_openwrt_ready:st.storedAsFile?R.string.ct_release_ok_card:R.string.rel_ok));
         relNote.setVisibility(st.finished?View.GONE:View.VISIBLE);
         setText(relNote,getString(st.step>=ReleaseUpdate.WRITING?R.string.rel_no_power_off:R.string.rel_stay_on));
         // Done shows before Stop goes, so a focused Stop hands its focus to a row that is there.
@@ -1535,8 +1587,264 @@ public class SubsystemSetupActivity extends Activity {
     private static final String[] EXIT_HOLD_VALUES={"1200","2000","3000","4000","5000","6000"};
     private static final int[] EXIT_HOLD_LABELS={R.string.subsystem_exit_hold_default,R.string.subsystem_exit_hold_two,R.string.subsystem_exit_hold_three,
             R.string.subsystem_exit_hold_four,R.string.subsystem_exit_hold_five,R.string.subsystem_exit_hold_six};
+    /** Games storage owns its draft until a confirmed save or discard. */
+    private Storage storage;
+    private final class Storage {
+        final MountSettings api=new MountSettings(getApplicationContext());
+        final MountDraft draft=new MountDraft(getResources());
+        final Page editor=new Page(Screen.STORAGE,true),picker=new Page(Screen.FOLDERS,true);
+        final LinearLayout rows=column(),folders=column();
+        final TextView problems=secondary("",13),previous=secondary("",13),where=secondary("",13);
+        final Row entry;
+        int generation,editing;
+        String target,card,label,path;
+        boolean writing,needsRead,retained;
+        final List<Runnable> views=new ArrayList<>();
+
+        Storage(LinearLayout advanced) {
+            entry=row(advanced,"⛁",R.string.games_storage,draft.summary(),()->open(Screen.STORAGE)).chevron();
+            editor.heading(R.string.games_storage,R.string.games_storage_note);
+            editor.column.addView(rows,lp(-1,-2,0,0,0,0));
+            editor.column.addView(problems,lp(-1,-2,0,6,0,0));
+            editor.column.addView(previous,lp(-1,-2,0,6,0,0));
+            picker.heading(R.string.games_folder,0);
+            where.setTextColor(color(android.R.attr.colorAccent));
+            picker.column.addView(where,lp(-1,-2,0,0,0,8));
+            picker.column.addView(folders,lp(-1,-2,0,0,0,0));
+        }
+
+        // Navigation, edits and retries invalidate outstanding previews and directory listings.
+        void request(java.util.function.Supplier<JSONObject> work,java.util.function.Consumer<JSONObject> done) {
+            final int token=++generation;
+            io.execute(()->{
+                JSONObject result=work.get();
+                handler.post(()->{if(!isDestroyed()&&generation==token)done.accept(result);});
+            });
+        }
+        void entered(Screen next,Screen from) {
+            if(next==Screen.ADVANCED) {
+                request(api::readMounts,r->{
+                    if(draft.read(r,retained))entry.subtitle(draft.summary());
+                    else entry.subtitle("invalid".equals(r.optString("status"))?getString(R.string.games_attention):draft.error(r));
+                });
+            } else if(next==Screen.STORAGE&&from!=Screen.FOLDERS) {
+                read(retained,"");
+            }
+        }
+        void notice(String text) {
+            Toast.makeText(SubsystemSetupActivity.this,text,Toast.LENGTH_LONG).show();
+        }
+        void read(boolean keep,String cause) {
+            needsRead=true;
+            rows.removeAllViews();
+            setText(problems,getString(R.string.subsystem_checking));
+            setText(previous,"");
+            request(api::readMounts,r->{
+                if(!draft.read(r,keep)) {
+                    String error=draft.error(r);
+                    entry.subtitle("invalid".equals(r.optString("status"))?getString(R.string.games_attention):error);
+                    setText(problems,error);
+                    add(rows,"↻",getString(R.string.games_try_again),"",()->read(keep,cause)).requestFocus();
+                    return;
+                }
+                needsRead=false;
+                entry.subtitle(draft.summary());
+                render();
+                if("io".equals(cause)) {
+                    showDialog(new AlertDialog.Builder(SubsystemSetupActivity.this)
+                            .setTitle(draft.dirty()?R.string.games_still_unsaved:R.string.games_saved)
+                            .setMessage(getString(R.string.games_now_saved,draft.savedList())).setPositiveButton(android.R.string.ok,null));
+                } else if("stale".equals(cause))notice(getString(MountDraft.CHANGED));
+                if(draft.dirty())preview(false);
+            });
+        }
+        Row add(LinearLayout parent,String icon,String title,String detail,Runnable action) {
+            Row row=new Row(icon,title,detail,action);
+            if(detail.isEmpty())row.detail.setVisibility(View.GONE);
+            parent.addView(row,lp(-1,dp(52),0,0,0,4));
+            return row;
+        }
+        void view(String target,int index) {
+            Row row=add(rows,"⛁",draft.title(target),draft.subtitle(index,target),
+                    ()->actions(target,index)).chevron();
+            views.add(()->row.subtitle(draft.subtitle(index,target)));
+        }
+        void render() {
+            retained=draft.dirty();
+            rows.removeAllViews();
+            views.clear();
+            if(retained)add(rows,"✓",getString(R.string.games_save),"",()->save(false));
+            int first=draft.index(MountDraft.PRIMARY),second=draft.index(MountDraft.SECONDARY);
+            view(MountDraft.PRIMARY,first);
+            view(MountDraft.SECONDARY,second);
+            for(int i=0;i<draft.size();i++)if(i!=first&&i!=second)view(draft.target(i),i);
+            add(rows,"+",getString(R.string.games_add_folder),"",()->choose(null,-1)).chevron();
+            if(draft.size()>0)add(rows,"↻",getString(R.string.games_back_automatic),"",()->showDialog(
+                    new AlertDialog.Builder(SubsystemSetupActivity.this).setTitle(R.string.games_remove_all)
+                    .setNegativeButton(android.R.string.cancel,null)
+                    .setPositiveButton(R.string.games_remove,(d,w)->{
+                        draft.clear();
+                        render();
+                        save(false);
+                    }),true));
+            setText(problems,draft.issues());
+            setText(previous,draft.lastStart());
+            editor.focus=rows.getChildAt(0);
+            editor.focus.requestFocus();
+        }
+        void changed() {
+            render();
+            preview(true);
+        }
+        void preview(boolean canRecover) {
+            String revision=draft.revision;
+            JSONArray list=draft.snapshot();
+            setText(problems,getString(R.string.subsystem_checking));
+            request(()->api.previewMounts(revision,list),r->{
+                // Only one recovery attempt per edit, even if the broker stays unavailable.
+                if(canRecover&&MountDraft.reread(r)) {read(true,r.optString("status"));return;}
+                validate(r);
+            });
+        }
+        boolean validate(JSONObject r) {
+            String status=r.optString("status");
+            if("ok".equals(status)||"invalid".equals(status)&&r.optJSONArray("rules")!=null) {
+                draft.preview(r);
+                // Keep focus on the row the player moved to while waiting.
+                for(Runnable update:views)update.run();
+                setText(problems,draft.issues());
+                setText(previous,draft.lastStart());
+                return true;
+            }
+            String error=draft.error(r);
+            setText(problems,error);
+            notice(error);
+            return false;
+        }
+        void save(boolean leave) {
+            if(writing||needsRead)return;
+            writing=true;
+            String revision=draft.revision;
+            JSONArray list=draft.snapshot();
+            rows.setVisibility(View.GONE);
+            setText(problems,getString(R.string.games_saving));
+            request(()->api.replaceMounts(revision,list),r->{
+                writing=false;
+                rows.setVisibility(View.VISIBLE);
+                if(draft.saved(r)) {
+                    entry.subtitle(draft.summary());
+                    toast(R.string.games_saved);
+                    render();
+                    if(leave)finishEditing();
+                } else if(MountDraft.reread(r))read(true,r.optString("status"));
+                else {
+                    render();
+                    if(validate(r))notice(draft.issues());
+                }
+            });
+        }
+        void finishEditing() {
+            retained=false;
+            if(history.peek()==Screen.ADVANCED)history.pop();
+            switchScreen(Screen.ADVANCED);
+        }
+        void back() {
+            if(writing)return;
+            if(!retained){finishEditing();return;}
+            String reviewed=draft.revision;
+            showDialog(new AlertDialog.Builder(SubsystemSetupActivity.this).setTitle(R.string.games_save_changes)
+                    .setPositiveButton(R.string.games_save,(d,w)->{
+                        if(needsRead)read(true,"");
+                        else if(!draft.revision.equals(reviewed))notice(getString(MountDraft.CHANGED));
+                        else save(true);
+                    })
+                    .setNeutralButton(R.string.games_discard,(d,w)->finishEditing())
+                    .setNegativeButton(android.R.string.cancel,null),true);
+        }
+        void actions(String target,int index) {
+            boolean root=MountDraft.PRIMARY.equals(target)||MountDraft.SECONDARY.equals(target);
+            String[] options={getString(R.string.games_change_folder),
+                    getString(root?R.string.games_use_automatic:R.string.games_remove)};
+            showDialog(new AlertDialog.Builder(SubsystemSetupActivity.this).setTitle(draft.title(target))
+                    .setItems(options,(d,w)->{
+                        if(w==0)choose(target,index);
+                        else if(index>=0){draft.remove(index);changed();}
+                    }).setNegativeButton(android.R.string.cancel,null));
+        }
+        void choose(String destination,int index) {
+            List<JSONObject> cards=draft.cards();
+            if(cards.isEmpty()){notice(draft.reason("storage_unavailable"));return;}
+            String[] names=new String[cards.size()];
+            for(int i=0;i<names.length;i++)names[i]=draft.cardText(cards.get(i));
+            showDialog(new AlertDialog.Builder(SubsystemSetupActivity.this).setTitle(R.string.games_choose_card)
+                    .setSingleChoiceItems(names,-1,(d,w)->{
+                        d.dismiss();
+                        target=destination;
+                        editing=index;
+                        card=cards.get(w).optString("cardId");
+                        label=draft.label(cards.get(w));
+                        open(Screen.FOLDERS);
+                        browse("");
+                    }).setNegativeButton(android.R.string.cancel,null));
+        }
+        void browse(String folder) {
+            path=folder;
+            folders.removeAllViews();
+            setText(where,label+"/"+folder+" - "+getString(R.string.subsystem_checking));
+            String id=card;
+            request(()->api.listMountFolders(id,folder),r->{
+                setText(where,label+"/"+folder);
+                if("ok".equals(r.optString("status"))) {
+                    add(folders,"✓",getString(R.string.games_use_folder),"",()->{if(target==null)destination();else use(target);});
+                    if(!folder.isEmpty())add(folders,"↑","..","",this::up);
+                    for(String name:MountDraft.folders(r))
+                        add(folders,"▣",name,"",()->browse(folder.isEmpty()?name:folder+"/"+name)).chevron();
+                } else {
+                    add(folders,"↻",getString(R.string.games_try_again),draft.error(r),()->browse(folder));
+                    if(!folder.isEmpty())add(folders,"↑","..","",this::up);
+                }
+                picker.focus=folders.getChildAt(0);
+                picker.focus.requestFocus();
+            });
+        }
+        void up() {
+            if(!path.isEmpty()) {browse(path.substring(0,Math.max(0,path.lastIndexOf('/'))));return;}
+            ++generation;
+            switchScreen(history.pop());
+            if(retained)preview(true);
+        }
+        void destination() {
+            List<String> choices=draft.targets();
+            int count=choices.size();
+            choices.add(getString(R.string.games_inside_choice));
+            choices.add(getString(R.string.games_other_choice));
+            showDialog(new AlertDialog.Builder(SubsystemSetupActivity.this).setTitle(R.string.games_add_folder)
+                    .setItems(choices.toArray(new String[0]),(d,w)->{
+                        if(w<count)use(choices.get(w));
+                        else typePath(w==count);
+                    }).setNegativeButton(android.R.string.cancel,null));
+        }
+        void typePath(boolean inside) {
+            EditText name=new EditText(SubsystemSetupActivity.this);
+            name.setSingleLine(true);
+            name.setHint(inside?R.string.games_inside_hint:R.string.games_other_hint);
+            showDialog(new AlertDialog.Builder(SubsystemSetupActivity.this)
+                    .setTitle(inside?R.string.games_inside:R.string.games_other).setView(name)
+                    .setPositiveButton(android.R.string.ok,(d,w)->{
+                        String path=name.getText().toString();
+                        if(!path.isEmpty())use(inside?"/roms/"+path:path);
+                    }).setNegativeButton(android.R.string.cancel,null));
+        }
+        void use(String destination) {
+            draft.edit(editing,card,path,destination);
+            switchScreen(history.pop());
+            changed();
+        }
+    }
+
     private void buildAdvanced() {
         Page p=new Page(Screen.ADVANCED,true);p.heading(R.string.asl_advanced,R.string.ss_advanced_note);
+        storage=new Storage(p.column);
         // Converting an image on the console is only for an image the user brought
         // themselves: the dArkOSen we offer for download is already converted.
         optimizeRow=row(p.column,"↗",R.string.ss_optimize,getString(R.string.ss_optimize_note),()->open(Screen.OPTIMIZE)).chevron();
@@ -1668,6 +1976,8 @@ public class SubsystemSetupActivity extends Activity {
             startingContainerName=launchImage==null?"":launchImage.name;
             handoverOffline=!backend.online();
             put(P+"once_id",onceContainer);onceContainer="";
+            String source=portLaunch?getIntent().getStringExtra(EXTRA_PORT_SOURCE):null;
+            put(P+"port_source",source==null?"":source);
             put(SubsystemBackend.ROOTFS,"");put(SubsystemBackend.HANDOFF,!portLaunch&&"SETUP".equals(target)?"0":"1");put(SubsystemBackend.PORT,queued);
             launchLabel=LaunchResult.label(target,getIntent().getStringExtra("ROM"),startingContainerName);
             launchAskedAt=System.currentTimeMillis();awaitingLaunch=false;failedAttempt="";

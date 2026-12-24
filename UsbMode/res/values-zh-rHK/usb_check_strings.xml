@@ -36,4 +36,7 @@
     <string name="usb_check_copy_summary">可複製資料到社群聊天室求助。問題報告也包含這些資料。</string>
     <string name="usb_check_copied">已複製詳細資料</string>
     <string name="usb_check_about">晶片欄顯示裝置 ID（製造商：型號）。求助時請提供這個 ID。選取裝置後按 A，即可查看掌機掌握的所有資料。</string>
+    <string name="usb_check_computer">已連接電腦</string>
+    <string name="usb_check_computer_summary">連接電腦的線路正常。此頁面列出插在掌機上的配件，目前沒有任何配件。</string>
+    <string name="usb_check_radios_off">支援，但 Wi-Fi 和藍牙驅動程式已關閉。請在「Kernel Tweaks」將「開機時停用無線裝置」設為關閉，再重新啟動。</string>
 </resources>

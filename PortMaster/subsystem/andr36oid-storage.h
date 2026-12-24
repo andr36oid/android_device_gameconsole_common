@@ -162,8 +162,13 @@ static int a36_storage_mount(struct a36_storage *s,unsigned which,char fs[32]) {
     const char *tail=which?"/roms2":"/mnt/usbdrive";char dst[PATH_MAX];struct a36_volume selected={0};int fd=-1,error=0;
     if(a36_storage_path(dst,sizeof(dst),s->root,tail))return errno;
     if(which) {
-        char src[PATH_MAX];struct stat st;
-        if(a36_storage_path(src,sizeof(src),s->root,"/roms")||(fd=open(src,O_PATH|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW))<0)return errno;
+        /* The broker already bound the selected card. Never replace that
+         * view with /roms or treat an unmounted overlay folder as SD2. */
+        struct stat st;unsigned long id=0;
+        if(a36_storage_mount_id(dst,&id)!=1)return ENODEV;
+        fd=open(dst,O_PATH|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
+        if(fd<0)return errno;
+        if(a36_storage_fd_mount(fd)!=id){close(fd);return ESTALE;}
         if(fstat(fd,&st)){error=errno;close(fd);return error;}
         selected.maj=major(st.st_dev);selected.min=minor(st.st_dev);strcpy(selected.fs,"auto");
     }
@@ -198,7 +203,22 @@ static int a36_storage_mount(struct a36_storage *s,unsigned which,char fs[32]) {
         }
     }
     a36_storage_leave(s);
-    if(!which&&!error&&!s->mount_api) {
+    if(which) {
+        close(fd);
+        if(error)return error;
+        if(!selected.id) {
+            /* Explicit internal/direct views have no public-volume lease.
+             * The broker marks only these sources in the fresh /run tmpfs.
+             * Never register the internal filesystem for hot unplug. */
+            char fixed[PATH_MAX];
+            if(a36_storage_path(fixed,sizeof(fixed),s->root,"/run/andr36oid-fixed-sd2")||
+               access(fixed,F_OK))return ENODEV;
+            strcpy(fs,"auto");return 0;
+        }
+        s->bound[1]=true;s->owned[1]=selected;strcpy(fs,selected.fs);
+        return 0;
+    }
+    if(!error&&!s->mount_api) {
         fd=open(selected.path,O_PATH|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);struct stat st;
         if(fd<0)error=errno;
         else if(fstat(fd,&st)||major(st.st_dev)!=selected.maj||minor(st.st_dev)!=selected.min)error=ESTALE;
@@ -206,16 +226,7 @@ static int a36_storage_mount(struct a36_storage *s,unsigned which,char fs[32]) {
     if(error){if(fd>=0)close(fd);return error;}
     unsigned long id=0;int mounted=a36_storage_mount_id(dst,&id);
     if(mounted<0){error=errno;close(fd);return error;}
-    if(mounted) {
-        struct stat st;
-        if(!which){close(fd);return EBUSY;}
-        if(!stat(dst,&st)&&major(st.st_dev)==selected.maj&&minor(st.st_dev)==selected.min) {
-            s->bound[which]=true;s->owned[which]=selected;strcpy(fs,selected.fs);close(fd);return 0;
-        }
-        /* The baseline may put another entry-snapshot volume in /roms2.
-         * Only the explicit SD2 action replaces that private guest view. */
-        if(umount2(dst,0)){error=errno;close(fd);return error;}
-    }
+    if(mounted){close(fd);return EBUSY;}
     if(a36_storage_directory(s,tail)){error=errno;close(fd);return error;}
     if(!which&&s->mount_api) {
         if(syscall(__NR_move_mount,fd,"",AT_FDCWD,dst,A36_MOVE_MOUNT_F_EMPTY_PATH))error=errno;
@@ -389,7 +400,10 @@ static int a36_storage_start(struct a36_storage *s,const char *root,int original
     char choice[PATH_MAX];
     if(!a36_storage_path(choice,sizeof(choice),s->root,"/etc/emulationstation/.andr36oid-storage-choice")) {
         FILE *f=fopen(choice,"re");if(f){char value[16]={0};bool sd2=fgets(value,sizeof(value),f)&&!strcmp(value,"sd2\n");fclose(f);
-            if(sd2){char fs[32];int error=a36_storage_mount(s,1,fs);if(error){errno=error;return -1;}}
+            /* A saved ES choice is not a storage rule. Absent automatic
+             * SD2 leaves its paths empty but must not prevent starting the
+             * system to select the main card again. */
+            if(sd2){char fs[32];int error=a36_storage_mount(s,1,fs);if(error&&error!=ENODEV){errno=error;return -1;}}
         }
     }
     return 0;

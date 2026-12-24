@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.andr36oid.gamecomfort"
-    android:versionCode="31"
+    android:versionCode="35"
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -155,6 +155,16 @@
             android:name=".AppCompileJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Sent by the system server, see NativeMainWatch there -->
+        <receiver
+            android:name=".GameNotLoadedReceiver"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="org.andr36oid.action.GAME_NOT_LOADED" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".BootReceiver"

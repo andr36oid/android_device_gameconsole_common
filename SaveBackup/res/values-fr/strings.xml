@@ -154,7 +154,7 @@
     </string-array>
     <string name="settings_category">Réglages</string>
     <string name="settings_backup">Sauvegarder les réglages</string>
-    <string name="settings_backup_sub">Lanceur, animaux, boutons, apparence, RetroArch et PPSSPP, dans un seul fichier sur EASYROMS. Sans mots de passe, horloges ni réglages d\'écran.</string>
+    <string name="settings_backup_sub">Lanceur, boutons, apparence, RetroArch et PPSSPP, dans un seul fichier sur EASYROMS. Sans mots de passe, horloges ni réglages d\'écran.</string>
     <string name="settings_restore">Restaurer les réglages</string>
     <string name="settings_restore_sub">Depuis le fichier sur EASYROMS, ou depuis un fichier venant d\'une autre console</string>
     <string name="settings_restore_ask">Les réglages de cette console seront remplacés par ceux d\'EASYROMS, puis elle redémarrera. Les sauvegardes de jeux restent telles quelles.</string>

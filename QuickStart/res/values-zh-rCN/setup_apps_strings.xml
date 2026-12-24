@@ -7,4 +7,11 @@
     <string name="setup_apps_next">安装</string>
     <string name="setup_apps_space">这些应用暂时占用 SD 卡上的 2 GB 空间。安装完成后，下次启动时这部分空间会还给 Android，没选的应用也会从卡上消失，所以请现在选好所有想要的应用。</string>
     <string name="setup_apps_by">作者：%1$s</string>
+    <string name="setup_apps_get_body">请将与当前版本匹配的 andr36oid 应用 ZIP 文件复制到 EASYROMS 根目录或 Download 文件夹。也可以连接 Wi-Fi 下载。您可以选择要安装的应用。如果跳过此步骤，之后请打开“设置 &gt; 快速入门指南”，再按 Y。</string>
+    <string name="setup_apps_get">获取应用（%1$s）</string>
+    <string name="setup_apps_skip">跳过</string>
+    <string name="setup_apps_getting">正在获取并检查应用。您可以稍后再回来。</string>
+    <string name="setup_apps_get_failed">无法获取应用。请检查 ZIP 文件或 Wi-Fi，然后重试。下载会从中断处继续。</string>
+    <string name="setup_apps_not_started">无法开始。请重试。</string>
+    <string name="guide_get_apps">Y - 获取应用</string>
 </resources>

@@ -1,0 +1,65 @@
+From c953ffd7e7fd8742fc04ef176735f194bf3317e4 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Sat, 19 Dec 2026 03:15:19 +0000
+Subject: [PATCH] Media scanner: never walk game system folders at the top of
+ any storage
+
+---
+ .../media/scan/ModernMediaScanner.java        | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/src/com/android/providers/media/scan/ModernMediaScanner.java b/src/com/android/providers/media/scan/ModernMediaScanner.java
+index e2b40b1..05c3b43 100644
+--- a/src/com/android/providers/media/scan/ModernMediaScanner.java
++++ b/src/com/android/providers/media/scan/ModernMediaScanner.java
+@@ -170,6 +170,31 @@ public class ModernMediaScanner implements MediaScanner {
+     private static final Pattern PATTERN_REMOVABLE = Pattern.compile(
+             "(?i)^/storage/(?!emulated(?:/|$)|self(?:/|$))[^/]+/.+$");
+ 
++    // A folder at the top of a storage: /storage/emulated/0/nes, /storage/1234-ABCD/nes. Group 1 is its name.
++    private static final Pattern PATTERN_TOP_FOLDER = Pattern.compile(
++            "^/storage/(?:emulated/[0-9]+|(?!emulated/|self/)[^/]+)/([^/]+)$");
++
++    // Game system folders, never walked at the top of any storage, .nomedia or not: game files and box
++    // art for rows nobody reads (a big library was walked at every boot, 112,150 game files on the
++    // R36XX, 2026-12-19). Every folder of the setup service's rom-folders.txt and of Yasaburo's system
++    // definitions, without Android's own media folders.
++    private static final java.util.Set<String> GAME_FOLDERS = new java.util.HashSet<>(Arrays.asList(
++            "3ds", "amiga", "amstradcpc", "arcade", "arduboy", "atari2600", "atari5200",
++            "atari7800", "atari800", "atarijaguar", "atarilynx", "atarist", "atarixegs",
++            "atomiswave", "bbcmicro", "bios", "bk", "c128", "c16", "c64", "cavestory", "cbm2",
++            "cbm5x0", "channelf", "coleco", "cps1", "cps2", "cps3", "doom", "dos", "dreamcast",
++            "easyrpg", "famicom", "fds", "gameandwatch", "gamecube", "gamegear", "gb", "gba",
++            "gbc", "gc", "genesis", "gx4000", "intellivision", "lowresnx", "mame2003",
++            "mastersystem", "megadrive", "megaduck", "msx", "msx2", "n64", "naomi", "nds",
++            "neogeo", "neogeocd", "nes", "ngc", "ngp", "ngpc", "odyssey2", "onscripter", "pc88",
++            "pc98", "pcengine", "pcenginecd", "pcfx", "pet", "pico", "pico-8", "plus4",
++            "pokemonmini", "ports", "ps2", "psp", "psx", "puzzlescript", "quake", "saturn",
++            "scummvm", "scv", "sega32x", "segacd", "sfc", "sg-1000", "snes", "snes-hacks",
++            "snesmsu1", "supergrafx", "supervision", "tic80", "tools", "turbografx",
++            "turbografxcd", "uzebox", "vectrex", "vic20", "videopac", "vircon32", "virtualboy",
++            "vmac", "wasm4", "wolf", "wonderswan", "wonderswancolor", "x1", "x68000", "zx81",
++            "zxspectrum"));
++
+     // A folder below the root of internal storage: /storage/emulated/0/...
+     private static final Pattern PATTERN_INTERNAL = Pattern.compile(
+             "(?i)^/storage/emulated/[0-9]+/.+$");
+@@ -1451,6 +1476,15 @@ public class ModernMediaScanner implements MediaScanner {
+             return false;
+         }
+ 
++        // A game system folder at the top of a storage is not walked at all (while storage is read
++        // through sdcardfs: with FUSE, folder listings for apps are built from the rows a walk creates).
++        if (!SystemProperties.getBoolean("persist.sys.fuse", true)) {
++            Matcher top = PATTERN_TOP_FOLDER.matcher(dir.getAbsolutePath());
++            if (top.matches() && GAME_FOLDERS.contains(top.group(1).toLowerCase(Locale.ROOT))) {
++                return false;
++            }
++        }
++
+         // A hidden folder in internal storage (game folders there carry .nomedia too) is not
+         // walked either: a big library copied there was walked file by file at every boot,
+         // 112,150 game files on the R36XX, while the launcher read the same disk (2026-12-19).
+-- 
+2.43.0
+

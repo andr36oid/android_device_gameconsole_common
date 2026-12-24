@@ -20,39 +20,89 @@ import java.util.Arrays;
 final class GameMode {
 
     private static String sTuningStamp;
-    private static boolean sTurboEnabled;
     static final String TURBO = "andr36oid_game_turbo";
     static final String AFFINITY = "andr36oid_game_affinity";
 
     /** Independent of notification game mode: only the actual foreground game owns clocks. */
     static void foreground(Context context, String pkg, boolean game) {
         String target = game && pkg != null ? pkg : "";
-        boolean turbo = Settings.Global.getInt(context.getContentResolver(), TURBO, 1) != 0;
+        int turbo = Settings.Global.getInt(context.getContentResolver(), TURBO, 1);
         String stamp = target + ":" + turbo + ":" + Settings.Global.getInt(context.getContentResolver(), AFFINITY, 0);
         if (stamp.equals(sTuningStamp)) return;
-        boolean migrate = sTuningStamp != null && turbo != sTurboEnabled
-                && !target.isEmpty() && isOnByAutomatic(context);
-        if (migrate && turbo) {
-            // Stop the old temporary owner before restoring legacy automatic
-            // game-mode clocks; Turbo then snapshots the actual prior state.
-            context.sendBroadcast(new Intent(ACTION_RESTORE_PROFILE).setPackage(PROFILES_PACKAGE)
-                    .putExtra("foreground_game", true));
-            context.sendBroadcast(new Intent(ACTION_RESTORE_PROFILE).setPackage(PROFILES_PACKAGE));
-        }
         sTuningStamp = stamp;
-        sTurboEnabled = turbo;
+        // No game asked for clocks in this start: there is nothing to put back, and the restore
+        // would only start the CPU app (at every start, with the home screen in front).
+        if (target.isEmpty() && !tuningAsked(context)) return;
         context.sendBroadcast(new Intent(target.isEmpty() ? ACTION_RESTORE_PROFILE : ACTION_SET_PROFILE)
                 .setPackage(PROFILES_PACKAGE).putExtra("foreground_game", true)
                 .putExtra("game_package", target));
-        if (migrate && !turbo) requestLegacyClocks(context);
+        if (!target.isEmpty()) prefs(context).edit().putString(KEY_TUNING_BOOT, bootId()).apply();
     }
 
-    private static void requestLegacyClocks(Context context) {
-        final SharedPreferences preferences = prefs(context);
-        final int profile = Integer.parseInt(preferences.getString(KEY_PROFILE, "-1"));
-        final boolean memory = preferences.getBoolean(KEY_STEADY_MEMORY, true);
-        if (profile >= 0 || memory) context.sendBroadcast(new Intent(ACTION_SET_PROFILE)
-                .setPackage(PROFILES_PACKAGE).putExtra("profile", profile).putExtra("hold_memory", memory));
+    /** The start in which a game last asked for clocks (boot_id); clocks are not held after a restart. */
+    private static final String KEY_TUNING_BOOT = "tuning_asked_boot";
+
+    /** A game asked for clocks in this start, or the start can't be told apart. */
+    private static boolean tuningAsked(Context context) {
+        final String boot = bootId();
+        return boot.isEmpty() || boot.equals(prefs(context).getString(KEY_TUNING_BOOT, ""));
+    }
+
+    private static String bootId() {
+        try {
+            return new String(java.nio.file.Files.readAllBytes(
+                    java.nio.file.Paths.get("/proc/sys/kernel/random/boot_id")),
+                    java.nio.charset.StandardCharsets.US_ASCII).trim();
+        } catch (java.io.IOException | RuntimeException e) {
+            return "";
+        }
+    }
+
+    /*
+     * The levels of Game mode (owner 2026-12-19), one setting for what Game mode and Game Turbo did:
+     *   Off     nothing changes in games: no clock hold, and Auto starts nothing
+     *   Quiet   no notifications while Game mode is on; no clock hold
+     *   Steady  Quiet, and in every game the clocks are held at least at stock (a chosen overclock may rise above)
+     *   Max     Steady, with the GPU and memory held at their top, a chosen overclock included
+     * The clock part applies in every game, as Game Turbo did; the quiet part when Game mode is on (by hand, or by Auto
+     * with each game). The clock part lives in Settings.Global andr36oid_game_turbo (0 none, 1 Steady, 2 Max), which the
+     * performance profiles (CpuOverclock) read; Off and Quiet differ only here.
+     */
+    static final String OFF = "off", QUIET = "quiet", STEADY = "steady", MAX = "max";
+    static final String[] LEVELS = {OFF, QUIET, STEADY, MAX};
+    static final String KEY_OFF = "game_mode_off";
+    /** Game mode's profile setting before the levels: Performance becomes Max once. */
+    private static final String KEY_LEVEL_MIGRATED = "game_mode_level_migrated";
+
+    static String level(Context context) {
+        migrate(context);
+        int turbo = Settings.Global.getInt(context.getContentResolver(), TURBO, 1);
+        if (turbo >= 2) return MAX;
+        if (turbo == 1) return STEADY;
+        return prefs(context).getBoolean(KEY_OFF, false) ? OFF : QUIET;
+    }
+
+    static boolean setLevel(Context context, String level) {
+        int turbo = MAX.equals(level) ? 2 : STEADY.equals(level) ? 1 : 0;
+        if (!java.util.Arrays.asList(LEVELS).contains(level)) throw new IllegalArgumentException("Unknown level");
+        if (!prefs(context).edit().putBoolean(KEY_OFF, OFF.equals(level)).commit()) return false;
+        if (!Settings.Global.putInt(context.getContentResolver(), TURBO, turbo)) return false;
+        // Off: Auto starts nothing, so a Game mode Auto started ends now
+        if (OFF.equals(level) && isOnByAutomatic(context)) setActive(context, false, true);
+        android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
+        updateTile(context);
+        return true;
+    }
+
+    private static void migrate(Context context) {
+        SharedPreferences p = prefs(context);
+        if (p.getBoolean(KEY_LEVEL_MIGRATED, false)) return;
+        // "Performance while Game mode is on" was the nearest thing to Max
+        if ("2".equals(p.getString(KEY_PROFILE, "-1"))
+                && Settings.Global.getInt(context.getContentResolver(), TURBO, 1) == 1) {
+            Settings.Global.putInt(context.getContentResolver(), TURBO, 2);
+        }
+        p.edit().putBoolean(KEY_LEVEL_MIGRATED, true).remove(KEY_PROFILE).remove(KEY_STEADY_MEMORY).apply();
     }
 
     static final String KEY_AUTOMATIC = "game_mode_automatic";
@@ -105,6 +155,8 @@ final class GameMode {
      */
     static void setActive(Context context, boolean on, boolean automatic) {
         final SharedPreferences prefs = prefs(context);
+        // Off: nothing changes in games, Auto included
+        if (on && automatic && OFF.equals(level(context))) return;
         if (on == isActive(context)) {
             if (on && !automatic) {
                 prefs.edit().putBoolean(KEY_BY_AUTOMATIC, false).apply();
@@ -136,15 +188,8 @@ final class GameMode {
                 edit.putInt(KEY_SAVED_HEADS_UP, -1);
             }
             edit.putBoolean(KEY_BY_AUTOMATIC, automatic);
-            final int profile = Integer.parseInt(prefs.getString(KEY_PROFILE, "-1"));
-            final boolean steadyMemory = prefs.getBoolean(KEY_STEADY_MEMORY, true);
-            if ((profile >= 0 || steadyMemory) && !(automatic
-                    && Settings.Global.getInt(resolver, TURBO, 1) != 0)) {
-                // -1 leaves the profile alone, the memory hold still applies
-                context.sendBroadcast(new Intent(ACTION_SET_PROFILE)
-                        .setPackage(PROFILES_PACKAGE).putExtra("profile", profile)
-                        .putExtra("hold_memory", steadyMemory));
-            }
+            // The clocks are the level's, held in every game by the performance profiles; Game mode on by hand no
+            // longer asks for a profile, which ended that hold for the game (FINDINGS X6).
         } else {
             // Put things back, unless the user changed them in the meantime.
             final int savedFilter = prefs.getInt(KEY_SAVED_FILTER, 0);
@@ -159,7 +204,7 @@ final class GameMode {
                         savedHeadsUp);
                 android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.gamecomfort.launcher"), null);
             }
-            // Does nothing if game mode didn't change the profile or hold the memory clock
+            // Ends a profile or memory hold an older Game mode asked for; does nothing otherwise
             context.sendBroadcast(new Intent(ACTION_RESTORE_PROFILE).setPackage(PROFILES_PACKAGE));
             edit.remove(KEY_SAVED_FILTER).remove(KEY_SAVED_HEADS_UP)
                     .putBoolean(KEY_BY_AUTOMATIC, false);

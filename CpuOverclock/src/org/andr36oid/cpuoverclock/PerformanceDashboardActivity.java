@@ -182,8 +182,19 @@ public class PerformanceDashboardActivity extends Activity {
     private void selectMode(int mode) {
         // Fold the in-game boost into the mode. The watcher reads these flags.
         final ContentResolver cr = getContentResolver();
-        Settings.Global.putInt(cr, GameTurbo.ENABLED,
-                mode == PerformanceProfiles.BATTERY_SAVER ? 0 : 1);
+        // Battery saver ends Game mode's clock hold (Steady or Max); leaving it brings back the level it ended. A level
+        // the player set to Off or Quiet in Game mode stays as it is.
+        final int level = GameTurbo.level(this);
+        final android.content.SharedPreferences saved = getSharedPreferences("dashboard", MODE_PRIVATE);
+        if (mode == PerformanceProfiles.BATTERY_SAVER) {
+            if (level != 0) {
+                saved.edit().putInt("level_before_saver", level).commit();
+                Settings.Global.putInt(cr, GameTurbo.ENABLED, 0);
+            }
+        } else if (saved.contains("level_before_saver")) {
+            if (level == 0) Settings.Global.putInt(cr, GameTurbo.ENABLED, saved.getInt("level_before_saver", 1));
+            saved.edit().remove("level_before_saver").commit();
+        }
         android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.cpuoverclock.launcher"), null);
         // Core pinning stays off in every mode: with the emulator thread held on one core a
         // heavy PSP scene ran at 83 % speed against 87 % when the scheduler placed it.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">Warte darauf, dass der PC seine Internetverbindung teilt</string>
+    <string name="usb_pc_connected">Verbunden - %1$s</string>
+    <string name="usb_pc_title">Internet vom PC</string>
+    <string name="usb_pc_summary">Nutze einen Windows-Computer, um über USB online zu gehen.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows: Netzwerkverbindungen > dein Internet-Adapter > Eigenschaften > Freigabe > Freigabe erlauben und den neuen Adapter wählen.</string>
+    <string name="usb_pc_cable">Zieh USB-Zubehör ab, auch WLAN-Adapter. Verbinde nach dem Auswählen von Start den OTG-Anschluss mit einem Datenkabel mit dem PC.</string>
+    <string name="usb_pc_stop">Zurück lässt die Verbindung laufen. Zum Stoppen Select + Start zwei Sekunden lang halten, das Kabel abziehen oder die Benachrichtigung nutzen.</string>
+    <string name="usb_pc_failed">Der USB-Netzwerkadapter konnte nicht verbunden werden. Prüfe den OTG-Anschluss und versuche es erneut.</string>
+</resources>

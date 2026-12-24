@@ -155,7 +155,7 @@
     </string-array>
     <string name="settings_category">Ayarlar</string>
     <string name="settings_backup">Ayarları yedekle</string>
-    <string name="settings_backup_sub">Başlatıcı, evcil hayvanlar, tuşlar, görünüm, RetroArch ve PPSSPP ayarları, EASYROMS üzerinde tek dosya olarak. Parolalar, saatler ve ekran ayarları hariç.</string>
+    <string name="settings_backup_sub">Başlatıcı, tuşlar, görünüm, RetroArch ve PPSSPP ayarları, EASYROMS üzerinde tek dosya olarak. Parolalar, saatler ve ekran ayarları hariç.</string>
     <string name="settings_restore">Ayarları geri yükle</string>
     <string name="settings_restore_sub">EASYROMS üzerindeki dosyadan, ya da başka bir konsoldan gelen dosyadan</string>
     <string name="settings_restore_ask">Bu konsoldaki ayarlar EASYROMS\'taki ayarlarla değiştirilecek, sonra konsol yeniden başlayacak. Kayıtlı oyunlar olduğu gibi kalır.</string>

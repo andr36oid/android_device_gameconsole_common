@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">耳機偵測</string>
+    <string name="sf_hp_det_normal">正常</string>
+    <string name="sf_hp_det_flipped">已反轉</string>
+    <string name="sf_hp_det_flip_what">反向讀取耳機插孔的開關狀態。</string>
+    <string name="sf_spk_hp_force">喇叭和耳機同時開啟</string>
+    <string name="sf_spk_hp_force_what">同時透過喇叭和耳機輸出音效。</string>
+    <string name="sf_spk_amp">喇叭擴音器</string>
+    <string name="sf_spk_amp_auto">按照掌機檔案的設定</string>
+    <string name="sf_spk_amp_builtin">內置</string>
+    <string name="sf_spk_amp_external">外置</string>
+    <string name="sf_spk_amp_what">哪個擴音器驅動喇叭：聲音晶片內置的擴音器，還是電路板上的獨立擴音器。</string>
+    <string name="sf_max_volume">最大音量</string>
+    <string name="sf_max_volume_what">調低最高音量。音量滑桿的頂端會對應新的上限。</string>
+    <string name="sf_max_volume_full">最大音量</string>
+    <string name="sf_max_volume_90" formatted="false">最大音量的 90%</string>
+    <string name="sf_max_volume_80" formatted="false">最大音量的 80%</string>
+    <string name="sf_max_volume_70" formatted="false">最大音量的 70%</string>
+    <string name="sf_max_volume_60" formatted="false">最大音量的 60%</string>
+    <string name="sf_max_volume_50" formatted="false">最大音量的 50%</string>
+    <string name="sf_max_volume_40" formatted="false">最大音量的 40%</string>
+    <string name="sf_max_volume_30" formatted="false">最大音量的 30%</string>
+    <string name="sf_max_volume_20" formatted="false">最大音量的 20%</string>
+    <string name="sf_max_volume_10" formatted="false">最大音量的 10%</string>
+    <string name="sf_power_chip_log">電源晶片記錄</string>
+    <string name="sf_power_chip_log_what">讓電源晶片（RK817）的充電、電量計和音效部分記錄運作情況。</string>
+    <string name="sf_on">開啟</string>
+    <string name="sf_off">關閉</string>
+    <string name="sf_spk_keep_on">喇叭擴音器保持開啟</string>
+    <string name="sf_spk_keep_on_what">聲音之間也讓擴音器保持運作，而不是靜音幾秒後關閉。</string>
+    <string name="sf_main_body">這裡會播放一小段音樂來檢查聲音。您按下播放後才會發聲。\n\n如果聽起來不對，請選擇「有問題」。andr36oid 會與您逐一嘗試修正。</string>
+    <string name="sf_sounds_good">聲音正常</string>
+    <string name="sf_something_wrong">有問題</string>
+    <string name="sf_all_settings">所有聲音設定</string>
+    <string name="sf_symptoms_title">有甚麼問題？</string>
+    <string name="sf_symptoms_body">請選擇您聽到的情況。andr36oid 會更改一項設定，再播放音樂，然後問您是否好了。除非您選擇是，否則不會保留任何更改。</string>
+    <string name="sf_sym_no_speaker">喇叭沒有聲音</string>
+    <string name="sf_sym_no_headphones">耳機沒有聲音</string>
+    <string name="sf_sym_speaker_with_headphones">插著耳機，喇叭仍然發聲</string>
+    <string name="sf_sym_no_sound">完全沒有聲音</string>
+    <string name="sf_sym_cut_off">聲音開頭被切掉</string>
+    <string name="sf_sym_crackle">大聲時有噼啪聲或嗡嗡聲</string>
+    <string name="sf_sym_hiss">喇叭有沙沙聲</string>
+    <string name="sf_listen_speaker">請拔除耳機，聽喇叭。</string>
+    <string name="sf_listen_headphones">請插上耳機來聽。</string>
+    <string name="sf_listen_both">請插著耳機聽。然後拔除：喇叭應該再次發聲。</string>
+    <string name="sf_listen_any">請聽喇叭；如有耳機，也聽一下耳機。</string>
+    <string name="sf_listen_cut_off">音樂會停下，等幾秒後重新開始。請留意開頭幾個音。</string>
+    <string name="sf_listen_crackle">請用音量鍵把音量調到最大，然後聽。</string>
+    <string name="sf_listen_hiss">音樂已停止。請聽幾秒喇叭。</string>
+    <string name="sf_try_changed">已更改：%1$s 現在是「%2$s」。</string>
+    <string name="sf_try_ask">好了嗎？</string>
+    <string name="sf_try_count">修正 %1$d / %2$d</string>
+    <string name="sf_applying">正在更改設定...</string>
+    <string name="sf_better">好了 - 保留</string>
+    <string name="sf_not_better_next">沒有好轉 - 試下一個</string>
+    <string name="sf_not_better_last">沒有好轉 - 復原</string>
+    <string name="sf_play_after_pause">停頓後播放</string>
+    <string name="sf_stop">停止音樂</string>
+    <string name="sf_quiet">靜音幾秒...</string>
+    <string name="sf_kept">已保留：%1$s 現在是「%2$s」。還有其他問題嗎？</string>
+    <string name="sf_undone">已復原。設定回復原狀。</string>
+    <string name="sf_not_taken">遊戲機沒有接受這項設定。</string>
+    <string name="sf_tried_all">所有修正都沒有幫助，因此一切已回復原狀。可能是遊戲機本身有故障。\n\n如要提交問題報告，請在「所有聲音設定」開啟電源晶片記錄。</string>
+    <string name="sf_no_setting">這部遊戲機沒有可修正此問題的設定。</string>
+    <string name="sf_already_set">有幫助的設定都已套用。這裡沒有其他可以嘗試的了。</string>
+    <string name="sf_hiss_no_fix">沙沙聲來自喇叭擴音器。andr36oid 已會在聲音結束幾秒後關閉它。這裡的設定都無法令它變小。</string>
+    <string name="sf_pick_another">選擇其他問題</string>
+    <string name="sf_back_to_check">返回聲音檢查</string>
+    <string name="sf_move_on">暫時繼續</string>
+    <string name="sf_all_body">andr36oid 的所有聲音設定。選擇一項即可查看用途並試用其他值。除非您選擇保留，否則不會生效。\n\n按 Y 播放音樂。這些設定也在「設定」›「系統」›「Kernel Tweaks」。</string>
+    <string name="sf_not_on_console">這部遊戲機沒有此項</string>
+    <string name="sf_default_mark">%1$s（預設）</string>
+    <string name="sf_default_line">這部遊戲機的預設值：%1$s</string>
+    <string name="sf_media_volume">媒體音量</string>
+    <string name="sf_hp_det_flip_helps">喇叭不響，或聲音一直沒有轉到耳機時可以試試。</string>
+    <string name="sf_spk_hp_force_helps">完全沒有聲音，或耳機一直沒有聲音時可以試試。</string>
+    <string name="sf_spk_amp_helps">耳機正常但喇叭不響時可以試試。</string>
+    <string name="sf_spk_keep_on_helps">靜音後的第一個聲音被切掉時可以試試。如果喇叭一直有沙沙聲，請關閉。</string>
+    <string name="sf_max_volume_helps">大聲時有噼啪聲或嗡嗡聲可以試試。</string>
+    <string name="sf_power_chip_log_helps">只用於問題報告，不會改變聲音。完成後請再關閉。</string>
+    <string name="sf_try_changing">正在更改：%1$s 改為「%2$s」...</string>
+    <string name="sf_undoing">正在復原更改...</string>
+    <string name="sf_keep_ask">播放音樂聽一聽。保留這項更改嗎？</string>
+    <string name="sf_keep">保留</string>
+    <string name="sf_undo">復原</string>
+    <string name="sf_kept_setting">已保留：%1$s 現在是「%2$s」。</string>
+    <string name="sf_paused">Kernel Tweaks 已暫停，所以這裡無法更改任何設定。請到「設定」›「系統」›「Kernel Tweaks」重新開啟。</string>
+    <string name="sf_scroll_hint">L1 和 R1 可捲動文字</string>
+</resources>

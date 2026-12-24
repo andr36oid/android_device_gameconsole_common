@@ -20,10 +20,10 @@
     <string name="charging_warning">Nutze das nie, während die Konsole über ihren anderen Anschluss lädt. Zieh zuerst das Ladegerät ab.</string>
     <string name="charging_refused">Die Konsole lädt gerade. Nutze das nie, während die Konsole über ihren anderen Anschluss lädt. Zieh zuerst das Ladegerät ab.</string>
     <string name="charging_toast">MACH DAS NICHT! Nie gleichzeitig laden und mit einem Computer verbunden sein.</string>
-    <string name="channel_on">Mit Computer verbunden</string>
-    <string name="channel_alert">USB-Modus ausgeschaltet</string>
-    <string name="notification_on_title">USB-Anschluss: mit Computer verbunden</string>
-    <string name="notification_alert_title">USB-Modus ausgeschaltet</string>
+    <string name="channel_on">USB-Gerät</string>
+    <string name="channel_alert">Hinweise vom USB-Gerät</string>
+    <string name="notification_on_title">USB-Gerät</string>
+    <string name="notification_alert_title">USB-Gerät gestoppt</string>
     <string name="notification_alert_text">Ein Ladegerät wurde angeschlossen, deshalb ist der OTG-Anschluss zurück auf Zubehör. Nie gleichzeitig laden und mit einem Computer verbunden sein.</string>
 
     <string name="usb_mode_functions">USB nutzen für</string>
@@ -37,7 +37,7 @@
     <string name="tile_device">Computer</string>
     <!-- USB drive -->
     <string name="usb_drive_title">USB-Laufwerk</string>
-    <string name="usb_drive_intro">Für Karten und eMMC: Dein Computer sieht den ausgewählten Speicher als USB-Stick. Android gibt ihn zuerst frei, und Apps, die ihn verwenden, werden geschlossen. Gib ihn unten mit „Stoppen“ zurück oder starte neu.</string>
+    <string name="usb_drive_intro">Dein Computer sieht den gewählten Speicher als USB-Laufwerk. Android gibt ihn zuerst frei, sodass Apps, die ihn nutzen, geschlossen werden. Halte Start + Select gedrückt, um zu stoppen und den Speicher an Android zurückzugeben.</string>
     <string name="usb_drive_cable">Ein USB-A-auf-USB-C-Kabel funktioniert häufiger als ein USB-C-auf-USB-C-Kabel.</string>
     <string name="usb_drive_easyroms">EASYROMS (SD-Steckplatz %1$d)</string>
     <string name="usb_drive_slot">SD-Steckplatz %1$d</string>
@@ -62,7 +62,7 @@
     <string name="usb_drive_sure">Ich bin sicher</string>
     <string name="usb_drive_countdown">Ich bin sicher (%1$d)</string>
     <string name="usb_drive_sharing">Wird für den Computer freigegeben: %1$s</string>
-    <string name="usb_drive_eject">Wirf ihn zuerst am Computer aus und stoppe dann hier.</string>
+    <string name="usb_drive_eject">Wirf das Laufwerk am Computer aus, bevor du Start + Select zum Stoppen gedrückt hältst.</string>
     <string name="usb_drive_stop">Stoppen und an Android zurückgeben</string>
     <string name="usb_drive_working">Speicher wird für den Computer oder wieder für Android freigegeben</string>
     <string name="usb_drive_failed">Dieser Speicher konnte nicht freigegeben werden. Er ist möglicherweise belegt oder wurde entfernt.</string>
@@ -72,7 +72,7 @@
 
     <!-- Disc image -->
     <string name="usb_drive_image_title">Disc-Abbild</string>
-    <string name="usb_drive_image_hint">Gib eine .iso- oder .img-Datei aus EASYROMS/isos frei. EASYROMS bleibt in Android verfügbar.</string>
+    <string name="usb_drive_image_hint">Lege ISO- oder Disk-Images in EASYROMS/isos ab oder erstelle hier ein Disk-Image. Wähle, ob dein Computer es als CD/DVD oder als USB-Laufwerk sieht.</string>
     <string name="usb_drive_image_empty">Lege .iso- oder .img-Dateien in den Ordner isos direkt auf EASYROMS.</string>
     <string name="usb_drive_image_unavailable">EASYROMS muss in Android eingebunden sein, damit du ein Disc-Abbild freigeben kannst.</string>
     <string name="usb_drive_image_names">Nutze einfache Dateinamen (A-Z, a-z, 0-9, Leerzeichen, Punkte, Bindestriche und Unterstriche) mit höchstens 91 Zeichen. Beginne mit einem Buchstaben oder einer Zahl und vermeide zwei Punkte hintereinander.</string>
@@ -139,16 +139,16 @@
     <string name="controller_xinput_summary">Standard für Windows-Spiele. Verwendet das Xbox-360-Controllerprotokoll.</string>
     <string name="controller_gamepad_summary">Ein standardmäßiges USB-Gamepad mit Tasten, zwei Sticks und Steuerkreuz.</string>
     <string name="controller_keyboard_summary">Mit einer vollständigen PC-Tastatur über Steuerkreuz und Tasten tippen. Linker Stick: Mauszeiger.</string>
-    <string name="controller_about">Die Konsole als USB-Controller für einen Computer verwenden.</string>
-    <string name="controller_battery">Die Konsole läuft im Controller-Modus mit ihrem Akku. Ladegerät am anderen Anschluss zuerst abziehen.</string>
-    <string name="controller_busy">USB-Laufwerksmodus vor dem Controller-Modus stoppen.</string>
+    <string name="controller_about">Verwende die Konsole als USB-Controller für einen Computer.</string>
+    <string name="controller_battery">Die Konsole läuft während der USB-Emulation mit ihrem Akku. Zieh vorher das Ladegerät am anderen Anschluss ab.</string>
+    <string name="controller_busy">Stoppe zuerst die laufende Sitzung des USB-Geräts.</string>
     <string name="controller_active">Controller-Modus - %1$s</string>
     <string name="controller_exit">Select + Start 2 Sekunden gedrückt halten zum Stoppen. Power stoppt ebenfalls. Fn oder Select + L1 ist Guide.</string>
     <string name="controller_connected">Verbunden</string>
     <string name="controller_disconnected">Nicht verbunden - USB-Datenkabel anschließen.</string>
     <string name="controller_preparing">Controller wird vorbereitet</string>
     <string name="controller_stopped">Controller gestoppt. Die Steuerung ist wieder in Android.</string>
-    <string name="controller_failed">Controller-Modus fehlgeschlagen. Zum USB-Modus zurückkehren und erneut versuchen.</string>
+    <string name="controller_failed">Das USB-Gerät konnte nicht starten. Geh zum Emulator zurück und versuche es erneut.</string>
     <string name="controller_stop">Controller-Modus stoppen</string>
     <string name="controller_brightness">Bildschirmhelligkeit (Lautstärketasten)</string>
     <string name="keyboard_layout">Tastaturbeschriftungen (an das Computerlayout anpassen)</string>
@@ -168,7 +168,7 @@
     <string name="keyboard_wheel_down">Nach unten scrollen ↓</string>
     <string name="keyboard_legend">Steuerkreuz: auswählen · A: Taste halten · B: Rück · X: Leertaste · Y / Start: Eingabe\nLinker Stick: Zeiger · Rechter Stick: scrollen · L2 / R2: links / rechts · Stick-Klick: Mitte\nSelect + A / B / X: links / rechts / Mitte · Select + Stick: scrollen\nTasten unter der Tastatur anklicken: Ziehen umschalten · Lautstärke: Helligkeit</string>
     <string name="usb_device_title">USB-Gerät</string>
-    <string name="usb_device_about">Wähle die Funktionen, die der Computer über ein USB-Kabel sieht. MTP und PTP verwenden oben den Android-Gerätemodus.</string>
+    <string name="usb_device_about">Lass die Konsole für einen Computer als USB-Gamepad, Tastatur, Laufwerk und mehr auftreten.</string>
     <string name="usb_device_preset">Schnellauswahl</string>
     <string name="usb_device_pc">PC-Einrichtung</string>
     <string name="usb_device_input">Tastatur &amp; Maus</string>
@@ -181,14 +181,14 @@
     <string name="usb_device_target">Speicherziel</string>
     <string name="usb_device_pick_storage">Wähle ein verfügbares Laufwerk oder Disc-Abbild.</string>
     <string name="usb_device_start">Start</string>
-    <string name="usb_device_session">USB-Gerätesitzung öffnen</string>
+    <string name="usb_device_session">USB-Gerät öffnen</string>
     <string name="usb_device_controllers_conflict">Es kann immer nur ein Controllertyp verwendet werden.</string>
     <string name="usb_device_endpoint_limit">Diese Kombination überschreitet das USB-Endpunkt- oder FIFO-Budget.</string>
     <string name="usb_device_empty">Wähle mindestens eine USB-Funktion.</string>
     <string name="usb_device_debugging_off">Schalte zuerst USB-Debugging in den Entwickleroptionen ein.</string>
     <string name="usb_device_policy_unavailable">Die Prüfung der USB-Funktionen ist nicht verfügbar. Starte die Einstellungen neu und versuche es erneut.</string>
     <string name="usb_device_boot_hint">Starte den PC neu und drücke hier auf der Tastatur die Boot-Menütaste (oft F12, F11, Esc oder F8).</string>
-    <string name="usb_device_failed">USB-Gerätesitzung fehlgeschlagen. Stoppe sie, prüfe Kabel und Speicher und versuche es erneut.</string>
+    <string name="usb_device_failed">Das USB-Gerät konnte nicht starten. Der Grund steht unten.</string>
     <string name="usb_device_preparing">USB-Gerät wird vorbereitet</string>
     <string name="usb_device_stop">Stoppen</string>
     <string name="usb_device_exit">Select + Start 2 Sekunden gedrückt halten zum Stoppen. Power stoppt ebenfalls, solange das Display an ist.</string>
@@ -266,30 +266,30 @@
     <string name="usb_webusb_summary">Die andr36oid-Website auf Computern mit WebUSB-Benachrichtigungen anzeigen.</string>
     <string name="usb_virtual_create">Virtuelles Laufwerk erstellen</string>
     <string name="usb_virtual_summary">Ein Abbild in EASYROMS/isos erstellen und formatieren und es dann als beschreibbaren USB-Stick freigeben.</string>
-    <string name="usb_virtual_manage">Disc-Abbilder und virtuelle Laufwerke</string>
+    <string name="usb_virtual_manage">Disk-Images</string>
     <string name="usb_virtual_name">Name (.img wird ergänzt)</string>
     <string name="usb_virtual_size">Benutzerdefinierte Größe in GB</string>
     <string name="usb_virtual_sizes">1 GB|4 GB|8 GB|16 GB|32 GB|64 GB|Benutzerdefinierte Größe</string>
     <string name="usb_virtual_filesystems">FAT32|exFAT|NTFS|ext4</string>
     <string name="usb_virtual_label">Datenträgerbezeichnung</string>
-    <string name="usb_virtual_default_label">USB DRIVE</string>
+    <string name="usb_virtual_default_label">IMAGE1</string>
     <string name="usb_virtual_available">Bis zu %1$d GB verfügbar, nachdem 1 GB reserviert wurde. Größen verwenden 1 GB = 1024 × 1024 × 1024 Byte; maximal 1024 GB.</string>
     <string name="usb_virtual_fat32">FAT32: größte Kompatibilität mit Fernsehern, Autoradios und Konsolen; einzelne Dateien müssen kleiner als 4 GB sein.</string>
     <string name="usb_virtual_exfat">exFAT: große Dateien auf modernen Windows-, macOS- und Linux-Systemen.</string>
     <string name="usb_virtual_ntfs">NTFS: große Dateien, hauptsächlich für Windows-PCs.</string>
     <string name="usb_virtual_ext4">ext4: nativer Linux-Speicher; Windows und die meisten Fernseher können ihn nicht öffnen.</string>
-    <string name="usb_virtual_allocation">Bei exFAT oder FAT muss jedes Byte zugewiesen werden, daher kann ein großes Abbild mehrere Minuten brauchen. Lass die Konsole eingeschaltet, bis dies fertig ist.</string>
+    <string name="usb_virtual_allocation">Bei FAT oder exFAT wird der Platz nach und nach geschrieben, statt sofort reserviert zu werden. Große Images brauchen länger; lass die Konsole eingeschaltet.</string>
     <string name="usb_virtual_bad_name">Beginne mit einem Buchstaben oder einer Zahl. Verwende nur englische Buchstaben, Zahlen, Leerzeichen, Punkte, Bindestriche oder Unterstriche, höchstens 87 Zeichen. Keine zwei Punkte hintereinander und kein Leerzeichen oder Punkt am Ende.</string>
-    <string name="usb_virtual_bad_label">Verwende Buchstaben, Zahlen, Leerzeichen, Bindestriche oder Unterstriche. Grenzen: FAT32 11, exFAT 15, NTFS 32, ext4 16 Zeichen.</string>
+    <string name="usb_virtual_bad_label">Verwende lateinische Buchstaben, Zahlen, Leerzeichen, Bindestriche oder Unterstriche. FAT32 erlaubt 1 bis 11 Zeichen und darf nicht mit einem Leerzeichen beginnen; exFAT erlaubt 15, NTFS 32 und ext4 16 Zeichen.</string>
     <string name="usb_virtual_bad_size">Wähle eine ganze Zahl von 1 bis 1024 GB, nach der mindestens 1 GB auf EASYROMS frei bleibt. Der freie Speicher kann sich geändert haben; aktualisiere und versuche es erneut.</string>
     <string name="usb_virtual_fat_limit">EASYROMS ist als FAT32 formatiert und kann kein einzelnes Abbild von 4 GB oder größer aufnehmen. Wähle ein kleineres Abbild oder verwende eine exFAT-Karte.</string>
     <string name="usb_virtual_exists">Ein Abbild mit diesem Namen gibt es bereits. Wähle einen anderen Namen.</string>
     <string name="usb_virtual_unavailable">Binde eine beschreibbare EASYROMS-Karte ein, bevor du Abbilder erstellst, reparierst oder löschst.</string>
-    <string name="usb_virtual_working">Virtuelles Laufwerk wird bearbeitet</string>
-    <string name="usb_virtual_allocate">Abbildspeicher wird zugewiesen</string>
+    <string name="usb_virtual_working">Disk-Image wird erstellt</string>
+    <string name="usb_virtual_allocate">Speicher wird zugewiesen</string>
     <string name="usb_virtual_partition">Partitionstabelle wird geschrieben</string>
-    <string name="usb_virtual_format">Laufwerk wird formatiert</string>
-    <string name="usb_virtual_flush">Abbild wird auf der Karte gespeichert</string>
+    <string name="usb_virtual_format">Wird formatiert</string>
+    <string name="usb_virtual_flush">Disk-Image wird auf der Karte gespeichert</string>
     <string name="usb_virtual_validate">Abbild und freien Speicher werden geprüft</string>
     <string name="usb_virtual_done">Abbildvorgang abgeschlossen</string>
     <string name="usb_virtual_cancelled">Abbildvorgang abgebrochen</string>
@@ -300,7 +300,7 @@
     <string name="usb_virtual_repair_confirm">Sichere wichtige Dateien zuerst. Eine Reparatur kann dieses Abbild ändern. Es darf nicht freigegeben, geöffnet oder von einer anderen App eingebunden sein. Die NTFS-Reparatur hier behebt nur häufige Fehler; Windows chkdsk kann weiterhin nötig sein. Wenn du die Reparatur abbrichst, muss das Dateisystem eventuell erneut geprüft werden.</string>
     <string name="usb_virtual_delete">Abbild löschen</string>
     <string name="usb_virtual_delete_confirm">Dieses Abbild und alle darin enthaltenen Dateien dauerhaft löschen? Es darf nicht freigegeben, geöffnet oder von einer anderen App eingebunden sein.</string>
-    <string name="usb_virtual_layout">Die Reparatur unterstützt virtuelle Laufwerke mit einer einzelnen MBR-Partition ab 1 MiB und einem FAT32-, exFAT-, NTFS- oder ext4-Dateisystem.</string>
+    <string name="usb_virtual_layout">Die Reparatur unterstützt Disk-Images mit einer MBR-Partition ab 1 MiB und einem Dateisystem FAT32, exFAT, NTFS oder ext4.</string>
     <string name="usb_virtual_changed">Das Abbild wurde geändert. Aktualisiere die Liste, bevor du es erneut versuchst.</string>
     <string name="usb_virtual_recovery">Ein unterbrochener Vorgang konnte nicht sicher bereinigt werden. Stecke die beschreibbare EASYROMS-Karte erneut ein und aktualisiere dann. Beende die Freigabe und schließe alle Apps, die das Abbild verwenden.</string>
     <string name="usb_charging_title">Ladegerät abziehen</string>

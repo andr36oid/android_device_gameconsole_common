@@ -171,18 +171,38 @@ public class UsbCheckFragment extends PreferenceFragment {
         return m;
     }
 
+    /**
+     * A computer at the other end of the cable talks to the console. The page said "Nothing is plugged in" then, which
+     * read as a broken port to a tester whose PC was showing the console's cards (clone #22).
+     */
+    private static boolean linkedToComputer() {
+        final File[] ports = new File("/sys/class/udc").listFiles();
+        if (ports != null) for (File port : ports) {
+            try (BufferedReader r = new BufferedReader(new FileReader(new File(port, "state")))) {
+                if ("configured".equals(r.readLine())) return true;
+            } catch (IOException e) {
+                // no answer: not linked
+            }
+        }
+        return false;
+    }
+
     private void refresh() {
         if (mTable == null || getActivity() == null) return;
         final boolean wifiOn = wifiOn();
+        final boolean radiosOff = radiosOff();
         final boolean portIsDevice = new UsbMode(getActivity()).isDevice();
+        final boolean linked = linkedToComputer();
         final List<UsbCheck.Result> results = new ArrayList<>();
         for (UsbScan.Device d : UsbScan.scan(new File(UsbScan.SYSFS))) {
-            results.add(UsbCheck.check(d, mTable, mWifiIds, wifiOn));
+            results.add(UsbCheck.check(d, mTable, mWifiIds, wifiOn, radiosOff));
         }
 
         final StringBuilder body = new StringBuilder();
         body.append("Wi-Fi: ").append(wifiOn ? "on" : "off")
+                .append(radiosOff ? "   radio drivers: off (Kernel Tweaks)" : "")
                 .append("   USB port: ").append(portIsDevice ? "computer" : "accessories")
+                .append(linked ? "   connected to a computer" : "")
                 .append("   table: ").append(mTable.size()).append(" IDs\n\n");
         mTree = UsbCheck.tree(UsbScan.buses(new File(UsbScan.SYSFS)), results);
         body.append(mTree).append('\n');
@@ -195,7 +215,7 @@ public class UsbCheckFragment extends PreferenceFragment {
                 + "Date:  " + new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date())
                 + "\nBuild: " + Build.DISPLAY + "\n" + shown;
         save(mDetails);
-        rebuild(results, portIsDevice);
+        rebuild(results, portIsDevice, linked);
     }
 
     /**
@@ -204,7 +224,7 @@ public class UsbCheckFragment extends PreferenceFragment {
      * put. When a device comes or goes, the focus goes back to the device it
      * was on.
      */
-    private void rebuild(List<UsbCheck.Result> results, boolean portIsDevice) {
+    private void rebuild(List<UsbCheck.Result> results, boolean portIsDevice, boolean linked) {
         final Context ctx = getActivity();
         final List<Preference> rows = new ArrayList<>();
         if (portIsDevice) {
@@ -218,8 +238,8 @@ public class UsbCheckFragment extends PreferenceFragment {
             final Preference p = new Preference(ctx);
             p.setKey("none");
             p.setSelectable(false);
-            p.setTitle(R.string.usb_check_none);
-            p.setSummary(R.string.usb_check_none_summary);
+            p.setTitle(linked ? R.string.usb_check_computer : R.string.usb_check_none);
+            p.setSummary(linked ? R.string.usb_check_computer_summary : R.string.usb_check_none_summary);
             rows.add(p);
         }
         for (UsbCheck.Result r : results) {
@@ -299,6 +319,8 @@ public class UsbCheckFragment extends PreferenceFragment {
                 return getString(R.string.usb_check_wifi_off);
             case NOT_STARTED:
                 return getString(R.string.usb_check_not_started);
+            case RADIOS_OFF:
+                return getString(R.string.usb_check_radios_off);
             case NO_POWER:
                 return getString(R.string.usb_check_no_power);
             case CD_MODE:
@@ -355,6 +377,20 @@ public class UsbCheckFragment extends PreferenceFragment {
         final int v = Settings.Global.getInt(getActivity().getContentResolver(),
                 Settings.Global.WIFI_ON, 0);
         return v == 1 || v == 2;
+    }
+
+    /**
+     * Kernel Tweaks > Disable radios at boot (module.no_radios=1): the kernel refuses
+     * every Wi-Fi and Bluetooth driver this start. The node is 0444, so any app reads it;
+     * it is missing on kernels without the gate, which then counts as radios on.
+     */
+    private static boolean radiosOff() {
+        try (BufferedReader r = new BufferedReader(
+                new FileReader("/sys/module/module/parameters/no_radios"))) {
+            return "Y".equals(r.readLine());
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     /** files/usb-check.txt, read by the problem report (runs as root) */

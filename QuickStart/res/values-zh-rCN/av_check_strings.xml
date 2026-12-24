@@ -28,4 +28,7 @@
     <string name="av_sound_ready">准备好就播放吧。</string>
     <string name="av_sound_play">播放测试音乐</string>
     <string name="av_sound_play_again">再播一次</string>
+    <string name="av_chip_xyswap">交换 X 和 Y</string>
+    <string name="av_xy_off">关闭</string>
+    <string name="av_xy_both">两者</string>
 </resources>

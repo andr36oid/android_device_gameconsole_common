@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Dla testerów. Domyślnie wyłączone. Daj nam znać, jak działają.</string>
     <string name="kt_exact_fps">Dokładny licznik klatek</string>
     <string name="kt_exact_fps_summary">Nakładka wydajności zlicza wszystkie klatki gry bez szacowania.</string>
+    <string name="kt_exact_fps_why">Włącz, aby porównać szybkość lub ustawienia: liczone są też krótkie przycięcia i zgubione klatki. Ma znaczenie tylko przy włączonej nakładce wydajności. To wciąż funkcja eksperymentalna, więc wyłącz ją, jeśli liczba wygląda na błędną.</string>
     <string name="kt_mem_compaction">Kompresuj pamięć aplikacji w tle</string>
     <string name="kt_mem_compaction_summary">Zwalnia pamięć dla otwartej gry. Wymaga jądra 5.10.</string>
+    <string name="kt_mem_compaction_why">Wypróbuj na konsoli z 1 GB pamięci lub mniej, jeśli aplikacje są często zamykane albo grze brakuje pamięci. Kosztem jest trochę pracy procesora przy wychodzeniu z aplikacji, a powrót do niej może potrwać chwilę dłużej.</string>
     <string name="kt_mem_freezer">Zamrażaj aplikacje w tle</string>
     <string name="kt_mem_freezer_summary">Aplikacje w tle nie korzystają z procesora, dopóki do nich nie wrócisz. Wymaga jądra 5.10.</string>
+    <string name="kt_mem_freezer_why">Włącz, jeśli opuszczone aplikacje nadal zużywają baterię w tle gry. Kosztem jest to, że taka aplikacja nic nie zsynchronizuje ani nie dokończy, dopóki jej znów nie otworzysz. Aplikacje, które podczas pracy pokazują powiadomienie, np. odtwarzacz muzyki, działają dalej.</string>
     <string name="kt_tether_phone_mac">Naprawa tetheringu USB w niektórych telefonach</string>
     <string name="kt_tether_phone_mac_what">Używa adresu sieciowego wybranego przez telefon dla konsoli zamiast losowego.</string>
     <string name="kt_tether_phone_mac_why">Dla telefonów, na których tethering USB się łączy, ale żadna strona się nie ładuje. Zostaw wyłączone, jeśli tethering działa. Po zmianie odłącz telefon i podłącz go ponownie.</string>
     <string name="kt_wireless_display">Wyświetlanie bezprzewodowe</string>
     <string name="kt_wireless_display_summary">Przesyła ekran konsoli przez Wi-Fi Direct. Zużywa więcej pamięci i działa po ponownym uruchomieniu.</string>
+    <string name="kt_wireless_display_why">Włącz, aby bez kabla widzieć konsolę na telewizorze z dublowaniem ekranu (Miracast). Kosztem jest większe zużycie pamięci nawet bez przesyłania, a nie każdy telewizor i adapter Wi-Fi zadziała.</string>
     <string name="kt_wireless_display_unsupported">Ten adapter Wi-Fi nie zgłasza obsługi Wi-Fi Direct.</string>
+    <string name="kt_media_at_boot">Usługi multimediów przy starcie</string>
+    <string name="kt_media_at_boot_summary">Wył.: usługi odtwarzające wideo i dekodujące multimedia uruchamiają się przy pierwszej potrzebie, dzięki czemu zostaje około 10 MB wolnej pamięci więcej. Wł.: uruchamiają się razem z konsolą, jak dotychczas. Działa po restarcie.</string>
+    <string name="kt_media_at_boot_why">Włącz, jeśli pierwszy film po uruchomieniu startuje z opóźnieniem albo aplikacja wideo ma kłopot z odtwarzaniem. Kosztem jest około 10 MB mniej wolnej pamięci dla gier.</string>
 </resources>

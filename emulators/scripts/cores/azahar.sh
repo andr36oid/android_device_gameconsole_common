@@ -58,6 +58,12 @@ patch --batch --forward --no-backup-if-mismatch -d "$build/source" -p1 -i "$here
 patch --batch --forward --no-backup-if-mismatch -d "$build/source" -p1 -i "$here/azahar-a36-speed.patch" >/dev/null
 # L3 + R1 switches the screen layout in a game (the layout that ships since rc3, 2026-12-10).
 patch --batch --forward --no-backup-if-mismatch -d "$build/source" -p1 -i "$here/azahar-a36-layout.patch" >/dev/null
+# Android captures joyMouse as a relative mouse. Feed its motion to the lower-screen stylus.
+patch --batch --forward --no-backup-if-mismatch -d "$build/source" -p1 -i "$here/azahar-a36-mouse.patch" >/dev/null
+# Offer only compiled renderers. Treat an old Software setting as Auto on Android.
+patch --batch --forward --no-backup-if-mismatch -d "$build/source" -p1 -i "$here/azahar-a36-graphics-api.patch" >/dev/null
+# Keep the joyMouse activation chord out of the game.
+patch --batch --forward --no-backup-if-mismatch -d "$build/source" -p1 -i "$here/azahar-a36-sticks.patch" >/dev/null
 xz -dc "$here/azahar.profdata.xz" > "$build/azahar.profdata"
 
 flags='-march=armv8-a -mtune=cortex-a35 -mno-outline-atomics -O3 -flto=thin -mllvm -static-func-full-module-prefix=false'

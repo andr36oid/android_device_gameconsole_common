@@ -131,7 +131,8 @@ public class KernelTweaksFragment extends PreferenceFragment {
             new AlertDialog.Builder(c)
                 .setMessage(R.string.kt_reset_confirm)
                 .setPositiveButton(R.string.kt_reset, (d, w) -> {
-                    for (Tweak t : mTweaks) SystemProperties.set(t.prop(), "");
+                    // sleep type: the helper knows whether deep sleep was switched off here
+                    for (Tweak t : mTweaks) SystemProperties.set(t.prop(), "sleep_type".equals(t.key) ? "default" : "");
                     SystemProperties.set(BOOT_RAM_PROP, "");
                     android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
                     mChanged = true;
@@ -291,7 +292,9 @@ public class KernelTweaksFragment extends PreferenceFragment {
             String started=get("sys.andr36oid.ktb."+t.key);
             return started.isEmpty()?"false":started;
         }
-        final String v = get(t.currentProp());
+        // the Deep sleep switch and the start check change it without the helper
+        String v = "sleep_type".equals(t.key) ? LauncherControlsProvider.direct(t) : "";
+        if (v.isEmpty()) v = get(t.currentProp());
         return v.isEmpty() ? def(t) : v;
     }
 
@@ -420,9 +423,10 @@ public class KernelTweaksFragment extends PreferenceFragment {
 
     // ---------------------------------------------------------------------------- changes
 
-    /** save one tweak; the default is saved as "" so it follows the kernel */
+    /** save one tweak; the default is saved as "" so it follows the kernel, only the sleep type in full:
+     * the helper hands it on to the Deep sleep switch */
     private void save(Tweak t, String value) {
-        SystemProperties.set(t.prop(), value.equals(def(t)) ? "" : value);
+        SystemProperties.set(t.prop(), value.equals(def(t)) && !"sleep_type".equals(t.key) ? "" : value);
         android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
         mChanged = true;
         apply(t.key);
@@ -444,7 +448,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
 
     static synchronized void saveFromLauncher(Tweak tweak,String value) {
         requireSingleRequest(tweak.key);
-        SystemProperties.set(tweak.prop(),value.equals(def(tweak))?"":value);
+        SystemProperties.set(tweak.prop(),value.equals(def(tweak))&&!"sleep_type".equals(tweak.key)?"":value);
         android.app.ActivityThread.currentApplication().getContentResolver().notifyChange(android.net.Uri.parse("content://org.andr36oid.kerneltweaks.launcher"), null);
         requestSingleChange(tweak.key);
     }
@@ -677,7 +681,27 @@ public class KernelTweaksFragment extends PreferenceFragment {
 
     // ---------------------------------------------------------------------------- dialogs
 
+    private void showXYSwap(Tweak t) {
+        final String saved = get(t.prop());
+        final int mask = Tweaks.xyMask(saved);
+        final boolean[] sides = { (mask & 1) != 0, (mask & 2) != 0 };
+        final CharSequence[] names = { getString(R.string.kt_stick_sens_left_title),
+                getString(R.string.kt_stick_sens_right_title) };
+        new AlertDialog.Builder(getActivity())
+            .setTitle(t.title)
+            .setMultiChoiceItems(names, sides, (d, which, on) -> sides[which] = on)
+            .setPositiveButton(android.R.string.ok, (d, w) ->
+                    save(t, Integer.toString((sides[0] ? 1 : 0) | (sides[1] ? 2 : 0))))
+            .setNeutralButton(R.string.kt_explain, (d, w) -> showDoc(t))
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
     private void showChoice(Tweak t) {
+        if (Tweaks.XY_SWAP.equals(t.key)) {
+            showXYSwap(t);
+            return;
+        }
         final String def = def(t);
         final String cur = cur(t);
         final List<String> values = new ArrayList<>(Arrays.asList(t.values));
@@ -695,7 +719,7 @@ public class KernelTweaksFragment extends PreferenceFragment {
             .setSingleChoiceItems(labels, checked, (d, which) -> {
                 d.dismiss();
                 final String picked = values.get(which);
-                if (t.confirm != 0 && !picked.equals(cur)) {
+                if (t.warning(picked, cur) != 0) {
                     new AlertDialog.Builder(getActivity())
                         .setTitle(t.title)
                         .setMessage(t.confirm)

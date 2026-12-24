@@ -247,6 +247,7 @@ install_release_worker() {
   while IFS="$(printf '\t')" read -r dir uuid dev opts; do
     [ -n "$dir" ] || continue
     set_card "$dir" "$uuid" "$dev" "$opts"
+    [ "$IMAGE_FOLDER" = darkosen ] || continue
     candidate="$IMAGE_DIR/$request"
     [ "$CARD_RW" = 1 ] && [ "$(readlink -f "$IMAGE_DIR")" = "$IMAGE_DIR" ] && [ -f "$candidate" ] && [ ! -L "$candidate" ] || continue
     "$SUPPORT" release-check "$candidate" "$REL_JOB" >> "$STATE/release-install.log" 2>&1 || continue

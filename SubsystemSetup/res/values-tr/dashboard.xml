@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="asl_dashboard">dArkOSen paneli</string>
-  <string name="asl_install">dArkOSen kurulumu</string>
-  <string name="asl_missing">dArkOSen 10152026 arşivinden çıkarılan .img dosyasını EASYROMS, dahili depolama veya SD2 üzerindeki subsystem/darkosen klasörüne kopyalayın. Daha yeni imajlar çalışabilir ancak test edilmemiştir. Başka bir Linux dağıtımı için gelişmiş ayarları kullanın.</string>
+  <string name="asl_dashboard">Oyun sistemi paneli</string>
+  <string name="asl_install">Oyun sistemini kur</string>
+  <string name="asl_missing">EASYROMS, dahili depolama veya SD2 üzerindeki subsystem/darkosen klasörüne çıkarılmış bir oyun sistemi .img dosyası kopyalayın. Test etmediğimiz imajlar çalışmayabilir. Başka bir Linux dağıtımı için Gelişmiş\'i kullanın.</string>
   <string name="asl_setup_body">İlk kurulum ortak klasörleri ve sistem değişiklik katmanını hazırlar. Bittiğinde buraya dönersiniz ve Linux’u ne zaman başlatacağınızı seçebilirsiniz.</string>
   <string name="asl_start_setup">İlk kurulumu başlat</string>
-  <string name="asl_images">dArkOSen imajını seç</string>
+  <string name="asl_images">Bir oyun sistemi imajı seç</string>
   <string name="asl_change">İmaj değiştirmek sistem değişikliklerini ve EmulationStation ayarlarını sıfırlar. Oyunlar ve kayıtlar ortak depolamada kalır. İmaja geri dönerken ayarları geri almak için mevcut değişiklikleri koruyun.</string>
   <string name="asl_keep_overlay">Mevcut sistem değişikliklerini koru</string>
   <string name="asl_storage">Depolama kullanımı</string>
   <string name="asl_health">Durum ve son açılış günlüğü</string>
   <string name="asl_config">Yapılandırma</string>
-  <string name="asl_optimize">dArkOSen’i optimize et</string>
+  <string name="asl_optimize">Oyun sistemini optimize et</string>
   <string name="asl_optimize_body">Seçilen imajın sıkıştırılmış EROFS kopyasını oluşturur. Doğrulanan kopya her zaman tercih edilir. Varsayılan olarak doğrulama sonrası asıl dosya silinir; isterseniz saklayabilirsiniz. Birkaç dakika sürebilir. Konsolu güç kaynağına bağlı tutun.</string>
   <string name="asl_keep_original">Asıl imajı sakla</string>
   <string name="asl_launch_icon">EmulationStation’ı uygulama listesinde göster</string>
@@ -33,7 +33,7 @@
   <string name="asl_sync_note">ROM klasörleri iki sistemde de kullanılabilir. Eşitleme favorileri ve oyun geçmişini birleştirir, eksik açıklama ve görselleri aktarır. RetroArch eşitlemesi isteğe bağlıdır ve tuş atamalarını kapsamaz.</string>
   <string name="asl_native_help">Yerel kontroller uyumlu andr36oid konuk modu çekirdeği gerektirir. Genel Linux imajları normal giriş arayüzünü korur.</string>
   <string name="asl_empty">Kullanılabilir imaj yok</string>
-  <string name="asl_launch_confirm">Android’deki çalışmanızı kaydedin. Linux ekranı devralır; çıkınca Android’e dönersiniz.</string>
+  <string name="asl_launch_confirm">Devam etmeden önce Android\'deki çalışmanızı kaydedin. Linux\'tan çıkmak sizi Android\'e geri döndürür.</string>
   <string name="asl_op_progress">%1$s - %2$s yazıldı - %3$s saniye</string>
   <string name="asl_sync_favorite">Favoriler</string>
   <string name="asl_sync_playcount">Oynama sayısı</string>

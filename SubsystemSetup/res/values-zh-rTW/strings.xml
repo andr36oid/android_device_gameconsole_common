@@ -11,7 +11,7 @@
     <string name="subsystem_setup">設定步驟</string>
     <string name="subsystem_step_image">1. 複製映像檔</string>
     <string name="subsystem_step_image_summary">開啟遊戲卡的 EASYROMS（遊戲）磁碟，建立 subsystem/darkosen/ 資料夾，再把遊戲系統的 .img 檔放進去。如果檔案已壓縮，請先解壓縮。</string>
-    <string name="subsystem_step_ports">2. 新增移植遊戲</string>
+    <string name="subsystem_step_ports">2. 加入移植遊戲並遊玩</string>
     <string name="subsystem_step_ports_summary">將移植遊戲放入同一張卡的 ports/ 資料夾，再開啟下方的 EmulationStation 或 PortMaster。離開子系統即可回到 Android。</string>
     <string name="subsystem_open_es">開啟 EmulationStation</string>
     <string name="subsystem_open_es_summary">瀏覽並遊玩 Linux 移植遊戲</string>
@@ -157,6 +157,8 @@
     <string name="rel_e_system">這個版本需要較新的 andr36oid。請先更新系統。</string>
     <string name="rel_e_busy">遊戲系統正在使用，或有其他工作正在執行。請等工作完成後再試。</string>
     <string name="rel_e_stopped">安裝已停止，原本的版本仍可使用。</string>
+    <string name="rel_e_first_stopped">安裝已停止。</string>
+    <string name="rel_e_first_setup">無法完成安裝。請開啟記錄檔查看詳細資訊。</string>
     <string name="rel_e_power">無法讓掌機保持喚醒，因此沒有套用變更。</string>
     <string name="rel_e_exists">遊戲卡上已有同名檔案。請移動檔案或重新命名後再試。</string>
     <string name="rel_e_setup">新版本未能正常啟動，已還原先前的版本。</string>
@@ -278,5 +280,6 @@
     <string name="ct_release_replace_title">用 %2$s 取代 %1$s？</string>
     <string name="ct_release_replace_text">%2$s 下載並檢查完成後，%1$s 及其本身的設定會被刪除。遊戲、存檔和遊戲記憶卡上的 BIOS 檔案會保留。</string>
   <string name="asl_daijishou_cores">允許啟動器在遊戲系統中啟動遊戲（在 dArkOS 中玩）</string>
-  <string name="asl_daijishou_disabled">在遊戲系統中啟動遊戲的功能已關閉。請在 andr36oid 分頁開啟 dArkOS，按 B，再到 Settings 開啟。或選擇其他模擬器。</string>
+  <string name="asl_daijishou_disabled">在遊戲系統中啟動遊戲的功能已關閉。請在 andr36oid 分頁開啟 dArkOS，按 B，再到 設定 開啟。或選擇其他模擬器。</string>
+    <string name="ct_import_card_image">這是整張遊戲系統卡的映像檔，不是背景容器用的根檔案系統。要玩的話，請複製到遊戲卡的 subsystem/darkosen 資料夾，再選擇「重新搜尋」。</string>
 </resources>

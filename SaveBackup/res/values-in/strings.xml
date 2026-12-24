@@ -144,7 +144,7 @@
     </string-array>
     <string name="settings_category">Pengaturan</string>
     <string name="settings_backup">Cadangkan pengaturan</string>
-    <string name="settings_backup_sub">Peluncur, hewan peliharaan, tombol, tampilan, RetroArch dan PPSSPP, dalam satu berkas di EASYROMS. Tanpa kata sandi, jam, dan pengaturan layar.</string>
+    <string name="settings_backup_sub">Peluncur, tombol, tampilan, RetroArch dan PPSSPP, dalam satu berkas di EASYROMS. Tanpa kata sandi, jam, dan pengaturan layar.</string>
     <string name="settings_restore">Pulihkan pengaturan</string>
     <string name="settings_restore_sub">Dari berkas di EASYROMS, atau dari berkas konsol lain</string>
     <string name="settings_restore_ask">Pengaturan di konsol ini akan diganti dengan pengaturan dari EASYROMS, lalu konsol dimulai ulang. Simpanan game tetap seperti semula.</string>

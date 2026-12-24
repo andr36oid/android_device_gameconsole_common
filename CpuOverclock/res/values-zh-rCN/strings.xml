@@ -125,4 +125,8 @@
     <string name="perf_cat_limits">速度限制</string>
     <string name="perf_status">当前运行：CPU 最高 %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">当前运行：CPU 最高 %1$s</string>
+    <string name="keep_question">每次启动都使用这个速度，还是只使用到掌机重启为止？选择每次启动后，如果某次启动没有完成，就会自动关闭它。</string>
+    <string name="keep_every_boot">每次启动</string>
+    <string name="keep_until_restart">直到重启</string>
+    <string name="keep_dropped">每次启动时保留的速度已关闭：使用它启动后，掌机很快就重启了。</string>
 </resources>

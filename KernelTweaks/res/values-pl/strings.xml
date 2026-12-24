@@ -133,7 +133,7 @@
     <string name="kt_sleep_test_processors">Zatrzymaj po wyłączeniu rdzeni</string>
     <string name="kt_sleep_test_core">Zatrzymaj tuż przed zaśnięciem</string>
     <string name="kt_sleep_test_what">Przechodzi przez kroki zasypiania, ale zatrzymuje się na wybranym kroku, czeka 5 sekund i budzi się ponownie. Konsola nigdy naprawdę nie zasypia, kiedy to jest włączone.</string>
-    <string name="kt_sleep_test_why">Pomaga zawęzić, gdzie zawodzi sen. Jeśli zawiesza się na „Zatrzymaj po wyłączeniu rdzeni”, problem jest przed firmware\'em. Jeśli wszystko działa do „Zatrzymaj tuż przed zaśnięciem”, to firmware albo sprzęt. Resetuje się po ponownym uruchomieniu konsoli, więc nie da się tym zablokować konsoli.</string>
+    <string name="kt_sleep_test_why">Pomaga ustalić, gdzie sen się psuje. Jeśli „Zatrzymaj po wyłączeniu rdzeni” się zawiesza, problem leży przed oprogramowaniem układowym. Jeśli wszystko działa do „Zatrzymaj tuż przed zaśnięciem”, winne jest oprogramowanie układowe albo sprzęt. Resetuje się po restarcie konsoli, więc nie da się w tym utknąć.</string>
 
     <string name="kt_dc_det">Wykrywanie ładowarki</string>
     <string name="kt_dc_det_auto">Domyślne dla tej konsoli</string>
@@ -144,6 +144,10 @@
     <string name="kt_input_nearest_step">Wejście ładowarki: najbliższy krok</string>
     <string name="kt_input_nearest_step_what">Układ zasilania przyjmuje tylko kilka limitów prądu wejściowego (450, 850 lub 1500 mA i więcej). Zwykle konsola wybiera krok poniżej tego, o co prosi, więc 800 mA staje się 450 mA. Po włączeniu wybiera najbliższy krok, więc 800 mA staje się 850 mA. Działa przy następnym podłączeniu ładowarki.</string>
     <string name="kt_input_nearest_step_why">Wypróbuj, jeśli konsola ładuje bardzo wolno albo wcale na dobrej ładowarce. Wyłączone to sposób, w jaki konsola zawsze ładowała.</string>
+    <string name="kt_battery_stay_on" formatted="false">Działaj dalej przy 0%</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Android nie wyłącza już konsoli, gdy bateria pokazuje 0%.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Lepiej zostaw to wyłączone. Konsola działa, aż zabraknie prądu, i po prostu gaśnie: wszystko, co niezapisane, przepada, gry i zapisy na karcie SD mogą się uszkodzić, a tak głębokie rozładowanie trwale zużywa baterię. Ma to sens tylko wtedy, gdy konsola pokazuje 0% na długo przed tym, jak bateria jest naprawdę pusta.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">Na pewno? Przy 0% konsola może zgasnąć w każdej chwili, bez ostrzeżenia i bez zapisu. Może to uszkodzić pliki na karcie SD, także gry i zapisy, i zużywa baterię. Jeśli tego używasz, zapisuj często i jak najszybciej podłącz ładowarkę.</string>
     <string name="kt_sleep_console">Log jądra podczas snu</string>
     <string name="kt_sleep_console_y">Wstrzymany podczas snu</string>
     <string name="kt_sleep_console_n">Działa dalej</string>
@@ -184,6 +188,9 @@
     <string name="kt_boot_boost">Pełna częstotliwość podczas uruchamiania</string>
     <string name="kt_boot_boost_what">Procesor działa z najwyższą częstotliwością, dopóki Android nie zakończy uruchamiania.</string>
     <string name="kt_boot_boost_why">Konsola uruchamia się szybciej. Wyłącz, jeśli podczas uruchamiania robi się zbyt gorąca albo uruchamia się ponownie.</string>
+    <string name="kt_boot_anim_half">Animacja startowa w 30 klatkach</string>
+    <string name="kt_boot_anim_half_what">Pokazuje połowę klatek animacji startowej, w tym samym tempie. Dotyczy to też powrotu z systemu gier.</string>
+    <string name="kt_boot_anim_half_why">Konsola uruchamia się trochę szybciej, bo procesor ma mniej pracy. Ruch wygląda mniej płynnie. Animacje, które i tak są wolniejsze, się nie zmieniają.</string>
     <string name="kt_perf_metrics_off">Wyłącz zbieranie danych o wydajności</string>
     <string name="kt_perf_metrics_off_what">Wyłącza nakładkę wydajności i wykresy w menu zasilania oraz przestaje w tle odczytywać liczby, na których się opierają (liczba klatek, procesor, temperatura, bateria, pamięć i karta SD).</string>
     <string name="kt_perf_metrics_off_why">Oszczędza odrobinę czasu procesora zużywanego na odczyty, przydatne przy wyciskaniu ostatnich klatek z ciężkiej gry. Bez tego nie ma liczb, które pokazałyby, co robi gra.</string>
@@ -201,10 +208,10 @@
     <string name="kt_zram_100" formatted="false">100% pamięci RAM</string>
     <string name="kt_zram_algorithm">Pakowanie pamięci skompresowanej</string>
     <string name="kt_zram_algorithm_what">Jak pamięć skompresowana pakuje to, co przechowuje.</string>
-    <string name="kt_zram_algorithm_why">LZ4 jest najszybszy i najczęstszy wybór. LZO pakuje odrobinę ciaśniej. Deflate mieści najwięcej aplikacji, ale zużywa czas procesora przy każdym przełączeniu aplikacji.</string>
+    <string name="kt_zram_algorithm_why">LZ4 jest najszybszy i najczęstszy wybór. LZO pakuje odrobinę ciaśniej. Zstd mieści najwięcej aplikacji, ale zużywa czas procesora przy każdym przełączeniu aplikacji.</string>
     <string name="kt_zram_lz4">LZ4 (najszybszy)</string>
     <string name="kt_zram_lzo">LZO (mniejszy)</string>
-    <string name="kt_zram_deflate">Deflate (najmniejszy)</string>
+    <string name="kt_zram_zstd">Zstd (najmniejszy)</string>
 
     <string name="kt_cache_pressure">Czyszczenie pamięci podręcznej plików</string>
     <string name="kt_cache_pressure_what">Jak szybko jądro zapomina, jakie pliki i foldery niedawno sprawdzało.</string>
@@ -223,7 +230,7 @@
     <string name="kt_scheduler_deadline">Sortowane (mq-deadline)</string>
     <string name="kt_scheduler_none">Tak jak przychodzą (none)</string>
     <string name="kt_scheduler_what">Czy jądro sortuje i grupuje odczyty i zapisy przed wysłaniem ich do karty, czy po prostu wysyła je po kolei.</string>
-    <string name="kt_scheduler_why">Sortowane utrzymuje system płynnym podczas dużego kopiowania. „Tak jak przychodzą” ma mniejszy narzut i może być szybsze na dobrych kartach. Na tanich albo podrobionych kartach sortowane jest zwykle bezpieczniejszym wyborem.</string>
+    <string name="kt_scheduler_why">Sortowane utrzymuje system płynnym podczas dużego kopiowania. „Tak jak przychodzą” ma mniejszy narzut i może być szybsze na dobrych kartach. Na tanich lub podrobionych kartach sortowanie zwykle jest bezpieczniejsze.</string>
 
     <string name="kt_sd1_readahead">Karta systemowa: wyprzedzające czytanie</string>
     <string name="kt_sd2_readahead">Druga karta: wyprzedzające czytanie</string>
@@ -287,12 +294,12 @@
     <string name="kt_log_level_7">Informacje</string>
     <string name="kt_log_level_8">Wszystko</string>
     <string name="kt_log_level_what">Jak dużo jądro zapisuje do logu, który przetrwa awarię lub ponowne uruchomienie.</string>
-    <string name="kt_log_level_why">Więcej szczegółów to większa szansa, że linia wyjaśniająca zawieszenie trafi do raportu problemu. „Wszystko” jest bardzo gadatliwe i może trochę zwolnić konsolę.</string>
+    <string name="kt_log_level_why">Więcej szczegółów to większa szansa, że linia wyjaśniająca zawieszenie trafi do raportu o problemie. „Wszystko” jest bardzo gadatliwe i może trochę spowolnić konsolę.</string>
 
     <string name="kt_panic_restart">Uruchom ponownie po awarii jądra</string>
     <string name="kt_panic_never">Nigdy, zostań na awarii</string>
     <string name="kt_panic_restart_what">Jak długo konsola czeka po awarii jądra, zanim uruchomi się ponownie sama.</string>
-    <string name="kt_panic_restart_why">Szybkie ponowne uruchomienie szybciej wraca cię do gry, a raport problemu wciąż ma log awarii. „Nigdy” trzyma konsolę zamrożoną, żeby było widać, że to awaria, a nie tylko zawieszenie, ale musisz przytrzymać Power, aby ją wyłączyć.</string>
+    <string name="kt_panic_restart_why">Szybki restart szybko wraca do grania, a raport o problemie nadal zawiera log awarii. „Nigdy” trzyma konsolę zamrożoną, żebyś widział, że to awaria, a nie zawieszenie, ale wyłączysz ją, przytrzymując przycisk zasilania.</string>
 
     <string name="kt_oops_panic">Traktuj błędy sterowników jak awarie</string>
     <string name="kt_oops_panic_what">Gdy sterownik napotka poważny błąd (oops), jądro normalnie kontynuuje bez niego. Z tą opcją konsola zamiast tego uruchamia się ponownie.</string>
@@ -327,6 +334,10 @@
     <string name="kt_cma_default">Domyślne jądra (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size_what">Ile pamięci jest odkładane przy starcie na ekran, grafikę i dekodowanie wideo (CMA). Reszta zostaje dla aplikacji.</string>
     <string name="kt_cma_size_why">Mniej daje grom i aplikacjom więcej miejsca, co pomaga na konsolach z 1 GB i 512 MB. Za mało i filmy albo niektóre emulatory się nie uruchomią. Jeśli tak się stanie, wróć do domyślnej wartości.</string>
+
+    <string name="kt_kmalloc_small">Oszczędna pamięć jądra</string>
+    <string name="kt_kmalloc_small_what">Daje małym danym w jądrze po 64 bajty zamiast 128. Zwalnia to około 4 MB dla gier i aplikacji.</string>
+    <string name="kt_kmalloc_small_why">Zostaw włączone, chyba że Wi-Fi, karta SD albo urządzenie USB zaczęło sprawiać problemy. Wyłączenie wyklucza tę przyczynę, a pamięć jest używana jak dawniej.</string>
 
     <string name="kt_cpu_idle">Wyłączanie bezczynnych rdzeni</string>
     <string name="kt_cpu_idle_what">Pozwala bezczynnym rdzeniom wejść w głębszy stan oszczędzania energii. Wyłączone trzyma je w najpłytszym.</string>
@@ -428,4 +439,11 @@
     <string name="kt_spk_amp_what">Który wzmacniacz napędza głośnik: ten w układzie dźwiękowym czy osobny na płytce.</string>
     <string name="kt_spk_amp_why">Bliźniacze płytki klonów mogą się tu różnić. Jeśli słuchawki działają, ale głośnik milczy, a żadne z dwóch ustawień słuchawek powyżej nie pomaga, spróbuj drugiego wzmacniacza. Działa od następnego dźwięku.</string>
     <string name="kt_axis_flipped">Odwrócona</string>
+    <string name="kt_stick_xyswap">Zamień X i Y</string>
+    <string name="kt_stick_xyswap_both">Oba drążki</string>
+    <string name="kt_stick_xyswap_what">Zamienia lewo z prawem i górę z dołem na wybranym drążku.</string>
+    <string name="kt_stick_xyswap_why">Użyj tego, jeśli wychylenie drążka w prawo przesuwa cię w górę lub w dół. Wybierz fizyczny drążek, nawet jeśli zamieniłeś oba drążki. Sprawdź wynik w teście kontrolera.</string>
+    <string name="kt_spk_keep_on">Trzymaj wzmacniacz głośnika włączony</string>
+    <string name="kt_spk_keep_on_what">Wzmacniacz działa między dźwiękami zamiast wyłączać się po kilku sekundach ciszy.</string>
+    <string name="kt_spk_keep_on_why">Niektóre wzmacniacze budzą się tak wolno, że pierwszy dźwięk po ciszy ginie. Przy tej opcji pierwszy dźwięk się odtwarza, ale cichy szum słychać, dopóki konsola nie śpi, a bateria zużywa się trochę szybciej. Podczas snu wzmacniacz się wyłącza, więc pierwszy dźwięk po śnie lub restarcie nadal może zginąć. Słuchawki działają jak dotąd.</string>
 </resources>

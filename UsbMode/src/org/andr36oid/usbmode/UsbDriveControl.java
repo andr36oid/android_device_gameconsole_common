@@ -41,6 +41,21 @@ final class UsbDriveControl {
                 || "start".equals(SystemProperties.get(PREFIX + "request"));
     }
 
+    static boolean pcActive() {
+        return PcInternet.active(SystemProperties.get(PREFIX + "target"), busy() && !working());
+    }
+
+    static void startInternet(Context context, int protocol) {
+        if (busy() || (protocol != UsbFunctions.NETWORK && protocol != UsbFunctions.RNDIS)) return;
+        SystemProperties.set(PREFIX + "functions", Integer.toString(protocol));
+        SystemProperties.set(PREFIX + "owner", Integer.toString(Process.myPid()));
+        SystemProperties.set(PREFIX + "target", "internet");
+        SystemProperties.set(PREFIX + "request", "start");
+        context.startForegroundService(new Intent(context, UsbModeService.class));
+        context.getContentResolver().notifyChange(
+                android.net.Uri.parse("content://org.andr36oid.usbmode.launcher"), null);
+    }
+
     static void start(Context context, UsbDrive.Offer offer, boolean ro, boolean cdrom) {
         final boolean image = offer.kind == UsbDrive.Kind.IMAGE;
         SystemProperties.set(PREFIX + "target", image ? "file" : offer.node);

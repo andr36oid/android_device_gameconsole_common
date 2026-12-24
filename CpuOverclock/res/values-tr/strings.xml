@@ -126,4 +126,8 @@
     <string name="perf_cat_limits">Hız sınırı</string>
     <string name="perf_status">Şu anda çalışıyor: CPU %1$s değerine kadar · %2$d°C</string>
     <string name="perf_status_no_temp">Şu anda çalışıyor: CPU %1$s değerine kadar</string>
+    <string name="keep_question">Bu hızı her açılışta mı, yoksa yalnızca konsol yeniden başlayana kadar mı kullanmak istersin? Her açılışta: tamamlanmayan bir açılış bunu yeniden kapatır.</string>
+    <string name="keep_every_boot">Her açılışta</string>
+    <string name="keep_until_restart">Yeniden başlatılana kadar</string>
+    <string name="keep_dropped">Her açılış için tutulan hız kapatıldı: konsol, bu hızla yapılan bir açılıştan kısa süre sonra yeniden başladı.</string>
 </resources>

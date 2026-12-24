@@ -95,7 +95,15 @@ public final class LauncherControlsProvider extends ContentProvider {
                 Binder.restoreCallingIdentity(identity);
             }
         }
-        if("set".equals(method)) {
+        if("set".equals(method)&&"game_mode_level".equals(arg)) {
+            // owner 2026-12-19: one Game mode with levels; the launcher's Everyday tile picks one
+            String value=extras==null?null:extras.getString("value");
+            if(value==null||!java.util.Arrays.asList(GameMode.LEVELS).contains(value))throw new IllegalArgumentException("Unsupported level");
+            final long identity=Binder.clearCallingIdentity();
+            try{if(!GameMode.setLevel(getContext(),value))throw new IllegalStateException("Game mode level was not saved");}
+            finally{Binder.restoreCallingIdentity(identity);}
+            getContext().getContentResolver().notifyChange(Uri.parse("content://org.andr36oid.gamecomfort.launcher"),null);
+        } else if("set".equals(method)) {
             if(extras==null||!extras.containsKey("on")||!("game_mode".equals(arg)||"automatic".equals(arg)||"brightness_rules".equals(arg)))throw new IllegalArgumentException("Unsupported control");
             boolean on=extras.getBoolean("on");
             FutureTask<Void> change=new FutureTask<>(()->{
@@ -110,11 +118,14 @@ public final class LauncherControlsProvider extends ContentProvider {
                 return null;
             });
             if(Looper.myLooper()==Looper.getMainLooper())change.run();else new Handler(Looper.getMainLooper()).post(change);
-            try{change.get(3,TimeUnit.SECONDS);getContext().getContentResolver().notifyChange(Uri.parse("content://org.andr36oid.gamecomfort.launcher"),null);}catch(Exception e){throw new IllegalStateException("Game mode change did not complete",e);}
+            // a change that has not started by the timeout is called off, so "failed" means it did not happen;
+            // one that already started is waited for and counts as done
+            try{try{change.get(3,TimeUnit.SECONDS);}catch(java.util.concurrent.TimeoutException late){if(change.cancel(false))throw late;change.get();}getContext().getContentResolver().notifyChange(Uri.parse("content://org.andr36oid.gamecomfort.launcher"),null);}catch(Exception e){throw new IllegalStateException("Game mode change did not complete",e);}
         } else if(!"snapshot".equals(method))return null;
         Bundle result=new Bundle();
         result.putBoolean("game_mode",GameMode.isActive(getContext()));
         result.putBoolean("automatic",GameMode.isAutomatic(getContext()));
+        result.putBundle("game_mode_level",level());
         result.putBoolean("brightness_rules",BrightnessRules.enabled(getContext()));
         // tells the launcher that "set brightness_rules" exists; without it the tile opens the page as before
         result.putBoolean("brightness_rules_set",true);
@@ -124,6 +135,19 @@ public final class LauncherControlsProvider extends ContentProvider {
         if(target!=null){result.putString("continue_label",target.label);result.putString("continue_package",target.pkg);}
         result.putBoolean("game_open",Continue.wasGameOpen(getContext()));
         return result;
+    }
+    /** The level as a launcher choice (kind, values, labels as the launcher's options read them). */
+    private Bundle level(){
+        Bundle b=new Bundle();String level=GameMode.level(getContext());
+        String[] labels=getContext().getResources().getStringArray(R.array.game_mode_level_entries);
+        int at=java.util.Arrays.asList(GameMode.LEVELS).indexOf(level);
+        b.putString("key","game_mode_level");b.putString("part","playing");b.putString("kind","choice");
+        b.putString("label",getContext().getString(R.string.game_mode_title));
+        b.putString("value",labels[Math.max(at,0)]);b.putString("selected",level);
+        b.putStringArray("values",GameMode.LEVELS);b.putStringArray("labels",labels);
+        b.putString("help",getContext().getResources().getStringArray(R.array.game_mode_level_summaries)[Math.max(at,0)]);
+        b.putBoolean("on",GameMode.isActive(getContext()));
+        return b;
     }
     public Cursor query(Uri u,String[] p,String s,String[] a,String o){return null;}
     public String getType(Uri u){return null;}

@@ -125,4 +125,8 @@
     <string name="perf_cat_limits">Limite de velocidade</string>
     <string name="perf_status">Em execução: CPU até %1$s · %2$d°C</string>
     <string name="perf_status_no_temp">Em execução: CPU até %1$s</string>
+    <string name="keep_question">Usar esta velocidade em cada arranque, ou só até a consola reiniciar? Em cada arranque: um arranque que não termine desliga-a outra vez.</string>
+    <string name="keep_every_boot">Em cada arranque</string>
+    <string name="keep_until_restart">Até reiniciar</string>
+    <string name="keep_dropped">A velocidade mantida para cada arranque foi desligada: a consola reiniciou pouco depois de um arranque com ela.</string>
 </resources>

@@ -4,6 +4,9 @@
 # andr36oid-apkinstall: the root half of the APK installer. The app runs as the system
 # user, which can't read EASYROMS, so this lists and installs the APKs in its apk folder.
 #
+# init runs "boot" at every start: it looks for APKs in that folder and starts the app
+# (CheckService) only if there is one, so a start without any costs no app process.
+#
 # The app writes $DIR/request and starts us with ctl.start:
 #   action=scan     wait up to 90 s for EASYROMS, then write $DIR/list:
 #                   "SIZE<tab>MTIME<tab>MODE<tab>NAME" per APK (top level of apk/
@@ -24,6 +27,7 @@
 # APKINSTALL_* variables are for testing on a PC (tests/run-tests.sh):
 #   APKINSTALL_DIR       in place of /data/misc/andr36oid-apkinstall
 #   APKINSTALL_EASYROMS  EASYROMS folder ("" = not mounted)
+#   APKINSTALL_MOUNTS    mount table, in place of /proc/mounts
 #   APKINSTALL_PM        command run in place of pm (gets the same arguments)
 
 DIR=${APKINSTALL_DIR:-/data/misc/andr36oid-apkinstall}
@@ -32,6 +36,7 @@ if [ -z "$EASYROMS_ID" ] && [ "$(getprop sys.andr36oid.easyroms.ready 2>/dev/nul
 	EASYROMS_ID="public:179,7"
 fi
 WAIT_S=90
+MOUNTS=${APKINSTALL_MOUNTS:-/proc/mounts}
 
 log() {
 	[ -x /system/bin/log ] && /system/bin/log -t andr36oid-apkinstall "$*"
@@ -57,15 +62,16 @@ pm_cmd() {
 
 # EASYROMS folder, empty while it isn't mounted
 easyroms() {
-	local id state uuid
-	if testing; then
+	local dev dir rest
+	if testing && [ -z "$APKINSTALL_MOUNTS" ]; then
 		echo "$APKINSTALL_EASYROMS"
 		return 0
 	fi
-	sm list-volumes public </dev/null 2>/dev/null | while read -r id state uuid; do
-		[ "$id" = "$EASYROMS_ID" ] && [ "$state" = mounted ] && [ -d "/mnt/media_rw/$uuid" ] &&
-			echo "/mnt/media_rw/$uuid"
-	done
+	# from the mount table: "sm list-volumes" starts a Java program, about a second of CPU a time
+	while read -r dev dir rest; do
+		[ "$dev" = "/dev/block/vold/$EASYROMS_ID" ] || continue
+		case $dir in /mnt/media_rw/*) echo "$dir"; return 0 ;; esac
+	done <"$MOUNTS"
 }
 
 # The apk folder; FAT names are case-insensitive but the exFAT driver keeps the case
@@ -112,15 +118,42 @@ apk_mode() {
 	fi
 }
 
-scan() {
-	local e="" i=0 dir f name
+# wait_easyroms ; sets $e to the EASYROMS folder, waits for it to be mounted
+wait_easyroms() {
+	local i=0
+	e=
 	while [ $i -lt $WAIT_S ]; do
 		e=$(easyroms)
 		[ -n "$e" ] && break
 		testing && break
+		# the card has no EASYROMS: nothing to wait for
+		[ -z "$EASYROMS_ID" ] && break
 		sleep 1
 		i=$((i + 1))
 	done
+}
+
+# boot ; starts the app if there is an APK it may have to ask about
+boot() {
+	local e dir f
+	wait_easyroms
+	[ -n "$e" ] && dir=$(apk_dir "$e") || return 0
+	for f in "$dir"/*.[aA][pP][kK]; do
+		[ -f "$f" ] || continue
+		if testing; then
+			echo "start $f"
+		else
+			/system/bin/cmd activity start-service --user 0 -n org.andr36oid.apkinstall/.CheckService >/dev/null 2>&1 ||
+				log "boot: can't start the app"
+		fi
+		return 0
+	done
+	return 0
+}
+
+scan() {
+	local e dir f name
+	wait_easyroms
 	: >"$DIR/list.tmp"
 	if [ -z "$e" ]; then
 		mv -f "$DIR/list.tmp" "$DIR/list"
@@ -179,6 +212,11 @@ install() {
 	mv -f "$DIR/result.tmp" "$DIR/result"
 	status "done"
 }
+
+if [ "$1" = boot ]; then
+	boot
+	exit 0
+fi
 
 mkdir -p "$DIR"
 case $(grep '^action=' "$DIR/request" 2>/dev/null | head -n 1) in

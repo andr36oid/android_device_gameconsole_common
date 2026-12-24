@@ -1,9 +1,9 @@
-Flycast 2.7-andr36oid (com.flycast.emulator, versionCode 3306) - GPL-2.0
+Flycast 2.7-andr36oid (com.flycast.emulator, versionCode 3308) - GPL-2.0
 
-Published by andr36oid, from the Flycast project's source (sha256 f45ad058a207c70494605fbeee79b00e83f733ad4b9df3285233fa72a9279bc8).
-Changed for andr36oid: built from our fork for arm64 only with Cortex-A35 and Mali changes, sound on a worker thread, hardware depth presets for Crazy Taxi 2, Soul Reaver, and Marvel vs. Capcom 2, and deferred render waits for Dead or Alive 2 and Soul Reaver, plus fast vector math by default for the RDC-0140 Dead or Alive 2 disc
+Published by andr36oid, from the Flycast project's source (sha256 f654b1316df2e247deea92e95ac1b4df97fba89ebacfa15dd970bd10e05be9ad).
+Changed for andr36oid: built from our fork for arm64 only with Cortex-A35 and Mali changes, sound on a worker thread in every game, a faster SH4 and ARM7 translator, a Naomi and Atomiswave ROM cache file, less memory, wait-loop skipping, hardware depth presets for Crazy Taxi 2, Soul Reaver, and Marvel vs. Capcom 2, deferred render waits for Dead or Alive 2 and Soul Reaver, fast vector math for the RDC-0140 Dead or Alive 2 disc, and translucent sorting fixes for seven games
 Download: https://github.com/andr36oid/flycast
-Source: https://github.com/andr36oid/flycast/tree/4947af883fea00a165f96a878003505d1b88b6d7
+Source: https://github.com/andr36oid/flycast/tree/5cb7eeb051b8daa24b3356928b0ed42ae395ecf3
 
 ================================================================================
                     GNU GENERAL PUBLIC LICENSE

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The tutorial's sound check (SoundCheck.java). Written by
+     /andr36oid/tooling/tests/quickstart/gen_sound_strings.py: the sf_ copies of kt_
+     strings come from KernelTweaks, so they match Settings > Kernel Tweaks. -->
+<resources>
+    <string name="sf_hp_det_flip">Определение наушников</string>
+    <string name="sf_hp_det_normal">Обычно</string>
+    <string name="sf_hp_det_flipped">Перевёрнуто</string>
+    <string name="sf_hp_det_flip_what">Читает переключатель в разъёме наушников наоборот.</string>
+    <string name="sf_spk_hp_force">Динамик и наушники всегда включены</string>
+    <string name="sf_spk_hp_force_what">Звук идёт одновременно через динамик и наушники.</string>
+    <string name="sf_spk_amp">Усилитель динамика</string>
+    <string name="sf_spk_amp_auto">Как указано в файлах консоли</string>
+    <string name="sf_spk_amp_builtin">Встроенный</string>
+    <string name="sf_spk_amp_external">Внешний</string>
+    <string name="sf_spk_amp_what">Какой усилитель приводит в действие динамик: встроенный в звуковой чип или отдельный на плате.</string>
+    <string name="sf_max_volume">Максимальная громкость</string>
+    <string name="sf_max_volume_what">Снижает самый высокий уровень громкости. Верхняя граница ползунка громкости становится новым пределом.</string>
+    <string name="sf_max_volume_full">Полная громкость</string>
+    <string name="sf_max_volume_90" formatted="false">90% полной громкости</string>
+    <string name="sf_max_volume_80" formatted="false">80% полной громкости</string>
+    <string name="sf_max_volume_70" formatted="false">70% полной громкости</string>
+    <string name="sf_max_volume_60" formatted="false">60% полной громкости</string>
+    <string name="sf_max_volume_50" formatted="false">50% полной громкости</string>
+    <string name="sf_max_volume_40" formatted="false">40% полной громкости</string>
+    <string name="sf_max_volume_30" formatted="false">30% полной громкости</string>
+    <string name="sf_max_volume_20" formatted="false">20% полной громкости</string>
+    <string name="sf_max_volume_10" formatted="false">10% полной громкости</string>
+    <string name="sf_power_chip_log">Лог чипа питания</string>
+    <string name="sf_power_chip_log_what">Разрешает частям чипа питания (RK817), отвечающим за зарядку, контроль заряда и звук, писать в лог, что они делают.</string>
+    <string name="sf_on">Вкл.</string>
+    <string name="sf_off">Выкл.</string>
+    <string name="sf_spk_keep_on">Не выключать усилитель динамика</string>
+    <string name="sf_spk_keep_on_what">Оставляет усилитель включённым между звуками, а не выключает его после нескольких секунд тишины.</string>
+    <string name="sf_main_body">Здесь играет короткая мелодия для проверки звука. Пока вы её не включите, ничего не зазвучит.\n\nЕсли что-то звучит не так, выберите «Что-то не так». andr36oid вместе с вами попробует исправления, по одному.</string>
+    <string name="sf_sounds_good">Звук в порядке</string>
+    <string name="sf_something_wrong">Что-то не так</string>
+    <string name="sf_all_settings">Все настройки звука</string>
+    <string name="sf_symptoms_title">Что не так?</string>
+    <string name="sf_symptoms_body">Выберите, что вы слышите. andr36oid изменит одну настройку, снова включит мелодию и спросит, стало ли лучше. Без вашего «да» ничего не останется изменённым.</string>
+    <string name="sf_sym_no_speaker">Нет звука из динамика</string>
+    <string name="sf_sym_no_headphones">Нет звука в наушниках</string>
+    <string name="sf_sym_speaker_with_headphones">Динамик играет и с наушниками</string>
+    <string name="sf_sym_no_sound">Звука нет совсем</string>
+    <string name="sf_sym_cut_off">Начало звука обрезается</string>
+    <string name="sf_sym_crackle">Треск или гул на большой громкости</string>
+    <string name="sf_sym_hiss">Динамик шипит</string>
+    <string name="sf_listen_speaker">Отключите наушники и послушайте динамик.</string>
+    <string name="sf_listen_headphones">Подключите наушники и послушайте их.</string>
+    <string name="sf_listen_both">Послушайте с подключёнными наушниками. Потом выньте их: динамик должен снова заиграть.</string>
+    <string name="sf_listen_any">Послушайте динамик, а если есть наушники, то и их.</string>
+    <string name="sf_listen_cut_off">Мелодия остановится, подождёт несколько секунд и начнётся снова. Слушайте её первые ноты.</string>
+    <string name="sf_listen_crackle">Кнопками громкости выкрутите звук на максимум и послушайте.</string>
+    <string name="sf_listen_hiss">Мелодия выключена. Послушайте динамик несколько секунд.</string>
+    <string name="sf_try_changed">Изменено: %1$s теперь «%2$s».</string>
+    <string name="sf_try_ask">Стало лучше?</string>
+    <string name="sf_try_count">Исправление %1$d из %2$d</string>
+    <string name="sf_applying">Меняю настройку...</string>
+    <string name="sf_better">Лучше - оставить</string>
+    <string name="sf_not_better_next">Не лучше - следующее</string>
+    <string name="sf_not_better_last">Не лучше - отменить</string>
+    <string name="sf_play_after_pause">Включить после паузы</string>
+    <string name="sf_stop">Остановить мелодию</string>
+    <string name="sf_quiet">Несколько секунд тишины...</string>
+    <string name="sf_kept">Оставлено: %1$s теперь «%2$s». Что-то ещё не так?</string>
+    <string name="sf_undone">Отменено. Настройка снова как была.</string>
+    <string name="sf_not_taken">Консоль не приняла эту настройку.</string>
+    <string name="sf_tried_all">Ни одно исправление не помогло, поэтому всё вернулось как было. Возможно, неисправна сама консоль.\n\nДля отчёта о проблеме включите лог чипа питания во «Всех настройках звука».</string>
+    <string name="sf_no_setting">На этой консоли нет настройки, которая это исправит.</string>
+    <string name="sf_already_set">Настройки, которые могут помочь, уже включены. Больше здесь нечего попробовать.</string>
+    <string name="sf_hiss_no_fix">Шипит усилитель динамика. andr36oid и так выключает его через несколько секунд после звука. Никакая настройка здесь не сделает шипение тише.</string>
+    <string name="sf_pick_another">Выбрать другую проблему</string>
+    <string name="sf_back_to_check">Назад к проверке звука</string>
+    <string name="sf_move_on">Пока дальше</string>
+    <string name="sf_all_body">Все настройки звука в andr36oid. Выберите одну, чтобы прочитать, что она делает, и попробовать другое значение. Оно останется, только если вы его оставите.\n\nY включает мелодию. Эти настройки есть и в Настройки › Система › Настройки ядра.</string>
+    <string name="sf_not_on_console">Нет на этой консоли</string>
+    <string name="sf_default_mark">%1$s (по умолчанию)</string>
+    <string name="sf_default_line">По умолчанию на этой консоли: %1$s</string>
+    <string name="sf_media_volume">Громкость мультимедиа</string>
+    <string name="sf_hp_det_flip_helps">Попробуйте, если динамик молчит или звук никогда не переходит в наушники.</string>
+    <string name="sf_spk_hp_force_helps">Попробуйте, если звука нет совсем или в наушниках никогда нет звука.</string>
+    <string name="sf_spk_amp_helps">Попробуйте, если наушники работают, а динамик молчит.</string>
+    <string name="sf_spk_keep_on_helps">Попробуйте, если первый звук после тишины обрезается. Выключите, если динамик всё время шипит.</string>
+    <string name="sf_max_volume_helps">Попробуйте, если громкий звук трещит или гудит.</string>
+    <string name="sf_power_chip_log_helps">Только для отчёта о проблеме. Звук не меняет. Потом выключите обратно.</string>
+    <string name="sf_try_changing">Меняю: %1$s на «%2$s»...</string>
+    <string name="sf_undoing">Отменяю изменение...</string>
+    <string name="sf_keep_ask">Включите мелодию и послушайте. Оставить это изменение?</string>
+    <string name="sf_keep">Оставить</string>
+    <string name="sf_undo">Отменить</string>
+    <string name="sf_kept_setting">Оставлено: %1$s теперь «%2$s».</string>
+    <string name="sf_paused">Настройки ядра приостановлены, поэтому здесь ничего не изменится. Включите их снова в Настройки › Система › Настройки ядра.</string>
+    <string name="sf_scroll_hint">L1 и R1 прокручивают текст</string>
+</resources>

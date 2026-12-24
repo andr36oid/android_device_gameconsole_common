@@ -118,6 +118,8 @@ type Setup struct {
 	noroms       bool   // the card has no EASYROMS partition
 	easyromsLate bool   // EASYROMS wasn't mounted yet: its steps run when it is
 	installing   bool   // InstallAPKs is running: poll waits
+	appsJob      bool   // the app page's job is running: poll waits
+	appsTried    bool   // InstallAPKs tried every app the setup's page asked for
 
 	logMu sync.Mutex
 	// Lines collects the log in tests
@@ -220,7 +222,7 @@ func (s *Setup) setupDone() bool {
 
 // poll gives the worker a chance to pick up new requests.
 func (s *Setup) poll() {
-	if s.Poll != nil && !s.installing {
+	if s.Poll != nil && !s.installing && !s.appsJob {
 		s.Poll()
 	}
 }

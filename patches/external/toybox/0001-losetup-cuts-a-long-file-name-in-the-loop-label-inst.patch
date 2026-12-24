@@ -1,0 +1,28 @@
+From 4d80be7f72d463ceca8e284941aadeadbe58e843 Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Tue, 17 Nov 2026 20:47:35 +0000
+Subject: [PATCH] losetup cuts a long file name in the loop label instead of
+ failing
+
+---
+ toys/other/losetup.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/toys/other/losetup.c b/toys/other/losetup.c
+index 27d25a1..40fa4dd 100644
+--- a/toys/other/losetup.c
++++ b/toys/other/losetup.c
+@@ -111,7 +111,9 @@ static int loopback_setup(char *device, char *file)
+       if (racy && errno == EBUSY) return 1;
+       perror_exit("%s=%s", device, file);
+     }
+-    xstrncpy((char *)loop->lo_file_name, f_path, LO_NAME_SIZE);
++    // lo_file_name is only a label: cut a long path instead of failing after
++    // LOOP_SET_FD already attached the file (util-linux cuts it the same way).
++    snprintf((char *)loop->lo_file_name, LO_NAME_SIZE, "%s", f_path);
+     free(f_path);
+     loop->lo_offset = TT.o;
+     loop->lo_sizelimit = TT.S;
+-- 
+2.43.0
+

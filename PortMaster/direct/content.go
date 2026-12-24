@@ -1,6 +1,7 @@
 package main
 
 import (
+	"archive/tar"
 	"bufio"
 	"bytes"
 	"crypto/sha256"
@@ -17,6 +18,7 @@ import (
 	"sort"
 	"strings"
 	"syscall"
+	"time"
 )
 
 // All shipped programs live on the container's Linux filesystem. Only links
@@ -221,6 +223,195 @@ func contentIndexes(control string) map[string]map[string]bool {
 	}
 	return out
 }
+
+// Card Tools are legacy extras, not the live Tools mount. A partial manual
+// installation must not replace parts of a working private PortMaster.
+const pmControl = "tools/PortMaster/control.txt"
+const pmMaxControl = 256 << 10
+
+func pmDir(path string) bool {
+	s, err := os.Lstat(path)
+	return err == nil && s.IsDir()
+}
+
+func pmFile(path string) bool {
+	s, err := os.Lstat(path)
+	return err == nil && s.Mode().IsRegular() && s.Size() > 0
+}
+
+// Recognize the supported PortMaster shell layouts without sourcing a card
+// script. Be stricter about importing than about replacing a local customization.
+func pmCheck(b []byte) (complete, broken bool) {
+	var dir, keys, fn, body, end, other bool
+	for _, line := range strings.Split(string(b), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		line = strings.TrimSpace(strings.TrimPrefix(line, "export "))
+		switch {
+		case strings.HasPrefix(line, "directory="):
+			dir = strings.Trim(line[len("directory="):], "\"' ") != ""
+		case strings.HasPrefix(line, "GPTOKEYB="):
+			keys = strings.Trim(line[len("GPTOKEYB="):], "\"' ") != ""
+		case strings.HasPrefix(line, "get_controls()"), strings.HasPrefix(line, "function get_controls"):
+			fn = true
+			if _, rest, ok := strings.Cut(line, "{"); ok {
+				line, _, end = strings.Cut(rest, "}")
+				line = strings.Trim(line, " ;")
+				body = line != "" && line != ":" && line != "true" && line != "return 0"
+			}
+		case strings.HasPrefix(line, "}") && fn:
+			end = true
+		case line == "{", line == ":", line == "true", line == "exit 0", line == "return 0", line == "stub":
+		default:
+			if fn && !end {
+				body = true
+			}
+			other = true
+		}
+	}
+	complete = dir && keys && fn && body && end && bytes.IndexByte(b, 0) < 0
+	// Keep unfamiliar custom scripts, including ones delegating to another
+	// file. An empty function or an unfinished definition is not usable.
+	broken = !complete && (!other && !body || fn && (!end || !body))
+	return
+}
+
+func pmImportable(card string) bool {
+	tools := filepath.Join(card, "tools")
+	p := filepath.Join(tools, "PortMaster")
+	if !pmDir(tools) || !pmDir(p) || !(pmFile(filepath.Join(tools, "PortMaster.sh")) || pmFile(filepath.Join(p, "PortMaster.sh"))) {
+		return false
+	}
+	for _, file := range []string{"harbourmaster", "pugwash", "gptokeyb"} {
+		if !pmFile(filepath.Join(p, file)) {
+			return false
+		}
+	}
+	path := filepath.Join(card, pmControl)
+	st, err := os.Lstat(path)
+	if err != nil || !st.Mode().IsRegular() || st.Size() > pmMaxControl {
+		return false
+	}
+	b, err := os.ReadFile(path)
+	ok, _ := pmCheck(b)
+	return err == nil && ok
+}
+
+// Never follow a link at the destination, including in an intermediate
+// directory. An absent suffix is safe to create during the legacy copy.
+func pmDestination(root, rel string) bool {
+	for _, name := range strings.Split(rel, "/") {
+		root = filepath.Join(root, name)
+		st, err := os.Lstat(root)
+		if os.IsNotExist(err) {
+			return true
+		}
+		if err != nil || st.Mode()&os.ModeSymlink != 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// Read only the exact regular member indexed when this generation was seeded.
+// Installer-only systems do not have this member in their manifest.
+func pmStock(content, archive string) ([]byte, error) {
+	path := filepath.Join(content, "manifest.tsv")
+	if !pmFile(path) {
+		return nil, nil
+	}
+	manifest, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer manifest.Close()
+	key := hex.EncodeToString([]byte(pmControl))
+	var digest string
+	sc := bufio.NewScanner(manifest)
+	for sc.Scan() {
+		v := strings.Split(sc.Text(), "\t")
+		if len(v) == 4 && v[0] == "f" && v[1] == key {
+			digest = v[3]
+			break
+		}
+	}
+	if digest == "" {
+		return nil, sc.Err()
+	}
+	if !pmFile(archive) {
+		return nil, errors.New("stock archive unavailable")
+	}
+	f, err := os.Open(archive)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	tr := tar.NewReader(f)
+	for {
+		h, err := tr.Next()
+		if err != nil {
+			return nil, err
+		}
+		if strings.TrimPrefix(h.Name, "./") != "roms/"+pmControl {
+			continue
+		}
+		if h.Typeflag != tar.TypeReg || h.Size < 1 || h.Size > pmMaxControl {
+			return nil, errors.New("invalid stock member")
+		}
+		b, err := io.ReadAll(tr)
+		if err != nil {
+			return nil, err
+		}
+		valid, _ := pmCheck(b)
+		if !valid || fmt.Sprintf("%x", sha256.Sum256(b)) != digest {
+			return nil, errors.New("stock control failed verification")
+		}
+		return b, nil
+	}
+}
+
+func pmRepair(content, archive string) error {
+	roms := filepath.Join(content, "roms")
+	path := filepath.Join(roms, pmControl)
+	if !pmDir(roms) || !pmDestination(roms, pmControl) || !pmDir(filepath.Dir(path)) {
+		return nil
+	}
+	st, err := os.Lstat(path)
+	if err == nil {
+		if !st.Mode().IsRegular() || st.Size() > pmMaxControl {
+			return nil
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		_, broken := pmCheck(b)
+		if !broken {
+			return nil
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+	stock, err := pmStock(content, archive)
+	if err != nil || stock == nil {
+		return err
+	}
+	if st != nil {
+		backup := fmt.Sprintf("%s.invalid-%d", path, time.Now().UnixNano())
+		if err := os.Link(path, backup); err != nil {
+			return err
+		}
+		fmt.Fprintln(os.Stderr, "PortMaster: backed up private control as", filepath.Base(backup))
+	}
+	if err := contentAtomic(path, stock, 0755); err != nil {
+		return err
+	}
+	fmt.Fprintln(os.Stderr, "PortMaster: restored private control.txt from verified stock")
+	return nil
+}
+
 func contentLegacy(c contentConfig) error {
 	marker := filepath.Join(c.Content, "legacy-extras-v2.json")
 	if _, e := os.Stat(marker); e == nil {
@@ -231,6 +422,7 @@ func contentLegacy(c contentConfig) error {
 		return nil
 	}
 	indexes := contentIndexes(c.Control)
+	complete := pmImportable(c.Card)
 	copied := int64(0)
 	count := 0
 	for _, folder := range []string{"bgmusic", "themes", "tools", "launchimages", "shutdownimages", "backup"} {
@@ -242,6 +434,15 @@ func contentLegacy(c contentConfig) error {
 			if e != nil {
 				return e
 			}
+			rel, _ := filepath.Rel(c.Card, path)
+			if rel == "tools/PortMaster.sh" || rel == "tools/PortMaster" || strings.HasPrefix(rel, "tools/PortMaster/") {
+				if !complete || !pmDestination(filepath.Join(c.Content, "roms"), rel) {
+					if d.IsDir() {
+						return filepath.SkipDir
+					}
+					return nil
+				}
+			}
 			if d.IsDir() {
 				return nil
 			}
@@ -252,7 +453,6 @@ func contentLegacy(c contentConfig) error {
 			if e != nil || !st.Mode().IsRegular() {
 				return e
 			}
-			rel, _ := filepath.Rel(c.Card, path)
 			hash := contentHash(path)
 			if hash == "" {
 				return errors.New("cannot read legacy content")
@@ -592,7 +792,7 @@ func contentWrapPM(c contentConfig) error {
 				body = body[at+1:]
 			}
 		}
-		wrapper := "#!/bin/bash\n# andr36oid-private-pm-v2\nexport HM_PORTS_DIR=/run/andr36oid-shared-roms/ports HM_SCRIPTS_DIR=/run/andr36oid-shared-roms/ports\n/run/andr36oid-content-helper content-pm-before /run/andr36oid-content || exit 1\n(\n" + body + "\n)\n_a36_status=$?\n/run/andr36oid-content-helper content-refresh /run/andr36oid-content || exit 1\nexit \"$_a36_status\"\n"
+		wrapper := "#!/bin/bash\n# andr36oid-private-pm-v2\nexport HM_PORTS_DIR=/run/andr36oid-shared-roms/ports HM_SCRIPTS_DIR=/run/andr36oid-shared-roms/ports HM_TOOLS_DIR=/roms/tools\n/run/andr36oid-content-helper content-pm-before /run/andr36oid-content || exit 1\n(\n" + body + "\n)\n_a36_status=$?\n/run/andr36oid-content-helper content-refresh /run/andr36oid-content || exit 1\nexit \"$_a36_status\"\n"
 		if e = contentAtomic(path, []byte(wrapper), 0755); e != nil {
 			return e
 		}
@@ -630,8 +830,8 @@ func contentViewsReady(c contentConfig) bool {
 	return true
 }
 func contentPrepare(args []string) error {
-	if len(args) != 5 {
-		return errors.New("content-prepare CONTENT CARD CONTROL FAMILY GENERATION")
+	if len(args) != 5 && len(args) != 6 {
+		return errors.New("content-prepare CONTENT CARD CONTROL FAMILY GENERATION [ROMS.TAR]")
 	}
 	c, err := contentRead(args[0])
 	if err != nil {
@@ -670,6 +870,12 @@ func contentPrepare(args []string) error {
 	c.InventoryKey = inventoryKey
 	if e := contentLegacy(c); e != nil {
 		return e
+	}
+	// A repair failure must not block unrelated games or change the card.
+	if len(args) == 6 {
+		if e := pmRepair(c.Content, args[5]); e != nil {
+			fmt.Fprintln(os.Stderr, "PortMaster: cannot restore private control.txt:", e)
+		}
 	}
 	if !warm {
 		if e := contentSeed(filepath.Join(c.Content, "roms", "ports"), filepath.Join(c.Content, "ports-view")); e != nil {
@@ -814,6 +1020,44 @@ func contentES(args []string) error {
 	}
 	return refreshErr
 }
+
+// The guest already has a private mount namespace and numbered games roots.
+// Older port scripts still use /roms/ports to find PortMaster and their data.
+// Give this launch its own view with links to the selected card and private
+// system extras. No card mounts or primary metadata are changed.
+func secondaryPortView(root string) error {
+	if !mountRoot(root) || root == "/roms" {
+		return errors.New("invalid secondary games root")
+	}
+	const view = "/roms/ports"
+	if err := syscall.Mount("tmpfs", view, "tmpfs", syscall.MS_NOSUID|syscall.MS_NODEV, "mode=0755"); err != nil {
+		return err
+	}
+	return linkPortEntries(view, filepath.Join(root, "ports"), "/run/andr36oid-content/roms/ports")
+}
+
+func linkPortEntries(view, card, private string) error {
+	for _, dir := range []string{card, private} {
+		items, err := os.ReadDir(dir)
+		if dir == private && os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		for _, item := range items {
+			name := item.Name()
+			if listSupportFile(name) || name == "images" || name == "videos" {
+				continue
+			}
+			if err := os.Symlink(filepath.Join(dir, name), filepath.Join(view, name)); err != nil && !os.IsExist(err) {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
 func contentCommand(cmd string, args []string) error {
 	switch cmd {
 	case "content-prepare":
@@ -852,6 +1096,9 @@ func contentCommand(cmd string, args []string) error {
 	case "content-mcpe-reset":
 		return mcpeReset(c, args[1])
 	case "content-refresh":
+		if root := os.Getenv("A36_PORT_ROOT"); root != "" && args[0] == "/run/andr36oid-content" {
+			return secondaryPortView(root)
+		}
 		return contentRefresh(c, true)
 	case "content-pm-before":
 		snapshot, e := contentSnapshot(c)
@@ -1026,6 +1273,7 @@ func contentGamelist(c contentConfig, folder string, ownedPaths map[string]bool,
 	if e != nil {
 		return e
 	}
+	known := readBases(gamelistLedger(c.Control, filepath.Dir(c.Content)))[folder]
 	// A refresh with the same inventory edits only the shared values.
 	// Keep the surrounding XML, folders and private fields verbatim.
 	if guest && current != nil {
@@ -1042,7 +1290,7 @@ func contentGamelist(c contentConfig, folder string, ownedPaths map[string]bool,
 			}
 		}
 		if sameInventory {
-			return writeMarks(viewPath, folder, current, contentSharedMarks(current, shared), nil)
+			return writeMarks(viewPath, folder, current, contentSharedMarks(current, current, shared, known), nil)
 		}
 	}
 	doc := node{XMLName: xml.Name{Local: "gameList"}}
@@ -1062,7 +1310,7 @@ func contentGamelist(c contentConfig, folder string, ownedPaths map[string]bool,
 	if e != nil {
 		return e
 	}
-	marks := contentSharedMarks(rebuilt, shared)
+	marks := contentSharedMarks(rebuilt, current, shared, known)
 	data := rebuilt.edit(marks, nil)
 	var old []byte
 	if current != nil {
@@ -1074,7 +1322,9 @@ func contentGamelist(c contentConfig, folder string, ownedPaths map[string]bool,
 	return saveList(viewPath, folder, old, data, rebuilt.count, marks)
 }
 
-func contentSharedMarks(view *gameList, shared map[string]listMark) map[string]listMark {
+// The plays of a game the sync knows are the sync's (syncPrivate): copied over here, the
+// next one would add them a second time.
+func contentSharedMarks(view, current *gameList, shared, known map[string]listMark) map[string]listMark {
 	out := map[string]listMark{}
 	for k, card := range shared {
 		g := view.games[k]
@@ -1083,12 +1333,16 @@ func contentSharedMarks(view *gameList, shared map[string]listMark) map[string]l
 		}
 		m := g.mark
 		m.Fav = card.Fav
-		m.Count, m.Last = max(card.Count, m.Count), max(card.Last, m.Last)
+		if base, synced := known[k]; !synced {
+			m.Count, m.Last = max(card.Count, m.Count), max(card.Last, m.Last)
+			if card.GameTime.Set {
+				m.GameTime = listHas(max(card.GameTime.Value, m.GameTime.Value))
+			}
+		} else if current == nil || current.games[k] == nil {
+			m.Count, m.Last, m.GameTime = base.Count, base.Last, base.GameTime
+		}
 		if card.Hidden.Set {
 			m.Hidden = card.Hidden
-		}
-		if card.GameTime.Set {
-			m.GameTime = listHas(max(card.GameTime.Value, m.GameTime.Value))
 		}
 		for i, field := range card.textFields() {
 			if field.Set {

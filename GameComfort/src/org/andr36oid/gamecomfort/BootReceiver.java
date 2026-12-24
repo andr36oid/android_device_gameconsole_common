@@ -23,6 +23,9 @@ public class BootReceiver extends BroadcastReceiver {
         }
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
             BootChecks.run(context);
+            // Game mode levels (0beaeff): the old "Performance while Game mode is on" becomes Max at the first start after
+            // an update, not only when something first asks for the level (OTA audit 2026-12-19)
+            BootChecks.step("game mode level", () -> GameMode.level(context));
             BootChecks.step("comfort", () -> {
                 // Capture before Comfort starts watching foreground transitions.
                 final boolean gameOpen = Continue.wasGameOpen(context);

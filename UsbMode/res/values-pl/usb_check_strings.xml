@@ -37,4 +37,7 @@
     <string name="usb_check_copy_summary">Do pytania na czacie społeczności. Raport o problemie też je zawiera.</string>
     <string name="usb_check_copied">Skopiowano szczegóły</string>
     <string name="usb_check_about">Układ to identyfikator urządzenia (producent:model). Prosząc o pomoc, podaj układ. Naciśnij A na urządzeniu, aby zobaczyć wszystko, co konsola o nim wie.</string>
+    <string name="usb_check_computer">Podłączono do komputera</string>
+    <string name="usb_check_computer_summary">Kabel do komputera działa. Ta strona wymienia akcesoria podłączone do konsoli; obecnie nie ma żadnych.</string>
+    <string name="usb_check_radios_off">Obsługiwane, ale sterowniki Wi-Fi i Bluetooth są wyłączone. W sekcji „Ustawienia jądra” ustaw „Wyłącz moduły radiowe przy starcie” na „Wyłączone” i zrestartuj konsolę.</string>
 </resources>

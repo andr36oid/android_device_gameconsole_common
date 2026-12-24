@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">كومپيۇتېرنىڭ تورىنى ئورتاقلىشىشىنى كۈتۈۋاتىدۇ</string>
+    <string name="usb_pc_connected">ئۇلاندى - %1$s</string>
+    <string name="usb_pc_title">بۇ كومپيۇتېرنىڭ تورى</string>
+    <string name="usb_pc_summary">ئارقىلىق تورغا چىقىڭ: Windows كومپيۇتېرى ۋە USB.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">تەڭشەش ئۇسۇلى (Windows): تور ئۇلىنىشلىرى > تور ماسلاشتۇرغۇچىڭىز > خاسلىق > ئورتاقلىشىش > ئورتاقلىشىشقا يول قويۇپ، يېڭى ماسلاشتۇرغۇچنى تاللاڭ.</string>
+    <string name="usb_pc_cable">بارلىق USB جابدۇقلىرىنى، جۈملىدىن Wi-Fi ماسلاشتۇرغۇچنى چىقىرىڭ. «باشلا»نى تاللىغاندىن كېيىن، OTG ئېغىزىنى سانلىق مەلۇمات سىمى بىلەن كومپيۇتېرغا ئۇلاڭ.</string>
+    <string name="usb_pc_stop">«قايت» باسسىڭىز ئۇلىنىش داۋاملىشىدۇ. توختىتىش ئۈچۈن Select + Start نى 2 سېكۇنت بېسىپ تۇرۇڭ، سىمنى چىقىرىڭ ياكى ئۇقتۇرۇشنى ئىشلىتىڭ.</string>
+    <string name="usb_pc_failed">تور ماسلاشتۇرغۇچنى (USB) ئۇلىغىلى بولمىدى. OTG ئېغىزىنى تەكشۈرۈپ قايتا سىناڭ.</string>
+</resources>

@@ -8,4 +8,4 @@ on post-fs-data
 # Also a clean shutdown at 0 % battery. The last time the clock was known to be right, and
 # the clock chip gets the system time (in case Android couldn't write it this boot).
 on shutdown
-    exec - root root -- /system/bin/sh /system/etc/andr36oid-clock.sh shutdown
+    exec - root root -- /system/bin/andr36oid-guest --bounded-exec 2 --isolated /system/bin/sh /system/etc/andr36oid-clock.sh shutdown

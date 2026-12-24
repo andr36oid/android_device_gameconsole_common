@@ -170,7 +170,7 @@
     </string-array>
     <string name="settings_category">Настройки</string>
     <string name="settings_backup">Сохранить настройки</string>
-    <string name="settings_backup_sub">Лаунчер, питомцы, кнопки, оформление, RetroArch и PPSSPP одним файлом на EASYROMS. Без паролей, часов и настроек экрана.</string>
+    <string name="settings_backup_sub">Лаунчер, кнопки, оформление, RetroArch и PPSSPP одним файлом на EASYROMS. Без паролей, часов и настроек экрана.</string>
     <string name="settings_restore">Восстановить настройки</string>
     <string name="settings_restore_sub">Из файла на EASYROMS, в том числе с другой консоли</string>
     <string name="settings_restore_ask">Настройки этой консоли заменятся на настройки с EASYROMS, затем она перезапустится. Сохранения игр останутся как есть.</string>

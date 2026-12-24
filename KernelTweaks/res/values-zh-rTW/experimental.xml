@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">供測試使用，預設關閉。歡迎告訴我們測試結果。</string>
     <string name="kt_exact_fps">精準畫格計數</string>
     <string name="kt_exact_fps_summary">效能資訊浮層會逐格計算遊戲實際顯示的畫格數。</string>
+    <string name="kt_exact_fps_why">比較速度或設定時請開啟：短暫卡頓和掉格也會算進去。只在效能資訊浮層開啟時有作用。這仍是實驗功能，如果數字看起來不對，請再關閉。</string>
     <string name="kt_mem_compaction">壓縮背景應用程式的記憶體</string>
     <string name="kt_mem_compaction_summary">釋出記憶體供前景遊戲使用。需要 5.10 核心。</string>
+    <string name="kt_mem_compaction_why">如果記憶體 1 GB 以下的掌機經常關閉應用程式，或遊戲記憶體不足，可以試試看。代價是離開程式時會用掉一點處理器時間，回來時可能稍慢。</string>
     <string name="kt_mem_freezer">暫停背景應用程式</string>
     <string name="kt_mem_freezer_summary">背景應用程式會暫停執行，直到你切回去。需要 5.10 核心。</string>
+    <string name="kt_mem_freezer_why">如果你離開的應用程式在遊戲背後仍持續耗電，請開啟。代價是這類程式要等你再次開啟，才能同步或完成工作。運作時顯示通知的程式（例如音樂播放器）會繼續執行。</string>
     <string name="kt_tether_phone_mac">某些手機的 USB 網路分享修正</string>
     <string name="kt_tether_phone_mac_what">使用手機為掌機選擇的網路位址，而不是隨機位址。</string>
     <string name="kt_tether_phone_mac_why">適用於 USB 網路分享可連線但無法載入網頁的手機。如果網路分享正常，請保持關閉。變更後，拔下手機再重新插入。</string>
     <string name="kt_wireless_display">無線顯示</string>
     <string name="kt_wireless_display_summary">透過 Wi-Fi Direct 投放掌機畫面。會使用更多記憶體，重新啟動後生效。</string>
+    <string name="kt_wireless_display_why">想不接線就在支援螢幕鏡像（Miracast）的電視上看掌機畫面時請開啟。代價是即使沒有投放也會使用更多記憶體，而且不是所有電視或 Wi-Fi 介面卡都支援。</string>
     <string name="kt_wireless_display_unsupported">此 Wi-Fi 網卡未回報支援 Wi-Fi Direct。</string>
+    <string name="kt_media_at_boot">開機時啟動媒體服務</string>
+    <string name="kt_media_at_boot_summary">關閉：播放影片和解碼媒體的服務，等到第一次需要時才啟動，可多出約 10 MB 空間。開啟：和以前一樣隨掌機啟動。重新啟動後生效。</string>
+    <string name="kt_media_at_boot_why">如果開機後第一部影片要等一下才開始，或某個影片應用程式播放有問題，請開啟。代價是可供遊戲使用的記憶體少約 10 MB。</string>
 </resources>

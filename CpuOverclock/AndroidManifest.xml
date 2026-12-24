@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.andr36oid.cpuoverclock"
-    android:versionCode="36"
+    android:versionCode="40"
     android:versionName="11.6"
     android:sharedUserId="android.uid.system">
 
@@ -168,6 +168,8 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+        <!-- GpuRamOverclock.restoreAtBoot: the kept speeds settled -->
+        <receiver android:name=".KeepSettledReceiver" android:exported="false" />
         <provider android:name=".LauncherControlsProvider" android:authorities="org.andr36oid.cpuoverclock.launcher"
             android:exported="true" android:permission="android.permission.DEVICE_POWER" />
     </application>

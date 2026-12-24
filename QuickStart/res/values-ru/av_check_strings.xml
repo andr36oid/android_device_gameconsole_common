@@ -28,4 +28,7 @@
     <string name="av_sound_ready">Можно начинать.</string>
     <string name="av_sound_play">Включить мелодию</string>
     <string name="av_sound_play_again">Включить ещё раз</string>
+    <string name="av_chip_xyswap">Поменять X и Y</string>
+    <string name="av_xy_off">Выкл.</string>
+    <string name="av_xy_both">Оба</string>
 </resources>

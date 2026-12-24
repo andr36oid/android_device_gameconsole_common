@@ -33,7 +33,7 @@
     <string name="capacity_setting">Capacidade</string>
     <string name="capacity_hint">Vem impressa na bateria. Um valor errado faz a percentagem descalibrar.</string>
     <string name="capacity_reset">Repor <xliff:g id="mah">%1$d</xliff:g> mAh</string>
-    <string name="capacity">O medidor usa</string>
+    <string name="capacity">A percentagem baseia-se em</string>
     <string name="measure_title">Medir a capacidade</string>
     <string name="measure_summary">Descobre quanto a bateria realmente guarda: uma carga completa e depois jogue até a consola se desligar</string>
     <string name="measure_how">Isto descobre quanta carga a bateria realmente guarda, para a percentagem ficar mais precisa.\n\n1. Carregue até a consola indicar que está cheia.\n2. Desligue o carregador e use a consola normalmente até ela se desligar sozinha. Suspensão e reinícios não fazem mal, mas não carregue pelo meio.\n3. Carregue e ligue novamente. O resultado aparece aqui.\n\nUma notificação mostra em que ponto vai.</string>
@@ -73,4 +73,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="limit_title">Cuidados com a bateria</string>
+    <string name="cx_deep_off_by_check">Desligada - não passou no teste</string>
+    <string name="cx_deep_off_by_check_help">A consola desligou a suspensão profunda por conta própria: depois de uma atualização, um teste de suspensão no arranque não acordou sozinho. Fica em suspensão leve até voltares a ligar a suspensão profunda aqui.</string>
 </resources>

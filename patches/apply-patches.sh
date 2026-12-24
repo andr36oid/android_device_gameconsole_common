@@ -24,6 +24,15 @@ patch -p1 < ../../device/gameconsole/common/patches/external/compiler-rt/compile
 cd ../libdrm || exit 1
 echo "Patching external/libdrm"
 patch -p1 < ../../device/gameconsole/common/patches/external/libdrm/libdrm.patch
+cd ../mksh || exit 1
+echo "Patching external/mksh"
+patch -p1 < ../../device/gameconsole/common/patches/external/mksh/subshell-exit.patch
+cd ../toybox || exit 1
+echo "Patching external/toybox"
+for p in ../../device/gameconsole/common/patches/external/toybox/*.patch; do patch -p1 < "$p"; done
+cd ../one-true-awk || exit 1
+echo "Patching external/one-true-awk"
+for p in ../../device/gameconsole/common/patches/external/one-true-awk/*.patch; do patch -p1 < "$p"; done
 
 # Frameworks patches
 cd ../../frameworks/av || exit 1
@@ -74,6 +83,9 @@ patch -p1 < ../../device/gameconsole/common/patches/build/make/build_make.patch
 cd ../../packages/apps/Settings || exit 1
 echo "Patching packages/apps/Settings"
 patch -p1 < ../../../device/gameconsole/common/patches/packages/apps/Settings/0001-fixed-Settings-Can-t-scroll-to-the-bottom.patch
+cd ../../providers/MediaProvider || exit 1
+echo "Patching packages/providers/MediaProvider"
+for p in ../../../device/gameconsole/common/patches/packages/providers/MediaProvider/*.patch; do patch -p1 < "$p"; done
 
 cd ../../../lineage-sdk/ || exit 1
 echo "Patching lineage-sdk"

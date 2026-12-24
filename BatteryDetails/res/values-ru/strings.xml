@@ -33,7 +33,7 @@
     <string name="capacity_setting">Ёмкость</string>
     <string name="capacity_hint">Указана на батарее. При неверном значении процент заряда будет неточным.</string>
     <string name="capacity_reset">Вернуть <xliff:g id="mah">%1$d</xliff:g> мА·ч</string>
-    <string name="capacity">Контроллер заряда считает</string>
+    <string name="capacity">Процент рассчитывается по</string>
     <string name="measure_title">Измерить ёмкость</string>
     <string name="measure_summary">Узнайте, сколько батарея вмещает на самом деле: одна полная зарядка, потом играйте, пока консоль не выключится</string>
     <string name="measure_how">Так можно узнать, сколько заряда батарея вмещает на самом деле, и процент станет точнее.\n\n1. Заряжайте консоль, пока она не сообщит о полном заряде.\n2. Отключите зарядку и пользуйтесь консолью как обычно, пока она сама не выключится. Спящий режим и перезапуски не мешают, но заряжать в это время нельзя.\n3. Зарядите консоль и включите её снова. Результат появится здесь.\n\nЗа ходом измерения можно следить в уведомлении.</string>
@@ -74,4 +74,6 @@
     <string name="duration_min"><xliff:g id="minutes">%1$d</xliff:g> мин</string>
     <string name="duration_h_min"><xliff:g id="hours">%1$d</xliff:g> ч <xliff:g id="minutes">%2$d</xliff:g> мин</string>
     <string name="limit_title">Забота об аккумуляторе</string>
+    <string name="cx_deep_off_by_check">Выключен: не прошёл проверку</string>
+    <string name="cx_deep_off_by_check_help">Консоль сама выключила глубокий сон: после обновления тестовый сон при запуске не проснулся сам. Теперь консоль спит поверхностно, пока вы снова не включите глубокий сон здесь.</string>
 </resources>

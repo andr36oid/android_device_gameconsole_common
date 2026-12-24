@@ -1,0 +1,44 @@
+From 6b93455a838eb097a7be9937d0ce55da1eae280f Mon Sep 17 00:00:00 2001
+From: itskenny0 <0@kenny.cat>
+Date: Sat, 19 Dec 2026 03:01:44 +0000
+Subject: [PATCH] Media scanner: do not walk folders marked .nomedia in
+ internal storage either
+
+---
+ .../providers/media/scan/ModernMediaScanner.java    | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/src/com/android/providers/media/scan/ModernMediaScanner.java b/src/com/android/providers/media/scan/ModernMediaScanner.java
+index 0a09425..e2b40b1 100644
+--- a/src/com/android/providers/media/scan/ModernMediaScanner.java
++++ b/src/com/android/providers/media/scan/ModernMediaScanner.java
+@@ -170,6 +170,10 @@ public class ModernMediaScanner implements MediaScanner {
+     private static final Pattern PATTERN_REMOVABLE = Pattern.compile(
+             "(?i)^/storage/(?!emulated(?:/|$)|self(?:/|$))[^/]+/.+$");
+ 
++    // A folder below the root of internal storage: /storage/emulated/0/...
++    private static final Pattern PATTERN_INTERNAL = Pattern.compile(
++            "(?i)^/storage/emulated/[0-9]+/.+$");
++
+     // The same, inside one of Android's own media folders: /storage/1234-ABCD/Music/...
+     private static final Pattern PATTERN_REMOVABLE_MEDIA = Pattern.compile(
+             "(?i)^/storage/[^/]+/(?:Music|Podcasts|Ringtones|Alarms|Notifications|Pictures"
+@@ -1447,6 +1451,15 @@ public class ModernMediaScanner implements MediaScanner {
+             return false;
+         }
+ 
++        // A hidden folder in internal storage (game folders there carry .nomedia too) is not
++        // walked either: a big library copied there was walked file by file at every boot,
++        // 112,150 game files on the R36XX, while the launcher read the same disk (2026-12-19).
++        if (PATTERN_INTERNAL.matcher(dir.getAbsolutePath()).matches()
++                && !SystemProperties.getBoolean("persist.sys.fuse", true)
++                && FileUtils.isDirectoryHidden(dir)) {
++            return false;
++        }
++
+         // A hidden folder on a removable card (our ROM folders carry .nomedia) is not walked at
+         // all. Only while cards are read through sdcardfs: with FUSE, folder listings for apps
+         // are built from the rows a walk creates.
+-- 
+2.43.0
+

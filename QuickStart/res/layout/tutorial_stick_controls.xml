@@ -64,5 +64,16 @@
             android:paddingStart="4dp"
             android:paddingEnd="4dp"
             android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/chip_xyswap"
+            style="@style/andr36oidSetupButton.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

@@ -72,7 +72,7 @@ final class ReleaseUpdate {
 
     /** What the progress page draws. */
     static final class State {
-        boolean active, finished, success, cancellable, storedAsFile;
+        boolean active, finished, success, cancellable, storedAsFile, hadPrevious;
         int step;
         long done, total;
         String error = "", version = "", distribution = "darkosen";
@@ -366,6 +366,8 @@ final class ReleaseUpdate {
             mPrefs.edit().putString("phase", "download").putString("ids", ids.toString()).putString("dir", dir.getAbsolutePath())
                     .putString("request", localRequest.toString()).putString("image", output)
                     .putString("version", offer.darkosen).putString("distribution",offer.distribution).putLong("have", have).putLong("total", offer.downloadSize)
+                    // Remember the target before any writes. A later scan can see a different system.
+                    .putBoolean("had_previous", installed.present() && offer.distribution.equalsIgnoreCase(installed.distribution))
                     .putBoolean("partition", replace || usePartition(offer,installed))
                     .putString("replace", replace ? installed.partitionDistribution : "")
                     .remove("error").remove("job").remove("request_file").commit();
@@ -382,6 +384,7 @@ final class ReleaseUpdate {
         final String phase = mPrefs.getString("phase", "");
         s.version = mPrefs.getString("version", "");
         s.distribution = mPrefs.getString("distribution", "darkosen");
+        s.hadPrevious = mPrefs.getBoolean("had_previous", false);
         if (phase.isEmpty()) return s;
         s.active = true;
         try {

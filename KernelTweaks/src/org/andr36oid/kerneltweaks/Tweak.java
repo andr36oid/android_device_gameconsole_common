@@ -48,6 +48,8 @@ final class Tweak {
     int level;
     /** a warning to agree to before a new value is saved, 0 for none */
     int confirm;
+    /** the only value that needs the warning, null for every change */
+    String confirmValue;
 
     private Tweak(String key, int kind, int title, int what, int why, String file) {
         this.key = key;
@@ -70,8 +72,8 @@ final class Tweak {
         return new Tweak(key, STICKS, title, what, why, file);
     }
 
-    static Tweak toggle(String key, int title, int summary, String property) {
-        return new Tweak(key, SWITCH, title, summary, summary, property)
+    static Tweak toggle(String key, int title, int what, int why, String property) {
+        return new Tweak(key, SWITCH, title, what, why, property)
                 .values("false", "true").labels(R.string.kt_off, R.string.kt_on).systemSetting();
     }
 
@@ -109,6 +111,16 @@ final class Tweak {
     Tweak confirm(int message) {
         confirm = message;
         return this;
+    }
+
+    Tweak confirm(int message, String value) {
+        confirmValue = value;
+        return confirm(message);
+    }
+
+    /** the warning to show before this value is saved, 0 for none */
+    int warning(String picked, String current) {
+        return picked.equals(current) || confirmValue != null && !confirmValue.equals(picked) ? 0 : confirm;
     }
 
     Tweak systemSetting() {

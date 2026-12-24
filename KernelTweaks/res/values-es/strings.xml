@@ -131,7 +131,7 @@
     <string name="kt_sleep_test_processors">Parar tras apagar los núcleos</string>
     <string name="kt_sleep_test_core">Parar justo antes de dormir</string>
     <string name="kt_sleep_test_what">Recorre los pasos para dormirse, pero se detiene en el paso que elijas, espera 5 segundos y despierta de nuevo. La consola nunca llega a dormirse realmente mientras esto está activado.</string>
-    <string name="kt_sleep_test_why">Ayuda a encontrar dónde falla el reposo. Si se cuelga en \"Parar tras apagar los núcleos\", el problema está antes del firmware. Si todo funciona hasta \"Parar justo antes de dormir\", es el firmware o el hardware. Se restablece al reiniciar la consola, así que no puedes quedarte atascado con esto.</string>
+    <string name="kt_sleep_test_why">Ayuda a encontrar dónde falla el reposo. Si se cuelga en “Parar tras apagar los núcleos”, el problema está antes del firmware. Si todo funciona hasta “Parar justo antes de dormir”, es el firmware o el hardware. Se restablece al reiniciar la consola, así que no puedes quedarte atascado con esto.</string>
 
     <string name="kt_dc_det">Detección del cargador</string>
     <string name="kt_dc_det_auto">Lo predeterminado de esta consola</string>
@@ -142,6 +142,10 @@
     <string name="kt_input_nearest_step">Entrada del cargador: paso más cercano</string>
     <string name="kt_input_nearest_step_what">El chip de alimentación solo admite unos pocos límites de corriente de entrada (450, 850 o 1500 mA y más). Normalmente la consola elige el paso inferior a lo que pide, así que 800 mA se convierte en 450 mA. Con «Activado» elige el paso más cercano, así que 800 mA se convierte en 850 mA. Se aplica la próxima vez que se conecte un cargador.</string>
     <string name="kt_input_nearest_step_why">Pruébalo si tu consola carga muy despacio o no carga con un buen cargador. «Desactivado» es como la consola siempre ha cargado.</string>
+    <string name="kt_battery_stay_on" formatted="false">Seguir funcionando al 0 %</string>
+    <string name="kt_battery_stay_on_what" formatted="false">Android ya no apaga la consola cuando la batería marca 0 %.</string>
+    <string name="kt_battery_stay_on_why" formatted="false">Es mejor dejarlo desactivado. La consola funciona hasta quedarse sin energía y entonces se apaga de golpe: se pierde lo que no esté guardado, los juegos y las partidas de la tarjeta SD pueden dañarse, y vaciar tanto la batería la desgasta para siempre. Solo tiene sentido si tu consola marca 0 % mucho antes de que la batería esté realmente vacía.</string>
+    <string name="kt_battery_stay_on_confirm" formatted="false">¿Seguro? Al 0 % la consola puede apagarse en cualquier momento, sin aviso y sin guardar. Eso puede dañar los archivos de la tarjeta SD, incluidos juegos y partidas, y desgasta la batería. Si lo usas, guarda a menudo y carga la consola lo antes posible.</string>
     <string name="kt_sleep_console">Registro del kernel durante el reposo</string>
     <string name="kt_sleep_console_y">En pausa mientras duerme</string>
     <string name="kt_sleep_console_n">Sigue funcionando</string>
@@ -182,6 +186,9 @@
     <string name="kt_boot_boost">Frecuencia máxima al arrancar</string>
     <string name="kt_boot_boost_what">Hace funcionar el procesador a su frecuencia máxima hasta que Android termina de arrancar.</string>
     <string name="kt_boot_boost_why">La consola arranca más rápido. Desactívalo si se calienta demasiado o se reinicia mientras arranca.</string>
+    <string name="kt_boot_anim_half">Animación de arranque a 30 fotogramas</string>
+    <string name="kt_boot_anim_half_what">Muestra la mitad de los fotogramas de la animación de arranque, a la misma velocidad. También se aplica al volver de un sistema de juego.</string>
+    <string name="kt_boot_anim_half_why">La consola arranca un poco más rápido porque el procesador tiene menos trabajo. El movimiento se ve menos fluido. Las animaciones que ya son más lentas no cambian.</string>
     <string name="kt_perf_metrics_off">Desactivar la medición de rendimiento</string>
     <string name="kt_perf_metrics_off_what">Apaga el overlay de rendimiento y los gráficos del menú de encendido, y deja de leer en segundo plano los valores en los que se basan (tasa de imágenes, CPU, temperatura, batería, memoria y tarjeta SD).</string>
     <string name="kt_perf_metrics_off_why">Ahorra el poco tiempo de procesador que consume la lectura, útil para exprimir los últimos fotogramas en un juego exigente. Sin ella no hay números para ver qué hace el juego.</string>
@@ -199,10 +206,10 @@
     <string name="kt_zram_100" formatted="false">100 % de la RAM</string>
     <string name="kt_zram_algorithm">Empaquetado de la memoria comprimida</string>
     <string name="kt_zram_algorithm_what">Cómo empaqueta la memoria comprimida lo que guarda.</string>
-    <string name="kt_zram_algorithm_why">LZ4 es la más rápida y la opción habitual. LZO empaqueta un poco más apretado. Deflate cabe más apps, pero consume tiempo de procesador en cada cambio de app.</string>
+    <string name="kt_zram_algorithm_why">LZ4 es la más rápida y la opción habitual. LZO empaqueta un poco más apretado. Zstd cabe más apps, pero consume tiempo de procesador en cada cambio de app.</string>
     <string name="kt_zram_lz4">LZ4 (más rápido)</string>
     <string name="kt_zram_lzo">LZO (más pequeño)</string>
-    <string name="kt_zram_deflate">Deflate (el más pequeño)</string>
+    <string name="kt_zram_zstd">Zstd (el más pequeño)</string>
 
     <string name="kt_cache_pressure">Limpieza de la caché de archivos</string>
     <string name="kt_cache_pressure_what">Con qué rapidez el kernel olvida qué archivos y carpetas miró hace poco.</string>
@@ -221,7 +228,7 @@
     <string name="kt_scheduler_deadline">Ordenado (mq-deadline)</string>
     <string name="kt_scheduler_none">Según llegan (none)</string>
     <string name="kt_scheduler_what">Si el kernel ordena y agrupa las lecturas y escrituras antes de enviarlas a la tarjeta, o simplemente las envía en orden.</string>
-    <string name="kt_scheduler_why">Ordenado mantiene el sistema fluido mientras se hace una copia grande. \"Según llegan\" tiene menos sobrecarga y puede ser más rápido en tarjetas buenas. En tarjetas baratas o falsas, ordenado suele ser la opción más segura.</string>
+    <string name="kt_scheduler_why">Ordenado mantiene el sistema fluido durante una copia grande. “Según llegan” tiene menos sobrecarga y puede ser más rápido en tarjetas buenas. En tarjetas baratas o falsas, ordenado suele ser la opción más segura.</string>
 
     <string name="kt_sd1_readahead">Tarjeta del sistema: lectura anticipada</string>
     <string name="kt_sd2_readahead">Segunda tarjeta: lectura anticipada</string>
@@ -285,12 +292,12 @@
     <string name="kt_log_level_7">Información</string>
     <string name="kt_log_level_8">Todo</string>
     <string name="kt_log_level_what">Cuánto escribe el kernel en el registro que sobrevive a un cuelgue o reinicio.</string>
-    <string name="kt_log_level_why">Más detalle significa más posibilidades de que la línea que explica un cuelgue llegue al informe de problemas. \"Todo\" genera muchísimos mensajes y puede ralentizar algo la consola.</string>
+    <string name="kt_log_level_why">Más detalle significa más posibilidades de que la línea que explica un cuelgue llegue al informe de problemas. “Todo” genera muchísimos mensajes y puede ralentizar algo la consola.</string>
 
     <string name="kt_panic_restart">Reiniciar tras un cuelgue del kernel</string>
     <string name="kt_panic_never">Nunca, quedarse en el cuelgue</string>
     <string name="kt_panic_restart_what">Cuánto espera la consola tras un cuelgue del kernel antes de reiniciarse sola.</string>
-    <string name="kt_panic_restart_why">Reiniciar rápido te devuelve al juego antes, y el informe de problemas sigue teniendo el registro del cuelgue. \"Nunca\" mantiene la consola congelada para que veas que se colgó en vez de bloquearse sin más, pero tendrás que mantener pulsado Power para apagarla.</string>
+    <string name="kt_panic_restart_why">Reiniciar rápido te devuelve al juego antes, y el informe de problemas sigue teniendo el registro del fallo. “Nunca” mantiene la consola congelada para que veas que falló en vez de quedarse colgada, pero tendrás que mantener pulsado Power para apagarla.</string>
 
     <string name="kt_oops_panic">Tratar errores de controladores como cuelgues</string>
     <string name="kt_oops_panic_what">Cuando un controlador sufre un error grave (un \"oops\"), el kernel normalmente sigue adelante sin él. Esto reinicia la consola en su lugar.</string>
@@ -325,6 +332,10 @@
     <string name="kt_cma_default">Predeterminado del kernel (<xliff:g id="size">%1$s</xliff:g>)</string>
     <string name="kt_cma_size_what">Cuánta memoria se reserva al arrancar para la pantalla, los gráficos y la decodificación de vídeo (CMA). El resto queda para las apps.</string>
     <string name="kt_cma_size_why">Menos da más espacio a juegos y apps, lo que ayuda en consolas de 1 GB y 512 MB. Si es demasiado poco, los vídeos o algunos emuladores no arrancan. Si pasa eso, vuelve al valor predeterminado.</string>
+
+    <string name="kt_kmalloc_small">Memoria compacta del kernel</string>
+    <string name="kt_kmalloc_small_what">Da a los datos pequeños del kernel 64 bytes en vez de 128. Así quedan unos 4 MB más para juegos y apps.</string>
+    <string name="kt_kmalloc_small_why">Déjalo activado, salvo que el Wi-Fi, la tarjeta SD o un dispositivo USB empiecen a fallar. Al desactivarlo descartas esta causa y la memoria se usa como antes.</string>
 
     <string name="kt_cpu_idle">Apagado de núcleos inactivos</string>
     <string name="kt_cpu_idle_what">Deja que los núcleos inactivos entren en un estado de ahorro de energía más profundo. Desactivado los mantiene en el más ligero.</string>
@@ -426,4 +437,11 @@
     <string name="kt_spk_amp_what">Qué amplificador hace sonar el altavoz: el del chip de sonido o uno aparte en la placa.</string>
     <string name="kt_spk_amp_why">Aquí son diferentes las placas clónicas que parecen iguales. Si los auriculares funcionan pero el altavoz no suena, y ninguna de las dos opciones de auriculares de arriba ayuda, prueba el otro amplificador. Se aplica al próximo sonido que empiece.</string>
     <string name="kt_axis_flipped">Invertido</string>
+    <string name="kt_stick_xyswap">Intercambiar X e Y</string>
+    <string name="kt_stick_xyswap_both">Ambos sticks</string>
+    <string name="kt_stick_xyswap_what">Intercambia izquierda y derecha, y arriba y abajo, en el stick elegido.</string>
+    <string name="kt_stick_xyswap_why">Úsalo si al empujar el stick hacia la derecha te mueves arriba o abajo. Elige el stick físico aunque hayas intercambiado los dos sticks. Comprueba el resultado en la prueba de mando.</string>
+    <string name="kt_spk_keep_on">Mantener el amplificador del altavoz encendido</string>
+    <string name="kt_spk_keep_on_what">Deja el amplificador funcionando entre sonidos en vez de apagarlo tras unos segundos de silencio.</string>
+    <string name="kt_spk_keep_on_why">Algunos amplificadores tardan tanto en despertar que se pierde el primer sonido tras un silencio. Con esta opción ese primer sonido se oye, pero se mantiene un siseo suave mientras la consola esté despierta, y gasta un poco más de batería. Se apaga durante el reposo, así que el primer sonido tras dormir o reiniciar aún puede perderse. Los auriculares funcionan como antes.</string>
 </resources>

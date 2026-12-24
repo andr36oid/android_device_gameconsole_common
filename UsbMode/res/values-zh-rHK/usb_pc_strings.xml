@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">正在等待電腦分享網絡</string>
+    <string name="usb_pc_connected">已連接 - %1$s</string>
+    <string name="usb_pc_title">使用此電腦的網絡</string>
+    <string name="usb_pc_summary">透過 USB 使用 Windows 電腦上網。</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows：網絡連線 > 你的互聯網介面卡 > 內容 > 共用 > 允許共用，並選擇新的介面卡。</string>
+    <string name="usb_pc_cable">請拔除 USB 配件，包括 Wi-Fi 接收器。選擇「開始」後，用數據線將 OTG 插口接到電腦。</string>
+    <string name="usb_pc_stop">按「返回」後連線仍會保持。如要停止，按住 Select + Start 2 秒、拔線，或使用通知。</string>
+    <string name="usb_pc_failed">無法連接 USB 網絡卡。請檢查 OTG 插口再試。</string>
+</resources>

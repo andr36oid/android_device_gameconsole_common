@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_pc_wait">En attente du partage Internet du PC</string>
+    <string name="usb_pc_connected">Connecté - %1$s</string>
+    <string name="usb_pc_title">Internet depuis ce PC</string>
+    <string name="usb_pc_summary">Utilisez un ordinateur Windows pour accéder à Internet via USB.</string>
+    <string name="usb_pc_ncm">Windows 11 - NCM</string>
+    <string name="usb_pc_rndis">Windows 10 - RNDIS</string>
+    <string name="usb_pc_guide">Windows : Connexions réseau > votre adaptateur Internet > Propriétés > Partage > autorisez le partage et choisissez le nouvel adaptateur.</string>
+    <string name="usb_pc_cable">Débranchez les accessoires USB, y compris les adaptateurs Wi-Fi. Après avoir choisi Start, branchez le port OTG au PC avec un câble de données.</string>
+    <string name="usb_pc_stop">Retour laisse la connexion active. Pour l\'arrêter, maintenez Select + Start pendant 2 secondes, débranchez le câble ou utilisez la notification.</string>
+    <string name="usb_pc_failed">Impossible de connecter l\'adaptateur réseau USB. Vérifiez le port OTG et réessayez.</string>
+</resources>

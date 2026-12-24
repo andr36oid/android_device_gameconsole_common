@@ -22,9 +22,16 @@ service gameconsole-emu-early /system/bin/gameconsole-setup early
 
 # All of these but the early one go through one worker (setup/internal/worker): a
 # start while another works leaves its request and exits, the worker runs it next.
+# Unset means on, as in the settings and the helper. The triggers read memory-only copies: writing the
+# persist values back at every start flushed the property file to the card twice (0.13-0.16 s each,
+# in the boot action that starts SurfaceFlinger).
 on boot
-    setprop persist.andr36oid.sync.at_boot ${persist.andr36oid.sync.at_boot:-1}
-    setprop persist.andr36oid.sync.on_session ${persist.andr36oid.sync.on_session:-1}
+    setprop sys.andr36oid.sync.at_boot ${persist.andr36oid.sync.at_boot:-1}
+    setprop sys.andr36oid.sync.on_session ${persist.andr36oid.sync.on_session:-1}
+on property:persist.andr36oid.sync.at_boot=*
+    setprop sys.andr36oid.sync.at_boot ${persist.andr36oid.sync.at_boot:-1}
+on property:persist.andr36oid.sync.on_session=*
+    setprop sys.andr36oid.sync.on_session ${persist.andr36oid.sync.on_session:-1}
 
 on property:sys.boot_completed=1
     start gameconsole-emu
@@ -76,7 +83,7 @@ on property:sys.andr36oid.roms_changed=1
 on property:sys.andr36oid.subsystem.session=ended
     start gameconsole-platforms
 
-on property:sys.boot_completed=1 && property:persist.andr36oid.sync.at_boot=1
+on property:sys.boot_completed=1 && property:sys.andr36oid.sync.at_boot=1
     start gameconsole-library
     start gameconsole-ra-sync
 
@@ -168,7 +175,7 @@ service gameconsole-ra-sync /system/bin/gameconsole-setup sync-retroarch
     disabled
     oneshot
 
-on property:sys.andr36oid.subsystem_changed=1 && property:persist.andr36oid.sync.on_session=1
+on property:sys.andr36oid.subsystem_changed=1 && property:sys.andr36oid.sync.on_session=1
     start gameconsole-library
     start gameconsole-ra-sync
 

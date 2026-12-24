@@ -4,14 +4,21 @@
     <string name="kt_experimental_summary">Test etmek isteyenler için. Varsayılan olarak kapalı. Gözlemlerinizi bize iletin.</string>
     <string name="kt_exact_fps">Kesin kare sayacı</string>
     <string name="kt_exact_fps_summary">Performans katmanı tahmin yürütmek yerine oyunun gösterdiği her kareyi sayar.</string>
+    <string name="kt_exact_fps_why">Hızları veya ayarları karşılaştırmak için açın: kısa takılmalar ve kaçan kareler de sayılır. Yalnızca Performans katmanı açıkken anlamlıdır. Hâlâ deneysel olduğundan, sayı yanlış görünüyorsa yeniden kapatın.</string>
     <string name="kt_mem_compaction">Arka plan uygulamalarının belleğini sıkıştır</string>
     <string name="kt_mem_compaction_summary">Açık olan oyun için bellek boşaltır. 5.10 çekirdeği gerekir.</string>
+    <string name="kt_mem_compaction_why">1 GB veya daha az belleği olan bir konsolda uygulamalar sık sık kapanıyorsa ya da bir oyuna bellek yetmiyorsa deneyin. Karşılığında bir uygulamadan çıkarken biraz işlemci zamanı harcanır ve ona dönmek biraz daha uzun sürebilir.</string>
     <string name="kt_mem_freezer">Arka plan uygulamalarını dondur</string>
     <string name="kt_mem_freezer_summary">Arka plan uygulamaları, onlara dönene kadar işlemciyi kullanmaz. 5.10 çekirdeği gerekir.</string>
+    <string name="kt_mem_freezer_why">Çıktığınız uygulamalar oyunun arkasında pil harcamaya devam ediyorsa açın. Karşılığında böyle bir uygulama, siz onu yeniden açana kadar eşitleme yapamaz ve işini bitiremez. Müzik çalar gibi çalışırken bildirim gösteren uygulamalar çalışmaya devam eder.</string>
     <string name="kt_tether_phone_mac">Bazı telefonlar için USB internet paylaşımı düzeltmesi</string>
     <string name="kt_tether_phone_mac_what">Telefonun konsol için seçtiği ağ adresini, rastgele bir adres yerine kullanır.</string>
     <string name="kt_tether_phone_mac_why">USB internet paylaşımının bağlandığı ama hiçbir sayfanın açılmadığı telefonlar için. Paylaşım çalışıyorsa kapalı bırak. Değiştirdikten sonra telefonu çıkarıp tekrar tak.</string>
     <string name="kt_wireless_display">Kablosuz ekran</string>
     <string name="kt_wireless_display_summary">Konsol ekranını Wi-Fi Direct üzerinden yansıtır. Daha fazla bellek kullanır ve yeniden başlatınca etkinleşir.</string>
+    <string name="kt_wireless_display_why">Konsolu ekran yansıtmayı (Miracast) destekleyen bir televizyonda kablosuz görmek için açın. Karşılığında yansıtma yapmazken bile daha fazla bellek kullanılır ve her televizyon ya da Wi-Fi adaptörü çalışmaz.</string>
     <string name="kt_wireless_display_unsupported">Bu Wi-Fi adaptörü Wi-Fi Direct desteği bildirmiyor.</string>
+    <string name="kt_media_at_boot">Açılışta medya servisleri</string>
+    <string name="kt_media_at_boot_summary">Kapalı: video oynatan ve medya çözen servisler, bir şey onlara ihtiyaç duyduğunda ilk kez başlar; böylece yaklaşık 10 MB daha fazla boş alan kalır. Açık: daha önce olduğu gibi konsolla birlikte başlarlar. Yeniden başlatmadan sonra geçerli olur.</string>
+    <string name="kt_media_at_boot_why">Açılıştan sonraki ilk video biraz geç başlıyorsa veya bir video uygulaması oynatmakta zorlanıyorsa açın. Karşılığında oyunlarınıza kalan boş bellek yaklaşık 10 MB azalır.</string>
 </resources>

@@ -10,3 +10,14 @@ service andr36oid-apkinstall /system/bin/sh /system/etc/andr36oid-apkinstall.sh
     priority 19
     ioprio idle 7
 
+# Every start: is there an APK to install or ask about? The app only starts for one.
+service andr36oid-apkinstall-boot /system/bin/sh /system/etc/andr36oid-apkinstall.sh boot
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+    priority 19
+    ioprio idle 7
+
+on property:sys.boot_completed=1
+    start andr36oid-apkinstall-boot

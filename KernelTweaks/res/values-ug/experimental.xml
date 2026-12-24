@@ -14,4 +14,6 @@
     <string name="kt_wireless_display">سىمسىز ئېكران</string>
     <string name="kt_wireless_display_summary">كونترول سۇپىسىنىڭ ئېكرانىنى Wi-Fi Direct ئارقىلىق كۆرسىتىدۇ. كۆپرەك ئەسلەك ئىشلىتىدۇ، قايتا قوزغالغاندىن كېيىن كۈچكە ئىگە بولىدۇ.</string>
     <string name="kt_wireless_display_unsupported">بۇ Wi-Fi ماسلاشتۇرغۇچ Wi-Fi Direct نى قوللايدىغانلىقىنى بىلدۈرمىدى.</string>
+    <string name="kt_media_at_boot">قوزغالغاندا مېدىيا مۇلازىمەتلىرىنى باشلا</string>
+    <string name="kt_media_at_boot_summary">تاقاق: سىن قويىدىغان ۋە مېدىيا يېشىدىغان مۇلازىمەتلەر تۇنجى قېتىم كېرەك بولغاندىلا قوزغىلىدۇ، شۇنداق بولغاندا تەخمىنەن 10 MB ئارتۇق بوش قالىدۇ. ئوچۇق: ئىلگىرىكىدەك ئۈسكۈنە بىلەن بىللە قوزغىلىدۇ. قايتا قوزغاتقاندىن كېيىن كۈچكە ئىگە بولىدۇ.</string>
 </resources>
